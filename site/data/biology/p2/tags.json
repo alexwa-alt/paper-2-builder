@@ -2708,52 +2708,114 @@
   "updated": "2026-11-29T19:29:20+00:00"
  },
  "q203": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting value: line 1 column 1 (char 0)",
-  "updated": "2026-11-29T19:29:40+00:00"
+  "status": "done",
+  "subpoints": [
+   "3.3.3",
+   "3.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the rate of uptake of magnesium ions by two similar plants, X and Y.\n\nThe roots of each plant were placed in a range of solutions. Each solution contained a different concentration of magnesium ions. All other conditions were kept constant.\n\n[A graph of rate of uptake of magnesium ions against concentration of magnesium ions in external solution. Both curves for plant X and plant Y start at the origin, increase, and plateau, but the curve for plant X plateaus at a higher rate of uptake than plant Y.]\n\nWhat is a possible explanation for the difference in the results for the two plants?\n\nA Plant Y has fewer protein carriers for magnesium ions in its cell membranes.\nB Plant Y has a higher rate of respiration.\nC Plant Y has more root hair cells.\nD The root hair cells in plant Y have a lower water potential.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-11-30T02:18:55+00:00"
  },
  "q204": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting value: line 1 column 1 (char 0)",
-  "updated": "2026-11-29T19:29:40+00:00"
+  "status": "done",
+  "subpoints": [
+   "3.3.3",
+   "3.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows the movement of glucose molecules across a cell membrane.\n\n[Diagram showing a cell membrane separating a region of low concentration of glucose from a region of high concentration. A transmembrane molecule labeled T binds glucose on the low-concentration side and, using energy, changes shape to release the glucose on the high-concentration side.]\n\nWhich statement describes molecule T?\n\nA It is a fat molecule used to transport glucose down a concentration gradient.\nB It is a fat molecule used to transport glucose against a concentration gradient.\nC It is a protein molecule used to transport glucose down a concentration gradient.\nD It is a protein molecule used to transport glucose against a concentration gradient.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-11-30T02:18:55+00:00"
  },
  "q205": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting value: line 1 column 1 (char 0)",
-  "updated": "2026-11-29T19:29:40+00:00"
+  "status": "done",
+  "subpoints": [
+   "3.3.1",
+   "3.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which row shows the changes that occur during the germination of a seed?\n\n[Table with columns: respiration rate, amount of energy required, how ions are absorbed]\nA decreased | decreased | active transport\nB decreased | increased | diffusion\nC increased | decreased | diffusion\nD increased | increased | active transport",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-11-30T02:18:55+00:00"
  },
  "q206": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting value: line 1 column 1 (char 0)",
-  "updated": "2026-11-29T19:29:40+00:00"
+  "status": "done",
+  "subpoints": [
+   "3.3.1",
+   "3.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the results of an investigation into the effect of oxygen on the uptake of glucose by cells.\n\n[A graph of mass of glucose taken into cells against time. Two curves initially rise together along the same line. Then, the curve for 'no oxygen' levels off horizontally, while the curve for 'with oxygen' continues to rise before leveling off later at a higher mass.]\n\nWhich conclusion can be made about these data?\n\nA Glucose only enters the cells by active transport.\nB Glucose only enters the cells by diffusion.\nC Glucose enters the cells by both active transport and diffusion.\nD Glucose enters the cells by osmosis.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-11-30T02:18:55+00:00"
  },
  "q207": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting value: line 1 column 1 (char 0)",
-  "updated": "2026-11-29T19:29:40+00:00"
+  "status": "done",
+  "subpoints": [
+   "3.3.1",
+   "3.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Some examples of substances moving across membranes are listed.\n\n1 glucose molecules into the epithelium that lines the small intestine\n2 nitrate ions from a dilute solution in soil into a more concentrated solution in root hair cells\n3 water molecules from mesophyll cells into the air spaces of a leaf\n\nFor which examples must oxygen be present?\n\nA 1, 2 and 3\nB 1 and 2 only\nC 1 and 3 only\nD 2 and 3 only",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-11-30T02:18:55+00:00"
  },
  "q209": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting value: line 1 column 1 (char 0)",
-  "updated": "2026-11-29T19:29:40+00:00"
+  "status": "done",
+  "subpoints": [
+   "3.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which row describes active transport?\n\n[Table with columns: particles move through a cell membrane from a region of | to a region of | energy from respiration needed]\nA higher concentration | lower concentration | no\nB higher concentration | lower concentration | yes\nC lower concentration | higher concentration | no\nD lower concentration | higher concentration | yes",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-11-30T02:18:55+00:00"
  },
  "q210": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting value: line 1 column 1 (char 0)",
-  "updated": "2026-11-29T19:29:40+00:00"
+  "status": "done",
+  "subpoints": [
+   "3.3.2",
+   "3.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which process is involved in the uptake of glucose by the epithelial cells of kidney tubules?\n\nA active transport\nB osmosis\nC translocation\nD transpiration",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-11-30T02:18:55+00:00"
  },
  "q211": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting value: line 1 column 1 (char 0)",
-  "updated": "2026-11-29T19:29:40+00:00"
+  "status": "done",
+  "subpoints": [
+   "3.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A student made the following statements about the movement of ions by active transport.\n\n1 It is the net movement of particles from a low concentration to a high concentration.\n2 It is the net movement of particles from a high concentration to a low concentration.\n3 It requires the use of energy from respiration.\n4 It can only take place in living cells.\n\nWhich statements are correct?\n\nA 1, 3 and 4\nB 1 and 4 only\nC 2 and 4 only\nD 2 only",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-11-30T02:18:55+00:00"
  },
  "q212": {
   "status": "done",
@@ -3492,5 +3554,962 @@
   "type": "graph_or_diagram",
   "model": "gemini-3.5-flash-lite",
   "updated": "2026-11-29T19:32:36+00:00"
+ },
+ "q273": {
+  "status": "done",
+  "subpoints": [
+   "5.1.2",
+   "5.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What controls the speed of chemical reactions in all living cells?\n\nA enzymes\nB hormones\nC ions\nD vitamins",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:20:52+00:00"
+ },
+ "q274": {
+  "status": "done",
+  "subpoints": [
+   "5.1.8",
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Enzymes have an optimum temperature at which they are most active.\n\nWhich row explains why enzyme activity decreases if the temperature is not optimum?\n\n[Table with columns 'below optimum temperature' and 'above optimum temperature']\nA enzymes denature | enzymes denature\nB enzymes denature | enzymes have less kinetic energy\nC enzymes have less kinetic energy | enzymes denature\nD enzymes have less kinetic energy | enzymes have less kinetic energy",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:20:52+00:00"
+ },
+ "q275": {
+  "status": "done",
+  "subpoints": [
+   "5.1.2",
+   "5.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Some terms used to describe enzyme-controlled reactions are listed.\n\n1 catalyst\n2 product\n3 protein\n4 substrate\n\nWhich terms describe an enzyme?\n\nA 1 and 3\nB 1 and 4\nC 2 and 3\nD 2 and 4",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:20:52+00:00"
+ },
+ "q276": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5",
+   "5.1.8",
+   "5.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which statement describes the effect of temperature on enzymes?\n\nA High temperatures denature enzymes making it difficult for substrate molecules to fit into the active site.\nB High temperatures denature enzymes making it easy for substrate molecules to fit into the active site.\nC Low temperatures denature enzymes making it difficult for substrate molecules to fit into the active site.\nD Low temperatures denature enzymes making it easy for substrate molecules to fit into the active site.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:20:52+00:00"
+ },
+ "q277": {
+  "status": "done",
+  "subpoints": [
+   "5.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which type of molecule are enzymes made of?\n\nA carbohydrates\nB fats\nC proteins\nD vitamins",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:20:52+00:00"
+ },
+ "q278": {
+  "status": "done",
+  "subpoints": [
+   "5.1.2",
+   "5.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the correct definition of an enzyme?\n\nA a carbohydrate that functions as a biological catalyst\nB a protein that functions as a biological catalyst\nC a substance that is changed by the reaction\nD a substance made of fats that changes the rate of a reaction",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:20:52+00:00"
+ },
+ "q279": {
+  "status": "done",
+  "subpoints": [
+   "5.1.7",
+   "5.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Amylase and pepsin are digestive enzymes. The shapes of their active sites are different.\n\nWhat causes the difference in the shapes of their active sites?\n\nA They are produced by different parts of the digestive system.\nB They have different pH ranges.\nC They contain different sequences of amino acids.\nD They are made of different proportions of the bases A, T, C and G.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:20:52+00:00"
+ },
+ "q280": {
+  "status": "done",
+  "subpoints": [
+   "5.1.8",
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The rate of an enzyme-controlled reaction decreases when the temperature falls below the optimum.\n\nSome possible reasons why it slows down are listed.\n\n1 The enzyme molecules are denatured.\n2 The molecules have less kinetic energy.\n3 The shapes of the substrate molecules are changed.\n4 There are less frequent collisions between molecules.\n\nWhich reasons cause the reaction to slow down?\n\nA 1 and 3\nB 1 and 4\nC 2 and 3\nD 2 and 4",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:20:52+00:00"
+ },
+ "q281": {
+  "status": "done",
+  "subpoints": [
+   "5.1.4",
+   "5.1.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which description of an enzyme-catalysed reaction is correct?\n\nA The substrate binds to an enzyme with the same shape and a product is formed.\nB The product binds to an enzyme with the same shape and a substrate is formed.\nC The product binds to an enzyme with a complementary shape and a substrate is formed.\nD The substrate binds to an enzyme with a complementary shape and a product is formed.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:21:44+00:00"
+ },
+ "q282": {
+  "status": "done",
+  "subpoints": [
+   "5.1.1",
+   "5.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the concentration of a substance during the course of an enzyme-controlled reaction.\n\n[A graph showing concentration on the y-axis against time on the x-axis, represented as a horizontal straight line.]\n\nWhich substance is this?\n\nA enzyme\nB enzyme-substrate complex\nC product\nD substrate",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:21:44+00:00"
+ },
+ "q283": {
+  "status": "done",
+  "subpoints": [
+   "5.1.8",
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the effect of temperature on the activity of an enzyme.\n\n[A graph showing enzyme activity on the y-axis against temperature / °C on the x-axis with tick marks at 0, 20, 40, 60, 80. The curve reaches a peak at 40 °C.]\n\nAt which temperature do effective collisions happen most frequently?\n\nA 15 °C\nB 40 °C\nC 60 °C\nD 80 °C",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:21:44+00:00"
+ },
+ "q284": {
+  "status": "done",
+  "subpoints": [
+   "5.1.4",
+   "5.1.7",
+   "5.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which statement about enzymes is correct?\n\nA They are made of carbohydrates.\nB Their activity is unaffected by pH.\nC They are used up during the reaction.\nD They have a complementary shape to their substrate.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:21:44+00:00"
+ },
+ "q285": {
+  "status": "done",
+  "subpoints": [
+   "5.1.2",
+   "5.1.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The list shows some statements about enzymes.\n\n1 They all contain the element nitrogen.\n2 They are proteins.\n3 They can be denatured by cold temperatures.\n4 Their specificity is due to the complementary shapes of the active site and the substrate.\n\nWhich statements are correct?\n\nA 1, 2 and 3\nB 1, 2 and 4\nC 2 and 4 only\nD 3 and 4",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:21:44+00:00"
+ },
+ "q286": {
+  "status": "done",
+  "subpoints": [
+   "5.1.1",
+   "5.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The equation shows the digestion of protein to amino acids.\n\nprotein —protease→ amino acids\n\nIn the equation, what is protease?\n\nA a catalyst\nB a product\nC a solvent\nD a substrate",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:21:44+00:00"
+ },
+ "q287": {
+  "status": "done",
+  "subpoints": [
+   "5.1.8",
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the effect of temperature on the rate of an enzyme-controlled reaction.\n\n[A graph showing rate on the y-axis against temperature on the x-axis. The curve starts at point X at a low temperature, reaches a maximum peak at Y, and drops to zero at point Z.]\n\nWhich statements are correct?\n\n1 The collision frequency between substrate and enzyme increases between X and Y.\n2 The shape of the active site is altered between Y and Z.\n3 The enzyme is denatured irreversibly at X and Z.\n\nA 1, 2 and 3\nB 1 and 2 only\nC 1 only\nD 2 and 3 only",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:21:44+00:00"
+ },
+ "q288": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5",
+   "5.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which graph represents the effect of pH on the activity of a digestive enzyme?\n\n[Four graphs labeled A, B, C, and D, each plotting activity of enzyme on the y-axis against pH (marked at 1, 7, 13) on the x-axis.\nGraph A shows a line continuously rising with pH.\nGraph B shows a bell-shaped curve with a peak at pH 7.\nGraph C shows a U-shaped curve that dips to a minimum.\nGraph D shows a curve that decreases continuously as pH increases.]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:21:44+00:00"
+ },
+ "q289": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5",
+   "5.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Starch is digested by amylase in the mouth, but it is not digested in the stomach.\n\nWhat is the reason for this?\n\nA All starch digestion is completed in the mouth.\nB The pH in the stomach is not suitable for the amylase to work.\nC The starch does not stay in the stomach long enough to be digested.\nD The temperature in the stomach is not suitable for the amylase to work.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:23:38+00:00"
+ },
+ "q290": {
+  "status": "done",
+  "subpoints": [
+   "5.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which statement describes a catalyst?\n\nA a substance that decreases the rate of a chemical reaction and is not changed by the reaction\nB a substance that decreases the rate of a chemical reaction and is changed by the reaction\nC a substance that increases the rate of a chemical reaction and is changed by the reaction\nD a substance that increases the rate of a chemical reaction and is not changed by the reaction",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:23:38+00:00"
+ },
+ "q291": {
+  "status": "done",
+  "subpoints": [
+   "5.1.4",
+   "5.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which statement about an enzyme-controlled reaction is correct?\n\nA During the reaction, the substrate changes into products.\nB The enzyme is gradually used up during the reaction.\nC The enzyme is slowly broken down during the reaction.\nD The higher the temperature, the slower the reaction.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:23:38+00:00"
+ },
+ "q292": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "An experiment was carried out to investigate the effect of pH on enzyme action. The graph shows the results.\n\n[A graph with y-axis and x-axis showing a bell-shaped curve.]\n\nWhat are the labels for the x-axis and the y-axis?\n\n| | x-axis | y-axis |\n| --- | --- | --- |\n| A | pH | rate of reaction |\n| B | pH | time |\n| C | rate of reaction | pH |\n| D | time | pH |",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:23:38+00:00"
+ },
+ "q293": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5",
+   "5.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Four test-tubes were set up as shown in the diagram.\n\nIn which test-tube is the starch digested most quickly?\n\n[Diagram showing four test-tubes in water-baths:\nA: in a water-bath at 15 °C containing starch solution and amylase\nB: in a water-bath at 15 °C containing starch solution and boiled amylase\nC: in a water-bath at 35 °C containing starch solution and amylase\nD: in a water-bath at 35 °C containing starch solution and boiled amylase]",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:23:38+00:00"
+ },
+ "q294": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5",
+   "5.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows an experiment on the digestion of the protein in egg albumen by protease.\n\nThe protease was taken from a human stomach.\n\nIn which test-tube will the protein be digested most quickly?\n\n[Diagram showing four test-tubes in a water-bath at 37 °C:\nA: egg albumen + protease\nB: egg albumen + dilute hydrochloric acid\nC: egg albumen + dilute hydrochloric acid + protease\nD: egg albumen + dilute hydrochloric acid + boiled protease]",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:23:38+00:00"
+ },
+ "q295": {
+  "status": "done",
+  "subpoints": [
+   "5.1.4",
+   "5.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram represents enzyme action.\n\n[Diagram showing a dark shape + large triangle W combining to form a complex, which then splits into the dark shape X + two small triangles Y.]\n\nWhat are parts W, X and Y in this chemical reaction?\n\n| | enzyme | product | substrate |\n| --- | --- | --- | --- |\n| A | W | X | Y |\n| B | X | W | Y |\n| C | X | Y | W |\n| D | Y | W | X |",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:23:38+00:00"
+ },
+ "q296": {
+  "status": "done",
+  "subpoints": [
+   "5.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the definition of an enzyme?\n\nA a carbohydrate that acts as a catalyst\nB a DNA molecule that acts as a catalyst\nC a fat that acts as a catalyst\nD a protein that acts as a catalyst",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:23:38+00:00"
+ },
+ "q297": {
+  "status": "done",
+  "subpoints": [
+   "5.1.8",
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Enzymes function best at their optimum temperature.\n\nWhich statement describes the effect on an enzyme of increasing the temperature to the enzyme’s optimum temperature?\n\nA There are more frequent successful collisions.\nB The kinetic energy of the enzymes decreases.\nC The enzymes begin to lose their complementary shape.\nD The rate at which enzyme-substrate complexes form is reduced.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:11+00:00"
+ },
+ "q298": {
+  "status": "done",
+  "subpoints": [
+   "5.1.8",
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Increasing temperature above the optimum for the enzyme results in loss of enzyme activity.\n\nHow is this explained?\n\nA less frequent collisions between the enzyme and the substrate\nB reduced kinetic energy of the enzyme molecule\nC substrate molecules move faster and effective collisions are less likely\nD the shape of the active site is changed and the substrate will no longer fit into it",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:11+00:00"
+ },
+ "q299": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5",
+   "5.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the effect of pH on the rate of reaction of an enzyme.\n\n[Graph showing rate of reaction against pH from 3 to 9, peaking at pH 7]\n\nWhat does the graph show?\n\nA The enzyme is destroyed at pH 9.\nB The enzyme works best at pH 6.\nC The rate of reaction halves as the pH changes from pH 5 to pH 7.\nD The rate of reaction is the same at pH 5 and pH 8.5.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:11+00:00"
+ },
+ "q300": {
+  "status": "done",
+  "subpoints": [
+   "5.1.8",
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows how enzyme activity is affected by temperature.\n\n[Graph of rate of reaction against temperature in °C, reaching a maximum at 40 °C and dropping to 0 at 60 °C]\n\nHow can the change in activity between 40 °C and 55 °C be explained?\n\nA Heat has killed the enzyme.\nB The enzyme has been used up.\nC The reactants are moving faster.\nD The substrate is less likely to fit into the active site.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:11+00:00"
+ },
+ "q301": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5",
+   "5.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows the effect of an enzyme working in the human digestive system.\n\n[Diagram showing protein breakdown into amino acids by an enzyme at pH 1.5 and 37 °C]\n\nWhat would reduce the rate of production of amino acids?\n\nA removing the amino acids as they are formed\nB increasing the amount of protein\nC raising the temperature to 37.1 °C\nD raising the pH to 7.5",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:11+00:00"
+ },
+ "q302": {
+  "status": "done",
+  "subpoints": [
+   "5.1.4",
+   "5.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagrams show molecules involved in the action of a digestive enzyme such as maltase.\n\nWhich is the substrate?\n\n[Diagrams labeled A (enzyme-substrate complex), B (two connected units), C (enzyme), D (two separated units)]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:11+00:00"
+ },
+ "q303": {
+  "status": "done",
+  "subpoints": [
+   "5.1.4",
+   "5.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagrams show a protease enzyme catalysing the breaking of part of a protein molecule into smaller pieces.\n\nWhich diagram has three correct labels?\n\n[Four diagrams A, B, C, and D with various labels pointing to substrate, active site, enzyme, and product]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:11+00:00"
+ },
+ "q304": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5",
+   "5.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Enzyme X digests protein in the stomach.\n\nFour test-tubes were set up, each contained the same amounts of protein and enzyme X. The test-tubes are kept at different levels of pH and temperature, as shown in the table.\n\nIn which test-tube will protein digestion be quickest?\n\n[Table showing options A to D with pH values of 2 or 7, and temperatures of 20 °C or 35 °C]\n\nA pH 2, temperature 20 °C\nB pH 2, temperature 35 °C\nC pH 7, temperature 20 °C\nD pH 7, temperature 35 °C",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:11+00:00"
+ },
+ "q305": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5",
+   "5.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The graph shows the activity of three digestive enzymes at differing pH levels.\n\n[Graph showing enzyme activity against pH from 1 to 12 for enzymes X, Y and Z. Curve X peaks around pH 3, Y peaks around pH 7.5, and Z peaks around pH 9.]\n\nWhich statement is correct?\nA Enzymes X and Y are both active at pH 7.\nB Enzymes X and Z are both active at pH 4.\nC Enzymes Y and Z are both active at pH 4.\nD Enzymes Y and Z are both active at pH 8.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:41+00:00"
+ },
+ "q306": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The apparatus shown is used for an experiment on starch digestion.\n\nWhich test-tube contains the most sugar after 20 minutes?\n\n[Diagram showing two water-baths. Water-bath at 15 °C contains test-tube A (starch solution and salivary amylase) and test-tube B (starch solution). Water-bath at 37 °C contains test-tube C (starch solution) and test-tube D (starch solution and salivary amylase).]\n\nA A\nB B\nC C\nD D",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:41+00:00"
+ },
+ "q307": {
+  "status": "done",
+  "subpoints": [
+   "5.1.4",
+   "5.1.6",
+   "5.1.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A student wrote some notes about enzymes.\n\nShe wrote:\n\n'The ......1...... of the enzyme is ......2...... to an area on the substrate.\nThis area on the substrate can fit into it to form an ......3...... complex'.\n\nWhich words correctly complete gaps 1, 2 and 3?\n\n   1 | 2 | 3\nA active site | complementary | enzyme-substrate\nB active site | similar | enzyme-product\nC shape | complementary | enzyme-product\nD shape | similar | enzyme-substrate",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:41+00:00"
+ },
+ "q308": {
+  "status": "done",
+  "subpoints": [
+   "5.1.8",
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the effect of temperature on the action of an enzyme.\n\n[Graph of enzyme activity against temperature / °C from 0 to 80, showing a peak around 60 °C.]\n\nWhy does the rate of reaction change when the temperature is increased from 20 °C to 30 °C?\n\n   more kinetic energy of particles | more frequent collisions of particles\nA ✓ | ✓\nB ✗ | ✓\nC ✓ | ✗\nD ✗ | ✗",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:41+00:00"
+ },
+ "q309": {
+  "status": "done",
+  "subpoints": [
+   "5.1.8",
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows how an enzyme-controlled reaction is affected by temperature.\n\n[Graph of rate / arbitrary units against temperature / °C from 0 to 50, with peak X around 35 °C and point Y on the falling slope around 45 °C.]\n\nWhich statement explains the change in activity between X and Y?\nA There are more effective collisions.\nB There is a change in the enzyme shape.\nC There is more substrate present.\nD The kinetic energy of the molecules has increased.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:41+00:00"
+ },
+ "q310": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5",
+   "5.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Many enzymes do not work at temperatures above 60 °C.\n\nWhich statement explains this?\nA Product molecules are not made because the active site has changed shape.\nB Product molecules change shape so they do not fit the active site.\nC Substrate molecules are moving too fast.\nD Substrate molecules are moving too slowly.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:41+00:00"
+ },
+ "q311": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "An experiment was carried out to study the effect of temperature on the time taken for protein to be digested by an enzyme.\n\nThe table shows the results.\n\ntemperature / °C | observation\n25 | 4 hours for complete digestion\n35 | 2 hours for complete digestion\n45 | 3 hours for complete digestion\n55 | no digestion takes place\n\nFor these results, at which temperature does the enzyme denature?\nA 20 °C\nB 30 °C\nC 40 °C\nD 50 °C",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:41+00:00"
+ },
+ "q312": {
+  "status": "done",
+  "subpoints": [
+   "5.1.4",
+   "5.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a protease molecule catalysing the break down of a protein molecule.\n\n[Diagram showing enzyme molecule S, with active site P, holding substrate chain Q, breaking off into product pieces R.]\n\nWhat are the parts labelled P, Q, R and S?\n\n   enzyme | product | substrate | active site\nA P | Q | R | S\nB R | S | P | Q\nC S | P | Q | R\nD S | R | Q | P",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:24:41+00:00"
+ },
+ "q313": {
+  "status": "done",
+  "subpoints": [
+   "5.1.7",
+   "5.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which statement about enzymes is correct?\n\nA Enzymes become part of the product.\nB Lowering the pH always slows down the reaction rate.\nC Raising the temperature always increases the reaction rate.\nD The specificity of an enzyme depends on the shape of its active site.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:25:29+00:00"
+ },
+ "q314": {
+  "status": "done",
+  "subpoints": [
+   "5.1.8",
+   "5.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Why does excessive heat decrease enzyme activity?\n\nA It changes the shape of the active site.\nB It changes the shape of the substrate and product molecules.\nC It increases the force of collisions between substrate and product molecules.\nD It increases the kinetic energy of the substrate molecules.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:25:29+00:00"
+ },
+ "q315": {
+  "status": "done",
+  "subpoints": [
+   "5.1.5",
+   "5.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Four test-tubes were set up as shown in the table.\nIn which test-tube would starch be broken down the fastest?\n\n[Table showing test-tube setups:\nOption A: 2 cm^3 starch suspension added (✓), 1 cm^3 of amylase added (✓), 1 cm^3 of boiled amylase added (✗), temperature 5 °C\nOption B: 2 cm^3 starch suspension added (✓), 1 cm^3 of amylase added (✓), 1 cm^3 of boiled amylase added (✗), temperature 35 °C\nOption C: 2 cm^3 starch suspension added (✓), 1 cm^3 of amylase added (✗), 1 cm^3 of boiled amylase added (✓), temperature 5 °C\nOption D: 2 cm^3 starch suspension added (✓), 1 cm^3 of amylase added (✗), 1 cm^3 of boiled amylase added (✓), temperature 35 °C\nKey: ✓ = present, ✗ = absent]\n\nA Row A\nB Row B\nC Row C\nD Row D",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:25:29+00:00"
+ },
+ "q316": {
+  "status": "done",
+  "subpoints": [
+   "5.1.6",
+   "5.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows an enzyme with its substrate and product molecules.\n\n[Diagram shows an enzyme P with an active site, a substrate molecule Q that fits into the active site, and product molecules R and S formed after reaction]\n\nWhich form an enzyme-substrate complex?\n\nA P and Q\nB Q and R\nC R and S\nD S and P",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:25:29+00:00"
+ },
+ "q317": {
+  "status": "done",
+  "subpoints": [
+   "5.1.4",
+   "5.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which substrate, enzyme and product are correctly named?\n\n[Table of options:\nOption A: substrate = amino acids, enzyme = trypsin, product = protein\nOption B: substrate = amylase, enzyme = maltose, product = glucose\nOption C: substrate = lipase, enzyme = lipid, product = fatty acids and glycerol\nOption D: substrate = maltose, enzyme = maltase, product = glucose]\n\nA Row A\nB Row B\nC Row C\nD Row D",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:25:29+00:00"
+ },
+ "q318": {
+  "status": "done",
+  "subpoints": [
+   "6.1.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A plant is placed in the dark until all its stored starch is used up. The plant is placed in light with black paper over part of one green leaf.\n\n[Diagram showing a green leaf with black paper wrapped around its middle section. A small rectangular hole is cut out in the middle of the black paper.]\n\nAfter eight hours, the leaf is tested for starch.\n\nWhich diagram shows the appearance of the leaf after this test?\n\n[Four leaf diagrams labeled A, B, C, D showing shaded areas representing 'starch present' and unshaded areas representing 'starch not present'. In B, the exposed green parts (uncovered left portion and the rectangular hole) are shaded gray, while the covered portion is unshaded.]",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:26:02+00:00"
+ },
+ "q319": {
+  "status": "done",
+  "subpoints": [
+   "6.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "An experiment is set up to investigate gas exchange in aquatic plants.\n\n[Diagram showing a sealed test tube containing an aquatic plant submerged in hydrogencarbonate indicator solution, exposed to a light source from the side.]\n\nThe hydrogencarbonate indicator solution is orange at the start.\n\nWhich colour is it after three hours?\n\nA blue-black\nB orange\nC purple\nD yellow",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:26:02+00:00"
+ },
+ "q320": {
+  "status": "done",
+  "subpoints": [
+   "6.1.11"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Certain factors are needed for photosynthesis.\n\nIf a factor is in short supply, it limits the rate of photosynthesis.\n\nWhich of these could be limiting factors?\n\n1 carbon dioxide\n2 oxygen\n3 light intensity\n\nA 1 and 2\nB 1 and 3\nC 2 and 3\nD 3 only",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:26:02+00:00"
+ },
+ "q321": {
+  "status": "done",
+  "subpoints": [
+   "6.1.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a leaf on a plant used in a photosynthesis experiment. At the start of the experiment, there is no starch in the leaf.\n\nA piece of black paper is attached to the upper surface of the leaf. The plant is placed in bright light for 12 hours. Four discs are then cut from the leaf in the positions shown on the diagram. The discs are tested for starch.\n\nWhich disc contains starch?\n\n[Diagram shows a variegated leaf with a white outer area and green inner area, partially covered by a strip of black paper across the middle. Disc A is in the uncovered green area. Disc B is in the uncovered white area. Disc C is in the covered green area. Disc D is in the covered white area.]\n\nA disc A\nB disc B\nC disc C\nD disc D",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:26:02+00:00"
+ },
+ "q322": {
+  "status": "done",
+  "subpoints": [
+   "6.1.8",
+   "6.1.11"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the effect of temperature on the rate of photosynthesis.\n\n[Graph of rate of photosynthesis on the y-axis against temperature / °C on the x-axis ranging from 0 to 40 °C. The curve increases from 0 °C to peak at about 20–25 °C and then decreases to 40 °C.]\n\nWhich statement explains the change in rate of photosynthesis between 15 °C and 20 °C?\n\nA Chlorophyll is able to transfer more energy in chemicals to energy in light.\nB Enzymes involved in photosynthesis have denatured.\nC Kinetic energy of molecules is increasing, resulting in more effective collisions.\nD Light intensity and not temperature is limiting the rate of photosynthesis.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:26:02+00:00"
+ },
+ "q323": {
+  "status": "done",
+  "subpoints": [
+   "6.1.11",
+   "6.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the rate of photosynthesis with increasing light intensity.\n\n[Graph of rate of photosynthesis on the y-axis against light intensity on the x-axis. The curve rises steeply near 1, bends around 2, and levels off to a horizontal plateau across 3 and 4.]\n\nWhere is light intensity a limiting factor for photosynthesis?\n\nA between 1 and 2\nB between 1 and 3\nC between 2 and 4\nD between 3 and 4",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:26:02+00:00"
+ },
+ "q324": {
+  "status": "done",
+  "subpoints": [
+   "6.1.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A piece of foil was placed over one green and white leaf on a plant.\n\n[Diagram showing a variegated leaf with a central green region and outer white region, covered across the middle by a strip of foil.]\n\nThe plant was placed under a bright light for 24 hours and then tested for starch with iodine solution.\n\nWhich diagram shows the areas of the leaf that would stain blue-black with iodine solution?\n\n[Four leaf diagrams labeled A, B, C, D. In diagram A, only the exposed green regions above and below the foil strip are shaded black.]",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:26:02+00:00"
+ },
+ "q325": {
+  "status": "done",
+  "subpoints": [
+   "6.1.11",
+   "6.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the effect of light intensity on the rate of photosynthesis.\n\n[Graph of rate of photosynthesis on the y-axis against light intensity on the x-axis. The curve increases linearly at lower light intensities with a point X marked on the sloping region, before plateauing at higher light intensities.]\n\nWhich environmental factor is limiting the rate of photosynthesis at X on the graph?\n\nA carbon dioxide concentration\nB light intensity\nC oxygen concentration\nD temperature",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-11-30T02:26:02+00:00"
+ },
+ "q326": {
+  "status": "done",
+  "subpoints": [
+   "6.1.11",
+   "6.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Tomato fruit production was measured in five different environmental conditions. [Bar chart showing tomato fruit production / kg per m^2 for 1 open field, 2 unheated glasshouse, 3 heated glasshouse, 4 heated glasshouse with carbon dioxide gas supplied in excess, 5 heated glasshouse with an artificial light source and with carbon dioxide gas supplied in excess]. What is a correct conclusion for the data shown in the graph?\nA There are no limiting factors in 1, so tomato fruit production is the lowest.\nB Temperature is the limiting factor in 3.\nC Carbon dioxide is the limiting factor in all five environmental conditions.\nD Light is the limiting factor in 4.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:27:43+00:00"
+ },
+ "q327": {
+  "status": "done",
+  "subpoints": [
+   "6.1.4",
+   "6.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The statements describe some of the events that occur in a plant after light energy is absorbed by chlorophyll. 1 converted to chemical energy, 2 converted to sucrose for translocation, 3 starch is stored in the roots or seeds, 4 glucose is produced. In which order do these events occur?\nA 1 -> 4 -> 3 -> 2\nB 4 -> 2 -> 3 -> 1\nC 4 -> 1 -> 2 -> 3\nD 1 -> 4 -> 2 -> 3",
+  "type": "conceptual",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:27:43+00:00"
+ },
+ "q328": {
+  "status": "done",
+  "subpoints": [
+   "6.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A deficiency of magnesium ions can cause plant leaves to become yellow between the leaf veins. What is the reason for this?\nA increased chlorophyll production\nB increased protein production\nC decreased chlorophyll production\nD decreased protein production",
+  "type": "conceptual",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:27:43+00:00"
+ },
+ "q329": {
+  "status": "done",
+  "subpoints": [
+   "6.1.11",
+   "6.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the rate of photosynthesis at different carbon dioxide concentrations. [Line graph with rate of photosynthesis on y-axis and carbon dioxide concentration on x-axis, showing a curve leveling off at point X]. What could be the limiting factor of photosynthesis at X on the graph?\nA oxygen\nB carbon dioxide\nC glucose\nD light intensity",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:27:43+00:00"
+ },
+ "q330": {
+  "status": "done",
+  "subpoints": [
+   "6.1.9",
+   "6.1.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Four test-tubes are set up as shown. The test-tubes are kept at 20 ^°C in a water-bath, in the light, for two hours. [Diagram showing test-tubes A (two leaves, red hydrogencarbonate indicator), B (two leaves, black paper covering tube, red hydrogencarbonate indicator), C (no leaves, black paper covering tube, red hydrogencarbonate indicator), D (no leaves, red hydrogencarbonate indicator)]. In which test-tube does the hydrogencarbonate indicator turn yellow?\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:27:43+00:00"
+ },
+ "q331": {
+  "status": "done",
+  "subpoints": [
+   "6.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The substances listed are found in the leaf of a plant. Which substance is obtained from the soil?\nA carbon dioxide\nB chlorophyll\nC glucose\nD mineral ions",
+  "type": "conceptual",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:27:43+00:00"
+ },
+ "q332": {
+  "status": "done",
+  "subpoints": [
+   "6.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "Two test-tubes were filled with hydrogencarbonate indicator. An aquatic plant was placed into each test-tube and the test-tubes were sealed with bungs, as shown. [Diagram showing test-tube X illuminated by a lamp and test-tube Y inside a box that excludes light, both containing aquatic plants and hydrogencarbonate indicator]. Test-tube X was illuminated and test-tube Y was kept in the dark. The results are shown. [Table of results: X start orange, end red; Y start orange, end yellow]. What causes the colour changes in the hydrogencarbonate indicator in X and Y?\nA X: a decrease in the concentration of carbon dioxide; Y: an increase in the concentration of carbon dioxide\nB X: a decrease in the concentration of oxygen; Y: an increase in the concentration of oxygen\nC X: an increase in the concentration of carbon dioxide; Y: a decrease in the concentration of carbon dioxide\nD X: an increase in the concentration of oxygen; Y: a decrease in the concentration of oxygen",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:27:43+00:00"
+ },
+ "q333": {
+  "status": "done",
+  "subpoints": [
+   "6.1.11",
+   "6.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the effect of increasing light intensity on the rate of photosynthesis. [Line graph with rate of photosynthesis on y-axis and light intensity on x-axis, showing a rising curve labeled X leveling off at point Y]. What are the limiting factors at X and Y?\nA X: carbon dioxide concentration, Y: carbon dioxide concentration\nB X: carbon dioxide concentration, Y: light intensity\nC X: light intensity, Y: carbon dioxide concentration\nD X: light intensity, Y: light intensity",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:27:43+00:00"
+ },
+ "q334": {
+  "status": "done",
+  "subpoints": [
+   "6.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "In which process is oxygen a waste product?\n\nA active transport\nB aerobic respiration\nC anaerobic respiration\nD photosynthesis",
+  "type": "conceptual",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:28:02+00:00"
+ },
+ "q335": {
+  "status": "done",
+  "subpoints": [
+   "6.1.7",
+   "6.1.5",
+   "6.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A plant with striped leaves was kept in bright light for six hours. [Diagram showing a leaf with a white stripe and a green stripe] A leaf was taken from the plant and the chlorophyll was removed. The leaf was then tested for starch using iodine solution. Which diagram shows the result of the test?\n\nA [Leaf showing yellow-brown white stripe and blue-black green stripe]\nB [Leaf showing white white stripe and blue-black green stripe]\nC [Leaf showing blue-black white stripe and green green stripe]\nD [Leaf showing yellow-brown white stripe and green green stripe]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:28:02+00:00"
+ },
+ "q336": {
+  "status": "done",
+  "subpoints": [
+   "6.1.11",
+   "6.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows daily carbon dioxide uptake and transpiration by the plant Agave americana. The plant is adapted to live in very dry conditions. [Line graph with time of day on x-axis, CO2 uptake and transpiration on y-axes] What can be concluded from this graph?\n\nA More stomata are closed during dark periods.\nB More stomata are closed during light periods.\nC There is no carbon dioxide uptake during dark periods.\nD There is no water uptake during light periods.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:28:02+00:00"
+ },
+ "q337": {
+  "status": "done",
+  "subpoints": [
+   "6.1.7",
+   "6.1.5",
+   "6.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "In a photosynthesis experiment, a plant is left in bright sunlight for several hours. A leaf is then removed from the plant and tested for starch, using iodine solution. The diagram shows the leaf from the plant that was used in the experiment. [Leaf with white area and green area] Which diagram shows the result of the experiment?\n\nA [Leaf outline only]\nB [Leaf with green area turned black/blue-black]\nC [Leaf with white area turned black/blue-black]\nD [Entire leaf turned black/blue-black]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:28:02+00:00"
+ },
+ "q338": {
+  "status": "done",
+  "subpoints": [
+   "6.1.9",
+   "6.1.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Two similar leaves are set up in test-tubes as shown. One is exposed to light, while the other is kept in the dark. [Diagram showing two test tubes with leaves and orange hydrogencarbonate indicator solution; one is exposed to light, the other wrapped in black paper] After a few hours, which colour would the hydrogencarbonate indicator solution be in each test-tube?\n\nA light: colourless, dark: blue-black\nB light: purple, dark: yellow\nC light: red, dark: blue\nD light: yellow, dark: purple",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:28:02+00:00"
+ },
+ "q339": {
+  "status": "done",
+  "subpoints": [
+   "6.1.2",
+   "6.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A student drew a diagram to show the substances used and produced in photosynthesis in a leaf. [1 + 2 are used by the leaf; Leaf; 3 + 4 are produced by the leaf] Which row shows the correct labels for the diagram?\n\nA 1: carbon dioxide, 2: glucose, 3: oxygen, 4: water\nB 1: water, 2: carbon dioxide, 3: glucose, 4: oxygen\nC 1: oxygen, 2: water, 3: carbon dioxide, 4: glucose\nD 1: glucose, 2: oxygen, 3: water, 4: carbon dioxide",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:28:02+00:00"
+ },
+ "q340": {
+  "status": "done",
+  "subpoints": [
+   "6.1.11",
+   "6.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows how the rate of photosynthesis varies with light intensity. The four curves show different conditions of temperature and carbon dioxide concentration. [Graph with rate of photosynthesis vs light intensity with 4 curves labeled with temperature and CO2 concentration, and point P on the lowest curve] What limits the rate of photosynthesis at point P?\n\nA light intensity: tick, carbon dioxide concentration: tick, temperature: cross\nB light intensity: tick, carbon dioxide concentration: cross, temperature: cross\nC light intensity: cross, carbon dioxide concentration: tick, temperature: tick\nD light intensity: cross, carbon dioxide concentration: cross, temperature: tick",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:28:02+00:00"
+ },
+ "q341": {
+  "status": "done",
+  "subpoints": [
+   "6.1.7",
+   "6.1.9",
+   "6.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Four test-tubes are set up as shown. [Tube A: water, aquatic animal, aquatic plant, black polythene; Tube B: water, aquatic plant, black polythene; Tube C: water, aquatic plant, light; Tube D: water, aquatic animal, light] Which test-tube contains the least carbon dioxide after one hour?\n\nA\nB\nC\nD",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-11-30T02:28:02+00:00"
  }
 }
