@@ -4648,9 +4648,9 @@
  },
  "q352": {
   "status": "retry",
-  "attempts": 1,
+  "attempts": 2,
   "error": "missing or invalid tags in response",
-  "updated": "2026-12-01T02:41:02+00:00"
+  "updated": "2026-12-01T21:39:31+00:00"
  },
  "q353": {
   "status": "done",
@@ -5016,10 +5016,17 @@
   "updated": "2026-12-01T02:42:30+00:00"
  },
  "q386": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-01T02:42:30+00:00"
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a cross-section through a leaf.\n\n[Diagram showing a cross-section of a leaf, with label X pointing to a column-shaped palisade mesophyll cell near the upper surface.]\n\nWhat is the cell labelled X?\n\nA epidermis\nB guard cell\nC palisade mesophyll\nD spongy mesophyll",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:39:31+00:00"
  },
  "q387": {
   "status": "done",
@@ -5500,5 +5507,993 @@
   "type": "conceptual",
   "model": "gemini-3.6-flash",
   "updated": "2026-12-01T02:45:38+00:00"
+ },
+ "q423": {
+  "status": "done",
+  "subpoints": [
+   "7.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows part of the alimentary canal. [Diagram showing the human alimentary canal with labels J (oesophagus), K (pancreas), L (small intestine), and M (stomach).]\n\nWhich row correctly identifies the structures labelled J to M?\n\n| | J | K | L | M |\n|---|---|---|---|---|\n| A | oesophagus | pancreas | small intestine | stomach |\n| B | pancreas | small intestine | stomach | oesophagus |\n| C | small intestine | stomach | oesophagus | pancreas |\n| D | stomach | oesophagus | pancreas | small intestine |",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:40:46+00:00"
+ },
+ "q425": {
+  "status": "done",
+  "subpoints": [
+   "7.2.1",
+   "7.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows the human alimentary canal, with a string marked in metres beside it. [Diagram of the human alimentary canal alongside a scale from 0 to 9 metres: 0 at oesophagus top, 1 at stomach entrance, 2 at stomach exit/start of small intestine, 8 at end of small intestine, 9 at anus.]\n\nHow long is the small intestine?\n\nA 2 m\nB 6 m\nC 8 m\nD 9 m",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:40:46+00:00"
+ },
+ "q426": {
+  "status": "done",
+  "subpoints": [
+   "7.3.3",
+   "7.3.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagrams show the different types of human teeth. [Four diagrams of human teeth numbered 1 (premolar), 2 (canine), 3 (molar), and 4 (incisor).]\n\nWhich teeth are used for grinding food?\n\n| | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| A | ✓ | ✗ | ✓ | ✗ |\n| B | ✓ | ✓ | ✗ | ✗ |\n| C | ✗ | ✗ | ✓ | ✓ |\n| D | ✗ | ✓ | ✗ | ✓ |\n\nkey\n✓ = yes\n✗ = no",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:40:46+00:00"
+ },
+ "q427": {
+  "status": "done",
+  "subpoints": [
+   "7.3.1",
+   "7.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which statement about physical digestion is correct?\n\nA It increases the surface area of food.\nB It involves enzymes.\nC It takes place in the mouth only.\nD It produces smaller molecules.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:40:46+00:00"
+ },
+ "q428": {
+  "status": "done",
+  "subpoints": [
+   "7.3.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a fat globule (P) in one part of the alimentary canal and the same fat globule (Q) as it appears in another part of the alimentary canal. [Diagram P shows a single large fat globule, diagram Q shows multiple small fat droplets.]\n\nIn which parts of the alimentary canal are P and Q found?\n\n| | P | Q |\n|---|---|---|\n| A | duodenum | stomach |\n| B | ileum | oesophagus |\n| C | oesophagus | ileum |\n| D | rectum | ileum |",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:40:46+00:00"
+ },
+ "q429": {
+  "status": "done",
+  "subpoints": [
+   "7.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the cause of the start of dental decay?\n\nA Acid dissolves dentine.\nB Acid dissolves enamel.\nC Sugars dissolve dentine.\nD Sugars dissolve enamel.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:40:46+00:00"
+ },
+ "q430": {
+  "status": "done",
+  "subpoints": [
+   "7.3.3",
+   "7.3.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows the four types of human tooth. [Diagram showing tooth 1 (incisor), tooth 2 (canine), tooth 3 (premolar), and tooth 4 (molar).]\n\nWhich teeth are used for grinding food?\n\nA 1 and 2\nB 2 and 3\nC 3 and 4\nD 4 and 1",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:40:46+00:00"
+ },
+ "q431": {
+  "status": "done",
+  "subpoints": [
+   "7.2.1",
+   "7.2.2",
+   "7.3.7"
+  ],
+  "section_ok": false,
+  "suggested_section": "7.2",
+  "difficulty": 1,
+  "text": "The diagram shows part of the alimentary canal and associated organs. [Diagram showing organ structures with labels: A pointing to the stomach, B pointing to the pancreas, C pointing to the gall bladder, and D pointing to the liver.]\n\nWhich labelled part stores bile?",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:40:46+00:00"
+ },
+ "q432": {
+  "status": "done",
+  "subpoints": [
+   "7.3.1",
+   "7.3.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "In which part of the body of a mammal does mechanical digestion occur?\n\nA gall bladder\nB liver\nC mouth\nD pancreas",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:42:56+00:00"
+ },
+ "q433": {
+  "status": "done",
+  "subpoints": [
+   "7.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a tooth with signs of decay. [Diagram showing a cross-section of a human tooth with labels for enamel and a region marked decay]\n\nWhat has made the hole in the enamel of the tooth?\n\nA acid\nB saliva\nC sugar\nD toothpaste",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:42:56+00:00"
+ },
+ "q434": {
+  "status": "done",
+  "subpoints": [
+   "7.3.5",
+   "7.3.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a human tooth. [Diagram showing a cross-section of a molar with multiple roots and a broad crown]\n\nWhich statement best describes the function of this tooth?\n\nA It bites into food.\nB It cuts food.\nC It grinds food.\nD It tears food.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:42:56+00:00"
+ },
+ "q435": {
+  "status": "done",
+  "subpoints": [
+   "7.3.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which type of tooth does the diagram show? [Diagram of a lower dental arch with an arrow pointing to a back tooth shown with two roots and a broad crown]\n\nA canine\nB incisor\nC molar\nD premolar",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:42:56+00:00"
+ },
+ "q436": {
+  "status": "done",
+  "subpoints": [
+   "7.3.5",
+   "7.3.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a person's teeth. Some of their teeth are missing. [Diagram showing an open mouth with front teeth present but most molar and premolar teeth missing]\n\nWhat would the person find difficult?\n\nA biting apples\nB drinking water\nC grinding meat\nD tearing dry bread",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:42:56+00:00"
+ },
+ "q437": {
+  "status": "done",
+  "subpoints": [
+   "7.4.6",
+   "7.4.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "In which region of the alimentary canal is maltose digested?\n\nA colon\nB rectum\nC small intestine\nD stomach",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:42:56+00:00"
+ },
+ "q438": {
+  "status": "done",
+  "subpoints": [
+   "7.3.7",
+   "7.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "In which test-tube will the breakdown of fat be fastest? [Diagram showing four test-tubes with contents: A: milk, lipase and bile; B: milk and lipase; C: milk and bile; D: milk, boiled lipase and bile]\n\nA milk, lipase and bile\nB milk and lipase\nC milk and bile\nD milk, boiled lipase and bile",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:42:56+00:00"
+ },
+ "q439": {
+  "status": "done",
+  "subpoints": [
+   "7.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which diagram represents the action of lipase? [Diagrams showing geometric shapes representing enzyme and substrates/products. Key: hexagon = enzyme, circle = substance 1, triangle = substance 2, rectangle = substance 3]\n\nA circle + circle + hexagon -> triangle\nB circle --(hexagon)--> triangle + triangle + triangle + rectangle\nC circle + triangle + hexagon -> rectangle\nD circle + hexagon --(circle)--> triangle + rectangle",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:42:56+00:00"
+ },
+ "q440": {
+  "status": "done",
+  "subpoints": [
+   "7.4.6",
+   "7.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the concentration of maltose in different parts of the alimentary canal.\n\n[Graph of maltose concentration against distance through the alimentary canal, showing an increase in the mouth, constant level in the stomach, and a peak followed by a sharp drop labelled X in the small intestine]\n\nWhat causes the change in concentration at X?\n\nA absorption of maltose\nB action of amylase\nC action of maltase\nD assimilation of maltose",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:44:25+00:00"
+ },
+ "q441": {
+  "status": "done",
+  "subpoints": [
+   "7.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows enzymes and the products of the reactions they catalyse.\n\n[Boxes containing 'amylase', 'lipase', 'protease' on the left, and 'amino acids', 'fatty acids', 'glycerol', 'simple sugars' on the right]\n\nWhich diagram matches the enzymes with the correct products?\n\nA [incorrect lines matching enzymes to products]\nB [incorrect lines matching enzymes to products]\nC [lines matching amylase to simple sugars, lipase to fatty acids and glycerol, and protease to amino acids]\nD [incorrect lines matching enzymes to products]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:44:25+00:00"
+ },
+ "q442": {
+  "status": "done",
+  "subpoints": [
+   "7.4.3",
+   "7.4.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What are the products when proteins are broken down?\n\nA amino acids\nB fatty acids\nC glycerol\nD simple sugars",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:44:25+00:00"
+ },
+ "q443": {
+  "status": "done",
+  "subpoints": [
+   "7.4.5",
+   "7.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows part of the human alimentary canal and associated organs.\n\n[Diagram showing human digestive organs with labels: A - gall bladder, B - liver, C - stomach, D - pancreas]\n\nWhich structure produces hydrochloric acid?\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:44:25+00:00"
+ },
+ "q444": {
+  "status": "done",
+  "subpoints": [
+   "7.4.4",
+   "7.4.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which part of the alimentary canal produces an enzyme that digests proteins?\n\n[Diagram of human digestive system with labels: A - gall bladder, B - mouth, C - stomach, D - colon]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:44:25+00:00"
+ },
+ "q445": {
+  "status": "done",
+  "subpoints": [
+   "7.4.4",
+   "7.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which food group is chemically digested in the mouth, passes through the stomach and continues to be broken down by chemical digestion in the small intestine?\n\nA carbohydrates\nB mineral salts\nC proteins\nD vitamins",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:44:25+00:00"
+ },
+ "q446": {
+  "status": "done",
+  "subpoints": [
+   "7.4.4",
+   "7.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The activity of amylase is measured in four parts of the alimentary canal.\n\nWhich two parts have the most amylase activity?\n\nA colon and duodenum\nB colon and stomach\nC mouth and duodenum\nD stomach and mouth",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:44:25+00:00"
+ },
+ "q447": {
+  "status": "done",
+  "subpoints": [
+   "7.4.5",
+   "7.4.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the effect of pH on the activity of an enzyme.\n\n[Graph of enzyme activity versus pH, showing a sharp peak at pH 2]\n\nIn which part of the alimentary canal would this enzyme be most active?\n\nA large intestine\nB mouth\nC small intestine\nD stomach",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:44:25+00:00"
+ },
+ "q448": {
+  "status": "done",
+  "subpoints": [
+   "7.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the definition of chemical digestion?\n\nA Large insoluble molecules are changed into smaller soluble molecules.\nB Large soluble molecules are changed into smaller soluble molecules.\nC Small insoluble molecules and ions are passed through the wall of the small intestine.\nD Small soluble molecules and ions are passed through the wall of the small intestine.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:22+00:00"
+ },
+ "q449": {
+  "status": "done",
+  "subpoints": [
+   "7.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is meant by chemical digestion?\n\nA Large insoluble molecules are broken down into small soluble molecules.\nB Large soluble molecules are broken down into small insoluble molecules.\nC Small insoluble molecules are built up into large soluble molecules.\nD Small soluble molecules are built up into large insoluble molecules.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:22+00:00"
+ },
+ "q450": {
+  "status": "done",
+  "subpoints": [
+   "7.3.7",
+   "7.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the breakdown of fats in milk by lipase. Four test-tubes labelled A to D are set up.\n\nThe table shows the contents of each test-tube.\n\nIn which test-tube will the contents become acidic most quickly?\n\n[Table showing test-tube contents:\nA: milk present, bile present, boiled lipase absent, lipase present\nB: milk present, bile present, boiled lipase present, lipase absent\nC: milk present, bile absent, boiled lipase present, lipase absent\nD: milk present, bile absent, boiled lipase absent, lipase present]\n\nA A\nB B\nC C\nD D",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:22+00:00"
+ },
+ "q451": {
+  "status": "done",
+  "subpoints": [
+   "7.4.3",
+   "7.3.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A person eats some cheese which contains a lot of fats and protein.\n\nWhich row shows the combination of substances that will digest the cheese most effectively?\n\n[Table showing substances present:\nA: amylase present, bile absent, lipase present, protease absent\nB: amylase absent, bile present, lipase absent, protease present\nC: amylase present, bile absent, lipase present, protease present\nD: amylase absent, bile present, lipase present, protease present]\n\nA A\nB B\nC C\nD D",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:22+00:00"
+ },
+ "q452": {
+  "status": "done",
+  "subpoints": [
+   "7.4.4",
+   "7.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows the human alimentary canal.\n\n[Diagram of human digestive system with labels: 1 = salivary gland, 2 = liver, 3 = stomach, 4 = pancreas, 5 = colon]\n\nWhich pair of structures both produce digestive enzymes?\n\nA 1 and 2\nB 1 and 3\nC 2 and 4\nD 3 and 5",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:22+00:00"
+ },
+ "q453": {
+  "status": "done",
+  "subpoints": [
+   "7.4.6",
+   "7.4.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Starch in food is digested in two stages.\n\nIn which parts of the alimentary canal do the two stages occur?\n\n[Table:\nHeaders: starch into maltose | maltose into glucose\nA: duodenum | stomach\nB: lining of small intestine | mouth\nC: mouth | lining of small intestine\nD: stomach | duodenum]\n\nA A\nB B\nC C\nD D",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:22+00:00"
+ },
+ "q454": {
+  "status": "done",
+  "subpoints": [
+   "7.4.3",
+   "7.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows an experiment kept at room temperature.\n\n[Diagram showing a test-tube with distilled water containing a tubing made of a membrane permeable to small molecules only. Inside the tubing are starch, protease, protein and simple sugars.]\n\nWhat is present in the water surrounding the membrane after 45 minutes?\n\nA amino acids and simple sugars\nB protein and amino acids\nC protein and simple sugars\nD starch and simple sugars",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:22+00:00"
+ },
+ "q455": {
+  "status": "done",
+  "subpoints": [
+   "7.4.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which chemical reaction is catalysed by maltase?\n\nA glycogen -> glucose + maltose\nB maltose -> glucose + glucose\nC maltose -> starch\nD starch -> glucose + maltose",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:22+00:00"
+ },
+ "q456": {
+  "status": "done",
+  "subpoints": [
+   "7.3.1",
+   "7.4.1",
+   "7.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "In which part of the alimentary canal do chemical digestion and mechanical digestion take place?\n\nA colon\nB duodenum\nC mouth\nD oesophagus",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:55+00:00"
+ },
+ "q457": {
+  "status": "done",
+  "subpoints": [
+   "7.4.4",
+   "7.2.1",
+   "7.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows part of the alimentary canal.\n\n[Diagram showing part of the human digestive system with labels A (liver), B (gall bladder), C (pancreas), and D (colon).]\n\nWhich structure produces lipase?\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:55+00:00"
+ },
+ "q458": {
+  "status": "done",
+  "subpoints": [
+   "7.4.3",
+   "7.4.4",
+   "7.4.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which row shows an enzyme with the correct site of production and products?\n\n[Table]\nenzyme | enzyme produced by | product(s) of digestion\nA amylase | salivary glands | amino acids\nB amylase | stomach | sugar\nC protease | salivary glands | sugar\nD protease | stomach | amino acids",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:55+00:00"
+ },
+ "q459": {
+  "status": "done",
+  "subpoints": [
+   "7.4.5",
+   "7.4.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows the activity of salivary amylase, pancreatic lipase and stomach protease at different pH levels.\n\n[Graph of enzyme activity against pH showing three curves with peaks around pH 2, pH 7, and pH 8.]\n\nFrom the graph, what is the optimum pH for the protease enzyme?\n\nA 2.0\nB 3.5\nC 7.0\nD 8.0",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:55+00:00"
+ },
+ "q460": {
+  "status": "done",
+  "subpoints": [
+   "7.4.7",
+   "7.4.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the effect of pH on the activity of three different enzymes.\n\n[Graph showing enzyme activity versus pH with peaks X at pH 2, Y at pH 7, and Z at pH 8.5.]\n\nThe table shows the pH of different parts of the alimentary canal.\n\n[Table]\npart of the alimentary canal | pH\nmouth | 7.0\nstomach | 2.0\nsmall intestine | 8.5\n\nWhich enzymes in the graph are likely to be protease enzymes?\n\nA X, Y and Z\nB X and Z only\nC Y and Z only\nD Z only",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:55+00:00"
+ },
+ "q461": {
+  "status": "done",
+  "subpoints": [
+   "7.4.7",
+   "7.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Where in the alimentary canal is the enzyme trypsin found and what are the products of the reaction it catalyses?\n\n[Table]\nwhere trypsin is found | products\nA duodenum | amino acids\nB duodenum | fatty acids\nC ileum | proteins\nD stomach | amino acids",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:55+00:00"
+ },
+ "q462": {
+  "status": "done",
+  "subpoints": [
+   "7.4.4",
+   "7.4.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Into which part of the alimentary canal is the enzyme that digests starch secreted?\n\n[Diagram showing part of the digestive canal with labels A (oesophagus), B (stomach), C (duodenum), and D (colon).]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:55+00:00"
+ },
+ "q463": {
+  "status": "done",
+  "subpoints": [
+   "7.5.5",
+   "7.5.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a villus. Structures P and Q absorb different products of digestion.\n\n[Diagram of a villus with structure P indicating a blood capillary and structure Q indicating a central lacteal.]\n\nWhich row identifies the products absorbed by P and Q?\n\n[Table]\nP | Q\nA amino acids | glucose\nB fatty acids | maltose\nC glucose | fatty acids\nD maltose | amino acids",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:45:55+00:00"
+ },
+ "q464": {
+  "status": "done",
+  "subpoints": [
+   "7.5.2",
+   "7.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Statements 1 to 4 describe stages in the development of cholera.\n\n1 Chloride ions are secreted into the gut.\n2 Osmosis causes water to move into the gut.\n3 The infected person becomes dehydrated.\n4 Toxins are produced by the pathogenic bacteria.\n\nWhat is the correct sequence of the four stages?\n\nA 1 -> 2 -> 3 -> 4\nB 1 -> 4 -> 3 -> 2\nC 4 -> 1 -> 2 -> 3\nD 4 -> 1 -> 3 -> 2",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:47:19+00:00"
+ },
+ "q465": {
+  "status": "done",
+  "subpoints": [
+   "7.5.2",
+   "7.5.1",
+   "7.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows part of the human body. [Diagram showing human digestive system with X labelling the small intestine and Y labelling the large intestine / colon.]\n\nWhich statement about organs X and Y is correct?\n\nA X absorbs more water from food than Y.\nB X does not absorb water from food.\nC Y absorbs more water from food than X.\nD Y does not absorb water from food.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:47:19+00:00"
+ },
+ "q466": {
+  "status": "done",
+  "subpoints": [
+   "7.5.2",
+   "7.5.1",
+   "7.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows part of the alimentary canal and associated organs.\n\nWhere does most water absorption take place?\n\n[Diagram showing human digestive tract with organ labels: A = pancreas, B = small intestine, C = colon / large intestine, D = stomach.]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:47:19+00:00"
+ },
+ "q467": {
+  "status": "done",
+  "subpoints": [
+   "7.5.2",
+   "7.5.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Cholera infection can cause the following events:\n\n1 cells lining the small intestine secrete chloride ions\n2 cholera bacteria produce a toxin\n3 chloride ions move into the small intestine\n4 water from the blood moves into the small intestine by osmosis\n5 water potential of fluid in the small intestine becomes lower.\n\nWhich sequence of events will cause diarrhoea?\n\nA 1 -> 3 -> 2 -> 4 -> 5\nB 2 -> 1 -> 3 -> 5 -> 4\nC 3 -> 1 -> 4 -> 5 -> 2\nD 2 -> 3 -> 1 -> 4 -> 5",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:47:19+00:00"
+ },
+ "q468": {
+  "status": "done",
+  "subpoints": [
+   "7.5.5",
+   "7.5.4",
+   "7.5.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows the structure of a villus. The arteriole, capillary, lacteal and venule are labelled with letters.\n\nWhich letter shows where nutrients are absorbed into the blood?\n\n[Diagram of a villus with labels: A = lacteal, B = blood capillary, C = venule, D = arteriole.]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:47:19+00:00"
+ },
+ "q469": {
+  "status": "done",
+  "subpoints": [
+   "7.5.5",
+   "7.5.4",
+   "7.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a villus in the small intestine. [Diagram of a villus with X pointing to the central lacteal.]\n\nWhat is absorbed at X?\n\nA fats\nB glucose\nC glycogen\nD starch",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:47:19+00:00"
+ },
+ "q470": {
+  "status": "done",
+  "subpoints": [
+   "7.5.1",
+   "7.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Blood glucose level is kept between 5-7 mmol per dm^3. The concentration of glucose in the intestine varies and is often less than that value.\n\nWhat would be required for the absorption of glucose into the blood when the concentration of glucose in the intestine is less than 5 mmol per dm^3?\n\n1 mitochondria\n2 oxygen\n3 membrane proteins\n\nA 1 only\nB 1 and 2 only\nC 2 and 3 only\nD 1, 2 and 3",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:47:19+00:00"
+ },
+ "q471": {
+  "status": "done",
+  "subpoints": [
+   "7.4.6",
+   "7.5.1",
+   "7.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows the apparatus used in an experiment to demonstrate two processes that take place in the body. [Diagram showing a test-tube with pure water containing sealed dialysis tubing filled with a mixture of saliva and starch solution.]\n\nAfter one hour, the water outside the dialysis tubing contained reducing sugars.\n\nWhich two processes are represented by this experiment?\n\nA absorption and digestion\nB absorption and egestion\nC digestion and egestion\nD digestion and ingestion",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:47:19+00:00"
+ },
+ "q472": {
+  "status": "done",
+  "subpoints": [
+   "7.5.2",
+   "7.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The cholera bacterium produces toxins that cause chloride ions to be secreted into the small intestine.\n\nHow does this affect the water potential of blood in the intestinal capillaries and the intestinal contents?\n\n[Table showing water potential of blood in capillaries vs contents of small intestine]\nA blood in capillaries: lowered, contents of small intestine: lowered\nB blood in capillaries: lowered, contents of small intestine: raised\nC blood in capillaries: raised, contents of small intestine: lowered\nD blood in capillaries: raised, contents of small intestine: raised",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:08+00:00"
+ },
+ "q473": {
+  "status": "done",
+  "subpoints": [
+   "7.5.2",
+   "7.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "One of the symptoms of the disease cholera is diarrhoea. This is due to water loss by osmosis caused by the cholera toxin.\n\nCholera toxins result in\n\nA secretion of chloride ions out of the small intestine lowering the water potential.\nB secretion of chloride ions out of the small intestine raising the water potential.\nC secretion of chloride ions into the small intestine lowering the water potential.\nD secretion of chloride ions into the small intestine raising the water potential.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:08+00:00"
+ },
+ "q474": {
+  "status": "done",
+  "subpoints": [
+   "7.2.1",
+   "7.5.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The cholera bacterium produces a toxin that results in water entering the alimentary canal and causing diarrhoea.\n\nThe diagram shows the human alimentary canal.\n\nInto which region are chloride ions secreted as a result of the toxin?\n\n[Diagram showing human alimentary canal with labeled parts: A (stomach), B (small intestine), C (colon), D (liver)]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:08+00:00"
+ },
+ "q475": {
+  "status": "done",
+  "subpoints": [
+   "7.5.2",
+   "7.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Cholera is a disease caused by a bacterium called Vibrio cholerae which produces a toxin in the infected person’s gut.\n\nWhat is the effect of this toxin?\n\nA It causes loss of water from the gut into the blood.\nB It causes loss of water from the gall bladder into the blood.\nC It causes water to enter the gut from the blood.\nD It causes water to enter the gall bladder from the blood.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:08+00:00"
+ },
+ "q476": {
+  "status": "done",
+  "subpoints": [
+   "7.5.2",
+   "7.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows part of the alimentary canal.\n\nWhere is most water absorbed?\n\n[Diagram showing human alimentary canal with labeled parts: A (liver), B (stomach), C (colon), D (small intestine)]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:08+00:00"
+ },
+ "q477": {
+  "status": "done",
+  "subpoints": [
+   "7.2.2",
+   "7.4.1",
+   "7.5.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which statement describes assimilation?\n\nA the breakdown of large, insoluble molecules into small soluble molecules\nB the movement of small soluble molecules through the wall of the intestine into the blood\nC the movement of small soluble molecules into the cells of the body, where they are used, becoming part of the cells\nD the taking of substances into the body through the mouth",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:08+00:00"
+ },
+ "q478": {
+  "status": "done",
+  "subpoints": [
+   "7.2.2",
+   "7.5.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which stage of nutrition takes place when food molecules become part of a body cell?\n\nA absorption\nB assimilation\nC digestion\nD ingestion",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:08+00:00"
+ },
+ "q479": {
+  "status": "done",
+  "subpoints": [
+   "8.1.2",
+   "8.2.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A non-woody plant stem is placed in water containing a red dye. It is left for one day and then a section of the stem is examined using a microscope.\n\nWhich tissue is stained red?\n\n[Diagram showing a cross-section of a stem with vascular bundles arranged in a ring, with labels: A (epidermis), B (phloem), C (cortex/pith), and D (xylem)]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:55+00:00"
+ },
+ "q480": {
+  "status": "done",
+  "subpoints": [
+   "8.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a cross-section of part of a plant.\n\n[Diagram showing a cross-section of a plant root with a central star-shaped xylem structure, and label H pointing to a region between the arms of the star (phloem)]\n\nWhich part of the plant is shown and what is the tissue labelled H?\n\n\tplant part\ttissue H\nA\troot\tphloem\nB\troot\txylem\nC\tstem\tphloem\nD\tstem\txylem",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:55+00:00"
+ },
+ "q481": {
+  "status": "done",
+  "subpoints": [
+   "8.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The image shows a cross-section of part of a leaf.\n\nWhich labelled structure is the xylem?\n\n[Micrograph showing a cross-section of a leaf, with labels: A (palisade mesophyll), B (xylem), C (lower epidermis), and D (spongy mesophyll)]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:55+00:00"
+ },
+ "q482": {
+  "status": "done",
+  "subpoints": [
+   "8.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which statement about a function of xylem tissue is correct?\n\nA It carries glucose from the roots to the leaves.\nB It helps to support stems and leaves.\nC It is the only transport tissue in the plant.\nD It carries water away from the leaves.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:55+00:00"
+ },
+ "q483": {
+  "status": "done",
+  "subpoints": [
+   "8.2.3",
+   "8.2.1",
+   "8.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows part of a cross-section of a root.\n\n[Diagram showing a cross-section of root cells starting from label 1 (root hair cell), moving through label 2 (root cortex cell), to label 3 (xylem vessel)]\n\nWhat are cells 1, 2 and 3?\n\n\t1\t2\t3\nA\troot cortex cell\troot hair cell\tmesophyll cell\nB\troot hair cell\troot cortex cell\txylem\nC\troot hair cell\troot cortex cell\tmesophyll cell\nD\troot cortex cell\troot hair cell\txylem",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:55+00:00"
+ },
+ "q484": {
+  "status": "done",
+  "subpoints": [
+   "8.2.4",
+   "8.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "When stems with white flowers are cut and placed in a blue stain the petals turn blue.\n\nWhich tissue in the stem does the stain travel through to reach the petals?\n\nA epidermis\nB mesophyll\nC phloem\nD xylem",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:55+00:00"
+ },
+ "q485": {
+  "status": "done",
+  "subpoints": [
+   "8.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "The graph shows the rate of uptake of magnesium ions by two similar plants, X and Y.\n\nThe roots of each plant were placed in a range of solutions. Each solution contained a different concentration of magnesium ions. All other conditions were kept constant.\n\n[Line graph of rate of uptake of ions against concentration of magnesium ions in external solution. Both plant X and plant Y increase and then plateau, with plant X plateauing at a higher rate than plant Y.]\n\nWhat is a possible explanation for the difference in the results for the two plants?\n\nA Plant Y has fewer protein molecules for magnesium ion transport in its cell membranes.\nB Plant Y has a higher rate of respiration.\nC Plant Y has more root hair cells.\nD The root hair cells in plant Y have a lower water potential.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:55+00:00"
+ },
+ "q486": {
+  "status": "done",
+  "subpoints": [
+   "8.1.2",
+   "8.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The photomicrograph shows a cross-section through a plant stem.\n\n[Photomicrograph of a stem section showing vascular bundles, with label X pointing to xylem vessels]\n\nWhat is the name and function of the tissue labelled X?\n\n\ttissue\tfunction\nA\tphloem\ttransports sugars\nB\tphloem\ttransports water and minerals\nC\txylem\ttransports sugars\nD\txylem\ttransports water and minerals",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:48:55+00:00"
+ },
+ "q487": {
+  "status": "done",
+  "subpoints": [
+   "8.1.1",
+   "8.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a cross-section through a plant stem. [Diagram showing a stem cross-section with vascular bundles in a ring. Tissue 1 points to the outer region of a bundle (phloem) and tissue 2 points to the inner region (xylem).]\n\nWhat are the functions of the two labelled tissues?\n\n| | tissue 1 | tissue 2 |\n|---|---|---|\n| A | transport only | support only |\n| B | transport only | transport and support |\n| C | transport and support | transport only |\n| D | support only | transport only |",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:50:31+00:00"
+ },
+ "q488": {
+  "status": "done",
+  "subpoints": [
+   "8.2.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A celery stalk was placed into a beaker of blue dye. When the dye reached the leaves, the stalk was taken out and a section was cut, as shown in the diagram. [Diagram showing celery stalk placed in a beaker of blue dye, then sliced horizontally.]\n\nWhich diagram shows the appearance of the cut end of the stalk?\n\nA [Diagram of cross-section with no dye spots]\nB [Diagram of cross-section with dye spots in the vascular bundles]\nC [Diagram of cross-section with dye around the outer edge]\nD [Diagram of cross-section completely stained with dye]",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:50:31+00:00"
+ },
+ "q489": {
+  "status": "done",
+  "subpoints": [
+   "8.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows the pathway of water from the soil through a plant.\n\nsoil -> X -> Y -> Z -> mesophyll cells\n\nWhich cells are represented by X, Y and Z?\n\n| | X | Y | Z |\n|---|---|---|---|\n| A | root hair cells | root cortex cells | xylem |\n| B | root hair cells | xylem | root cortex cells |\n| C | xylem | root cortex cells | root hair cells |\n| D | xylem | root hair cells | root cortex cells |",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:50:31+00:00"
+ },
+ "q490": {
+  "status": "done",
+  "subpoints": [
+   "8.1.1",
+   "8.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The photomicrograph shows a cross-section through a buttercup root. [Photomicrograph showing a root cross-section with Z pointing to a xylem vessel in the central vascular tissue.]\n\nWhat is the function of the tissue labelled Z?\n\nA site of photosynthesis\nB site of respiration\nC transport of sugars\nD transport of water",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:50:31+00:00"
+ },
+ "q491": {
+  "status": "done",
+  "subpoints": [
+   "8.1.2",
+   "8.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a section through the stem of a dicotyledonous plant. [Diagram of stem cross-section with labelled parts: A (outer layer), B (outer region of vascular bundle), C (inner region of vascular bundle), D (ground tissue).]\n\nWhich part transports water and mineral ions?\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:50:31+00:00"
+ },
+ "q492": {
+  "status": "done",
+  "subpoints": [
+   "8.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagrams show cross-sections through a root and a stem. [Diagram of root showing V pointing to phloem and W pointing to xylem star; diagram of stem showing Y pointing to phloem and Z pointing to xylem.]\n\nWhich labels are correct?\n\n| | V | W | Y | Z |\n|---|---|---|---|---|\n| A | phloem | xylem | xylem | phloem |\n| B | phloem | xylem | phloem | xylem |\n| C | xylem | phloem | xylem | phloem |\n| D | xylem | phloem | phloem | xylem |",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:50:31+00:00"
+ },
+ "q493": {
+  "status": "done",
+  "subpoints": [
+   "8.1.1",
+   "8.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a cross-section of a plant stem. [Diagram showing stem cross-section with label V pointing to xylem on the inner side of a vascular bundle.]\n\nWhat is the function of the tissue labelled V?\n\nA transporting dissolved nutrients and mineral ions\nB transporting dissolved nutrients only\nC transporting water and mineral ions\nD transporting water only",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:50:31+00:00"
+ },
+ "q494": {
+  "status": "done",
+  "subpoints": [
+   "8.4.1",
+   "8.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a leaf attached to the stem of a plant. [Diagram of a leaf illuminated by sunlight, with arrows X showing movement up and down the stem from the junction of the leaf petiole.]\n\nWhat do the arrows at X represent?\n\nA movement of amino acids in phloem\nB movement of carbon dioxide in phloem\nC movement of mineral ions in xylem\nD movement of sucrose in xylem",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T21:50:31+00:00"
  }
 }
