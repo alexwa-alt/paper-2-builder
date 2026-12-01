@@ -4511,5 +4511,994 @@
   "type": "graph_or_diagram",
   "model": "gemini-3.5-flash-lite",
   "updated": "2026-11-30T02:28:02+00:00"
+ },
+ "q342": {
+  "status": "done",
+  "subpoints": [
+   "6.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a plant cell.\n[Diagram of a plant cell with labels: A - cell wall, B - cell membrane, C - nucleus, D - chloroplast]\nIn which part of the cell does photosynthesis occur?",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:40:30+00:00"
+ },
+ "q343": {
+  "status": "done",
+  "subpoints": [
+   "6.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Why do plants need nitrate ions?\n\nA to make amino acids\nB to make fats\nC to make glucose\nD to make starch",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:40:30+00:00"
+ },
+ "q344": {
+  "status": "done",
+  "subpoints": [
+   "6.1.11",
+   "6.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows how the rate of photosynthesis of a plant changes with light intensity, at three different carbon dioxide concentrations. In each case the temperature is 15 °C.\n\n[Graph of rate of photosynthesis against light intensity showing three curves for 0.10%, 0.04%, and 0.02% carbon dioxide. Point X is on the plateau of the 0.04% carbon dioxide curve.]\n\nWhat is the limiting factor for the rate of photosynthesis at point X on the graph?\n\nA carbon dioxide concentration\nB light intensity\nC surface area of the plant\nD temperature",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:40:30+00:00"
+ },
+ "q345": {
+  "status": "done",
+  "subpoints": [
+   "6.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows how the percentage of protein found in potatoes was affected by the concentration of nitrate fertiliser added to the crop when it was growing.\n\n[Graph of percentage of protein in potatoes against concentration of nitrate fertiliser added, showing an upward curving line]\n\nThese results suggest that greater concentrations of nitrate fertiliser allow the potatoes to make more\n\nA amino acids.\nB cellulose.\nC lipid.\nD starch.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:40:30+00:00"
+ },
+ "q346": {
+  "status": "done",
+  "subpoints": [
+   "6.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Two sealed test-tubes containing aquatic plants and hydrogencarbonate indicator were set up.\n\n[Diagram showing a sealed test-tube with a stopper containing hydrogencarbonate indicator and an aquatic plant]\n\nThe indicator in the sealed test-tubes shows the concentration of dissolved carbon dioxide present.\n\n| concentration of carbon dioxide | colour of indicator |\n| --- | --- |\n| low | red |\n| medium | orange |\n| high | yellow |\n\nOne of the sealed test-tubes was kept in the light for 24 hours and one of the sealed test-tubes was kept in the dark for 24 hours.\n\nThe results are shown in the table.\n\n| test-tube kept in | start colour | end colour |\n| --- | --- | --- |\n| light | orange | red |\n| dark | orange | yellow |\n\nWhat is the correct explanation of what has taken place?\n\nA Photosynthesis and respiration both occur in the light, but the rate of photosynthesis is higher.\nB Photosynthesis occurs in the light, but respiration does not.\nC Respiration can only occur when photosynthesis is not taking place.\nD The amount of carbon dioxide used and produced in the light is equal.",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:40:30+00:00"
+ },
+ "q347": {
+  "status": "done",
+  "subpoints": [
+   "6.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows an experiment investigating the effect of light intensity on an aquatic plant.\n\n[Diagram showing test-tube P at 20 cm from a light source and test-tube Q at 10 cm from a light source, both containing an aquatic plant in liquid]\n\nPhotosynthesis occurred in both test-tube P and test-tube Q. Both test-tubes were kept at the same temperature. The number of bubbles produced in test-tube P was 12 bubbles per minute.\n\nWhat is the most likely number of bubbles produced in one minute in test-tube Q?\n\nA 0\nB 3\nC 12\nD 48",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:40:30+00:00"
+ },
+ "q348": {
+  "status": "done",
+  "subpoints": [
+   "6.1.1",
+   "6.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which substance is used up in photosynthesis?\n\nA chlorophyll\nB light\nC oxygen\nD water",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:40:30+00:00"
+ },
+ "q349": {
+  "status": "done",
+  "subpoints": [
+   "6.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The equation for photosynthesis is shown.\n\n......1...... + ......2...... → glucose + ......3......\n\nWhich words correctly complete gaps 1, 2 and 3?\n\n| | 1 | 2 | 3 |\n| --- | --- | --- | --- |\n| A | carbon dioxide | light | oxygen |\n| B | carbon dioxide | water | oxygen |\n| C | oxygen | light | carbon dioxide |\n| D | oxygen | water | carbon dioxide |",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:40:30+00:00"
+ },
+ "q350": {
+  "status": "done",
+  "subpoints": [
+   "6.1.9",
+   "6.1.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "An experiment is set up as shown.\n\n[Diagram showing test-tube X containing a small plant on a gauze platform above green indicator, and test-tube Y containing a gauze platform above green indicator with no plant. Both test-tubes are sealed with stoppers.]\n\ntest-tube X      test-tube Y\n\nThe green indicator turns yellow when the concentration of carbon dioxide increases. The green indicator turns blue when the concentration of carbon dioxide decreases.\n\nAfter several hours, the indicator in test-tube X turned blue. The indicator in test-tube Y remained green.\n\nWhich process caused the colour change?\n\nA germination\nB photosynthesis\nC respiration\nD transpiration",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:02+00:00"
+ },
+ "q351": {
+  "status": "done",
+  "subpoints": [
+   "6.1.7",
+   "6.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "An experiment was carried out using the apparatus shown.\n\nThe carbon dioxide content of the water in each test-tube was measured at the start and again three hours later.\n\nIn which test-tube would there be a decrease in carbon dioxide content?\n\n[Diagram showing four test-tubes:\nA: contains water, a water plant, and a water snail, covered with black polythene to keep out light.\nB: contains water and a water plant, covered with black polythene to keep out light.\nC: contains water and a water plant, exposed to light.\nD: contains water and a water snail, exposed to light.]",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:02+00:00"
+ },
+ "q352": {
+  "status": "retry",
+  "attempts": 1,
+  "error": "missing or invalid tags in response",
+  "updated": "2026-12-01T02:41:02+00:00"
+ },
+ "q353": {
+  "status": "done",
+  "subpoints": [
+   "6.1.7",
+   "6.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Four test-tubes are set up as shown.\n\nWhich test-tube contains the most carbon dioxide after one hour?\n\n[Diagram showing four test-tubes containing water:\nA: contains a water snail and an aquatic plant, wrapped in black polythene to keep out light.\nB: contains an aquatic plant, wrapped in black polythene to keep out light.\nC: contains an aquatic plant, exposed to light.\nD: contains a water snail, exposed to light.]",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:02+00:00"
+ },
+ "q354": {
+  "status": "done",
+  "subpoints": [
+   "6.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "In plants, which ions are used to make amino acids?\n\nA magnesium\nB nitrates\nC phosphates\nD potassium",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:02+00:00"
+ },
+ "q355": {
+  "status": "done",
+  "subpoints": [
+   "6.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which mineral ion is absorbed by plant roots and used in the production of all amino acids?\n\nA carbonate\nB hydroxide\nC magnesium\nD nitrate",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:02+00:00"
+ },
+ "q356": {
+  "status": "done",
+  "subpoints": [
+   "6.1.10",
+   "6.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which is the equation for photosynthesis?\n\nA C6H12O6 -> 2C2H5OH + 2CO2\nB C6H12O6 + 6O2 -> 6CO2 + H2O\nC 2C2H5OH + 2CO2 -> C6H12O6\nD 6CO2 + 6H2O -> C6H12O6 + 6O2",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:02+00:00"
+ },
+ "q357": {
+  "status": "done",
+  "subpoints": [
+   "6.1.1",
+   "6.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the concentration of oxygen in the air spaces of a green leaf of a plant during a 12-hour period.\n\n[Graph showing concentration of oxygen in air spaces on the y-axis plotted against time on the x-axis. The curve steadily decreases over time. A segment of the curve is labeled X.]\n\nWhich statement about carbon dioxide in the air spaces during time X is correct?\n\nA Carbon dioxide is being produced because the rate of photosynthesis is greater than the rate of respiration.\nB Carbon dioxide is being produced because the rate of respiration is greater than the rate of photosynthesis.\nC Carbon dioxide is being used because the rate of photosynthesis is greater than the rate of respiration.\nD Carbon dioxide is being used because the rate of respiration is greater than the rate of photosynthesis.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:02+00:00"
+ },
+ "q358": {
+  "status": "done",
+  "subpoints": [
+   "6.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Two pieces of an aquatic plant were placed into two different test-tubes, P and Q.\n\nEach test-tube contained hydrogencarbonate indicator and was sealed and kept at 20 °C.\n\nTest-tube P was kept in the light and test-tube Q was kept in the dark.\n\nThe table shows the effect of carbon dioxide on the colour of the hydrogencarbonate indicator.\n\n[Table:\nless carbon dioxide | more carbon dioxide\ndark red | orange]\n\nWhat would the colour of the indicator be after 12 hours?\n\n  P | Q\nA dark red | orange\nB dark red | dark red\nC orange | dark red\nD orange | orange",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:33+00:00"
+ },
+ "q359": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows part of a cross-section of a leaf.\n\n[Diagram of leaf cross-section with label R pointing to the cuticle layer, S pointing to the palisade mesophyll layer, and T pointing to the spongy mesophyll layer.]\n\nWhich row shows the correct labels?\n\n  R | S | T\nA cuticle | palisade mesophyll | spongy mesophyll\nB cuticle | spongy mesophyll | palisade mesophyll\nC epidermis | palisade mesophyll | spongy mesophyll\nD epidermis | spongy mesophyll | palisade mesophyll",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:33+00:00"
+ },
+ "q360": {
+  "status": "done",
+  "subpoints": [
+   "6.1.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A plant with variegated leaves was placed in a dark cupboard for 48 hours so that all the starch was removed from the leaves. The variegated leaves have green parts and white parts.\n\nBlack paper was then fixed on one leaf and the plant was exposed to the light.\n\nAfter 24 hours, which region of the leaf contained starch?\n\n[Diagram of a variegated leaf with a strip of black paper attached to both sides across the middle. Option A points to white region under black paper, B points to green region under black paper, C points to green region exposed to light, D points to white region exposed to light.]\n\nA A\nB B\nC C\nD D",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:33+00:00"
+ },
+ "q361": {
+  "status": "done",
+  "subpoints": [
+   "6.2.3",
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a cross-section through a leaf.\n\nWhich arrow shows the direction of diffusion of carbon dioxide on a sunny day?\n\n[Diagram of a leaf cross-section showing arrows: A pointing out through upper epidermis, B pointing into palisade cell from vein, C pointing out through stoma, D pointing in through stoma.]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:33+00:00"
+ },
+ "q362": {
+  "status": "done",
+  "subpoints": [
+   "6.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "How do the air spaces in the spongy mesophyll of a leaf help to adapt it for photosynthesis?\n\nA They act as a store of oxygen.\nB They allow carbon dioxide gas to diffuse through the leaf more rapidly.\nC They increase the surface area for absorption of light energy.\nD They let rainwater enter the leaf tissues.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:33+00:00"
+ },
+ "q363": {
+  "status": "done",
+  "subpoints": [
+   "6.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The list shows features of a plant leaf.\n\n1 air spaces between spongy mesophyll cells\n2 chloroplasts in mesophyll cells\n3 contains a natural insecticide\n4 xylem vessels close to mesophyll cells\n\nWhich features are adaptations for photosynthesis?\n\nA 1, 2 and 3\nB 1, 2 and 4\nC 1, 3 and 4\nD 2, 3 and 4",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:33+00:00"
+ },
+ "q365": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2",
+   "6.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which layer in the leaf contains interconnecting air spaces?\n\n[Diagram of leaf cross-section with bracket A indicating upper epidermis, B indicating palisade mesophyll, C indicating spongy mesophyll, and D indicating lower epidermis.]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:33+00:00"
+ },
+ "q370": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows the surface view of part of the epidermis of a leaf.\n\n[Diagram of epidermal cells showing 3 stomata, each formed by a pair of guard cells.]\n\nHow many guard cells are present?\n\nA 0\nB 3\nC 6\nD 12",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:41:33+00:00"
+ },
+ "q371": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2",
+   "6.2.3",
+   "6.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows part of a leaf cross-section. [Diagram of leaf cross-section with numbered labels: 1 = upper epidermal cell, 2 = palisade mesophyll cell, 3 = xylem/phloem cell in vascular bundle, 4 = guard cell, 5 = spongy mesophyll cell]\n\nWhich cells can carry out photosynthesis?\n\nA 1, 2 and 3\nB 2, 3 and 4\nC 2, 4 and 5\nD 1, 3 and 5",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:03+00:00"
+ },
+ "q372": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2",
+   "6.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a type of plant cell. [Diagram showing a plant cell containing cytoplasm, vacuole, nucleus, and chloroplasts]\n\nIn which tissue is this cell found?\n\nA leaf epidermis\nB palisade mesophyll\nC root epidermis\nD xylem",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:03+00:00"
+ },
+ "q373": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a section through a leaf. [Diagram showing cross-section of a leaf, with bracket X indicating the spongy mesophyll layer and line Y pointing to the upper epidermis]\n\nWhich row correctly identifies tissues X and Y?\n\nA X: palisade mesophyll, Y: cuticle\nB X: palisade mesophyll, Y: upper epidermis\nC X: spongy mesophyll, Y: cuticle\nD X: spongy mesophyll, Y: upper epidermis",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:03+00:00"
+ },
+ "q374": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows part of a leaf. [Diagram of a leaf cross-section with bracket X pointing to the spongy mesophyll layer]\n\nWhat is layer X?\n\nA lower epidermis\nB palisade mesophyll\nC spongy mesophyll\nD vascular bundle",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:03+00:00"
+ },
+ "q375": {
+  "status": "done",
+  "subpoints": [
+   "6.1.7",
+   "6.1.2",
+   "6.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows an experiment to investigate photosynthesis. [Diagram showing an aquatic plant submerged under water beneath an inverted funnel and test tube, exposed to light from the side. Gas bubbles collect at the top of the test tube by the end of the experiment.]\n\nWhat is the most abundant gas present at the top of the tube at the end of the experiment?\n\nA carbon dioxide\nB methane\nC sulfur dioxide\nD oxygen",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:03+00:00"
+ },
+ "q376": {
+  "status": "done",
+  "subpoints": [
+   "6.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "What will happen to a green plant grown in soil that is deficient in nitrate ions?\n\nA It will have large leaves and good root growth.\nB It will have purple leaves and poor root growth.\nC It will have small leaves and a thin stem.\nD It will have white leaves and a thick stem.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:03+00:00"
+ },
+ "q377": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a cross-section of a leaf as seen under a microscope.\n\nWhich structure is a palisade mesophyll cell?\n\n[Diagram of leaf cross-section with labels A, B, C, D: A points to cuticle/upper epidermis, B points to palisade mesophyll cell, C points to vascular bundle, D points to lower epidermis]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:03+00:00"
+ },
+ "q378": {
+  "status": "done",
+  "subpoints": [
+   "6.1.6",
+   "6.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Some gardeners use Epsom salts (magnesium sulfate) as a fertiliser for their plants. Epsom salts release magnesium ions into the soil.\n\nHow would this benefit the plants?\n\nA prevents pests from eating the leaves\nB prevents the leaves from going yellow\nC prevents water loss from the leaves\nD prevents the growth of weeds",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:03+00:00"
+ },
+ "q379": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagrams show the structure of four different cells from a plant.\n[Four plant cells labeled A, B, C, and D: A contains chloroplasts; B is a root hair cell; C is a palisade mesophyll cell; D is an epidermal cell without chloroplasts.]\nWhich cell is from the upper epidermis of a leaf?\nA cell A\nB cell B\nC cell C\nD cell D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:30+00:00"
+ },
+ "q380": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a leaf as seen in cross-section under the microscope.\n[Cross-section diagram showing layer 1 at the top surface, layer 2 composed of vertically elongated cells, and layer 3 composed of loosely arranged cells with air spaces.]\nWhat are tissues 1, 2 and 3?\nA 1: epidermis, 2: palisade mesophyll, 3: spongy mesophyll\nB 1: epidermis, 2: spongy mesophyll, 3: palisade mesophyll\nC 1: palisade mesophyll, 2: epidermis, 3: spongy mesophyll\nD 1: spongy mesophyll, 2: palisade mesophyll, 3: epidermis",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:30+00:00"
+ },
+ "q381": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2",
+   "6.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a cross-section of part of a leaf.\n[Leaf cross-section showing upper epidermis, lower epidermis, midrib, and layer X located directly beneath upper epidermis.]\nWhich type of cell is found in layer X?\nA [palisade mesophyll cell with chloroplasts line around cell wall]\nB [xylem vessel element / round cell]\nC [epidermal cell]\nD [short cell with chloroplasts]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:30+00:00"
+ },
+ "q382": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a section through a leaf.\n[Diagram of leaf section pointing to P (waxy layer at top), Q (xylem inside vascular bundle), R (chloroplast in spongy mesophyll), and S (stoma on lower surface).]\nWhat are structures P, Q, R and S?\nA P: chloroplast, Q: phloem, R: palisade tissue, S: xylem\nB P: cuticle, Q: xylem, R: chloroplast, S: stoma\nC P: phloem, Q: palisade tissue, R: cuticle, S: stoma\nD P: xylem, Q: chloroplast, R: phloem, S: cuticle",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:30+00:00"
+ },
+ "q384": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows the structure of cells from the leaf of a plant.\n[Diagram showing a row of three transparent, flat, rectangular cells lacking chloroplasts and containing a nucleus.]\nWhat type of cells are they?\nA epidermal cells\nB guard cells\nC palisade cells\nD spongy cells",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:30+00:00"
+ },
+ "q385": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which region in the leaf of a green plant contains phloem?\nA palisade mesophyll\nB spongy mesophyll\nC upper epidermis\nD vascular bundle",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:30+00:00"
+ },
+ "q386": {
+  "status": "retry",
+  "attempts": 1,
+  "error": "missing or invalid tags in response",
+  "updated": "2026-12-01T02:42:30+00:00"
+ },
+ "q387": {
+  "status": "done",
+  "subpoints": [
+   "6.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The nutrient ions present in four different soils are shown.\n[Table listing presence or absence of nitrate ions and magnesium ions in options A to D.]\nWhich soil would be best for growing healthy, green plants?\nA nitrate ions: absent, magnesium ions: absent\nB nitrate ions: absent, magnesium ions: present\nC nitrate ions: present, magnesium ions: absent\nD nitrate ions: present, magnesium ions: present",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:42:30+00:00"
+ },
+ "q388": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagrams show the structure of four different cells from the leaf of a dicotyledonous plant.\n\nWhich cell is a guard cell?\n\n[Diagrams of four plant cells: A is a guard cell with chloroplasts and curved shape; B is an epidermal cell; C is a palisade mesophyll cell; D is a spongy mesophyll cell]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:43:10+00:00"
+ },
+ "q389": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagrams show a leaf and its internal structure.\n\n[Diagram 1 shows an entire leaf, 2 indicates a palisade mesophyll cell, 3 indicates the spongy mesophyll layer]\n\nWhat are the levels of organisation of the labelled structures?\n\n| | 1 | 2 | 3 |\n| --- | --- | --- | --- |\n| A | cell | tissue | organ system |\n| B | organ | cell | tissue |\n| C | organ system | tissue | cell |\n| D | tissue | cell | organ |",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:43:10+00:00"
+ },
+ "q390": {
+  "status": "done",
+  "subpoints": [
+   "6.2.3",
+   "6.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a vertical section through a leaf.\n\n[Diagram showing leaf section with upper epidermis containing stomata and sub-stomatal air chamber, spongy mesophyll cell, and lower epidermis]\n\nWhich diagram shows the plant that the leaf was taken from?\n\nA [cactus in desert environment]\nB [land plant with small divided leaves]\nC [plant with tall thin leaves]\nD [floating aquatic plant in water]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:43:10+00:00"
+ },
+ "q391": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The haemoglobin concentration in the blood of a person is 80 g/dm^3. The accepted normal concentration is 120 g/dm^3 or above.\n\nWhich substance may be lacking in their diet?\n\nA calcium\nB fats\nC fibre\nD iron",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:43:54+00:00"
+ },
+ "q392": {
+  "status": "done",
+  "subpoints": [
+   "7.1.3",
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The lack of which component of a balanced diet will lead to the development of scurvy?\n\nA calcium\nB iron\nC vitamin C\nD vitamin D",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:43:54+00:00"
+ },
+ "q393": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "In humans, which two components of the diet can be broken down to release energy?\n\nA carbohydrate and fat\nB carbohydrate and mineral ions\nC protein and water\nD vitamins and protein",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:43:54+00:00"
+ },
+ "q394": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which condition can be caused by a lack of fibre in the diet?\n\nA constipation\nB obesity\nC scurvy\nD starvation",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:43:54+00:00"
+ },
+ "q395": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the dietary importance of fibre in humans?\n\nA for growth and repair of cells\nB to help food move through the alimentary canal\nC to maintain strong bones and teeth\nD to provide energy",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:43:54+00:00"
+ },
+ "q396": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The table shows some different components in a balanced diet.\n\nWhich row correctly matches the components to the reasons why they are needed?\n\n[Table listing requirements for vitamin D, water, and fats across rows A to D]\n\nA vitamin D: insulation | water: bone growth | fats: to make haemoglobin\nB vitamin D: bone growth | water: transport | fats: insulation\nC vitamin D: transport | water: to make haemoglobin | fats: bone growth\nD vitamin D: to make haemoglobin | water: insulation | fats: transport",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:43:54+00:00"
+ },
+ "q397": {
+  "status": "done",
+  "subpoints": [
+   "7.1.3",
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which nutrient is required to prevent scurvy?\n\nA calcium\nB iron\nC vitamin C\nD vitamin D",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:43:54+00:00"
+ },
+ "q398": {
+  "status": "done",
+  "subpoints": [
+   "7.1.3",
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The table shows the recommended daily amounts (RDA) of some nutrients for a person with special dietary requirements, and their actual intake of those nutrients.\n\n[Table comparing RDA vs actual intake: carbohydrate (260 vs 265 g), protein (44 vs 41 g), fat (33 vs 32 g), vitamin C (60 vs 5 mg), vitamin D (10 vs 11 µg), fibre (26 vs 27 g), iron (15 vs 15 mg), calcium (700 vs 710 mg)]\n\nWhat would the person be at risk of developing if they continued with the same daily intake of these nutrients?\n\nA constipation\nB coronary heart disease\nC obesity\nD scurvy",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:43:54+00:00"
+ },
+ "q399": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which food is the best source of vitamin C?\n\nA bread\nB meat\nC milk\nD oranges",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:44:34+00:00"
+ },
+ "q400": {
+  "status": "done",
+  "subpoints": [
+   "7.1.1",
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The list shows some human health problems.\n\n1 chronic obstructive pulmonary disease\n2 constipation\n3 coronary heart disease\n4 obesity\n\nWhich problems can be caused by malnutrition?\n\nA 1, 2 and 3\nB 1 and 3 only\nC 2, 3 and 4\nD 2 and 4 only",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:44:34+00:00"
+ },
+ "q401": {
+  "status": "done",
+  "subpoints": [
+   "7.1.3",
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The table shows the percentage of the daily recommended intake of nutrients in a serving of four foods.\n\nWhich food would be the best choice to prevent scurvy?\n\n[Table showing percentage of daily recommended intake of nutrients in a serving of food for calcium, iron, vitamin C, and vitamin D for foods A, B, C, and D:\nA: calcium 71%, iron 1%, vitamin C 0%, vitamin D 6%\nB: calcium 24%, iron 11%, vitamin C 2%, vitamin D 73%\nC: calcium 3%, iron 3%, vitamin C 72%, vitamin D 0%\nD: calcium 1%, iron 72%, vitamin C 1%, vitamin D 0%]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:44:34+00:00"
+ },
+ "q402": {
+  "status": "done",
+  "subpoints": [
+   "7.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The chart is used to find a person's recommended mass.\n\n[Graph of height/m against mass/kg showing categories: low mass, ideal mass, slightly obese, and moderately obese]\n\nFor the data provided about body mass and height, which person would benefit most from the introduction of a calorie-controlled diet and regular exercise?\n\n[Table showing body mass / kg and height / m:\nA: 40 kg, 1.55 m\nB: 50 kg, 1.75 m\nC: 70 kg, 1.80 m\nD: 90 kg, 1.75 m]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:44:34+00:00"
+ },
+ "q403": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The food label is from a packet of cereal.\n\nThe label can help someone who is concerned about their diet.\n\n[Nutrition table for typical values per 100 g: Energy 985 kJ / 235 kcal, Fat 1.5 g (saturates 0.3 g), Carbohydrate 45.5 g (sugars 3.8 g), Fibre 2.8 g, Protein 7.7 g, Salt 0.5 g]\n\nA person eats 45 g of cereal.\n\nOne of the food types listed in the label can help prevent constipation.\n\nHow many grams of this food type does the person eat?\n\nA 1.3 g\nB 2.8 g\nC 3.5 g\nD 7.7 g",
+  "type": "calculation",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:44:34+00:00"
+ },
+ "q404": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The pie charts show the composition of 100 g of four different foods.\n\nWhich food provides the most energy?\n\n[Four pie charts A, B, C, D showing proportions of carbohydrate, fats and oils, protein, and water]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:44:34+00:00"
+ },
+ "q405": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which molecule contains magnesium?\n\nA chlorophyll\nB fat\nC glucose\nD starch",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:44:34+00:00"
+ },
+ "q406": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the best source of vitamin C in a balanced diet?\n\nA fish\nB fruit\nC meat\nD rice",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:44:34+00:00"
+ },
+ "q407": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A young, active woman requires more of which constituent in her diet than a young, active man?\n\nA fat\nB iron\nC protein\nD vitamin C",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:10+00:00"
+ },
+ "q408": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2",
+   "7.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which condition could be caused by a lack of iron?\n\nA anaemia\nB cholera\nC scurvy\nD diabetes",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:10+00:00"
+ },
+ "q409": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A lack of which dietary component can result in constipation?\n\nA fat\nB fibre (roughage)\nC carbohydrate\nD protein",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:10+00:00"
+ },
+ "q410": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A woman requires more calcium in her diet when she is pregnant.\n\nWhich statement explains why?\n\nA bone growth in the fetus\nB muscle growth in the fetus\nC production of haemoglobin in the fetus\nD to provide energy for the fetus",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:10+00:00"
+ },
+ "q411": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the result of a diet lacking iron?\n\nA bleeding gums\nB poor wound healing\nC reduced number of red blood cells\nD weak bones and teeth",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:10+00:00"
+ },
+ "q412": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which nutrient is deficient in the diet of a child with kwashiorkor?\n\nA calcium\nB iron\nC protein\nD vitamin D",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:10+00:00"
+ },
+ "q413": {
+  "status": "done",
+  "subpoints": [
+   "7.1.3",
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The following symptoms can be caused by a dietary deficiency:\n\n• bone pain\n• dental problems\n• fragile bones\n• skeletal deformities\n\nA lack of which nutrient is most likely to cause these symptoms?\n\nA iron\nB protein\nC vitamin C\nD vitamin D",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:10+00:00"
+ },
+ "q414": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2",
+   "7.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which disease is caused by a deficiency of iron in the diet?\n\nA anaemia\nB kwashiorkor\nC marasmus\nD rickets",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:10+00:00"
+ },
+ "q415": {
+  "status": "done",
+  "subpoints": [
+   "7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What must be increased in the diet of a person suffering from constipation?\n\nA fats\nB fibre\nC iron\nD protein",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:38+00:00"
+ },
+ "q416": {
+  "status": "done",
+  "subpoints": [
+   "7.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which structure is the duodenum?\n\n[Diagram of the human digestive system with labels A, B, C, and D pointing to stomach, colon, duodenum, and oesophagus respectively.]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:38+00:00"
+ },
+ "q417": {
+  "status": "done",
+  "subpoints": [
+   "7.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which is a part of the small intestine?\n\nA colon\nB ileum\nC oesophagus\nD rectum",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:38+00:00"
+ },
+ "q418": {
+  "status": "done",
+  "subpoints": [
+   "7.2.2",
+   "7.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "In which part of the alimentary canal does ingestion take place?\n\nA anus\nB liver\nC mouth\nD stomach",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:38+00:00"
+ },
+ "q419": {
+  "status": "done",
+  "subpoints": [
+   "7.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which process involves the removal of material from the rectum?\n\nA egestion\nB ingestion\nC chemical digestion\nD mechanical digestion",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:38+00:00"
+ },
+ "q420": {
+  "status": "done",
+  "subpoints": [
+   "7.2.2",
+   "7.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Where does egestion take place?\n\n[Diagram of the human digestive system with labels A, B, C, and D pointing to duodenum, mouth, pancreas, and anus respectively.]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:38+00:00"
+ },
+ "q421": {
+  "status": "done",
+  "subpoints": [
+   "7.4.1",
+   "7.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a large food molecule changing into smaller molecules.\n\n[Diagram showing a chain of connected shapes converting into separate individual shapes via 'process X']\n\nWhat is process X?\n\nA absorption\nB chewing\nC digestion\nD secretion",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:38+00:00"
+ },
+ "q422": {
+  "status": "done",
+  "subpoints": [
+   "7.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which stage of nutrition takes place when food molecules become part of a body cell?\n\nA absorption\nB assimilation\nC digestion\nD ingestion",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-01T02:45:38+00:00"
  }
 }
