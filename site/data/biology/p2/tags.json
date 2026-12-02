@@ -4647,10 +4647,10 @@
   "updated": "2026-12-01T02:41:02+00:00"
  },
  "q352": {
-  "status": "retry",
-  "attempts": 2,
+  "status": "failed",
+  "attempts": 3,
   "error": "missing or invalid tags in response",
-  "updated": "2026-12-01T21:39:31+00:00"
+  "updated": "2026-12-02T17:38:45+00:00"
  },
  "q353": {
   "status": "done",
@@ -6495,5 +6495,936 @@
   "type": "graph_or_diagram",
   "model": "gemini-3.6-flash",
   "updated": "2026-12-01T21:50:31+00:00"
+ },
+ "q495": {
+  "status": "done",
+  "subpoints": [
+   "8.2.1",
+   "8.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The arrows show the movement of substances from the soil into a root hair cell. [Diagram showing a root hair cell surrounded by soil particles, with arrows pointing into the cell.]\n\nWhich substances move from the soil into the root hair cell?\n\nA carbon dioxide and oxygen\nB glucose and water\nC mineral ions and glucose\nD water and mineral ions",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:40:16+00:00"
+ },
+ "q496": {
+  "status": "done",
+  "subpoints": [
+   "8.2.3",
+   "8.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a cross-section of a root.\n\nThree regions of the root are numbered. [Diagram showing cross-section of a root with 1 pointing to a root hair, 2 pointing to the cortex, and 3 pointing to inner phloem.]\n\nWhich regions contain cells through which water must pass to reach the xylem?\n\nA 1, 2 and 3\nB 1 and 2 only\nC 2 and 3 only\nD 2 only",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:40:16+00:00"
+ },
+ "q497": {
+  "status": "done",
+  "subpoints": [
+   "8.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a bean seedling soon after it has germinated. [Diagram of a germinated seedling with label A at shoot tip, B at cotyledon, C at root hair zone, D at root tip.]\n\nWhere is most water absorbed?\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:40:16+00:00"
+ },
+ "q498": {
+  "status": "done",
+  "subpoints": [
+   "8.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which sequence describes the pathway taken by water as it moves through a plant?\n\nA root hair cell → xylem → root cortex cell → mesophyll\nB mesophyll → xylem → root cortex cell → root hair cell\nC root cortex cell → root hair cell → xylem → mesophyll\nD root hair cell → root cortex cell → xylem → mesophyll",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:40:16+00:00"
+ },
+ "q499": {
+  "status": "done",
+  "subpoints": [
+   "8.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagrams show sections of a leaf and a root. [Diagrams showing leaf cross-section with 1 as palisade mesophyll and 2 as xylem in vascular bundle; root cross-section with 3 as phloem and 4 as xylem.]\n\nWhich two labelled structures identify xylem?\n\nA 1 and 4\nB 2 and 3\nC 1 and 3\nD 2 and 4",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:40:16+00:00"
+ },
+ "q500": {
+  "status": "done",
+  "subpoints": [
+   "8.2.2",
+   "8.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "How is the structure of root hair cells related to their function?\n\nA They have chloroplasts for photosynthesis.\nB Their cell wall is partially permeable to absorb water by osmosis.\nC They have a large surface area to increase the rate of mineral ion uptake.\nD Both the cell wall and cell membrane control the active uptake of mineral ions.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:40:16+00:00"
+ },
+ "q501": {
+  "status": "done",
+  "subpoints": [
+   "8.2.2",
+   "8.3.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which change increases the rate of water uptake by the roots of a plant?\n\nA decrease in evaporation of water from mesophyll cells\nB decrease in length of root hairs\nC decrease in water potential of root hair cells\nD decrease in water potential of soil water",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:40:16+00:00"
+ },
+ "q502": {
+  "status": "done",
+  "subpoints": [
+   "8.2.2",
+   "8.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Samphire is a plant that grows in coastal areas. It has adaptations that enable it to live in areas with high salt concentration in the soil and strong winds.\n\nWhich adaptations would samphire possess to minimise water loss from root cells by osmosis and leaves by evaporation?\n\n[Table with columns 'salt concentration in root cells' and 'leaf surface area']\nA high, high\nB high, low\nC low, high\nD low, low",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:40:16+00:00"
+ },
+ "q503": {
+  "status": "done",
+  "subpoints": [
+   "8.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "In which order does water pass through these structures in a plant?\n\nA mesophyll -> root hair -> xylem\nB mesophyll -> xylem -> root hair\nC root hair -> mesophyll -> xylem\nD root hair -> xylem -> mesophyll",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:41:35+00:00"
+ },
+ "q504": {
+  "status": "done",
+  "subpoints": [
+   "8.3.3",
+   "8.3.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The table shows the rate of water flow through a tree over a 12 hour period.\n\n[Table showing time of day vs rate of flow / cm per hour: 7:00 (100), 9:00 (120), 11:00 (140), 13:00 (250), 15:00 (300), 17:00 (260), 19:00 (180)]\n\nWhat conclusion can be drawn from the table?\n\nA Between 7:00 and 17:00 hours the rate of flow continuously increases.\nB The greatest increase in rate of flow in a two-hour period is between 11:00 and 13:00 hours.\nC Water does not flow up through a tree at night.\nD Water flow is affected by humidity.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:41:35+00:00"
+ },
+ "q505": {
+  "status": "done",
+  "subpoints": [
+   "8.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a cross-section through a plant root.\n\n[Diagram of a cross-section of a root with Q pointing to the central xylem tissue and R pointing to the phloem tissue between the arms of the xylem.]\n\nWhat is found at Q and R?\n\nA Q: palisade mesophyll, R: spongy mesophyll\nB Q: phloem, R: xylem\nC Q: spongy mesophyll, R: palisade mesophyll\nD Q: xylem, R: phloem",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:41:35+00:00"
+ },
+ "q506": {
+  "status": "done",
+  "subpoints": [
+   "8.1.1",
+   "8.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows part of a section through a plant stem.\n\nWhich tissue transports water from the roots to the leaves?\n\n[Diagram showing a stem cross-section with vascular bundles arranged in a ring. A points to the epidermis, B to phloem, C to xylem, and D to the pith.]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:41:35+00:00"
+ },
+ "q507": {
+  "status": "done",
+  "subpoints": [
+   "8.2.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A celery stalk was placed in a beaker which contained a red stain. After 24 hours, the red stain appeared at the top of the celery stalk.\n\n[Diagram showing a celery stalk in a beaker of red stain, with an inset showing a cross-section of the stalk with stained vascular bundles.]\n\nWhich structures stained red?\n\nA cortex cells\nB mesophyll cells\nC phloem\nD xylem",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:41:35+00:00"
+ },
+ "q508": {
+  "status": "done",
+  "subpoints": [
+   "8.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which processes are used by root hairs to take up ions and water?\n\nA ion uptake: active transport, water uptake: osmosis\nB ion uptake: diffusion, water uptake: active transport\nC ion uptake: osmosis, water uptake: diffusion\nD ion uptake: osmosis, water uptake: osmosis",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:41:35+00:00"
+ },
+ "q509": {
+  "status": "done",
+  "subpoints": [
+   "8.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The average number of chloroplasts in four different types of cell taken from a plant is shown.\n\nWhich is a root hair cell?\n\nA 0\nB 47\nC 370\nD 920",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:41:35+00:00"
+ },
+ "q510": {
+  "status": "done",
+  "subpoints": [
+   "8.2.1",
+   "8.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is **not** a use of water by plants?\n\nA acting as a solvent\nB cooling the plant\nC dissolving cellulose cell walls\nD raw material in photosynthesis",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:41:35+00:00"
+ },
+ "q511": {
+  "status": "done",
+  "subpoints": [
+   "8.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "By which process does water escape from stomata in the leaves?\n\nA active transport\nB diffusion\nC evaporation\nD osmosis",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:42:57+00:00"
+ },
+ "q512": {
+  "status": "done",
+  "subpoints": [
+   "8.3.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which statement describes the effect of atmospheric humidity on the rate of transpiration?\n\nA In high humidity, the transpiration rate is high because there is slow diffusion of water vapour through stomata.\nB In high humidity, the transpiration rate is low because there is rapid diffusion of water vapour through stomata.\nC In low humidity, the transpiration rate is high because there is rapid diffusion of water vapour through stomata.\nD In low humidity, the transpiration rate is low because there is slow diffusion of water vapour through stomata.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:42:57+00:00"
+ },
+ "q513": {
+  "status": "done",
+  "subpoints": [
+   "8.3.6",
+   "8.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Humidity and wind speed are two factors that affect the rate of transpiration.\n\nHow do these two factors affect the concentration gradient of water molecules between the inside of the leaf and the outside atmosphere?\n\n[Table showing options A to D with headers 'high humidity' and 'high wind speed':\nA: high humidity = lowers concentration gradient, high wind speed = raises concentration gradient\nB: high humidity = raises concentration gradient, high wind speed = raises concentration gradient\nC: high humidity = lowers concentration gradient, high wind speed = lowers concentration gradient\nD: high humidity = raises concentration gradient, high wind speed = lowers concentration gradient]",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:42:57+00:00"
+ },
+ "q514": {
+  "status": "done",
+  "subpoints": [
+   "8.3.6",
+   "8.3.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which combination of environmental factors will cause the largest increase in the transpiration rate in a plant?\n\n[Table showing options A to D with columns: wind speed, humidity, temperature, light intensity\nA: high, high, low, low\nB: high, low, high, high\nC: low, high, low, high\nD: low, low, high, low]",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:42:57+00:00"
+ },
+ "q515": {
+  "status": "done",
+  "subpoints": [
+   "8.3.2",
+   "8.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagrams show stages in the passage of water through a plant.\n\nWhich arrow shows water moving in the form of water vapour?\n\n[Diagram showing sections of a plant: D is pointing inside a root hair cell, C is pointing upwards inside stem xylem, A is pointing inside a mesophyll cell, B is pointing out of a stoma as water vapour.]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:42:57+00:00"
+ },
+ "q516": {
+  "status": "done",
+  "subpoints": [
+   "8.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a cross-section through a leaf.\n\nFrom which cell will most water evaporate during transpiration?\n\n[Diagram of leaf cross-section with labels: A pointing to palisade mesophyll cell, B and C pointing to vascular bundle cells, D pointing to a spongy mesophyll cell.]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:42:57+00:00"
+ },
+ "q517": {
+  "status": "done",
+  "subpoints": [
+   "8.3.3",
+   "8.3.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The apparatus shown can be used to investigate the effect of temperature and humidity on the rate of transpiration.\n\n[Diagram showing a plant in a pot sealed in a polythene bag placed on a balance displaying 500 g.]\n\nWhich set of conditions would give the highest rate of transpiration and the greatest decrease in mass?\n\n[Table showing options A to D with headers 'temperature' and 'humidity':\nA: cool, high\nB: cool, low\nC: warm, high\nD: warm, low]",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:42:57+00:00"
+ },
+ "q518": {
+  "status": "done",
+  "subpoints": [
+   "8.3.1",
+   "8.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is part of the definition of transpiration?\n\nA the loss of water vapour from plant leaves by evaporation of water at the surfaces of the mesophyll cells\nB the movement of molecules into the cells of the organism where they are used\nC the movement of particles through a cell membrane from a region of lower concentration to a region of higher concentration\nD the transport of mineral ions from the roots into the stem and leaves",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:42:57+00:00"
+ },
+ "q519": {
+  "status": "done",
+  "subpoints": [
+   "8.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows one of the stomata of a leaf, and some of the cells that are near it. [Diagram showing a cross-section of leaf cells with X pointing to the wet surface of a mesophyll cell facing an air space, and Y pointing to the open stomatal pore between guard cells] During transpiration, what describes the movement of water at X and at Y?\n\nmovement of water at X | movement of water at Y\nA evaporation | diffusion\nB evaporation | osmosis\nC osmosis | diffusion\nD osmosis | osmosis",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:44:18+00:00"
+ },
+ "q520": {
+  "status": "done",
+  "subpoints": [
+   "8.3.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What holds the water molecules together during the transpiration pull in the xylem?\n\nA active transport\nB cohesion\nC diffusion\nD turgor pressure",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:44:18+00:00"
+ },
+ "q521": {
+  "status": "done",
+  "subpoints": [
+   "8.3.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a newly planted seedling and the same seedling a few hours after being planted. [Diagram showing an upright seedling when planted and a wilted/drooping seedling a few hours after planting] What is the correct explanation for the change in the appearance of the leaves?\n\nA Transpiration is faster than water uptake by root hairs so cells have become flaccid.\nB Transpiration is faster than water uptake by root hairs so cells have become turgid.\nC Transpiration is slower than water uptake by root hairs so cells have become flaccid.\nD Transpiration is slower than water uptake by root hairs so cells have become turgid.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:44:18+00:00"
+ },
+ "q522": {
+  "status": "done",
+  "subpoints": [
+   "8.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which process releases water vapour into the atmosphere from the leaves of trees?\n\nA active transport\nB osmosis\nC respiration\nD transpiration",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:44:18+00:00"
+ },
+ "q523": {
+  "status": "done",
+  "subpoints": [
+   "8.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "What will increase the rate of transpiration in a plant?\n\nA an increase in the humidity of the atmosphere surrounding the leaf\nB an increase in the surface area of the cell surfaces inside the leaf\nC a decrease in the number of stomata present on the surface of the leaf\nD a decrease in the temperature of the atmosphere surrounding the leaf",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:44:18+00:00"
+ },
+ "q524": {
+  "status": "done",
+  "subpoints": [
+   "8.3.6",
+   "8.3.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which row correctly states the pair of conditions that will result in the highest rate of transpiration?\n\ntemperature | humidity\nA high | low\nB high | high\nC low | high\nD low | low",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:44:18+00:00"
+ },
+ "q525": {
+  "status": "done",
+  "subpoints": [
+   "8.3.6",
+   "8.3.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A decrease in which factor normally causes the transpiration rate to increase?\n\nA humidity\nB light intensity\nC number of stomata\nD temperature",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:44:18+00:00"
+ },
+ "q526": {
+  "status": "done",
+  "subpoints": [
+   "8.3.3",
+   "8.3.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows an experiment to investigate transpiration. [Diagram showing plant 1 on a balance uncovered, and plant 2 on a balance completely enclosed in a transparent plastic bag] Plant 1 is not covered. Plant 2 and its pot are covered by a transparent plastic bag. The mass of each plant and its pot is measured. The masses are measured again after two hours. What is the result?\n\nA The mass of both plants decreases by the same percentage.\nB The mass of both plants stays the same.\nC The mass of plant 1 decreases more than the mass of plant 2.\nD The mass of plant 2 decreases more than the mass of plant 1.",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:44:18+00:00"
+ },
+ "q527": {
+  "status": "done",
+  "subpoints": [
+   "8.3.2",
+   "8.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Petroleum jelly is waterproof and transparent.\n\nCovering the underside of the leaves of a plant with a thin layer of petroleum jelly will slow down the rate of water loss from the plant.\n\nWhich statement explains this?\n\nA Plants absorb nutrients from the petroleum jelly.\nB Plants absorb water from the petroleum jelly.\nC Stomata are blocked by the petroleum jelly.\nD The petroleum jelly stops photosynthesis.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:45:25+00:00"
+ },
+ "q528": {
+  "status": "done",
+  "subpoints": [
+   "8.3.3",
+   "8.3.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student is investigating the effect of temperature on the rate of transpiration.\n\nWhich environmental conditions should be kept constant during this investigation?\n\n[Table showing four conditions: humidity, light intensity, temperature, wind speed]\nA humidity: tick, light intensity: tick, temperature: tick, wind speed: tick\nB humidity: tick, light intensity: tick, temperature: cross, wind speed: tick\nC humidity: cross, light intensity: tick, temperature: cross, wind speed: tick\nD humidity: cross, light intensity: cross, temperature: tick, wind speed: cross",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:45:25+00:00"
+ },
+ "q529": {
+  "status": "done",
+  "subpoints": [
+   "8.3.6",
+   "8.3.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What will not affect the rate of transpiration?\n\nA humidity of the atmosphere\nB number of open stomata\nC rate of respiration\nD temperature",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:45:25+00:00"
+ },
+ "q530": {
+  "status": "done",
+  "subpoints": [
+   "8.3.6",
+   "8.3.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which of the following increases transpiration?\n\nA air around the leaf with high humidity\nB air molecules around the leaf with less kinetic energy\nC an absence of light falling on the leaf\nD water molecules in the leaf with more kinetic energy",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:45:25+00:00"
+ },
+ "q531": {
+  "status": "done",
+  "subpoints": [
+   "8.3.2",
+   "8.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which process occurs during transpiration?\n\nA evaporation of water from the xylem\nB loss of water by osmosis from the guard cells\nC movement of water vapour through the spongy mesophyll by active transport\nD movement of water vapour through the stomata by diffusion",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:45:25+00:00"
+ },
+ "q532": {
+  "status": "done",
+  "subpoints": [
+   "8.3.2",
+   "8.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "The diagrams show an experiment on transpiration.\n\nFour leaves of the same species are balanced on two drinking straws. One or both sides of the leaves are covered in grease. Any difference in mass causes the heavier end to be lower.\n\n[Diagram showing two drinking straws balanced by thread from their centres. Top straw: leaf 1 (no covering) on left vs leaf 2 (both surfaces covered) on right. Bottom straw: leaf 3 (upper surface covered) on left vs leaf 4 (lower surface covered) on right.]\n\nAt the start of the experiment the straws were positioned so that the leaves were level.\n\nWhich leaves will be lower after an hour?\n\nA 1 and 3\nB 1 and 4\nC 2 and 3\nD 2 and 4",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:45:25+00:00"
+ },
+ "q533": {
+  "status": "done",
+  "subpoints": [
+   "8.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is a description of transpiration?\n\nA exchange of gases between the leaf and the atmosphere\nB loss of water vapour from the leaves and stems of a plant\nC movement of water from the roots to the leaves\nD movement of water through the cells of the leaf",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:45:25+00:00"
+ },
+ "q534": {
+  "status": "done",
+  "subpoints": [
+   "8.4.2",
+   "8.4.3",
+   "8.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Sucrose and amino acids move around a plant from sources to sinks.\n\nWhich row shows the sources and sinks?\n\n[Table showing columns: root cortex cells, xylem vessels, palisade mesophyll cells]\nA root cortex cells: source and sink | xylem vessels: neither | palisade mesophyll cells: source\nB root cortex cells: sink | xylem vessels: sink | palisade mesophyll cells: source and sink\nC root cortex cells: neither | xylem vessels: source and sink | palisade mesophyll cells: sink\nD root cortex cells: source and sink | xylem vessels: source | palisade mesophyll cells: neither",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:45:25+00:00"
+ },
+ "q535": {
+  "status": "done",
+  "subpoints": [
+   "8.4.1",
+   "8.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "During an investigation into the movement of substances in a plant, a ring of tissue containing the outer part of the transport tissue is removed, as shown.\n\n[Diagram shows a stem with the epidermis and outer part of transport tissue removed in a ring. After time, a swelling develops in the stem above the cut region.]\n\nWhich statement explains why a swelling develops in the stem?\n\nA Phloem has been removed causing a build up of sucrose and amino acids.\nB Phloem has been removed causing a build up of water and mineral ions.\nC Xylem has been removed causing a build up of sucrose and amino acids.\nD Xylem has been removed causing a build up of water and mineral ions.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:46:20+00:00"
+ },
+ "q536": {
+  "status": "done",
+  "subpoints": [
+   "8.4.1",
+   "8.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagrams represent the movement of substances between plant cells. The arrows indicate the direction the substance is moving in.\n\nWhich diagram of translocation is correctly labelled?\n\n[Diagram A shows glucose moving from a source cell to a sink cell via phloem.]\n[Diagram B shows glucose moving from a sink cell to a source cell via phloem.]\n[Diagram C shows sucrose moving from a source cell to a sink cell via phloem.]\n[Diagram D shows sucrose moving from a sink cell to a source cell via phloem.]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:46:20+00:00"
+ },
+ "q537": {
+  "status": "done",
+  "subpoints": [
+   "8.4.2",
+   "8.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows some potato tubers. New shoots are beginning to grow.\n\nSucrose is being translocated from source to sink.\n\n[Diagram shows potato tubers underground with roots in the soil and new shoots growing upwards out of the tubers.]\n\nWhich statement is correct?\n\nA The tuber is a sink.\nB The soil is a sink.\nC The shoots are sources.\nD The shoots are sinks.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:46:20+00:00"
+ },
+ "q538": {
+  "status": "done",
+  "subpoints": [
+   "8.4.1",
+   "8.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Scientists investigate the movement of substances in a plant.\n\nThey cut a ring of tissue from the stem.\n\nRemoving the tissue removes some of the transport vessels found around the edge of the stem.\n\nA few days later they notice swelling above the area where the tissue has been removed.\n\n[Diagram shows a stem with a ring of tissue removed. Over time, swelling occurs above the cut region, towards the leaves, while the lower part leads to the roots.]\n\nWhat causes the swelling?\n\nA Phloem vessels have been removed and sucrose cannot move to the sink.\nB Phloem vessels have been removed and sucrose cannot move to the source.\nC Xylem vessels have been removed and minerals cannot move to the sink.\nD Xylem vessels have been removed and minerals cannot move to the source.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:46:20+00:00"
+ },
+ "q539": {
+  "status": "done",
+  "subpoints": [
+   "8.4.3",
+   "8.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows an onion plant that has been grown from a seed. Each onion plant takes two years to flower and produce more seeds.\n\n[Diagram showing the two-year lifecycle of an onion plant across 8 numbered stages. In stage 3 (year 1), leaves are actively growing above the bulb. In stage 6 (year 2), a developing flower grows from the bulb.]\n\nWhat is the onion bulb acting as in stage 3 and in stage 6?\n\n| | stage 3 | stage 6 |\n|---|---|---|\n| A | sink | sink |\n| B | sink | source |\n| C | source | sink |\n| D | source | source |",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:46:20+00:00"
+ },
+ "q540": {
+  "status": "done",
+  "subpoints": [
+   "8.4.3",
+   "8.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows a plant at different times of year.\n\nstage 1 At the start of the growing season, the plant uses the food reserves stored in the bulb for the growth of shoots and leaves.\nstage 2 Later in the season, the leaves of the plant photosynthesise and the food reserves in the bulb are replaced.\n\n[Diagram shows stage 1 with new growth of shoots and leaves from a bulb containing food reserves, and stage 2 with large photosynthesising leaves replacing food reserves in the bulb.]\n\nWhat is the role of the bulb during stage 1 and stage 2?\n\n| | stage 1 | stage 2 |\n|---|---|---|\n| A | sink | sink |\n| B | sink | source |\n| C | source | sink |\n| D | source | source |",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:46:20+00:00"
+ },
+ "q541": {
+  "status": "done",
+  "subpoints": [
+   "8.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A ring of phloem tissue was removed from the stem of a plant, as shown in the first diagram. Carbon dioxide containing radioactive carbon was supplied to the leaf of the plant. The second diagram shows where radioactive carbon was present after three hours.\n\n[Diagram at start shows a leaf enclosed in a clear bag with carbon dioxide containing radioactive carbon, and a ring of phloem tissue removed from the stem below the leaf. Diagram after three hours shows radioactive carbon present in the stem above the ring cut and in the leaf, but not below the ring cut.]\n\nWhich statements does the experiment support?\n\n1 Translocation of sugar only occurs in one direction.\n2 Translocation occurs in the phloem.\n3 Translocation requires energy.\n\nA 1 only\nB 1 and 2\nC 2 only\nD 2 and 3",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:46:20+00:00"
+ },
+ "q542": {
+  "status": "done",
+  "subpoints": [
+   "8.4.2",
+   "8.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Translocation is the movement of sucrose and amino acids in the phloem tissue of a plant from source to sink.\n\nWhich organ can act as a source?\n\nA flower\nB growing shoot tip\nC new developing root\nD storage root",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:46:20+00:00"
+ },
+ "q543": {
+  "status": "done",
+  "subpoints": [
+   "8.4.1",
+   "8.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "In plants, how are amino acids moved between sources and sinks?\n\nA by translocation through xylem vessels\nB by transpiration through phloem tissues\nC by translocation through phloem tissues\nD by transpiration through xylem vessels",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:47:16+00:00"
+ },
+ "q544": {
+  "status": "done",
+  "subpoints": [
+   "8.4.2",
+   "8.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Dodder is a plant that grows on other plants called the hosts. The dodder plant connects to the host's vascular bundles.\n\nThe dodder plant does not have green leaves or roots.\n\nWhat correctly describes the regions for translocation?\n\n[Table showing host leaves and dodder as sink or source]\n\nA host leaves: sink, dodder: sink\nB host leaves: sink, dodder: source\nC host leaves: source, dodder: sink\nD host leaves: source, dodder: source",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:47:16+00:00"
+ },
+ "q545": {
+  "status": "done",
+  "subpoints": [
+   "8.1.1",
+   "8.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is a function of phloem?\n\nA transports minerals to the roots\nB transports starch to the roots\nC transports sugar to the roots\nD transports water to the roots",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:47:16+00:00"
+ },
+ "q546": {
+  "status": "done",
+  "subpoints": [
+   "8.2.4",
+   "8.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A leafy shoot is placed in a solution of a red dye.\n\nAfter 30 minutes, which part of a leaf from this shoot will contain the red dye?\n\n[Diagram showing a cross-section of a leaf with labels A (upper epidermis), B (palisade mesophyll), C (xylem in vascular bundle), and D (spongy mesophyll)]\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:47:16+00:00"
+ },
+ "q547": {
+  "status": "done",
+  "subpoints": [
+   "8.1.2",
+   "8.1.1",
+   "8.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows some of the transport tissues in a plant root.\n\n[Diagram showing a cross-section of a root with tissue Y labeled in the center cross and tissue Z labeled between the arms of the cross]\n\nWhich row about tissues Y and Z in the diagram is correct?\n\n[Table showing names and transported substances for tissue Y and tissue Z]\n\nA tissue Y: phloem (mineral ions & water), tissue Z: xylem (sucrose)\nB tissue Y: phloem (sucrose), tissue Z: xylem (mineral ions & water)\nC tissue Y: xylem (mineral ions & water), tissue Z: phloem (sucrose)\nD tissue Y: xylem (sucrose), tissue Z: phloem (mineral ions & water)",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:47:16+00:00"
+ },
+ "q548": {
+  "status": "done",
+  "subpoints": [
+   "8.4.1",
+   "8.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "In plants, what is transported by translocation?\n\nA glucagon\nB glycogen\nC starch\nD sucrose",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:47:16+00:00"
+ },
+ "q549": {
+  "status": "done",
+  "subpoints": [
+   "8.4.1",
+   "8.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which description of translocation is correct?\n\nA movement of glucose and amino acids from a sink to a source\nB movement of glucose and amino acids from a source to a sink\nC movement of sucrose and amino acids from a sink to a source\nD movement of sucrose and amino acids from a source to a sink",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:47:16+00:00"
+ },
+ "q550": {
+  "status": "done",
+  "subpoints": [
+   "8.4.1",
+   "8.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Rabbits can damage trees by eating the bark and phloem.\n\n[Diagram showing a ring of bark removed from a tree stem, with arrows indicating upward movement to leaves and downward movement to roots]\n\nIf the damage goes all the way around the stem, what will happen in the tree?\n\nA Sugars cannot move from the leaves to the roots causing swelling above the ring.\nB Sugars cannot move from the leaves to the roots causing swelling below the ring.\nC Water cannot move from the leaves to the roots causing swelling above the ring.\nD Water cannot move from the leaves to the roots causing swelling below the ring.",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:47:16+00:00"
+ },
+ "q551": {
+  "status": "done",
+  "subpoints": [
+   "8.4.2",
+   "8.4.1",
+   "8.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "During growth, potato plants produce flowers and underground storage organs called tubers.\n\nDuring this time, which parts of the plant act as sources and sinks for translocation?\n\n[Table with columns: flowers | leaves | potato tubers]\nA sink | sink | source\nB sink | source | sink\nC source | sink | source\nD source | source | sink",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:48:37+00:00"
+ },
+ "q552": {
+  "status": "done",
+  "subpoints": [
+   "8.4.3",
+   "8.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Roots and leaves both act as a source and a sink for sucrose and amino acids at different times during the year.\n\nAt which point in the year are the roots most active as a source?\n\n[Diagram showing a seasonal cycle with four stages:\nA spring: new leaves start to grow\nB summer: leaves are mature\nC autumn: leaves die and fall\nD winter: no leaves are present]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:48:37+00:00"
+ },
+ "q553": {
+  "status": "done",
+  "subpoints": [
+   "8.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which is a description of translocation?\n\nA movement of amino acids and sucrose from sink to source\nB movement of amino acids and sucrose from source to sink\nC movement of water down a water potential gradient\nD movement of water up a water potential gradient",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:48:37+00:00"
+ },
+ "q554": {
+  "status": "done",
+  "subpoints": [
+   "8.4.1",
+   "8.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "What is the function of translocation?\n\nA to move leaves towards the light for photosynthesis\nB to move water into leaves for photosynthesis\nC to transport amino acids for the growth of new leaves\nD to transport starch to all parts of a plant",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:48:37+00:00"
+ },
+ "q555": {
+  "status": "done",
+  "subpoints": [
+   "9.1.1",
+   "9.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which row about the circulatory system is correct?\n\n[Table showing: part that pumps blood | part with valves]\nA heart | heart and veins\nB heart and blood vessels | all blood vessels\nC capillaries | heart\nD heart | capillaries and arteries",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:49:41+00:00"
+ },
+ "q556": {
+  "status": "done",
+  "subpoints": [
+   "9.1.1",
+   "9.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which statements describe how the structures in the circulatory system function?\n\n1 a muscular pump to push blood into vessels\n2 valves to ensure one-way blood flow\n3 veins to take blood away from the heart\n4 vessels to return blood to the heart\n\nA 1, 2 and 3\nB 1, 2 and 4\nC 1, 3 and 4\nD 2, 3 and 4",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:49:41+00:00"
+ },
+ "q557": {
+  "status": "done",
+  "subpoints": [
+   "9.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows the circulatory system of a fish.\n\n[Diagram showing blood flow: heart -> X -> gills -> Y -> body -> Z -> heart]\n\nWhere in the circulatory system is the oxygen concentration lowest?\n\nA X only\nB X and Y\nC Y only\nD Y and Z",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:49:41+00:00"
+ },
+ "q558": {
+  "status": "done",
+  "subpoints": [
+   "9.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "In a double circulation, what is the role of the right side of the heart?\n\nA to receive oxygenated blood from the body and to pump oxygenated blood to the lungs\nB to receive oxygenated blood from the body and to pump deoxygenated blood to the lungs\nC to receive deoxygenated blood from the body and to pump oxygenated blood to the lungs\nD to receive deoxygenated blood from the body and to pump deoxygenated blood to the lungs",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:49:41+00:00"
+ },
+ "q559": {
+  "status": "done",
+  "subpoints": [
+   "9.1.2",
+   "9.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagrams represent blood flow in the circulatory systems of fish and humans.\n\n[Diagrams showing fish circulation (heart --1--> gills --2--> body --3--> heart) and human circulation (lungs --4--> heart, body --5--> heart, heart --6--> lungs)]\n\nIn the fish circulation and the human circulation, where is the oxygen concentration highest?\n\n[Table showing options A to D for fish circulation and human circulation]\nA 1 | 4\nB 1 | 5\nC 2 | 4\nD 3 | 6",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:49:41+00:00"
+ },
+ "q560": {
+  "status": "done",
+  "subpoints": [
+   "9.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the sequence of organs that blood passes through during one circulation of the body of a fish?\n\nA muscle -> heart -> gill -> muscle\nB muscle -> gill -> heart -> muscle\nC muscle -> heart -> gill -> heart -> muscle\nD muscle -> gill -> heart -> gill -> muscle",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:49:41+00:00"
+ },
+ "q561": {
+  "status": "done",
+  "subpoints": [
+   "9.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Mammals have a double circulation.\n\nWhich shows the correct sequence for the movement of blood in a mammal?\n\nA body -> heart -> lungs -> heart\nB body -> lungs -> body -> heart\nC heart -> lungs -> body -> heart\nD heart -> body -> lungs -> heart",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:49:41+00:00"
+ },
+ "q562": {
+  "status": "done",
+  "subpoints": [
+   "9.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which pathway is taken by blood in a fish?\n\nA gills -> heart -> body -> gills\nB body -> gills -> heart -> body\nC heart -> gills -> body -> heart\nD heart -> body -> gills -> body",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-02T17:49:41+00:00"
  }
 }
