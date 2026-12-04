@@ -7643,52 +7643,116 @@
   "updated": "2026-12-03T19:46:05+00:00"
  },
  "q579": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting ',' delimiter: line 75 column 19 (char 3100)",
-  "updated": "2026-12-03T19:48:26+00:00"
+  "status": "done",
+  "subpoints": [
+   "9.2.5",
+   "9.2.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "What is an angioplasty?\n\nA a recording of the heart's electrical activity to check for abnormalities\nB an operation to insert a new vessel that diverts blood around a narrowed section\nC the insertion of a tube into a blood vessel to allow blood to flow more freely\nD the widening of a blood vessel by means of a balloon-like device",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:24:11+00:00"
  },
  "q580": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting ',' delimiter: line 75 column 19 (char 3100)",
-  "updated": "2026-12-03T19:48:26+00:00"
+  "status": "done",
+  "subpoints": [
+   "9.2.9",
+   "9.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the function of the septum in the heart?\n\nA to contract in order to pump blood to the body\nB to prevent back flow of blood when the ventricles contract\nC to prevent oxygenated and deoxygenated blood mixing\nD to provide the heart muscle itself with oxygenated blood",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:24:11+00:00"
  },
  "q581": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting ',' delimiter: line 75 column 19 (char 3100)",
-  "updated": "2026-12-03T19:48:26+00:00"
+  "status": "done",
+  "subpoints": [
+   "9.2.5",
+   "9.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows the external structure of the human heart.\n\n[Diagram showing an external view of the human heart with labels A pointing to the aorta, B to the pulmonary artery, C to the pulmonary vein, and D to a coronary artery on the surface of the ventricles.]\n\nWhich label identifies a coronary artery?",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:24:11+00:00"
  },
  "q582": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting ',' delimiter: line 75 column 19 (char 3100)",
-  "updated": "2026-12-03T19:48:26+00:00"
+  "status": "done",
+  "subpoints": [
+   "9.1.1",
+   "9.3.1",
+   "9.2.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Where are valves found that prevent blood from flowing in the wrong direction?\n\nA capillaries and arteries\nB lungs and veins\nC heart and capillaries\nD heart and veins",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:24:11+00:00"
  },
  "q583": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting ',' delimiter: line 75 column 19 (char 3100)",
-  "updated": "2026-12-03T19:48:26+00:00"
+  "status": "done",
+  "subpoints": [
+   "9.2.8",
+   "9.2.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows pressure changes that take place in the right atrium, right ventricle and left ventricle of a human heart when the muscle walls contract and relax.\n\n[Graph of pressure / kPa against time / s showing three pressure curves: the left ventricle peaking at 15.0 kPa at approximately 0.35 s, the right ventricle peaking at 3.0 kPa at approximately 0.35 s, and the right atrium remaining below 2.0 kPa.]\n\nWhat is the pressure in the right ventricle when the left ventricle is at its maximum pressure?\n\nA 0.4 kPa\nB 2.0 kPa\nC 3.0 kPa\nD 15.0 kPa",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:24:11+00:00"
  },
  "q584": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting ',' delimiter: line 75 column 19 (char 3100)",
-  "updated": "2026-12-03T19:48:26+00:00"
+  "status": "done",
+  "subpoints": [
+   "9.2.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which factor increases the risk of developing coronary heart disease?\n\nA low fat diet\nB regular exercise\nC relaxation\nD smoking",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:24:11+00:00"
  },
  "q585": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting ',' delimiter: line 75 column 19 (char 3100)",
-  "updated": "2026-12-03T19:48:26+00:00"
+  "status": "done",
+  "subpoints": [
+   "9.2.10",
+   "9.2.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What happens to the heart valves when the ventricles contract?\n\n| | atrioventricular valves | semilunar valves |\n|---|---|---|\n| A | valves close | valves close |\n| B | valves close | valves open |\n| C | valves open | valves close |\n| D | valves open | valves open |",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:24:11+00:00"
  },
  "q586": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "request failed: Expecting ',' delimiter: line 75 column 19 (char 3100)",
-  "updated": "2026-12-03T19:48:26+00:00"
+  "status": "done",
+  "subpoints": [
+   "9.2.8",
+   "9.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which chamber of the heart has the most muscular wall?\n\nA left atrium\nB left ventricle\nC right atrium\nD right ventricle",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:24:11+00:00"
  },
  "q587": {
   "status": "done",
@@ -8398,5 +8462,856 @@
   "type": "conceptual",
   "model": "gemini-3.5-flash-lite",
   "updated": "2026-12-03T19:54:43+00:00"
+ },
+ "q639": {
+  "status": "done",
+  "subpoints": [
+   "10.1.8",
+   "10.1.7",
+   "10.1.11"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "When a pathogen enters the blood, the immune system uses different mechanisms to destroy the pathogen.\n\nThe diagram shows one of these mechanisms.\n\n[Diagram showing a Y-shaped structure X binding to structure Y on the surface of a circular pathogen.]\n\nWhich row describes the structures involved?\n\n| | structure X | X is made by | structure Y |\n|---|---|---|---|\n| A | antigen | lymphocytes | antibody |\n| B | antigen | phagocytes | antibody |\n| C | antibody | lymphocytes | antigen |\n| D | antibody | phagocytes | antigen |",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:28:51+00:00"
+ },
+ "q640": {
+  "status": "done",
+  "subpoints": [
+   "10.1.13",
+   "10.1.15",
+   "10.1.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The following are statements about immunity.\n\n1 The transfer of antibodies from mother to baby in breast milk is an example of passive immunity.\n2 Passive immunity results in long term immunity because of the production of memory cells.\n3 Active immunity is gained after vaccination with antigens.\n\nWhich statements are correct?\n\nA 1, 2 and 3\nB 1 and 2 only\nC 1 and 3 only\nD 2 and 3 only",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:28:51+00:00"
+ },
+ "q641": {
+  "status": "done",
+  "subpoints": [
+   "10.1.6",
+   "10.1.11",
+   "10.1.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Vaccinations can be given to gain active immunity.\n\nWhich statement about this type of vaccination is correct?\n\nA The vaccination contains antibodies.\nB The vaccination must contain harmful pathogens.\nC The vaccination triggers antibody production in the body.\nD The vaccination triggers antigen production in the body.",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:28:51+00:00"
+ },
+ "q642": {
+  "status": "done",
+  "subpoints": [
+   "10.1.13",
+   "10.1.15",
+   "10.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A patient was injected with antibodies after being bitten by a poisonous snake. The patient recovered and survived.\n\nWhat describes the effect in the patient's body?\n\n| | active immunity | passive immunity | memory cells produced |\n|---|---|---|---|\n| A | ✓ | ✗ | ✓ |\n| B | ✓ | ✗ | ✗ |\n| C | ✗ | ✓ | ✓ |\n| D | ✗ | ✓ | ✗ |\n\nkey\n✓ = yes\n✗ = no",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:28:51+00:00"
+ },
+ "q643": {
+  "status": "done",
+  "subpoints": [
+   "10.1.13",
+   "10.1.14"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A baby acquires protection from pathogens from its mother's breast milk.\n\nWhat is this protection called?\n\nA active immunity\nB immunisation\nC vaccination\nD passive immunity",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:28:51+00:00"
+ },
+ "q644": {
+  "status": "done",
+  "subpoints": [
+   "10.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The body has different types of defences against pathogens.\n\n1 antibodies\n2 hairs in the nose\n3 mucus\n4 skin\n\nWhich defences help to prevent pathogens reaching the alveoli when breathing in?\n\nA 1, 2, and 3\nB 2, 3, and 4\nC 2 and 3 only\nD 2 only",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:28:51+00:00"
+ },
+ "q645": {
+  "status": "done",
+  "subpoints": [
+   "10.1.2",
+   "10.1.16"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which disease is transmissible?\n\nA cholera\nB coronary heart disease\nC lung cancer\nD scurvy",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:28:51+00:00"
+ },
+ "q646": {
+  "status": "done",
+  "subpoints": [
+   "10.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "By which route would an HIV infection not be transmissible?\n\nA blood\nB saliva\nC sharing needles for injections\nD semen",
+  "type": "conceptual",
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-04T10:28:51+00:00"
+ },
+ "q647": {
+  "status": "done",
+  "subpoints": [
+   "10.1.13",
+   "10.1.15"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which row describes the features of passive immunity?\n\n[Table]\nRow | antibodies made | involves memory cells | effective period\nA | no | no | short term\nB | no | yes | short term\nC | yes | no | long term\nD | yes | yes | long term",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:34:34+00:00"
+ },
+ "q648": {
+  "status": "done",
+  "subpoints": [
+   "10.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The body has defences to protect itself from diseases.\n\nWhat is a mechanical barrier to diseases?\n\nA hairs in the nose\nB plasma\nC stomach acid\nD white blood cells",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:34:34+00:00"
+ },
+ "q649": {
+  "status": "done",
+  "subpoints": [
+   "10.1.7",
+   "10.1.9",
+   "10.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram with the structure labelled X shows a bacterium with proteins on its surface. The diagram labelled Y shows proteins made by the human body.\n\n[Diagram showing a bacterium with rounded antigens X on its surface, and two proteins Y made by the body with different antigen-binding sites.]\n\nWhich row shows the correct combination for destroying the bacterium?\n\n| name of X | name of Y | correct shape of Y |\nA | antigen | antibody | [Y-shaped antibody with complementary concave binding site]\nB | antibody | antigen | [Y-shaped antibody with complementary concave binding site]\nC | antigen | antibody | [antibody with convex dome top]\nD | antibody | antigen | [antibody with convex dome top]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:34:34+00:00"
+ },
+ "q650": {
+  "status": "done",
+  "subpoints": [
+   "10.1.6",
+   "10.1.13",
+   "10.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is a common feature of both active and passive immunity?\n\nA They are acquired by vaccination.\nB They are always short-term.\nC They involve the activity of memory cells.\nD They involve antibodies.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:34:34+00:00"
+ },
+ "q651": {
+  "status": "done",
+  "subpoints": [
+   "10.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is a disease-causing organism called?\n\nA antibody\nB host\nC pathogen\nD phagocyte",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:34:34+00:00"
+ },
+ "q652": {
+  "status": "done",
+  "subpoints": [
+   "10.1.13",
+   "10.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which statement about antibodies is correct?\n\nA Breast milk contains antibodies and protects babies by giving them active immunity.\nB Injections of antibodies give passive immunity against the disease scurvy.\nC Insect repellents contain antibodies and give mosquitoes passive immunity against malaria.\nD Injections of antibodies give passive immunity against some pathogens.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:34:34+00:00"
+ },
+ "q653": {
+  "status": "done",
+  "subpoints": [
+   "10.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which are both chemical barriers to the transmission of pathogens?\n\nA mucus and stomach acid\nB mucus and white blood cells\nC skin and hairs in the nose\nD skin and stomach acid",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:34:34+00:00"
+ },
+ "q654": {
+  "status": "done",
+  "subpoints": [
+   "10.1.7",
+   "10.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The immune system recognises pathogens and attacks them.\n\nWhich feature of pathogens triggers this response?\n\nA antibodies\nB antibiotics\nC antigens\nD memory cells",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:34:34+00:00"
+ },
+ "q655": {
+  "status": "done",
+  "subpoints": [
+   "10.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which is a mechanical barrier to pathogens?\n\nA acid in the stomach\nB hairs in the nose\nC mucus in the trachea\nD phagocytosis in the blood",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:34:56+00:00"
+ },
+ "q656": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8",
+   "11.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The table shows some of the changes that occur during breathing.\n\n[Table showing rows: diaphragm, external intercostal muscles, internal intercostal muscles; columns: from contracted to relaxed (P, Q, R), from relaxed to contracted (X, Y, Z)]\n\nWhich changes occur to cause inspiration?\n\nA P, Q and Z\nB X, Q and R\nC X, Y and R\nD X, Y and Z",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:24+00:00"
+ },
+ "q657": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "During inspiration, the processes listed take place.\n\nP volume of the thorax increases\nQ air rushes into the lungs\nR pressure in the thorax decreases\nS external intercostal muscles contract\nT diaphragm moves down, ribs move upwards and outwards\n\nWhat is the correct sequence for these processes?\n\nA Q -> P -> S -> R -> T\nB S -> T -> P -> R -> Q\nC Q -> P -> S -> T -> R\nD S -> Q -> R -> P -> T",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:24+00:00"
+ },
+ "q658": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Different stages in the process of expiration are listed.\n\n1 Rib cage moves downwards and inwards.\n2 Volume of thorax decreases and pressure in lungs increases.\n3 Air is pushed out of lungs.\n4 Diaphragm and external intercostal muscles relax.\n\nWhat is the correct order of these stages?\n\nA 1 -> 2 -> 3 -> 4\nB 1 -> 4 -> 2 -> 3\nC 4 -> 3 -> 2 -> 1\nD 4 -> 1 -> 2 -> 3",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:24+00:00"
+ },
+ "q659": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8",
+   "11.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What happens when a person breathes in?\n\nA The external intercostal muscles and the internal intercostal muscles contract.\nB The external intercostal muscles and the internal intercostal muscles relax.\nC The external intercostal muscles relax and the internal intercostal muscles contract.\nD The external intercostal muscles contract and the internal intercostal muscles relax.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:24+00:00"
+ },
+ "q660": {
+  "status": "done",
+  "subpoints": [
+   "11.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Compared with inspired air, which description of expired air is correct?\n\nA It has less oxygen and less carbon dioxide.\nB It has less oxygen and more carbon dioxide.\nC It has more oxygen and less carbon dioxide.\nD It has more oxygen and more carbon dioxide.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:24+00:00"
+ },
+ "q661": {
+  "status": "done",
+  "subpoints": [
+   "11.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which row shows the features of the gas exchange surface in humans?\n\n[Table with columns: surface area, thickness]\nA large | thick\nB large | thin\nC small | thick\nD small | thin",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:24+00:00"
+ },
+ "q662": {
+  "status": "done",
+  "subpoints": [
+   "11.1.11"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which cells produce mucus?\n\nA ciliated cells\nB goblet cells\nC nerve cells\nD white blood cells",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:24+00:00"
+ },
+ "q663": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which row shows a change that occurs during ventilation?\n\n[Table with columns: process, thorax pressure, thorax volume, air movement]\nA expiration | decreases | increases | in\nB expiration | increases | decreases | out\nC inspiration | decreases | increases | out\nD inspiration | increases | decreases | in",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:24+00:00"
+ },
+ "q664": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "What happens at the start of inspiration?\n\n[Table]\ninternal intercostal muscles | external intercostal muscles | diaphragm | volume of thorax\nA contract | relax | contracts | increases\nB contract | relax | relaxes | decreases\nC relax | contract | contracts | increases\nD relax | contract | relaxes | increases",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:57+00:00"
+ },
+ "q665": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8",
+   "11.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which row shows the action of muscles during inspiration?\n\n[Table]\ninternal intercostal muscles | external intercostal muscles | diaphragm\nA contract | relax | relax\nB contract | relax | contract\nC relax | contract | relax\nD relax | contract | contract",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:57+00:00"
+ },
+ "q666": {
+  "status": "done",
+  "subpoints": [
+   "11.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the approximate percentage of oxygen in expired air?\n\nA 0.04%\nB 4%\nC 16%\nD 21%",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:57+00:00"
+ },
+ "q667": {
+  "status": "done",
+  "subpoints": [
+   "11.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Air entering human lungs contains approximately 21% oxygen and 0.04% carbon dioxide.\n\nWhich row shows the concentrations of these gases in air leaving the lungs?\n\n[Table]\npercentage of oxygen in expired air | percentage of carbon dioxide in expired air\nA 4 | 21.0\nB 12 | 4.0\nC 16 | 4.0\nD 20 | 0.4",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:57+00:00"
+ },
+ "q668": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which sequence of changes takes place when we breathe in?\n\nA diaphragm contracts → volume of thorax increases → pressure in lungs decreases\nB diaphragm contracts → volume of thorax increases → pressure in lungs increases\nC diaphragm relaxes → volume of thorax increases → pressure in lungs decreases\nD diaphragm relaxes → volume of thorax increases → pressure in lungs increases",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:57+00:00"
+ },
+ "q669": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "What causes the air pressure in the lungs to decrease during breathing in?\n\nA contraction of the external intercostal muscles and diaphragm\nB expansion of the lungs causing a decrease in the volume of the alveoli\nC outward movement of the ribs and upward movement of the diaphragm\nD higher pressure in the atmosphere than in the lungs causing the alveoli to expand",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:57+00:00"
+ },
+ "q670": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which graph shows how the pressure inside the lungs changes when taking one breath in?\n\n[Four graphs showing lung pressure versus time relative to atmospheric pressure. Graph A curves upwards above atmospheric pressure; Graph B curves downwards below atmospheric pressure then returns to atmospheric pressure; Graph C decreases continuously from above atmospheric pressure to below; Graph D increases continuously from below atmospheric pressure to above.]\n\nA [Graph A]\nB [Graph B]\nC [Graph C]\nD [Graph D]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:57+00:00"
+ },
+ "q671": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which row shows what happens at the start of inspiration?\n\n[Table showing columns: external intercostal muscles contract, internal intercostal muscles contract, diaphragm contracts, volume of thorax increases, air pressure in thorax increases. Key: ✓ = yes, ✗ = no]\n\nA ✓ | ✗ | ✓ | ✓ | ✗\nB ✓ | ✗ | ✓ | ✗ | ✓\nC ✗ | ✓ | ✗ | ✓ | ✗\nD ✗ | ✓ | ✗ | ✗ | ✓",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:35:57+00:00"
+ },
+ "q672": {
+  "status": "done",
+  "subpoints": [
+   "11.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows the human gas exchange system.\n[Diagram showing parts labeled 1, 2, 3, 4 of the human breathing system.]\nWhich row shows the correct labels?\n\npart of the gas exchange system\n1 | 2 | 3 | 4\nA trachea | larynx | bronchus | diaphragm\nB larynx | trachea | bronchus | diaphragm\nC trachea | larynx | diaphragm | bronchus\nD larynx | trachea | diaphragm | bronchus",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:36:40+00:00"
+ },
+ "q673": {
+  "status": "done",
+  "subpoints": [
+   "11.1.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "During physical activity, what stimulates the brain to increase the breathing rate?\n\nA decreased oxygen concentration in the blood\nB decreased oxygen concentration in the lungs\nC increased carbon dioxide concentration in the blood\nD increased carbon dioxide concentration in the lungs",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:36:40+00:00"
+ },
+ "q674": {
+  "status": "done",
+  "subpoints": [
+   "11.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the approximate percentage of oxygen contained in the air breathed out of the lungs?\n\nA 0%\nB 4%\nC 16%\nD 20%",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:36:40+00:00"
+ },
+ "q675": {
+  "status": "done",
+  "subpoints": [
+   "11.1.2",
+   "11.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the site of gas exchange in humans?\n\nA nose\nB alveoli\nC bronchus\nD trachea",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:36:40+00:00"
+ },
+ "q676": {
+  "status": "done",
+  "subpoints": [
+   "11.1.1",
+   "11.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows an alveolus and capillary in a human lung.\n[Diagram showing an alveolus and surrounding capillary, with arrow X to Y pointing from the interior of the alveolus into the blood capillary.]\nWhich row shows the correct gas and concentrations for diffusion from X to Y in normal conditions?\n\nat point X | at point Y\nA high concentration of carbon dioxide | low concentration of carbon dioxide\nB high concentration of oxygen | low concentration of oxygen\nC low concentration of carbon dioxide | high concentration of carbon dioxide\nD low concentration of oxygen | high concentration of oxygen",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:36:40+00:00"
+ },
+ "q677": {
+  "status": "done",
+  "subpoints": [
+   "11.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows some of the structures in a human lung.\n[Diagram showing a cluster of alveoli with labels: A pointing to alveolus surface, B pointing to blood vessel from pulmonary artery, C pointing to bronchiole lumen, D pointing to blood vessel leading to pulmonary vein.]\nWhere is the carbon dioxide concentration highest?\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:36:40+00:00"
+ },
+ "q678": {
+  "status": "done",
+  "subpoints": [
+   "11.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What are the approximate percentages of oxygen and carbon dioxide in inspired air?\n\npercentage of oxygen | percentage of carbon dioxide\nA 16 | 4.00\nB 16 | 8.00\nC 20 | 0.04\nD 20 | 4.00",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:36:40+00:00"
+ },
+ "q679": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "The diagram illustrates changes in air pressure taking place inside the lungs during a complete cycle of breathing. Atmospheric pressure is 101 kPa.\n[Line graph showing pressure in lungs / kPa versus time, with points A, B, C, D labeled along the curve relative to baseline pressure of 101 kPa.]\nAt which point on the diagram are the ribs beginning to be lowered?\n\nA A\nB B\nC C\nD D",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:36:40+00:00"
+ },
+ "q680": {
+  "status": "done",
+  "subpoints": [
+   "11.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which pathway is followed by air passing into the body?\n\nA larynx → trachea → bronchi → bronchioles → alveoli\nB larynx → trachea → bronchioles → bronchi → alveoli\nC trachea → larynx → bronchi → alveoli → bronchioles\nD trachea → larynx → bronchi → bronchioles → alveoli",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:37:39+00:00"
+ },
+ "q681": {
+  "status": "done",
+  "subpoints": [
+   "11.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which process uses energy released by respiration?\n\nA diffusion\nB evaporation\nC growth\nD osmosis",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:37:39+00:00"
+ },
+ "q682": {
+  "status": "done",
+  "subpoints": [
+   "11.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The volume of oxygen taken up by germinating seeds was measured.\n\nThe graph shows the results.\n\n[Graph showing volume of oxygen taken up / cm^3 on the y-axis against time / minutes on the x-axis, with a straight line through points (0,0), (5,0.4), (10,0.8), (15,1.2), and (20,1.6).]\n\nWhat is the rate of oxygen uptake?\n\nA 0.08 cm^3 per minute\nB 8.00 cm^3 per minute\nC 10.8 cm^3 per minute\nD 12.50 cm^3 per minute",
+  "type": "calculation",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:37:39+00:00"
+ },
+ "q683": {
+  "status": "done",
+  "subpoints": [
+   "11.1.4",
+   "11.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which row shows the approximate percentage of gases in expired air?\n\n[Table with columns: percentage of carbon dioxide, percentage of oxygen]\nA 12 | 9\nB 4 | 16\nC 24 | 24\nD 27 | 20",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:37:39+00:00"
+ },
+ "q684": {
+  "status": "done",
+  "subpoints": [
+   "11.1.2",
+   "11.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows part of the human gas exchange system.\n\n[Diagram showing a section of an alveolus wall Q with moisture layer pointing to P above, and blood capillary R containing red blood cells below.]\n\nWhich row identifies P, Q and R?\n\n[Table with columns: P, Q, R]\nA alveolus wall | capillary wall | vein\nB bronchiole | alveolus wall | capillary\nC capillary | layer of moisture | bronchiole\nD alveolus wall | bronchiole | capillary",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:37:39+00:00"
+ },
+ "q685": {
+  "status": "done",
+  "subpoints": [
+   "11.1.2",
+   "11.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the sequence of structures through which a molecule of oxygen passes from the air to the blood of a person?\n\n1 bronchiole\n2 capillary\n3 alveolus wall\n4 larynx\n\nA 1 → 4 → 2 → 3\nB 3 → 2 → 1 → 4\nC 4 → 1 → 3 → 2\nD 4 → 2 → 1 → 3",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:37:39+00:00"
+ },
+ "q686": {
+  "status": "done",
+  "subpoints": [
+   "11.1.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "During exercise, receptors detect a change in the blood and cause the breathing rate to increase.\n\nWhat change do the receptors detect and where are they found in the body?\n\n[Table with columns: change in blood, site of detection]\nA carbon dioxide increases | brain\nB carbon dioxide increases | intercostal muscles\nC oxygen decreases | brain\nD oxygen decreases | intercostal muscles",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:37:39+00:00"
+ },
+ "q687": {
+  "status": "done",
+  "subpoints": [
+   "11.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "An experiment is set up to investigate the uptake of oxygen by germinating seeds.\n\n[Diagram showing two sealed test tubes connected to beakers of coloured water: Tube X contains germinating seeds and soda lime; Tube Y contains dead seeds rinsed in antiseptic and soda lime.]\n\nWhat happens to the levels of the coloured water at X and Y?\n\n[Table with columns: X, Y]\nA falls | rises\nB falls | unchanged\nC rises | falls\nD rises | unchanged",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:37:39+00:00"
+ },
+ "q688": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8",
+   "11.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Muscles are responsible for the ventilation of the lungs during breathing.\n\nWhich row describes their action during the inspiration of air?\n\n| | diaphragm muscles | external intercostal muscles | internal intercostal muscles |\nA | contract | contract | relax |\nB | contract | relax | contract |\nC | relax | contract | relax |\nD | relax | relax | contract |",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:38:27+00:00"
+ },
+ "q689": {
+  "status": "done",
+  "subpoints": [
+   "11.1.5",
+   "11.1.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows changes in the volume of air in the lungs of a person at rest, over a period of 30 seconds.\n\n[Graph of volume of air in lungs / dm^3 against time / s from 0 to 30. At rest, volume fluctuates between 1.0 and 1.5 dm^3 with about 6 breaths in 30 seconds.]\n\nWhich graph shows changes in the volume of air in the lungs of the same person immediately after they have done five minutes of vigorous exercise?\n\n[Four graphs A, B, C, D showing different rates and depths of breathing.]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:38:27+00:00"
+ },
+ "q690": {
+  "status": "done",
+  "subpoints": [
+   "11.1.5",
+   "11.1.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the rate and depth of a person's breathing before exercise.\n\n[Graph showing volume of air in the lungs during breathing / dm^3 against time / s from 0 to 8 seconds, with 2 breaths ranging from 1.5 to 2.0 dm^3.]\n\nWhich graph shows the rate and depth of breathing of the same person immediately after a period of exercise?\n\n[Four graphs A, B, C, D showing variations in breathing frequency and depth over 8 seconds.]",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:38:27+00:00"
+ },
+ "q691": {
+  "status": "done",
+  "subpoints": [
+   "11.1.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which is a function of the cartilage in the trachea?\n\nA gas exchange\nB prevents collapse of the trachea\nC produces mucus\nD traps bacteria",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:38:27+00:00"
+ },
+ "q692": {
+  "status": "done",
+  "subpoints": [
+   "11.1.8",
+   "11.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which row shows the correct combination of muscle contractions and the pressure in the thorax when breathing out?\n\n| | internal intercostal muscles | external intercostal muscles | diaphragm | pressure in thorax |\nA | contracted | contracted | contracted | high |\nB | contracted | relaxed | relaxed | high |\nC | relaxed | contracted | contracted | high |\nD | relaxed | relaxed | relaxed | low |",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:38:27+00:00"
+ },
+ "q693": {
+  "status": "done",
+  "subpoints": [
+   "11.1.5",
+   "11.1.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagrams show the depth and rate of breathing in a person at 12.00 pm and 1.00 pm.\n\n[Two graphs of volume against time / seconds from 0 to 70. The graph at 12.00 pm shows lower amplitude and fewer breathing cycles than at 1.00 pm.]\n\nWhat happens to the person's breathing between 12.00 pm and 1.00 pm?\n\n| | depth of breathing | rate of breathing |\nA | decreases | decreases |\nB | decreases | increases |\nC | increases | decreases |\nD | increases | increases |",
+  "type": "graph_or_diagram",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:38:27+00:00"
+ },
+ "q694": {
+  "status": "done",
+  "subpoints": [
+   "12.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which process uses energy released in respiration?\n\nA diffusion\nB evaporation\nC growth\nD osmosis",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:39:04+00:00"
+ },
+ "q695": {
+  "status": "done",
+  "subpoints": [
+   "12.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which row shows processes that all use energy from respiration?\n\n[Table showing processes: diffusion, cell division, osmosis, muscle contraction, passage of nerve impulses, active transport]\nA diffusion: X, cell division: ✓, osmosis: ✓, muscle contraction: ✓, passage of nerve impulses: ✓, active transport: ✓\nB diffusion: ✓, cell division: X, osmosis: ✓, muscle contraction: X, passage of nerve impulses: X, active transport: X\nC diffusion: ✓, cell division: X, osmosis: X, muscle contraction: ✓, passage of nerve impulses: X, active transport: X\nD diffusion: X, cell division: ✓, osmosis: X, muscle contraction: ✓, passage of nerve impulses: ✓, active transport: ✓\n\nkey\n✓ = uses energy from respiration\nX = does not use energy from respiration",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:39:04+00:00"
+ },
+ "q696": {
+  "status": "done",
+  "subpoints": [
+   "12.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which process could continue without energy from respiration?\n\nA active transport\nB growth\nC osmosis\nD protein synthesis",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:39:04+00:00"
+ },
+ "q697": {
+  "status": "done",
+  "subpoints": [
+   "12.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which actions use energy released from respiration?\n\n1 muscle contraction\n2 protein synthesis\n3 cell division\n4 transmitting nerve impulses\n\nA 1, 2, 3 and 4\nB 1, 2 and 4 only\nC 2 and 3 only\nD 3 and 4 only",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:39:04+00:00"
+ },
+ "q698": {
+  "status": "done",
+  "subpoints": [
+   "12.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The list shows some processes that take place in a human body.\n\n1 production of new red blood cells\n2 transmission of nerve impulses from the eyes to the brain\n3 diffusion of gases into and out of the lungs\n\nWhich processes use energy released by respiration?\n\nA 1 and 2 only\nB 1 and 3 only\nC 2 and 3 only\nD 1, 2 and 3",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:39:04+00:00"
+ },
+ "q699": {
+  "status": "done",
+  "subpoints": [
+   "12.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the link between muscle contraction, protein synthesis and the maintenance of a constant body temperature?\n\nA They are controlled by hormones.\nB They are examples of homeostasis.\nC They require energy.\nD They require carbon dioxide.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:39:04+00:00"
+ },
+ "q700": {
+  "status": "done",
+  "subpoints": [
+   "12.2.1",
+   "12.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which statement applies to respiration?\n\nA It involves enzymes.\nB Energy is absorbed.\nC It only takes place in animal cells.\nD Oxygen is released.",
+  "type": "conceptual",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:39:04+00:00"
+ },
+ "q701": {
+  "status": "done",
+  "subpoints": [
+   "12.2.1",
+   "12.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The apparatus shown was used to investigate aerobic respiration in seeds.\n\nThe apparatus was placed in a dark room.\n\n[Diagram showing a test tube containing seeds soaked in water, separated by wire mesh from a chemical which absorbs the gas produced by the seeds. A tube leading from the test tube contains a drop of coloured liquid positioned along a ruler.]\n\nAll environmental conditions were kept constant.\n\nWhat will happen in the apparatus?\n\n| gas taken in by the seeds | gas absorbed by the chemical in the wire mesh | direction of movement of the coloured liquid |\nA | carbon dioxide | oxygen | towards the seeds\nB | carbon dioxide | oxygen | away from the seeds\nC | oxygen | carbon dioxide | towards the seeds\nD | oxygen | carbon dioxide | away from the seeds",
+  "type": "practical",
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-04T10:39:04+00:00"
  }
 }
