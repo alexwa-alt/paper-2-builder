@@ -24,7 +24,7 @@ window.Vault = (() => {
   async function loadLock() {
     if (lock) return lock;
     const r = await fetch("data/staff/lock.json", { cache: "no-store" });
-    if (!r.ok) throw new Error("The staff tools have not been set up yet (data/staff/lock.json is missing).");
+    if (!r.ok) throw new Error("The staff tools have not been set up yet: run '0. Set up staff tools' on GitHub (see the README).");
     lock = await r.json();
     if (lock.version !== 1) throw new Error("This page is out of date. Please reload it.");
     return lock;

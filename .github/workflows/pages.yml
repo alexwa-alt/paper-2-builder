@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths: ["site/**"]
   workflow_run:
-    workflows: ["1. Extract questions", "2. Tag questions with Gemini", "4. Generate questions (staff)",
+    workflows: ["0. Set up staff tools", "1. Extract questions", "2. Tag questions with Gemini", "4. Generate questions (staff)",
                 "5. Apply staff decisions"]
     types: [completed]
   workflow_dispatch:

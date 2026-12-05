@@ -114,18 +114,28 @@ On the site, students can pick **AI-written** under *Exam year* to see only thes
 
 A batch of 8 uses roughly 12,000–15,000 tokens in total. That fits within Gemini's free tier, and costs a few US cents with Claude. Each run's token count and estimated cost are shown in the workflow's summary (Actions tab).
 
-**One-time setup**
+**One-time setup** (everything can be done in a browser, including on a phone)
 
 1. **Gemini key.** The tagging workflow already uses the repository secret `GEMINI_API_KEY`; generation uses the same one. An optional second key, `GEMINI_API_KEY2`, is tried if the first runs out of quota.
-2. **A GitHub token for the website.** GitHub → your picture → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token. Choose:
-   - Repository access: *Only select repositories*, and pick this repository.
+2. **A GitHub token for the website.** GitHub → your picture → Settings → Developer settings → Personal access tokens → **Fine-grained tokens**. Generate a new token, or edit the one made for the IBDT exam builder, and give it:
+   - Repository access: this repository (it can share a token with the IBDT repository).
    - Permissions: **Actions: Read and write**. Nothing else.
-   - An expiry date. When it expires, repeat steps 2 and 3.
 
    With this token the website can start workflows 4 and 5 and follow their progress, but it can't change any files.
-3. **The staff password.** On your own computer, in the repository folder, run `python scripts/staff_setup.py` (it needs `pip install cryptography pyyaml`). It asks for a new staff password (at least 10 characters) and the token. It then writes `site/data/staff/lock.json`, which holds a password check and the token encrypted with the password, plus an empty encrypted draft bank. Commit and push both files.
-4. **The same password as a secret.** Repository → Settings → Secrets and variables → Actions → New repository secret. Name it `SITE_PASSWORD` and paste exactly the same password. The workflows use it to open the draft bank.
-5. Share the password only with teachers. To change it, run `staff_setup.py` again, which asks for the old password and re-encrypts the drafts. Then update `SITE_PASSWORD`.
+3. **Two repository secrets.** Repository → Settings → Secrets and variables → Actions → New repository secret:
+   - `SITE_PASSWORD`: the staff password, at least 10 characters. It can be the same as the IBDT site's password.
+   - `GEN_DISPATCH_TOKEN`: the token from step 2.
+4. **Run the setup.** Actions → **0. Set up staff tools** → Run workflow. It writes `site/data/staff/lock.json`, which holds a password check and the token encrypted with the password, plus an empty encrypted draft bank. The site republishes itself a minute later.
+5. Share the password only with teachers.
+
+**Changing the password or renewing the token.**
+
+- **New token** (when it expires): update `GEN_DISPATCH_TOKEN` and run workflow 0 again.
+- **New password:**
+  1. Add the old password as the secret `OLD_SITE_PASSWORD`, so the drafts can be re-encrypted.
+  2. Change `SITE_PASSWORD`.
+  3. Run workflow 0 again.
+  4. You can then delete `OLD_SITE_PASSWORD`.
 
 **Using Claude instead of Gemini (optional).**
 
@@ -155,7 +165,7 @@ This writes the questions and their images to `gen-test/`. It needs `GEMINI_API_
 config.yaml                     settings, subjects, banks and contents pages
 input/                          syllabus PDFs (bank PDFs live on the release)
 scripts/common.py, extract.py, tag.py
-scripts/staff_setup.py          sets the staff password and the website's GitHub token
+scripts/staff_setup.py          sets up the staff tools from the secrets (run by workflow 0)
 scripts/generator/              AI question writing (generate.py), checks, drawing, applying decisions
 tests/                          tests for the generator (run automatically on every push)
 site/                           the website (published to GitHub Pages)
@@ -169,6 +179,7 @@ site/                           the website (published to GitHub Pages)
   .../generated.json            approved AI questions for a bank (images in <bank images>/gen/)
   staff.js, vault.js            the password-protected staff tools
 .github/workflows/
+  setup-staff.yml               0. Set up staff tools (run by hand after setting the secrets)
   extract.yml                   1. Extract questions (run by hand, choose the bank)
   tag.yml                       2. Tag questions with Gemini (hourly)
   pages.yml                     3. Publish site (automatic)

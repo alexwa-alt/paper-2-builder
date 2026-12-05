@@ -1,18 +1,18 @@
 """Set up (or change) the staff password for the website's Generate questions and Draft bank tools.
 
-Run on your own computer, in the repository folder:
-    python scripts/staff_setup.py
+Normally run by the workflow "0. Set up staff tools" (Actions tab), from two repository secrets:
+  SITE_PASSWORD        the staff password
+  GEN_DISPATCH_TOKEN   a fine-grained GitHub token that can only start workflows on this repository
+and, only when changing the password, OLD_SITE_PASSWORD (the previous one, to re-encrypt the drafts).
 
-It asks for:
-  - the staff password (also save it as the repository secret SITE_PASSWORD, exactly the same);
-  - a fine-grained GitHub token that can only start workflows on this repository (README: "Generating questions").
+It writes site/data/staff/lock.json (a password check and the token, encrypted with the password; nothing in it
+reveals either) and the encrypted draft bank, re-encrypting any drafts already there.
 
-It writes site/data/staff/lock.json: the password check and the token, encrypted with the password. Nothing in it
-reveals the password or the token. If a draft bank already exists, it asks for the old password and re-encrypts the
-drafts with the new one. Commit and push both files afterwards.
+You can also run it on your own computer: python scripts/staff_setup.py --ask   (prompts for everything).
 """
 import argparse
 import getpass
+import os
 import sys
 from pathlib import Path
 
@@ -26,36 +26,53 @@ import store  # noqa: E402
 import vault  # noqa: E402
 
 
+def existing_drafts(passwords):
+    """The current draft bank, opened with the first password that works (None if there is none yet)."""
+    old_lock = load_json(store.LOCK)
+    if not (old_lock and store.DRAFTS.exists()):
+        return None
+    for pw in passwords:
+        if pw:
+            try:
+                return store.load(vault.key_from_lock(old_lock, pw))
+            except vault.BadRequest:
+                continue
+    sys.exit("::error::The draft bank is encrypted with a different password. To change the password, add the "
+             "old one as the repository secret OLD_SITE_PASSWORD and run this again (README).")
+
+
+def setup(password, token, repo, ref, old_passwords=()):
+    if len(password) < 10:
+        sys.exit("::error::Use a staff password of at least 10 characters: anyone can download the encrypted files "
+                 "and try passwords.")
+    if not token:
+        sys.exit("::error::A GitHub token is needed so the website can start the generate and review workflows "
+                 "(secret GEN_DISPATCH_TOKEN, README).")
+    drafts = existing_drafts([*old_passwords, password])
+    lock = vault.new_lock(password, token, repo, ref)
+    save_json(store.LOCK, lock)
+    store.save(vault.key_from_lock(lock, password), drafts if drafts is not None else store.empty())
+    n = sum(len(b["drafts"]) for b in (drafts or store.empty())["banks"].values())
+    print(f"Staff tools set up for {repo} ({n} draft(s) kept).")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Set the staff password and GitHub token for the website.")
-    ap.add_argument("--repo", default="alexwa-alt/paper-2-builder", help="owner/name of this GitHub repository")
+    ap.add_argument("--ask", action="store_true", help="type the passwords and token instead of using secrets")
+    ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "alexwa-alt/paper-2-builder"))
     ap.add_argument("--ref", default="main", help="branch the workflows run on")
     args = ap.parse_args(argv)
-
-    old_lock = load_json(store.LOCK)
-    drafts = None
-    if old_lock and store.DRAFTS.exists():
-        old = getpass.getpass("Current staff password (to re-encrypt the draft bank): ")
-        try:
-            drafts = store.load(vault.key_from_lock(old_lock, old))
-        except vault.BadRequest:
-            sys.exit("That is not the current password. Nothing was changed.")
-
-    password = getpass.getpass("New staff password: ")
-    if len(password) < 10:
-        sys.exit("Use at least 10 characters: anyone can download the encrypted files and try passwords.")
-    if getpass.getpass("Type it again: ") != password:
-        sys.exit("The passwords don't match. Nothing was changed.")
-    token = getpass.getpass("GitHub fine-grained token (Actions: read and write, this repository only): ").strip()
-    if not token:
-        sys.exit("A token is needed so the website can start the generate and review workflows.")
-
-    lock = vault.new_lock(password, token, args.repo, args.ref)
-    save_json(store.LOCK, lock)
-    key = vault.key_from_lock(lock, password)
-    store.save(key, drafts if drafts is not None else store.empty())
-    print(f"Wrote {store.LOCK.relative_to(HERE.parent)} and {store.DRAFTS.relative_to(HERE.parent)}.")
-    print("Now: 1) set the repository secret SITE_PASSWORD to the same password; 2) commit and push both files.")
+    if args.ask:
+        old = getpass.getpass("Current staff password (Enter if there is none yet): ") if store.DRAFTS.exists() else ""
+        password = getpass.getpass("New staff password: ")
+        if getpass.getpass("Type it again: ") != password:
+            sys.exit("The passwords don't match. Nothing was changed.")
+        token = getpass.getpass("GitHub fine-grained token (Actions: read and write, this repository only): ").strip()
+        setup(password, token, args.repo, args.ref, [old])
+        print("Now set the repository secret SITE_PASSWORD to the same password, then commit and push.")
+    else:
+        setup(os.environ.get("SITE_PASSWORD", ""), os.environ.get("GEN_DISPATCH_TOKEN", "").strip(), args.repo,
+              args.ref, [os.environ.get("OLD_SITE_PASSWORD", "")])
 
 
 if __name__ == "__main__":
