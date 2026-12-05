@@ -13,6 +13,7 @@ For EVERY question, check:
    style (decision plus reason for conclusions; specific precautions with their reason; ecf where a part uses an
    earlier answer).
 6. Questions read like real Paper 6: clear command words, sensible order, no ambiguity.
+7. Figures (graphs, circuits, instrument scales) agree with the text and the mark scheme.
 
 Mark a question ok=false only for MAJOR problems: wrong physics or mark scheme, unrealistic or inconsistent data,
 missing information, outside the syllabus, or not fit to give students. Do not fail a question for style

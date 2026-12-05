@@ -37,16 +37,35 @@ class BatchReview(BaseModel):
 
 # ---------------------------------------------------------------- structured questions (Paper 6, later Paper 4)
 class Figure(BaseModel):
-    """A graph or grid drawn by code from these numbers (never an AI picture)."""
-    kind: Literal["graph", "grid"] = Field(description="graph: plotted data to read from; grid: blank graph paper "
-                                                       "for the student to plot on")
-    x_label: str = Field(description="graph only, 'quantity / unit', e.g. 'l / cm'; '' for grid")
-    y_label: str = Field(description="graph only, as x_label; '' for grid")
-    x_max: float = Field(description="graph only: right end of the x axis (axes start at 0); 0 for grid")
-    y_max: float = Field(description="graph only: top of the y axis; 0 for grid")
+    """A figure drawn by code from these values (never an AI picture). Fill only the fields for its kind."""
+    kind: Literal["graph", "grid", "circuit", "scale"] = Field(
+        description="graph: plotted data to read from; grid: blank graph paper for the student to plot on; "
+                    "circuit: circuit diagram; scale: an instrument showing a reading")
+    x_label: str = Field(default="", description="graph only, 'quantity / unit', e.g. 'l / cm'")
+    y_label: str = Field(default="", description="graph only, as x_label")
+    x_max: float = Field(default=0, description="graph only: right end of the x axis (axes start at 0)")
+    y_max: float = Field(default=0, description="graph only: top of the y axis")
     points: list[list[float]] = Field(default_factory=list, description="graph only: [[x, y], ...] plotted as "
                                                                          "crosses; [] for grid")
-    line: Literal["straight", "curve", "none"] = Field(description="graph only: line drawn through the points")
+    line: Literal["straight", "curve", "none"] = Field(default="none", description="graph only: line drawn "
+                                                                                   "through the points")
+    # circuit only
+    supply: Literal["cell", "battery", "dc", "ac", ""] = Field(default="", description="circuit only")
+    series: list[str] = Field(default_factory=list, description="circuit only: components in the main loop after "
+                                                                "the supply, e.g. 'switch', 'resistor R1', 'ammeter'")
+    parallel: list[list[str]] = Field(default_factory=list, description="circuit only: 2+ branches between two "
+                                                                        "junctions, each a list of components")
+    voltmeters: list[str] = Field(default_factory=list, description="circuit only: labels of components with a "
+                                                                    "voltmeter across them, e.g. ['R1']")
+    # scale only
+    instrument: Literal["ruler", "thermometer", "measuring_cylinder", "ammeter", "voltmeter", "newton_meter", ""] = \
+        Field(default="", description="scale only")
+    scale_min: float = Field(default=0, description="scale only")
+    scale_max: float = Field(default=0, description="scale only")
+    major_step: float = Field(default=0, description="scale only: numbered divisions")
+    minor_per_major: int = Field(default=0, description="scale only: small divisions per numbered one")
+    reading: float = Field(default=0, description="scale only: the value it shows")
+    unit: str = Field(default="", description="scale only")
 
 
 class Part(BaseModel):
