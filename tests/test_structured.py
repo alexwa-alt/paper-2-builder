@@ -326,3 +326,9 @@ def test_burette_and_gas_syringe():
         assert png[:4] == b"\x89PNG" and size
         assert "<svg" in figures.preview_svg(spec)
     assert figures.scale_problems(dict(burette, reading=24.33))       # between half-divisions
+
+
+def test_unitless_chemistry_columns():
+    for head in ("pH", "Rf value", "titration", "tube"):
+        assert checks.NO_UNIT.search(head)
+    assert not checks.NO_UNIT.search("temperature")

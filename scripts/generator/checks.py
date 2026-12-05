@@ -253,7 +253,8 @@ def fit_line(points):
 
 
 NO_UNIT = re.compile(r"\b(sin|cos|tan|ratio|index|magnification|number|trial|experiment|reading|test|"
-                     r"efficiency|n|N)\b|^\s*1\s*/", re.I)    # quantities and columns that have no unit
+                     r"efficiency|n|N|pH|R\s*f|Rf|run|rough|titration|tube|sample|beaker|flask|group|period|"
+                     r"charge|atomic|protons?|neutrons?|electrons?)\b|^\s*1\s*/", re.I)    # columns with no unit
 RANGE = re.compile(r"([-−]?\d+(?:\.\d+)?)\s*(?:-|–|—|to)\s*([-−]?\d+(?:\.\d+)?)")
 
 
