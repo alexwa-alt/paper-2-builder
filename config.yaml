@@ -33,7 +33,7 @@ generator:
   allow_claude_from_site: true   # staff can choose Claude in the website's Generate dialog (paid per use)
   batch_size: 8             # questions written (and reviewed) per AI call: bigger batches share the fixed instructions
   max_questions_per_run: 24
-  max_runs_per_day: 6       # across all subjects
+  max_runs_per_day: 15      # across all subjects and both engines
   max_calls_per_run: 12     # per engine (writer and reviewer each): a hard cap on spending
   examples: 4               # past-paper questions shown to the writer as style examples (as short text)
   gemini:
