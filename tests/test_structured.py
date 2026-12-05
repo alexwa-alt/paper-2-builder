@@ -1,0 +1,143 @@
+"""Paper 6 (structured) questions: schema, free checks, figures, page drawing, release and the generate loop."""
+import copy
+import json
+import random
+from pathlib import Path
+
+import checks
+import figures
+import generate
+import render
+import review_apply
+import store
+from common import load_config
+from conftest import FakeEngine
+from schema import GenStructuredBatch
+
+GOOD = json.loads((Path(__file__).parent / "data_p6_sample.json").read_text(encoding="utf-8"))
+SKILLS = {"readings", "tables", "graphs", "calculations", "conclusions", "planning", "precautions", "drawings"}
+
+
+def q(**changes):
+    out = copy.deepcopy(GOOD)
+    out.update(changes)
+    return out
+
+
+def errors(draft, others=()):
+    return checks.check_structured(draft, {"1.1.3", "1.1.1"}, SKILLS, (), others, (5, 12))
+
+
+def test_schema_accepts_sample():
+    GenStructuredBatch.model_validate({"questions": [GOOD]})
+
+
+def test_good_question_passes():
+    assert errors(q()) == []
+
+
+def test_marks_must_match_mark_points():
+    bad = q()
+    bad["parts"][0]["marks"] = 2
+    assert any("mark points" in e for e in errors(bad))
+
+
+def test_working_must_appear_in_mark_points():
+    bad = q()
+    bad["parts"][1]["working"] = "31.2/10"
+    assert any("working gives 3.12" in e for e in errors(bad))
+
+
+def test_table_headings_and_blanks():
+    bad = q()
+    bad["table"][0][1] = "time"
+    assert any("quantity / unit" in e for e in errors(bad))
+    bad = q()
+    bad["parts"][2]["answer"] = "lines"
+    bad["parts"][2]["lines"] = 1
+    assert any("empty cells but no part" in e for e in errors(bad))
+
+
+def test_grid_part_needs_grid_figure_and_pictures_refused():
+    bad = q(figures=[])
+    errs = errors(bad)
+    assert any("figure of kind 'grid'" in e for e in errs) and any("tagged 'graphs'" in e for e in errs)
+    bad = q(context=GOOD["context"] + " The apparatus is shown in the diagram below.")
+    assert any("picture or diagram" in e for e in errors(bad))
+
+
+def test_graph_points_must_be_straight():
+    graph = {"kind": "graph", "x_label": "l / cm", "y_label": "T² / s²", "x_max": 100, "y_max": 5,
+             "points": [[20, 0.8], [40, 1.6], [60, 3.9], [80, 3.2]], "line": "straight"}
+    bad = q(figures=[GOOD["figures"][0], graph])
+    assert any("not on a straight line" in e for e in errors(bad))
+    graph["points"][2] = [60, 2.41]
+    assert errors(q(figures=[GOOD["figures"][0], graph])) == []
+
+
+def test_total_marks_range():
+    bad = q(parts=GOOD["parts"][:1] + GOOD["parts"][4:])
+    assert any("in total" in e for e in errors(bad))
+
+
+def test_figures_and_pages_draw(tmp_path):
+    data, (w, h) = figures.draw({"kind": "graph", "x_label": "V / V", "y_label": "I / A", "x_max": 6, "y_max": 0.5,
+                                 "points": [[1, 0.08], [2, 0.16], [3, 0.24], [4, 0.32]], "line": "straight"}, dpi=100)
+    assert data[:4] == b"\x89PNG" and w > 140 and h > 100
+    pages, ms = render.save_structured(q(), tmp_path, "t", "images/x/gen", dpi=100)
+    assert len(pages) >= 1 and len(ms) == 1
+    assert all(p["h_mm"] <= render.PAGE_H_MM + 1 for p in pages)
+    assert (tmp_path / "t_1.png").exists() and (tmp_path / "t_ms1.png").exists()
+    assert pages[0]["image"] == "images/x/gen/t_1.png"
+
+
+def test_released_entry_shape_and_edit(tmp_path, monkeypatch):
+    cfg = load_config()
+    monkeypatch.setattr(review_apply, "bank_paths", lambda c, b: {"images": tmp_path, "image_prefix": "images/p6"})
+    draft = q(id="gen-p6-1", bank="physics-p6", section="1.1", chapter=1, engine="claude", model="m")
+    review_apply.apply_edit(draft, {"parts": [{"text": "Explain why 20 oscillations are timed."}]})
+    assert draft["parts"][0]["text"] == "Explain why 20 oscillations are timed."
+    try:
+        review_apply.apply_edit(draft, {"parts": [{"marks": 3}]})
+        raise AssertionError("an edit that breaks the marks should be refused")
+    except ValueError:
+        pass
+    draft["parts"][0]["marks"] = 1
+    entry = review_apply.released_entry(cfg, draft)
+    assert entry["pages"] and entry["ms"] and entry["ms_status"] == "ok" and entry["answer"] is None
+    assert entry["tag"]["marks"] == 8 and "graphs" in entry["tag"]["skills"]
+    assert entry["pages"][0]["image"].startswith("images/p6/gen/gen-p6-1_")
+
+
+def spring_question():
+    out = q(context="A student investigates how the extension of a spring depends on the load hung from it. She "
+                    "measures the unstretched length with a metre rule, then adds loads and records each new length.",
+            subpoints=["1.1.1"])
+    texts = ["Suggest why she checks that the spring returns to its original length.",
+             "Calculate the extension when the reading on the rule changes from 4.8 cm to 7.9 cm.",
+             "Work out the missing load values and write them into the empty cells.",
+             "Draw a graph of extension e on the vertical axis against load F on the horizontal axis.",
+             "State one way of reading the pointer position more reliably."]
+    for part, text in zip(out["parts"], texts):
+        part["text"] = text
+    out["parts"][1]["working"] = "7.9-4.8"
+    out["parts"][1]["mark_points"] = ["3.1 (cm)"]
+    out["parts"][2]["working"] = ""
+    return out
+
+
+def test_generate_p6_end_to_end():
+    cfg = load_config()
+    writer = FakeEngine([{"questions": [q(), q()]},             # the second is a copy of the first: checks fail it
+                         {"questions": [spring_question()]}])    # the repair replaces it
+    reviewer = FakeEngine([{"verdicts": [{"n": 1, "ok": True}, {"n": 2, "ok": True}]}])
+    request = {"bank": "physics-p6", "count": 2, "section": "1.1"}
+    drafts, stats = generate.generate(cfg, request, writer, reviewer, store.empty(), random.Random(2))
+    assert len(drafts) == 2 and stats[0] == {"written": 2, "failed_checks": 1, "failed_review": 0, "kept": 2}
+    assert [c["schema"] for c in writer.sent] == ["GenStructuredBatch", "GenStructuredBatch"]
+    task = writer.sent[0]["contents"][1]
+    assert "Paper 6" in task and "Skills (cite from these)" in task and "marks in total" in task
+    assert "Alternative to Practical" in str(writer.sent[0]["contents"][0])
+    assert "too close to another question" in writer.sent[1]["contents"][1]
+    assert all(d["bank"] == "physics-p6" and d["section"] == "1.1" for d in drafts)
+    assert '"parts"' in reviewer.sent[0]["contents"][1]      # the reviewer sees the whole structured draft

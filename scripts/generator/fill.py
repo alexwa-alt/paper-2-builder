@@ -22,13 +22,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
-from common import load_config  # noqa: E402
+from common import get_bank, load_config  # noqa: E402
 
 import generate  # noqa: E402
 import store  # noqa: E402
 import vault  # noqa: E402
 from gemini import QuotaError  # noqa: E402
 
+STRUCTURED_ROUND = 12      # Paper 6 questions per round
 ROUND = 48                 # questions per round (one save per round keeps the repository history small)
 PAGES_EVERY_S = 30 * 60    # republish the site this often, so teachers can start approving
 
@@ -63,10 +64,16 @@ def fill(cfg, key, bank_id, target, max_usd, engine, fill_id, hours, push=False,
             return "budget"
         if clock() - start > hours * 3600:
             return "time"
-        count = min(ROUND, target - n)
-        batches = len(generate.batch_sizes(count, int(gcfg.get("batch_size", 8))))
-        round_cfg = {**cfg, "generator": {**gcfg, "max_questions_per_run": count,
-                                          "max_calls_per_run": 3 * batches + 2}}
+        if get_bank(cfg, bank_id)["kind"] == "mcq":
+            count = min(ROUND, target - n)
+            batches = len(generate.batch_sizes(count, int(gcfg.get("batch_size", 8))))
+            round_gcfg = {**gcfg, "max_questions_per_run": count}
+        else:                                    # structured: a few long questions per batch
+            scfg = generate.structured_cfg(gcfg)
+            count = min(STRUCTURED_ROUND, target - n)
+            batches = len(generate.batch_sizes(count, int(scfg["batch_size"])))
+            round_gcfg = {**gcfg, "structured": {**scfg, "max_questions_per_run": count}}
+        round_cfg = {**cfg, "generator": {**round_gcfg, "max_calls_per_run": 3 * batches + 2}}
         writer, reviewer, prices = make_engines(round_cfg["generator"], engine)
         request = {"bank": bank_id, "count": count}
         try:

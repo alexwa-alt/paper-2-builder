@@ -38,10 +38,11 @@ import store  # noqa: E402
 import vault  # noqa: E402
 from claude import Fixed  # noqa: E402
 from gemini import QuotaError  # noqa: E402
-from schema import BatchReview, GenBatch  # noqa: E402
+from schema import BatchReview, GenBatch, GenStructuredBatch  # noqa: E402
 
 PROMPTS = HERE / "prompts"
 NOTES_IN_PROMPT = 6
+STRUCTURED_FIELDS = ("context", "table", "figures", "parts", "skills", "subpoints", "difficulty", "summary")
 STEMS_IN_PROMPT = 10
 
 
@@ -103,7 +104,21 @@ def difficulty_text(d):
     return {"1": "1 (easier)", "2": "2 (standard)", "3": "3 (harder)"}.get(str(d or ""), "a mix, mostly 2")
 
 
-def task_text(bank, target, n, request, examples, notes, stems):
+def marks_text(gcfg):
+    lo, hi = structured_cfg(gcfg)["marks"]
+    return f"{lo} to {hi}"
+
+
+def structured_cfg(gcfg):
+    """Settings for structured (Paper 6) questions, with defaults."""
+    s = dict(gcfg.get("structured") or {})
+    s.setdefault("batch_size", 2)
+    s.setdefault("max_questions_per_run", 6)
+    s["marks"] = tuple(s.get("marks") or (6, 12))
+    return s
+
+
+def task_text(bank, target, n, request, examples, notes, stems, extra_subs=None, name="writer_task.md"):
     ex = ""
     if examples:
         ex = "\nEXAMPLE QUESTIONS (style only; do not copy)\n" + "\n".join(f"- {e}" for e in examples) + "\n"
@@ -112,17 +127,24 @@ def task_text(bank, target, n, request, examples, notes, stems):
         avoid += "\nALREADY WRITTEN FOR THIS SECTION (don't repeat)\n" + "\n".join(f"- {s}" for s in stems) + "\n"
     if notes:
         avoid += "\nTEACHERS REJECTED EARLIER AI QUESTIONS FOR\n" + "\n".join(f"- {r}" for r in notes) + "\n"
-    return Template(prompt("writer_task.md")).substitute(
-        count=n, subject=bank["subject_name"], code=bank["code"], section=target["section"],
-        section_title=target["section_title"], level_text=level_text(target["level"]),
-        difficulty_text=difficulty_text(request.get("difficulty")), objectives=objectives_text(target),
-        examples=ex, avoid=avoid)
+    subs = dict(extra_subs or {})
+    subs.update(count=n, subject=bank["subject_name"], code=bank["code"], section=target["section"],
+                section_title=target["section_title"], level_text=level_text(target["level"]),
+                difficulty_text=difficulty_text(request.get("difficulty")), objectives=objectives_text(target),
+                examples=ex, avoid=avoid)
+    return Template(prompt(name)).substitute(subs)
 
 
 def numbered(qs, problems=None):
     """Compact JSON of drafts for the reviewer or a repair, numbered from 1."""
     out = []
     for i, q in enumerate(qs, 1):
+        if "parts" in q:      # structured: the draft as written (it is already compact)
+            item = {"n": i, **{k: v for k, v in q.items() if k in STRUCTURED_FIELDS}}
+            if problems:
+                item["problems"] = problems[i - 1]
+            out.append(json.dumps(item, ensure_ascii=False, separators=(",", ":")))
+            continue
         item = {"n": i, "stem": q["stem"], **({"table": q["table"]} if q.get("table") else {}),
                 "options": [f"{x}: {o}" for x, o in zip("ABCD", q["options"])], "answer": q["answer"],
                 "subpoints": q["subpoints"], "level": q.get("level"), "difficulty": q.get("difficulty"),
@@ -149,17 +171,33 @@ class Batch:
                                                                         if q.get("section") == target["section"]])
         self.request, self.notes, self.cfg = request, notes, cfg
         self.stats = {"written": 0, "failed_checks": 0, "failed_review": 0, "kept": 0}
-        self.rules = Fixed(prompt("writer_rules.md"))
-        self.review_rules = Fixed(prompt("reviewer_rules.md"))
+        self.structured = bank["kind"] != "mcq"
+        pre = "p6_" if self.structured else ""
+        self.pre = pre
+        self.schema = GenStructuredBatch if self.structured else GenBatch
+        self.rules = Fixed(prompt(pre + "writer_rules.md"))
+        self.review_rules = Fixed(prompt(pre + "reviewer_rules.md"))
+        self.skills = allowed_skills(cfg, data) if self.structured else []
+        self.focus = []
+        self.marks = structured_cfg(cfg.get("generator") or {})["marks"]
 
     def subs(self):
-        return dict(subject=self.bank["subject_name"], code=self.bank["code"], section=self.target["section"],
-                    section_title=self.target["section_title"], objectives=objectives_text(self.target))
+        out = dict(subject=self.bank["subject_name"], code=self.bank["code"], section=self.target["section"],
+                   section_title=self.target["section_title"], objectives=objectives_text(self.target))
+        if self.structured:
+            out.update(skills=", ".join(self.skills), focus=", ".join(self.focus) or "a range of skills",
+                       marks_text=f"{self.marks[0]} to {self.marks[1]}")
+        return out
+
+    def check_one(self, q, others):
+        if self.structured:
+            return checks.check_structured(q, self.valid, set(self.skills), self.existing, others, self.marks)
+        return checks.check(strip_letters(q), self.valid, self.existing, others)
 
     def check_all(self, qs, kept):
         good, bad = [], []
         for q in qs:
-            errs = checks.check(strip_letters(q), self.valid, self.existing, kept + good)
+            errs = self.check_one(q, kept + good)
             (bad if errs else good).append((q, errs) if errs else q)
         return good, bad
 
@@ -167,16 +205,16 @@ class Batch:
         """failed: [(draft, [problems])]. One light call for all of them; returns the corrected drafts."""
         if not failed or not self.writer.has_budget():
             return []
-        text = Template(prompt("repair_task.md")).substitute(
+        text = Template(prompt(self.pre + "repair_task.md")).substitute(
             count=len(failed), questions=numbered([q for q, _ in failed], [p for _, p in failed]), **self.subs())
-        reply = self.writer.ask([self.rules, text], GenBatch, light=True)
+        reply = self.writer.ask([self.rules, text], self.schema, light=True)
         return [q.model_dump() for q in reply.questions][: len(failed)]
 
     def review(self, qs, light=False):
         """[(draft, problems)] for each draft (problems empty = passed)."""
         if not qs:
             return []
-        text = Template(prompt("reviewer_task.md")).substitute(questions=numbered(qs), **self.subs())
+        text = Template(prompt(self.pre + "reviewer_task.md")).substitute(questions=numbered(qs), **self.subs())
         reply = self.reviewer.ask([self.review_rules, text], BatchReview, temperature=0.2, light=light)
         verdicts = {v.n: v for v in reply.verdicts}
         out = []
@@ -189,8 +227,9 @@ class Batch:
         return out
 
     def run(self, n, examples, stems):
-        text = task_text(self.bank, self.target, n, self.request, examples, self.notes, stems)
-        drafts = [q.model_dump() for q in self.writer.ask([self.rules, text], GenBatch).questions][:n]
+        text = task_text(self.bank, self.target, n, self.request, examples, self.notes, stems,
+                         self.subs(), self.pre + "writer_task.md")
+        drafts = [q.model_dump() for q in self.writer.ask([self.rules, text], self.schema).questions][:n]
         self.stats["written"] = len(drafts)
         good, bad = self.check_all(drafts, [])
         self.stats["failed_checks"] = len(bad)
@@ -219,12 +258,20 @@ def batch_sizes(count, size):
     return sizes
 
 
+def allowed_skills(cfg, data):
+    """Practical skills a draft may cite: those past papers of this bank use (all of them for an AI-only bank)."""
+    every = list(cfg.get("skills") or {})
+    used = {s for t in data["tags"].values() for s in t.get("skills") or []}
+    return [s for s in every if s in used] if used else [s for s in every if s != "tests"]
+
+
 def recent_notes(data_store, bank_id):
     return [n["reason"] for n in data_store["notes"] if n.get("bank") == bank_id and n.get("reason")][-NOTES_IN_PROMPT:]
 
 
 def stems_for(extra, section):
-    return [context.shorten(q["stem"], 90) for q in extra if q.get("section") == section][-STEMS_IN_PROMPT:]
+    return [context.shorten(q.get("stem") or q.get("summary") or context.text_of(q), 90)
+            for q in extra if q.get("section") == section][-STEMS_IN_PROMPT:]
 
 
 def generate(cfg, request, writer, reviewer, data_store, rng=None):
@@ -236,8 +283,13 @@ def generate(cfg, request, writer, reviewer, data_store, rng=None):
     bank = data["bank"]
     released = store.load_generated(cfg, bank_id)["questions"]
     extra = list(store.bank_store(data_store, bank_id)["drafts"]) + list(released)
-    count = max(1, min(int(request.get("count") or gcfg.get("batch_size", 8)), int(gcfg.get("max_questions_per_run", 24))))
-    sizes = batch_sizes(count, int(gcfg.get("batch_size", 8)))
+    if bank["kind"] == "mcq":
+        size, most = int(gcfg.get("batch_size", 8)), int(gcfg.get("max_questions_per_run", 24))
+    else:
+        scfg = structured_cfg(gcfg)
+        size, most = int(scfg["batch_size"]), int(scfg["max_questions_per_run"])
+    count = max(1, min(int(request.get("count") or size), most))
+    sizes = batch_sizes(count, size)
     if len(sizes) > 1 and hasattr(writer, "cache_fixed"):
         writer.cache_fixed = reviewer.cache_fixed = True       # the same rules are sent several times
     notes = recent_notes(data_store, bank_id)
@@ -247,6 +299,10 @@ def generate(cfg, request, writer, reviewer, data_store, rng=None):
         log(f"Batch of {n}: section {target['section']} ({len(target['objectives'])} objectives)")
         examples = context.examples_for(data, target, int(gcfg.get("examples", 4)), rng, released)
         b = Batch(writer, reviewer, bank, target, data, extra, request, notes, cfg)
+        if b.structured:
+            wanted = [x for x in request.get("skills") or [] if x in b.skills]
+            b.focus = wanted or context.focus_skills(data, [q for q in extra if "parts" in q or q.get("pages")],
+                                                     b.skills, 2, rng)
         try:
             kept = b.run(n, examples, stems_for(extra, target["section"]))
         except QuotaError as e:
@@ -256,7 +312,8 @@ def generate(cfg, request, writer, reviewer, data_store, rng=None):
         for q in kept:
             q.update({"bank": bank_id, "section": target["section"], "chapter": target["chapter"],
                       "requested_level": target["level"]})
-        checks.balance_answers(kept, seed=f"{bank_id}-{len(extra)}")
+        if not b.structured:
+            checks.balance_answers(kept, seed=f"{bank_id}-{len(extra)}")
         out += kept
         extra += kept
         stats.append(b.stats)
@@ -292,7 +349,8 @@ def save_drafts(key, bank_id, drafts, run, push=False):
 def request_from_args(args):
     return {"bank": args.bank, "count": args.count, "section": args.section or "",
             "subpoints": [c for c in (args.subpoints or "").split(",") if c.strip()],
-            "level": args.level or "", "difficulty": args.difficulty or ""}
+            "level": args.level or "", "difficulty": args.difficulty or "",
+            "skills": [x for x in (args.skills or "").split(",") if x.strip()]}
 
 
 def set_output(name, value):
@@ -317,6 +375,7 @@ def main(argv=None):
     ap.add_argument("--subpoints", help="comma-separated objective codes, e.g. 1.5.1,1.5.3")
     ap.add_argument("--level", choices=["", "core", "extended"])
     ap.add_argument("--difficulty", choices=["", "1", "2", "3"])
+    ap.add_argument("--skills", help="Paper 6: comma-separated skills to include, e.g. graphs,planning")
     ap.add_argument("--engine", choices=["gemini", "claude"])
     ap.add_argument("--request", help="encrypted request from the website")
     ap.add_argument("--dry-run", action="store_true", help="don't touch the draft bank; write to --out")
@@ -375,7 +434,10 @@ def main(argv=None):
         import render
         for i, q in enumerate(drafts, 1):
             q["id"] = f"dry-{i:02d}"
-            render.save(q, out / f"{q['id']}.png", dpi=cfg.get("render_dpi", 200))
+            if "parts" in q:
+                render.save_structured(q, out, q["id"], ".", dpi=cfg.get("render_dpi", 200))
+            else:
+                render.save(q, out / f"{q['id']}.png", dpi=cfg.get("render_dpi", 200))
         (out / "drafts.json").write_text(json.dumps({"drafts": drafts, "stats": stats, "usage": used},
                                                     ensure_ascii=False, indent=1), encoding="utf-8")
         log(f"Wrote {len(drafts)} questions to {out}")

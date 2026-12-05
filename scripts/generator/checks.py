@@ -224,3 +224,154 @@ def balance_answers(items, seed=""):
         it["options"], it["answer"] = opts, target
         used[target] += 1
     return items
+
+
+# ---------------------------------------------------------------- structured questions (Paper 6)
+PICTURE_WORDS = re.compile(r"\b(photograph|picture|(?:the|this) diagram|diagram (?:below|above)|circuit diagram "
+                           r"(?:below|above)|shown below|shown above)\b", re.I)
+FIG_REF = re.compile(r"\bFig(?:ure|\.)?\s*(\d+)", re.I)
+LABEL = re.compile(r"^\(([a-h])\)(?:\s*\((i|ii|iii|iv|v|vi)\))?$")
+HEADING_UNIT = re.compile(r"\S\s*/\s*\S")
+MAX_PART_LINES = 4
+STRAIGHT_R2 = 0.995       # a graph drawn "straight" must have its points on a line this closely
+
+
+def fit_line(points):
+    """(gradient, intercept, r²) of the least-squares line through points."""
+    n = len(points)
+    xs, ys = [p[0] for p in points], [p[1] for p in points]
+    mx, my = sum(xs) / n, sum(ys) / n
+    sxx = sum((x - mx) ** 2 for x in xs)
+    syy = sum((y - my) ** 2 for y in ys)
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    if not sxx:
+        return 0.0, my, 0.0
+    m = sxy / sxx
+    r2 = 1.0 if not syy else sxy * sxy / (sxx * syy)
+    return m, my - m * mx, r2
+
+
+def is_number(cell):
+    return bool(re.fullmatch(r"[-−]?\d+(?:\.\d+)?(?:\s*[×x]\s*10\s*[-−⁻]?[\d⁰¹²³⁴⁵⁶⁷⁸⁹]+)?", norm(cell)))
+
+
+def check_structured(q, valid_codes, valid_skills, existing=(), others=(), marks_range=(5, 13)):
+    """Problems with one structured draft (a dict shaped like schema.GenStructured), with the same quiet fixes as
+    check(). valid_skills: skill keys it may cite. marks_range: (least, most) total marks."""
+    errors = []
+    q["context"] = norm(q.get("context"))
+    q["summary"] = norm(q.get("summary"))
+    q["subpoints"] = list(dict.fromkeys(c for c in q.get("subpoints") or [] if c in valid_codes))
+    q["skills"] = list(dict.fromkeys(s for s in q.get("skills") or [] if s in valid_skills))
+    try:
+        q["difficulty"] = min(3, max(1, int(q.get("difficulty") or 2)))
+    except (TypeError, ValueError):
+        q["difficulty"] = 2
+    q["table"] = [[norm(c) for c in row] for row in q.get("table") or []]
+    while q["table"] and not any(q["table"][-1]):
+        q["table"].pop()
+    figures = q.get("figures") or []
+    parts = q.get("parts") or []
+    for p in parts:
+        p["label"], p["text"] = norm(p.get("label")).replace(" ", ""), norm(p.get("text"))
+        p["mark_points"] = [norm(m) for m in p.get("mark_points") or [] if norm(m)]
+        p["working"] = norm(p.get("working"))
+
+    if not q["subpoints"]:
+        errors.append("cite at least one of the syllabus codes you were given")
+    if not q["skills"]:
+        errors.append("cite at least one of the skills you were given")
+    if len(q["context"]) < 40:
+        errors.append("describe the investigation in the context before part (a)")
+    if not 3 <= len(parts) <= 10:
+        errors.append("give between 3 and 8 parts")
+    labels = [p["label"] for p in parts]
+    if len(set(labels)) < len(labels):
+        errors.append("two parts have the same label")
+    bad_labels = [x for x in labels if not LABEL.match(x)]
+    if bad_labels:
+        errors.append(f"label parts (a), (b), (b)(i) ...; '{bad_labels[0]}' is not a part label")
+
+    total = 0
+    for p in parts:
+        name = f"part {p['label'] or '?'}"
+        marks = p.get("marks") or 0
+        total += max(0, marks)
+        if not p["text"]:
+            errors.append(f"{name} has no text")
+        if marks < 1:
+            errors.append(f"{name} must be worth at least 1 mark")
+        elif marks != len(p["mark_points"]):
+            errors.append(f"{name} is worth {marks} marks but has {len(p['mark_points'])} mark points: give one "
+                          "mark point per mark")
+        kind = p.get("answer")
+        if kind == "lines" and not 1 <= (p.get("lines") or 0) <= MAX_PART_LINES:
+            p["lines"] = min(MAX_PART_LINES, max(1, p.get("lines") or 1))
+        fig = p.get("figure") or 0
+        if fig and not 1 <= fig <= len(figures):
+            errors.append(f"{name} uses Fig. {fig}, which is not given")
+        if kind == "grid" and not (fig and fig <= len(figures) and figures[fig - 1].get("kind") == "grid"):
+            errors.append(f"{name} asks for a plot: give it a figure of kind 'grid' and its number")
+        if kind == "table" and not any(c == "" for r in q["table"][1:] for c in r):
+            errors.append(f"{name} asks the student to complete Table 1, but the table has no empty cells")
+        if p["working"]:
+            try:
+                value = evaluate(p["working"])
+            except ValueError:
+                errors.append(f"{name}: the working '{p['working']}' is not a plain arithmetic expression")
+            else:
+                if not p["mark_points"] or not any(matches_number(value, m) for m in p["mark_points"]):
+                    errors.append(f"{name}: the working gives {value:.4g}, which no mark point contains: check the "
+                                  "science and the arithmetic, then fix the mark points or the working")
+    lo, hi = marks_range
+    if parts and not lo <= total <= hi:
+        errors.append(f"the question is worth {total} marks in total; make it {lo} to {hi}")
+
+    text = q["context"] + " " + " ".join(p["text"] for p in parts)
+    if PICTURE_WORDS.search(text):
+        errors.append("the question refers to a picture or diagram, but only text, Table 1 and graphs can be "
+                      "printed: describe the apparatus and readings in words")
+    for m in FIG_REF.finditer(text):
+        if not 1 <= int(m.group(1)) <= len(figures):
+            errors.append(f"the text refers to Fig. {m.group(1)}, which is not given")
+            break
+    if re.search(r"\bTable\s*1\b", text) and not q["table"]:
+        errors.append("the text refers to Table 1, but no table is given")
+    if q["table"]:
+        rows = q["table"]
+        if len({len(r) for r in rows}) > 1:
+            errors.append("every row of Table 1 must have the same number of cells")
+        if len(rows) > MAX_TABLE_ROWS + 1:
+            errors.append(f"keep Table 1 to at most {MAX_TABLE_ROWS} data rows")
+        for j, head in enumerate(rows[0]):
+            col = [r[j] for r in rows[1:] if j < len(r) and r[j]]
+            if col and all(is_number(c) for c in col) and not HEADING_UNIT.search(head):
+                errors.append(f"write the Table 1 heading '{head}' as 'quantity / unit' (numbers only in the cells)")
+                break
+        if any(c == "" for r in rows[1:] for c in r) and not any(p.get("answer") == "table" for p in parts):
+            errors.append("Table 1 has empty cells but no part asks the student to complete it")
+    for k, f in enumerate(figures, 1):
+        if f.get("kind") == "graph":
+            pts = [p for p in f.get("points") or [] if len(p) == 2]
+            if len(pts) < 4:
+                errors.append(f"Fig. {k} is a graph: give at least 4 points")
+                continue
+            if not (norm(f.get("x_label")) and norm(f.get("y_label"))):
+                errors.append(f"label both axes of Fig. {k} as 'quantity / unit'")
+            if (f.get("x_max") or 0) <= 0 or (f.get("y_max") or 0) <= 0 or any(
+                    not 0 <= x <= f["x_max"] or not 0 <= y <= f["y_max"] for x, y in pts):
+                errors.append(f"every point of Fig. {k} must lie between 0 and x_max, y_max")
+            if f.get("line") == "straight" and fit_line(pts)[2] < STRAIGHT_R2:
+                errors.append(f"the points of Fig. {k} are not on a straight line, but the line is 'straight'")
+    if "graphs" in q["skills"] and not figures:
+        errors.append("the question is tagged 'graphs' but has no graph or grid")
+    if "tables" in q["skills"] and not q["table"]:
+        errors.append("the question is tagged 'tables' but has no Table 1")
+
+    if any(similarity(text, e) > SIMILAR for e in existing):
+        errors.append("too close to a question already in the bank: use a different investigation")
+    if any(o is not q and similarity(text, " ".join([o.get("context", "")] + [p.get("text", "") for p in
+                                                                             o.get("parts") or []])) > SIMILAR
+           for o in others):
+        errors.append("too close to another question in this batch")
+    return errors

@@ -19,7 +19,7 @@ on:
       bank:
         description: "By hand only: question bank"
         type: choice
-        options: [physics-p2, biology-p2, chemistry-p2]
+        options: [physics-p2, biology-p2, chemistry-p2, physics-p6]
         default: physics-p2
       count:
         description: "By hand only: how many questions (1-24)"

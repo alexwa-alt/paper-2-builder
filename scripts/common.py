@@ -67,6 +67,7 @@ def bank_paths(cfg, bank_id):
 def write_manifest(cfg):
     """Tell the website which subjects and banks exist and which have questions."""
     subjects = []
+    ai_structured = set(((cfg.get("generator") or {}).get("structured") or {}).get("banks") or [])
     for skey, s in cfg["subjects"].items():
         banks = []
         for bkey, b in s["banks"].items():
@@ -77,6 +78,8 @@ def write_manifest(cfg):
                 "minutes_per_mark": b.get("minutes_per_mark"),
                 "data": b["data_dir"],
                 "available": (SITE / b["data_dir"] / "questions.json").exists(),
+                # the staff tools can write questions for it with AI
+                "ai": b["kind"] == "mcq" or bid in ai_structured,
             })
         subjects.append({"key": skey, "name": s["name"], "code": s["code"],
                          "syllabus": f'{s["data_root"]}/syllabus.json', "banks": banks})
