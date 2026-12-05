@@ -2,7 +2,19 @@
 kept short: every word here costs tokens on every call."""
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
+
+
+def _all_required(schema):
+    """Send every field as required: Claude limits how many optional fields a reply format may have ("Schema is too
+    complex"). The defaults still apply when a reply is read, so older drafts and tests stay valid."""
+    props = schema.get("properties") or {}
+    for p in props.values():
+        p.pop("default", None)
+    schema["required"] = list(props)
+
+
+ALL_REQUIRED = ConfigDict(json_schema_extra=_all_required)
 
 
 class GenMCQ(BaseModel):
@@ -38,6 +50,7 @@ class BatchReview(BaseModel):
 # ---------------------------------------------------------------- structured questions (Paper 6, later Paper 4)
 class Figure(BaseModel):
     """A figure drawn by code from these values (never an AI picture). Fill only the fields for its kind."""
+    model_config = ALL_REQUIRED
     kind: Literal["graph", "grid", "circuit", "scale"] = Field(
         description="graph: plotted data to read from; grid: blank graph paper for the student to plot on; "
                     "circuit: circuit diagram; scale: an instrument showing a reading")
@@ -87,6 +100,8 @@ class Part(BaseModel):
 
 class GenStructured(BaseModel):
     """One structured IGCSE question (several parts) built around one investigation or context."""
+    model_config = ALL_REQUIRED
+    model_config = ALL_REQUIRED
     context: str = Field(description="Opening description of the investigation, before part (a)")
     table: list[list[str]] = Field(default_factory=list,
                                    description="Optional Table 1: first row = headings 'quantity / unit'; "
