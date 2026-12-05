@@ -251,6 +251,24 @@ def fit_line(points):
     return m, my - m * mx, r2
 
 
+NO_UNIT = re.compile(r"\b(sin|cos|tan|ratio|index|magnification|number|trial|experiment|reading|test|"
+                     r"efficiency|n|N)\b|^\s*1\s*/", re.I)    # quantities and columns that have no unit
+RANGE = re.compile(r"([-−]?\d+(?:\.\d+)?)\s*(?:-|–|—|to)\s*([-−]?\d+(?:\.\d+)?)")
+
+
+def in_mark_point(value, text):
+    """True if any number in a mark point matches value, or value lies in a range such as '1.4 to 1.6'."""
+    t = str(text).translate(SUPERSCRIPT).replace("−", "-")
+    for m in RANGE.finditer(t):
+        lo, hi = sorted((float(m.group(1)), float(m.group(2))))
+        if lo <= value <= hi:
+            return True
+    for m in NUMBER.finditer(t):
+        if matches_number(value, m.group(0)):
+            return True
+    return False
+
+
 def is_number(cell):
     return bool(re.fullmatch(r"[-−]?\d+(?:\.\d+)?(?:\s*[×x]\s*10\s*[-−⁻]?[\d⁰¹²³⁴⁵⁶⁷⁸⁹]+)?", norm(cell)))
 
@@ -320,7 +338,7 @@ def check_structured(q, valid_codes, valid_skills, existing=(), others=(), marks
             except ValueError:
                 errors.append(f"{name}: the working '{p['working']}' is not a plain arithmetic expression")
             else:
-                if not p["mark_points"] or not any(matches_number(value, m) for m in p["mark_points"]):
+                if not any(in_mark_point(value, m) for m in p["mark_points"]):
                     errors.append(f"{name}: the working gives {value:.4g}, which no mark point contains: check the "
                                   "science and the arithmetic, then fix the mark points or the working")
     lo, hi = marks_range
@@ -345,7 +363,7 @@ def check_structured(q, valid_codes, valid_skills, existing=(), others=(), marks
             errors.append(f"keep Table 1 to at most {MAX_TABLE_ROWS} data rows")
         for j, head in enumerate(rows[0]):
             col = [r[j] for r in rows[1:] if j < len(r) and r[j]]
-            if col and all(is_number(c) for c in col) and not HEADING_UNIT.search(head):
+            if col and all(is_number(c) for c in col) and not HEADING_UNIT.search(head) and not NO_UNIT.search(head):
                 errors.append(f"write the Table 1 heading '{head}' as 'quantity / unit' (numbers only in the cells)")
                 break
         if any(c == "" for r in rows[1:] for c in r) and not any(p.get("answer") == "table" for p in parts):

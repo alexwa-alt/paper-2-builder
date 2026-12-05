@@ -159,3 +159,15 @@ def test_rejected_by_review_is_kept_with_concerns():
     drafts, stats = generate.generate(cfg, request, writer, reviewer, store.empty(), random.Random(3))
     assert len(drafts) == 1 and drafts[0]["review_concerns"] == ["(d) precaution too vague"]
     assert stats[0]["kept"] == 0 and stats[0]["flagged"] == 1
+
+
+def test_working_found_anywhere_in_mark_point_and_unitless_headings():
+    assert checks.in_mark_point(1.52, "n = sin 40 / sin 25 = 1.52")
+    assert checks.in_mark_point(1.5, "n in range 1.4 to 1.6")
+    assert not checks.in_mark_point(2.5, "n in range 1.4 to 1.6")
+    ok = q()
+    ok["table"] = [["trial", "sin i", "l / cm"], ["1", "0.50", "20.0"], ["2", "0.64", "40.0"]]
+    ok["parts"][2]["answer"] = "lines"
+    ok["parts"][2]["lines"] = 1
+    ok["parts"][2]["working"] = ""
+    assert not any("quantity / unit" in e for e in errors(ok))
