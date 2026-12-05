@@ -1,0 +1,122 @@
+"""What to write about, and the small amount of context the writer is given.
+
+Token saving: the writer gets only the target objectives (not the syllabus) and a few existing questions as short
+text summaries (tags.json "text"), never images or PDFs."""
+import random
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from common import bank_paths, get_bank, load_json  # noqa: E402
+
+MAX_TARGETS = 6           # objectives offered to one batch (the writer spreads its questions across them)
+EXAMPLE_CHARS = 450       # each example question is cut to this length
+
+
+class NoData(SystemExit):
+    pass
+
+
+def load_bank_data(cfg, bank_id):
+    """questions.json, tags.json and the subject's syllabus objectives for a bank."""
+    bank = get_bank(cfg, bank_id)
+    if bank["kind"] != "mcq":
+        raise NoData(f"{bank_id} is a structured bank: only Paper 2 (multiple choice) questions can be generated yet.")
+    paths = bank_paths(cfg, bank_id)
+    qdata = load_json(paths["questions"])
+    syllabus = load_json(paths["syllabus"])
+    if not qdata or not qdata.get("questions"):
+        raise NoData(f"{bank_id} has no questions yet: extract its past papers first.")
+    if not syllabus or not syllabus.get("objectives"):
+        raise NoData(f"{bank_id} has no syllabus.json yet: run the tagging workflow first.")
+    return {"bank": bank, "questions": qdata["questions"], "sections": qdata.get("sections") or [],
+            "chapters": qdata.get("chapters") or [], "tags": load_json(paths["tags"], {}) or {},
+            "objectives": syllabus["objectives"]}
+
+
+def coverage(data, extra=()):
+    """How many questions (past-paper and generated) assess each objective."""
+    n = Counter()
+    for t in data["tags"].values():
+        if t.get("status") == "done":
+            n.update(t.get("subpoints") or [])
+    for q in extra:
+        n.update(q.get("subpoints") or [])
+    return n
+
+
+def objectives_for(data, level):
+    objs = data["objectives"]
+    if level == "core":
+        objs = [o for o in objs if o.get("level") == "core"]
+    return objs
+
+
+def choose_targets(data, request, extra=(), rng=None):
+    """The section and objectives for one batch.
+
+    request: {"section": "1.5" (optional), "subpoints": [...] (optional), "level": "core"|"extended"|"" }.
+    Without a choice, the section whose objectives have the fewest questions per objective is chosen."""
+    rng = rng or random.Random()
+    level = request.get("level") or ""
+    objs = objectives_for(data, level)
+    by_code = {o["code"]: o for o in data["objectives"]}
+    counts = coverage(data, extra)
+
+    wanted = [c.strip() for c in request.get("subpoints") or [] if c.strip()]
+    if wanted:
+        bad = [c for c in wanted if c not in by_code]
+        if bad:
+            raise NoData(f"Unknown learning objective(s): {', '.join(bad)}")
+        targets = [by_code[c] for c in wanted]
+        section = targets[0]["section"]
+    else:
+        section = (request.get("section") or "").strip()
+        known = {s["code"] for s in data["sections"]}
+        if section and section not in known and not any(o["section"] == section for o in objs):
+            raise NoData(f"Unknown section {section!r}")
+        if not section:
+            per = {}
+            for o in objs:
+                if o["section"] in known:
+                    per.setdefault(o["section"], []).append(counts[o["code"]])
+            if not per:
+                raise NoData("No syllabus objectives match this bank's sections.")
+            low = min(sum(v) / len(v) for v in per.values())
+            section = rng.choice(sorted(s for s, v in per.items() if sum(v) / len(v) <= low + 1))
+        targets = [o for o in objs if o["section"] == section]
+        if not targets:
+            raise NoData(f"No {'Core ' if level == 'core' else ''}objectives in section {section}")
+        rng.shuffle(targets)
+        targets.sort(key=lambda o: counts[o["code"]])        # least covered first (stable: ties stay shuffled)
+        targets = sorted(targets[:MAX_TARGETS], key=lambda o: [int(x) for x in re.findall(r"\d+", o["code"])])
+    sec = next((s for s in data["sections"] if s["code"] == section), None)
+    return {"section": section, "section_title": sec["title"] if sec else "",
+            "chapter": sec["chapter"] if sec else int(section.split(".")[0]),
+            "objectives": targets, "level": level}
+
+
+def shorten(text, n=EXAMPLE_CHARS):
+    text = re.sub(r"\s*\n\s*", " / ", str(text or "").strip())
+    return text if len(text) <= n else text[: n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def examples_for(data, target, n=4, rng=None):
+    """A few past-paper questions on the target objectives, as short text (style guide and 'don't copy these')."""
+    rng = rng or random.Random()
+    codes = {o["code"] for o in target["objectives"]}
+    pool = [t for t in data["tags"].values()
+            if t.get("status") == "done" and t.get("text") and codes & set(t.get("subpoints") or [])
+            and not t.get("repeat_of")]
+    # Prefer questions that print their data as text (diagram-only questions make poor examples here).
+    pool.sort(key=lambda t: ("[" in t["text"], rng.random()))
+    return [shorten(t["text"]) for t in pool[:n]]
+
+
+def section_texts(data, section, extra=()):
+    """Every existing question text in a section (for the free near-duplicate check)."""
+    ids = {q["id"] for q in data["questions"] if q.get("section") == section}
+    texts = [t["text"] for qid, t in data["tags"].items() if qid in ids and t.get("text")]
+    return texts + [q.get("stem", "") + " " + " ".join(q.get("options") or []) for q in extra]

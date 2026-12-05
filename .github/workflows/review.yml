@@ -1,0 +1,44 @@
+name: 5. Apply staff decisions
+
+# Started from the website's Draft bank ("Send decisions"). Approved questions are drawn as images and added to
+# the bank's public generated.json; rejected drafts are deleted; released questions can be hidden or restored.
+# The request is encrypted with the staff password, so this public log shows no question text or reasons.
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "Encrypted request from the website"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Apply the decisions
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          REQUEST: ${{ inputs.request }}
+        run: python scripts/generator/review_apply.py --request "$REQUEST"
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data site/images
+          if git diff --staged --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Apply staff decisions on AI questions"
+          git pull --rebase
+          git push

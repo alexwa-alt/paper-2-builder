@@ -123,7 +123,7 @@ window.PaperPDF = (() => {
     }));
   }
 
-  function refOf(q) { return `${q.refs[0].paper} Q${q.refs[0].q}`; }
+  function refOf(q) { return q.generated ? "AI-written" : `${q.refs[0].paper} Q${q.refs[0].q}`; }
 
   function footer(doc, label, turnOver) {
     doc.setFont("helvetica", "normal");

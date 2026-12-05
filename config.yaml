@@ -26,6 +26,37 @@ gemini:
   seconds_between_requests: 15
   max_attempts: 3           # give up on a question after this many failed tagging attempts
 
+# Writing new Paper 2 questions with AI (website: Generate questions; README "Generating questions").
+# Drafts wait in the encrypted draft bank until a teacher approves them.
+generator:
+  engine: gemini            # default engine; the website can also choose claude if allow_claude_from_site is true
+  allow_claude_from_site: false
+  batch_size: 8             # questions written (and reviewed) per AI call: bigger batches share the fixed instructions
+  max_questions_per_run: 24
+  max_runs_per_day: 6       # across all subjects
+  max_calls_per_run: 12     # per engine (writer and reviewer each): a hard cap on spending
+  examples: 4               # past-paper questions shown to the writer as style examples (as short text)
+  gemini:
+    model: gemini-3.8-flash          # writes the questions
+    review_model: gemini-3.8-flash   # checks them (can be a cheaper model)
+    busy_fallback: gemini-3.6-flash  # used if Google says the model is busy
+    temperature: 0.8
+    light_thinking_level: low        # repairs and re-reviews think less, to save output tokens
+    max_output_tokens: 16000
+    timeout_s: 300
+    # US dollars per million tokens, for the cost estimate (one entry per key: GEMINI_API_KEY, GEMINI_API_KEY2).
+    # The free tier costs nothing; put your paid key's prices here if you use one.
+    prices: [{input: 0, output: 0}]
+  claude:
+    model: claude-opus-5-5
+    effort: medium           # writing
+    repair_effort: low       # repairs
+    review_model: claude-opus-5-5
+    review_effort: low
+    max_output_tokens: 32000
+    fallbacks: default       # if a safety check wrongly declines, the API retries on another Claude model
+    prices: [{input: 4.0, output: 20.0, cached_input: 0.2, cache_write: 5.0}]
+
 # Practical skills Gemini can tag Paper 6 questions with, and their labels on the site.
 skills:
   readings: "Readings"
