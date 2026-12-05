@@ -115,7 +115,8 @@ def draw_graph(fig_spec, dpi=200):
 
 
 # ---------------------------------------------------------------- instrument scales
-INSTRUMENTS = ("ruler", "thermometer", "measuring_cylinder", "ammeter", "voltmeter", "newton_meter")
+INSTRUMENTS = ("ruler", "thermometer", "measuring_cylinder", "burette", "gas_syringe", "ammeter", "voltmeter",
+               "newton_meter")
 DIAL_SYMBOL = {"ammeter": "A", "voltmeter": "V", "newton_meter": "N"}
 
 
@@ -170,6 +171,8 @@ def draw_scale(spec, dpi=200, fmt="png"):
         w, h = 90, 62
     elif kind == "ruler":
         w, h = 150, 32
+    elif kind == "gas_syringe":
+        w, h = 150, 30
     else:
         w, h = 46, 120
     fig = plt.figure(figsize=(w * MM, h * MM), dpi=dpi)
@@ -215,12 +218,32 @@ def draw_scale(spec, dpi=200, fmt="png"):
         # the object being measured, from the zero mark to the reading
         ax.add_patch(plt.Rectangle((X(lo), 0.62), X(reading) - X(lo), 0.28, facecolor="0.85", edgecolor="black",
                                    lw=0.8))
+    elif kind == "gas_syringe":
+        ax.set_xlim(-0.08, 1.3)
+        ax.set_ylim(0.22, 1.02)
+
+        def X(v):
+            return (v - lo) / (hi - lo)
+        ax.add_patch(plt.Rectangle((-0.02, 0.3), 1.06, 0.4, fill=False, lw=0.9))           # barrel
+        ax.plot([-0.07, -0.02], [0.47, 0.47], color="black", lw=0.9)                        # nozzle
+        ax.plot([-0.07, -0.02], [0.53, 0.53], color="black", lw=0.9)
+        for v in ticks:
+            big = _is_major(v, lo, major)
+            ax.plot([X(v), X(v)], [0.7, 0.7 - (0.12 if big else 0.06)], color="black", lw=0.7 if big else 0.4)
+            if big:
+                ax.text(X(v), 0.82, label(round(v, 6)), ha="center", va="center", fontsize=7)
+        ax.text(1.04, 0.95, unit, ha="right", va="center", fontsize=7)
+        x = X(reading)                                                                      # plunger
+        ax.add_patch(plt.Rectangle((x, 0.32), 0.025, 0.36, facecolor="0.55", edgecolor="black", lw=0.6))
+        ax.add_patch(plt.Rectangle((x + 0.025, 0.46), 1.2 - x, 0.08, facecolor="0.85", edgecolor="black", lw=0.6))
+        ax.add_patch(plt.Rectangle((1.22, 0.3), 0.03, 0.4, facecolor="0.55", edgecolor="black", lw=0.6))
     else:
         ax.set_xlim(0, 1)
         ax.set_ylim(-0.03, 1.04)
 
         def Y(v):
-            return 0.08 + 0.84 * (v - lo) / (hi - lo)
+            f = (v - lo) / (hi - lo)
+            return 0.08 + 0.84 * (1 - f if kind == "burette" else f)   # a burette's numbers go down the tube
         if kind == "thermometer":
             from matplotlib.patches import Ellipse
             ax.add_patch(plt.Rectangle((0.22, 0.05), 0.12, 0.93, fill=False, lw=0.9))
@@ -228,13 +251,14 @@ def draw_scale(spec, dpi=200, fmt="png"):
             ax.add_patch(Ellipse((0.28, 0.035), 0.2, 0.2 * w / h, facecolor="0.6", edgecolor="black", lw=0.9))
             ax.add_patch(plt.Rectangle((0.255, 0.04), 0.05, Y(reading) - 0.04, facecolor="0.6", lw=0))
             x_tick = 0.34
-        else:      # measuring cylinder with water to the reading (bottom of the meniscus)
-            ax.add_patch(plt.Rectangle((0.12, 0.02), 0.5, 0.96, fill=False, lw=0.9))
+        else:      # measuring cylinder or burette with liquid to the reading (bottom of the meniscus)
+            x0, wd = (0.12, 0.5) if kind == "measuring_cylinder" else (0.3, 0.3)
+            ax.add_patch(plt.Rectangle((x0, 0.02), wd, 0.96, fill=False, lw=0.9))
             y = Y(reading)
-            ax.add_patch(plt.Rectangle((0.12, 0.02), 0.5, y - 0.02 + 0.012, facecolor="0.88", lw=0))
-            xs = [0.12 + 0.5 * i / 40 for i in range(41)]
-            ax.plot(xs, [y + 0.012 * (2 * (x - 0.37) / 0.5) ** 2 * 1.0 for x in xs], color="black", lw=0.8)
-            x_tick = 0.62
+            ax.add_patch(plt.Rectangle((x0, 0.02), wd, y - 0.02 + 0.012, facecolor="0.88", lw=0))
+            xs = [x0 + wd * i / 40 for i in range(41)]
+            ax.plot(xs, [y + 0.012 * (2 * (x - x0 - wd / 2) / wd) ** 2 for x in xs], color="black", lw=0.8)
+            x_tick = x0 + wd
         for v in ticks:
             big = _is_major(v, lo, major)
             ln = 0.12 if big else 0.06

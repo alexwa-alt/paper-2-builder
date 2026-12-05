@@ -275,3 +275,54 @@ def test_generate_adds_svg_previews_and_release_draws_pages(tmp_path, monkeypatc
     monkeypatch.setattr(review_apply, "bank_paths", lambda c, b: {"images": tmp_path, "image_prefix": "images/p6"})
     entry = review_apply.released_entry(cfg, dict(d, id="gen-p6-9"))
     assert entry["pages"] and "fig_svg" not in json.dumps(entry)
+
+
+# ---------------------------------------------------------------- chemistry (AI-only structured banks)
+def test_chemistry_banks_use_their_own_rules():
+    cfg = load_config()
+    from common import get_bank
+    p6, p4, phys = get_bank(cfg, "chemistry-p6"), get_bank(cfg, "chemistry-p4"), get_bank(cfg, "physics-p6")
+    assert generate.rules_file(p6, "p6_", "writer_rules.md") == "chemistry_p6_writer_rules.md"
+    assert generate.rules_file(p4, "p4_", "reviewer_rules.md") == "chemistry_p4_reviewer_rules.md"
+    assert generate.rules_file(phys, "p6_", "writer_rules.md") == "p6_writer_rules.md"
+    assert generate.rules_file(p6, "", "writer_rules.md") == "writer_rules.md"     # Paper 2 unchanged
+    for name in ("chemistry_p6_writer_rules.md", "chemistry_p4_writer_rules.md"):
+        assert "physics" not in generate.prompt(name).lower()
+
+
+def test_chemistry_p6_skills_include_tests():
+    cfg = load_config()
+    from common import get_bank
+    data = {"tags": {}}
+    skills = generate.allowed_skills(cfg, data, get_bank(cfg, "chemistry-p6"))
+    assert "tests" in skills and "drawings" not in skills
+    assert "tests" not in generate.allowed_skills(cfg, data, {})
+
+
+def test_chemistry_p6_sections_follow_weights():
+    import context
+    from collections import Counter
+    from common import get_bank
+    cfg = load_config()
+    data = context.load_bank_data(cfg, "chemistry-p6")
+    assert data["questions"] == []
+    weights = get_bank(cfg, "chemistry-p6")["ai_sections"]
+    made, rng = [], random.Random(1)
+    for _ in range(40):
+        made.append({"section": context.choose_targets(data, {}, made, rng)["section"]})
+    got = Counter(m["section"] for m in made)
+    assert set(got) <= set(weights)
+    assert got["12.5"] > got["1.2"] and len(got) >= 8
+
+
+def test_burette_and_gas_syringe():
+    burette = {"kind": "scale", "instrument": "burette", "scale_min": 20, "scale_max": 30, "major_step": 1,
+               "minor_per_major": 10, "reading": 24.35, "unit": "cm³"}
+    syringe = {"kind": "scale", "instrument": "gas_syringe", "scale_min": 0, "scale_max": 100, "major_step": 10,
+               "minor_per_major": 5, "reading": 64, "unit": "cm³"}
+    for spec in (burette, syringe):
+        assert figures.scale_problems(spec) == []
+        png, size = figures.draw(spec)
+        assert png[:4] == b"\x89PNG" and size
+        assert "<svg" in figures.preview_svg(spec)
+    assert figures.scale_problems(dict(burette, reading=24.33))       # between half-divisions
