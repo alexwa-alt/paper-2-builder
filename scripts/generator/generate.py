@@ -23,6 +23,7 @@ import json
 import os
 import random
 import sys
+from collections import Counter
 from pathlib import Path
 from string import Template
 
@@ -171,6 +172,7 @@ class Batch:
                                                                         if q.get("section") == target["section"]])
         self.request, self.notes, self.cfg = request, notes, cfg
         self.stats = {"written": 0, "failed_checks": 0, "failed_review": 0, "kept": 0}
+        self.reasons = Counter()        # why drafts failed the code checks, without any question text
         self.structured = bank["kind"] != "mcq"
         pre = "p6_" if self.structured else ""
         self.pre = pre
@@ -199,7 +201,17 @@ class Batch:
         for q in qs:
             errs = self.check_one(q, kept + good)
             (bad if errs else good).append((q, errs) if errs else q)
+            self.reasons.update(safe_reason(e) for e in errs)
         return good, bad
+
+    def checked_repair(self, failed, kept):
+        """Repair, then check again. Structured questions are long and cost more to write, so they get a second
+        repair if the first one still fails the checks."""
+        good, bad = self.check_all(self.repair(failed), kept)
+        if bad and self.structured and self.writer.has_budget(2):
+            more, _ = self.check_all(self.repair(bad), kept + good)
+            good += more
+        return good
 
     def repair(self, failed):
         """failed: [(draft, [problems])]. One light call for all of them; returns the corrected drafts."""
@@ -234,8 +246,7 @@ class Batch:
         good, bad = self.check_all(drafts, [])
         self.stats["failed_checks"] = len(bad)
         if bad:
-            fixed_good, _ = self.check_all(self.repair(bad), good)
-            good += fixed_good
+            good += self.checked_repair(bad, good)
         if not good or not self.reviewer.has_budget():
             return []
         verdicts = self.review(good)
@@ -243,11 +254,22 @@ class Batch:
         failed = [(q, p) for q, p in verdicts if p]
         self.stats["failed_review"] = len(failed)
         if failed and self.writer.has_budget():
-            fixed, _ = self.check_all(self.repair(failed), kept)
+            fixed = self.checked_repair(failed, kept)
             if fixed and self.reviewer.has_budget():
                 kept += [q for q, p in self.review(fixed, light=True) if not p]
         self.stats["kept"] = len(kept)
         return kept
+
+
+def safe_reason(error):
+    """A check message with anything taken from the question removed (quoted text, numbers, part labels), so it
+    can go in the public Actions log."""
+    import re
+    error = re.sub(r"'[^']*'", "'…'", error)
+    error = re.sub(r"\bpart \S+", "a part", error)
+    error = re.sub(r"\bFig\. \d+", "a figure", error)
+    error = re.sub(r"\d+(?:\.\d+)?(?:e[-+]?\d+)?", "N", error)
+    return error.split(":")[0][:90]
 
 
 # ---------------------------------------------------------------- the run
@@ -319,6 +341,8 @@ def generate(cfg, request, writer, reviewer, data_store, rng=None):
         stats.append(b.stats)
         log(f"  written {b.stats['written']}, failed checks {b.stats['failed_checks']}, failed review "
             f"{b.stats['failed_review']}, kept {b.stats['kept']}")
+        if b.reasons:
+            log("  check problems: " + "; ".join(f"{r} (x{n})" for r, n in b.reasons.most_common(8)))
         if not writer.has_budget(2):
             log("::warning::This run's call limit is nearly used up; stopping.")
             break
