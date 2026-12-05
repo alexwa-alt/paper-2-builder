@@ -141,8 +141,10 @@ A batch of 8 uses roughly 12,000–15,000 tokens in total. That fits within Gemi
 
 **Using Claude instead of Gemini (optional).**
 
-1. Create a GitHub environment named `claude`: Settings → Environments → New environment. Add the secret `ANTHROPIC_API_KEY` to it. You can also tick *Required reviewers* so that every Claude run waits for your approval.
-2. Set `allow_claude_from_site: true` under `generator:` in `config.yaml`.
+1. Add your Claude API key as the repository secret `CLAUDE_API_KEY` (Settings → Secrets and variables → Actions).
+2. `allow_claude_from_site: true` under `generator:` in `config.yaml` (already on) lets staff choose Claude on the website. Set it to `false` to allow Claude only from the Actions tab.
+
+Optional: Claude runs use the GitHub environment `claude` (Settings → Environments). Tick *Required reviewers* there if you want every Claude run to wait for your approval.
 
 Teachers can then choose **Claude** in the Generate form. Prices and models are under `generator: claude:`.
 
