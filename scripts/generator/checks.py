@@ -259,6 +259,9 @@ RANGE = re.compile(r"([-−]?\d+(?:\.\d+)?)\s*(?:-|–|—|to)\s*([-−]?\d+(?:\
 def in_mark_point(value, text):
     """True if any number in a mark point matches value, or value lies in a range such as '1.4 to 1.6'."""
     t = str(text).translate(SUPERSCRIPT).replace("−", "-")
+    # digit groups as Cambridge prints them: "268 800" or "268,800" -> "268800"
+    t = re.sub(r"(?<![\d.,])(\d{1,3})((?:[ \u00a0\u2009,]\d{3})+)(?![\d])",
+               lambda m: m.group(1) + re.sub(r"\D", "", m.group(2)), t)
     for m in RANGE.finditer(t):
         lo, hi = sorted((float(m.group(1)), float(m.group(2))))
         if lo <= value <= hi:
@@ -273,7 +276,7 @@ def is_number(cell):
     return bool(re.fullmatch(r"[-−]?\d+(?:\.\d+)?(?:\s*[×x]\s*10\s*[-−⁻]?[\d⁰¹²³⁴⁵⁶⁷⁸⁹]+)?", norm(cell)))
 
 
-def check_structured(q, valid_codes, valid_skills, existing=(), others=(), marks_range=(5, 13)):
+def check_structured(q, valid_codes, valid_skills, existing=(), others=(), marks_range=(5, 13), theory=False):
     """Problems with one structured draft (a dict shaped like schema.GenStructured), with the same quiet fixes as
     check(). valid_skills: skill keys it may cite. marks_range: (least, most) total marks."""
     errors = []
@@ -381,10 +384,14 @@ def check_structured(q, valid_codes, valid_skills, existing=(), others=(), marks
                 errors.append(f"every point of Fig. {k} must lie between 0 and x_max, y_max")
             if f.get("line") == "straight" and fit_line(pts)[2] < STRAIGHT_R2:
                 errors.append(f"the points of Fig. {k} are not on a straight line, but the line is 'straight'")
-    if "graphs" in q["skills"] and not figures:
-        errors.append("the question is tagged 'graphs' but has no graph or grid")
-    if "tables" in q["skills"] and not q["table"]:
-        errors.append("the question is tagged 'tables' but has no Table 1")
+    if theory:      # Paper 4: "skills" holds question types
+        if "data" in q["skills"] and not (figures or q["table"]):
+            errors.append("the question is tagged 'data' but has no Table 1 or graph")
+    else:
+        if "graphs" in q["skills"] and not figures:
+            errors.append("the question is tagged 'graphs' but has no graph or grid")
+        if "tables" in q["skills"] and not q["table"]:
+            errors.append("the question is tagged 'tables' but has no Table 1")
 
     if any(similarity(text, e) > SIMILAR for e in existing):
         errors.append("too close to a question already in the bank: use a different investigation")

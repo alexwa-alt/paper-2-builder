@@ -180,17 +180,20 @@
 
   const isStructured = (key) => S.banks.find((b) => b.key === key)?.kind === "structured";
   const SKILLS = () => ({ ...(S.manifest?.skills || {}) });
+  const TYPES = () => ({ ...(S.manifest?.theory_types || {}) });
+  const isTheory = (key) => S.banks.find((b) => b.key === key)?.focus === "theory";
 
   async function renderGenerate() {
     const body = $("#staff-body");
     if (!S.banks.length) { body.innerHTML = `<p>No question bank is ready for AI questions yet.</p>`; return; }
     const info = await bankInfo(S.bankKey);
     const structured = isStructured(S.bankKey);
-    const skills = Object.entries(SKILLS()).filter(([k]) => k !== "tests");
+    const theory = isTheory(S.bankKey);
+    const skills = Object.entries(theory ? TYPES() : SKILLS()).filter(([k]) => k !== "tests");
     const today = new Date().toISOString().slice(0, 10);
     const runsToday = (S.store?.runs || []).filter((r) => String(r.date).startsWith(today)).length;
     body.innerHTML = `<form class="staff-form" data-form="generate">
-      <p class="muted">Writes new ${structured ? "Paper 6 (alternative to practical) questions and their mark schemes"
+      <p class="muted">Writes new ${structured ? `${theory ? "Paper 4 (theory)" : "Paper 6 (alternative to practical)"} questions and their mark schemes`
         : "multiple-choice questions"} with AI${structured ? " (graphs and grids are drawn by code, not by the AI)" : ""}. Each one is checked automatically and by a
         second AI review, then waits in the <b>Draft bank</b> until a teacher approves it. Students only see
         approved questions.</p>
@@ -202,7 +205,7 @@
         <select id="g-section"><option value="">Whatever the bank needs most</option>${info.sections.map((s) =>
           `<option value="${esc(s.code)}">${esc(s.code)} ${esc(s.title)}</option>`).join("")}</select></label>
       <fieldset id="g-objectives-wrap" hidden><legend>Learning objectives (optional)</legend><div id="g-objectives"></div></fieldset>
-      ${structured ? `<fieldset><legend>Practical skills to include (optional)</legend>${skills.map(([k, label]) =>
+      ${structured ? `<fieldset><legend>${theory ? "Question types" : "Practical skills"} to include (optional)</legend>${skills.map(([k, label]) =>
         `<label class="check"><input type="checkbox" value="${esc(k)}" data-skill> <span>${esc(label)}</span></label>`).join("")}</fieldset>` : ""}
       <div class="row">
         <label class="field"${structured ? " hidden" : ""}><span>Tier</span><select id="g-level">
@@ -266,7 +269,7 @@
       ${(d.review_concerns || []).length ? `<div class="draft-concerns"><b>The AI reviewer had concerns about this question.</b>
         Check them before approving (edit or reject if they are right):<ul>${d.review_concerns.map((c) =>
         `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
-      <p class="draft-explain"><b>Total ${total} marks.</b> Skills: ${esc((d.skills || []).map((k) => SKILLS()[k] || k).join(", "))}</p>`;
+      <p class="draft-explain"><b>Total ${total} marks.</b> ${isTheory(d.bank) ? "Types" : "Skills"}: ${esc((d.skills || []).map((k) => (isTheory(d.bank) ? TYPES() : SKILLS())[k] || k).join(", "))}</p>`;
   }
 
   function draftHTML(d) {

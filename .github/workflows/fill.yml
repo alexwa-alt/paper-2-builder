@@ -11,7 +11,7 @@ on:
       bank:
         description: "Question bank"
         type: choice
-        options: [chemistry-p2, biology-p2, physics-p2, physics-p6]
+        options: [chemistry-p2, biology-p2, physics-p2, physics-p6, physics-p4]
         default: chemistry-p2
       target:
         description: "Questions to aim for (drafts + released)"

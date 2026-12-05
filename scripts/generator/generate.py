@@ -105,17 +105,13 @@ def difficulty_text(d):
     return {"1": "1 (easier)", "2": "2 (standard)", "3": "3 (harder)"}.get(str(d or ""), "a mix, mostly 2")
 
 
-def marks_text(gcfg):
-    lo, hi = structured_cfg(gcfg)["marks"]
-    return f"{lo} to {hi}"
-
-
 def structured_cfg(gcfg):
     """Settings for structured (Paper 6) questions, with defaults."""
     s = dict(gcfg.get("structured") or {})
     s.setdefault("batch_size", 2)
     s.setdefault("max_questions_per_run", 6)
-    s["marks"] = tuple(s.get("marks") or (6, 12))
+    s["marks"] = tuple(s.get("marks") or (5, 12))                  # Paper 6
+    s["theory_marks"] = tuple(s.get("theory_marks") or (5, 11))    # Paper 4
     return s
 
 
@@ -174,14 +170,15 @@ class Batch:
         self.stats = {"written": 0, "failed_checks": 0, "failed_review": 0, "kept": 0}
         self.reasons = Counter()        # why drafts failed the code checks, without any question text
         self.structured = bank["kind"] != "mcq"
-        pre = "p6_" if self.structured else ""
+        self.theory = self.structured and bank.get("focus") == "theory"
+        pre = ("p4_" if self.theory else "p6_") if self.structured else ""
         self.pre = pre
         self.schema = GenStructuredBatch if self.structured else GenBatch
         self.rules = Fixed(prompt(pre + "writer_rules.md"))
         self.review_rules = Fixed(prompt(pre + "reviewer_rules.md"))
-        self.skills = allowed_skills(cfg, data) if self.structured else []
+        self.skills = (allowed_types(cfg, data) if self.theory else allowed_skills(cfg, data)) if self.structured else []
         self.focus = []
-        self.marks = structured_cfg(cfg.get("generator") or {})["marks"]
+        self.marks = structured_cfg(cfg.get("generator") or {})["theory_marks" if self.theory else "marks"]
 
     def subs(self):
         out = dict(subject=self.bank["subject_name"], code=self.bank["code"], section=self.target["section"],
@@ -193,7 +190,8 @@ class Batch:
 
     def check_one(self, q, others):
         if self.structured:
-            return checks.check_structured(q, self.valid, set(self.skills), self.existing, others, self.marks)
+            return checks.check_structured(q, self.valid, set(self.skills), self.existing, others, self.marks,
+                                           theory=self.theory)
         return checks.check(strip_letters(q), self.valid, self.existing, others)
 
     def check_all(self, qs, kept):
@@ -310,6 +308,13 @@ def batch_sizes(count, size):
     return sizes
 
 
+def allowed_types(cfg, data):
+    """Paper 4 question types a draft may cite (in its "skills" field): those past papers of this bank use."""
+    every = list(cfg.get("theory_types") or {})
+    used = {s for t in data["tags"].values() for s in t.get("types") or []}
+    return [s for s in every if s in used] if used else every
+
+
 def allowed_skills(cfg, data):
     """Practical skills a draft may cite: those past papers of this bank use (all of them for an AI-only bank)."""
     every = list(cfg.get("skills") or {})
@@ -354,7 +359,7 @@ def generate(cfg, request, writer, reviewer, data_store, rng=None):
         if b.structured:
             wanted = [x for x in request.get("skills") or [] if x in b.skills]
             b.focus = wanted or context.focus_skills(data, [q for q in extra if "parts" in q or q.get("pages")],
-                                                     b.skills, 2, rng)
+                                                     b.skills, 2, rng, "types" if b.theory else "skills")
         try:
             kept = b.run(n, examples, stems_for(extra, target["section"]))
         except QuotaError as e:

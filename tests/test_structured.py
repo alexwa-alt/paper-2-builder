@@ -171,3 +171,48 @@ def test_working_found_anywhere_in_mark_point_and_unitless_headings():
     ok["parts"][2]["lines"] = 1
     ok["parts"][2]["working"] = ""
     assert not any("quantity / unit" in e for e in errors(ok))
+
+
+# ---------------------------------------------------------------- Paper 4 (theory)
+def theory_question():
+    out = q(context="An electric kettle is connected to the 230 V mains supply. It heats 0.80 kg of water from "
+                    "20 °C to 100 °C. The specific heat capacity of water is 4200 J/(kg °C).",
+            table=[], figures=[], skills=["recall", "calculation", "explanation"], subpoints=["1.1.1"])
+    out["parts"] = [
+        {"label": "(a)", "text": "State what is meant by specific heat capacity.", "marks": 2, "answer": "lines",
+         "lines": 2, "prefix": "", "unit": "", "figure": 0, "working": "",
+         "mark_points": ["energy required per unit mass", "to raise the temperature by 1 °C"]},
+        {"label": "(b)", "text": "Calculate the thermal energy needed to heat the water.", "marks": 3,
+         "answer": "value", "lines": 0, "prefix": "E =", "unit": "J", "figure": 0, "working": "0.80*4200*80",
+         "mark_points": ["(E =) mcΔθ", "0.80 × 4200 × 80", "270 000 J / 268 800 J"]},
+        {"label": "(c)", "text": "Explain why the kettle takes longer than calculated to boil the water.",
+         "marks": 2, "answer": "lines", "lines": 2, "prefix": "", "unit": "", "figure": 0, "working": "",
+         "mark_points": ["energy is lost to the surroundings / kettle", "so more energy must be supplied"]},
+    ]
+    return out
+
+
+def test_theory_checks_use_types():
+    good = theory_question()
+    types = {"recall", "explanation", "calculation", "data", "application"}
+    assert checks.check_structured(good, {"1.1.1"}, types, theory=True) == []
+    bad = theory_question()
+    bad["skills"] = ["data", "calculation"]
+    assert any("tagged 'data'" in e for e in checks.check_structured(bad, {"1.1.1"}, types, theory=True))
+
+
+def test_generate_p4_end_to_end_and_release(tmp_path, monkeypatch):
+    cfg = load_config()
+    writer = FakeEngine([{"questions": [theory_question()]}])
+    reviewer = FakeEngine([{"verdicts": [{"n": 1, "ok": True}]}])
+    request = {"bank": "physics-p4", "count": 1, "section": "2.2", "skills": ["calculation"]}
+    drafts, stats = generate.generate(cfg, request, writer, reviewer, store.empty(), random.Random(4))
+    assert len(drafts) == 1 and stats[0]["kept"] == 1
+    assert "Theory (Extended)" in str(writer.sent[0]["contents"][0])
+    task = writer.sent[0]["contents"][1]
+    assert "Paper 4" in task and "Include parts of these types: calculation" in task and "5 to 11 marks" in task
+    assert "readings" not in task                     # practical skills are not offered for Paper 4
+    monkeypatch.setattr(review_apply, "bank_paths", lambda c, b: {"images": tmp_path, "image_prefix": "images/p4"})
+    entry = review_apply.released_entry(cfg, dict(drafts[0], id="gen-p4-1"))
+    assert entry["tag"]["types"] == ["recall", "calculation", "explanation"] and "skills" not in entry["tag"]
+    assert entry["tag"]["marks"] == 7
