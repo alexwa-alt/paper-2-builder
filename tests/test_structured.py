@@ -133,7 +133,7 @@ def test_generate_p6_end_to_end():
     reviewer = FakeEngine([{"verdicts": [{"n": 1, "ok": True}, {"n": 2, "ok": True}]}])
     request = {"bank": "physics-p6", "count": 2, "section": "1.1"}
     drafts, stats = generate.generate(cfg, request, writer, reviewer, store.empty(), random.Random(2))
-    assert len(drafts) == 2 and stats[0] == {"written": 2, "failed_checks": 1, "failed_review": 0, "kept": 2}
+    assert len(drafts) == 2 and stats[0] == {"written": 2, "failed_checks": 1, "failed_review": 0, "kept": 2, "flagged": 0}
     assert [c["schema"] for c in writer.sent] == ["GenStructuredBatch", "GenStructuredBatch"]
     task = writer.sent[0]["contents"][1]
     assert "Paper 6" in task and "Skills (cite from these)" in task and "marks in total" in task
@@ -148,3 +148,14 @@ def test_safe_reason_hides_question_text():
     assert "pendulum" not in r and "1" not in r
     assert generate.safe_reason("part (b)(i): the working gives 3.12, which no mark point contains: fix") == \
         "a part the working gives N, which no mark point contains"
+
+
+def test_rejected_by_review_is_kept_with_concerns():
+    cfg = load_config()
+    writer = FakeEngine([{"questions": [q()]}, {"questions": [q()]}])            # write, then repair
+    reviewer = FakeEngine([{"verdicts": [{"n": 1, "ok": False, "problems": ["(c) the scale is unclear"]}]},
+                           {"verdicts": [{"n": 1, "ok": False, "problems": ["(d) precaution too vague"]}]}])
+    request = {"bank": "physics-p6", "count": 1, "section": "1.1"}
+    drafts, stats = generate.generate(cfg, request, writer, reviewer, store.empty(), random.Random(3))
+    assert len(drafts) == 1 and drafts[0]["review_concerns"] == ["(d) precaution too vague"]
+    assert stats[0]["kept"] == 0 and stats[0]["flagged"] == 1

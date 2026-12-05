@@ -253,12 +253,42 @@ class Batch:
         kept = [q for q, p in verdicts if not p]
         failed = [(q, p) for q, p in verdicts if p]
         self.stats["failed_review"] = len(failed)
+        if self.structured:
+            return self.finish_structured(kept, failed)
         if failed and self.writer.has_budget():
             fixed = self.checked_repair(failed, kept)
             if fixed and self.reviewer.has_budget():
                 kept += [q for q, p in self.review(fixed, light=True) if not p]
         self.stats["kept"] = len(kept)
         return kept
+
+
+    def finish_structured(self, kept, failed):
+        """Structured drafts the reviewer rejects get one repair and a light re-review. Any still rejected are kept
+        with the reviewer's concerns attached (review_concerns), for a teacher to judge in the Draft bank: these
+        questions are long and costly, and the reviewer can be stricter than a teacher would be."""
+        flagged = []
+        if failed and self.writer.has_budget():
+            repaired = self.repair(failed)
+            fixed = []
+            for k, (orig, problems) in enumerate(failed):
+                new = repaired[k] if k < len(repaired) else None
+                if new is None or self.check_one(new, kept + [q for q, _ in fixed]):
+                    flagged.append((orig, problems))
+                else:
+                    fixed.append((new, problems))
+            if fixed and self.reviewer.has_budget():
+                for q, problems in self.review([q for q, _ in fixed], light=True):
+                    (flagged.append((q, problems)) if problems else kept.append(q))
+            else:
+                flagged += fixed
+        else:
+            flagged = failed
+        for q, problems in flagged:
+            q["review_concerns"] = [str(p)[:400] for p in problems][:6]
+        self.stats["kept"] = len(kept)
+        self.stats["flagged"] = len(flagged)
+        return kept + [q for q, _ in flagged]
 
 
 def safe_reason(error):
@@ -340,7 +370,9 @@ def generate(cfg, request, writer, reviewer, data_store, rng=None):
         extra += kept
         stats.append(b.stats)
         log(f"  written {b.stats['written']}, failed checks {b.stats['failed_checks']}, failed review "
-            f"{b.stats['failed_review']}, kept {b.stats['kept']}")
+            f"{b.stats['failed_review']}, kept {b.stats['kept']}"
+            + (f", kept with the reviewer's concerns for a teacher to judge {b.stats['flagged']}"
+               if b.stats.get("flagged") else ""))
         if b.reasons:
             log("  check problems: " + "; ".join(f"{r} (x{n})" for r, n in b.reasons.most_common(8)))
         if not writer.has_budget(2):
