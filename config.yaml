@@ -310,7 +310,9 @@ subjects:
         label: "Paper 2"
         long: "Multiple choice"
         kind: mcq
-        release_asset: chemistry_p2.pdf
+        # No past-paper bank exists for Chemistry: this bank holds only AI-written questions that teachers approve.
+        # Started with: python scripts/syllabus_from_pdf.py chemistry --start-ai-bank p2
+        ai_only: true
         data_dir: data/chemistry/p2
         image_dir: images/chemistry/p2
         footer_logo_pt: 700

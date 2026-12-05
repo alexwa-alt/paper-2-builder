@@ -1,0 +1,1782 @@
+{
+ "objectives": [
+  {
+   "code": "1.1.1",
+   "section": "1.1",
+   "level": "core",
+   "text": "State the distinguishing properties of solids, liquids and gases"
+  },
+  {
+   "code": "1.1.2",
+   "section": "1.1",
+   "level": "core",
+   "text": "Describe the structures of solids, liquids and gases in terms of particle separation, arrangement and motion"
+  },
+  {
+   "code": "1.1.3",
+   "section": "1.1",
+   "level": "core",
+   "text": "Describe changes of state in terms of melting, boiling, evaporating, freezing and condensing"
+  },
+  {
+   "code": "1.1.4",
+   "section": "1.1",
+   "level": "core",
+   "text": "Describe the effects of temperature and pressure on the volume of a gas"
+  },
+  {
+   "code": "1.1.5",
+   "section": "1.1",
+   "level": "supplement",
+   "text": "Explain changes of state in terms of kinetic particle theory, including the interpretation of heating and cooling curves"
+  },
+  {
+   "code": "1.1.6",
+   "section": "1.1",
+   "level": "supplement",
+   "text": "Explain, in terms of kinetic particle theory, the effects of temperature and pressure on the volume of a gas"
+  },
+  {
+   "code": "1.2.1",
+   "section": "1.2",
+   "level": "core",
+   "text": "Describe and explain diffusion in terms of kinetic particle theory"
+  },
+  {
+   "code": "1.2.2",
+   "section": "1.2",
+   "level": "supplement",
+   "text": "Describe and explain the effect of relative molecular mass on the rate of diffusion of gases"
+  },
+  {
+   "code": "2.1.1",
+   "section": "2.1",
+   "level": "core",
+   "text": "Describe the differences between elements, compounds and mixtures"
+  },
+  {
+   "code": "2.2.1",
+   "section": "2.2",
+   "level": "core",
+   "text": "Describe the structure of the atom as a central nucleus containing neutrons and protons surrounded by electrons in shells"
+  },
+  {
+   "code": "2.2.2",
+   "section": "2.2",
+   "level": "core",
+   "text": "State the relative charges and relative masses of a proton, a neutron and an electron"
+  },
+  {
+   "code": "2.2.3",
+   "section": "2.2",
+   "level": "core",
+   "text": "Define proton number / atomic number as the number of protons in the nucleus of an atom"
+  },
+  {
+   "code": "2.2.4",
+   "section": "2.2",
+   "level": "core",
+   "text": "Define mass number / nucleon number as the total number of protons and neutrons in the nucleus of an atom"
+  },
+  {
+   "code": "2.2.5",
+   "section": "2.2",
+   "level": "core",
+   "text": "Determine the electronic configuration of elements and their ions with proton number 1 to 20, e.g. 2,8,3"
+  },
+  {
+   "code": "2.2.6",
+   "section": "2.2",
+   "level": "core",
+   "text": "State that: (a) Group VIII noble gases have a full outer shell (b) the number of outer shell electrons is equal to the group number in Groups I to VII (c) the number of occupied electron shells is equal to the period number"
+  },
+  {
+   "code": "2.3.1",
+   "section": "2.3",
+   "level": "core",
+   "text": "Define isotopes as different atoms of the same element that have the same number of protons but different numbers of neutrons"
+  },
+  {
+   "code": "2.3.2",
+   "section": "2.3",
+   "level": "core",
+   "text": "Interpret and use symbols for atoms, e.g. 12 6C, and ions, e.g. 35 17Cl –"
+  },
+  {
+   "code": "2.3.3",
+   "section": "2.3",
+   "level": "supplement",
+   "text": "State that isotopes of the same element have the same chemical properties because they have the same number of electrons and therefore the same electronic configuration"
+  },
+  {
+   "code": "2.3.4",
+   "section": "2.3",
+   "level": "supplement",
+   "text": "Calculate the relative atomic mass of an element from the relative masses and abundances of its isotopes"
+  },
+  {
+   "code": "2.4.1",
+   "section": "2.4",
+   "level": "core",
+   "text": "Describe the formation of positive ions, known as cations, and negative ions, known as anions"
+  },
+  {
+   "code": "2.4.2",
+   "section": "2.4",
+   "level": "core",
+   "text": "State that an ionic bond is a strong electrostatic attraction between oppositely charged ions"
+  },
+  {
+   "code": "2.4.3",
+   "section": "2.4",
+   "level": "core",
+   "text": "Describe the formation of ionic bonds between elements from Group I and Group VII, including the use of dot-and-cross diagrams"
+  },
+  {
+   "code": "2.4.4",
+   "section": "2.4",
+   "level": "core",
+   "text": "Describe the properties of ionic compounds: (a) high melting points and boiling points (b) good electrical conductivity when aqueous or molten and poor when solid"
+  },
+  {
+   "code": "2.4.5",
+   "section": "2.4",
+   "level": "supplement",
+   "text": "Describe the giant lattice structure of ionic compounds as a regular arrangement of alternating positive and negative ions"
+  },
+  {
+   "code": "2.4.6",
+   "section": "2.4",
+   "level": "supplement",
+   "text": "Describe the formation of ionic bonds between ions of metallic and non-metallic elements, including the use of dot-and-cross diagrams"
+  },
+  {
+   "code": "2.4.7",
+   "section": "2.4",
+   "level": "supplement",
+   "text": "Explain in terms of structure and bonding the properties of ionic compounds: (a) high melting points and boiling points (b) good electrical conductivity when aqueous or molten and poor when solid"
+  },
+  {
+   "code": "2.5.1",
+   "section": "2.5",
+   "level": "core",
+   "text": "State that a covalent bond is formed when a pair of electrons is shared between two atoms leading to noble gas electronic configurations"
+  },
+  {
+   "code": "2.5.2",
+   "section": "2.5",
+   "level": "core",
+   "text": "Describe the formation of covalent bonds in simple molecules, including H2, Cl 2, H2O, CH4, NH3 and HCl. Use dot-and-cross diagrams to show the electronic configurations in these and similar molecules"
+  },
+  {
+   "code": "2.5.3",
+   "section": "2.5",
+   "level": "core",
+   "text": "Describe in terms of structure and bonding the properties of simple molecular compounds: (a) low melting points and boiling points (b) poor electrical conductivity"
+  },
+  {
+   "code": "2.5.4",
+   "section": "2.5",
+   "level": "supplement",
+   "text": "Describe the formation of covalent bonds in simple molecules, including CH3OH, C2H4, O2, CO2 and N2. Use dot-and-cross diagrams to show the electronic configurations in these and similar molecules"
+  },
+  {
+   "code": "2.5.5",
+   "section": "2.5",
+   "level": "supplement",
+   "text": "Explain in terms of structure and bonding the properties of simple molecular compounds: (a) low melting points and boiling points in terms of weak intermolecular forces (specific types of intermolecular forces are not required) (b) poor electrical conductivity"
+  },
+  {
+   "code": "2.6.1",
+   "section": "2.6",
+   "level": "core",
+   "text": "Describe the giant covalent structures of graphite and diamond"
+  },
+  {
+   "code": "2.6.2",
+   "section": "2.6",
+   "level": "core",
+   "text": "Relate the structures and bonding of graphite and diamond to their uses, limited to: (a) graphite as a lubricant and as an electrode (b) diamond in cutting tools"
+  },
+  {
+   "code": "2.6.3",
+   "section": "2.6",
+   "level": "supplement",
+   "text": "Describe the giant covalent structure of silicon(IV) oxide, SiO2"
+  },
+  {
+   "code": "2.6.4",
+   "section": "2.6",
+   "level": "supplement",
+   "text": "Describe the similarity in properties between diamond and silicon(IV) oxide, related to their structures"
+  },
+  {
+   "code": "2.7.1",
+   "section": "2.7",
+   "level": "supplement",
+   "text": "Describe metallic bonding as the electrostatic attraction between the positive ions in a giant metallic lattice and a ‘sea’ of delocalised electrons"
+  },
+  {
+   "code": "2.7.2",
+   "section": "2.7",
+   "level": "supplement",
+   "text": "Explain in terms of structure and bonding the properties of metals: (a) good electrical conductivity (b) malleability and ductility"
+  },
+  {
+   "code": "3.1.1",
+   "section": "3.1",
+   "level": "core",
+   "text": "State the formulae of the elements and compounds named in the subject content"
+  },
+  {
+   "code": "3.1.2",
+   "section": "3.1",
+   "level": "core",
+   "text": "Define the molecular formula of a compound as the number and type of different atoms in one molecule"
+  },
+  {
+   "code": "3.1.3",
+   "section": "3.1",
+   "level": "core",
+   "text": "Deduce the formula of a simple compound from the relative numbers of atoms present in a model or a diagrammatic representation"
+  },
+  {
+   "code": "3.1.4",
+   "section": "3.1",
+   "level": "core",
+   "text": "Construct word equations and symbol equations to show how reactants form products, including state symbols"
+  },
+  {
+   "code": "3.1.5",
+   "section": "3.1",
+   "level": "supplement",
+   "text": "Define the empirical formula of a compound as the simplest whole number ratio of the different atoms or ions in a compound"
+  },
+  {
+   "code": "3.1.6",
+   "section": "3.1",
+   "level": "supplement",
+   "text": "Deduce the formula of an ionic compound from the relative numbers of the ions present in a model or a diagrammatic representation or from the charges on the ions"
+  },
+  {
+   "code": "3.1.7",
+   "section": "3.1",
+   "level": "supplement",
+   "text": "Construct symbol equations with state symbols, including ionic equations"
+  },
+  {
+   "code": "3.1.8",
+   "section": "3.1",
+   "level": "supplement",
+   "text": "Deduce the symbol equation with state symbols for a chemical reaction, given relevant information"
+  },
+  {
+   "code": "3.2.1",
+   "section": "3.2",
+   "level": "core",
+   "text": "Describe relative atomic mass, Ar, as the average mass of the isotopes of an element compared to 1/12th of the mass of an atom of 12C"
+  },
+  {
+   "code": "3.2.2",
+   "section": "3.2",
+   "level": "core",
+   "text": "Define relative molecular mass, Mr, as the sum of the relative atomic masses. Relative formula mass, Mr, will be used for ionic compounds"
+  },
+  {
+   "code": "3.2.3",
+   "section": "3.2",
+   "level": "core",
+   "text": "Calculate reacting masses in simple proportions. Calculations will not involve the mole concept"
+  },
+  {
+   "code": "3.3.1",
+   "section": "3.3",
+   "level": "core",
+   "text": "State that concentration can be measured in g / dm3 or mol / dm3"
+  },
+  {
+   "code": "3.3.2",
+   "section": "3.3",
+   "level": "supplement",
+   "text": "State that the mole, mol, is the unit of amount of substance and that one mole contains 6.02 × 1023 particles, e.g. atoms, ions, molecules; this number is the Avogadro constant"
+  },
+  {
+   "code": "3.3.3",
+   "section": "3.3",
+   "level": "supplement",
+   "text": "Use the relationship amount of substance (mol) = mass (g) molar mass (g / mol) to calculate: (a) amount of substance (b) mass (c) molar mass (d) relative atomic mass or relative molecular / formula mass (e) number of particles, using the value of the Avogadro constant"
+  },
+  {
+   "code": "3.3.4",
+   "section": "3.3",
+   "level": "supplement",
+   "text": "Use the molar gas volume, taken as 24 dm3 at room temperature and pressure, r.t.p., in calculations involving gases"
+  },
+  {
+   "code": "3.3.5",
+   "section": "3.3",
+   "level": "supplement",
+   "text": "Calculate stoichiometric reacting masses, limiting reactants, volumes of gases at r.t.p., volumes of solutions and concentrations of solutions expressed in g / dm3 and mol / dm3, including conversion between cm3 and dm3"
+  },
+  {
+   "code": "3.3.6",
+   "section": "3.3",
+   "level": "supplement",
+   "text": "Use experimental data from a titration to calculate the moles of solute, or the concentration or volume of a solution"
+  },
+  {
+   "code": "3.3.7",
+   "section": "3.3",
+   "level": "supplement",
+   "text": "Calculate empirical formulae and molecular formulae, given appropriate data"
+  },
+  {
+   "code": "3.3.8",
+   "section": "3.3",
+   "level": "supplement",
+   "text": "Calculate percentage yield, percentage composition by mass and percentage purity, given appropriate data"
+  },
+  {
+   "code": "4.1.1",
+   "section": "4.1",
+   "level": "core",
+   "text": "Define electrolysis as the decomposition of an ionic compound, when molten or in aqueous solution, by the passage of an electric current"
+  },
+  {
+   "code": "4.1.2",
+   "section": "4.1",
+   "level": "core",
+   "text": "Identify in simple electrolytic cells: (a) the anode as the positive electrode (b) the cathode as the negative electrode (c) the electrolyte as the molten or aqueous substance that undergoes electrolysis"
+  },
+  {
+   "code": "4.1.3",
+   "section": "4.1",
+   "level": "core",
+   "text": "Identify the products formed at the electrodes and describe the observations made during the electrolysis of: (a) molten lead(II) bromide (b) concentrated aqueous sodium chloride (c) dilute sulfuric acid using inert electrodes made of platinum or carbon / graphite"
+  },
+  {
+   "code": "4.1.4",
+   "section": "4.1",
+   "level": "core",
+   "text": "State that metals or hydrogen are formed at the cathode and that non-metals (other than hydrogen) are formed at the anode"
+  },
+  {
+   "code": "4.1.5",
+   "section": "4.1",
+   "level": "core",
+   "text": "Predict the identity of the products at each electrode for the electrolysis of a binary compound in the molten state"
+  },
+  {
+   "code": "4.1.6",
+   "section": "4.1",
+   "level": "core",
+   "text": "State that metal objects are electroplated to improve their appearance and resistance to corrosion"
+  },
+  {
+   "code": "4.1.7",
+   "section": "4.1",
+   "level": "core",
+   "text": "Describe how metals are electroplated"
+  },
+  {
+   "code": "4.1.8",
+   "section": "4.1",
+   "level": "supplement",
+   "text": "Describe the transfer of charge during electrolysis to include: (a) the movement of electrons in the external circuit (b) the loss or gain of electrons at the electrodes (c) the movement of ions in the electrolyte"
+  },
+  {
+   "code": "4.1.9",
+   "section": "4.1",
+   "level": "supplement",
+   "text": "Identify the products formed at the electrodes and describe the observations made during the electrolysis of aqueous copper(II) sulfate using inert carbon / graphite electrodes and when using copper electrodes"
+  },
+  {
+   "code": "4.1.10",
+   "section": "4.1",
+   "level": "supplement",
+   "text": "Predict the identity of the products at each electrode for the electrolysis of a halide compound in dilute or concentrated aqueous solution"
+  },
+  {
+   "code": "4.1.11",
+   "section": "4.1",
+   "level": "supplement",
+   "text": "Construct ionic half-equations for reactions at the anode (to show oxidation) and at the cathode (to show reduction)"
+  },
+  {
+   "code": "4.2.1",
+   "section": "4.2",
+   "level": "core",
+   "text": "State that a hydrogen–oxygen fuel cell uses hydrogen and oxygen to produce electricity with water as the only chemical product"
+  },
+  {
+   "code": "4.2.2",
+   "section": "4.2",
+   "level": "supplement",
+   "text": "Describe the advantages and disadvantages of using hydrogen–oxygen fuel cells in comparison with gasoline / petrol engines in vehicles"
+  },
+  {
+   "code": "5.1.1",
+   "section": "5.1",
+   "level": "core",
+   "text": "State that an exothermic reaction transfers thermal energy to the surroundings leading to an increase in the temperature of the surroundings"
+  },
+  {
+   "code": "5.1.2",
+   "section": "5.1",
+   "level": "core",
+   "text": "State that an endothermic reaction takes in thermal energy from the surroundings leading to a decrease in the temperature of the surroundings"
+  },
+  {
+   "code": "5.1.3",
+   "section": "5.1",
+   "level": "core",
+   "text": "Interpret reaction pathway diagrams showing exothermic and endothermic reactions"
+  },
+  {
+   "code": "5.1.4",
+   "section": "5.1",
+   "level": "supplement",
+   "text": "State that the transfer of thermal energy during a reaction is called the enthalpy change, ∆H, of the reaction. ∆H is negative for exothermic reactions and positive for endothermic reactions"
+  },
+  {
+   "code": "5.1.5",
+   "section": "5.1",
+   "level": "supplement",
+   "text": "Define activation energy, Ea, as the minimum energy that colliding particles must have to react"
+  },
+  {
+   "code": "5.1.6",
+   "section": "5.1",
+   "level": "supplement",
+   "text": "Draw and label reaction pathway diagrams for exothermic and endothermic reactions using information provided, to include: (a) reactants (b) products (c) enthalpy change of the reaction, ∆H (d) activation energy, Ea"
+  },
+  {
+   "code": "5.1.7",
+   "section": "5.1",
+   "level": "supplement",
+   "text": "State that bond breaking is an endothermic process and bond making is an exothermic process and explain the enthalpy change of a reaction in terms of bond breaking and bond making"
+  },
+  {
+   "code": "5.1.8",
+   "section": "5.1",
+   "level": "supplement",
+   "text": "Calculate the enthalpy change of a reaction using bond energies"
+  },
+  {
+   "code": "6.1.1",
+   "section": "6.1",
+   "level": "core",
+   "text": "Identify physical and chemical changes, and describe the differences between them"
+  },
+  {
+   "code": "6.2.1",
+   "section": "6.2",
+   "level": "core",
+   "text": "Describe the effect on the rate of reaction of: (a) changing the concentration of solutions (b) changing the pressure of gases (c) changing the surface area of solids (d) changing the temperature (e) adding or removing a catalyst, including enzymes"
+  },
+  {
+   "code": "6.2.2",
+   "section": "6.2",
+   "level": "core",
+   "text": "State that a catalyst increases the rate of a reaction and is unchanged at the end of a reaction"
+  },
+  {
+   "code": "6.2.3",
+   "section": "6.2",
+   "level": "core",
+   "text": "Describe practical methods for investigating the rate of a reaction including change in mass of a reactant or a product and the formation of a gas"
+  },
+  {
+   "code": "6.2.4",
+   "section": "6.2",
+   "level": "core",
+   "text": "Interpret data, including graphs, from rate of reaction experiments"
+  },
+  {
+   "code": "6.2.5",
+   "section": "6.2",
+   "level": "supplement",
+   "text": "Describe collision theory in terms of: (a) number of particles per unit volume (b) frequency of collisions between particles (c) kinetic energy of particles (d) activation energy, Ea"
+  },
+  {
+   "code": "6.2.6",
+   "section": "6.2",
+   "level": "supplement",
+   "text": "Describe and explain the effect on the rate of reaction of: (a) changing the concentration of solutions (b) changing the pressure of gases (c) changing the surface area of solids (d) changing the temperature (e) adding or removing a catalyst, including enzymes using collision theory"
+  },
+  {
+   "code": "6.2.7",
+   "section": "6.2",
+   "level": "supplement",
+   "text": "State that a catalyst decreases the activation energy, Ea, of a reaction"
+  },
+  {
+   "code": "6.2.8",
+   "section": "6.2",
+   "level": "supplement",
+   "text": "Evaluate practical methods for investigating the rate of a reaction including change in mass of a reactant or a product and the formation of a gas"
+  },
+  {
+   "code": "6.3.1",
+   "section": "6.3",
+   "level": "core",
+   "text": "State that some chemical reactions are reversible as shown by the symbol ⇌"
+  },
+  {
+   "code": "6.3.2",
+   "section": "6.3",
+   "level": "core",
+   "text": "Describe how changing the conditions can change the direction of a reversible reaction for: (a) the effect of heat on hydrated compounds (b) the addition of water to anhydrous compounds limited to copper(II) sulfate and cobalt(II) chloride"
+  },
+  {
+   "code": "6.3.3",
+   "section": "6.3",
+   "level": "supplement",
+   "text": "State that a reversible reaction in a closed system is at equilibrium when: (a) the rate of the forward reaction is equal to the rate of the reverse reaction (b) the concentrations of reactants and products are no longer changing"
+  },
+  {
+   "code": "6.3.4",
+   "section": "6.3",
+   "level": "supplement",
+   "text": "Predict and explain, for a reversible reaction, how the position of equilibrium is affected by: (a) changing temperature (b) changing pressure (c) changing concentration (d) using a catalyst using information provided"
+  },
+  {
+   "code": "6.3.5",
+   "section": "6.3",
+   "level": "supplement",
+   "text": "State the symbol equation for the production of ammonia in the Haber process, N2(g) + 3H2(g) ⇌ 2NH3(g)"
+  },
+  {
+   "code": "6.3.6",
+   "section": "6.3",
+   "level": "supplement",
+   "text": "State the sources of the hydrogen (methane) and nitrogen (air) in the Haber process"
+  },
+  {
+   "code": "6.3.7",
+   "section": "6.3",
+   "level": "supplement",
+   "text": "State the typical conditions in the Haber process as 450 °C, 20 000 kPa / 200 atm and an iron catalyst"
+  },
+  {
+   "code": "6.3.8",
+   "section": "6.3",
+   "level": "supplement",
+   "text": "State the symbol equation for the conversion of sulfur dioxide to sulfur trioxide in the Contact process, 2SO2(g) + O2(g) ⇌ 2SO3(g)"
+  },
+  {
+   "code": "6.3.9",
+   "section": "6.3",
+   "level": "supplement",
+   "text": "State the sources of the sulfur dioxide (burning sulfur or roasting sulfide ores) and oxygen (air) in the Contact process"
+  },
+  {
+   "code": "6.3.10",
+   "section": "6.3",
+   "level": "supplement",
+   "text": "State the typical conditions for the conversion of sulfur dioxide to sulfur trioxide in the Contact process as 450 °C, 200 kPa / 2 atm and a vanadium(V) oxide catalyst"
+  },
+  {
+   "code": "6.3.11",
+   "section": "6.3",
+   "level": "supplement",
+   "text": "Explain, in terms of rate of reaction and position of equilibrium, why the typical conditions stated are used in the Haber process and in the Contact process, including safety considerations and economics"
+  },
+  {
+   "code": "6.4.1",
+   "section": "6.4",
+   "level": "core",
+   "text": "Use a Roman numeral to indicate the oxidation number of an element in a compound"
+  },
+  {
+   "code": "6.4.2",
+   "section": "6.4",
+   "level": "core",
+   "text": "Define redox reactions as involving simultaneous oxidation and reduction"
+  },
+  {
+   "code": "6.4.3",
+   "section": "6.4",
+   "level": "core",
+   "text": "Define oxidation as gain of oxygen and reduction as loss of oxygen"
+  },
+  {
+   "code": "6.4.4",
+   "section": "6.4",
+   "level": "core",
+   "text": "Identify redox reactions as reactions involving gain and loss of oxygen"
+  },
+  {
+   "code": "6.4.5",
+   "section": "6.4",
+   "level": "core",
+   "text": "Identify oxidation and reduction in redox reactions"
+  },
+  {
+   "code": "6.4.6",
+   "section": "6.4",
+   "level": "supplement",
+   "text": "Define oxidation in terms of: (a) loss of electrons (b) an increase in oxidation number"
+  },
+  {
+   "code": "6.4.7",
+   "section": "6.4",
+   "level": "supplement",
+   "text": "Define reduction in terms of: (a) gain of electrons (b) a decrease in oxidation number"
+  },
+  {
+   "code": "6.4.8",
+   "section": "6.4",
+   "level": "supplement",
+   "text": "Identify redox reactions as reactions involving gain and loss of electrons"
+  },
+  {
+   "code": "6.4.9",
+   "section": "6.4",
+   "level": "supplement",
+   "text": "Identify redox reactions by changes in oxidation number using: (a) the oxidation number of elements in their uncombined state is zero (b) the oxidation number of a monatomic ion is the same as the charge on the ion (c) the sum of the oxidation numbers in a compound is zero (d) the sum of the oxidation numbers in an ion is equal to the charge on the ion"
+  },
+  {
+   "code": "6.4.10",
+   "section": "6.4",
+   "level": "supplement",
+   "text": "Identify redox reactions by the colour changes involved when using acidified aqueous potassium manganate(VII) or aqueous potassium iodide"
+  },
+  {
+   "code": "6.4.11",
+   "section": "6.4",
+   "level": "supplement",
+   "text": "Define an oxidising agent as a substance that oxidises another substance and is itself reduced"
+  },
+  {
+   "code": "6.4.12",
+   "section": "6.4",
+   "level": "supplement",
+   "text": "Define a reducing agent as a substance that reduces another substance and is itself oxidised"
+  },
+  {
+   "code": "6.4.13",
+   "section": "6.4",
+   "level": "supplement",
+   "text": "Identify oxidising agents and reducing agents in redox reactions"
+  },
+  {
+   "code": "7.1.1",
+   "section": "7.1",
+   "level": "core",
+   "text": "Describe the characteristic properties of acids in terms of their reactions with: (a) metals (b) bases (c) carbonates"
+  },
+  {
+   "code": "7.1.2",
+   "section": "7.1",
+   "level": "core",
+   "text": "Describe acids in terms of their effect on: (a) litmus (b) thymolphthalein (c) methyl orange"
+  },
+  {
+   "code": "7.1.3",
+   "section": "7.1",
+   "level": "core",
+   "text": "State that bases are oxides or hydroxides of metals and that alkalis are soluble bases"
+  },
+  {
+   "code": "7.1.4",
+   "section": "7.1",
+   "level": "core",
+   "text": "Describe the characteristic properties of bases in terms of their reactions with: (a) acids (b) ammonium salts"
+  },
+  {
+   "code": "7.1.5",
+   "section": "7.1",
+   "level": "core",
+   "text": "Describe alkalis in terms of their effect on: (a) litmus (b) thymolphthalein (c) methyl orange"
+  },
+  {
+   "code": "7.1.6",
+   "section": "7.1",
+   "level": "core",
+   "text": "State that aqueous solutions of acids contain H+ ions and aqueous solutions of alkalis contain OH– ions"
+  },
+  {
+   "code": "7.1.7",
+   "section": "7.1",
+   "level": "core",
+   "text": "Describe how to compare hydrogen ion concentration, neutrality, relative acidity and relative alkalinity in terms of colour and pH using universal indicator paper"
+  },
+  {
+   "code": "7.1.8",
+   "section": "7.1",
+   "level": "core",
+   "text": "Describe the neutralisation reaction between an acid and an alkali to produce water, H+ (aq) + OH– (aq) → H2O (l )"
+  },
+  {
+   "code": "7.1.9",
+   "section": "7.1",
+   "level": "supplement",
+   "text": "Define acids as proton donors and bases as proton acceptors"
+  },
+  {
+   "code": "7.1.10",
+   "section": "7.1",
+   "level": "supplement",
+   "text": "Define a strong acid as an acid that is completely dissociated in aqueous solution and a weak acid as an acid that is partially dissociated in aqueous solution"
+  },
+  {
+   "code": "7.1.11",
+   "section": "7.1",
+   "level": "supplement",
+   "text": "State that hydrochloric acid is a strong acid, as shown by the symbol equation, HCl (aq) → H+(aq) + Cl –(aq)"
+  },
+  {
+   "code": "7.1.12",
+   "section": "7.1",
+   "level": "supplement",
+   "text": "State that ethanoic acid is a weak acid, as shown by the symbol equation, CH3COOH(aq) ⇌ H+(aq) + CH3COO–(aq)"
+  },
+  {
+   "code": "7.2.1",
+   "section": "7.2",
+   "level": "core",
+   "text": "Classify oxides as acidic, including SO2 and CO2, or basic, including CuO and CaO, related to metallic and non-metallic character"
+  },
+  {
+   "code": "7.2.2",
+   "section": "7.2",
+   "level": "supplement",
+   "text": "Describe amphoteric oxides as oxides that react with acids and with bases to produce a salt and water"
+  },
+  {
+   "code": "7.2.3",
+   "section": "7.2",
+   "level": "supplement",
+   "text": "Classify Al 2O3 and ZnO as amphoteric oxides"
+  },
+  {
+   "code": "7.3.1",
+   "section": "7.3",
+   "level": "core",
+   "text": "Describe the preparation, separation and purification of soluble salts by reaction of an acid with: (a) an alkali by titration (b) excess metal (c) excess insoluble base (d) excess insoluble carbonate"
+  },
+  {
+   "code": "7.3.2",
+   "section": "7.3",
+   "level": "core",
+   "text": "Describe the general solubility rules for salts: (a) sodium, potassium and ammonium salts are soluble (b) nitrates are soluble (c) chlorides are soluble, except lead and silver (d) sulfates are soluble, except barium, calcium and lead (e) carbonates are insoluble, except sodium, potassium and ammonium (f) hydroxides are insoluble, except sodium, potassium, ammonium and calcium (partially)"
+  },
+  {
+   "code": "7.3.3",
+   "section": "7.3",
+   "level": "core",
+   "text": "Define a hydrated substance as a substance that is chemically combined with water and an anhydrous substance as a substance containing no water"
+  },
+  {
+   "code": "7.3.4",
+   "section": "7.3",
+   "level": "supplement",
+   "text": "Describe the preparation of insoluble salts by precipitation"
+  },
+  {
+   "code": "7.3.5",
+   "section": "7.3",
+   "level": "supplement",
+   "text": "Define the term water of crystallisation as the water molecules present in hydrated crystals, including CuSO4•5H2O and CoCl 2•6H2O"
+  },
+  {
+   "code": "8.1.1",
+   "section": "8.1",
+   "level": "core",
+   "text": "Describe the Periodic Table as an arrangement of elements in periods and groups and in order of increasing proton number / atomic number"
+  },
+  {
+   "code": "8.1.2",
+   "section": "8.1",
+   "level": "core",
+   "text": "Describe the change from metallic to non-metallic character across a period"
+  },
+  {
+   "code": "8.1.3",
+   "section": "8.1",
+   "level": "core",
+   "text": "Describe the relationship between group number and the charge of the ions formed from elements in that group"
+  },
+  {
+   "code": "8.1.4",
+   "section": "8.1",
+   "level": "core",
+   "text": "Explain similarities in the chemical properties of elements in the same group of the Periodic Table in terms of their electronic configuration"
+  },
+  {
+   "code": "8.1.5",
+   "section": "8.1",
+   "level": "core",
+   "text": "Explain how the position of an element in the Periodic Table can be used to predict its properties"
+  },
+  {
+   "code": "8.1.6",
+   "section": "8.1",
+   "level": "supplement",
+   "text": "Identify trends in groups, given information about the elements"
+  },
+  {
+   "code": "8.2.1",
+   "section": "8.2",
+   "level": "core",
+   "text": "Describe the Group I alkali metals, lithium, sodium and potassium, as relatively soft metals with general trends down the group, limited to: (a) decreasing melting point (b) increasing density (c) increasing reactivity"
+  },
+  {
+   "code": "8.2.2",
+   "section": "8.2",
+   "level": "core",
+   "text": "Predict the properties of other elements in Group I, given information about the elements"
+  },
+  {
+   "code": "8.3.1",
+   "section": "8.3",
+   "level": "core",
+   "text": "Describe the Group VII halogens, chlorine, bromine and iodine, as diatomic non-metals with general trends down the group, limited to: (a) increasing density (b) decreasing reactivity"
+  },
+  {
+   "code": "8.3.2",
+   "section": "8.3",
+   "level": "core",
+   "text": "State the appearance of the halogens at r.t.p. as: (a) chlorine, a pale yellow-green gas (b) bromine, a red-brown liquid (c) iodine, a grey-black solid"
+  },
+  {
+   "code": "8.3.3",
+   "section": "8.3",
+   "level": "core",
+   "text": "Describe and explain the displacement reactions of halogens with other halide ions"
+  },
+  {
+   "code": "8.3.4",
+   "section": "8.3",
+   "level": "core",
+   "text": "Predict the properties of other elements in Group VII, given information about the elements"
+  },
+  {
+   "code": "8.4.1",
+   "section": "8.4",
+   "level": "core",
+   "text": "Describe the transition elements as metals that: (a) have high densities (b) have high melting points (c) form coloured compounds (d) often act as catalysts as elements and in compounds"
+  },
+  {
+   "code": "8.4.2",
+   "section": "8.4",
+   "level": "supplement",
+   "text": "Describe transition elements as having ions with variable oxidation numbers, including iron(II) and iron(III)"
+  },
+  {
+   "code": "8.5.1",
+   "section": "8.5",
+   "level": "core",
+   "text": "Describe the Group VIII noble gases as unreactive, monatomic gases and explain this in terms of electronic configuration"
+  },
+  {
+   "code": "9.1.1",
+   "section": "9.1",
+   "level": "core",
+   "text": "Compare the general physical properties of metals and non-metals, including: (a) thermal conductivity (b) electrical conductivity (c) malleability and ductility (d) melting points and boiling points"
+  },
+  {
+   "code": "9.1.2",
+   "section": "9.1",
+   "level": "core",
+   "text": "Describe the general chemical properties of metals, limited to their reactions with: (a) dilute acids (b) cold water and steam (c) oxygen"
+  },
+  {
+   "code": "9.2.1",
+   "section": "9.2",
+   "level": "core",
+   "text": "Describe the uses of metals in terms of their physical properties, including: (a) aluminium in the manufacture of aircraft because of its low density (b) aluminium in the manufacture of overhead electrical cables because of its low density and good electrical conductivity (c) aluminium in food containers because of its resistance to corrosion (d) copper in electrical wiring because of its good electrical conductivity and ductility"
+  },
+  {
+   "code": "9.3.1",
+   "section": "9.3",
+   "level": "core",
+   "text": "Describe an alloy as a mixture of a metal with other elements, including: (a) brass as a mixture of copper and zinc (b) stainless steel as a mixture of iron and other elements such as chromium, nickel and carbon"
+  },
+  {
+   "code": "9.3.2",
+   "section": "9.3",
+   "level": "core",
+   "text": "State that alloys can be harder and stronger than the pure metals and are more useful"
+  },
+  {
+   "code": "9.3.3",
+   "section": "9.3",
+   "level": "core",
+   "text": "Describe the uses of alloys in terms of their physical properties, including stainless steel in cutlery because of its hardness and resistance to rusting"
+  },
+  {
+   "code": "9.3.4",
+   "section": "9.3",
+   "level": "core",
+   "text": "Identify representations of alloys from diagrams of structure"
+  },
+  {
+   "code": "9.3.5",
+   "section": "9.3",
+   "level": "supplement",
+   "text": "Explain in terms of structure how alloys can be harder and stronger than the pure metals because the different sized atoms in alloys mean the layers can no longer slide over each other"
+  },
+  {
+   "code": "9.4.1",
+   "section": "9.4",
+   "level": "core",
+   "text": "State the order of the reactivity series as: potassium, sodium, calcium, magnesium, aluminium, carbon, zinc, iron, hydrogen, copper, silver, gold"
+  },
+  {
+   "code": "9.4.2",
+   "section": "9.4",
+   "level": "core",
+   "text": "Describe the reactions, if any, of: (a) potassium, sodium and calcium with cold water (b) magnesium with steam (c) magnesium, zinc, iron, copper, silver and gold with dilute hydrochloric acid and explain these reactions in terms of the position of the metals in the reactivity series"
+  },
+  {
+   "code": "9.4.3",
+   "section": "9.4",
+   "level": "core",
+   "text": "Deduce an order of reactivity from a given set of experimental results"
+  },
+  {
+   "code": "9.4.4",
+   "section": "9.4",
+   "level": "supplement",
+   "text": "Describe the relative reactivities of metals in terms of their tendency to form positive ions, by displacement reactions, if any, with the aqueous ions of magnesium, zinc, iron, copper and silver"
+  },
+  {
+   "code": "9.4.5",
+   "section": "9.4",
+   "level": "supplement",
+   "text": "Explain the apparent unreactivity of aluminium in terms of its oxide layer"
+  },
+  {
+   "code": "9.5.1",
+   "section": "9.5",
+   "level": "core",
+   "text": "State the conditions required for the rusting of iron and steel to form hydrated iron(III) oxide"
+  },
+  {
+   "code": "9.5.2",
+   "section": "9.5",
+   "level": "core",
+   "text": "State some common barrier methods, including painting, greasing and coating with plastic"
+  },
+  {
+   "code": "9.5.3",
+   "section": "9.5",
+   "level": "core",
+   "text": "Describe how barrier methods prevent rusting by excluding oxygen or water"
+  },
+  {
+   "code": "9.5.4",
+   "section": "9.5",
+   "level": "supplement",
+   "text": "Describe the use of zinc in galvanising as an example of a barrier method and sacrificial protection"
+  },
+  {
+   "code": "9.5.5",
+   "section": "9.5",
+   "level": "supplement",
+   "text": "Explain sacrificial protection in terms of the reactivity series and in terms of electron loss"
+  },
+  {
+   "code": "9.6.1",
+   "section": "9.6",
+   "level": "core",
+   "text": "Describe the ease in obtaining metals from their ores, related to the position of the metal in the reactivity series"
+  },
+  {
+   "code": "9.6.2",
+   "section": "9.6",
+   "level": "core",
+   "text": "Describe the extraction of iron from hematite in the blast furnace, limited to: (a) the burning of carbon (coke) to provide heat and produce carbon dioxide (b) the reduction of carbon dioxide to carbon monoxide (c) the reduction of iron(III) oxide by carbon monoxide (d) the thermal decomposition of calcium carbonate / limestone to produce calcium oxide (e) the formation of slag Symbol equations are not required"
+  },
+  {
+   "code": "9.6.3",
+   "section": "9.6",
+   "level": "core",
+   "text": "State that the main ore of aluminium is bauxite and that aluminium is extracted by electrolysis"
+  },
+  {
+   "code": "9.6.4",
+   "section": "9.6",
+   "level": "supplement",
+   "text": "State the symbol equations for the extraction of iron from hematite (a) C + O2 → CO2 (b) C + CO2 → 2CO (c) Fe2O3 + 3CO → 2Fe + 3CO2 (d) CaCO3 → CaO + CO2 (e) CaO + SiO2 → CaSiO3"
+  },
+  {
+   "code": "9.6.5",
+   "section": "9.6",
+   "level": "supplement",
+   "text": "Describe the extraction of aluminium from purified bauxite / aluminium oxide, including: (a) the role of cryolite (b) why the carbon anodes need to be regularly replaced (c) the reactions at the electrodes, including ionic half-equations Details of the purification of bauxite are not required"
+  },
+  {
+   "code": "10.1.1",
+   "section": "10.1",
+   "level": "core",
+   "text": "Describe chemical tests for the presence of water using anhydrous cobalt(II) chloride and anhydrous copper(II) sulfate"
+  },
+  {
+   "code": "10.1.2",
+   "section": "10.1",
+   "level": "core",
+   "text": "Describe how to test for the purity of water using melting point and boiling point"
+  },
+  {
+   "code": "10.1.3",
+   "section": "10.1",
+   "level": "core",
+   "text": "Explain that distilled water is used in practical chemistry rather than tap water because it contains fewer chemical impurities"
+  },
+  {
+   "code": "10.1.4",
+   "section": "10.1",
+   "level": "core",
+   "text": "State that water from natural sources may contain substances, including: (a) dissolved oxygen (b) metal compounds (c) plastics (d) sewage (e) harmful microbes (f) nitrates from fertilisers (g) phosphates from fertilisers and detergents"
+  },
+  {
+   "code": "10.1.5",
+   "section": "10.1",
+   "level": "core",
+   "text": "State that some of these substances are beneficial, including: (a) dissolved oxygen for aquatic life (b) some metal compounds provide essential minerals for life"
+  },
+  {
+   "code": "10.1.6",
+   "section": "10.1",
+   "level": "core",
+   "text": "State that some of these substances are potentially harmful, including: (a) some metal compounds are toxic (b) some plastics harm aquatic life (c) sewage contains harmful microbes which cause disease (d) nitrates and phosphates lead to deoxygenation of water and damage to aquatic life Details of the eutrophication process are not required"
+  },
+  {
+   "code": "10.1.7",
+   "section": "10.1",
+   "level": "core",
+   "text": "Describe the treatment of the domestic water supply in terms of: (a) sedimentation and filtration to remove solids (b) use of carbon to remove tastes and odours (c) chlorination to kill microbes"
+  },
+  {
+   "code": "10.2.1",
+   "section": "10.2",
+   "level": "core",
+   "text": "State that ammonium salts and nitrates are used as fertilisers"
+  },
+  {
+   "code": "10.2.2",
+   "section": "10.2",
+   "level": "core",
+   "text": "Describe the use of NPK fertilisers to provide the elements nitrogen, phosphorus and potassium for improved plant growth"
+  },
+  {
+   "code": "10.3.1",
+   "section": "10.3",
+   "level": "core",
+   "text": "State the composition of clean, dry air as approximately 78% nitrogen, N2, 21% oxygen, O2 and the remainder as a mixture of noble gases and carbon dioxide, CO2"
+  },
+  {
+   "code": "10.3.2",
+   "section": "10.3",
+   "level": "core",
+   "text": "State the source of each of these air pollutants, limited to: (a) carbon dioxide from the complete combustion of carbon-containing fuels (b) carbon monoxide and particulates from the incomplete combustion of carbon-containing fuels (c) methane from the decomposition of vegetation and waste gases from digestion in animals (d) oxides of nitrogen from car engines (e) sulfur dioxide from the combustion of fossil fuels which contain sulfur compounds"
+  },
+  {
+   "code": "10.3.3",
+   "section": "10.3",
+   "level": "core",
+   "text": "State the adverse effect of these air pollutants, limited to: (a) carbon dioxide: higher levels of carbon dioxide leading to increased global warming, which leads to climate change (b) carbon monoxide: toxic gas (c) particulates: increased risk of respiratory problems and cancer (d) methane: higher levels of methane leading to increased global warming, which leads to climate change (e) oxides of nitrogen: acid rain, photochemical smog and respiratory problems (f) sulfur dioxide: acid rain"
+  },
+  {
+   "code": "10.3.4",
+   "section": "10.3",
+   "level": "core",
+   "text": "State and explain strategies to reduce the effects of these environmental issues, limited to: (a) climate change: planting trees, reduction in livestock farming, decreasing use of fossil fuels, increasing use of hydrogen and renewable energy, e.g. wind, solar (b) acid rain: use of catalytic converters in vehicles, reducing emissions of sulfur dioxide by using low-sulfur fuels and flue gas desulfurisation with calcium oxide"
+  },
+  {
+   "code": "10.3.5",
+   "section": "10.3",
+   "level": "core",
+   "text": "Describe photosynthesis as the reaction between carbon dioxide and water to produce glucose and oxygen in the presence of chlorophyll and using energy from light"
+  },
+  {
+   "code": "10.3.6",
+   "section": "10.3",
+   "level": "core",
+   "text": "State the word equation for photosynthesis, carbon dioxide + water → glucose + oxygen"
+  },
+  {
+   "code": "10.3.7",
+   "section": "10.3",
+   "level": "supplement",
+   "text": "Describe how the greenhouse gases carbon dioxide and methane cause global warming, limited to: (a) the absorption, reflection and emission of thermal energy (b) reducing thermal energy loss to space"
+  },
+  {
+   "code": "10.3.8",
+   "section": "10.3",
+   "level": "supplement",
+   "text": "Explain how oxides of nitrogen form in car engines and describe their removal by catalytic converters, e.g. 2CO + 2NO → 2CO2 + N2"
+  },
+  {
+   "code": "10.3.9",
+   "section": "10.3",
+   "level": "supplement",
+   "text": "State the symbol equation for photosynthesis, 6CO2 + 6H2O → C6H12O6 + 6O2"
+  },
+  {
+   "code": "11.1.1",
+   "section": "11.1",
+   "level": "core",
+   "text": "Draw and interpret the displayed formula of a molecule to show all the atoms and all the bonds"
+  },
+  {
+   "code": "11.1.2",
+   "section": "11.1",
+   "level": "core",
+   "text": "Write and interpret general formulae of compounds in the same homologous series, limited to: (a) alkanes, CnH2n+2 (b) alkenes, CnH2n (c) alcohols, CnH2n+1OH (d) carboxylic acids, CnH2n+1COOH"
+  },
+  {
+   "code": "11.1.3",
+   "section": "11.1",
+   "level": "core",
+   "text": "Identify a functional group as an atom or group of atoms that determine the chemical properties of a homologous series"
+  },
+  {
+   "code": "11.1.4",
+   "section": "11.1",
+   "level": "core",
+   "text": "State that a homologous series is a family of similar compounds with similar chemical properties due to the presence of the same functional group"
+  },
+  {
+   "code": "11.1.5",
+   "section": "11.1",
+   "level": "core",
+   "text": "State that a saturated compound has molecules in which all carbon–carbon bonds are single bonds"
+  },
+  {
+   "code": "11.1.6",
+   "section": "11.1",
+   "level": "core",
+   "text": "State that an unsaturated compound has molecules in which one or more carbon–carbon bonds are not single bonds"
+  },
+  {
+   "code": "11.1.7",
+   "section": "11.1",
+   "level": "supplement",
+   "text": "State that a structural formula is an unambiguous description of the way the atoms in a molecule are arranged, including CH2=CH2, CH3CH2OH, CH3COOCH3"
+  },
+  {
+   "code": "11.1.8",
+   "section": "11.1",
+   "level": "supplement",
+   "text": "Define structural isomers as compounds with the same molecular formula, but different structural formulae, including C4H10 as CH3CH2CH2CH3 and CH3CH(CH3)CH3 and C4H8 as CH3CH2CH=CH2 and CH3CH=CHCH3"
+  },
+  {
+   "code": "11.1.9",
+   "section": "11.1",
+   "level": "supplement",
+   "text": "Describe the general characteristics of a homologous series as: (a) having the same functional group (b) having the same general formula (c) differing from one member to the next by a –CH2– unit (d) displaying a trend in physical properties (e) sharing similar chemical properties"
+  },
+  {
+   "code": "11.2.1",
+   "section": "11.2",
+   "level": "core",
+   "text": "Name and draw the displayed formulae of: (a) methane and ethane (b) ethene (c) ethanol (d) ethanoic acid (e) the products of the reactions stated in sections 11.4–11.7"
+  },
+  {
+   "code": "11.2.2",
+   "section": "11.2",
+   "level": "core",
+   "text": "State the type of compound present, given a chemical name ending in -ane, -ene, -ol, or -oic acid or from a molecular formula or displayed formula"
+  },
+  {
+   "code": "11.2.3",
+   "section": "11.2",
+   "level": "supplement",
+   "text": "Name and draw the structural and displayed formulae of unbranched: (a) alkanes (b) alkenes, including but-1-ene and but-2-ene (c) alcohols, including propan-1-ol, propan-2-ol, butan-1-ol and butan-2-ol (d) carboxylic acids containing up to four carbon atoms per molecule"
+  },
+  {
+   "code": "11.2.4",
+   "section": "11.2",
+   "level": "supplement",
+   "text": "Name and draw the displayed formulae of the unbranched esters which can be made from unbranched alcohols and carboxylic acids, each containing up to four carbon atoms"
+  },
+  {
+   "code": "11.3.1",
+   "section": "11.3",
+   "level": "core",
+   "text": "Name the fossil fuels: coal, natural gas and petroleum"
+  },
+  {
+   "code": "11.3.2",
+   "section": "11.3",
+   "level": "core",
+   "text": "Name methane as the main constituent of natural gas"
+  },
+  {
+   "code": "11.3.3",
+   "section": "11.3",
+   "level": "core",
+   "text": "State that hydrocarbons are compounds that contain hydrogen and carbon only"
+  },
+  {
+   "code": "11.3.4",
+   "section": "11.3",
+   "level": "core",
+   "text": "State that petroleum is a mixture of hydrocarbons"
+  },
+  {
+   "code": "11.3.5",
+   "section": "11.3",
+   "level": "core",
+   "text": "Describe the separation of petroleum into useful fractions by fractional distillation"
+  },
+  {
+   "code": "11.3.6",
+   "section": "11.3",
+   "level": "core",
+   "text": "Describe how the properties of fractions obtained from petroleum change from the bottom to the top of the fractionating column, limited to: (a) decreasing chain length (b) higher volatility (c) lower boiling points (d) lower viscosity"
+  },
+  {
+   "code": "11.3.7",
+   "section": "11.3",
+   "level": "core",
+   "text": "Name the uses of the fractions as: (a) refinery gas fraction for gas used in heating and cooking (b) gasoline / petrol fraction for fuel used in cars (c) naphtha fraction as a chemical feedstock (d) kerosene / paraffin fraction for jet fuel (e) diesel oil / gas oil fraction for fuel used in diesel engines (f) fuel oil fraction for fuel used in ships and home heating systems (g) lubricating oil fraction for lubricants, waxes and polishes (h) bitumen fraction for making roads"
+  },
+  {
+   "code": "11.4.1",
+   "section": "11.4",
+   "level": "core",
+   "text": "State that the bonding in alkanes is single covalent and that alkanes are saturated hydrocarbons"
+  },
+  {
+   "code": "11.4.2",
+   "section": "11.4",
+   "level": "core",
+   "text": "Describe the properties of alkanes as being generally unreactive, except in terms of combustion and substitution by chlorine"
+  },
+  {
+   "code": "11.4.3",
+   "section": "11.4",
+   "level": "supplement",
+   "text": "State that in a substitution reaction one atom or group of atoms is replaced by another atom or group of atoms"
+  },
+  {
+   "code": "11.4.4",
+   "section": "11.4",
+   "level": "supplement",
+   "text": "Describe the substitution reaction of alkanes with chlorine as a photochemical reaction, with ultraviolet light providing the activation energy, Ea, and draw the structural or displayed formulae of the products, limited to monosubstitution"
+  },
+  {
+   "code": "11.5.1",
+   "section": "11.5",
+   "level": "core",
+   "text": "State that the bonding in alkenes includes a double carbon–carbon covalent bond and that alkenes are unsaturated hydrocarbons"
+  },
+  {
+   "code": "11.5.2",
+   "section": "11.5",
+   "level": "core",
+   "text": "Describe the manufacture of alkenes and hydrogen by the cracking of larger alkane molecules using a high temperature and a catalyst"
+  },
+  {
+   "code": "11.5.3",
+   "section": "11.5",
+   "level": "core",
+   "text": "Describe the reasons for the cracking of larger alkane molecules"
+  },
+  {
+   "code": "11.5.4",
+   "section": "11.5",
+   "level": "core",
+   "text": "Describe the test to distinguish between saturated and unsaturated hydrocarbons by their reaction with aqueous bromine"
+  },
+  {
+   "code": "11.5.5",
+   "section": "11.5",
+   "level": "supplement",
+   "text": "State that in an addition reaction only one product is formed"
+  },
+  {
+   "code": "11.5.6",
+   "section": "11.5",
+   "level": "supplement",
+   "text": "Describe the properties of alkenes in terms of addition reactions with: (a) bromine or aqueous bromine (b) hydrogen in the presence of a nickel catalyst (c) steam in the presence of an acid catalyst and draw the structural or displayed formulae of the products"
+  },
+  {
+   "code": "11.6.1",
+   "section": "11.6",
+   "level": "core",
+   "text": "Describe the manufacture of ethanol by: (a) fermentation of aqueous glucose at 25–35 °C in the presence of yeast and in the absence of oxygen (b) catalytic addition of steam to ethene at 300 °C and 6000 kPa / 60 atm in the presence of an acid catalyst"
+  },
+  {
+   "code": "11.6.2",
+   "section": "11.6",
+   "level": "core",
+   "text": "Describe the combustion of ethanol"
+  },
+  {
+   "code": "11.6.3",
+   "section": "11.6",
+   "level": "core",
+   "text": "State the uses of ethanol as: (a) a solvent (b) a fuel"
+  },
+  {
+   "code": "11.6.4",
+   "section": "11.6",
+   "level": "supplement",
+   "text": "Describe the advantages and disadvantages of the manufacture of ethanol by: (a) fermentation (b) catalytic addition of steam to ethene"
+  },
+  {
+   "code": "11.7.1",
+   "section": "11.7",
+   "level": "core",
+   "text": "Describe the reaction of ethanoic acid with: (a) metals (b) bases (c) carbonates including names and formulae of the salts produced"
+  },
+  {
+   "code": "11.7.2",
+   "section": "11.7",
+   "level": "supplement",
+   "text": "Describe the formation of ethanoic acid by the oxidation of ethanol: (a) with acidified aqueous potassium manganate(VII) (b) by bacterial oxidation during vinegar production"
+  },
+  {
+   "code": "11.7.3",
+   "section": "11.7",
+   "level": "supplement",
+   "text": "Describe the reaction of a carboxylic acid with an alcohol using an acid catalyst to form an ester"
+  },
+  {
+   "code": "11.8.1",
+   "section": "11.8",
+   "level": "core",
+   "text": "Define polymers as large molecules built up from many smaller molecules called monomers"
+  },
+  {
+   "code": "11.8.2",
+   "section": "11.8",
+   "level": "core",
+   "text": "Describe the formation of poly(ethene) as an example of addition polymerisation using ethene monomers"
+  },
+  {
+   "code": "11.8.3",
+   "section": "11.8",
+   "level": "core",
+   "text": "State that plastics are made from polymers"
+  },
+  {
+   "code": "11.8.4",
+   "section": "11.8",
+   "level": "core",
+   "text": "Describe how the properties of plastics have implications for their disposal"
+  },
+  {
+   "code": "11.8.5",
+   "section": "11.8",
+   "level": "core",
+   "text": "Describe the environmental challenges caused by plastics, limited to: (a) disposal in land fill sites (b) accumulation in oceans (c) formation of toxic gases from burning"
+  },
+  {
+   "code": "11.8.6",
+   "section": "11.8",
+   "level": "supplement",
+   "text": "Identify the repeat units and / or linkages in addition polymers and in condensation polymers"
+  },
+  {
+   "code": "11.8.7",
+   "section": "11.8",
+   "level": "supplement",
+   "text": "Deduce the structure or repeat unit of an addition polymer from a given alkene and vice versa"
+  },
+  {
+   "code": "11.8.8",
+   "section": "11.8",
+   "level": "supplement",
+   "text": "Deduce the structure or repeat unit of a condensation polymer from given monomers and vice versa, limited to: (a) polyamides from a dicarboxylic acid and a diamine (b) polyesters from a dicarboxylic acid and a diol"
+  },
+  {
+   "code": "11.8.9",
+   "section": "11.8",
+   "level": "supplement",
+   "text": "Describe the differences between addition and condensation polymerisation"
+  },
+  {
+   "code": "11.8.10",
+   "section": "11.8",
+   "level": "supplement",
+   "text": "Describe and draw the structure of: (a) nylon, a polyamide (b) PET, a polyester The full name for PET, polyethylene terephthalate, is not required"
+  },
+  {
+   "code": "11.8.11",
+   "section": "11.8",
+   "level": "supplement",
+   "text": "State that PET can be converted back into monomers and re-polymerised"
+  },
+  {
+   "code": "11.8.12",
+   "section": "11.8",
+   "level": "supplement",
+   "text": "Describe proteins as natural polyamides and that they are formed from amino acid monomers with the general structure: where R represents different types of side chain"
+  },
+  {
+   "code": "11.8.13",
+   "section": "11.8",
+   "level": "supplement",
+   "text": "Describe and draw the structure of proteins as:"
+  },
+  {
+   "code": "12.1.1",
+   "section": "12.1",
+   "level": "core",
+   "text": "Name appropriate apparatus for the measurement of time, temperature, mass and volume, including: (a) stopwatches (b) thermometers (c) balances (d) burettes (e) volumetric pipettes (f) measuring cylinders (g) gas syringes"
+  },
+  {
+   "code": "12.1.2",
+   "section": "12.1",
+   "level": "core",
+   "text": "Suggest advantages and disadvantages of experimental methods and apparatus"
+  },
+  {
+   "code": "12.1.3",
+   "section": "12.1",
+   "level": "core",
+   "text": "Describe a: (a) solvent as a substance that dissolves a solute (b) solute as a substance that is dissolved in a solvent (c) solution as a mixture of one or more solutes dissolved in a solvent (d) saturated solution as a solution containing the maximum concentration of a solute dissolved in the solvent at a specified temperature (e) residue as a substance that remains after evaporation, distillation, filtration or any similar process (f) filtrate as a liquid or solution that has passed through a filter"
+  },
+  {
+   "code": "12.2.1",
+   "section": "12.2",
+   "level": "core",
+   "text": "Describe an acid–base titration to include the use of a: (a) burette (b) volumetric pipette (c) suitable indicator"
+  },
+  {
+   "code": "12.2.2",
+   "section": "12.2",
+   "level": "core",
+   "text": "Describe how to identify the end-point of a titration using an indicator"
+  },
+  {
+   "code": "12.3.1",
+   "section": "12.3",
+   "level": "core",
+   "text": "Describe how paper chromatography is used to separate mixtures of soluble coloured substances, using a suitable solvent"
+  },
+  {
+   "code": "12.3.2",
+   "section": "12.3",
+   "level": "core",
+   "text": "Interpret simple chromatograms to identify: (a) unknown substances by comparison with known substances (b) pure and impure substances"
+  },
+  {
+   "code": "12.3.3",
+   "section": "12.3",
+   "level": "supplement",
+   "text": "Describe how paper chromatography is used to separate mixtures of soluble colourless substances, using a suitable solvent and a locating agent Knowledge of specific locating agents is not required"
+  },
+  {
+   "code": "12.3.4",
+   "section": "12.3",
+   "level": "supplement",
+   "text": "State and use the equation for Rf: Rf = distance travelled by substance distance travelled by solvent"
+  },
+  {
+   "code": "12.4.1",
+   "section": "12.4",
+   "level": "core",
+   "text": "Describe and explain methods of separation and purification using: (a) a suitable solvent (b) filtration (c) crystallisation (d) simple distillation (e) fractional distillation"
+  },
+  {
+   "code": "12.4.2",
+   "section": "12.4",
+   "level": "core",
+   "text": "Suggest suitable separation and purification techniques, given information about the substances involved"
+  },
+  {
+   "code": "12.4.3",
+   "section": "12.4",
+   "level": "core",
+   "text": "Identify substances and assess their purity using melting point and boiling point information"
+  },
+  {
+   "code": "12.5.1",
+   "section": "12.5",
+   "level": "core",
+   "text": "Describe tests to identify the anions: (a) carbonate, CO3 2–, by reaction with dilute acid and then testing for carbon dioxide gas (b) chloride, Cl –, bromide, Br –, and iodide, I –, by acidifying with dilute nitric acid then adding aqueous silver nitrate (c) nitrate, NO3 –, reduction with aluminium foil and aqueous sodium hydroxide and then testing for ammonia gas (d) sulfate, SO4 2–, by acidifying with dilute nitric acid and then adding aqueous barium nitrate (e) sulfite, SO3 2–, by reaction with acidified aqueous potassium manganate(VII)"
+  },
+  {
+   "code": "12.5.2",
+   "section": "12.5",
+   "level": "core",
+   "text": "Describe tests using aqueous sodium hydroxide and aqueous ammonia to identify the aqueous cations: (a) aluminium, Al 3+ (b) ammonium, NH4 + (c) calcium, Ca2+ (d) chromium(III), Cr3+ (e) copper(II), Cu2+ (f) iron(II), Fe2+ (g) iron(III), Fe3+ (h) zinc, Zn2+"
+  },
+  {
+   "code": "12.5.3",
+   "section": "12.5",
+   "level": "core",
+   "text": "Describe tests to identify the gases: (a) ammonia, NH3, using damp red litmus paper (b) carbon dioxide, CO2, using limewater (c) chlorine, Cl 2, using damp litmus paper (d) hydrogen, H2, using a lighted splint (e) oxygen, O2, using a glowing splint (f) sulfur dioxide, SO2, using acidified aqueous potassium manganate(VII)"
+  },
+  {
+   "code": "12.5.4",
+   "section": "12.5",
+   "level": "core",
+   "text": "Describe the use of a flame test to identify the cations: (a) lithium, Li+ (b) sodium, Na+ (c) potassium, K+ (d) calcium, Ca2+ (e) barium, Ba2+ (f) copper(II), Cu2+"
+  }
+ ],
+ "chapters_done": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "complete": true,
+ "outline": {
+  "chapters": [
+   {
+    "num": 1,
+    "title": "States of matter"
+   },
+   {
+    "num": 2,
+    "title": "Atoms, elements and compounds"
+   },
+   {
+    "num": 3,
+    "title": "Stoichiometry"
+   },
+   {
+    "num": 4,
+    "title": "Electrochemistry"
+   },
+   {
+    "num": 5,
+    "title": "Chemical energetics"
+   },
+   {
+    "num": 6,
+    "title": "Chemical reactions"
+   },
+   {
+    "num": 7,
+    "title": "Acids, bases and salts"
+   },
+   {
+    "num": 8,
+    "title": "The Periodic Table"
+   },
+   {
+    "num": 9,
+    "title": "Metals"
+   },
+   {
+    "num": 10,
+    "title": "Chemistry of the environment"
+   },
+   {
+    "num": 11,
+    "title": "Organic chemistry"
+   },
+   {
+    "num": 12,
+    "title": "Experimental techniques and chemical analysis"
+   }
+  ],
+  "sections": [
+   {
+    "code": "1.1",
+    "title": "Solids, liquids and gases"
+   },
+   {
+    "code": "1.2",
+    "title": "Diffusion"
+   },
+   {
+    "code": "2.1",
+    "title": "Elements, compounds and mixtures"
+   },
+   {
+    "code": "2.2",
+    "title": "Atomic structure and the Periodic Table"
+   },
+   {
+    "code": "2.3",
+    "title": "Isotopes"
+   },
+   {
+    "code": "2.4",
+    "title": "Ions and ionic bonds"
+   },
+   {
+    "code": "2.5",
+    "title": "Simple molecules and covalent bonds"
+   },
+   {
+    "code": "2.6",
+    "title": "Giant covalent structures"
+   },
+   {
+    "code": "2.7",
+    "title": "Metallic bonding"
+   },
+   {
+    "code": "3.1",
+    "title": "Formulae"
+   },
+   {
+    "code": "3.2",
+    "title": "Relative masses of atoms and molecules"
+   },
+   {
+    "code": "3.3",
+    "title": "The mole and the Avogadro constant"
+   },
+   {
+    "code": "4.1",
+    "title": "Electrolysis"
+   },
+   {
+    "code": "4.2",
+    "title": "Hydrogen–oxygen fuel cells"
+   },
+   {
+    "code": "5.1",
+    "title": "Exothermic and endothermic reactions"
+   },
+   {
+    "code": "6.1",
+    "title": "Physical and chemical changes"
+   },
+   {
+    "code": "6.2",
+    "title": "Rate of reaction"
+   },
+   {
+    "code": "6.3",
+    "title": "Reversible reactions and equilibrium"
+   },
+   {
+    "code": "6.4",
+    "title": "Redox"
+   },
+   {
+    "code": "7.1",
+    "title": "The characteristic properties of acids and bases"
+   },
+   {
+    "code": "7.2",
+    "title": "Oxides"
+   },
+   {
+    "code": "7.3",
+    "title": "Preparation of salts"
+   },
+   {
+    "code": "8.1",
+    "title": "Arrangement of elements"
+   },
+   {
+    "code": "8.2",
+    "title": "Group I properties"
+   },
+   {
+    "code": "8.3",
+    "title": "Group VII properties"
+   },
+   {
+    "code": "8.4",
+    "title": "Transition elements"
+   },
+   {
+    "code": "8.5",
+    "title": "Noble gases"
+   },
+   {
+    "code": "9.1",
+    "title": "Properties of metals"
+   },
+   {
+    "code": "9.2",
+    "title": "Uses of metals"
+   },
+   {
+    "code": "9.3",
+    "title": "Alloys and their properties"
+   },
+   {
+    "code": "9.4",
+    "title": "Reactivity series"
+   },
+   {
+    "code": "9.5",
+    "title": "Corrosion of metals"
+   },
+   {
+    "code": "9.6",
+    "title": "Extraction of metals"
+   },
+   {
+    "code": "10.1",
+    "title": "Water"
+   },
+   {
+    "code": "10.2",
+    "title": "Fertilisers"
+   },
+   {
+    "code": "10.3",
+    "title": "Air quality and climate"
+   },
+   {
+    "code": "11.1",
+    "title": "Formulae, functional groups and terminology"
+   },
+   {
+    "code": "11.2",
+    "title": "Naming organic compounds"
+   },
+   {
+    "code": "11.3",
+    "title": "Fuels"
+   },
+   {
+    "code": "11.4",
+    "title": "Alkanes"
+   },
+   {
+    "code": "11.5",
+    "title": "Alkenes"
+   },
+   {
+    "code": "11.6",
+    "title": "Alcohols"
+   },
+   {
+    "code": "11.7",
+    "title": "Carboxylic acids"
+   },
+   {
+    "code": "11.8",
+    "title": "Polymers"
+   },
+   {
+    "code": "12.1",
+    "title": "Experimental design"
+   },
+   {
+    "code": "12.2",
+    "title": "Acid–base titrations"
+   },
+   {
+    "code": "12.3",
+    "title": "Chromatography"
+   },
+   {
+    "code": "12.4",
+    "title": "Separation and purification"
+   },
+   {
+    "code": "12.5",
+    "title": "Identification of ions and gases"
+   }
+  ]
+ },
+ "source": "read from input/chemistry_syllabus.pdf by scripts/syllabus_from_pdf.py"
+}

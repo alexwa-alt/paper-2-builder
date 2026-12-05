@@ -106,7 +106,7 @@ def difficulty_text(d):
 def task_text(bank, target, n, request, examples, notes, stems):
     ex = ""
     if examples:
-        ex = "\nEXAMPLE PAST-PAPER QUESTIONS (style only; do not copy)\n" + "\n".join(f"- {e}" for e in examples) + "\n"
+        ex = "\nEXAMPLE QUESTIONS (style only; do not copy)\n" + "\n".join(f"- {e}" for e in examples) + "\n"
     avoid = ""
     if stems:
         avoid += "\nALREADY WRITTEN FOR THIS SECTION (don't repeat)\n" + "\n".join(f"- {s}" for s in stems) + "\n"
@@ -245,7 +245,7 @@ def generate(cfg, request, writer, reviewer, data_store, rng=None):
     for n in sizes:
         target = context.choose_targets(data, request, extra, rng)
         log(f"Batch of {n}: section {target['section']} ({len(target['objectives'])} objectives)")
-        examples = context.examples_for(data, target, int(gcfg.get("examples", 4)), rng)
+        examples = context.examples_for(data, target, int(gcfg.get("examples", 4)), rng, released)
         b = Batch(writer, reviewer, bank, target, data, extra, request, notes, cfg)
         try:
             kept = b.run(n, examples, stems_for(extra, target["section"]))
