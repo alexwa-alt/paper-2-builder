@@ -1,0 +1,72 @@
+name: 6. Fill a bank (staff)
+
+# Writes AI draft questions round after round until a bank holds the target number (drafts + released) or the
+# spending cap is reached. Start it by hand: Actions -> "6. Fill a bank (staff)" -> Run workflow.
+# Drafts still wait in the encrypted draft bank for a teacher's approval. A GitHub job can run for at most 6 hours,
+# so this one stops after about 5 and starts itself again (same fill id, so the same spending cap) until done.
+# The log shows counts and costs only, never question text.
+on:
+  workflow_dispatch:
+    inputs:
+      bank:
+        description: "Question bank"
+        type: choice
+        options: [chemistry-p2, biology-p2, physics-p2]
+        default: chemistry-p2
+      target:
+        description: "Questions to aim for (drafts + released)"
+        default: "1470"
+      max_usd:
+        description: "Spending cap for the whole fill, in US dollars"
+        default: "40"
+      engine:
+        description: "AI to write with"
+        type: choice
+        options: [claude, gemini]
+        default: claude
+      fill_id:
+        description: "Leave blank (used when the job restarts itself)"
+        required: false
+
+permissions:
+  contents: write
+  actions: write        # to start itself again and to republish the site
+
+concurrency:
+  group: fill-bank      # one fill at a time; not the data-writes group, so approvals are never held up
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment: claude    # where the Claude key may live; tick Required reviewers there to approve each fill
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt "anthropic>=2.15,<3"
+      - name: Fill the bank
+        id: fill
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          GH_TOKEN: ${{ github.token }}
+          FILL_ID: ${{ inputs.fill_id || github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/generator/fill.py --bank "${{ inputs.bank }}" --target "${{ inputs.target }}" \
+            --max-usd "${{ inputs.max_usd }}" --engine "${{ inputs.engine }}" --fill-id "$FILL_ID" --push
+      - name: Carry on in a new job
+        if: steps.fill.outputs.result == 'time'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run fill.yml --ref main -f bank="${{ inputs.bank }}" -f target="${{ inputs.target }}" \
+            -f max_usd="${{ inputs.max_usd }}" -f engine="${{ inputs.engine }}" \
+            -f fill_id="${{ inputs.fill_id || github.run_id }}"

@@ -61,22 +61,14 @@ jobs:
           SECTION: ${{ inputs.section }}
           LEVEL: ${{ inputs.level }}
         run: |
-          if [ -n "$REQUEST" ]; then
-            python scripts/generator/generate.py --engine gemini --request "$REQUEST"
-          else
-            python scripts/generator/generate.py --engine gemini --bank "$BANK" --count "$COUNT" \
-              --section "$SECTION" --level "$LEVEL"
-          fi
-      - name: Save the drafts
-        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/staff/drafts.enc
-          if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
-          git commit -m "Add AI draft questions (encrypted)"
-          git pull --rebase
-          git push
-
+          if [ -n "$REQUEST" ]; then
+            python scripts/generator/generate.py --engine gemini --request "$REQUEST" --push
+          else
+            python scripts/generator/generate.py --engine gemini --bank "$BANK" --count "$COUNT" \
+              --section "$SECTION" --level "$LEVEL" --push
+          fi
   claude:
     if: inputs.engine == 'claude'
     runs-on: ubuntu-latest
@@ -100,18 +92,11 @@ jobs:
           SECTION: ${{ inputs.section }}
           LEVEL: ${{ inputs.level }}
         run: |
-          if [ -n "$REQUEST" ]; then
-            python scripts/generator/generate.py --engine claude --request "$REQUEST"
-          else
-            python scripts/generator/generate.py --engine claude --bank "$BANK" --count "$COUNT" \
-              --section "$SECTION" --level "$LEVEL"
-          fi
-      - name: Save the drafts
-        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/staff/drafts.enc
-          if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
-          git commit -m "Add AI draft questions (encrypted)"
-          git pull --rebase
-          git push
+          if [ -n "$REQUEST" ]; then
+            python scripts/generator/generate.py --engine claude --request "$REQUEST" --push
+          else
+            python scripts/generator/generate.py --engine claude --bank "$BANK" --count "$COUNT" \
+              --section "$SECTION" --level "$LEVEL" --push
+          fi

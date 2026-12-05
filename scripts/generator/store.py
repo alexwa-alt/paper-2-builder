@@ -94,7 +94,7 @@ def save_generated(cfg, bank_id, data):
 
 def runs_today(data, today=None):
     today = today or datetime.date.today().isoformat()
-    return [r for r in data["runs"] if str(r.get("date", "")).startswith(today)]
+    return [r for r in data["runs"] if str(r.get("date", "")).startswith(today) and not r.get("fill")]
 
 
 def b64(b):
