@@ -78,10 +78,20 @@ def choose_targets(data, request, extra=(), rng=None):
         if section and section not in known and not any(o["section"] == section for o in objs):
             raise NoData(f"Unknown section {section!r}")
         if not section:
+            # Tagging can be unfinished (it runs hourly): scale each section's counts by how much of it is tagged,
+            # and leave out sections with nothing tagged yet, so they don't look like they have never been examined.
+            total, done = Counter(), Counter()
+            for q in data["questions"]:
+                total[q.get("section")] += 1
+                if (data["tags"].get(q["id"]) or {}).get("status") == "done":
+                    done[q.get("section")] += 1
+            tagged = {s for s in known if done[s]}
             per = {}
             for o in objs:
-                if o["section"] in known:
-                    per.setdefault(o["section"], []).append(counts[o["code"]])
+                s = o["section"]
+                if s in known and (s in tagged or not tagged):
+                    scale = total[s] / done[s] if done[s] else 1
+                    per.setdefault(s, []).append(counts[o["code"]] * scale)
             if not per:
                 raise NoData("No syllabus objectives match this bank's sections.")
             low = min(sum(v) / len(v) for v in per.values())
@@ -111,6 +121,10 @@ def examples_for(data, target, n=4, rng=None):
             if t.get("status") == "done" and t.get("text") and codes & set(t.get("subpoints") or [])
             and not t.get("repeat_of")]
     # Prefer questions that print their data as text (diagram-only questions make poor examples here).
+    if not pool:      # nothing tagged with these objectives yet: use other questions from the same section
+        ids = {q["id"] for q in data["questions"] if q.get("section") == target["section"]}
+        pool = [t for qid, t in data["tags"].items()
+                if qid in ids and t.get("status") == "done" and t.get("text") and not t.get("repeat_of")]
     pool.sort(key=lambda t: ("[" in t["text"], rng.random()))
     return [shorten(t["text"]) for t in pool[:n]]
 

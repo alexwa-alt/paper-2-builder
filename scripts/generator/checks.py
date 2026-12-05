@@ -175,7 +175,7 @@ def check(q, valid_codes, existing=(), others=()):
                     hit = [o for o in wrong if matches_number(value, o)]
                     errors.append(f"the working gives {value:.4g}, which "
                                   + (f"matches the option '{hit[0]}', not the answer key"
-                                     if hit else "does not match the correct option") + ": check the physics "
+                                     if hit else "does not match the correct option") + ": check the science "
                                   "and the arithmetic, then fix the key, the options or the working")
 
     text = stem + " " + " ".join(opts)

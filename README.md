@@ -93,6 +93,8 @@ cd site && python -m http.server 8000     # preview at http://localhost:8000
 
 The **Generate questions** button at the top of the site opens the staff tools. They need the staff password; without it the rest of the site works exactly as before. Only Paper 2 (multiple choice) can be generated so far.
 
+Any subject's Paper 2 can be used once its past papers have been extracted (workflow **1. Extract questions**) and at least partly tagged (workflow **2. Tag questions**, hourly). It then appears in the dialog's **Question bank** list. To add Chemistry, follow the steps under **Adding a subject's PDFs** above, then run **1. Extract questions** with `chemistry-p2`. While tagging is still running, the generator writes only about sections that already have some tagged questions, because those questions give the AI its examples of the house style.
+
 **How it works**
 
 1. A teacher chooses a bank, a number of questions and, if they like, a topic, learning objectives, tier and difficulty. The site starts the GitHub workflow **4. Generate questions (staff)**.
