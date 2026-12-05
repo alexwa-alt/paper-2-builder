@@ -1,8 +1,8 @@
 """A small wrapper round the Claude API (anthropic package), with the same methods as gemini.Gemini, so generate.py
 can write questions with either. (Adapted from IBDT-exam-builder's claude.py.)
 
-The key is read from the environment variable ANTHROPIC_API_KEY (a secret of the GitHub environment "claude", which
-GitHub only releases to a run after the repository owner approves it), never from a file.
+The key is read from the environment variable CLAUDE_API_KEY (the repository secret of that name, passed in by the
+workflow's "claude" job), never from a file.
 
 Differences from Gemini that callers don't need to care about:
   - Claude has no "temperature" setting on current models; ask() accepts the argument and ignores it.
@@ -19,7 +19,7 @@ from pathlib import Path
 
 from gemini import QuotaError, Upload   # one QuotaError for both, so generate.py can catch either
 
-KEY_VAR = "ANTHROPIC_API_KEY"
+KEY_VAR = "CLAUDE_API_KEY"
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
 CREDIT_MSG = ("Claude credit used up: the API key's credit balance or spending limit is spent. Add credit or "
@@ -40,8 +40,8 @@ class Claude:
                  fallbacks="default", revision_effort=None, cache_ttl="5m"):
         key = os.environ.get(KEY_VAR, "").strip()
         if not key:
-            raise SystemExit(f"{KEY_VAR} is not set. Add your Claude API key as a secret of the GitHub environment "
-                             "'claude' (README: 'Generating questions').")
+            raise SystemExit(f"{KEY_VAR} is not set. Add your Claude API key as the repository "
+                             "secret CLAUDE_API_KEY (README: 'Generating questions').")
         self.model, self.effort, self.fallbacks = model, effort, fallbacks
         self.revision_effort = revision_effort or effort   # repairs and revisions ("light" calls)
         self.cache_ttl = cache_ttl                         # "5m" or "1h": how long Anthropic keeps the specimen

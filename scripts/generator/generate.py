@@ -15,7 +15,7 @@ Usage:
   python scripts/generator/generate.py --request "<encrypted request from the website>"
   python scripts/generator/generate.py --bank physics-p2 --count 4 --dry-run --out /tmp/gen   (no draft bank needed)
 
-Keys: GEMINI_API_KEY (and optional GEMINI_API_KEY2) or ANTHROPIC_API_KEY (--engine claude); SITE_PASSWORD to open
+Keys: GEMINI_API_KEY (and optional GEMINI_API_KEY2) or CLAUDE_API_KEY (--engine claude); SITE_PASSWORD to open
 the draft bank.
 """
 import argparse

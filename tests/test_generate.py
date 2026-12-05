@@ -99,8 +99,11 @@ def test_writes_to_encrypted_store(tmp_path, monkeypatch):
     assert data["runs"][-1]["drafted"] == 2
 
 
-def test_claude_refused_from_site_unless_enabled():
+def test_claude_refused_from_site_unless_enabled(monkeypatch):
     import pytest
+    cfg = load_config()
+    cfg["generator"]["allow_claude_from_site"] = False
+    monkeypatch.setattr(generate, "load_config", lambda: cfg)
     with pytest.raises(SystemExit) as e:
         generate.main(["--request", "anything", "--engine", "claude"])
     assert "allow_claude_from_site" in str(e.value)

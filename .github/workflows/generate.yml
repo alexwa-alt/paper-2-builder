@@ -92,7 +92,7 @@ jobs:
       - run: pip install -r requirements.txt "anthropic>=2.15,<3"
       - name: Write questions
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
           REQUEST: ${{ inputs.request }}
           BANK: ${{ inputs.bank }}

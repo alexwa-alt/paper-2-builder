@@ -201,7 +201,7 @@
         <label class="field"><span>Difficulty</span><select id="g-diff">
           <option value="">Mixed</option><option value="1">Easier</option><option value="2">Standard</option><option value="3">Harder</option></select></label>
         <label class="field"><span>AI</span><select id="g-engine">
-          <option value="gemini">Gemini</option><option value="claude">Claude (if enabled)</option></select></label>
+          <option value="gemini">Gemini</option><option value="claude">Claude (paid)</option></select></label>
       </div>
       <p class="muted small" id="g-cost">${esc(costText("gemini"))} Runs today: ${runsToday}.</p>
       <button class="primary" type="submit" id="g-go"${S.watching ? " disabled" : ""}>Generate questions</button>
