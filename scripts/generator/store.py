@@ -43,7 +43,7 @@ def empty():
 def load_lock():
     lock = load_json(LOCK)
     if not lock:
-        raise SystemExit("site/data/staff/lock.json is missing: run scripts/staff_setup.py first (README).")
+        raise SystemExit("site/data/staff/lock.json is missing: run the workflow '0. Set up staff tools' first (README).")
     return lock
 
 

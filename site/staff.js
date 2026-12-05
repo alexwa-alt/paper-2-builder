@@ -370,7 +370,7 @@
                  "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {}) },
     });
     if (r.status === 401 || r.status === 403) {
-      throw new Error("GitHub refused the request: the site's token may have expired. Ask the site administrator to run scripts/staff_setup.py with a new token.");
+      throw new Error("GitHub refused the request: the site's token may have expired. Ask the site administrator to renew the GEN_DISPATCH_TOKEN secret and run \"0. Set up staff tools\".");
     }
     if (!r.ok) throw new Error(`GitHub could not do that (error ${r.status}).`);
     return r.status === 204 ? null : r.json();

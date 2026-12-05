@@ -1,0 +1,41 @@
+name: 0. Set up staff tools
+
+# Run by hand (Actions tab > "0. Set up staff tools" > Run workflow) after adding or changing the secrets
+# SITE_PASSWORD (the staff password) and GEN_DISPATCH_TOKEN (the website's GitHub token). It writes the
+# encrypted lock file the website's staff tools need. When changing the password, also add the old one as
+# OLD_SITE_PASSWORD so the draft bank can be re-encrypted (you can delete that secret afterwards).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install pyyaml cryptography
+      - name: Encrypt the staff lock file
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          GEN_DISPATCH_TOKEN: ${{ secrets.GEN_DISPATCH_TOKEN }}
+          OLD_SITE_PASSWORD: ${{ secrets.OLD_SITE_PASSWORD }}
+        run: python scripts/staff_setup.py --ref "${{ github.event.repository.default_branch }}"
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/staff
+          git commit -m "Set up staff tools (encrypted)"
+          git pull --rebase
+          git push
