@@ -78,10 +78,15 @@ def choose_targets(data, request, extra=(), rng=None):
         known = {s["code"] for s in data["sections"]}
         if section and section not in known and not any(o["section"] == section for o in objs):
             raise NoData(f"Unknown section {section!r}")
-        if not section and data.get("bank", {}).get("kind", "mcq") != "mcq" and data["questions"]:
+        bank = data.get("bank", {})
+        if not section and bank.get("kind", "mcq") != "mcq" and (data["questions"] or bank.get("ai_sections")):
             # Practical (structured) papers examine some sections far more than others: follow the past papers'
-            # spread, choosing the section that AI questions have covered least compared with it.
-            past = Counter(q.get("section") for q in data["questions"] if q.get("section") in known)
+            # spread (or, with no past papers, the bank's "ai_sections" weights from config.yaml), choosing the
+            # section that AI questions have covered least compared with it.
+            if data["questions"]:
+                past = Counter(q.get("section") for q in data["questions"] if q.get("section") in known)
+            else:
+                past = Counter({str(s): w for s, w in bank["ai_sections"].items() if str(s) in known})
             made = Counter(q.get("section") for q in extra)
             n = sum(made[s] for s in past) + 1
             total = sum(past.values())

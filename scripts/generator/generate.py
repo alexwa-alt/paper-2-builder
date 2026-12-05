@@ -174,9 +174,9 @@ class Batch:
         pre = ("p4_" if self.theory else "p6_") if self.structured else ""
         self.pre = pre
         self.schema = GenStructuredBatch if self.structured else GenBatch
-        self.rules = Fixed(prompt(pre + "writer_rules.md"))
-        self.review_rules = Fixed(prompt(pre + "reviewer_rules.md"))
-        self.skills = (allowed_types(cfg, data) if self.theory else allowed_skills(cfg, data)) if self.structured else []
+        self.rules = Fixed(prompt(rules_file(bank, pre, "writer_rules.md")))
+        self.review_rules = Fixed(prompt(rules_file(bank, pre, "reviewer_rules.md")))
+        self.skills = (allowed_types(cfg, data) if self.theory else allowed_skills(cfg, data, bank)) if self.structured else []
         self.focus = []
         self.marks = structured_cfg(cfg.get("generator") or {})["theory_marks" if self.theory else "marks"]
 
@@ -320,6 +320,12 @@ def batch_sizes(count, size):
     return sizes
 
 
+def rules_file(bank, pre, name):
+    """A subject's own rules (e.g. chemistry_p6_writer_rules.md) if it has them, else the shared ones."""
+    own = f"{bank.get('subject', '')}_{pre}{name}"
+    return own if pre and (PROMPTS / own).exists() else pre + name
+
+
 def allowed_types(cfg, data):
     """Paper 4 question types a draft may cite (in its "skills" field): those past papers of this bank use."""
     every = list(cfg.get("theory_types") or {})
@@ -327,11 +333,15 @@ def allowed_types(cfg, data):
     return [s for s in every if s in used] if used else every
 
 
-def allowed_skills(cfg, data):
-    """Practical skills a draft may cite: those past papers of this bank use (all of them for an AI-only bank)."""
+def allowed_skills(cfg, data, bank=None):
+    """Practical skills a draft may cite: those past papers of this bank use, or for a bank with no tagged past
+    papers the bank's "ai_skills" list from config.yaml (default: all but tests)."""
     every = list(cfg.get("skills") or {})
     used = {s for t in data["tags"].values() for s in t.get("skills") or []}
-    return [s for s in every if s in used] if used else [s for s in every if s != "tests"]
+    if used:
+        return [s for s in every if s in used]
+    own = (bank or {}).get("ai_skills")
+    return [s for s in every if s in own] if own else [s for s in every if s != "tests"]
 
 
 def recent_notes(data_store, bank_id):

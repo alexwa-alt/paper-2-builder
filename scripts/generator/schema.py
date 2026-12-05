@@ -71,7 +71,7 @@ class Figure(BaseModel):
     voltmeters: list[str] = Field(default_factory=list, description="circuit only: labels of components with a "
                                                                     "voltmeter across them, e.g. ['R1']")
     # scale only
-    instrument: Literal["ruler", "thermometer", "measuring_cylinder", "ammeter", "voltmeter", "newton_meter", ""] = \
+    instrument: Literal["ruler", "thermometer", "measuring_cylinder", "burette", "gas_syringe", "ammeter", "voltmeter", "newton_meter", ""] = \
         Field(default="", description="scale only")
     scale_min: float = Field(default=0, description="scale only")
     scale_max: float = Field(default=0, description="scale only")
