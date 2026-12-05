@@ -263,13 +263,16 @@
         ${p.answer === "value" ? `<span class="muted">${esc(p.prefix)} …… ${esc(p.unit)}</span>` : ""}
         <span class="muted small">(${esc(ANSWER_SPACE[p.answer] || p.answer)})</span> <b>[${p.marks}]</b>
         <ul class="draft-ms">${(p.mark_points || []).map((m) => `<li>${esc(m)}</li>`).join("")}</ul></li>`).join("")}</ol>
+      ${(d.review_concerns || []).length ? `<div class="draft-concerns"><b>The AI reviewer had concerns about this question.</b>
+        Check them before approving (edit or reject if they are right):<ul>${d.review_concerns.map((c) =>
+        `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
       <p class="draft-explain"><b>Total ${total} marks.</b> Skills: ${esc((d.skills || []).map((k) => SKILLS()[k] || k).join(", "))}</p>`;
   }
 
   function draftHTML(d) {
     const p = S.pending[d.id];
     const objs = (d.subpoints || []).join(", ");
-    const meta = [d.section, objs, d.parts ? "" : d.level === "core" ? "Core" : "Extended", DIFF[d.difficulty] || "",
+    const meta = [d.review_concerns?.length ? "⚠ reviewer concerns" : "", d.section, objs, d.parts ? "" : d.level === "core" ? "Core" : "Extended", DIFF[d.difficulty] || "",
       d.engine].filter(Boolean).map(esc).join(" · ");
     if (S.editing === d.id) return editHTML(d);
     const table = (d.table || []).length ? `<table class="data">${d.table.map((r, i) =>
