@@ -99,8 +99,9 @@
       fetchJSON(`${bank.data}/tags.json`, {}),
       bank.kind === "mcq" ? fetchJSON(`${bank.data}/generated.json`, null) : null,
     ]);
-    if (!qdata || !qdata.questions?.length) return null;
+    if (!qdata) return null;
     addGenerated(qdata, tags, gen);
+    if (!qdata.questions?.length) return null;   // an AI-only bank stays "coming soon" until a question is approved
 
     const repeatsOf = new Map();
     for (const q of qdata.questions) {
@@ -233,7 +234,7 @@
     const total = state.questions.length;
     const tagged = state.questions.filter((q) => q.tag).length;
     $("#progress").textContent = (state.available.length < 2 ? `${bank.label}: ${bank.long}. ` : "") + (tagged >= total
-      ? `${total.toLocaleString()} questions, all tagged`
+      ? `${total.toLocaleString()} question${total === 1 ? "" : "s"}, all tagged`
       : `${total.toLocaleString()} questions, ${tagged.toLocaleString()} tagged so far`);
 
     renderBankTabs();

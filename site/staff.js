@@ -267,7 +267,9 @@
     $("#staff-body").innerHTML = trayHTML() + (list.length ? S.banks.map((b) => {
       const ds = draftsOf(b.key);
       if (!ds.length) return "";
-      return `<h3>${esc(b.subject.name)} ${esc(b.label)} <span class="muted">(${ds.length})</span></h3>` + ds.map(draftHTML).join("");
+      const open = ds.filter((d) => !S.pending[d.id]).length;
+      return `<h3>${esc(b.subject.name)} ${esc(b.label)} <span class="muted">(${ds.length})</span>
+        ${open > 1 ? `<button class="small" data-approve-all="${b.key}">Approve all ${open}</button>` : ""}</h3>` + ds.map(draftHTML).join("");
     }).join("") : `<p class="muted">No drafts are waiting. Use <b>Generate</b> to write some.</p>`);
   }
 
@@ -349,6 +351,13 @@
     const t = e.target.closest("button");
     if (!t) return;
     if (t.dataset.approve) decide(t.dataset.approve, "approve");
+    else if (t.dataset.approveAll) {
+      const ds = draftsOf(t.dataset.approveAll).filter((d) => !S.pending[d.id]);
+      if (!confirm(`Approve all ${ds.length} remaining drafts in this bank? Students will see them once you press Send decisions. Only do this if you have read them.`)) return;
+      for (const d of ds) S.pending[d.id] = { bank: t.dataset.approveAll, action: "approve" };
+      save(PENDING_KEY, S.pending);
+      render();
+    }
     else if (t.dataset.edit) { S.editing = t.dataset.edit; render(); }
     else if (t.hasAttribute("data-cancel-edit")) { S.editing = null; render(); }
     else if (t.dataset.reject) {

@@ -5,7 +5,7 @@ Turns compiled PDFs of Cambridge IGCSE past-paper questions into a searchable we
 | Subject | Code | Banks |
 |---|---|---|
 | Biology | 0610 | Paper 2 (multiple choice), Paper 4 (theory, Extended), Paper 6 (alternative to practical) |
-| Chemistry | 0620 | Paper 2, Paper 4, Paper 6 (set up; shown as "coming soon" until extracted) |
+| Chemistry | 0620 | Paper 2 is AI-only (no past papers): it fills up as teachers approve AI-written questions. Paper 4 and Paper 6 are set up and shown as "coming soon" until extracted |
 | Physics | 0625 | Paper 2, Paper 4 (set up), Paper 6 |
 
 Each bank is one compiled PDF. A bank only appears on the site once it has been extracted. Multiple-choice banks take their answers from the letter answer key at the back. Paper 4 and Paper 6 banks take their mark schemes from the back.
@@ -93,7 +93,7 @@ cd site && python -m http.server 8000     # preview at http://localhost:8000
 
 The **Generate questions** button at the top of the site opens the staff tools. They need the staff password; without it the rest of the site works exactly as before. Only Paper 2 (multiple choice) can be generated so far.
 
-Any subject's Paper 2 can be used once its past papers have been extracted (workflow **1. Extract questions**) and at least partly tagged (workflow **2. Tag questions**, hourly). It then appears in the dialog's **Question bank** list. To add Chemistry, follow the steps under **Adding a subject's PDFs** above, then run **1. Extract questions** with `chemistry-p2`. While tagging is still running, the generator writes only about sections that already have some tagged questions, because those questions give the AI its examples of the house style.
+Any subject's Paper 2 can be used once its past papers have been extracted (workflow **1. Extract questions**) and at least partly tagged (workflow **2. Tag questions**, hourly). It then appears in the dialog's **Question bank** list. **Chemistry has no past-paper bank**, so its Paper 2 is *AI-only*: it started empty and holds only questions teachers approve. Students see Chemistry as "coming soon" until the first one is approved. Its learning objectives were read straight from `input/chemistry_syllabus.pdf` by `scripts/syllabus_from_pdf.py` (no AI). To fill it, generate in batches. **Whatever the bank needs most** spreads questions across the syllabus by writing for the topics with the fewest questions first. Once a few questions on a topic are approved, the AI uses them as its examples of the house style. In the Draft bank, **Approve all** marks every remaining draft in a bank as approved. Use it only after reading them. Another subject without past papers can be set up the same way: set `ai_only: true` for its bank in `config.yaml` and run `python scripts/syllabus_from_pdf.py <subject> --start-ai-bank p2`. While tagging is still running, the generator writes only about sections that already have some tagged questions, because those questions give the AI its examples of the house style.
 
 **How it works**
 

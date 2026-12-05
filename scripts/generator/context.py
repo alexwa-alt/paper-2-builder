@@ -27,7 +27,7 @@ def load_bank_data(cfg, bank_id):
     paths = bank_paths(cfg, bank_id)
     qdata = load_json(paths["questions"])
     syllabus = load_json(paths["syllabus"])
-    if not qdata or not qdata.get("questions"):
+    if not qdata or not (qdata.get("questions") or bank.get("ai_only")):
         raise NoData(f"{bank_id} has no questions yet: extract its past papers first.")
     if not syllabus or not syllabus.get("objectives"):
         raise NoData(f"{bank_id} has no syllabus.json yet: run the tagging workflow first.")
@@ -113,13 +113,22 @@ def shorten(text, n=EXAMPLE_CHARS):
     return text if len(text) <= n else text[: n - 1].rsplit(" ", 1)[0] + "…"
 
 
-def examples_for(data, target, n=4, rng=None):
-    """A few past-paper questions on the target objectives, as short text (style guide and 'don't copy these')."""
+def examples_for(data, target, n=4, rng=None, approved=()):
+    """A few past-paper questions on the target objectives, as short text (style guide and 'don't copy these').
+
+    approved: AI-written questions teachers released (generated.json). A bank with no past papers (ai_only)
+    uses these instead, and any bank uses them when no past-paper question fits."""
     rng = rng or random.Random()
     codes = {o["code"] for o in target["objectives"]}
     pool = [t for t in data["tags"].values()
             if t.get("status") == "done" and t.get("text") and codes & set(t.get("subpoints") or [])
             and not t.get("repeat_of")]
+    if not pool:
+        live = [q["tag"] for q in approved if q.get("status") == "live" and (q.get("tag") or {}).get("text")]
+        pool = [t for t in live if codes & set(t.get("subpoints") or [])]
+        if not pool:
+            pool = [q["tag"] for q in approved if q.get("status") == "live" and (q.get("tag") or {}).get("text")
+                    and q.get("section") == target["section"]]
     # Prefer questions that print their data as text (diagram-only questions make poor examples here).
     if not pool:      # nothing tagged with these objectives yet: use other questions from the same section
         ids = {q["id"] for q in data["questions"] if q.get("section") == target["section"]}
