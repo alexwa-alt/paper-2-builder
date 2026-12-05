@@ -1,0 +1,98 @@
+{
+ "bank": "physics-p4",
+ "questions": [
+  {
+   "id": "gen-0001",
+   "pages": [
+    {
+     "image": "images/physics/p4/gen/gen-0001_1.png",
+     "w_mm": 160.0,
+     "h_mm": 129.8
+    }
+   ],
+   "ms": [
+    {
+     "image": "images/physics/p4/gen/gen-0001_ms1.png",
+     "w_mm": 163.1,
+     "h_mm": 77.3
+    }
+   ],
+   "ms_status": "ok",
+   "chapter": 1,
+   "section": "1.7",
+   "levels": [],
+   "answer": null,
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T09:51:02+00:00",
+   "approved": "2026-12-05T10:43:47+00:00",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.7.3.5",
+     "1.7.3.6",
+     "1.7.1.6",
+     "1.7.3.3"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "marks": 8,
+    "types": [
+     "recall",
+     "calculation",
+     "explanation"
+    ],
+    "text": "Fusion in the Sun and research aims (a)(b); calculating electrical energy from thermal power and efficiency (c); explaining where wasted energy goes using conservation of energy (d). A research laboratory is building an experimental fusion reactor. Scientists hope that the reactor will one day supply electricity to a national grid. Fusion is also the process that releases energy in the Sun."
+   }
+  },
+  {
+   "id": "gen-0002",
+   "pages": [
+    {
+     "image": "images/physics/p4/gen/gen-0002_1.png",
+     "w_mm": 160.0,
+     "h_mm": 120.3
+    }
+   ],
+   "ms": [
+    {
+     "image": "images/physics/p4/gen/gen-0002_ms1.png",
+     "w_mm": 163.1,
+     "h_mm": 90.8
+    }
+   ],
+   "ms_status": "ok",
+   "chapter": 1,
+   "section": "1.7",
+   "levels": [],
+   "answer": null,
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T09:51:02+00:00",
+   "approved": "2026-12-05T10:43:47+00:00",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.7.1.3",
+     "1.7.2.1",
+     "1.7.3.3",
+     "1.7.1.6"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "marks": 10,
+    "types": [
+     "calculation",
+     "explanation",
+     "application"
+    ],
+    "text": "Calculating work done lifting a block, linking work to energy gained, finding efficiency from electrical input, and explaining wasted energy using conservation of energy. A crane in a builder's yard uses an electric motor to lift a concrete block of mass 250 kg at a constant speed through a height of 12 m in 20 s. The motor has an input power of 2.0 kW. The gravitational field strength g = 9.8 N/kg."
+   }
+  }
+ ],
+ "updated": "2026-12-05T10:43:47+00:00"
+}
