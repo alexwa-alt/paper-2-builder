@@ -216,3 +216,62 @@ def test_generate_p4_end_to_end_and_release(tmp_path, monkeypatch):
     entry = review_apply.released_entry(cfg, dict(drafts[0], id="gen-p4-1"))
     assert entry["tag"]["types"] == ["recall", "calculation", "explanation"] and "skills" not in entry["tag"]
     assert entry["tag"]["marks"] == 7
+
+
+# ---------------------------------------------------------------- circuits and scales
+CIRCUIT = {"kind": "circuit", "supply": "battery", "series": ["switch", "ammeter A1"],
+           "parallel": [["lamp L1"], ["resistor R", "ammeter A2"]], "voltmeters": ["R"]}
+THERMO = {"kind": "scale", "instrument": "thermometer", "scale_min": -10, "scale_max": 110, "major_step": 10,
+          "minor_per_major": 5, "reading": 47, "unit": "°C"}
+
+
+def test_circuits_and_scales_draw():
+    import circuits
+    assert circuits.problems(CIRCUIT) == []
+    for spec in (CIRCUIT, {"kind": "circuit", "supply": "cell", "series": ["resistor R1", "LDR"], "parallel": [],
+                           "voltmeters": ["R1"]}, THERMO,
+                 dict(THERMO, instrument="ammeter", scale_min=0, scale_max=1, major_step=0.2, minor_per_major=4,
+                      reading=0.65, unit="A"),
+                 dict(THERMO, instrument="measuring_cylinder", scale_min=0, scale_max=100, reading=64),
+                 dict(THERMO, instrument="ruler", scale_min=0, scale_max=15, major_step=1, minor_per_major=10,
+                      reading=8.7)):
+        data, (w, h) = figures.draw(spec, dpi=80)
+        assert data[:4] == b"\x89PNG" and w > 10 and h > 10
+        assert figures.preview_svg(spec).lstrip().startswith(("<?xml", "<svg"))
+
+
+def test_circuit_and_scale_problems():
+    assert any("unknown circuit component" in e for e in figures.problems(dict(CIRCUIT, series=["capacitor"])))
+    assert any("voltmeter" in e for e in figures.problems(dict(CIRCUIT, voltmeters=["R9"])))
+    assert any("two branches" in e for e in figures.problems(dict(CIRCUIT, parallel=[["lamp"]])))
+    assert any("halfway" in e for e in figures.problems(dict(THERMO, reading=47.3)))
+    assert any("on the scale" in e for e in figures.problems(dict(THERMO, reading=150)))
+    assert any("divide" in e for e in figures.problems(dict(THERMO, major_step=7)))
+
+
+def thermometer_question(reading_point="47 °C"):
+    out = q()
+    out["figures"] = [GOOD["figures"][0], THERMO]
+    out["parts"][0] = {"label": "(a)", "text": "Fig. 2 shows the thermometer at the start. Record the temperature θ.",
+                       "marks": 1, "answer": "value", "lines": 0, "prefix": "θ =", "unit": "°C", "figure": 2,
+                       "working": "", "mark_points": [reading_point]}
+    return out
+
+
+def test_scale_reading_must_be_in_mark_scheme():
+    assert errors(thermometer_question()) == []
+    assert any("reading of 47" in e for e in errors(thermometer_question("52 °C")))
+
+
+def test_generate_adds_svg_previews_and_release_draws_pages(tmp_path, monkeypatch):
+    cfg = load_config()
+    writer = FakeEngine([{"questions": [thermometer_question()]}])
+    reviewer = FakeEngine([{"verdicts": [{"n": 1, "ok": True}]}])
+    drafts, _ = generate.generate(cfg, {"bank": "physics-p6", "count": 1, "section": "1.1"}, writer, reviewer,
+                                  store.empty(), random.Random(5))
+    d = drafts[0]
+    assert d["fig_svg"][0] == "" and "<svg" in d["fig_svg"][1]
+    assert "fig_svg" not in generate.numbered([d])          # never sent back to the AI
+    monkeypatch.setattr(review_apply, "bank_paths", lambda c, b: {"images": tmp_path, "image_prefix": "images/p6"})
+    entry = review_apply.released_entry(cfg, dict(d, id="gen-p6-9"))
+    assert entry["pages"] and "fig_svg" not in json.dumps(entry)

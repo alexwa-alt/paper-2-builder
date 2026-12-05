@@ -289,6 +289,18 @@ class Batch:
         return kept + [q for q, _ in flagged]
 
 
+def add_previews(drafts):
+    """Drawings of circuits and scales for the staff draft view (SVG text, kept in the encrypted draft bank)."""
+    import figures
+    for q in drafts:
+        figs = q.get("figures") or []
+        if any(f.get("kind") in ("circuit", "scale") for f in figs):
+            try:
+                q["fig_svg"] = [figures.preview_svg(f) for f in figs]
+            except Exception as e:      # a preview must never lose a draft
+                log(f"::warning::Could not draw a figure preview ({type(e).__name__})")
+
+
 def safe_reason(error):
     """A check message with anything taken from the question removed (quoted text, numbers, part labels), so it
     can go in the public Actions log."""
@@ -371,6 +383,8 @@ def generate(cfg, request, writer, reviewer, data_store, rng=None):
                       "requested_level": target["level"]})
         if not b.structured:
             checks.balance_answers(kept, seed=f"{bank_id}-{len(extra)}")
+        else:
+            add_previews(kept)
         out += kept
         extra += kept
         stats.append(b.stats)

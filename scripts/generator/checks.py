@@ -229,6 +229,7 @@ def balance_answers(items, seed=""):
 # ---------------------------------------------------------------- structured questions (Paper 6)
 PICTURE_WORDS = re.compile(r"\b(photograph|picture|(?:the|this) diagram|diagram (?:below|above)|circuit diagram "
                            r"(?:below|above)|shown below|shown above)\b", re.I)
+REAL_PICTURE = re.compile(r"\b(photograph|picture)\b", re.I)   # with figures, "the diagram" can mean one
 FIG_REF = re.compile(r"\bFig(?:ure|\.)?\s*(\d+)", re.I)
 LABEL = re.compile(r"^\(([a-h])\)(?:\s*\((i|ii|iii|iv|v|vi)\))?$")
 HEADING_UNIT = re.compile(r"\S\s*/\s*\S")
@@ -349,7 +350,8 @@ def check_structured(q, valid_codes, valid_skills, existing=(), others=(), marks
         errors.append(f"the question is worth {total} marks in total; make it {lo} to {hi}")
 
     text = q["context"] + " " + " ".join(p["text"] for p in parts)
-    if PICTURE_WORDS.search(text):
+    drawn = any(f.get("kind") in ("graph", "circuit", "scale") for f in figures)   # a blank grid is no diagram
+    if (REAL_PICTURE if drawn else PICTURE_WORDS).search(text):
         errors.append("the question refers to a picture or diagram, but only text, Table 1 and graphs can be "
                       "printed: describe the apparatus and readings in words")
     for m in FIG_REF.finditer(text):
@@ -371,7 +373,19 @@ def check_structured(q, valid_codes, valid_skills, existing=(), others=(), marks
                 break
         if any(c == "" for r in rows[1:] for c in r) and not any(p.get("answer") == "table" for p in parts):
             errors.append("Table 1 has empty cells but no part asks the student to complete it")
+    import figures as figs
     for k, f in enumerate(figures, 1):
+        for e in figs.problems(f):
+            errors.append(f"Fig. {k}: {e}")
+        if f.get("kind") == "scale" and not figs.scale_problems(f):
+            # the part that uses this instrument must have its reading in the mark scheme (± one small division)
+            users = [p for p in parts if p.get("figure") == k]
+            lo, hi, major, minor = figs.scale_values(f)
+            r = float(f["reading"])
+            if users and not any(in_mark_point(r, m) or in_mark_point(r - minor, m) and in_mark_point(r + minor, m)
+                                 for p in users for m in p["mark_points"]):
+                errors.append(f"Fig. {k} shows a reading of {r:g}, but the mark scheme of the part using it "
+                              "doesn't give that value")
         if f.get("kind") == "graph":
             pts = [p for p in f.get("points") or [] if len(p) == 2]
             if len(pts) < 4:

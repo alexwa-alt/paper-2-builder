@@ -421,3 +421,4 @@ button.link { border: 0; background: none; padding: 0 .3rem; color: var(--accent
 .draft-ms { margin: 0.2rem 0 0 1.2rem; font-size: 0.9rem; color: var(--muted, #555); }
 .draft-concerns { border-left: 4px solid #c47f00; background: #fff6e0; padding: 0.5rem 0.75rem; margin: 0.5rem 0; font-size: 0.92rem; }
 .draft-concerns ul { margin: 0.3rem 0 0 1.1rem; padding: 0; }
+.draft-fig img { max-width: 100%; max-height: 300px; width: auto; height: auto; background: #fff; border: 1px solid var(--line, #ccc); }

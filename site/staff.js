@@ -234,7 +234,14 @@
   }
 
   // A graph or blank grid from a structured draft's figure spec, drawn in the browser (the PNG is made on approval).
-  function figureSVG(f, n) {
+  function figureSVG(f, n, svg) {
+    if (svg) {        // circuits and scales: the real drawing, made when the draft was written
+      return `<figure class="draft-fig"><img alt="Fig. ${n}" src="data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svg)))}">
+        <figcaption>Fig. ${n}${f.kind === "scale" ? ` (${esc(f.instrument.replace("_", " "))} reading ${esc(f.reading)} ${esc(f.unit)})` : ""}</figcaption></figure>`;
+    }
+    if (f.kind === "circuit" || f.kind === "scale") {
+      return `<p class="muted small">Fig. ${n}: ${esc(f.kind)} (no preview: it is drawn when approved)</p>`;
+    }
     const W = 280, H = 200, L = f.kind === "graph" ? 34 : 4, B = f.kind === "graph" ? 26 : 4;
     const pw = W - L - 6, ph = H - B - 6;
     const lines = [];
@@ -268,7 +275,7 @@
       `<tr>${r.map((c) => (i ? `<td>${esc(c) || "<i>…</i>"}</td>` : `<th>${esc(c)}</th>`)).join("")}</tr>`).join("")}</table><p class="muted small">Table 1</p>` : "";
     const total = d.parts.reduce((a, p) => a + (p.marks || 0), 0);
     return `<p class="draft-stem">${esc(d.context)}</p>${table}
-      ${(d.figures || []).map((f, i) => figureSVG(f, i + 1)).join("")}
+      ${(d.figures || []).map((f, i) => figureSVG(f, i + 1, d.fig_svg?.[i])).join("")}
       <ol class="draft-parts">${d.parts.map((p) => `<li><b>${esc(p.label)}</b> ${esc(p.text)}
         ${p.answer === "value" ? `<span class="muted">${esc(p.prefix)} …… ${esc(p.unit)}</span>` : ""}
         <span class="muted small">(${esc(ANSWER_SPACE[p.answer] || p.answer)})</span> <b>[${p.marks}]</b>

@@ -16,8 +16,9 @@ THE QUESTION
 - Extended (Supplement) content is expected; use the objectives listed.
 
 WHAT CAN BE PRINTED
-- Only: text, ONE optional table (Table 1) and graphs that code draws from numbers you give. No circuit diagrams,
-  ray diagrams, pictures or apparatus drawings: describe set-ups in words ("A 12 V battery is connected in series
+- Only: text, ONE optional table (Table 1) and graphs that code draws from numbers you give. No ray diagrams,
+  pictures or apparatus drawings (circuit diagrams and instrument scales can be drawn: see below); describe
+  other set-ups in words ("A 12 V battery is connected in series
   with a 4.0 Ω resistor and a lamp"). Never write "shown in the diagram", "photograph" or "the picture".
 - A part may ask the student to draw (a ray diagram, a circuit diagram, field lines) in a blank space: use answer
   "space".
@@ -26,6 +27,22 @@ WHAT CAN BE PRINTED
 - A graph to read from is a figure of kind "graph" with axis labels "quantity / unit", x_max, y_max, points and the
   line type. Its points must lie on the stated line, and readings asked from it must agree with the line.
 - Write symbols and units with Unicode: m/s², kg/m³, Ω, μ, °C, λ. SI units and IGCSE notation. g = 9.8 N/kg.
+
+CIRCUITS AND INSTRUMENT SCALES (also drawn by code)
+- A circuit diagram is a figure of kind "circuit": "supply" (cell, battery, dc, ac); "series", the components
+  around the main loop in order; "parallel", two or more branches between two junctions (each a list), drawn
+  after the series components; "voltmeters", the labels of components with a voltmeter across them. Components:
+  resistor, variable resistor, thermistor, LDR, lamp, ammeter, voltmeter, switch, diode, LED, fuse, motor,
+  heater, cell, each optionally followed by a label, e.g. "resistor R1", "ammeter A2". Example: {"kind":
+  "circuit", "supply": "battery", "series": ["switch", "ammeter A1"], "parallel": [["lamp L1"], ["resistor R"]],
+  "voltmeters": ["R"]}. Refer to labels in the text exactly as written in the figure.
+- An instrument showing a reading is a figure of kind "scale": "instrument" (ruler, thermometer,
+  measuring_cylinder, ammeter, voltmeter, newton_meter), "scale_min", "scale_max", "major_step" (numbered
+  divisions; 2 to 20 of them), "minor_per_major" (small divisions per numbered one), "reading" (on a division or
+  halfway between two) and "unit". Example: {"kind": "scale", "instrument": "thermometer", "scale_min": -10,
+  "scale_max": 110, "major_step": 10, "minor_per_major": 5, "reading": 47, "unit": "°C"}. The part that asks for
+  the reading uses that figure, and its mark point gives the value (accept ± half a small division).
+- Never describe a reading in words when the figure shows it: the student reads it from the figure.
 
 CALCULATIONS
 - Choose numbers that give a clean answer to 2 or 3 significant figures.

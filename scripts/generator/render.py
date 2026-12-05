@@ -69,6 +69,7 @@ def save(q, path, dpi=200):
 # ---------------------------------------------------------------- structured questions (Paper 6)
 PAGE_W_MM = 160           # extracted Paper 6 pages are about 148-163 mm wide and at most 228 mm tall
 PAGE_H_MM = 228
+ORPHAN_MM = 25
 MS_W_MM = 163
 SCSS = """
 * { font-family: sans-serif; font-size: 10pt; line-height: 1.35; }
@@ -177,7 +178,8 @@ def split_pages(img, dpi, page_h_mm=PAGE_H_MM):
     ink = a.any(axis=1)
     limit = int(page_h_mm / 25.4 * dpi)
     pieces, top = [], 0
-    while img.height - top > limit:
+    slack = int(ORPHAN_MM / 25.4 * dpi)       # a last bit this short stays on the page before it
+    while img.height - top > limit + slack:
         cut = top + limit
         while cut > top + limit // 3 and ink[cut]:
             cut -= 1
@@ -217,10 +219,11 @@ def structured_pages(q, dpi=200):
     with tempfile.TemporaryDirectory() as tmp:
         names = []
         for k, f in enumerate(q.get("figures") or [], 1):
-            data, (w, _h) = figures.draw(f, dpi=dpi)
+            data, (w, h) = figures.draw(f, dpi=dpi)
             name = f"fig{k}.png"
             Path(tmp, name).write_bytes(data)
-            names.append((name, w))
+            # printed width: within the kind's width and height limits (a tall thermometer); graphs keep 2 mm squares
+            names.append((name, min(w, figures.MAX_W_MM.get(f.get("kind"), 999), w * figures.MAX_H_MM.get(f.get("kind"), 999) / h)))
         img = _tall_render(structured_html(q, names), SCSS, PAGE_W_MM, dpi, archive=pymupdf.Archive(tmp))
     return [(png_bytes(p), round(p.width / dpi * 25.4, 1), round(p.height / dpi * 25.4, 1))
             for p in split_pages(img, dpi)]

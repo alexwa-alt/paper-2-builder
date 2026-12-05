@@ -17,8 +17,8 @@ THE INVESTIGATION
 
 WHAT CAN BE PRINTED
 - Only: text, ONE optional table (Table 1) and figures that code draws from numbers you give (graphs and blank
-  graph grids). No pictures of apparatus, scales, meters or circuit diagrams: describe set-ups in words and give
-  instrument readings as numbers in the text ("The stopwatch reading is 15.62 s"). Never write "shown in the
+  graph grids). No pictures of apparatus: describe set-ups in words. Circuit diagrams and instrument scales can be
+  drawn (see below); give other readings as numbers in the text ("The stopwatch reading is 15.62 s"). Never write "shown in the
   diagram", "photograph" or "the picture".
 - Refer to the table as "Table 1" and figures as "Fig. 1", "Fig. 2" in figure order.
 - Table headings are "quantity / unit", e.g. "l / cm", "t / s", "T / s", "I / A", "θ / °C". Data cells hold numbers
@@ -39,6 +39,22 @@ GRAPHS
 - A graph to READ from is a figure of kind "graph" with axis labels, x_max, y_max, points and the line type. Its
   points must lie on the stated line (straight lines exactly or within 2 %). A reading asked from it must agree
   with the plotted line.
+
+CIRCUITS AND INSTRUMENT SCALES (also drawn by code)
+- A circuit diagram is a figure of kind "circuit": "supply" (cell, battery, dc, ac); "series", the components
+  around the main loop in order; "parallel", two or more branches between two junctions (each a list), drawn
+  after the series components; "voltmeters", the labels of components with a voltmeter across them. Components:
+  resistor, variable resistor, thermistor, LDR, lamp, ammeter, voltmeter, switch, diode, LED, fuse, motor,
+  heater, cell, each optionally followed by a label, e.g. "resistor R1", "ammeter A2". Example: {"kind":
+  "circuit", "supply": "battery", "series": ["switch", "ammeter A1"], "parallel": [["lamp L1"], ["resistor R"]],
+  "voltmeters": ["R"]}. Refer to labels in the text exactly as written in the figure.
+- An instrument showing a reading is a figure of kind "scale": "instrument" (ruler, thermometer,
+  measuring_cylinder, ammeter, voltmeter, newton_meter), "scale_min", "scale_max", "major_step" (numbered
+  divisions; 2 to 20 of them), "minor_per_major" (small divisions per numbered one), "reading" (on a division or
+  halfway between two) and "unit". Example: {"kind": "scale", "instrument": "thermometer", "scale_min": -10,
+  "scale_max": 110, "major_step": 10, "minor_per_major": 5, "reading": 47, "unit": "°C"}. The part that asks for
+  the reading uses that figure, and its mark point gives the value (accept ± half a small division).
+- Never describe a reading in words when the figure shows it: the student reads it from the figure.
 
 CALCULATIONS
 - Choose numbers that give a clean answer to 2 or 3 significant figures. Put the arithmetic for the correct

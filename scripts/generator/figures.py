@@ -27,7 +27,41 @@ def label(v):
     return f"{v:g}"
 
 
+MAX_W_MM = {"circuit": 120, "scale": 100}      # widest these are printed (the page layout scales them down)
+MAX_H_MM = {"circuit": 85, "scale": 80}        # tallest these are printed
+
+
 def draw(fig_spec, dpi=200):
+    """PNG bytes and (w_mm, h_mm) for any figure spec: graph, grid, circuit or scale."""
+    if fig_spec.get("kind") == "circuit":
+        import circuits
+        return circuits.render(fig_spec, dpi=dpi)
+    if fig_spec.get("kind") == "scale":
+        return draw_scale(fig_spec, dpi=dpi)
+    return draw_graph(fig_spec, dpi)
+
+
+def preview_svg(fig_spec):
+    """SVG text of a circuit or scale, for the staff draft preview (graphs are previewed in the browser)."""
+    if fig_spec.get("kind") == "circuit":
+        import circuits
+        return circuits.render(fig_spec, fmt="svg")[0]
+    if fig_spec.get("kind") == "scale":
+        return draw_scale(fig_spec, fmt="svg")[0]
+    return ""
+
+
+def problems(fig_spec):
+    """Reasons a circuit or scale spec can't be drawn (graphs and grids are checked in checks.py)."""
+    if fig_spec.get("kind") == "circuit":
+        import circuits
+        return circuits.problems(fig_spec)
+    if fig_spec.get("kind") == "scale":
+        return scale_problems(fig_spec)
+    return []
+
+
+def draw_graph(fig_spec, dpi=200):
     """PNG bytes and (w_mm, h_mm) for a graph or grid spec."""
     graph = fig_spec.get("kind") == "graph"
     left, bottom, right, top = (18, 14, 4, 4) if graph else (2, 2, 2, 2)     # margins in mm for axis labels
@@ -78,3 +112,140 @@ def draw(fig_spec, dpi=200):
     fig.savefig(out, format="png", dpi=dpi, facecolor="white")
     plt.close(fig)
     return out.getvalue(), (w, h)
+
+
+# ---------------------------------------------------------------- instrument scales
+INSTRUMENTS = ("ruler", "thermometer", "measuring_cylinder", "ammeter", "voltmeter", "newton_meter")
+DIAL_SYMBOL = {"ammeter": "A", "voltmeter": "V", "newton_meter": "N"}
+
+
+def scale_values(spec):
+    lo, hi = float(spec["scale_min"]), float(spec["scale_max"])
+    major = float(spec["major_step"])
+    minor = major / max(1, int(spec.get("minor_per_major") or 1))
+    return lo, hi, major, minor
+
+
+def scale_problems(spec):
+    """Reasons a scale spec can't be drawn or read (empty = fine)."""
+    if spec.get("instrument") not in INSTRUMENTS:
+        return [f"the scale's instrument must be one of {', '.join(INSTRUMENTS)}"]
+    try:
+        lo, hi, major, minor = scale_values(spec)
+        reading = float(spec["reading"])
+    except (KeyError, TypeError, ValueError):
+        return ["give scale_min, scale_max, major_step, minor_per_major and reading as numbers"]
+    errs = []
+    if not hi > lo or major <= 0:
+        errs.append("the scale needs scale_max above scale_min and a positive major_step")
+        return errs
+    n = (hi - lo) / major
+    if abs(n - round(n)) > 1e-6 or not 2 <= round(n) <= 20:
+        errs.append("major_step must divide the scale into 2 to 20 equal parts")
+    if not lo <= reading <= hi:
+        errs.append("the reading must lie on the scale")
+    half = minor / 2
+    if abs((reading - lo) / half - round((reading - lo) / half)) > 1e-6:
+        errs.append("the reading must be on a division or halfway between two (what a student can read)")
+    return errs
+
+
+def _ticks(lo, hi, minor):
+    n = int(round((hi - lo) / minor))
+    return [lo + i * minor for i in range(n + 1)]
+
+
+def _is_major(v, lo, major):
+    k = (v - lo) / major
+    return abs(k - round(k)) < 1e-6
+
+
+def draw_scale(spec, dpi=200, fmt="png"):
+    """PNG bytes (or SVG text with fmt="svg") and (w_mm, h_mm) of an instrument showing its reading."""
+    lo, hi, major, minor = scale_values(spec)
+    reading = float(spec["reading"])
+    kind = spec["instrument"]
+    unit = spec.get("unit") or ""
+    if kind in DIAL_SYMBOL:
+        w, h = 90, 62
+    elif kind == "ruler":
+        w, h = 150, 32
+    else:
+        w, h = 46, 120
+    fig = plt.figure(figsize=(w * MM, h * MM), dpi=dpi)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_axis_off()
+    ticks = _ticks(lo, hi, minor)
+    if kind in DIAL_SYMBOL:
+        ax.set_xlim(-1.25, 1.25)
+        ax.set_ylim(-0.35, 1.38)
+        ax.set_aspect("equal")
+        a0, a1 = math.radians(150), math.radians(30)
+
+        def ang(v):
+            return a0 + (a1 - a0) * (v - lo) / (hi - lo)
+        th = [a0 + (a1 - a0) * i / 200 for i in range(201)]
+        ax.plot([math.cos(t) for t in th], [math.sin(t) for t in th], color="black", lw=0.9)
+        for v in ticks:
+            t, big = ang(v), _is_major(v, lo, major)
+            r0 = 0.86 if big else 0.92
+            ax.plot([r0 * math.cos(t), math.cos(t)], [r0 * math.sin(t), math.sin(t)], color="black",
+                    lw=0.9 if big else 0.5)
+            if big:
+                ax.text(1.13 * math.cos(t), 1.13 * math.sin(t), label(round(v, 6)), ha="center", va="center",
+                        fontsize=7)
+        t = ang(reading)
+        ax.plot([0, 0.95 * math.cos(t)], [0, 0.95 * math.sin(t)], color="black", lw=1.2)
+        ax.add_patch(plt.Circle((0, 0), 0.05, color="black"))
+        ax.text(0, 0.38, DIAL_SYMBOL[kind], ha="center", va="center", fontsize=12)
+        ax.add_patch(plt.Rectangle((-1.2, -0.3), 2.4, 1.65, fill=False, lw=0.9))
+    elif kind == "ruler":
+        ax.set_xlim(-0.06, 1.06)
+        ax.set_ylim(-0.15, 1.15)
+
+        def X(v):
+            return (v - lo) / (hi - lo)
+        ax.add_patch(plt.Rectangle((-0.04, 0), 1.08, 0.55, fill=False, lw=0.9))
+        for v in ticks:
+            big = _is_major(v, lo, major)
+            ax.plot([X(v), X(v)], [0.55, 0.55 - (0.22 if big else 0.11)], color="black", lw=0.7 if big else 0.4)
+            if big:
+                ax.text(X(v), 0.18, label(round(v, 6)), ha="center", va="center", fontsize=7)
+        ax.text(1.02, 0.08, unit, ha="right", va="center", fontsize=7)
+        # the object being measured, from the zero mark to the reading
+        ax.add_patch(plt.Rectangle((X(lo), 0.62), X(reading) - X(lo), 0.28, facecolor="0.85", edgecolor="black",
+                                   lw=0.8))
+    else:
+        ax.set_xlim(0, 1)
+        ax.set_ylim(-0.03, 1.04)
+
+        def Y(v):
+            return 0.08 + 0.84 * (v - lo) / (hi - lo)
+        if kind == "thermometer":
+            from matplotlib.patches import Ellipse
+            ax.add_patch(plt.Rectangle((0.22, 0.05), 0.12, 0.93, fill=False, lw=0.9))
+            # a round bulb: the axes are stretched (46 x 120 mm), so the ellipse is drawn squashed to look round
+            ax.add_patch(Ellipse((0.28, 0.035), 0.2, 0.2 * w / h, facecolor="0.6", edgecolor="black", lw=0.9))
+            ax.add_patch(plt.Rectangle((0.255, 0.04), 0.05, Y(reading) - 0.04, facecolor="0.6", lw=0))
+            x_tick = 0.34
+        else:      # measuring cylinder with water to the reading (bottom of the meniscus)
+            ax.add_patch(plt.Rectangle((0.12, 0.02), 0.5, 0.96, fill=False, lw=0.9))
+            y = Y(reading)
+            ax.add_patch(plt.Rectangle((0.12, 0.02), 0.5, y - 0.02 + 0.012, facecolor="0.88", lw=0))
+            xs = [0.12 + 0.5 * i / 40 for i in range(41)]
+            ax.plot(xs, [y + 0.012 * (2 * (x - 0.37) / 0.5) ** 2 * 1.0 for x in xs], color="black", lw=0.8)
+            x_tick = 0.62
+        for v in ticks:
+            big = _is_major(v, lo, major)
+            ln = 0.12 if big else 0.06
+            x0 = x_tick - ln if kind != "thermometer" else x_tick
+            x1 = x_tick if kind != "thermometer" else x_tick + ln
+            ax.plot([x0, x1], [Y(v), Y(v)], color="black", lw=0.7 if big else 0.4)
+            if big:
+                ax.text(x_tick + 0.16 if kind == "thermometer" else x_tick + 0.04, Y(v), label(round(v, 6)),
+                        ha="left", va="center", fontsize=7)
+        ax.text(0.95, 0.99, unit, ha="right", va="top", fontsize=7)
+    out = io.BytesIO()
+    fig.savefig(out, format=fmt, dpi=dpi, facecolor="white")
+    plt.close(fig)
+    return (out.getvalue().decode() if fmt == "svg" else out.getvalue()), (w, h)
