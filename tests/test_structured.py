@@ -141,3 +141,10 @@ def test_generate_p6_end_to_end():
     assert "too close to another question" in writer.sent[1]["contents"][1]
     assert all(d["bank"] == "physics-p6" and d["section"] == "1.1" for d in drafts)
     assert '"parts"' in reviewer.sent[0]["contents"][1]      # the reviewer sees the whole structured draft
+
+
+def test_safe_reason_hides_question_text():
+    r = generate.safe_reason("write the Table 1 heading 'pendulum time' as 'quantity / unit' (numbers only)")
+    assert "pendulum" not in r and "1" not in r
+    assert generate.safe_reason("part (b)(i): the working gives 3.12, which no mark point contains: fix") == \
+        "a part the working gives N, which no mark point contains"
