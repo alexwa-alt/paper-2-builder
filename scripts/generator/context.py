@@ -22,8 +22,9 @@ class NoData(SystemExit):
 def load_bank_data(cfg, bank_id):
     """questions.json, tags.json and the subject's syllabus objectives for a bank."""
     bank = get_bank(cfg, bank_id)
-    if bank["kind"] != "mcq":
-        raise NoData(f"{bank_id} is a structured bank: only Paper 2 (multiple choice) questions can be generated yet.")
+    allowed = ((cfg.get("generator") or {}).get("structured") or {}).get("banks") or []
+    if bank["kind"] != "mcq" and bank_id not in allowed:
+        raise NoData(f"AI can't write {bank_id} questions yet (generator: structured: banks in config.yaml).")
     paths = bank_paths(cfg, bank_id)
     qdata = load_json(paths["questions"])
     syllabus = load_json(paths["syllabus"])
@@ -77,6 +78,17 @@ def choose_targets(data, request, extra=(), rng=None):
         known = {s["code"] for s in data["sections"]}
         if section and section not in known and not any(o["section"] == section for o in objs):
             raise NoData(f"Unknown section {section!r}")
+        if not section and data.get("bank", {}).get("kind", "mcq") != "mcq" and data["questions"]:
+            # Practical (structured) papers examine some sections far more than others: follow the past papers'
+            # spread, choosing the section that AI questions have covered least compared with it.
+            past = Counter(q.get("section") for q in data["questions"] if q.get("section") in known)
+            made = Counter(q.get("section") for q in extra)
+            n = sum(made[s] for s in past) + 1
+            total = sum(past.values())
+            sections = [s for s in past if any(o["section"] == s for o in objs)]
+            if sections:
+                rng.shuffle(sections)
+                section = max(sections, key=lambda s: n * past[s] / total - made[s])
         if not section:
             # Tagging can be unfinished (it runs hourly): scale each section's counts by how much of it is tagged,
             # and leave out sections with nothing tagged yet, so they don't look like they have never been examined.
@@ -108,6 +120,19 @@ def choose_targets(data, request, extra=(), rng=None):
             "objectives": targets, "level": level}
 
 
+def focus_skills(data, extra, allowed, k=2, rng=None):
+    """The k practical skills AI questions have covered least, compared with how often past papers use them."""
+    rng = rng or random.Random()
+    past = Counter(s for t in data["tags"].values() if t.get("status") == "done" for s in t.get("skills") or [])
+    made = Counter(s for q in extra for s in (q.get("skills") or (q.get("tag") or {}).get("skills") or []))
+    skills = [s for s in allowed if past[s] or not past]
+    total = sum(past[s] for s in skills) or 1
+    n = len(extra) + 1
+    rng.shuffle(skills)
+    skills.sort(key=lambda s: made[s] - n * (past[s] or 1) / total)
+    return skills[:k]
+
+
 def shorten(text, n=EXAMPLE_CHARS):
     text = re.sub(r"\s*\n\s*", " / ", str(text or "").strip())
     return text if len(text) <= n else text[: n - 1].rsplit(" ", 1)[0] + "…"
@@ -135,6 +160,9 @@ def examples_for(data, target, n=4, rng=None, approved=()):
         pool = [t for qid, t in data["tags"].items()
                 if qid in ids and t.get("status") == "done" and t.get("text") and not t.get("repeat_of")]
     pool.sort(key=lambda t: ("[" in t["text"], rng.random()))
+    if data.get("bank", {}).get("kind", "mcq") != "mcq":       # structured: say how big it is and which skills it uses
+        return [f"({t.get('marks') or '?'} marks; {', '.join(t.get('skills') or t.get('types') or [])}) "
+                + shorten(t["text"]) for t in pool[:n]]
     return [shorten(t["text"]) for t in pool[:n]]
 
 
@@ -142,4 +170,19 @@ def section_texts(data, section, extra=()):
     """Every existing question text in a section (for the free near-duplicate check)."""
     ids = {q["id"] for q in data["questions"] if q.get("section") == section}
     texts = [t["text"] for qid, t in data["tags"].items() if qid in ids and t.get("text")]
-    return texts + [q.get("stem", "") + " " + " ".join(q.get("options") or []) for q in extra]
+    return texts + [text_of(q) for q in extra]
+
+
+def text_of(q):
+    """Any draft or released question as one string: an MCQ draft's stem and options, a structured draft's context
+    and parts, or a released question's tag text."""
+    if "parts" in q:
+        return structured_text(q)
+    if "stem" in q:
+        return q["stem"] + " " + " ".join(q.get("options") or [])
+    return (q.get("tag") or {}).get("text") or ""
+
+
+def structured_text(q):
+    """A structured draft as one string (context and part texts) for the near-duplicate check."""
+    return " ".join([q.get("context", "")] + [p.get("text", "") for p in q.get("parts") or []])

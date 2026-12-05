@@ -97,7 +97,7 @@
     const [qdata, tags, gen] = await Promise.all([
       fetchJSON(`${bank.data}/questions.json`, null),
       fetchJSON(`${bank.data}/tags.json`, {}),
-      bank.kind === "mcq" ? fetchJSON(`${bank.data}/generated.json`, null) : null,
+      fetchJSON(`${bank.data}/generated.json`, null),
     ]);
     if (!qdata) return null;
     addGenerated(qdata, tags, gen);
@@ -143,12 +143,15 @@
     live.forEach((g, i) => {
       const year = +String(g.approved || g.created || "").slice(0, 4) || new Date().getFullYear();
       tags[g.id] = g.tag;
-      qdata.questions.push({
-        id: g.id, image: g.image, w_mm: g.w_mm, h_mm: g.h_mm, chapter: g.chapter, section: g.section,
-        levels: g.levels, answer: g.answer, generated: true, explanation: g.explanation || "",
+      const q = {
+        id: g.id, chapter: g.chapter, section: g.section, levels: g.levels || [], answer: g.answer ?? null,
+        generated: true, explanation: g.explanation || "",
         refs: [{ sn: last + i + 1, q: i + 1, paper: "AI-written", session: "ai", year, component: 0,
-                 level: g.levels[0], answer: g.answer }],
-      });
+                 level: g.levels?.[0] || "both", answer: g.answer ?? null }],
+      };
+      if (g.pages) Object.assign(q, { pages: g.pages, ms: g.ms || [], ms_status: g.ms_status });   // structured
+      else Object.assign(q, { image: g.image, w_mm: g.w_mm, h_mm: g.h_mm });
+      qdata.questions.push(q);
     });
   }
 
