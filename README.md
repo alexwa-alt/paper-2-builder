@@ -21,6 +21,7 @@ It works in three stages:
    - question type (Paper 2 and Paper 4), or practical skills (Paper 6);
    - total marks (Paper 4 and Paper 6).
 3. **Publish** (GitHub Pages). A static site for filtering questions and downloading a PDF practice paper with an optional cover page and answer key or mark schemes.
+4. **Generate** (optional, teachers only). New Paper 2 multiple-choice questions written by AI, checked, approved by a teacher and then shown on the site beside the past-paper questions, marked "AI-written". See [Generating questions](#generating-questions-teachers-only).
 
 ## Adding a subject's PDFs
 
@@ -88,10 +89,63 @@ python scripts/tag.py --bank biology-p2 --max-requests 3
 cd site && python -m http.server 8000     # preview at http://localhost:8000
 ```
 
+## Generating questions (teachers only)
+
+The **Generate questions** button at the top of the site opens the staff tools. They need the staff password; without it the rest of the site works exactly as before. Only Paper 2 (multiple choice) can be generated so far.
+
+**How it works**
+
+1. A teacher chooses a bank, a number of questions and, if they like, a topic, learning objectives, tier and difficulty. The site starts the GitHub workflow **4. Generate questions (staff)**.
+2. The AI (Gemini by default) writes the questions in batches of 8. Each draft goes through free code checks, then one AI review of the whole batch. A question that fails either is sent back for one repair, and dropped if it still fails. The code checks cover four distinct options, giveaways such as "all of the above", references to diagrams that can't be printed, and near-copies of existing questions. For calculations the code also redoes the arithmetic from the AI's working and checks it against the answer key.
+3. Questions that pass wait in the **draft bank**. The draft bank file, `site/data/staff/drafts.enc`, is encrypted with the staff password. The repository is public, so this is what keeps unreleased questions private; on GitHub the file looks like random characters.
+4. In **Staff tools → Draft bank** a teacher can approve, edit then approve, or reject each draft, giving a reason if they like, then press **Send decisions**. This starts workflow **5. Apply staff decisions**. It draws each approved question as an image in the same style as the past-paper images and adds it to the bank's public `generated.json`. Students then see it. When they tick "Show answers", they also see the explanation of why each option is right or wrong.
+5. **Staff tools → Released** lists approved questions, and any of them can be hidden from students again. Reasons given for rejecting or hiding a question are passed to the AI next time as things to avoid.
+
+On the site, students can pick **AI-written** under *Exam year* to see only these questions, or Feb/Mar, May/Jun and Oct/Nov to leave them out.
+
+**Keeping the cost (tokens) down.** Tokens are the units AI services charge by, roughly ¾ of a word each, counted both ways. The design keeps them low:
+
+- several questions are written per call, and a whole batch is reviewed in one call;
+- the AI gets only the target learning objectives and four short text versions of past-paper questions as style examples, never images or PDFs;
+- the fixed instructions are identical at the start of every prompt, so they can be reused from the AI service's cache at a reduced price (automatic with Gemini; switched on for Claude when a run makes several calls);
+- the free code checks run before the paid review;
+- only questions that failed are sent back, with less "thinking", and a question is never retried more than once;
+- there are hard limits per run and per day (`generator:` in `config.yaml`).
+
+A batch of 8 uses roughly 12,000–15,000 tokens in total. That fits within Gemini's free tier, and costs a few US cents with Claude. Each run's token count and estimated cost are shown in the workflow's summary (Actions tab).
+
+**One-time setup**
+
+1. **Gemini key.** The tagging workflow already uses the repository secret `GEMINI_API_KEY`; generation uses the same one. An optional second key, `GEMINI_API_KEY2`, is tried if the first runs out of quota.
+2. **A GitHub token for the website.** GitHub → your picture → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token. Choose:
+   - Repository access: *Only select repositories*, and pick this repository.
+   - Permissions: **Actions: Read and write**. Nothing else.
+   - An expiry date. When it expires, repeat steps 2 and 3.
+
+   With this token the website can start workflows 4 and 5 and follow their progress, but it can't change any files.
+3. **The staff password.** On your own computer, in the repository folder, run `python scripts/staff_setup.py` (it needs `pip install cryptography pyyaml`). It asks for a new staff password (at least 10 characters) and the token. It then writes `site/data/staff/lock.json`, which holds a password check and the token encrypted with the password, plus an empty encrypted draft bank. Commit and push both files.
+4. **The same password as a secret.** Repository → Settings → Secrets and variables → Actions → New repository secret. Name it `SITE_PASSWORD` and paste exactly the same password. The workflows use it to open the draft bank.
+5. Share the password only with teachers. To change it, run `staff_setup.py` again, which asks for the old password and re-encrypts the drafts. Then update `SITE_PASSWORD`.
+
+**Using Claude instead of Gemini (optional).**
+
+1. Create a GitHub environment named `claude`: Settings → Environments → New environment. Add the secret `ANTHROPIC_API_KEY` to it. You can also tick *Required reviewers* so that every Claude run waits for your approval.
+2. Set `allow_claude_from_site: true` under `generator:` in `config.yaml`.
+
+Teachers can then choose **Claude** in the Generate form. Prices and models are under `generator: claude:`.
+
+**Running by hand.** Actions → **4. Generate questions (staff)** → Run workflow. Leave *request* blank and choose the bank, number of questions and so on. To try the generator on your own computer without touching the draft bank, run:
+
+```
+python scripts/generator/generate.py --bank physics-p2 --count 4 --dry-run --out gen-test
+```
+
+This writes the questions and their images to `gen-test/`. It needs `GEMINI_API_KEY` set in your terminal.
+
 ## Things to know
 
 - **Re-running an extraction** rebuilds that bank's images and question list but keeps its tags.
-- **Public repository, public site.** The repository, the question images, the release PDFs and the site are publicly reachable.
+- **Public repository, public site.** The repository, the question images, the release PDFs and the site are publicly reachable. The one exception is the encrypted draft bank of AI questions waiting for approval.
 - **Gemini free tier.** Google may use free-tier requests to improve its models.
 - **Scheduled workflows** in public repositories are paused by GitHub after 60 days without any repository activity.
 
@@ -101,14 +155,24 @@ cd site && python -m http.server 8000     # preview at http://localhost:8000
 config.yaml                     settings, subjects, banks and contents pages
 input/                          syllabus PDFs (bank PDFs live on the release)
 scripts/common.py, extract.py, tag.py
+scripts/staff_setup.py          sets the staff password and the website's GitHub token
+scripts/generator/              AI question writing (generate.py), checks, drawing, applying decisions
+tests/                          tests for the generator (run automatically on every push)
 site/                           the website (published to GitHub Pages)
   data/manifest.json            which subjects and banks exist (generated)
   data/, images/                Physics Paper 2 (data/syllabus.json = Physics objectives)
   data/p6/, images/p6/          Physics Paper 6 (Physics Paper 4 goes in data/physics/p4/)
   data/biology/...              Biology objectives, p2/, p4/ and p6/ (images/biology/...)
   data/chemistry/...            Chemistry, the same way
+  data/staff/lock.json          password check and encrypted token for the staff tools
+  data/staff/drafts.enc         ENCRYPTED draft bank of AI questions waiting for a teacher
+  .../generated.json            approved AI questions for a bank (images in <bank images>/gen/)
+  staff.js, vault.js            the password-protected staff tools
 .github/workflows/
   extract.yml                   1. Extract questions (run by hand, choose the bank)
   tag.yml                       2. Tag questions with Gemini (hourly)
   pages.yml                     3. Publish site (automatic)
+  generate.yml                  4. Generate questions (staff; started from the website)
+  review.yml                    5. Apply staff decisions (started from the website)
+  tests.yml                     Tests
 ```

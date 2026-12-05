@@ -37,7 +37,7 @@
   const LEGACY_HASH = { p2: "physics-p2", p6: "physics-p6" };
   const SUBJECT_ORDER = ["biology", "chemistry", "physics"];
 
-  const SESSION_LABEL = { m: "Feb/Mar", s: "May/Jun", w: "Oct/Nov" };
+  const SESSION_LABEL = { m: "Feb/Mar", s: "May/Jun", w: "Oct/Nov", ai: "AI-written" };
   const TYPE_LABEL = {
     calculation: "Calculation", graph_or_diagram: "Graph or diagram",
     practical: "Practical", conceptual: "Conceptual",
@@ -94,11 +94,13 @@
   // ------------------------------------------------------------ data
   async function loadBank(bank) {
     if (state.cache[bank.key]) return state.cache[bank.key];
-    const [qdata, tags] = await Promise.all([
+    const [qdata, tags, gen] = await Promise.all([
       fetchJSON(`${bank.data}/questions.json`, null),
       fetchJSON(`${bank.data}/tags.json`, {}),
+      bank.kind === "mcq" ? fetchJSON(`${bank.data}/generated.json`, null) : null,
     ]);
     if (!qdata || !qdata.questions?.length) return null;
+    addGenerated(qdata, tags, gen);
 
     const repeatsOf = new Map();
     for (const q of qdata.questions) {
@@ -130,6 +132,23 @@
     };
     state.cache[bank.key] = data;
     return data;
+  }
+
+  // AI-written questions a teacher approved (generated.json, written by scripts/generator/review_apply.py).
+  // They get a made-up reference ("AI-written") so year, session and sort filters treat them like the rest.
+  function addGenerated(qdata, tags, gen) {
+    const live = (gen?.questions || []).filter((q) => q.status === "live");
+    const last = qdata.questions.reduce((m, q) => Math.max(m, q.refs?.[0]?.sn || 0), 0);
+    live.forEach((g, i) => {
+      const year = +String(g.approved || g.created || "").slice(0, 4) || new Date().getFullYear();
+      tags[g.id] = g.tag;
+      qdata.questions.push({
+        id: g.id, image: g.image, w_mm: g.w_mm, h_mm: g.h_mm, chapter: g.chapter, section: g.section,
+        levels: g.levels, answer: g.answer, generated: true, explanation: g.explanation || "",
+        refs: [{ sn: last + i + 1, q: i + 1, paper: "AI-written", session: "ai", year, component: 0,
+                 level: g.levels[0], answer: g.answer }],
+      });
+    });
   }
 
   // ------------------------------------------------------------ subjects
@@ -361,7 +380,7 @@
   }
 
   // ------------------------------------------------------------ results
-  function refText(r) { return `${r.paper} Q${r.q}`; }
+  function refText(r) { return r.session === "ai" ? "AI-written question" : `${r.paper} Q${r.q}`; }
 
   function imgTag(p, alt) {
     return `<img src="${esc(p.image)}" alt="${esc(alt)}" loading="lazy"
@@ -408,6 +427,9 @@
     const showMS = !isMCQ() && (state.showAnswers || state.msOpen.has(q.id));
     const answer = isMCQ() && state.showAnswers
       ? `<span class="answer">Answer <b>${esc(q.answer || "?")}</b></span>` : "";
+    const explain = q.generated && state.showAnswers && q.explanation
+      ? `<p class="explain"><b>Why:</b> ${esc(q.explanation)}</p>` : "";
+    if (q.generated) head.splice(1, 0, `<span class="ai-badge" title="Written by AI and checked by a teacher">AI-written</span>`);
 
     const actions = [];
     if (!isMCQ() && q.pages.length > 1) {
@@ -422,6 +444,7 @@
       <div class="slip-head">${head.join("")}</div>
       <div class="slip-body">${pages.map((p, i) => imgTag(p, `Question ${refText(refs[0])}, page ${i + 1}`)).join("")}</div>
       ${showMS ? msHTML(q) : ""}
+      ${explain}
       <div class="slip-foot">
         <div class="tags">${answer}${tagChips(q)}</div>
         <div class="slip-actions">${actions.join("")}</div>

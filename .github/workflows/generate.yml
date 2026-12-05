@@ -1,0 +1,117 @@
+name: 4. Generate questions (staff)
+
+# Writes new Paper 2 multiple-choice questions with AI into the encrypted draft bank (site/data/staff/drafts.enc).
+# Normally started from the website (Generate questions -> password), which sends an encrypted request. You can
+# also run it by hand from the Actions tab: leave "request" blank and fill in the other boxes.
+# Teachers then approve or reject the drafts on the website (workflow 5). The log shows counts and cost only,
+# never question text, because this repository is public.
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "Encrypted request from the website (leave blank when running by hand)"
+        required: false
+      engine:
+        description: "AI to write with"
+        type: choice
+        options: [gemini, claude]
+        default: gemini
+      bank:
+        description: "By hand only: question bank"
+        type: choice
+        options: [physics-p2, biology-p2, chemistry-p2]
+        default: physics-p2
+      count:
+        description: "By hand only: how many questions (1-24)"
+        default: "8"
+      section:
+        description: "By hand only: syllabus section, e.g. 1.5 (blank = whatever the bank needs most)"
+        required: false
+      level:
+        description: "By hand only: core, extended or blank (mixed)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+
+jobs:
+  gemini:
+    if: inputs.engine != 'claude'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Write questions
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          REQUEST: ${{ inputs.request }}
+          BANK: ${{ inputs.bank }}
+          COUNT: ${{ inputs.count }}
+          SECTION: ${{ inputs.section }}
+          LEVEL: ${{ inputs.level }}
+        run: |
+          if [ -n "$REQUEST" ]; then
+            python scripts/generator/generate.py --engine gemini --request "$REQUEST"
+          else
+            python scripts/generator/generate.py --engine gemini --bank "$BANK" --count "$COUNT" \
+              --section "$SECTION" --level "$LEVEL"
+          fi
+      - name: Save the drafts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/staff/drafts.enc
+          if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Add AI draft questions (encrypted)"
+          git pull --rebase
+          git push
+
+  claude:
+    if: inputs.engine == 'claude'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # The Claude key is a secret of this environment; GitHub can be set to ask the owner to approve each run.
+    environment: claude
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt "anthropic>=2.15,<3"
+      - name: Write questions
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          REQUEST: ${{ inputs.request }}
+          BANK: ${{ inputs.bank }}
+          COUNT: ${{ inputs.count }}
+          SECTION: ${{ inputs.section }}
+          LEVEL: ${{ inputs.level }}
+        run: |
+          if [ -n "$REQUEST" ]; then
+            python scripts/generator/generate.py --engine claude --request "$REQUEST"
+          else
+            python scripts/generator/generate.py --engine claude --bank "$BANK" --count "$COUNT" \
+              --section "$SECTION" --level "$LEVEL"
+          fi
+      - name: Save the drafts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/staff/drafts.enc
+          if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Add AI draft questions (encrypted)"
+          git pull --rebase
+          git push
