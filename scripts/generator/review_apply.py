@@ -125,6 +125,7 @@ def apply(cfg, data_store, decisions):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--request", required=True, help="encrypted request from the website")
+    ap.add_argument("--push", action="store_true", help="commit and push the changes (GitHub Actions only)")
     args = ap.parse_args(argv)
     cfg = load_config()
     key = vault.key_from_lock(store.load_lock())
@@ -132,9 +133,17 @@ def main(argv=None):
         req = vault.open_request(key, args.request, "review")
     except vault.BadRequest as e:
         sys.exit(f"::error::{e}")
-    data_store = store.load(key)
-    counts, changed = apply(cfg, data_store, req.get("decisions") or [])
-    store.save(key, data_store)
+
+    def run():
+        data_store = store.load(key)
+        result = apply(cfg, data_store, req.get("decisions") or [])
+        store.save(key, data_store)
+        return result
+    if args.push:
+        import sync
+        counts, changed = sync.publish(run, ["site/data", "site/images"], "Apply staff decisions on AI questions")
+    else:
+        counts, changed = run()
     print(", ".join(f"{v} {k}" for k, v in counts.items()), flush=True)
     path = os.environ.get("GITHUB_OUTPUT")
     if path:

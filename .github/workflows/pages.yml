@@ -8,7 +8,7 @@ on:
     paths: ["site/**"]
   workflow_run:
     workflows: ["0. Set up staff tools", "1. Extract questions", "2. Tag questions with Gemini", "4. Generate questions (staff)",
-                "5. Apply staff decisions"]
+                "5. Apply staff decisions", "6. Fill a bank (staff)"]
     types: [completed]
   workflow_dispatch:
 

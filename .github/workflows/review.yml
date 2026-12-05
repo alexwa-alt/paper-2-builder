@@ -32,13 +32,7 @@ jobs:
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
           REQUEST: ${{ inputs.request }}
-        run: python scripts/generator/review_apply.py --request "$REQUEST"
-      - name: Save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data site/images
-          if git diff --staged --quiet; then echo "Nothing changed"; exit 0; fi
-          git commit -m "Apply staff decisions on AI questions"
-          git pull --rebase
-          git push
+          python scripts/generator/review_apply.py --request "$REQUEST" --push

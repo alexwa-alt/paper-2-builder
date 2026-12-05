@@ -148,6 +148,8 @@ Optional: Claude runs use the GitHub environment `claude` (Settings → Environm
 
 Teachers can then choose **Claude** in the Generate form. Prices and models are under `generator: claude:`.
 
+**Filling a whole bank.** Actions → **6. Fill a bank (staff)** → Run workflow. Choose the bank, the number of questions to aim for (drafts plus released questions), a spending cap in US dollars and the AI. It writes 48 questions per round and saves after each one. It stops when the bank reaches the target or the cap is reached. A GitHub job can run for at most 6 hours, so it stops after about 5 and starts itself again until it is finished. The site republishes about every 30 minutes, so teachers can start approving while it runs. Fill runs don't count towards the daily run limit. Every job that changes the draft bank saves on top of the newest version (`scripts/generator/sync.py`), so a fill and teachers' decisions never overwrite each other.
+
 **Running by hand.** Actions → **4. Generate questions (staff)** → Run workflow. Leave *request* blank and choose the bank, number of questions and so on. To try the generator on your own computer without touching the draft bank, run:
 
 ```

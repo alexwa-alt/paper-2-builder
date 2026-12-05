@@ -268,6 +268,27 @@ def generate(cfg, request, writer, reviewer, data_store, rng=None):
     return out, stats
 
 
+def add_drafts(data_store, bank_id, drafts, run):
+    """Give drafts their ids and add them, with the run's log entry, to a (decrypted) draft bank."""
+    for q in drafts:
+        q["id"] = store.new_id(data_store, bank_id)
+    store.bank_store(data_store, bank_id)["drafts"].extend(drafts)
+    data_store["runs"].append(run)
+
+
+def save_drafts(key, bank_id, drafts, run, push=False):
+    """Add drafts to the draft bank on disk; with push, on top of the newest main branch (sync.py)."""
+    def apply():
+        data_store = store.load(key)
+        add_drafts(data_store, bank_id, [dict(q) for q in drafts], run)
+        store.save(key, data_store)
+    if push:
+        import sync
+        sync.publish(apply, [str(store.DRAFTS)], "Add AI draft questions (encrypted)")
+    else:
+        apply()
+
+
 def request_from_args(args):
     return {"bank": args.bank, "count": args.count, "section": args.section or "",
             "subpoints": [c for c in (args.subpoints or "").split(",") if c.strip()],
@@ -300,6 +321,7 @@ def main(argv=None):
     ap.add_argument("--request", help="encrypted request from the website")
     ap.add_argument("--dry-run", action="store_true", help="don't touch the draft bank; write to --out")
     ap.add_argument("--out", help="folder for --dry-run output (JSON and rendered PNGs)")
+    ap.add_argument("--push", action="store_true", help="commit and push the draft bank (GitHub Actions only)")
     args = ap.parse_args(argv)
 
     cfg = load_config()
@@ -358,12 +380,9 @@ def main(argv=None):
                                                     ensure_ascii=False, indent=1), encoding="utf-8")
         log(f"Wrote {len(drafts)} questions to {out}")
     else:
-        for q in drafts:
-            q["id"] = store.new_id(data_store, request["bank"])
-        store.bank_store(data_store, request["bank"])["drafts"].extend(drafts)
-        data_store["runs"].append({"date": stamp, "bank": request["bank"], "engine": engine, "model": model,
-                                   "asked": sum(s["written"] for s in stats), "drafted": len(drafts), **used})
-        store.save(key, data_store)
+        run = {"date": stamp, "bank": request["bank"], "engine": engine, "model": model,
+               "asked": sum(s["written"] for s in stats), "drafted": len(drafts), **used}
+        save_drafts(key, request["bank"], drafts, run, push=args.push)
 
     # Counts only: the Actions log of this public repository must never show question text.
     asked = int(request.get("count") or 0) or sum(s["written"] for s in stats)
