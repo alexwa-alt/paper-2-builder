@@ -24,6 +24,7 @@
   const S = {
     manifest: null, banks: [], bankInfo: {}, store: null, view: "generate", bankKey: "",
     pending: load(PENDING_KEY, {}), sent: load(SENT_KEY, {}), editing: null, watching: false,
+    loaded: 0, reloading: false,
   };
 
   function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }
@@ -65,7 +66,11 @@
     $("#staff-logout").addEventListener("click", () => { Vault.logout(); S.store = null; render(); });
     $("#staff-tabs").addEventListener("click", (e) => {
       const b = e.target.closest("[data-view]");
-      if (b) { S.view = b.dataset.view; render(); }
+      if (!b) return;
+      S.view = b.dataset.view;
+      // New drafts can arrive at any time (a job started from GitHub, a fill): reload if the copy is a minute old.
+      if (S.view !== "generate" && Vault.unlocked && Date.now() - S.loaded > 60 * 1000) reload();
+      else render();
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !d.hidden) close(); });
     $("#staff-body").addEventListener("click", onClick);
@@ -80,7 +85,7 @@
     if (!Vault.unlocked) {
       try { await Vault.resume(); } catch (e) { message(e.message, "bad"); }
     }
-    if (Vault.unlocked && !S.store) await refresh();
+    if (Vault.unlocked) await refresh();      // every time, so drafts written since the last visit show
     render();
     const w = load(WATCH_KEY, null);
     if (w && Vault.unlocked && !S.watching && Date.now() - w.since < WATCH_LIMIT) watch(w);
@@ -100,7 +105,9 @@
 
   // ------------------------------------------------------------ data
   async function refresh() {
-    S.manifest = S.manifest || (await getJSON("data/manifest.json", { subjects: [] }));
+    S.manifest = await getJSON("data/manifest.json", S.manifest || { subjects: [] });
+    S.bankInfo = {};
+    S.loaded = Date.now();
     S.banks = [];
     for (const s of S.manifest.subjects) {
       for (const b of s.banks) if ((b.ai ?? b.kind === "mcq") && b.available) S.banks.push({ ...b, subject: s });
@@ -334,8 +341,18 @@
 
   function trayHTML() {
     const n = pendingCount();
+    const at = S.loaded ? new Date(S.loaded).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
     return `<div class="staff-tray"><span>${n ? `${n} decision${n === 1 ? "" : "s"} ready to send.` : "Approve or reject drafts, then send your decisions."}</span>
-      <button class="primary" id="send-decisions"${n && !S.watching ? "" : " disabled"}>Send decisions</button></div>`;
+      <button class="primary" id="send-decisions"${n && !S.watching ? "" : " disabled"}>Send decisions</button></div>
+      <p class="muted small staff-checked">Last checked ${esc(at)}
+        <button class="link" id="check-drafts"${S.reloading ? " disabled" : ""}>${S.reloading ? "Checking…" : "Check for new drafts"}</button></p>`;
+  }
+
+  async function reload() {
+    if (S.reloading) return;
+    S.reloading = true;
+    render();
+    try { await refresh(); } finally { S.reloading = false; render(); }
   }
 
   function renderDrafts() {
@@ -466,6 +483,7 @@
     } else if (t.dataset.restore) decide(t.dataset.restore, "restore");
     else if (t.dataset.undo) { delete S.pending[t.dataset.undo]; save(PENDING_KEY, S.pending); render(); }
     else if (t.id === "send-decisions") sendDecisions();
+    else if (t.id === "check-drafts") reload();
   }
 
   // ------------------------------------------------------------ GitHub
