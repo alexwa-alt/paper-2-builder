@@ -120,11 +120,12 @@ def choose_targets(data, request, extra=(), rng=None):
             "objectives": targets, "level": level}
 
 
-def focus_skills(data, extra, allowed, k=2, rng=None):
-    """The k practical skills AI questions have covered least, compared with how often past papers use them."""
+def focus_skills(data, extra, allowed, k=2, rng=None, field="skills"):
+    """The k practical skills (or, with field="types", Paper 4 question types) AI questions have covered least,
+    compared with how often past papers use them. Drafts keep either in "skills"; released tags use field."""
     rng = rng or random.Random()
-    past = Counter(s for t in data["tags"].values() if t.get("status") == "done" for s in t.get("skills") or [])
-    made = Counter(s for q in extra for s in (q.get("skills") or (q.get("tag") or {}).get("skills") or []))
+    past = Counter(s for t in data["tags"].values() if t.get("status") == "done" for s in t.get(field) or [])
+    made = Counter(s for q in extra for s in (q.get("skills") or (q.get("tag") or {}).get(field) or []))
     skills = [s for s in allowed if past[s] or not past]
     total = sum(past[s] for s in skills) or 1
     n = len(extra) + 1

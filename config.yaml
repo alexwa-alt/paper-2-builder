@@ -37,10 +37,11 @@ generator:
   max_calls_per_run: 12     # per engine (writer and reviewer each): a hard cap on spending
   examples: 4               # past-paper questions shown to the writer as style examples (as short text)
   structured:               # Paper 6 (alternative to practical) questions: long, so fewer per call
-    banks: [physics-p6]     # structured banks AI can write for (the Paper 6 rules are physics-only so far)
+    banks: [physics-p6, physics-p4]   # structured banks AI can write for (the rules are physics-only so far)
     batch_size: 2
     max_questions_per_run: 6
-    marks: [5, 12]          # total marks per question (real Paper 6 questions are mostly 6-11)
+    marks: [5, 12]          # Paper 6: total marks per question (real ones are mostly 6-11)
+    theory_marks: [5, 11]   # Paper 4: real ones are mostly 6-9
   gemini:
     model: gemini-3.8-flash          # writes the questions
     review_model: gemini-3.8-flash   # checks them (can be a cheaper model)

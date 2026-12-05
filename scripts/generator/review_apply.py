@@ -90,7 +90,8 @@ def structured_entry(cfg, draft):
         "status": "live", "generated": True, "engine": draft.get("engine", ""), "model": draft.get("model", ""),
         "created": draft.get("created", ""), "approved": store.now(),
         "tag": {"status": "done", "subpoints": draft.get("subpoints") or [], "section_ok": True,
-                "difficulty": draft.get("difficulty", 2), "skills": draft.get("skills") or [], "marks": marks,
+                "difficulty": draft.get("difficulty", 2), "marks": marks,
+                ("types" if get_bank(cfg, draft["bank"]).get("focus") == "theory" else "skills"): draft.get("skills") or [],
                 "text": f"{text} {draft['context']}"[:900]},
     }
 
