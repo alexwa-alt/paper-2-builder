@@ -731,10 +731,21 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-92": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "11",
+  "difficulty": 2,
+  "text": "The question begins with an image of an adult fly, asking for three visible features that distinguish adult insects from other arthropods. Part (b) asks for the balanced chemical equation for aerobic respiration. Part (c) shows a diagram of a respirometer containing fly larvae and requires completing sentences about its operation, explaining the function of soda lime, and listing two uses of energy in larvae. Part (d) asks students to predict and explain the effect of temperature on the respiration rate of germinating seeds in a respirometer.",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 15,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T10:52:29+00:00"
  },
  "p4-75": {
   "status": "done",
@@ -1676,16 +1687,43 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-103": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "12.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question assesses knowledge of human excretion and kidney function. In part (a), candidates define the term excretion. Part (b) involves identifying labelled structures on a diagram of a kidney cross-section. Part (c) provides a data table showing solute concentrations in the renal artery, kidney tubule, and urine; candidates calculate the percentage increase in urea concentration, describe changes in salt concentration, and explain differences in protein and glucose levels. Finally, part (d) asks candidates to state the advantages of a kidney transplant over dialysis treatment.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "data"
+  ],
+  "marks": 15,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T10:53:16+00:00"
  },
  "p4-104": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "12.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question covers kidney anatomy, ultrafiltration, and selective reabsorption. Part (a) requires explaining the purpose of excretion, while part (b) asks for a labelled sketch of a kidney and ureter. Part (c) uses a photomicrograph of a glomerulus to assess its structure and function. Part (d) presents comparative data for humans and mice; candidates explain active transport of salts against a concentration gradient, perform calculations to evaluate a hypothesis regarding reabsorption rate relative to kidney mass, name osmosis as the mechanism of water reabsorption, and state another reabsorbed solute.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "data",
+   "application"
+  ],
+  "marks": 18,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T10:53:16+00:00"
  },
  "p4-180": {
   "status": "done",
@@ -1921,16 +1959,43 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-151": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "16.1.3",
+   "16.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question covers genetic variation, mutations, and asexual reproduction in plants. Part (a) asks for the definition of the term allele. Part (b) requires an explanation of how a DNA mutation produces an abnormal enzyme that fails to catalyse auxin synthesis from an amino acid. Part (c) asks to explain how crossing two tall sunflower plants can yield 25% dwarf offspring. Part (d)(i) asks to explain the type of reproduction shown by strawberry plant runners, and part (d)(ii) asks to explain the disadvantages of this form of reproduction.",
+  "types": [
+   "recall",
+   "explanation",
+   "application"
+  ],
+  "marks": 12,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T11:00:02+00:00"
  },
  "p4-152": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "16.4.2",
+   "16.4.9",
+   "16.4.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question covers mammalian classification, sexual reproduction, human female reproductive anatomy, and fetal development. Part (a) asks for a visible feature identifying a koala as a mammal. Part (b) asks for the advantages of sexual reproduction in organisms like koalas. Part (c) requires completing a table with letters, names, and functions of structures labeled on a diagram of the human female reproductive system. Part (d)(i) asks for a description of the functions of the placenta, and part (d)(ii) asks to state two functions of amniotic fluid.",
+  "types": [
+   "recall",
+   "explanation",
+   "data"
+  ],
+  "marks": 14,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T11:00:02+00:00"
  },
  "p4-271": {
   "status": "done",
@@ -2743,10 +2808,21 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-109": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "13",
+  "difficulty": 2,
+  "text": "Part (a) asks for two distinguishing features of amphibians and identification of eye structures G and H from a photograph of a frog's eye. Part (b) asks to identify cell structures K, L, and M in a rod and cone cell diagram, and to name the two components of the mammalian central nervous system. Part (c) involves a graph showing the distribution of rods and cones across the retina: labeling the fovea (P) and blind spot (Q), describing and explaining the distribution of rod and cone cells, and suggesting how the retina of a nocturnal mammal would differ in receptor count and distribution compared to a human.",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 17,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T10:55:52+00:00"
  },
  "p4-18": {
   "status": "done",
@@ -3130,10 +3206,20 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-131": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "6",
+  "difficulty": 2,
+  "text": "This question examines the role, digestion, and health effects of fat in humans. Part (a) asks for three functions of fat in the body. Part (b) requires identifying the fat-digesting enzyme, products of fat digestion, bile, and the gallbladder (P) from a diagram of the alimentary canal. Part (c) asks to explain mechanical digestion and emulsification of fat at region R before chemical digestion occurs. Part (d) asks how fat digestion products are absorbed and transported from region Q (small intestine). Parts (e) and (f) focus on how high dietary fat contributes to coronary heart disease and how CHD is treated.",
+  "types": [
+   "recall",
+   "explanation",
+   "data"
+  ],
+  "marks": 21,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T10:57:10+00:00"
  },
  "p4-159": {
   "status": "done",
@@ -3177,16 +3263,37 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-107": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "9",
+  "difficulty": 2,
+  "text": "This question focuses on transmissible diseases, specifically meningitis, and mechanisms of immunity. Part (a) asks for the definition of a transmissible disease. Part (b) asks for the definition of a nerve impulse. Part (c)(i) asks for an explanation of how vaccination provides active immunity, while (c)(ii) asks why vaccination should continue even after local disappearance of a disease. Part (d)(i) asks why therapeutic antibodies must be injected rather than taken orally, and (d)(ii) asks why passive immunity does not provide long-term protection against diseases.",
+  "types": [
+   "recall",
+   "explanation",
+   "application"
+  ],
+  "marks": 14,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T10:54:08+00:00"
  },
  "p4-108": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "13",
+  "difficulty": 2,
+  "text": "This question assesses knowledge of the human nervous system and the structure and function of the eye. Part (a) asks why the eye is described as a sense organ. Part (b) asks to state the two parts of the central nervous system. Part (c)(i) requires identifying the blind spot on a diagram of the eye, and (c)(ii) requires completing a table with the names, diagram letters, and functions of eye parts. Part (d) asks for the two effectors involved in the pupil reflex. Part (e) asks for an explanation of how permanently overstretched suspensory ligaments affect focusing on distant objects.",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 12,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T10:54:08+00:00"
  },
  "p4-188": {
   "status": "done",
@@ -5274,9 +5381,9 @@
  },
  "p4-64": {
   "status": "retry",
-  "attempts": 1,
+  "attempts": 2,
   "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "updated": "2026-12-06T10:38:06+00:00"
  },
  "p4-192": {
   "status": "done",
@@ -5636,16 +5743,42 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-89": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "11.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The question presents a diagram showing part of the single circulatory system of a fish, including the heart, gills, and major blood vessels. In part (a), candidates define the term single circulation. In part (b), candidates identify the letter of the blood vessel carrying blood at the highest pressure. In part (c), candidates state two common features of gas exchange surfaces.",
+  "types": [
+   "recall",
+   "data"
+  ],
+  "marks": 4,
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-06T10:39:06+00:00"
  },
  "p4-90": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "11.1.11",
+   "11.1.8",
+   "11.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The question is based on photomicrographs of the trachea at low and high magnification showing cartilage, goblet cells, cilia, and mucus. In part (a), candidates state a gas present at higher concentration in expired air than in inspired air. In part (b), candidates describe and explain the functions of the labelled structures and secretions (B to E). In part (c)(i), candidates order the sequence of events during inspiration from a table. In part (c)(ii), candidates explain why alveoli have thin walls. In part (d), candidates explain how sickle-cell anaemia reduces oxygen delivery to tissues.",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 12,
+  "model": "gemini-3.8-flash",
+  "updated": "2026-12-06T10:39:06+00:00"
  },
  "p4-60": {
   "status": "done",
@@ -5770,16 +5903,42 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-153": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "16.4.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question covers human metabolism, digestion, oxygen debt, and the effects of drugs. Part (a) asks for three uses of energy in the human body. Part (b) requires matching digestive functions to named structures labelled on a diagram of the human digestive system. Part (c) asks for the role of the liver in recovering from oxygen debt. Part (d) requires the definition of a drug, while part (e) asks for immediate and long-term effects of excessive alcohol consumption. Part (f) focuses on fetal development during pregnancy, asking for harmful effects of alcohol on the fetus and two other harmful substances that pass across the placenta.",
+  "types": [
+   "recall",
+   "explanation",
+   "data"
+  ],
+  "marks": 21,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T11:01:18+00:00"
  },
  "p4-154": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "16.4.4",
+   "16.4.5",
+   "16.4.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question assesses human male reproduction, gamete structure, and early embryonic development. Part (a) asks for the hormone produced by the testes and requires completing a diagram linking organs to organ systems. Part (b) asks why meiosis is necessary in the testes. Part (c) involves identifying sperm cell structures and their functions from a photomicrograph and table. Part (d) requires drawing and labelling a human egg cell with a feature distinct from sperm. Part (e) asks for a description of events occurring between fertilisation and implantation of the embryo in the uterus.",
+  "types": [
+   "recall",
+   "explanation",
+   "data"
+  ],
+  "marks": 18,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T11:01:18+00:00"
  },
  "p4-297": {
   "status": "done",
@@ -5981,16 +6140,36 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-147": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "13",
+  "difficulty": 2,
+  "text": "An investigation on plant growth responses in bean roots and shoots is shown using fixed and rotating Petri dish setups kept in the dark. Students describe the growth pattern of seedlings in the fixed setup, state the name of the growth response, and explain in detail how auxin distribution causes the differences in shoot growth between the rotated and non-rotated seedlings. Furthermore, students state an additional environmental condition necessary for seed germination and explain why oxygen and water are required for the germination process.",
+  "types": [
+   "recall",
+   "explanation",
+   "data"
+  ],
+  "marks": 10,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T10:58:44+00:00"
  },
  "p4-148": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "15",
+  "difficulty": 2,
+  "text": "A diagram of an insect-pollinated flower is presented. Students complete a table identifying specific labeled structures and their functions, and state the two parts that form the stamen. They then describe the sequence of events in plant reproduction from self-pollination through to fertilisation, including pollen tube growth into the ovary. Finally, students outline the advantages and disadvantages of self-pollination compared with cross-pollination in terms of genetic variation and reliance on pollinators.",
+  "types": [
+   "recall",
+   "explanation",
+   "data"
+  ],
+  "marks": 13,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-06T10:58:44+00:00"
  },
  "p4-99": {
   "status": "done",
