@@ -1,0 +1,56 @@
+name: 8. One-off - complete truncated AI reviewer comments (paid)
+run-name: "8. Complete truncated reviewer comments (${{ inputs.bank }}, ${{ inputs.mode }})"
+
+# One-off repair. Before PR #33 the AI reviewer's comments on flagged drafts were cut to 400 characters when saved.
+# This sends each affected draft to Claude, which reads the question and the cut-off comment and writes the rest.
+# Completed comments are marked "completed by AI" on the Draft bank page. See scripts/generator/complete_concerns.py.
+#
+# Start with mode "count" (free: no AI call), then "trial" (a handful of drafts, well under $1), then "all".
+# The log shows counts and cost only, never question text, because this repository is public.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "count = just count the drafts (free); trial = complete 8 drafts; all = complete every one"
+        type: choice
+        options: [count, trial, all]
+        default: count
+      bank:
+        description: "Bank to repair"
+        type: choice
+        options: [all, physics-p4, physics-p6, chemistry-p4, chemistry-p6, biology-p4, biology-p6, physics-p2, chemistry-p2, biology-p2]
+        default: all
+
+permissions:
+  contents: write
+
+jobs:
+  complete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    # The Claude key is a secret of this environment; GitHub can be set to ask the owner to approve each run.
+    environment: claude
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt "anthropic>=2.15,<3"
+      - name: Complete the comments
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          MODE: ${{ inputs.mode }}
+          BANK: ${{ inputs.bank }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          args=""
+          [ "$BANK" != "all" ] && args="$args --bank $BANK"
+          case "$MODE" in
+            count) args="$args --dry-run" ;;
+            trial) args="$args --limit 8 --push" ;;
+            all)   args="$args --push" ;;
+          esac
+          python scripts/generator/complete_concerns.py $args
