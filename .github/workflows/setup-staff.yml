@@ -6,9 +6,15 @@ name: 0. Set up staff tools
 # OLD_SITE_PASSWORD so the draft bank can be re-encrypted (you can delete that secret afterwards).
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even though staff jobs are running (their decisions would have to be sent again)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: data-writes
@@ -19,6 +25,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Every run makes a new encryption key, so a staff job running at the same time would fail (its decisions go
+      # back to the teacher's list) and every teacher has to type the password again. Run it when nobody is working.
+      - name: Check that no staff jobs are running
+        if: ${{ !inputs.force }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          busy=0
+          for wf in review.yml generate.yml fill.yml; do
+            for st in queued in_progress; do
+              n=$(gh api "repos/$REPO/actions/workflows/$wf/runs?status=$st&per_page=1" --jq .total_count)
+              busy=$((busy + n))
+            done
+          done
+          if [ "$busy" -gt 0 ]; then
+            echo "::error::$busy staff job(s) (Generate, Apply staff decisions or Fill) are queued or running. Wait until they finish, or run again with 'force' ticked."
+            exit 1
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -37,5 +62,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A site/data site/images
           git commit -m "Set up staff tools (encrypted)"
-          git pull --rebase
-          git push
+          # No pull: everything was encrypted again with a new key, so mixing in files another job saved meanwhile
+          # (encrypted with the old key) would break them. If someone saved meanwhile, stop and change nothing.
+          if ! git push; then
+            echo "::error::Another job saved while the staff tools were being set up, so nothing was changed. Run this workflow again."
+            exit 1
+          fi

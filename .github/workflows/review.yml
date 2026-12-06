@@ -37,7 +37,8 @@ jobs:
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
           REQUEST: ${{ inputs.request }}
+          TICKET: ${{ inputs.ticket }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python scripts/generator/review_apply.py --request "$REQUEST" --push
+          python scripts/generator/review_apply.py --request "$REQUEST" --ticket "$TICKET" --push

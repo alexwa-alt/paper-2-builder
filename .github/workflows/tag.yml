@@ -37,5 +37,4 @@ jobs:
           git add site/data
           if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Tag questions ($(date -u '+%Y-%m-%d %H:%M'))"
-          git pull --rebase
-          git push
+          bash scripts/push_retry.sh

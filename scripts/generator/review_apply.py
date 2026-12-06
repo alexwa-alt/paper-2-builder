@@ -20,8 +20,15 @@ Private questions:
   release:           a reserved question is released to students (one way: it can never be made private again,
                      because the repository's history keeps every public file).
   remove:            a reserved or hidden question is deleted.
+
+Many teachers may send at once (PLAN-concurrency.md). sync.py then retries the whole change on top of whatever
+the others saved, so the slow part, drawing images, happens once before the first try (predraw) and each try reuses
+the drawings. Each job also leaves a receipt in the draft bank (store.py) listing which of its decisions were
+applied and which were skipped and why, so the website can tell the teacher exactly what happened.
 """
 import argparse
+import copy
+import json
 import os
 import sys
 from pathlib import Path
@@ -105,8 +112,50 @@ def structured_entry(cfg, draft):
     }
 
 
+# Drawings already made in this job: (image folder, bank, id, the draft as JSON) -> (entry, {image path: PNG bytes}).
+DRAWN = {}
+
+
 def released_entry(cfg, draft):
-    """The public generated.json entry for an approved draft (and its image on disk)."""
+    """The public generated.json entry for an approved draft (and its images on disk). A draft drawn earlier in the
+    same job is not drawn again: its images are written back from memory (a retry starts from a clean copy)."""
+    folder = bank_paths(cfg, draft["bank"])["images"] / "gen"            # where render.py writes the images
+    k = (str(folder), draft["bank"], draft["id"], json.dumps(draft, sort_keys=True, ensure_ascii=False))
+    if k in DRAWN:
+        entry, files = DRAWN[k]
+        for path, data in files.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        entry = copy.deepcopy(entry)
+        entry["approved"] = store.now()
+        return entry
+    entry = draw_entry(cfg, draft)
+    files = {folder / Path(img["image"]).name: (folder / Path(img["image"]).name).read_bytes()
+             for img in store.entry_images(entry)}
+    DRAWN[k] = (copy.deepcopy(entry), files)
+    return entry
+
+
+def predraw(cfg, data_store, decisions):
+    """Draw every draft that will be released or reserved, before the first save attempt. Returns how many."""
+    n = 0
+    for d in decisions:
+        if d.get("action") not in ("approve", "reserve"):
+            continue
+        draft = next((x for x in store.bank_store(data_store, d.get("bank", ""))["drafts"] if x["id"] == d.get("id")), None)
+        if draft is None:
+            continue
+        try:
+            draft = copy.deepcopy(draft)
+            apply_edit(draft, d.get("edit"))
+            released_entry(cfg, draft)
+            n += 1
+        except Exception as e:  # noqa: BLE001 - apply() reports the problem properly later
+            print(f"Could not draw {d.get('id')} in advance: {e}", flush=True)
+    return n
+
+
+def draw_entry(cfg, draft):
     if "parts" in draft:
         return structured_entry(cfg, draft)
     bank_id = draft["bank"]
@@ -148,10 +197,14 @@ def entry_text(q):
     return (q.get("tag") or {}).get("text") or ""
 
 
-def apply(cfg, data_store, decisions, key=None):
+def apply(cfg, data_store, decisions, key=None, ticket=""):
     """Apply decisions; returns (counts, changed banks). Raises nothing for a single bad decision: it is skipped.
-    key: the staff key, needed for anything that touches the private store (reserve, hide and the rest)."""
+    key: the staff key, needed for anything that touches the private store (reserve, hide and the rest).
+    ticket: the website's reference for this job; a receipt of what happened is added to data_store under it.
+    A skipped decision's "why" is "decided" when the question had already been decided (by a colleague, or by an
+    earlier send) and "error" otherwise, with the message in "detail"."""
     counts = {"released": 0, "reserved": 0, "rejected": 0, "hidden": 0, "restored": 0, "removed": 0, "skipped": 0}
+    applied, skipped = [], []
     generated, private = {}, {}
     changed, changed_private = set(), set()
 
@@ -230,13 +283,19 @@ def apply(cfg, data_store, decisions, key=None):
             else:
                 raise ValueError(f"unknown action {action!r}")
             counts[COUNT_NAMES[action]] += 1
+            applied.append(f"{bank_id}/{qid}")
         except (LookupError, ValueError) as e:
             counts["skipped"] += 1
+            skipped.append({"key": f"{bank_id}/{qid}", "why": "decided" if isinstance(e, LookupError) else "error",
+                            "detail": str(e)[:200]})
             print(f"::warning::Skipped a decision ({action} {qid}): {e}", flush=True)
     for bank_id in changed:
         store.save_generated(cfg, bank_id, generated[bank_id])
     for bank_id in changed_private:
         store.save_private(key, bank_id, private[bank_id])
+    if ticket:
+        data_store.setdefault("receipts", []).append({"ticket": ticket, "date": store.now(), "applied": applied,
+                                                      "skipped": skipped})
     return counts, changed | changed_private
 
 
@@ -248,6 +307,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--request", required=True, help="encrypted request from the website")
     ap.add_argument("--push", action="store_true", help="commit and push the changes (GitHub Actions only)")
+    ap.add_argument("--ticket", default="", help="the website's reference for this job (for its receipt)")
     args = ap.parse_args(argv)
     cfg = load_config()
     key = vault.key_from_lock(store.load_lock())
@@ -256,12 +316,17 @@ def main(argv=None):
     except vault.BadRequest as e:
         sys.exit(f"::error::{e}")
 
+    decisions = expand(req)
+    drawn = predraw(cfg, store.load(key), decisions)       # the slow part, once, before any save attempt
+    if drawn:
+        print(f"Drew {drawn} question(s).", flush=True)
+
     def run():
         moved = store.move_hidden(cfg, key, all_banks(cfg))    # questions hidden before the private store existed
         if moved:
             print(f"Moved {moved} hidden question(s) into the private store.", flush=True)
         data_store = store.load(key)
-        result = apply(cfg, data_store, expand(req), key)
+        result = apply(cfg, data_store, decisions, key, ticket=args.ticket[:40])
         store.save(key, data_store)
         return result
     if args.push:

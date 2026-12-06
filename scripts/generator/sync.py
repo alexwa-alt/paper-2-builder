@@ -7,6 +7,7 @@ the new main. apply must therefore rebuild the whole change from the files on di
 
 Only used with --push (in GitHub Actions): it resets the working copy to origin/main.
 """
+import os
 import random
 import subprocess
 import time
@@ -18,8 +19,14 @@ def git(*args, check=True):
     return subprocess.run(["git", *args], check=check, capture_output=True, text=True)
 
 
-def publish(apply, paths, message, attempts=ATTEMPTS, branch="main", sleep=time.sleep):
+def current_branch():
+    """The branch the workflow runs on (main, or a throwaway branch for a rehearsal)."""
+    return os.environ.get("GITHUB_REF_NAME") or "main"
+
+
+def publish(apply, paths, message, attempts=ATTEMPTS, branch=None, sleep=time.sleep):
     """Run apply() on the newest origin/<branch>, commit paths and push. Returns what apply() returned."""
+    branch = branch or current_branch()
     for attempt in range(1, attempts + 1):
         git("fetch", "--quiet", "origin", branch)
         git("reset", "--quiet", "--hard", f"origin/{branch}")

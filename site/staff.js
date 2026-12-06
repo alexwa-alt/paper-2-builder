@@ -19,6 +19,12 @@
   const PENDING_KEY = "qbank.staff.pending.v2";   // decisions not yet sent: {"bank/id": {bank, id, action, reason, edit, at}}
   const SENT_KEY = "qbank.staff.sent.v2";         // sent, waiting to be confirmed: {"bank/id": {bank, id, action, ticket, at, ...}}
   const WATCH_KEY = "qbank.staff.watch.v2";       // the jobs being followed, so a reload picks them up again
+  const WATCHER_KEY = "qbank.staff.watcher";      // which open tab follows the jobs: {tab, at} (one tab asks GitHub)
+  const STATUS_KEY = "qbank.staff.status";        // the latest status message, shared with the other open tabs
+  const TAB = Math.random().toString(36).slice(2);
+  const CHECK_MS = 60 * 1000;                     // in Review mode, look for colleagues' saves this often (site only)
+  const MINE_KEY = "qbank.staff.tickets";        // tickets this browser sent (the newest 100), to tell colleagues' apart
+  const SAVED_LIMIT = 6 * 60 * 60 * 1000;         // forget a saved decision whose receipt never showed after this
   const OLD_PENDING_KEY = "qbank.staff.pending.v1";
   const WATCH_LIMIT = 60 * 60 * 1000;             // give up following a job after an hour
   const PUBLISH_LIMIT = 20 * 60 * 1000;           // wait this long for the site to show a finished job's result
@@ -41,6 +47,7 @@
     manifest: null, banks: [], bankInfo: {}, store: null, view: "generate", bankKey: "",
     pending: loadPending(), sent: load(SENT_KEY, {}), undoStack: [], editing: null,
     loaded: 0, reloading: false, loading: null, status: { text: "", kind: "", progress: null }, watching: false,
+    site: null,                                   // the published site's version.json: {commit, built}
   };
 
   function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }
@@ -69,8 +76,9 @@
     window.dispatchEvent(new CustomEvent("staffupdate"));
   }
 
-  function setStatus(text, kind = "", progress = null) {
+  function setStatus(text, kind = "", progress = null, share = true) {
     S.status = { text, kind, progress };
+    if (share) save(STATUS_KEY, { ...S.status, tab: TAB, at: Date.now() });
     renderStatus();
     window.dispatchEvent(new CustomEvent("staffupdate", { detail: { status: true } }));
   }
@@ -87,15 +95,77 @@
       const hash = location.hash.slice(1);
       S.bankKey = (S.banks.find((b) => b.key === hash) || S.banks[0]).key;
     }
-    try { S.store = await Vault.drafts(); } catch (e) { setStatus(e.message, "bad"); S.store = null; }
-    S.loaded = Date.now();
+    S.site = await getJSON("version.json", S.site);
+    try {
+      const fresh = await Vault.drafts(S.store?.fingerprint);
+      if (fresh === null) { S.checked = Date.now(); return false; }        // nothing changed since last time
+      S.store = fresh;
+    } catch (e) { setStatus(e.message, "bad"); S.store = null; }
+    S.loaded = S.checked = Date.now();
+    settle();
+    return true;
   }
+
+  // Decisions this browser sent that a job has saved: once the job's receipt is on the site, say what happened.
+  // Applied ones are done; ones a colleague had already decided are dropped (theirs stands); ones that couldn't be
+  // applied (a broken edit, say) go back into the list. Works after a reload too: the receipt is all it needs.
+  function settle() {
+    const receipts = new Map((S.store?.receipts || []).map((r) => [r.ticket, r]));
+    let applied = 0, decided = 0, failed = 0, touched = false;
+    for (const [k, p] of Object.entries(S.sent)) {
+      const r = receipts.get(p.ticket);
+      if (!r) {
+        if (p.saved && Date.now() - p.saved > SAVED_LIMIT) { delete S.sent[k]; touched = true; }
+        continue;
+      }
+      const skip = (r.skipped || []).find((x) => x.key === k);
+      if (skip && skip.why === "error") {
+        const { ticket, sentAt, saved, ...rest } = p;
+        S.pending[k] = { ...rest, problem: skip.detail || "could not be applied" };
+        failed++;
+      } else if (skip) decided++;
+      else applied++;
+      delete S.sent[k];
+      touched = true;
+    }
+    if (!touched) return;
+    save(PENDING_KEY, S.pending);
+    save(SENT_KEY, S.sent);
+    S.bankInfo = {};
+    if (decided || failed) {
+      const parts = [];
+      if (decided) parts.push(decided === 1
+        ? "1 of your decisions was on a question a colleague had already decided, so theirs stands."
+        : `${decided} of your decisions were on questions colleagues had already decided, so theirs stand.`);
+      if (failed) parts.push(`${failed} couldn't be applied and ${failed === 1 ? "is" : "are"} back in your list (see the note on ${failed === 1 ? "it" : "each"}).`);
+      setStatus(parts.join(" "), failed ? "bad" : "");
+    } else if (applied && !S.watching && S.status.kind === "good" && /^Saved/.test(S.status.text)) {
+      setStatus(`Saved, and now showing on the site.`, "good");
+    }
+  }
+
+  // What the published site shows about everyone's saving (no GitHub requests).
+  function activity() {
+    const mine = new Set([...load(MINE_KEY, []), ...Object.values(S.sent).map((p) => p.ticket)]);
+    const since = Date.now() - 10 * 60 * 1000;
+    const colleagues = (S.store?.receipts || []).filter((r) => !mine.has(r.ticket) && new Date(r.date).getTime() > since).length;
+    const waiting = new Set(Object.values(S.sent).filter((p) => p.saved).map((p) => p.ticket)).size;
+    const built = S.site?.built ? new Date(S.site.built).getTime() : null;
+    return { built, waiting, colleagues, checked: S.checked || S.loaded };
+  }
+
+  // Only the status and the Decisions panel need redrawing (nothing about the drafts changed).
+  const statusChanged = () => { renderStatus(); window.dispatchEvent(new CustomEvent("staffupdate", { detail: { status: true } })); };
 
   async function reload() {
     if (S.reloading) return S.loading;
     S.reloading = true;
-    changed();
-    S.loading = refresh().finally(() => { S.reloading = false; changed(); });
+    statusChanged();
+    let fresh = true;
+    S.loading = refresh().then((c) => { fresh = c !== false; }).finally(() => {
+      S.reloading = false;
+      if (fresh) changed(); else statusChanged();
+    });
     return S.loading;
   }
 
@@ -261,7 +331,7 @@
   function decisionHTML(p) {
     if (!p) return "";
     const a = ACTION[p.action] || { done: p.action, cls: "" };
-    return `<p class="decision ${a.cls}">Will be ${a.done}${p.edit ? " with your edits" : ""}${p.reason ? `: ${esc(p.reason)}` : ""}
+    return `<p class="decision ${a.cls}">${p.problem ? `<strong>Not saved: ${esc(p.problem)}.</strong> ` : ""}Will be ${a.done}${p.edit ? " with your edits" : ""}${p.reason ? `: ${esc(p.reason)}` : ""}
       <button class="link" data-undo="${esc(keyOf(p.bank, p.id))}">Undo</button></p>`;
   }
 
@@ -713,7 +783,7 @@
     const items = pendingList();
     if (!items.length || S.watching) return;
     const since = Date.now();
-    const tickets = [];
+    const tickets = [], sizes = {};
     try {
       setStatus("Sending your decisions…", "", 3);
       const chunks = await sealChunks(items);
@@ -721,6 +791,8 @@
         const ticket = newTicket();
         await dispatch("review.yml", c.sealed, ticket);
         tickets.push(ticket);
+        sizes[ticket] = c.items.length;
+        save(MINE_KEY, [...load(MINE_KEY, []), ticket].slice(-100));
         for (const p of c.items) {
           S.sent[keyOf(p.bank, p.id)] = { ...p, ticket, sentAt: since };
           delete S.pending[keyOf(p.bank, p.id)];
@@ -730,10 +802,10 @@
       }
       S.undoStack = [];
       changed();
-      watch({ kind: "review", workflow: "review.yml", tickets, since, what: "your decisions", seconds: 60 + 20 * chunks.length });
+      watch({ kind: "review", workflow: "review.yml", tickets, sizes, since, what: "your decisions", seconds: 60 + 20 * chunks.length });
     } catch (err) {
       setStatus(err.message + (tickets.length ? " Some decisions were sent; the rest are still waiting to be sent." : ""), "bad");
-      if (tickets.length) watch({ kind: "review", workflow: "review.yml", tickets, since, what: "your decisions", seconds: 90 });
+      if (tickets.length) watch({ kind: "review", workflow: "review.yml", tickets, sizes, since, what: "your decisions", seconds: 90 });
       changed();
     }
   }
@@ -745,7 +817,20 @@
     return w.tickets.map((t) => runs.find((r) => String(r.display_title || r.name || "").includes(t)) || null);
   }
 
-  // Follow the jobs, then wait until the published site shows their result, then check every decision.
+  // Only one open tab asks GitHub about the jobs; the others show its status (shared through localStorage).
+  function amWatcher() {
+    const now = Date.now(), cur = load(WATCHER_KEY, null);
+    if (cur && cur.tab !== TAB && now - cur.at < 3 * POLL_MS) return false;
+    save(WATCHER_KEY, { tab: TAB, at: now });
+    return true;
+  }
+  function stopWatching() {
+    if (load(WATCHER_KEY, null)?.tab === TAB) { try { localStorage.removeItem(WATCHER_KEY); } catch { /* ignore */ } }
+  }
+
+  // Follow the jobs until they finish. A decisions job that succeeded has saved (sync.py pushes before it ends),
+  // so its decisions count as saved straight away; settle() reports colleagues' clashes once the site shows the
+  // job's receipt. A generate job is followed until its drafts show on the site.
   function watch(w) {
     S.watching = true;
     save(WATCH_KEY, w);
@@ -753,18 +838,25 @@
     const finish = (text, kind) => {
       S.watching = false;
       save(WATCH_KEY, null);
+      stopWatching();
       setStatus(text, kind);
       changed();
     };
     const again = (ms = POLL_MS) => {
       if (Date.now() - w.since > WATCH_LIMIT) {
-        if (w.kind === "review") returnUnconfirmed(Object.keys(S.sent));
+        if (w.kind === "review") returnUnconfirmed(Object.keys(S.sent).filter((k) => w.tickets.includes(S.sent[k].ticket) && !S.sent[k].saved));
         return finish("Still not finished after an hour: check the repository's Actions tab. Any decisions not yet applied are back in your list.", "bad");
       }
       setTimeout(tick, ms);
     };
     const tick = async () => {
       if (document.hidden) return again(5000);         // no requests while the tab is in the background
+      if (!load(WATCH_KEY, null)) {                     // another tab finished following these jobs
+        S.watching = false;
+        changed();
+        return;
+      }
+      if (!amWatcher()) return again();                 // another tab is asking GitHub; its status shows here too
       try {
         if (!w.jobsDone) {
           const runs = await runsFor(w);
@@ -794,6 +886,19 @@
           if (w.kind === "generate" && failed.length) {
             return finish("The job stopped with a problem. Open the repository's Actions tab to see why, or try again.", "bad");
           }
+          if (w.kind === "review") {
+            const now = Date.now();
+            let n = 0;
+            for (const p of Object.values(S.sent)) {
+              if (w.tickets.includes(p.ticket) && !failed.includes(p.ticket)) { p.saved = now; n++; }
+            }
+            if (w.sizes) n = w.tickets.filter((t) => !failed.includes(t)).reduce((a, t) => a + (w.sizes[t] || 0), 0);
+            save(SENT_KEY, S.sent);
+            finish(`Saved: ${n} decision${n === 1 ? "" : "s"}. ${n === 1 ? "It shows" : "They show"} on the site in a minute or two.` +
+              (failed.length ? " Some could not be saved and are back in your list: send them again." : ""), failed.length ? "" : "good");
+            reload();                                    // the receipt may already be published
+            return;
+          }
         }
         // The job has saved; the site republishes a minute or two later. Read the published files (no GitHub
         // API requests) until the result shows.
@@ -802,15 +907,9 @@
         if (w.kind === "generate") {
           const arrived = (S.store?.runs || []).some((r) => r.bank === w.bank && new Date(r.date).getTime() >= w.since - 60000);
           if (arrived) return finish("Finished. New drafts are in the Draft bank (if none appear, the AI's questions didn't pass the checks: try again).", "good");
-        } else {
-          const result = await confirmSent(w);
-          if (result) return finish(result.text, result.kind);
         }
         if (Date.now() - w.jobsDone > PUBLISH_LIMIT) {
-          if (w.kind === "review") returnUnconfirmed(Object.keys(S.sent).filter((k) => w.tickets.includes(S.sent[k].ticket)));
-          return finish(w.kind === "review"
-            ? "The site hasn't shown your decisions yet, so they are back in your list. Check for new drafts in a few minutes before sending them again."
-            : "The site hasn't shown the new drafts yet: check the Draft bank again in a few minutes.", "bad");
+          return finish("The site hasn't shown the new drafts yet: check the Draft bank again in a few minutes.", "bad");
         }
         return again();
       } catch (err) {
@@ -833,55 +932,39 @@
     save(SENT_KEY, S.sent);
   }
 
-  // After a decisions job: drafts and private questions as published now. Returns a result once every sent decision
-  // shows on the site, or null to keep waiting.
-  async function confirmSent(w) {
-    const mine = Object.entries(S.sent).filter(([, p]) => w.tickets.includes(p.ticket) && !(w.failed || []).includes(p.ticket));
-    const stillDraft = mine.filter(([, p]) => DRAFT_ACTIONS.includes(p.action)
-      && (S.store?.banks?.[p.bank]?.drafts || []).some((d) => d.id === p.id));
-    if (stillDraft.length) return null;
-    // Every draft has left the draft bank. Check where each question went, to spot colleagues' decisions.
-    const banks = [...new Set(mine.map(([, p]) => p.bank))];
-    const where = {};
-    for (const bank of banks) {
-      const b = S.banks.find((x) => x.key === bank);
-      const [gen, priv] = await Promise.all([
-        b ? getJSON(`${b.data}/generated.json`, { questions: [] }) : { questions: [] },
-        Vault.privateQuestions(bank).catch(() => []),
-      ]);
-      for (const q of gen.questions || []) where[keyOf(bank, q.id)] = q.status === "hidden" ? "hidden" : "live";
-      for (const q of priv) where[keyOf(bank, q.id)] = q.status;
-    }
-    const expected = { approve: "live", reserve: "reserved", reject: undefined, hide: "hidden", restore: "live",
-      release: "live", remove: undefined };
-    let pendingPrivate = 0, other = 0;
-    for (const [k, p] of mine) {
-      const now = where[k];
-      if (["hide", "restore", "release", "remove"].includes(p.action) && now !== expected[p.action]) {
-        const before = { hide: "live", restore: "hidden", release: "reserved" }[p.action];
-        if (now === before || (p.action === "remove" && (now === "reserved" || now === "hidden"))) {
-          pendingPrivate++;                                // not published yet
-          continue;
-        }
-      }
-      if (p.action !== "reject" && p.action !== "remove" && now !== expected[p.action]) other++;
-    }
-    if (pendingPrivate) return null;
-    for (const [k] of mine) delete S.sent[k];
-    save(SENT_KEY, S.sent);
-    S.bankInfo = {};
-    const n = mine.length;
-    const text = `Saved: ${n} decision${n === 1 ? "" : "s"} applied.` +
-      (other ? ` ${other} of them had already been decided differently by a colleague, so theirs stands.` : "") +
-      ((w.failed || []).length ? " Some could not be saved and are back in your list: send them again." : "");
-    return { text, kind: other || (w.failed || []).length ? "" : "good" };
-  }
-
   // ------------------------------------------------------------ start
   function resumeWatch() {
     const w = load(WATCH_KEY, null);
     if (w && Vault.unlocked && !S.watching && Date.now() - w.since < WATCH_LIMIT) watch(w);
   }
+
+  // Another tab changed the decisions or the status: pick up its changes (otherwise each tab would overwrite the
+  // other's decisions when it next saved).
+  window.addEventListener("storage", (e) => {
+    if (e.key === PENDING_KEY || e.key === SENT_KEY) {
+      S.pending = load(PENDING_KEY, {});
+      S.sent = load(SENT_KEY, {});
+      changed();
+    } else if (e.key === STATUS_KEY) {
+      const st = load(STATUS_KEY, null);
+      if (st) setStatus(st.text, st.kind, st.progress, false);
+    } else if (e.key === WATCH_KEY && e.newValue && !S.watching && Vault.unlocked) resumeWatch();
+  });
+
+  // In Review mode, look at the published site now and then, so colleagues' decisions disappear from the list and
+  // receipts for this browser's saves are read. Only the small meta file is downloaded when nothing changed.
+  setInterval(() => {
+    if (!Vault.unlocked || document.hidden || S.reloading || S.editing) return;
+    const reviewing = document.body.classList.contains("reviewing");
+    const unsettled = Object.values(S.sent).some((p) => p.saved);
+    if ((reviewing || unsettled) && Date.now() - (S.checked || 0) >= CHECK_MS - 1000) reload();
+  }, 10 * 1000);
+
+  // Leaving the page with decisions not yet sent: the browser asks "Leave site?". They are kept anyway, but on this
+  // device only.
+  window.addEventListener("beforeunload", (e) => {
+    if (Vault.unlocked && Object.keys(S.pending).length) { e.preventDefault(); e.returnValue = ""; }
+  });
 
   window.addEventListener("staffchange", (e) => {
     if (e.detail?.unlocked) resumeWatch();
@@ -910,6 +993,7 @@
     get editing() { return S.editing; },
     set editing(k) { S.editing = k; },
     decisionsSinceUndo: () => S.undoStack.length,
+    activity,
   };
   if (Vault.unlocked) resumeWatch();
 })();

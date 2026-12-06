@@ -140,3 +140,42 @@ def test_questions_hidden_the_old_way_are_moved(setup):
     assert [q["id"] for q in public(tmp)] == ["gen-0002"] and not (tmp / "images" / "gen" / "gen-0001.png").exists()
     assert store.load_private(KEY, "physics-p2")["questions"][0]["status"] == "hidden"
     assert store.move_hidden(cfg, KEY, ["physics-p2"]) == 0                 # safe to run again
+
+
+def test_images_are_drawn_once_however_many_times_the_save_is_retried(setup, monkeypatch):
+    import copy
+    import shutil
+    cfg, data, tmp = setup
+    review_apply.DRAWN.clear()
+    calls = []
+    real_save = review_apply.render.save
+    monkeypatch.setattr(review_apply.render, "save", lambda *a, **k: calls.append(1) or real_save(*a, **k))
+    decisions = [{"bank": "physics-p2", "id": "gen-0001", "action": "approve", "edit": {"answer": "C"}},
+                 {"bank": "physics-p2", "id": "gen-0002", "action": "reserve"}]
+    assert review_apply.predraw(cfg, data, decisions) == 2 and len(calls) == 2
+    for _ in range(3):                                  # three save attempts, each from a clean copy
+        shutil.rmtree(tmp / "images", ignore_errors=True)
+        shutil.rmtree(tmp / "data", ignore_errors=True)
+        attempt = copy.deepcopy(data)
+        counts, _ = review_apply.apply(cfg, attempt, decisions, KEY)
+        assert counts["released"] == 1 and counts["reserved"] == 1
+        assert (tmp / "images" / "gen" / "gen-0001.png").exists()
+        assert (tmp / "data" / "staff" / "private" / "img" / "physics-p2" / "gen-0002.png.enc").exists()
+    assert len(calls) == 2                              # never drawn again
+    q = json.loads((tmp / "data" / "generated.json").read_text())["questions"][0]
+    assert q["answer"] == "C"
+
+
+def test_receipt_lists_applied_and_skipped_decisions(setup):
+    cfg, data, _ = setup
+    review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "reject"}], KEY, ticket="t1")
+    review_apply.apply(cfg, data, [
+        {"bank": "physics-p2", "id": "gen-0001", "action": "approve"},          # a colleague rejected it first
+        {"bank": "physics-p2", "id": "gen-0002", "action": "approve", "edit": {"answer": "Z"}},   # broken edit
+    ], KEY, ticket="t2")
+    r1, r2 = data["receipts"]
+    assert r1["ticket"] == "t1" and r1["applied"] == ["physics-p2/gen-0001"] and r1["skipped"] == []
+    assert r2["applied"] == [] and [(s["key"], s["why"]) for s in r2["skipped"]] == [
+        ("physics-p2/gen-0001", "decided"), ("physics-p2/gen-0002", "error")]
+    store.save(KEY, data)
+    assert store.load(KEY)["receipts"][-1]["ticket"] == "t2"           # kept in the encrypted meta file

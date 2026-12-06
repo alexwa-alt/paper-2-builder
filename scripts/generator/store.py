@@ -4,8 +4,10 @@
   site/data/staff/drafts/      ENCRYPTED draft bank, split into small files so that a save only rewrites the parts
                                it changes (encrypted files can't be stored by git as differences):
       meta.enc                   next id per bank, reasons teachers gave for rejecting or hiding questions, a log of
-                                 runs (cost, tokens), the list of section files with their draft counts, and which
-                                 banks have private questions (save() must run after any change to private/)
+                                 runs (cost, tokens), the list of section files with their draft counts and content
+                                 fingerprints (so the website can skip unchanged files), and which
+                                 banks have private questions (save() must run after any change to private/),
+                                 and receipts: what each "Send decisions" job did (the website reads its own)
       <bank>/<section>.enc       the drafts of one bank and syllabus section
   site/data/staff/drafts.enc   the older single-file draft bank: read if present and replaced by drafts/ on save
   site/data/staff/private/     ENCRYPTED questions teachers approved that students must not see:
@@ -22,12 +24,14 @@ Draft bank (decrypted, as load() returns it and save() takes it):
   {"version": 1,
    "banks": {"physics-p2": {"next": 7, "drafts": [draft, ...]}},
    "notes": [{"date", "bank", "reason", "stem"}],      # newest last, at most MAX_NOTES
-   "runs":  [{"date", "bank", "engine", "asked", "drafted", "calls", "usd", "input", "output"}]}
+   "runs":  [{"date", "bank", "engine", "asked", "drafted", "calls", "usd", "input", "output"}],
+   "receipts": [{"ticket", "date", "applied": ["bank/id"], "skipped": [{"key": "bank/id", "why"}]}]}  # newest last
 A draft is a GenMCQ or structured question (schema.py) as a dict plus id, bank, section, chapter, engine, model and
 created.
 """
 import base64
 import datetime
+import hashlib
 import json
 import re
 import sys
@@ -44,6 +48,7 @@ LOCK = STAFF / "lock.json"
 PRIVATE_URL = "data/staff/private"      # the private folder as the website sees it (relative to site/)
 MAX_NOTES = 30
 MAX_RUNS = 200
+MAX_RECEIPTS = 300
 
 
 def now():
@@ -51,7 +56,7 @@ def now():
 
 
 def empty():
-    return {"version": 1, "banks": {}, "notes": [], "runs": []}
+    return {"version": 1, "banks": {}, "notes": [], "runs": [], "receipts": []}
 
 
 def load_lock():
@@ -113,6 +118,7 @@ def load(key):
     meta = read_sealed(key, ddir / "meta.enc")
     if meta:
         data["notes"], data["runs"] = meta.get("notes") or [], meta.get("runs") or []
+        data["receipts"] = meta.get("receipts") or []
         for bank_id, n in (meta.get("next") or {}).items():
             bank_store(data, bank_id)["next"] = int(n)
     if ddir.exists():
@@ -137,8 +143,9 @@ def save(key, data):
     """Write the draft bank as small files, rewriting only those whose content changed."""
     data["notes"] = data["notes"][-MAX_NOTES:]
     data["runs"] = data["runs"][-MAX_RUNS:]
+    data["receipts"] = data.get("receipts", [])[-MAX_RECEIPTS:]
     ddir = drafts_dir()
-    files, counts = {}, {}
+    files, counts, hashes = {}, {}, {}
     keep = set()
     for bank_id, b in sorted(data["banks"].items()):
         by_section = {}
@@ -146,8 +153,10 @@ def save(key, data):
             by_section.setdefault(section_file(d.get("section")), []).append(d)
         for name, drafts in by_section.items():
             path = ddir / bank_id / f"{name}.enc"
-            write_sealed(key, path, {"drafts": sorted(drafts, key=id_number)})
+            content = {"drafts": sorted(drafts, key=id_number)}
+            write_sealed(key, path, content)
             keep.add(path)
+            hashes.setdefault(bank_id, {})[name] = content_hash(content)
         files[bank_id] = sorted(by_section)
         counts[bank_id] = len(b["drafts"])
     if ddir.exists():
@@ -158,11 +167,16 @@ def save(key, data):
             if d.is_dir() and not any(d.iterdir()):
                 d.rmdir()
     meta = {"version": 2, "next": {k: b["next"] for k, b in sorted(data["banks"].items())},
-            "notes": data["notes"], "runs": data["runs"], "files": files, "counts": counts,
+            "notes": data["notes"], "runs": data["runs"], "receipts": data["receipts"], "files": files, "hashes": hashes, "counts": counts,
             "private": private_banks()}         # so the website only asks for private files that exist
     write_sealed(key, ddir / "meta.enc", meta)
     if legacy_path().exists():
         legacy_path().unlink()
+
+
+def content_hash(obj):
+    """A short fingerprint of a section file's content, so the website only downloads the files that changed."""
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
 def bank_store(data, bank_id):

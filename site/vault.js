@@ -16,6 +16,7 @@ window.Vault = (() => {
   let lock = null, key = null, token = "";
   let privateBanks = null;           // banks with private questions, from the draft bank's meta.enc (null: unknown)
   const images = new Map();          // encrypted image path -> promise of a blob: URL
+  const sections = new Map();        // "bank/section" -> {hash, drafts}: section files already downloaded
 
   const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const toB64 = (bytes) => {
@@ -69,11 +70,16 @@ window.Vault = (() => {
     return JSON.parse(new TextDecoder().decode(plain));
   }
 
-  async function fetchJSON(url) {
+  async function fetchBytes(url) {
     const r = await fresh(url);
     if (r.status === 404) return null;
     if (!r.ok) throw new Error(`Could not load ${url} (error ${r.status}).`);
-    return openJSON(new Uint8Array(await r.arrayBuffer()));
+    return new Uint8Array(await r.arrayBuffer());
+  }
+
+  async function fetchJSON(url) {
+    const bytes = await fetchBytes(url);
+    return bytes && openJSON(bytes);
   }
 
   async function works(k) {
@@ -128,24 +134,39 @@ window.Vault = (() => {
       key = null;
       token = "";
       privateBanks = null;
+      sections.clear();
       for (const p of images.values()) p.then((u) => URL.revokeObjectURL(u)).catch(() => {});
       images.clear();
       changed();
     },
 
-    // The decrypted draft bank: {banks: {bank: {next, drafts}}, notes, runs}.
-    async drafts() {
-      const meta = await fetchJSON("data/staff/drafts/meta.enc");
-      privateBanks = meta && Array.isArray(meta.private) ? meta.private : null;
-      if (!meta) {     // not yet moved to the split layout
+    // The decrypted draft bank: {banks: {bank: {next, drafts}}, notes, runs, receipts, fingerprint}.
+    // fingerprint changes whenever anything in the draft bank changed. With same (the fingerprint of the draft bank
+    // the caller already has), it returns null if nothing changed: then only the small meta file is downloaded.
+    async drafts(same) {
+      const metaBytes = await fetchBytes("data/staff/drafts/meta.enc");
+      if (!metaBytes) {     // not yet moved to the split layout
+        privateBanks = null;
         return (await fetchJSON("data/staff/drafts.enc")) || { version: 1, banks: {}, notes: [], runs: [] };
       }
-      const out = { version: 1, banks: {}, notes: meta.notes || [], runs: meta.runs || [] };
+      const fingerprint = toB64(metaBytes.slice(0, 12));    // the random nonce: new every time the file is written
+      if (same && same === fingerprint) return null;
+      const meta = await openJSON(metaBytes);
+      privateBanks = Array.isArray(meta.private) ? meta.private : null;
+      const out = { version: 1, banks: {}, notes: meta.notes || [], runs: meta.runs || [], receipts: meta.receipts || [],
+        fingerprint };
       const jobs = [];
       for (const [bank, files] of Object.entries(meta.files || {})) {
         const b = out.banks[bank] = { next: (meta.next || {})[bank] || 1, drafts: [] };
         for (const f of files) {
-          jobs.push(fetchJSON(`data/staff/drafts/${bank}/${encodeURIComponent(f)}.enc`).then((d) => d?.drafts || []).then((ds) => b.drafts.push(...ds)));
+          const name = `${bank}/${f}`, hash = meta.hashes?.[bank]?.[f];
+          const known = sections.get(name);
+          if (hash && known && known.hash === hash) { b.drafts.push(...known.drafts); continue; }
+          jobs.push(fetchJSON(`data/staff/drafts/${bank}/${encodeURIComponent(f)}.enc`).then((d) => {
+            const ds = d?.drafts || [];
+            if (hash) sections.set(name, { hash, drafts: ds });
+            b.drafts.push(...ds);
+          }));
         }
       }
       await Promise.all(jobs);

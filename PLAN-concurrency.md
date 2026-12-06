@@ -1,6 +1,12 @@
 # Plan: many staff reviewing at the same time
 
-Status: plan only, not started.
+Status: Phases 1–3 implemented; 6 dropped and 7 changed to a reminder (see Decisions). The live rehearsal results are at the end.
+
+Decisions (answers to the plan's questions):
+1. Sending stays manual, with a reminder when decisions are left unsent.
+2. No new way of sharing out the work: teachers will review different units, so duplicate effort is not a worry.
+3. Use: a surge in a meeting, then occasional reviewing through the week. Phase 1 matters most.
+4. The live rehearsal on a throwaway branch is approved.
 
 Goal: about 15 teachers can review drafts at the same time (for example in a department meeting) without
 losing decisions, without the site falling behind, and without two people reviewing the same draft.
@@ -80,13 +86,10 @@ be public anyway.
 
 ### Phase 2: fewer clashes and less wasted effort
 
-6. **Sharing out the work.** Choose one of these (see question 2):
-   - *Shares by number:* on entering Review mode, ask "How many of you are reviewing?" and "Which number are
-     you?". The answers are remembered, and the drafts are split evenly whatever the filters.
-   - *By topic:* the department lead gives each teacher topics, and teachers use the normal filters.
-7. **Automatic sending** (see question 1): send after every 15 decisions, or 3 minutes after the first unsent
-   one, and also when the teacher leaves Review mode or hides the tab. Small, frequent saves mean colleagues'
-   decisions appear within a few minutes and little is ever lost.
+6. ~~Sharing out the work~~: not needed (teachers take different units). **My share** stays as it is.
+7. **Reminder about unsent decisions** (instead of automatic sending): the Review button and the Decisions panel
+   show how many decisions are waiting to be sent and for how long. The browser warns before the page is closed
+   with unsent decisions.
 8. **One tab watches.** Open tabs agree on one of them to follow the jobs, through the browser's shared
    storage. The others just show the result.
 9. **Activity line in the staff tools**, for example: "Site updated 1 minute ago · 2 saves waiting to

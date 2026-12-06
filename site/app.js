@@ -824,7 +824,27 @@
     if (!state.staff || !window.Staff) return;
     const n = Staff.store ? Object.keys(Staff.store.banks || {}).reduce((a, b) => a + Staff.drafts(b).length, 0) : null;
     $("#review-count").textContent = n === null ? "…" : n.toLocaleString();
-    if (state.review) $("#paper-count-top").textContent = Staff.pendingList().length;
+    const unsent = Staff.pendingList().length;
+    $("#review-unsent").hidden = !unsent;
+    $("#review-unsent").textContent = unsent ? `${unsent.toLocaleString()} unsent` : "";
+    $("#review-unsent").title = unsent ? "Decisions not yet sent: they are only in this browser until you press Send decisions" : "";
+    if (state.review) $("#paper-count-top").textContent = unsent;
+  }
+
+  const ago = (t) => {
+    const m = Math.round((Date.now() - t) / 60000);
+    return m < 1 ? "just now" : m === 1 ? "1 minute ago" : m < 90 ? `${m} minutes ago` : `${Math.round(m / 60)} hours ago`;
+  };
+
+  // A line about saving: the site's age, this browser's saves not yet showing, colleagues' recent saves.
+  function activityHTML() {
+    const a = Staff.activity();
+    const bits = [];
+    if (a.built) bits.push(`Site updated ${ago(a.built)}`);
+    if (a.waiting) bits.push(`${a.waiting} of your saves still to show`);
+    if (a.colleagues) bits.push(`${a.colleagues} save${a.colleagues === 1 ? "" : "s"} by colleagues in the last 10 minutes`);
+    if (a.checked) bits.push(`checked ${ago(a.checked)}`);
+    return bits.join(" · ");
   }
 
   // Staff mode switched on or off (password typed, remembered device, or Lock): reload so reserved questions
@@ -1101,8 +1121,12 @@
         : `<span class="muted">No decisions yet.</span>`}</p>
       <button class="primary wide" id="dec-send"${all.length && !Staff.watching ? "" : " disabled"}>Send decisions</button>
       ${st.text ? `<div class="dec-status ${esc(st.kind)}">${st.progress !== null ? `<progress max="100" value="${st.progress}"></progress>` : ""}<span>${esc(st.text)}</span></div>` : ""}
-      <p class="muted small">Decisions stay in this browser until you send them. Released questions appear for
-        students, and reserved ones for staff, a few minutes after sending.</p>
+      ${all.length ? (() => {
+        const oldest = Math.min(...all.map((p) => p.at || Date.now()));
+        const old = Date.now() - oldest > 10 * 60 * 1000;
+        return `<p class="small unsent-note${old ? " warn" : ""}">${all.length.toLocaleString()} decision${all.length === 1 ? "" : "s"} not sent yet${old ? `, the oldest from ${ago(oldest)}` : ""}.
+          They are only in this browser until you send them. Sending often means colleagues see your decisions sooner.</p>`;
+      })() : `<p class="muted small">Released questions appear for students, and reserved ones for staff, a minute or two after sending.</p>`}
       <h3>All ${n.toLocaleString()} undecided draft${n === 1 ? "" : "s"} shown</h3>
       <div class="dec-bulk">
         <button data-bulk="approve"${n ? "" : " disabled"}>Release all</button>
@@ -1114,7 +1138,7 @@
           ${esc(p.bank.replace(/-/g, " "))} ${esc(p.id)}${p.edit ? " (edited)" : ""}
           <button class="link" data-undo-key="${esc(Staff.keyOf(p.bank, p.id))}">Undo</button></li>`).join("")}</ul>` : ""}
       ${all.length ? `<button class="ghost wide" id="dec-clear">Undo all ${all.length.toLocaleString()} decisions</button>` : ""}
-      <p class="muted small dec-checked">Drafts last checked ${esc(at)}
+      <p class="muted small dec-checked">${esc(activityHTML() || `Drafts last checked ${at}`)}
         <button class="link" id="dec-check"${Staff.reloading ? " disabled" : ""}>${Staff.reloading ? "Checking…" : "Check for new drafts"}</button></p>
       <details class="dec-keys"><summary>Keyboard shortcuts</summary>
         <p><kbd>R</kbd> release · <kbd>S</kbd> reserve · <kbd>X</kbd> reject · <kbd>E</kbd> edit · <kbd>U</kbd> undo ·

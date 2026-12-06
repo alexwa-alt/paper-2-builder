@@ -1,7 +1,15 @@
 name: 3. Publish site
 
 # Publishes the site/ folder to GitHub Pages whenever it changes, including
-# after the extraction and tagging workflows commit new data.
+# after the extraction, tagging and staff workflows commit new data.
+#
+# Many teachers saving at once (PLAN-concurrency.md):
+# - cancel-in-progress is false: a publish that has started always finishes, and GitHub keeps only the newest
+#   waiting run (it cancels older waiting ones), so the site updates about once a minute with the latest data.
+#   With cancel-in-progress true, a steady stream of saves could cancel every publish before it finished.
+# - GitHub Pages sometimes answers "Deployment failed, try again later": the deploy is tried up to three times.
+# - Every 30 minutes a quick check publishes again if the site is older than main (a safety net for a publish
+#   that failed even so). The site's version.json says which commit it was built from.
 on:
   push:
     branches: [main]
@@ -10,6 +18,8 @@ on:
     workflows: ["0. Set up staff tools", "1. Extract questions", "2. Tag questions with Gemini", "4. Generate questions (staff)",
                 "5. Apply staff decisions", "6. Fill a bank (staff)"]
     types: [completed]
+  schedule:
+    - cron: "11,41 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,22 +29,60 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  check:
+    # Decides whether to publish. Only the scheduled safety net can skip: every other trigger publishes.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          main=$(gh api "repos/$REPO/commits/main" --jq .sha)
+          url=$(gh api "repos/$REPO/pages" --jq .html_url)
+          live=$(curl -fsSL "${url%/}/version.json?t=$(date +%s)" | jq -r .commit || echo none)
+          echo "main $main, site built from $live"
+          if [ "$live" = "$main" ]; then echo "publish=false"; else echo "publish=true"; fi >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Record which commit the site is built from
+        run: |
+          printf '{"commit": "%s", "built": "%s"}\n' "$(git rev-parse HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > site/version.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - id: deployment
+      - id: deploy1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deploy1.outcome == 'failure'
+        run: sleep 45
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deploy2.outcome == 'failure'
+        run: sleep 90
+      - id: deploy3
+        if: steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v4
