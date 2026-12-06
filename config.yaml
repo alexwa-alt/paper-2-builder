@@ -27,7 +27,7 @@ gemini:
   max_attempts: 3           # give up on a question after this many failed tagging attempts
   # Once every question is tagged, each run writes draft questions instead (scripts/generator/auto.py): for the
   # bank with the fewest AI questions, on whatever topic it needs most. Drafts still wait for a teacher's approval.
-  # Uses the generator: gemini: settings below, and the secrets GEMINI_API_KEY (and GEMINI_API_KEY2) and SITE_PASSWORD.
+  # Uses the generator: gemini: settings below, and the secrets GEMINI_API_KEY and SITE_PASSWORD.
   auto_generate:
     enabled: true
     count: 8                # questions asked for per run (Paper 4/6 banks write at most 6)
