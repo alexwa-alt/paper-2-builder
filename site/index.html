@@ -196,11 +196,26 @@ It replaces your current paper; Undo brings it back. Use Make another version fo
           <legend>Topics <span class="help" data-help="Tick a whole unit, or fold it out to tick only the subtopics you have taught. You can mix topics from any units. Numbers are how many questions each has.">Topics</span></legend>
           <div id="u-topics" class="tree"></div>
         </fieldset>
-        <label class="field">
-          <span id="u-marks-label">Target marks</span>
-          <input type="number" id="u-marks" min="1" max="200" inputmode="numeric">
-        </label>
-        <p id="u-marks-hint" class="muted small"></p>
+        <fieldset class="u-papers-wrap">
+          <legend>Marks from each paper <span class="help" data-help="How much of the test comes from each paper: Paper 2 in questions (one mark each), Papers 4 and 6 in marks. Leave a paper at 0 to leave it out. One paper gives a single-paper test; two or three give a mixed test with a section for each.
+
+The time on the cover follows from the marks, at the official pace.">Marks from each paper</span></legend>
+          <div class="u-quick">
+            <label>Quick fill, balanced mix: total <input type="number" id="u-mix-total" min="15" max="300" step="5" inputmode="numeric" placeholder="e.g. 60"></label>
+            <button type="button" id="u-mix-fill" class="ghost" title="Spread the total across the three papers (about 30% multiple choice, 50% Paper 4, 20% Paper 6). You can change any number afterwards.">Fill</button>
+          </div>
+          <div id="u-papers">
+            <div class="u-paper" data-urow="p2"><label>Paper 2 <small>(questions)</small>
+              <input type="number" data-ustep="p2" min="0" max="200" step="5" value="0" inputmode="numeric"></label>
+              <small class="u-pcap"></small></div>
+            <div class="u-paper" data-urow="p4"><label>Paper 4 <small>(marks)</small>
+              <input type="number" data-ustep="p4" min="0" max="300" step="5" value="0" inputmode="numeric"></label>
+              <small class="u-pcap"></small></div>
+            <div class="u-paper" data-urow="p6"><label>Paper 6 <small>(marks)</small>
+              <input type="number" data-ustep="p6" min="0" max="300" step="5" value="0" inputmode="numeric"></label>
+              <small class="u-pcap"></small></div>
+          </div>
+        </fieldset>
         <label class="field" id="u-tier-wrap" hidden>
           <span>Tier</span>
           <select id="u-tier">
