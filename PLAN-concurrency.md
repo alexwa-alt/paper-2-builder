@@ -124,7 +124,9 @@ force a clash.
   the 10 undecided drafts untouched, and 15 receipts. One run got the shared question; the other 14 recorded it
   as "decided by a colleague".
 - **Publishing (the old settings, still on `main` during the rehearsal):** 13 of the 14 publishes started by
-  the runs were cancelled by the next one, and only the last finished after the saves stopped. This is problem 1
+  the runs were cancelled by the next one, and only the last finished after the saves stopped. That last one then
+  failed with a temporary GitHub error ("No artifacts named github-pages were found"), which the new deploy retry
+  covers. This is problem 1
   above, seen for real. The new `pages.yml` lets every started publish finish.
 
 The throwaway branch `rehearsal/concurrency-1796524916` has to be deleted on GitHub by hand (this session isn't
