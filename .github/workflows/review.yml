@@ -35,7 +35,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Apply the decisions
         env:
-          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          SITE_PASSWORD: "rehearsal test password - test data only"   # REHEARSAL BRANCH ONLY: test data, deleted afterwards
           REQUEST: ${{ inputs.request }}
           TICKET: ${{ inputs.ticket }}
         run: |
