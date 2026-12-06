@@ -314,8 +314,9 @@
   // The question itself, as text: drafts have no picture until a teacher approves them.
   function draftBodyHTML(d) {
     const concerns = (d.review_concerns || []).length ? `<div class="draft-concerns"><b>The AI reviewer had concerns about this question.</b>
-        Check them before approving (edit or reject if they are right):<ul>${d.review_concerns.map((c) =>
-        `<li>${esc(c)}</li>`).join("")}</ul></div>` : "";
+        Check them before approving (edit or reject if they are right):<ul>${d.review_concerns.map((c, i) =>
+        `<li>${esc(c)}${(d.review_concerns_completed || []).includes(i)
+          ? ` <span class="muted small">(the reviewer's comment was cut off when saved; its ending was completed by AI)</span>` : ""}</li>`).join("")}</ul></div>` : "";
     const body = d.parts ? structuredHTML(d) : `<p class="draft-stem">${esc(d.stem)}</p>${tableHTML(d.table)}
       <ol class="draft-opts" type="A">${d.options.map((o, i) =>
         `<li class="${"ABCD"[i] === d.answer ? "right" : ""}">${esc(o)}</li>`).join("")}</ol>
