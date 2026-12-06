@@ -25,6 +25,7 @@ def test_publish_retries_on_top_of_someone_elses_push(tmp_path, monkeypatch):
     git(a, "add", "log.txt"); git(a, "commit", "-qm", "start"); git(a, "push", "-q", "origin", "HEAD:main")
     git(b, "pull", "-q", "origin", "main")
     monkeypatch.chdir(b)
+    monkeypatch.delenv("GITHUB_REF_NAME", raising=False)   # in CI this is the branch under test, not main
     calls = []
 
     def apply():
