@@ -48,7 +48,7 @@ generator:
   max_calls_per_run: 12     # per engine (writer and reviewer each): a hard cap on spending
   examples: 4               # past-paper questions shown to the writer as style examples (as short text)
   structured:               # Paper 6 (alternative to practical) questions: long, so fewer per call
-    banks: [physics-p6, physics-p4, chemistry-p6, chemistry-p4]   # structured banks AI can write for
+    banks: [physics-p6, physics-p4, chemistry-p6, chemistry-p4, biology-p6, biology-p4]   # structured banks AI can write for
     batch_size: 2
     max_questions_per_run: 6
     marks: [5, 12]          # Paper 6: total marks per question (real ones are mostly 6-11)
@@ -257,6 +257,11 @@ subjects:
         id_prefix: "p4-"
         minutes_per_mark: 1.0  # for the suggested time on the cover page
         release_asset: biology_p4.pdf
+        # AI questions (rules in scripts/generator/prompts/biology_p4_*): real Biology Paper 4 questions are larger
+        # than Physics ones (mostly 10-16 marks). This bank numbers its topics its own way ("19" for the syllabus's
+        # 19.1-19.4), so AI questions are written by syllabus section and filed under the matching topic here.
+        ai_marks: [6, 15]
+        own_sections: true
         data_dir: data/biology/p4
         image_dir: images/biology/p4
         footer_logo_pt: 700
@@ -312,6 +317,12 @@ subjects:
         kind: structured
         minutes_per_mark: 1.5
         release_asset: biology_p6.pdf
+        # AI questions (rules in scripts/generator/prompts/biology_p6_*). No "drawings": drawing a specimen needs a
+        # photograph, which can't be printed. Sections are numbered differently from the syllabus ("1.1 Diffusion"
+        # is syllabus 3.1), handled as for Paper 4. Real questions are long (mostly 13-22 marks).
+        ai_skills: [readings, tables, graphs, calculations, conclusions, planning, precautions, tests]
+        ai_marks: [8, 18]
+        own_sections: true
         data_dir: data/biology/p6
         image_dir: images/biology/p6
         footer_logo_pt: 700

@@ -185,9 +185,11 @@
       getJSON(`${b.data}/generated.json`, { questions: [] }),
       Vault.privateQuestions(key).catch(() => []),
     ]);
-    const known = new Set(q.sections.map((s) => s.code));
+    // A bank that numbers its topics its own way (Biology Papers 4 and 6) is asked for questions by syllabus section.
+    const own = b.own_sections ? ((syl.outline || {}).sections || []) : q.sections;
+    const known = new Set(own.map((s) => s.code));
     const info = {
-      sections: q.sections.filter((s) => syl.objectives.some((o) => o.section === s.code) || !known.size),
+      sections: own.filter((s) => syl.objectives.some((o) => o.section === s.code) || !known.size),
       objectives: syl.objectives, released: (gen.questions || []).filter((x) => x.status !== "hidden"), private: priv,
     };
     S.bankInfo[key] = info;

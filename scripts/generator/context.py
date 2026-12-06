@@ -32,9 +32,72 @@ def load_bank_data(cfg, bank_id):
         raise NoData(f"{bank_id} has no questions yet: extract its past papers first.")
     if not syllabus or not syllabus.get("objectives"):
         raise NoData(f"{bank_id} has no syllabus.json yet: run the tagging workflow first.")
-    return {"bank": bank, "questions": qdata["questions"], "sections": qdata.get("sections") or [],
+    data = {"bank": bank, "questions": qdata["questions"], "sections": qdata.get("sections") or [],
             "chapters": qdata.get("chapters") or [], "tags": load_json(paths["tags"], {}) or {},
             "objectives": syllabus["objectives"]}
+    if bank.get("own_sections"):
+        data = in_syllabus_sections(data, syllabus)
+    return data
+
+
+def section_of(subpoints):
+    """The syllabus section (e.g. "5.1") most of a question's objective codes (e.g. "5.1.3") belong to."""
+    secs = Counter(".".join(str(c).split(".")[:2]) for c in subpoints or [])
+    return secs.most_common(1)[0][0] if secs else None
+
+
+def in_syllabus_sections(data, syllabus):
+    """For a bank whose past papers number their topics their own way ("own_sections: true" in config.yaml, e.g.
+    Biology Paper 4 files questions under "19" and Paper 6 under "1.1 Diffusion" where the syllabus has 19.1 and
+    3.1): the same data with the syllabus's sections, each past question in the syllabus section its tags point
+    to. AI questions are written by syllabus section, and "section_map" turns that back into the bank's own section
+    when a teacher releases one (bank_section)."""
+    tags = data["tags"]
+    sections = [{"code": s["code"], "title": s["title"], "chapter": int(s["code"].split(".")[0])}
+                for s in (syllabus.get("outline") or {}).get("sections") or []]
+    if not sections:
+        sections = [{"code": c, "title": "", "chapter": int(c.split(".")[0])}
+                    for c in dict.fromkeys(o["section"] for o in data["objectives"])]
+    questions, votes = [], {}
+    for q in data["questions"]:
+        t = tags.get(q["id"]) or {}
+        sec = section_of(t.get("subpoints")) if t.get("status") == "done" else None
+        questions.append(dict(q, section=sec, bank_section=q.get("section"), bank_chapter=q.get("chapter")))
+        if sec and q.get("section"):
+            votes.setdefault(sec, Counter())[(q["section"], q.get("chapter"))] += 1
+    own = data["sections"]
+
+    def by_title(title):
+        t = (title or "").strip().lower()
+        return next(((s["code"], s.get("chapter")) for s in own
+                     if t and (s["title"].strip().lower() == t or t in s["title"].lower())), None)
+
+    chapter_titles = {c["num"]: c["title"] for c in (syllabus.get("outline") or {}).get("chapters") or []}
+    section_map = {}
+    for s in sections:
+        chapter_votes = sum((v for k, v in votes.items() if k.split(".")[0] == str(s["chapter"])), Counter())
+        found = (votes[s["code"]].most_common(1)[0][0] if s["code"] in votes else None) or by_title(s["title"]) \
+            or (chapter_votes.most_common(1)[0][0] if chapter_votes else None) \
+            or by_title(chapter_titles.get(s["chapter"]))
+        if found:
+            section_map[s["code"]] = {"section": found[0], "chapter": found[1]}
+    # Topics the past papers never examine: file them with the nearest syllabus section that has a home here.
+    codes = [s["code"] for s in sections]
+    for i, c in enumerate(codes):
+        if c not in section_map:
+            near = [d for d in codes[i + 1:] + codes[:i][::-1] if d in section_map]
+            if near:
+                section_map[c] = section_map[near[0]]
+    return dict(data, questions=questions, sections=sections, bank_sections=own, section_map=section_map)
+
+
+def bank_section(cfg, bank_id, section, chapter):
+    """The (section, chapter) a released AI question is filed under on the site: the bank's own numbering for an
+    "own_sections" bank, else unchanged."""
+    if not get_bank(cfg, bank_id).get("own_sections"):
+        return section, chapter
+    found = load_bank_data(cfg, bank_id)["section_map"].get(section)
+    return (found["section"], found["chapter"]) if found else (section, chapter)
 
 
 def coverage(data, extra=()):
@@ -87,7 +150,7 @@ def choose_targets(data, request, extra=(), rng=None):
                 past = Counter(q.get("section") for q in data["questions"] if q.get("section") in known)
             else:
                 past = Counter({str(s): w for s, w in bank["ai_sections"].items() if str(s) in known})
-            made = Counter(q.get("section") for q in extra)
+            made = Counter(sec_of(q) for q in extra)
             n = sum(made[s] for s in past) + 1
             total = sum(past.values())
             sections = [s for s in past if any(o["section"] == s for o in objs)]
@@ -125,6 +188,11 @@ def choose_targets(data, request, extra=(), rng=None):
             "objectives": targets, "level": level}
 
 
+def sec_of(q):
+    """A draft's or released AI question's syllabus section (released ones in an own_sections bank keep it apart)."""
+    return q.get("syllabus_section") or q.get("section")
+
+
 def focus_skills(data, extra, allowed, k=2, rng=None, field="skills"):
     """The k practical skills (or, with field="types", Paper 4 question types) AI questions have covered least,
     compared with how often past papers use them. Drafts keep either in "skills"; released tags use field."""
@@ -159,7 +227,7 @@ def examples_for(data, target, n=4, rng=None, approved=()):
         pool = [t for t in live if codes & set(t.get("subpoints") or [])]
         if not pool:
             pool = [q["tag"] for q in approved if q.get("status") == "live" and (q.get("tag") or {}).get("text")
-                    and q.get("section") == target["section"]]
+                    and sec_of(q) == target["section"]]
     # Prefer questions that print their data as text (diagram-only questions make poor examples here).
     if not pool:      # nothing tagged with these objectives yet: use other questions from the same section
         ids = {q["id"] for q in data["questions"] if q.get("section") == target["section"]}

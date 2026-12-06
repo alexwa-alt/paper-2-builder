@@ -75,9 +75,11 @@ def test_fill_stops_at_target_and_budget(tmp_path, monkeypatch):
 
 
 def test_all_banks_lists_every_bank_ai_can_write_for():
-    banks = fill.ai_banks(load_config())
-    assert {"physics-p2", "biology-p2", "chemistry-p2", "physics-p6", "chemistry-p4"} <= set(banks)
-    assert "biology-p6" not in banks           # structured, but not in generator: structured: banks
+    cfg = load_config()
+    banks = fill.ai_banks(cfg)
+    assert {"physics-p2", "biology-p2", "chemistry-p2", "physics-p6", "chemistry-p4", "biology-p6"} <= set(banks)
+    cfg["generator"]["structured"]["banks"].remove("biology-p6")
+    assert "biology-p6" not in fill.ai_banks(cfg)   # structured, but not in generator: structured: banks
 
 
 def test_fill_many_goes_bank_by_bank_and_stops_on_budget_or_time(monkeypatch):

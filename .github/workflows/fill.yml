@@ -11,7 +11,7 @@ on:
       bank:
         description: "Question bank (all = every bank AI can write for, one after another, sharing the cap)"
         type: choice
-        options: [all, chemistry-p2, biology-p2, physics-p2, physics-p6, physics-p4, chemistry-p6, chemistry-p4]
+        options: [all, chemistry-p2, biology-p2, physics-p2, physics-p6, physics-p4, chemistry-p6, chemistry-p4, biology-p6, biology-p4]
         default: chemistry-p2
       target:
         description: "Questions to aim for (drafts + released)"

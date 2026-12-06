@@ -165,7 +165,7 @@ class Batch:
         self.writer, self.reviewer, self.bank, self.target = writer, reviewer, bank, target
         self.valid = {o["code"] for o in data["objectives"]}
         self.existing = context.section_texts(data, target["section"], [q for q in extra
-                                                                        if q.get("section") == target["section"]])
+                                                                        if context.sec_of(q) == target["section"]])
         self.request, self.notes, self.cfg = request, notes, cfg
         self.stats = {"written": 0, "failed_checks": 0, "failed_review": 0, "kept": 0}
         self.reasons = Counter()        # why drafts failed the code checks, without any question text
@@ -178,7 +178,8 @@ class Batch:
         self.review_rules = Fixed(prompt(rules_file(bank, pre, "reviewer_rules.md")))
         self.skills = (allowed_types(cfg, data) if self.theory else allowed_skills(cfg, data, bank)) if self.structured else []
         self.focus = []
-        self.marks = structured_cfg(cfg.get("generator") or {})["theory_marks" if self.theory else "marks"]
+        self.marks = bank.get("ai_marks") or structured_cfg(cfg.get("generator") or {})[
+            "theory_marks" if self.theory else "marks"]
 
     def subs(self):
         out = dict(subject=self.bank["subject_name"], code=self.bank["code"], section=self.target["section"],
@@ -334,14 +335,15 @@ def allowed_types(cfg, data):
 
 
 def allowed_skills(cfg, data, bank=None):
-    """Practical skills a draft may cite: those past papers of this bank use, or for a bank with no tagged past
-    papers the bank's "ai_skills" list from config.yaml (default: all but tests)."""
+    """Practical skills a draft may cite: the bank's "ai_skills" list from config.yaml if it has one (e.g. to leave
+    out drawings, which need a photograph), else those past papers of this bank use (all but tests for a bank with
+    no tagged past papers)."""
     every = list(cfg.get("skills") or {})
-    used = {s for t in data["tags"].values() for s in t.get("skills") or []}
-    if used:
-        return [s for s in every if s in used]
     own = (bank or {}).get("ai_skills")
-    return [s for s in every if s in own] if own else [s for s in every if s != "tests"]
+    if own:
+        return [s for s in every if s in own]
+    used = {s for t in data["tags"].values() for s in t.get("skills") or []}
+    return [s for s in every if s in used] if used else [s for s in every if s != "tests"]
 
 
 def recent_notes(data_store, bank_id):
@@ -350,7 +352,7 @@ def recent_notes(data_store, bank_id):
 
 def stems_for(extra, section):
     return [context.shorten(q.get("stem") or q.get("summary") or context.text_of(q), 90)
-            for q in extra if q.get("section") == section][-STEMS_IN_PROMPT:]
+            for q in extra if context.sec_of(q) == section][-STEMS_IN_PROMPT:]
 
 
 def generate(cfg, request, writer, reviewer, data_store, rng=None, private=()):

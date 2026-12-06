@@ -39,6 +39,7 @@ sys.path.insert(0, str(HERE.parent))
 
 from common import bank_paths, get_bank, load_config  # noqa: E402
 
+import context  # noqa: E402
 import render  # noqa: E402
 import store  # noqa: E402
 import vault  # noqa: E402
@@ -100,9 +101,11 @@ def structured_entry(cfg, draft):
                                        dpi=cfg.get("render_dpi", 200))
     marks = sum(p["marks"] for p in draft["parts"])
     text = draft.get("summary") or draft["context"]
+    section, chapter = context.bank_section(cfg, draft["bank"], draft["section"], draft["chapter"])
     return {
         "id": draft["id"], "pages": pages, "ms": ms, "ms_status": "ok",
-        "chapter": draft["chapter"], "section": draft["section"], "levels": [], "answer": None,
+        "chapter": chapter, "section": section, "levels": [], "answer": None,
+        **({"syllabus_section": draft["section"]} if section != draft["section"] else {}),
         "status": "live", "generated": True, "engine": draft.get("engine", ""), "model": draft.get("model", ""),
         "created": draft.get("created", ""), "approved": store.now(),
         "tag": {"status": "done", "subpoints": draft.get("subpoints") or [], "section_ok": True,
