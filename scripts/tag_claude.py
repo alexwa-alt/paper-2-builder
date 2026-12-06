@@ -47,11 +47,11 @@ SEP = "_"                         # bank ids and question ids never contain an u
 
 def settings(cfg):
     c = dict(cfg.get("claude_tagging") or {})
-    c.setdefault("model", "claude-opus-5-5")
+    c.setdefault("model", "claude-sonnet-5-5")
     c.setdefault("effort", "medium")
     c.setdefault("max_tokens", 16000)
     c.setdefault("max_usd", 60)
-    c.setdefault("prices", {"input": 2.0, "output": 10.0})   # US$ per million tokens, batch (half) price
+    c.setdefault("prices", {"input": 1.0, "output": 5.0})   # US$ per million tokens, batch (half) price
     c.setdefault("output_tokens_per_question", 800)         # for the estimate only; includes thinking
     c.setdefault("max_image_edge", {"mcq": 0, "structured": 1200})   # pixels; 0 = send as scanned
     return c
