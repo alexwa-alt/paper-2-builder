@@ -332,3 +332,84 @@ def test_unitless_chemistry_columns():
     for head in ("pH", "Rf value", "titration", "tube"):
         assert checks.NO_UNIT.search(head)
     assert not checks.NO_UNIT.search("temperature")
+
+
+# ---------------------------------------------------------------- biology (past papers number topics their own way)
+def amylase_question():
+    out = q(context="A student investigates the effect of temperature on the time amylase takes to break down "
+                    "starch. She mixes 5 cm³ of starch solution with 1 cm³ of amylase solution in a water-bath and "
+                    "tests a drop with iodine solution on a spotting tile every 30 s until it stays orange-brown.",
+            subpoints=["5.1.5"], skills=["tables", "calculations", "conclusions", "precautions", "planning"],
+            table=[["temperature / °C", "time / s", "rate / per s"], ["20", "300", "0.0033"], ["40", "60", ""],
+                   ["60", "600", "0.0017"]], figures=[], summary="Amylase and temperature.")
+    out["parts"] = [
+        {"label": "(a)", "text": "State the independent variable.", "marks": 1, "answer": "lines", "lines": 1,
+         "prefix": "", "unit": "", "figure": 0, "working": "", "mark_points": ["temperature"]},
+        {"label": "(b)", "text": "Complete Table 1: calculate the rate at 40 °C as 1 / time.", "marks": 1,
+         "answer": "table", "lines": 0, "prefix": "", "unit": "", "figure": 0, "working": "1/60",
+         "mark_points": ["0.017 (accept 0.0167)"]},
+        {"label": "(c)", "text": "Describe the effect of temperature on the rate, using the results.", "marks": 2,
+         "answer": "lines", "lines": 3, "prefix": "", "unit": "", "figure": 0, "working": "",
+         "mark_points": ["rate increases from 20 °C to 40 °C", "then decreases at 60 °C"]},
+        {"label": "(d)", "text": "Suggest one improvement to the method, with a reason.", "marks": 1, "answer": "lines",
+         "lines": 2, "prefix": "", "unit": "", "figure": 0, "working": "",
+         "mark_points": ["test more often, e.g. every 10 s, to find the time more precisely"]},
+        {"label": "(e)", "text": "Plan an investigation into the effect of pH on the activity of amylase.", "marks": 5,
+         "answer": "lines", "lines": 8, "prefix": "", "unit": "", "figure": 0, "working": "",
+         "mark_points": ["use buffer solutions", "at least five pH values, e.g. 3, 5, 7, 9, 11",
+                         "same volume and concentration of amylase and starch", "keep the temperature constant",
+                         "repeat and calculate a mean time"]},
+    ]
+    return out
+
+
+def test_biology_banks_rules_skills_and_marks():
+    cfg = load_config()
+    from common import get_bank
+    p6, p4 = get_bank(cfg, "biology-p6"), get_bank(cfg, "biology-p4")
+    assert generate.rules_file(p6, "p6_", "writer_rules.md") == "biology_p6_writer_rules.md"
+    assert generate.rules_file(p4, "p4_", "reviewer_rules.md") == "biology_p4_reviewer_rules.md"
+    for name in ("biology_p6_writer_rules.md", "biology_p4_writer_rules.md"):
+        assert "physics" not in generate.prompt(name).lower() and "chemistry" not in generate.prompt(name).lower()
+    data = {"tags": {"x": {"skills": ["drawings", "tests"]}}}
+    assert "drawings" not in generate.allowed_skills(cfg, data, p6)        # ai_skills wins over past papers
+    assert generate.allowed_skills(cfg, data, {}) == ["drawings", "tests"]
+    assert {"biology-p6", "biology-p4"} <= set(cfg["generator"]["structured"]["banks"])
+
+
+def test_biology_sections_follow_the_syllabus_and_map_back():
+    import context
+    cfg = load_config()
+    for bank_id in ("biology-p4", "biology-p6"):
+        data = context.load_bank_data(cfg, bank_id)
+        codes = {o["section"] for o in data["objectives"]}
+        assert {s["code"] for s in data["sections"]} <= codes | {s["code"] for s in data["sections"]}
+        assert set(data["section_map"]) == {s["code"] for s in data["sections"]}     # every topic has a home
+        own = {s["code"] for s in data["bank_sections"]}
+        assert all(m["section"] in own for m in data["section_map"].values())
+        target = context.choose_targets(data, {}, [], random.Random(3))
+        assert target["section"] in codes and target["objectives"]
+    assert context.bank_section(cfg, "biology-p6", "5.1", 5) == ("3.1", 3)            # syllabus Enzymes
+    assert context.bank_section(cfg, "biology-p4", "5.1", 5) == ("4", 4)
+    assert context.bank_section(cfg, "biology-p4", "19.2", 19)[0] == "18"
+    assert context.bank_section(cfg, "physics-p6", "1.1", 1) == ("1.1", 1)            # other banks unchanged
+
+
+def test_generate_biology_p6_end_to_end_and_release(tmp_path, monkeypatch):
+    cfg = load_config()
+    writer = FakeEngine([{"questions": [amylase_question()]}])
+    reviewer = FakeEngine([{"verdicts": [{"n": 1, "ok": True}]}])
+    drafts, stats = generate.generate(cfg, {"bank": "biology-p6", "count": 1, "section": "5.1"}, writer, reviewer,
+                                      store.empty(), random.Random(4))
+    assert stats[0]["kept"] == 1, stats
+    task = writer.sent[0]["contents"][1]
+    assert "Biology" in task and "8 to 18 marks" in task and "drawings" not in task.split("Skills")[1].split("\n")[0]
+    assert "Biology Paper 6" in str(writer.sent[0]["contents"][0])
+    d = drafts[0]
+    assert d["section"] == "5.1" and d["chapter"] == 5
+    monkeypatch.setattr(review_apply, "bank_paths", lambda c, b: {"images": tmp_path, "image_prefix": "x"})
+    entry = review_apply.released_entry(cfg, dict(d, id="gen-p6-1"))
+    assert (entry["section"], entry["chapter"], entry["syllabus_section"]) == ("3.1", 3, "5.1") and entry["pages"]
+    # a released question still counts for its syllabus section when choosing what to write next
+    import context
+    assert context.sec_of(entry) == "5.1"

@@ -80,6 +80,8 @@ def write_manifest(cfg):
                 "available": (SITE / b["data_dir"] / "questions.json").exists(),
                 # the staff tools can write questions for it with AI
                 "ai": b["kind"] == "mcq" or bid in ai_structured,
+                # its topics are numbered differently from the syllabus: AI questions are asked for by syllabus section
+                **({"own_sections": True} if b.get("own_sections") else {}),
             })
         subjects.append({"key": skey, "name": s["name"], "code": s["code"],
                          "syllabus": f'{s["data_root"]}/syllabus.json', "banks": banks})
