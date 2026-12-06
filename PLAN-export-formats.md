@@ -1,160 +1,157 @@
-# Plan: more download formats for a built paper
+# Plan: Word and Kahoot downloads for a built paper
 
 Status: proposal, nothing built yet. Same style as the other `PLAN-*.md` files. Before starting, check it against
 whatever has changed on `main`.
 
-## Why this is harder than it looks
+## Scope
 
-Today the site has one output: a **PDF** made in the browser with jsPDF (`site/paper.js`, `build` and `buildMixed`).
-That works because every question is stored as a **picture** (PNG) of the original past-paper page. The PDF builder
-just lays pictures on A4 pages.
+Two new downloads, next to the existing PDF:
 
-Pictures are fine for PDF but a poor starting point for editable formats. A Word file or a Moodle quiz needs real
-**text**. What we have:
+1. **Word (.docx)** for every paper type (Paper 2, 4, 6 and mixed tests).
+2. **Kahoot spreadsheet** for Paper 2 (multiple choice) only, ready to import into Kahoot with no editing.
 
-| Content | Real text available? |
+Out of scope for now: Moodle, PowerPoint, image ZIPs, Google Docs and any other format.
+
+## What the code has to work with
+
+Today the only output is a PDF, built in the browser with jsPDF (`site/paper.js`: `build` and `buildMixed`). It works
+because each question is stored as a **picture** (a PNG of the original past-paper page); the builder places pictures
+on A4 pages.
+
+- That is fine for Word: pictures can go into a `.docx` just as they go into the PDF.
+- It is not enough for Kahoot, which needs **text**. Paper 2 questions have it in `tags.json` (an AI transcription of
+  the stem and options A to D, plus the answer letter), and AI-written questions have their exact text in
+  `scripts/generator/`. Paper 4 and 6 have only a summary, which is why Kahoot is Paper 2 only.
+
+## Part 1: Word (.docx), all paper types
+
+**What the teacher gets:** the same paper as the PDF (cover page, questions in order, answer key or mark schemes,
+mixed-test section headings), but in a file they can edit: change the title, add instructions, delete or move
+questions, leave extra writing space.
+
+**What stays a picture:** the questions themselves and the mark schemes. They are images, so the teacher can move or
+delete them but not retype the wording. Everything around them (cover page, headings, answer grid, answer key
+letters for Paper 2) is real, editable Word text.
+
+**Approach**
+- Use the [docx](https://github.com/dolanmiu/docx) JavaScript library (builds `.docx` files in the browser, no
+  server needed). Load it from a CDN (a public file host) in `site/index.html`, the way jsPDF is loaded now.
+- Reuse the existing layout decisions from `paper.js` rather than redoing them: the cover page content (including the
+  mixed-test cover with its marks grid), the "Section A: ..." headings, the answer key and mark-scheme ordering. To
+  avoid duplicating that logic, first pull it into a small **paper model**: a plain description of the paper (title,
+  time, sections, questions with images, answers, mark-scheme images) that holds no drawing code. The PDF builder
+  keeps its own layout and is left alone; only Word reads the model at first.
+- Images: size each picture from the `w_mm` / `h_mm` the data already stores, so they match the PDF scale. Paper 4
+  and 6 keep "every question starts on a new page" with a page break before each one.
+- All the existing options carry over: cover page, answer key / mark schemes, source references.
+- File name follows the PDF's (`save()` already builds a slug from the title).
+
+**Known trade-offs**
+- Files get large: 40 or more PNGs can reach tens of megabytes. If a Word file goes over about 20 MB, recompress the
+  pictures to JPEG in the browser (a canvas can do this) for Word only.
+- Page breaks will not match the PDF exactly, because Word lays pages out itself.
+- Tested by opening in real Word and in Google Docs, not only by checking the file is valid.
+
+## Part 2: Kahoot spreadsheet, Paper 2 only
+
+### What Kahoot actually accepts
+
+Kahoot imports questions from an **Excel `.xlsx` file in its own template**, not from CSV, and a home-made layout "will
+likely not upload properly" (see sources below). So a bare CSV cannot be passed straight in. The plan is therefore to
+produce the **.xlsx file** and treat it as "the CSV that goes straight to Kahoot".
+
+Template rules found (these must be re-checked against the template Kahoot offers today, because the published
+numbers disagree with each other):
+
+| Field | Rule |
 |---|---|
-| Paper 2 (multiple choice) past-paper questions | Yes, roughly. `tags.json` has a Gemini transcription of the stem and options A to D, plus the answer letter. Diagrams are only described in `[square brackets]`. |
-| AI-written Paper 2 questions | Yes, exactly. `scripts/generator/` holds the stem, table and options as data before `render.py` draws the picture. |
-| Paper 4 and Paper 6 past-paper questions | **No.** `tags.json` has only a 60 to 120 word *summary*, not the question. Mark schemes are pictures too. |
+| Question | text only; limit stated as 95 characters in the template, 120 on the creation page |
+| Answers 1 to 4 | text only; about 60 characters each; at least one correct answer and at most four answers |
+| Correct answer | the number (1 to 4) of the right answer |
+| Time limit | one of Kahoot's fixed values (5, 10, 20, 30, 60, 90, 120, 240 seconds); anything else becomes 20 |
+| Question types | standard multiple choice only |
+| Images | **not supported** by the import |
+| File | under 1 MB |
 
-So the formats split into two groups, and the plan is built around that.
+### What this means for IGCSE questions
 
-## The formats, grouped
+Many Paper 2 questions will not fit as they are:
 
-### Group A: pictures in a different wrapper (works for every question, every bank)
+- **Diagram, graph and circuit questions** need the picture, which Kahoot's import cannot carry. These cannot be
+  exported as they stand.
+- **Long stems or options** (calculations, data tables, "which row shows...") will exceed the character limits.
 
-These reuse the images and the existing layout code, so they are cheap and safe.
+**Decision: skip, never cut.** Truncating a physics question makes it wrong or unanswerable, so a question that does
+not fit is left out of the file, not shortened. The download then shows a short report before saving:
 
-1. **Word (.docx)**. Each question picture is placed in a document the teacher can reorder, add notes around, or
-   type extra instructions into. The question itself is still a picture (not editable text), but the cover page,
-   headings, spacing and answer space are all editable. This is probably what most teachers mean by "Word version".
-   - Library: [docx](https://github.com/dolanmiu/docx) (a JavaScript library that builds `.docx` files in the
-     browser), loaded from a CDN (a public file host) the same way jsPDF is loaded in `site/index.html`.
-2. **PowerPoint (.pptx)**, one question per slide, for projecting in class or a lesson starter. Library:
-   [PptxGenJS](https://gitbrent.github.io/PptxGenJS/). Optional answer slide after each question.
-3. **PNG / ZIP of images**, one picture per question (and mark scheme), so questions can be dropped into Google Slides,
-   Moodle pages or a worksheet. Library: [JSZip](https://stuk.github.io/jszip/). Almost free: the images are already
-   loaded by `loadImages` in `paper.js`.
+> 31 of 40 questions exported. Left out: 4 need a diagram (Q3, 8, 19, 22); 5 are too long for Kahoot (Q6, 11, ...).
+> [Download anyway] [Cancel]
 
-### Group B: real, editable text (needs the transcriptions)
+The question numbers match the paper, so the teacher can swap those questions for others and download again.
 
-4. **Moodle XML** quiz file, for Paper 2 only. This is the most useful one for your Moodle work.
-   - *Moodle XML* is Moodle's own import format for question banks (Question bank > Import > Moodle XML format). It
-     can carry the stem, four options, which one is correct, marks, a category and an image.
-   - Each question becomes a `<question type="multichoice">`. Diagrams go in as embedded base64 images or as a
-     picture of the whole question when the text mentions a diagram.
-   - Alternative: **GIFT** (a simpler text format that Moodle also imports). It is easier to write by hand but cannot
-     embed images cleanly, so Moodle XML is recommended.
-5. **Plain text / Markdown / CSV** of a Paper 2 paper (question, A to D, answer) for pasting into other tools such as
-   Google Forms, Kahoot or Quizizz. Trivial once the text is gathered for Moodle XML.
-6. **Editable Word with real text** for Paper 2 (stem and options typed out, not pictures). Same data as 4 and 5.
+### Approach
+- Read the stem, options and answer from the question's transcription (`tag.text`, `answer`). For AI-written
+  questions use their original structured text (stem, table, options) instead of the transcription.
+- A **fit check** runs per question: parses into one stem plus options A to D, has an answer letter, is within the
+  limits, and the transcription does not contain a `[diagram ...]` or `[graph ...]` or similar note. A question
+  failing any of these is skipped and counted in the report.
+- Time limit: one box in the download dialog (default 30 seconds, a valid Kahoot value).
+- Build the `.xlsx` in the browser with [SheetJS](https://sheetjs.com/) (a library that writes Excel files), copying
+  the **exact sheet layout of Kahoot's current official template** (header rows, column order). A copy of that
+  template should be saved in the repo as a reference file and used by the test.
+- Mixed tests: only Section A is exported, and the dialog says so.
+- Text is cleaned for display: `^` superscripts from the transcription become Unicode superscripts where possible
+  (m/s² instead of m/s^2), since Kahoot has no formatting.
+- Label the dialog: "Wording was typed by AI from the exam picture; check it before using in class." The
+  transcriptions were written for searching, so a spot-check matters.
 
-### Not recommended
+### If a plain CSV is still wanted
+The same rows can be offered as a `.csv` for pasting into other tools. It costs almost nothing once the rows exist,
+but Kahoot will not take it. Left out unless you ask.
 
-- Converting Paper 4 and 6 pictures to text. That needs OCR (software that reads text from pictures) or an AI pass,
-  it would be unreliable on diagrams, graphs and tables, and past-paper wording should stay verbatim. Keep these as
-  pictures (group A).
-- **SCORM / H5P** packages. Heavy to build and Moodle XML covers the same need for multiple choice.
-- **Google Docs** direct export. Needs Google sign-in and an API key, which clashes with the static site. A `.docx`
-  opens in Google Docs anyway.
+## The download button
 
-## Design
-
-### 1. A small shared "paper model"
-
-Right now `build` and `buildMixed` compute the layout and draw straight into jsPDF. Add one function that returns a
-plain description of the paper, with no drawing in it:
-
-```js
-PaperModel.from(questions, opts) -> {
-  title, minutes, subjectName, code,
-  sections: [{ letter, name, kind, questions: [{ n, id, images, ms, answer, text, options, refs }] }],
-  totalMarks
-}
-```
-
-Every exporter reads this model. The PDF builder keeps its own layout code unchanged at first and is moved onto the
-model later, only if that is worth it. This avoids a risky rewrite of the working PDF code. Mixed tests already have
-this shape (`mixedPlan`), so most of it is moving code, not writing new code.
-
-### 2. One new file per format family
-
-- `site/export.js`: the dispatcher plus the image-based exporters (docx, pptx, zip).
-- `site/export-text.js`: Moodle XML, CSV and Markdown (text only).
-
-Both load after `paper.js` in `site/index.html`. The existing `tests/*.mjs` pattern (Node scripts that load the site
-code) can test them without a browser.
-
-### 3. The user interface
-
-Replace the single **Download PDF** button (`#download` in `index.html`, handler near line 940 of `site/app.js`) with
-a split button: **Download PDF** stays the main click, with a small arrow that opens a menu:
-
-- PDF (current)
-- Word (.docx)
-- PowerPoint (.pptx)
-- Images (.zip)
-- Moodle quiz (.xml), shown only for Paper 2 and mixed tests that have a Section A
-- Plain text / CSV, shown only for Paper 2
-
-Existing options carry over: cover page, answer key / mark schemes, show source references. Each option is switched
-off for formats where it makes no sense (e.g. no cover page in Moodle XML), with a short tooltip saying why.
-
-Paper 4 and Paper 6 papers simply never show the text formats. If a mixed test is open, the text formats export
-Section A only and say so.
-
-### 4. Text quality gate (for group B)
-
-The transcriptions were written by AI for searching, not for printing, so before they are used as exam text:
-
-- Add a **text check** at export: skip any question whose transcription does not parse into one stem plus options A to
-  D, or whose answer is missing. List them in a dialog ("3 questions have no usable text; their pictures are
-  included instead").
-- For Moodle XML, a question the check rejects is exported as an **image-only question**: the whole question picture
-  as the question text, with plain A / B / C / D answer choices. Nothing is silently dropped.
-- Tag each exported text question with `source: transcription` or `source: written`, so teachers know which were
-  AI-transcribed. Show a one-line warning that transcriptions should be spot-checked.
-- AI-written questions use their original structured data (stem, table, options), never the transcription.
+Replace the single **Download PDF** button (`#download` in `site/index.html`, handler near line 940 of
+`site/app.js`) with a split button: **Download PDF** stays the main click and a small arrow opens a menu with
+**Word (.docx)** and, for Paper 2 only, **Kahoot spreadsheet (.xlsx)**. The Kahoot option opens the short report
+dialog above. Cover-page and key options are ignored for Kahoot, with a tooltip saying so.
 
 ## Phases
 
 | Phase | What | Effort | Risk |
 |---|---|---|---|
-| 1 | Paper model + **Images (.zip)** + download menu UI | small | low |
-| 2 | **Word (.docx)** for all banks, with cover page, key and mark schemes | medium | low |
-| 3 | **Moodle XML** for Paper 2 + text check + preview of what will be skipped | medium | medium (text quality) |
-| 4 | **PowerPoint**, CSV / Markdown | small | low |
-| 5 | Optional: Paper 4 and 6 as real text, only if a clean source exists | large | high; probably never |
-
-Phase 1 first because it builds the menu and model that every later format needs, and is hard to get wrong. Phase 3 is
-the one that matters most for Moodle, so it could be brought forward if that is the priority.
+| 1 | Download menu, paper model, Word for Paper 2 | medium | low |
+| 2 | Word for Paper 4, 6 and mixed tests, large-file handling | medium | low |
+| 3 | Kahoot: fit check, report dialog, `.xlsx` from the official layout | medium | medium (text quality, limits) |
 
 ## Things to decide
 
-1. **Is the Moodle quiz the main goal?** If yes, do phase 3 right after phase 1.
-2. **Copyright.** Past papers are Cambridge material. The site is public and already serves the images, but a
-   downloadable editable file makes copying easier. Worth a deliberate decision, and possibly a "for school use only"
-   line added to the cover and footer of every exported format.
-3. **Moodle version.** Check the school's Moodle version, because the XML import options differ slightly and the file
-   should be tested by importing into your real site (or a copy) before releasing it.
-4. **Image size in Word and PowerPoint.** Files with 40 or more PNGs can be large. The PNGs could be recompressed to
-   JPEG in the browser (a canvas does this) if files get over about 20 MB.
-5. **Offline or CDN.** The libraries load from a CDN just like jsPDF. If the school network blocks it, the files would
-   need to be copied into `site/` instead.
+1. **Copyright.** Past papers are Cambridge material. Editable Word files and Kahoot quizzes make copying easier than
+   a PDF. Should exports carry a "for school use only" line (cover and footer of the Word file)?
+2. **How many Paper 2 questions can go to Kahoot?** Unknown until the fit check is run on the real data. A quick
+   script over `site/data/tags.json` before building would say what share of the bank fits. This tells us whether
+   Kahoot is worth the effort or needs a "needs a diagram" workaround.
+3. **CSV as well as `.xlsx`?** See above.
+4. **Offline or CDN.** The libraries load from a CDN like jsPDF. If the school network blocks it, they would need to
+   be copied into `site/`.
 
 ## Testing
 
-- Node tests that build each file from a fixed small sample paper and check it opens and has the right number of
-  questions (unzip the `.docx`, `.pptx` and `.zip` and count items; validate the Moodle XML against its structure).
-- A real **import into Moodle** by a person for the XML (the only dependable test).
-- Add to `.github/workflows/tests.yml` so it runs on every change like the other tests.
-- Update `README.md` ("Using the site") and the file list at the bottom.
+- Node tests (the existing `tests/*.mjs` pattern) that build a Word file and a Kahoot file from a small fixed sample
+  paper. For Word: unzip it and check the number of images and headings. For Kahoot: read the `.xlsx` back and check
+  columns, correct-answer numbers and that skipped questions are absent.
+- Manual: open the Word file in Word and Google Docs; import the Kahoot file into a real Kahoot account.
+- Add both to `.github/workflows/tests.yml`; update `README.md` ("Using the site").
 
-## Terms used, in case any are new
+## Terms
 
-- **Static site**: web pages that are just files (no server-side code). It is why everything runs in the visitor's browser.
+- **Paper model**: a plain description of the paper (what is in it and in what order), separate from how it is drawn.
 - **CDN**: a public service that hosts popular code libraries so a page can load them from a web address.
-- **Moodle XML / GIFT**: file formats Moodle can import to create quiz questions in bulk.
-- **OCR**: software that reads the text out of a picture.
-- **Transcription**: the AI-typed text version of a question picture, held in `tags.json`.
+- **`.xlsx`**: the Excel spreadsheet file format. Unlike CSV, it holds a defined layout (sheets, columns).
+- **Transcription**: the AI-typed text version of a question picture, stored in `tags.json`.
+
+## Sources for the Kahoot rules
+
+- [How to import questions from a spreadsheet to your kahoot (Kahoot help)](https://support.kahoot.com/hc/articles/115002812547)
+- [Import kahoot from spreadsheet (Kahoot blog)](https://kahoot.com/blog/2018/08/23/import-kahoot-from-spreadsheet/)
+- [Kahoot spreadsheet format (Formswrite)](https://formswrite.com/formats/kahoot-spreadsheet)
