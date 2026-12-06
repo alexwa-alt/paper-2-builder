@@ -111,7 +111,9 @@ window.PaperPDF = (() => {
   }
 
   // ------------------------------------------------------------ drawing
-  function toDataURL(url) {
+  async function toDataURL(url) {
+    // Reserved questions' images are encrypted: the staff vault decrypts them into blob: URLs first.
+    if (url.endsWith(".enc") && window.Vault) url = await window.Vault.imageURL(url);
     return fetch(url).then((r) => {
       if (!r.ok) throw new Error(`could not load ${url}`);
       return r.blob();

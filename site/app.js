@@ -1,4 +1,9 @@
-/* 0625 question bank - browsing, filtering and paper building. */
+/* IGCSE question bank - browsing, filtering and paper building.
+
+   Staff mode (after the staff password, see vault.js and staff.js) adds two things:
+   - reserved questions: AI-written questions kept encrypted for staff only, shown with the "Question pool" filter;
+   - Review mode: the list shows the AI drafts waiting for a decision instead of the question bank, with the same
+     filters, and the paper panel becomes a Decisions panel (release, reserve or reject, then send). */
 (() => {
   "use strict";
 
@@ -37,7 +42,9 @@
   const LEGACY_HASH = { p2: "physics-p2", p6: "physics-p6" };
   const SUBJECT_ORDER = ["biology", "chemistry", "physics"];
 
-  const SESSION_LABEL = { m: "Feb/Mar", s: "May/Jun", w: "Oct/Nov", ai: "AI-written" };
+  const SESSION_LABEL = { m: "Feb/Mar", s: "May/Jun", w: "Oct/Nov", ai: "AI-written",
+    gemini: "Gemini", claude: "Claude", unknown: "Unknown AI" };     // the last three: who wrote a draft
+  const SHARE_KEY = "qbank.review.share";
   const TYPE_LABEL = {
     calculation: "Calculation", graph_or_diagram: "Graph or diagram",
     practical: "Practical", conceptual: "Conceptual",
@@ -55,6 +62,12 @@
     filtered: [], limit: PAGE_SIZE,
     paper: [], expanded: new Set(), msOpen: new Set(),
     f: {}, showAnswers: false, sort: "book",
+    raw: {},                    // fetched bank files, reused when staff mode changes
+    staff: false,               // staff mode: the staff password has been entered on this device
+    review: false,              // Review mode: the list shows drafts waiting for a decision
+    normal: null,               // the bank, filters and sort to return to when Review mode ends
+    sel: null,                  // the selected draft in Review mode (keyboard shortcuts act on it)
+    reviewLoaded: 0,            // when the drafts shown were loaded (Staff.loadedAt)
   };
   const isMCQ = () => state.bank.kind === "mcq";
   const isTheory = () => state.bank.focus === "theory";
@@ -63,7 +76,7 @@
   function emptyFilters() {
     return { text: "", sections: new Set(), levels: new Set(), sessions: new Set(),
              types: new Set(), diffs: new Set(), yearFrom: 0, yearTo: 9999,
-             subpoint: "", hidePaper: false };
+             subpoint: "", hidePaper: false, pool: "students", decision: "undecided", shareK: 1, shareN: 1 };
   }
 
   // ------------------------------------------------------------ storage
@@ -92,15 +105,32 @@
   }
 
   // ------------------------------------------------------------ data
+  async function loadRaw(bank) {
+    const old = state.raw[bank.key];
+    if (old?.genStale) {          // a decisions job may have changed which questions are released
+      old.gen = await fetchJSON(`${bank.data}/generated.json?v=${Date.now()}`, null);
+      old.genStale = false;
+    }
+    if (!state.raw[bank.key]) {
+      const [qdata, tags, gen] = await Promise.all([
+        fetchJSON(`${bank.data}/questions.json`, null),
+        fetchJSON(`${bank.data}/tags.json`, {}),
+        fetchJSON(`${bank.data}/generated.json`, null),
+      ]);
+      state.raw[bank.key] = { qdata, tags, gen };
+    }
+    return state.raw[bank.key];
+  }
+
   async function loadBank(bank) {
     if (state.cache[bank.key]) return state.cache[bank.key];
-    const [qdata, tags, gen] = await Promise.all([
-      fetchJSON(`${bank.data}/questions.json`, null),
-      fetchJSON(`${bank.data}/tags.json`, {}),
-      fetchJSON(`${bank.data}/generated.json`, null),
-    ]);
-    if (!qdata) return null;
-    addGenerated(qdata, tags, gen);
+    const raw = await loadRaw(bank);
+    if (!raw.qdata) return null;
+    const qdata = structuredClone(raw.qdata), tags = { ...raw.tags };
+    // Staff mode: reserved questions are decrypted in this browser and never written to public files.
+    const reserved = state.staff ? (await Vault.privateQuestions(bank.key).catch(() => []))
+      .filter((q) => q.status === "reserved") : [];
+    addGenerated(qdata, tags, raw.gen, reserved);
     if (!qdata.questions?.length) return null;   // an AI-only bank stays "coming soon" until a question is approved
 
     const repeatsOf = new Map();
@@ -137,15 +167,16 @@
 
   // AI-written questions a teacher approved (generated.json, written by scripts/generator/review_apply.py).
   // They get a made-up reference ("AI-written") so year, session and sort filters treat them like the rest.
-  function addGenerated(qdata, tags, gen) {
+  // Reserved questions (staff mode only) are added the same way, marked reserved.
+  function addGenerated(qdata, tags, gen, reserved = []) {
     const live = (gen?.questions || []).filter((q) => q.status === "live");
     const last = qdata.questions.reduce((m, q) => Math.max(m, q.refs?.[0]?.sn || 0), 0);
-    live.forEach((g, i) => {
+    [...live, ...reserved].forEach((g, i) => {
       const year = +String(g.approved || g.created || "").slice(0, 4) || new Date().getFullYear();
       tags[g.id] = g.tag;
       const q = {
         id: g.id, chapter: g.chapter, section: g.section, levels: g.levels || [], answer: g.answer ?? null,
-        generated: true, explanation: g.explanation || "",
+        generated: true, explanation: g.explanation || "", reserved: g.status === "reserved",
         refs: [{ sn: last + i + 1, q: i + 1, paper: "AI-written", session: "ai", year, component: 0,
                  level: g.levels?.[0] || "both", answer: g.answer ?? null }],
       };
@@ -191,16 +222,23 @@
     $("#change-subject").textContent = subject.name;
     remember("qbank.subject", subject.key);
     showSplash(false);
+    if (state.review) {
+      await switchReviewBank(bankKey || reviewBanks()[0]?.key);
+      return;
+    }
     await switchBank(bankKey || recall(`qbank.bank.${subject.key}`) || state.available[0].key);
   }
 
   // ------------------------------------------------------------ bank switching
   function renderBankTabs() {
-    $("#banks").innerHTML = state.available.length < 2 ? "" : state.available.map((b) =>
-      `<button data-bank="${b.key}" aria-pressed="${b === state.bank}" title="${esc(b.long)}">${esc(b.label)}<span class="only-wide">: ${esc(b.long)}</span></button>`).join("");
+    const banks = state.review ? reviewBanks() : state.available;
+    const n = (b) => (state.review ? ` (${Staff.drafts(b.key).length.toLocaleString()})` : "");
+    $("#banks").innerHTML = banks.length < 2 && !state.review ? "" : banks.map((b) =>
+      `<button data-bank="${b.key}" aria-pressed="${b.key === state.bank?.key}" title="${esc(b.long)}">${esc(b.label)}<span class="only-wide">: ${esc(b.long)}</span>${n(b)}</button>`).join("");
   }
 
-  async function switchBank(key) {
+  async function switchBank(key, keepFilters = null) {
+    if (state.review) return switchReviewBank(key, keepFilters);
     const bank = state.available.find((b) => b.key === key) || state.available[0];
     $("#close-splash").hidden = false;
     const data = await loadBank(bank);
@@ -242,6 +280,8 @@
 
     renderBankTabs();
     buildFilters();
+    if (keepFilters) restoreFilters(keepFilters);
+    showMode();
     renderPaper();
     update();
     remember(`qbank.bank.${state.subject.key}`, bank.key);
@@ -280,7 +320,7 @@
     $("#f-diffs").innerHTML = Object.entries(DIFF_LABEL).map(([k, v]) => chip("diffs", k, v)).join("");
 
     const years = [...new Set(state.questions.flatMap((q) => q.years))].sort();
-    const opts = years.map((y) => `<option value="${y}">${y}</option>`).join("");
+    const opts = years.map((y) => `<option value="${y}">${state.review ? dayLabel(y) : y}</option>`).join("");
     $("#f-year-from").innerHTML = opts;
     $("#f-year-to").innerHTML = opts;
     state.yearMin = years[0];
@@ -328,6 +368,31 @@
     f.yearTo = Math.max(yf, yt);
     f.hidePaper = $("#f-hide-paper").checked;
     f.subpoint = $("#f-subpoint").value;
+    f.pool = document.querySelector("[name=f-pool]:checked")?.value || "students";
+    f.decision = document.querySelector("[name=f-decision]:checked")?.value || "undecided";
+    f.shareN = Math.max(1, Math.min(99, +$("#f-share-n").value || 1));
+    f.shareK = Math.max(1, Math.min(f.shareN, +$("#f-share-k").value || 1));
+  }
+
+  // Put saved filters back on the page (after Review mode, or after the drafts are reloaded).
+  function restoreFilters(f) {
+    document.querySelectorAll("[data-section]").forEach((b) => { b.checked = f.sections.has(b.dataset.section); });
+    syncChapterBoxes();
+    for (const g of ["levels", "sessions", "types", "diffs"]) {
+      document.querySelectorAll(`[data-group="${g}"]`).forEach((b) => { b.checked = f[g].has(b.value); });
+    }
+    $("#f-text").value = f.text;
+    const has = (sel, v) => [...$(sel).options].some((o) => +o.value === v);
+    if (has("#f-year-from", f.yearFrom)) $("#f-year-from").value = f.yearFrom;
+    if (has("#f-year-to", f.yearTo)) $("#f-year-to").value = f.yearTo;
+    $("#f-hide-paper").checked = f.hidePaper;
+    for (const [name, v] of [["f-pool", f.pool], ["f-decision", f.decision]]) {
+      const box = document.querySelector(`[name=${name}][value=${v}]`);
+      if (box) box.checked = true;
+    }
+    state.f.sections = f.sections;
+    fillSubpoints();
+    if ([...$("#f-subpoint").options].some((o) => o.value === f.subpoint)) $("#f-subpoint").value = f.subpoint;
   }
 
   function wireFilters() {
@@ -348,8 +413,19 @@
     }, true);
     let timer;
     $("#f-text").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(update, 200); });
+    const share = recall(SHARE_KEY);
+    if (share) { const [k, n] = share.split("/"); $("#f-share-k").value = k; $("#f-share-n").value = n; }
+    for (const id of ["#f-share-k", "#f-share-n"]) {
+      $(id).addEventListener("input", () => {
+        readFilters();
+        if (+$("#f-share-k").value > state.f.shareN) $("#f-share-k").value = state.f.shareN;
+        remember(SHARE_KEY, `${state.f.shareK}/${state.f.shareN}`);
+        update();
+      });
+    }
     $("#reset-filters").addEventListener("click", () => {
       document.querySelectorAll("#filters input[type=checkbox]").forEach((b) => { b.checked = false; b.indeterminate = false; });
+      document.querySelectorAll("[name=f-pool][value=students], [name=f-decision][value=undecided]").forEach((b) => { b.checked = true; });
       $("#f-text").value = "";
       $("#f-year-from").value = state.yearMin;
       $("#f-year-to").value = state.yearMax;
@@ -360,8 +436,24 @@
   }
 
   // ------------------------------------------------------------ matching
+  // A fixed share of the drafts for each reviewer, worked out from the bank and id (FNV-1a hash).
+  function shareOf(q, n) {
+    let h = 2166136261;
+    for (const c of `${state.bank.key}/${q.id}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+    return (h % n) + 1;
+  }
+
   function matches(q) {
     const f = state.f;
+    if (state.review) {
+      const p = Staff.pendingFor(state.bank.key, q.id);
+      if (f.decision === "undecided" && p) return false;
+      if (f.decision === "pending" && !p) return false;
+      if (f.shareN > 1 && shareOf(q, f.shareN) !== f.shareK) return false;
+    } else if (state.staff) {
+      if (f.pool === "students" && q.reserved) return false;
+      if (f.pool === "reserved" && !q.reserved) return false;
+    } else if (q.reserved) return false;
     if (f.sections.size && !f.sections.has(q.effSection)) return false;
     if (isMCQ() && f.levels.size && !q.allLevels.some((l) => f.levels.has(l))) return false;
     if (f.sessions.size && !q.sessions.some((s) => f.sessions.has(s))) return false;
@@ -369,7 +461,7 @@
     if (f.types.size && !q.kinds.some((k) => f.types.has(k))) return false;
     if (f.diffs.size && !(q.tag && f.diffs.has(String(q.tag.difficulty)))) return false;
     if (f.subpoint && !(q.tag && q.tag.subpoints.includes(f.subpoint))) return false;
-    if (f.hidePaper && state.paper.includes(q.id)) return false;
+    if (!state.review && f.hidePaper && state.paper.includes(q.id)) return false;
     if (f.text) {
       for (const word of f.text.split(/\s+/)) if (!q.search.includes(word)) return false;
     }
@@ -384,11 +476,17 @@
   }
 
   // ------------------------------------------------------------ results
-  function refText(r) { return r.session === "ai" ? "AI-written question" : `${r.paper} Q${r.q}`; }
+  function refText(r) { return r.session === "ai" ? "AI-written question" : r.session === "draft" ? r.paper : `${r.paper} Q${r.q}`; }
 
   function imgTag(p, alt) {
-    return `<img src="${esc(p.image)}" alt="${esc(alt)}" loading="lazy"
+    // Reserved questions' images are encrypted: hydrate() decrypts them once the tag is on the page.
+    const src = p.image.endsWith(".enc") ? `data-enc="${esc(p.image)}"` : `src="${esc(p.image)}" loading="lazy"`;
+    return `<img ${src} alt="${esc(alt)}"
       width="${Math.round(p.w_mm * 10)}" height="${Math.round(p.h_mm * 10)}" style="--w:${p.w_mm}">`;
+  }
+
+  function hydrate(root = document) {
+    if (window.Staff && state.staff) Staff.hydrate(root);
   }
 
   function tagChips(q) {
@@ -434,6 +532,7 @@
     const explain = q.generated && state.showAnswers && q.explanation
       ? `<p class="explain"><b>Why:</b> ${esc(q.explanation)}</p>` : "";
     if (q.generated) head.splice(1, 0, `<span class="ai-badge" title="Written by AI and checked by a teacher">AI-written</span>`);
+    if (q.reserved) head.splice(1, 0, `<span class="reserved-badge" title="Reserved for staff: students can't see this question">Staff only</span>`);
 
     const actions = [];
     if (!isMCQ() && q.pages.length > 1) {
@@ -466,12 +565,20 @@
   function render() {
     const list = state.filtered;
     const n = list.length;
-    $("#result-count").textContent = `${n.toLocaleString()} question${n === 1 ? "" : "s"}`;
+    if (state.review) {
+      const total = state.questions.length;
+      $("#result-count").textContent = `${n.toLocaleString()} draft${n === 1 ? "" : "s"}` +
+        (n !== total ? ` of ${total.toLocaleString()} waiting` : " waiting");
+    } else $("#result-count").textContent = `${n.toLocaleString()} question${n === 1 ? "" : "s"}`;
     $("#list").innerHTML = n
-      ? list.slice(0, state.limit).map(slipHTML).join("")
-      : `<div class="empty"><p>No questions match these filters.</p><p>Try clearing a filter on the left.</p></div>`;
+      ? list.slice(0, state.limit).map(state.review ? reviewSlipHTML : slipHTML).join("")
+      : state.review
+        ? `<div class="empty"><p>No drafts match these filters.</p><p>${state.questions.length ? "Try clearing a filter on the left, or choose <b>All</b> under Decision." : "No drafts are waiting in this bank."}</p></div>`
+        : `<div class="empty"><p>No questions match these filters.</p><p>Try clearing a filter on the left.</p></div>`;
     $("#more").hidden = n <= state.limit;
     $("#more").textContent = `Show more (${(n - state.limit).toLocaleString()} left)`;
+    hydrate($("#list"));
+    if (state.review) { renderDecisions(); return; }
 
     const f = state.f;
     const usesTags = f.types.size || f.diffs.size || f.subpoint;
@@ -483,11 +590,13 @@
 
   function rerenderSlip(id) {
     const el = document.querySelector(`.slip[data-id="${CSS.escape(id)}"]`);
-    if (el) el.outerHTML = slipHTML(state.byId.get(id));
+    if (el) el.outerHTML = (state.review ? reviewSlipHTML : slipHTML)(state.byId.get(id));
+    hydrate($("#list"));
   }
 
   function wireResults() {
     $("#list").addEventListener("click", (e) => {
+      if (state.review) return onReviewClick(e);
       const b = e.target.closest("button");
       if (!b) return;
       if (b.dataset.toggle) togglePaper(b.dataset.toggle);
@@ -520,6 +629,7 @@
       const b = e.target.closest("[data-bank]");
       if (b && b.dataset.bank !== state.bank.key) switchBank(b.dataset.bank);
     });
+    $("#list").addEventListener("submit", onReviewSubmit);
   }
 
   // ------------------------------------------------------------ paper
@@ -538,6 +648,7 @@
   function paperQuestions() { return state.paper.map((id) => state.byId.get(id)); }
 
   function renderPaper() {
+    if (state.review) return;
     const ids = state.paper;
     const qs = paperQuestions();
     $("#paper-count").textContent = ids.length;
@@ -603,6 +714,7 @@
         <div class="preview-pages">${q.pages.map((p, k) => imgTag(p, `Question ${i + 1}, page ${k + 1}`)).join("")}</div>
       </section>`;
     }).join("");
+    hydrate($("#preview-list"));
   }
 
   function openPreview() {
@@ -681,6 +793,385 @@
     }
   }
 
+  // ------------------------------------------------------------ staff mode
+  // Which parts of the page show: normal, staff mode, or Review mode.
+  function showMode() {
+    const r = state.review, st = state.staff;
+    document.body.classList.toggle("staff-mode", st);
+    document.body.classList.toggle("reviewing", r);
+    $("#staff-controls").hidden = !st;
+    $("#open-staff").textContent = st ? "Staff tools" : "Staff";
+    $("#review-banner").hidden = !r;
+    $("#review-toggle").setAttribute("aria-pressed", String(r));
+    $("#review-toggle").firstChild.textContent = r ? "Leave Review mode " : "Review drafts ";
+    $("#f-pool-wrap").hidden = !st || r;
+    $("#f-decision-wrap").hidden = !r;
+    $("#f-share-wrap").hidden = !r;
+    $("#f-hide-paper-wrap").hidden = r;
+    $("#show-answers-wrap").hidden = r;
+    $("#random-wrap").hidden = r;
+    $("#paper").hidden = r;
+    $("#decisions").hidden = !r;
+    $("#open-paper-label").textContent = r ? "Decisions" : "Your paper";
+    $("#f-year-legend").textContent = r ? "Date written" : "Exam year";
+    if (state.bank) $("#f-levels-wrap").hidden = !isMCQ();
+    updateReviewCount();
+  }
+
+  function updateReviewCount() {
+    if (!state.staff || !window.Staff) return;
+    const n = Staff.store ? Object.keys(Staff.store.banks || {}).reduce((a, b) => a + Staff.drafts(b).length, 0) : null;
+    $("#review-count").textContent = n === null ? "…" : n.toLocaleString();
+    if (state.review) $("#paper-count-top").textContent = Staff.pendingList().length;
+  }
+
+  // Staff mode switched on or off (password typed, remembered device, or Lock): reload so reserved questions
+  // appear or disappear.
+  async function staffChanged() {
+    const on = !!(window.Vault && Vault.unlocked);
+    if (on === state.staff) return;
+    state.staff = on;
+    state.cache = {};
+    let back = null;
+    if (!on && state.review) {          // locked during Review mode: back to the question bank
+      back = state.normal || {};
+      state.review = false;
+      state.normal = null;
+      state.sel = null;
+      if (window.Staff) Staff.editing = null;
+      state.sort = back.sort || "book";
+      $("#sort").value = state.sort;
+    }
+    for (const s of state.subjects) {
+      for (const b of s.banks) b.ready = !!(await loadBank(b));
+    }
+    if (state.subject) {
+      state.available = state.subject.banks.filter((b) => b.ready);
+      if (!back) readFilters();
+      const key = back ? back.bank : state.bank?.key;
+      if (state.available.length) await switchBank(key || state.available[0].key, back ? back.f || null : state.f);
+    }
+    showMode();
+    if (on) Staff.ready().then(updateReviewCount);
+  }
+
+  // ------------------------------------------------------------ Review mode
+  const dayLabel = (n) => {
+    const s = String(n);
+    if (s.length !== 8) return "Unknown";
+    const d = new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8));
+    const thisYear = d.getFullYear() === new Date().getFullYear();
+    return d.toLocaleDateString([], thisYear ? { day: "numeric", month: "short" } : { day: "numeric", month: "short", year: "2-digit" });
+  };
+
+  // Banks of this subject with drafts waiting (or the current one).
+  function reviewBanks() {
+    const banks = state.subject.banks.filter((b) => Staff.drafts(b.key).length || b.key === state.bank?.key);
+    return banks.length ? banks : state.subject.banks.filter((b) => b.ready).slice(0, 1);
+  }
+
+  async function enterReview(bankKey) {
+    if (!state.staff) return;
+    if (!state.review) {
+      readFilters();
+      state.normal = { bank: state.bank?.key, f: state.f, sort: state.sort, limit: state.limit };
+    }
+    state.review = true;
+    $("#list").innerHTML = `<div class="empty"><p>Loading the drafts…</p></div>`;
+    showMode();
+    if (!(await Staff.ready())) { await exitReview(false); return; }
+    let key = bankKey || state.bank?.key;
+    if (bankKey) {
+      const subject = subjectOfBank(bankKey);
+      if (subject && subject !== state.subject) {
+        state.subject = subject;
+        state.objectives = await loadSyllabus(subject);
+        state.available = subject.banks.filter((b) => b.ready);
+        $("#change-subject").textContent = subject.name;
+      }
+    }
+    if (!Staff.drafts(key).length) key = reviewBanks()[0]?.key || key;
+    await switchReviewBank(key);
+  }
+
+  async function exitReview(restore = true) {
+    state.review = false;
+    state.sel = null;
+    Staff.editing = null;
+    document.querySelectorAll(".panel.open").forEach((p) => p.classList.remove("open"));
+    const back = state.normal;
+    state.normal = null;
+    showMode();
+    if (!restore) return;
+    const key = back?.bank && state.available.some((b) => b.key === back.bank) ? back.bank : state.available[0]?.key;
+    state.sort = back?.sort || "book";
+    $("#sort").value = state.sort;
+    if (key) await switchBank(key, back?.f || null);
+  }
+
+  // Drafts shaped like questions, so the usual filters, sorting and paging work on them.
+  function draftQuestion(d, order) {
+    const day = +String(d.created || "").slice(0, 10).replace(/-/g, "") || 0;
+    const levels = d.parts ? [] : [d.level === "core" ? "core" : "extended"];
+    const text = d.parts ? [d.context, ...d.parts.map((p) => p.text), ...d.parts.flatMap((p) => p.mark_points || [])].join(" ")
+      : [d.stem, ...(d.options || []), d.explanation].join(" ");
+    const num = +(String(d.id).match(/(\d+)$/) || [0, 0])[1];
+    const refs = [{ sn: (order[d.section] ?? 9999) * 100000 + num, q: num, paper: d.id, session: "draft", year: day }];
+    return {
+      id: d.id, draft: d, chapter: d.chapter, section: d.section, effSection: d.section, levels, allLevels: levels,
+      tag: { subpoints: d.subpoints || [], difficulty: d.difficulty || 2 },
+      kinds: d.parts ? (d.skills || []) : [d.working ? "calculation" : "conceptual"],
+      years: [day], sessions: [d.engine || "unknown"], refs, allRefs: refs, pages: [], ms: [],
+      search: `${text} ${d.id} ${(d.subpoints || []).join(" ")}`.toLowerCase(),
+    };
+  }
+
+  async function switchReviewBank(key, keepFilters = null) {
+    const bank = state.subject.banks.find((b) => b.key === key) || reviewBanks()[0];
+    const raw = await loadRaw(bank);
+    state.bank = bank;
+    const sections = [...(raw.qdata?.sections || [])];
+    const chapters = [...(raw.qdata?.chapters || [])];
+    const drafts = Staff.drafts(bank.key);
+    for (const d of drafts) {               // a bank with no past papers: sections come from the drafts
+      if (d.section && !sections.some((s) => s.code === d.section)) {
+        const ch = +String(d.section).split(".")[0] || d.chapter || 0;
+        sections.push({ code: d.section, chapter: ch, title: "" });
+        if (!chapters.some((c) => c.num === ch)) chapters.push({ num: ch, title: `Topic ${ch}` });
+      }
+    }
+    chapters.sort((a, b) => a.num - b.num);
+    const order = {};
+    sections.forEach((s, i) => { order[s.code] = i; });
+    state.questions = drafts.map((d) => draftQuestion(d, order));
+    state.byId = new Map(state.questions.map((q) => [q.id, q]));
+    state.sections = sections;
+    state.chapters = chapters;
+    state.sectionTitle = {};
+    sections.forEach((s) => (state.sectionTitle[s.code] = s.title));
+    state.reviewLoaded = Staff.loadedAt;
+    if (!keepFilters) {
+      state.f = emptyFilters();
+      $("#f-text").value = "";
+      state.sel = null;
+      Staff.editing = null;
+    }
+    $("#f-types-legend").textContent = isMCQ() || isTheory() ? "Question type" : "Practical skills";
+    document.title = `Review: ${state.subject.name} ${bank.label}`;
+    $("#progress").textContent = `${bank.label}: ${bank.long}. ${drafts.length.toLocaleString()} draft${drafts.length === 1 ? "" : "s"} waiting.`;
+    renderBankTabs();
+    buildFilters();
+    if (keepFilters) restoreFilters(keepFilters);
+    else document.querySelectorAll("[name=f-decision][value=undecided]").forEach((b) => { b.checked = true; });
+    showMode();
+    update(!!keepFilters);
+    if (location.hash !== `#${bank.key}`) history.replaceState(null, "", `#${bank.key}`);
+  }
+
+  // The drafts changed (a job finished, or "Check for new drafts"): rebuild the list, keeping the filters.
+  function reviewDataChanged() {
+    readFilters();
+    switchReviewBank(state.bank.key, state.f);
+  }
+
+  function reviewSlipHTML(q) {
+    const d = q.draft;
+    const bank = state.bank.key;
+    const k = Staff.keyOf(bank, d.id);
+    const p = Staff.pendingFor(bank, d.id);
+    const sel = state.sel === d.id;
+    if (Staff.editing === k) return `<article class="slip review-slip selected" data-id="${esc(d.id)}">${Staff.editFormHTML(d)}</article>`;
+    const sec = `${q.effSection} ${state.sectionTitle[q.effSection] || ""}`;
+    return `<article class="slip review-slip${p ? " decided" : ""}${sel ? " selected" : ""}" data-id="${esc(d.id)}" tabindex="-1">
+      <div class="slip-head"><span class="slip-sec">${esc(sec)}</span><span class="draft-badge">Draft</span>
+        <span class="slip-refs">${Staff.draftMeta(d)}</span></div>
+      <div class="slip-body draft">${Staff.draftBodyHTML(d)}</div>
+      ${Staff.decisionHTML(p)}
+      <div class="slip-foot"><div class="tags">${tagChips(q)}</div>
+        <div class="slip-actions draft-actions"${p ? " hidden" : ""}>${Staff.draftButtons(d)}</div></div>
+    </article>`;
+  }
+
+  // The draft after this one in the list (or before, at the end), to select once this one is decided.
+  function nextAfter(id) {
+    const list = state.filtered;
+    const i = list.findIndex((q) => q.id === id);
+    if (i < 0) return state.sel;
+    const keepsDecided = state.f.decision !== "undecided";
+    return (list[i + 1] || (keepsDecided ? list[i] : list[i - 1]))?.id || null;
+  }
+
+  function decideDraft(id, action) {
+    const bank = state.bank.key;
+    if (action === "edit") { Staff.editing = Staff.keyOf(bank, id); state.sel = id; rerenderSlip(id); focusSel(); return; }
+    const extra = action === "reject" ? Staff.askReason("reject") : {};
+    if (extra === null) return;
+    state.sel = nextAfter(id);
+    Staff.decide(bank, id, action, extra);
+  }
+
+  function onReviewClick(e) {
+    const b = e.target.closest("button");
+    const card = e.target.closest(".review-slip");
+    if (card && !b && !e.target.closest("form")) { state.sel = card.dataset.id; markSelected(); return; }
+    if (!b) return;
+    if (b.dataset.act) decideDraft(b.dataset.key.slice(b.dataset.key.indexOf("/") + 1), b.dataset.act);
+    else if (b.dataset.undo) {
+      const k = b.dataset.undo;
+      Staff.undo(k.slice(0, k.indexOf("/")), k.slice(k.indexOf("/") + 1));
+    } else if (b.hasAttribute("data-cancel-edit")) {
+      const id = Staff.editing.slice(Staff.editing.indexOf("/") + 1);
+      Staff.editing = null;
+      rerenderSlip(id);
+    }
+  }
+
+  function onReviewSubmit(e) {
+    const form = e.target.closest("[data-form=edit]");
+    if (!form || !state.review) return;
+    e.preventDefault();
+    const k = form.dataset.key;
+    const d = Staff.findDraft(k);
+    const r = Staff.readEdit(form, d);
+    if (r.error) { alert(r.error); return; }
+    const action = e.submitter?.dataset.then || "approve";
+    Staff.editing = null;
+    state.sel = nextAfter(d.id);
+    Staff.decide(state.bank.key, d.id, action, Object.keys(r.edit).length ? { edit: r.edit } : {});
+  }
+
+  function markSelected() {
+    document.querySelectorAll(".review-slip.selected").forEach((el) => el.classList.remove("selected"));
+    const el = state.sel && document.querySelector(`.review-slip[data-id="${CSS.escape(state.sel)}"]`);
+    if (el) el.classList.add("selected");
+    return el;
+  }
+
+  function focusSel() {
+    if (!state.sel) return;
+    const i = state.filtered.findIndex((q) => q.id === state.sel);
+    if (i >= state.limit) { state.limit = i + 10; render(); }
+    const el = markSelected();
+    if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function onReviewKey(e) {
+    if (!state.review || e.ctrlKey || e.metaKey || e.altKey) return;
+    // Typing in a box is never a shortcut; on a tick-box or option, letters are but arrow keys keep their usual job.
+    if (e.target.closest("textarea, select, [contenteditable], input:not([type=checkbox]):not([type=radio])")) return;
+    if (e.target.closest("input") && e.key.startsWith("Arrow")) return;
+    if (!$("#staff")?.hidden && $("#staff")) return;
+    if (!$("#preview").hidden || !$("#splash").hidden) return;
+    const list = state.filtered;
+    if (!list.length && e.key.toLowerCase() !== "u") return;
+    const i = Math.max(0, list.findIndex((q) => q.id === state.sel));
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    const move = (j) => { state.sel = list[Math.max(0, Math.min(list.length - 1, j))].id; focusSel(); };
+    const current = () => (state.sel && state.byId.has(state.sel) ? state.sel : list[0].id);
+    if (key === "j" || key === "ArrowDown") move(state.sel ? i + 1 : 0);
+    else if (key === "k" || key === "ArrowUp") move(i - 1);
+    else if (key === "r") decideDraft(current(), "approve");
+    else if (key === "s") decideDraft(current(), "reserve");
+    else if (key === "x") decideDraft(current(), "reject");
+    else if (key === "e") decideDraft(current(), "edit");
+    else if (key === "u") {
+      const p = Staff.undoLast();
+      if (p && p.bank === state.bank.key) { state.sel = p.id; focusSel(); }
+    } else return;
+    e.preventDefault();
+  }
+
+  // ------------------------------------------------------------ Decisions panel (Review mode)
+  function renderDecisions() {
+    const all = Staff.pendingList();
+    const counts = Staff.counts();
+    const st = Staff.status;
+    const bank = state.bank.key;
+    const open = state.filtered.filter((q) => !Staff.pendingFor(bank, q.id));
+    const n = open.length;
+    const at = Staff.loadedAt ? new Date(Staff.loadedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+    const recent = all.filter((p) => Staff.DRAFT_ACTIONS.includes(p.action)).sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 8);
+    $("#dec-count").textContent = all.length;
+    $("#paper-count-top").textContent = all.length;
+    $("#dec-body").innerHTML = `
+      <p class="dec-counts">${all.length ? Object.entries(counts).map(([a, k]) =>
+        `<span class="dec-${Staff.ACTION[a]?.cls || ""}">${k.toLocaleString()} to ${(Staff.ACTION[a]?.verb || a).toLowerCase()}</span>`).join("")
+        : `<span class="muted">No decisions yet.</span>`}</p>
+      <button class="primary wide" id="dec-send"${all.length && !Staff.watching ? "" : " disabled"}>Send decisions</button>
+      ${st.text ? `<div class="dec-status ${esc(st.kind)}">${st.progress !== null ? `<progress max="100" value="${st.progress}"></progress>` : ""}<span>${esc(st.text)}</span></div>` : ""}
+      <p class="muted small">Decisions stay in this browser until you send them. Released questions appear for
+        students, and reserved ones for staff, a few minutes after sending.</p>
+      <h3>All ${n.toLocaleString()} undecided draft${n === 1 ? "" : "s"} shown</h3>
+      <div class="dec-bulk">
+        <button data-bulk="approve"${n ? "" : " disabled"}>Release all</button>
+        <button data-bulk="reserve" class="reserve-btn"${n ? "" : " disabled"}>Reserve all</button>
+        <button data-bulk="reject"${n ? "" : " disabled"}>Reject all</button>
+      </div>
+      ${recent.length ? `<h3>Recent decisions</h3><ul class="dec-recent">${recent.map((p) =>
+        `<li><span class="dec-${Staff.ACTION[p.action]?.cls || ""}">${esc(Staff.ACTION[p.action]?.verb || p.action)}</span>
+          ${esc(p.bank.replace(/-/g, " "))} ${esc(p.id)}${p.edit ? " (edited)" : ""}
+          <button class="link" data-undo-key="${esc(Staff.keyOf(p.bank, p.id))}">Undo</button></li>`).join("")}</ul>` : ""}
+      ${all.length ? `<button class="ghost wide" id="dec-clear">Undo all ${all.length.toLocaleString()} decisions</button>` : ""}
+      <p class="muted small dec-checked">Drafts last checked ${esc(at)}
+        <button class="link" id="dec-check"${Staff.reloading ? " disabled" : ""}>${Staff.reloading ? "Checking…" : "Check for new drafts"}</button></p>
+      <details class="dec-keys"><summary>Keyboard shortcuts</summary>
+        <p><kbd>R</kbd> release · <kbd>S</kbd> reserve · <kbd>X</kbd> reject · <kbd>E</kbd> edit · <kbd>U</kbd> undo ·
+          <kbd>J</kbd>/<kbd>↓</kbd> next · <kbd>K</kbd>/<kbd>↑</kbd> previous. They act on the highlighted draft.</p></details>`;
+  }
+
+  function wireDecisions() {
+    $("#dec-body").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.id === "dec-send") Staff.send();
+      else if (b.id === "dec-check") Staff.reload();
+      else if (b.id === "dec-clear") {
+        if (confirm(`Undo all ${Staff.pendingList().length} decisions you haven't sent yet?`)) Staff.clearPending();
+      } else if (b.dataset.undoKey) {
+        const k = b.dataset.undoKey;
+        Staff.undo(k.slice(0, k.indexOf("/")), k.slice(k.indexOf("/") + 1));
+      } else if (b.dataset.bulk) {
+        const bank = state.bank.key;
+        const open = state.filtered.filter((q) => !Staff.pendingFor(bank, q.id));
+        const what = { approve: "release them to students", reserve: "reserve them for staff only", reject: "reject them" }[b.dataset.bulk];
+        if (!open.length || !confirm(`Mark all ${open.length.toLocaleString()} undecided drafts shown (with your current filters) to ${what}?\n\nOnly do this if you have read them. Nothing changes until you press Send decisions, and you can undo before then.`)) return;
+        Staff.decideMany(open.map((q) => ({ bank, id: q.id })), b.dataset.bulk);
+      }
+    });
+  }
+
+  function wireStaff() {
+    $("#review-toggle").addEventListener("click", () => (state.review ? exitReview() : enterReview()));
+    $("#review-exit").addEventListener("click", () => exitReview());
+    $("#staff-lock").addEventListener("click", () => {
+      if (Staff.pendingList().length && !confirm("Lock staff mode? Your decisions not yet sent stay saved in this browser for next time.")) return;
+      Vault.logout();
+    });
+    window.addEventListener("staffchange", () => staffChanged());
+    let seen = 0;
+    window.addEventListener("staffupdate", (e) => {
+      updateReviewCount();
+      if (Staff.loadedAt !== seen && !Staff.reloading && !e.detail?.status) {
+        // The drafts were loaded again (a job finished, or a teacher checked): released and private questions
+        // may have changed too.
+        const first = seen === 0;
+        seen = Staff.loadedAt;
+        if (!first) {
+          for (const r of Object.values(state.raw)) r.genStale = true;
+          state.cache = {};
+          if (!state.review && state.bank) { readFilters(); switchBank(state.bank.key, state.f); }
+        }
+      }
+      if (!state.review) return;
+      if (e.detail?.status) { renderDecisions(); return; }
+      if (Staff.loadedAt !== state.reviewLoaded && !Staff.reloading) { reviewDataChanged(); return; }
+      update(true);
+      focusSel();
+    });
+    document.addEventListener("keydown", onReviewKey);
+    window.QBank = { startReview: (bankKey) => enterReview(bankKey) };
+  }
+
   // ------------------------------------------------------------ drawers
   function wireDrawers() {
     const scrim = $("#scrim");
@@ -695,7 +1186,7 @@
       document.querySelectorAll("[aria-expanded]").forEach((b) => b.setAttribute("aria-expanded", "false"));
     };
     $("#open-filters").addEventListener("click", (e) => open("#filters", e.currentTarget));
-    $("#open-paper").addEventListener("click", (e) => open("#paper", e.currentTarget));
+    $("#open-paper").addEventListener("click", (e) => open(state.review ? "#decisions" : "#paper", e.currentTarget));
     document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeAll));
     scrim.addEventListener("click", closeAll);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
@@ -708,6 +1199,10 @@
 
   async function start() {
     wireDrawers();
+    // A device that remembered the staff password starts in staff mode (so reserved questions load with the rest).
+    if (window.Vault?.remembered) {
+      try { state.staff = await Vault.resume(); } catch { state.staff = false; }
+    }
     const manifest = (await fetchJSON("data/manifest.json", null)) || DEFAULT_MANIFEST;
     SKILL_LABEL = { ...DEFAULT_MANIFEST.skills, ...(manifest.skills || {}) };
     THEORY_LABEL = { ...DEFAULT_MANIFEST.theory_types, ...(manifest.theory_types || {}) };
@@ -720,6 +1215,8 @@
     wireResults();
     wirePaper();
     wirePreview();
+    wireDecisions();
+    wireStaff();
     $("#subject-cards").addEventListener("click", (e) => {
       const card = e.target.closest("[data-subject]");
       if (card && !card.disabled) chooseSubject(card.dataset.subject);
@@ -733,6 +1230,9 @@
     else if (recall("qbank.subject") || recall("qb0625.bank")) await chooseSubject(recall("qbank.subject") || "physics");
     else showSplash(true);
     $("#close-splash").hidden = !state.subject;
+    showMode();
+    if (state.staff) Staff.ready().then(updateReviewCount);
+    if (window.Vault?.unlocked !== state.staff) staffChanged();     // unlocked while the page was loading
 
     window.addEventListener("hashchange", () => {
       const key = LEGACY_HASH[location.hash.slice(1)] || location.hash.slice(1);

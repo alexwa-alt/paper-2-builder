@@ -60,17 +60,17 @@ def setup(password, token, repo, ref, old_passwords=(), move_hidden=True):
     lock = vault.new_lock(password, token, repo, ref)
     save_json(store.LOCK, lock)
     key = vault.key_from_lock(lock, password)
-    if drafts is not None:
-        # A new salt means a new key even for the same password: write every draft file again.
-        for f in store.drafts_dir().glob("**/*.enc"):
-            f.unlink()
-    store.save(key, drafts if drafts is not None else store.empty())
     private = store.reencrypt_private(old_key, key) if old_key else 0
     moved = 0
     if move_hidden:
         cfg = load_config()
         banks = [f"{s}-{b}" for s, subj in cfg["subjects"].items() for b in subj["banks"]]
         moved = store.move_hidden(cfg, key, banks)
+    # Last, so its list of private banks is up to date. A new salt means a new key even for the same password:
+    # write every draft file again.
+    for f in store.drafts_dir().glob("**/*.enc"):
+        f.unlink()
+    store.save(key, drafts if drafts is not None else store.empty())
     n = sum(len(b["drafts"]) for b in (drafts or store.empty())["banks"].values())
     print(f"Staff tools set up for {repo} ({n} draft(s) kept, {private} bank(s) of private questions kept"
           f"{f', {moved} hidden question(s) made private' if moved else ''}).")

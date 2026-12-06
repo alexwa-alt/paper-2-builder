@@ -4,7 +4,8 @@
   site/data/staff/drafts/      ENCRYPTED draft bank, split into small files so that a save only rewrites the parts
                                it changes (encrypted files can't be stored by git as differences):
       meta.enc                   next id per bank, reasons teachers gave for rejecting or hiding questions, a log of
-                                 runs (cost, tokens), and the list of section files with their draft counts
+                                 runs (cost, tokens), the list of section files with their draft counts, and which
+                                 banks have private questions (save() must run after any change to private/)
       <bank>/<section>.enc       the drafts of one bank and syllabus section
   site/data/staff/drafts.enc   the older single-file draft bank: read if present and replaced by drafts/ on save
   site/data/staff/private/     ENCRYPTED questions teachers approved that students must not see:
@@ -157,7 +158,8 @@ def save(key, data):
             if d.is_dir() and not any(d.iterdir()):
                 d.rmdir()
     meta = {"version": 2, "next": {k: b["next"] for k, b in sorted(data["banks"].items())},
-            "notes": data["notes"], "runs": data["runs"], "files": files, "counts": counts}
+            "notes": data["notes"], "runs": data["runs"], "files": files, "counts": counts,
+            "private": private_banks()}         # so the website only asks for private files that exist
     write_sealed(key, ddir / "meta.enc", meta)
     if legacy_path().exists():
         legacy_path().unlink()

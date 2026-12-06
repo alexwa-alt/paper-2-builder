@@ -1,12 +1,21 @@
 /* Staff vault: opens the encrypted staff files in the browser (Web Crypto API).
-   Matches scripts/generator/vault.py: PBKDF2-HMAC-SHA256(password, salt, iterations) -> AES-256-GCM, data stored
-   as nonce (12 bytes) + ciphertext. data/staff/lock.json holds the salt, a password check and the GitHub token
-   (encrypted); data/staff/drafts.enc is the draft bank. Students never load any of this. */
+   Matches scripts/generator/vault.py and store.py: PBKDF2-HMAC-SHA256(password, salt, iterations) -> AES-256-GCM,
+   data stored as nonce (12 bytes) + ciphertext, JSON gzip-compressed before encryption.
+
+   data/staff/lock.json             the salt, a password check and the GitHub token (encrypted)
+   data/staff/drafts/meta.enc       the draft bank's list of files, notes and run log
+   data/staff/drafts/<bank>/<section>.enc   the drafts themselves (drafts.enc: the older single file)
+   data/staff/private/<bank>.enc    reserved (staff-only) and hidden questions; their images in private/img/
+
+   Students never load any of this: nothing here runs until someone types the staff password or a device that
+   remembered it reloads the page. Unlocking or locking tells the rest of the page with a "staffchange" event. */
 window.Vault = (() => {
   "use strict";
   const STORE = "qbank.staff.key";
   const CHECK_TEXT = "igcse-staff password check";
   let lock = null, key = null, token = "";
+  let privateBanks = null;           // banks with private questions, from the draft bank's meta.enc (null: unknown)
+  const images = new Map();          // encrypted image path -> promise of a blob: URL
 
   const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const toB64 = (bytes) => {
@@ -20,6 +29,11 @@ window.Vault = (() => {
     set(v) { try { localStorage.setItem(STORE, v); } catch { /* private mode: not remembered */ } },
     clear() { try { localStorage.removeItem(STORE); } catch { /* ignore */ } },
   };
+  const changed = () => {
+    try { window.dispatchEvent(new CustomEvent("staffchange", { detail: { unlocked: !!key } })); } catch { /* tests */ }
+  };
+  // Files change while the page is open: skip the browser's and GitHub Pages' caches.
+  const fresh = (url) => fetch(`${url}?v=${Date.now()}`, { cache: "no-store" });
 
   async function loadLock() {
     if (lock) return lock;
@@ -43,6 +57,25 @@ window.Vault = (() => {
     return out;
   }
 
+  async function pipe(bytes, stream) {
+    return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+  }
+  const gunzip = (bytes) => pipe(bytes, new DecompressionStream("gzip"));
+  const canGzip = () => typeof CompressionStream === "function";
+
+  async function openJSON(bytes) {
+    let plain = await decrypt(key, bytes);
+    if (plain[0] === 0x1f && plain[1] === 0x8b) plain = await gunzip(plain);   // JSON never starts like gzip
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  async function fetchJSON(url) {
+    const r = await fresh(url);
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error(`Could not load ${url} (error ${r.status}).`);
+    return openJSON(new Uint8Array(await r.arrayBuffer()));
+  }
+
   async function works(k) {
     try { return new TextDecoder().decode(await decrypt(k, fromB64(lock.check))) === CHECK_TEXT; } catch { return false; }
   }
@@ -59,19 +92,21 @@ window.Vault = (() => {
   }
 
   return {
-    get supported() { return !!(window.crypto && crypto.subtle); },
+    get supported() { return !!(window.crypto && crypto.subtle && typeof DecompressionStream === "function"); },
     get unlocked() { return !!key; },
+    get remembered() { return !!store.get(); },
     get repo() { return lock && lock.repo; },
     get ref() { return (lock && lock.ref) || "main"; },
     get token() { return token; },
 
     // Use the key remembered on this device, if it still works.
     async resume() {
+      if (key) return true;
       if (!store.get()) return false;
       await loadLock();
       try {
         const k = await crypto.subtle.importKey("raw", fromB64(store.get()), "AES-GCM", true, ["encrypt", "decrypt"]);
-        if (await works(k)) { await open(k); return true; }
+        if (await works(k)) { await open(k); changed(); return true; }
       } catch { /* fall through */ }
       store.clear();          // the password changed since this device logged in
       return false;
@@ -84,23 +119,75 @@ window.Vault = (() => {
       await open(k);
       if (remember) store.set(toB64(await crypto.subtle.exportKey("raw", k)));
       else store.clear();
+      changed();
       return true;
     },
 
-    logout() { store.clear(); key = null; token = ""; },
-
-    // The decrypted draft bank (JSON), or an empty one if none exists yet.
-    async drafts() {
-      const r = await fetch("data/staff/drafts.enc", { cache: "no-store" });
-      if (r.status === 404) return { version: 1, banks: {}, notes: [], runs: [] };
-      if (!r.ok) throw new Error("Could not load the draft bank.");
-      return JSON.parse(new TextDecoder().decode(await decrypt(key, new Uint8Array(await r.arrayBuffer()))));
+    logout() {
+      store.clear();
+      key = null;
+      token = "";
+      privateBanks = null;
+      for (const p of images.values()) p.then((u) => URL.revokeObjectURL(u)).catch(() => {});
+      images.clear();
+      changed();
     },
 
-    // Encrypt a request for a GitHub workflow (vault.py open_request): base64(JSON {v: 1, data: base64(nonce+ct)}).
+    // The decrypted draft bank: {banks: {bank: {next, drafts}}, notes, runs}.
+    async drafts() {
+      const meta = await fetchJSON("data/staff/drafts/meta.enc");
+      privateBanks = meta && Array.isArray(meta.private) ? meta.private : null;
+      if (!meta) {     // not yet moved to the split layout
+        return (await fetchJSON("data/staff/drafts.enc")) || { version: 1, banks: {}, notes: [], runs: [] };
+      }
+      const out = { version: 1, banks: {}, notes: meta.notes || [], runs: meta.runs || [] };
+      const jobs = [];
+      for (const [bank, files] of Object.entries(meta.files || {})) {
+        const b = out.banks[bank] = { next: (meta.next || {})[bank] || 1, drafts: [] };
+        for (const f of files) {
+          jobs.push(fetchJSON(`data/staff/drafts/${bank}/${encodeURIComponent(f)}.enc`).then((d) => d?.drafts || []).then((ds) => b.drafts.push(...ds)));
+        }
+      }
+      await Promise.all(jobs);
+      const num = (d) => +(String(d.id).match(/(\d+)$/) || [0, 0])[1];
+      for (const b of Object.values(out.banks)) b.drafts.sort((a, c) => num(a) - num(c));
+      return out;
+    },
+
+    // A bank's private questions (reserved for staff, or hidden from students).
+    async privateQuestions(bank) {
+      if (!key) return [];
+      if (privateBanks === null) {
+        const meta = await fetchJSON("data/staff/drafts/meta.enc").catch(() => null);
+        privateBanks = meta && Array.isArray(meta.private) ? meta.private : [];
+        if (!meta) privateBanks = null;      // older layout: just try the file
+      }
+      if (privateBanks && !privateBanks.includes(bank)) return [];
+      return ((await fetchJSON(`data/staff/private/${bank}.enc`)) || { questions: [] }).questions || [];
+    },
+
+    // An encrypted image as a blob: URL that <img> and the PDF builder can use (kept until logout).
+    imageURL(path) {
+      if (!key) return Promise.reject(new Error("Locked"));
+      if (!images.has(path)) {
+        const p = (async () => {
+          const r = await fetch(path, { cache: "no-cache" });
+          if (!r.ok) throw new Error(`Could not load ${path}`);
+          const png = await decrypt(key, new Uint8Array(await r.arrayBuffer()));
+          return URL.createObjectURL(new Blob([png], { type: "image/png" }));
+        })();
+        p.catch(() => images.delete(path));
+        images.set(path, p);
+      }
+      return images.get(path);
+    },
+
+    // Encrypt a request for a GitHub workflow (vault.py open_request, version 2): "2." + base64(nonce + ct),
+    // the JSON gzip-compressed when the browser can.
     async seal(obj) {
-      const blob = await encrypt(key, new TextEncoder().encode(JSON.stringify(obj)));
-      return btoa(JSON.stringify({ v: 1, data: toB64(blob) }));
+      let bytes = new TextEncoder().encode(JSON.stringify(obj));
+      if (canGzip()) bytes = await pipe(bytes, new CompressionStream("gzip"));
+      return "2." + toB64(await encrypt(key, bytes));
     },
 
     // For the tests (tests/vault_interop.mjs).

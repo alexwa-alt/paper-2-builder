@@ -18,11 +18,20 @@
     <p id="progress" class="muted"></p>
   </div>
   <nav class="banks" id="banks" aria-label="Question bank"></nav>
-  <button class="ghost staff-open" id="open-staff" title="For teachers: write new questions with AI (password needed)"><span class="staff-long">Generate questions</span><span class="staff-short">Staff</span></button>
+  <div class="staff-controls" id="staff-controls" hidden>
+    <span class="staff-badge" title="Staff mode is on: reserved questions and the staff tools are available on this device">Staff mode</span>
+    <button id="review-toggle" aria-pressed="false" title="Show the AI-written drafts waiting for a decision instead of the question bank">Review drafts <span class="count" id="review-count">0</span></button>
+    <button class="ghost" id="staff-lock" title="Switch staff mode off on this device">Lock</button>
+  </div>
+  <button class="ghost staff-open" id="open-staff" title="For teachers: AI questions, reviewing and reserved questions (password needed)">Staff</button>
   <button class="paper-toggle only-narrow" id="open-paper" aria-controls="paper" aria-expanded="false">
-    Your paper <span class="count" id="paper-count-top">0</span>
+    <span id="open-paper-label">Your paper</span> <span class="count" id="paper-count-top">0</span>
   </button>
 </header>
+<div class="review-banner" id="review-banner" hidden>
+  <span><b>Review mode.</b> These are AI-written drafts waiting for a decision. Students never see them.</span>
+  <button id="review-exit">Leave Review mode</button>
+</div>
 
 <div class="layout">
   <aside id="filters" class="panel filters" aria-label="Filters">
@@ -30,6 +39,31 @@
       <h2>Filters</h2>
       <button class="ghost" data-close="filters">Done</button>
     </div>
+
+    <fieldset id="f-pool-wrap" class="staff-only" hidden>
+      <legend>Question pool <span class="staff-pill">Staff</span></legend>
+      <label class="check"><input type="radio" name="f-pool" value="students" checked> Student pool only</label>
+      <label class="check"><input type="radio" name="f-pool" value="all"> Student pool + reserved</label>
+      <label class="check"><input type="radio" name="f-pool" value="reserved"> Reserved only</label>
+    </fieldset>
+
+    <fieldset id="f-decision-wrap" class="staff-only" hidden>
+      <legend>Decision</legend>
+      <label class="check"><input type="radio" name="f-decision" value="undecided" checked> Undecided</label>
+      <label class="check"><input type="radio" name="f-decision" value="pending"> Decided, not yet sent</label>
+      <label class="check"><input type="radio" name="f-decision" value="all"> All</label>
+    </fieldset>
+
+    <fieldset id="f-share-wrap" class="staff-only" hidden>
+      <legend>My share (optional)</legend>
+      <div class="row">
+        <span>Reviewer</span>
+        <input type="number" id="f-share-k" min="1" max="99" value="1" aria-label="Your reviewer number">
+        <span class="muted">of</span>
+        <input type="number" id="f-share-n" min="1" max="99" value="1" aria-label="Number of reviewers">
+      </div>
+      <p class="muted small">With several reviewers, each picks a different number and sees a different share of the drafts.</p>
+    </fieldset>
 
     <label class="field">
       <span>Search question text</span>
@@ -52,7 +86,7 @@
     </fieldset>
 
     <fieldset>
-      <legend>Exam year</legend>
+      <legend id="f-year-legend">Exam year</legend>
       <div class="row">
         <select id="f-year-from" aria-label="From year"></select>
         <span class="muted">to</span>
@@ -71,7 +105,7 @@
       <div class="chips" id="f-diffs"></div>
     </fieldset>
 
-    <label class="check">
+    <label class="check" id="f-hide-paper-wrap">
       <input type="checkbox" id="f-hide-paper"> Hide questions already in my paper
     </label>
 
@@ -82,13 +116,13 @@
     <div class="toolbar">
       <p id="result-count" class="result-count"></p>
       <div class="toolbar-actions">
-        <label class="check"><input type="checkbox" id="show-answers"> <span id="show-answers-label">Show answers</span></label>
+        <label class="check" id="show-answers-wrap"><input type="checkbox" id="show-answers"> <span id="show-answers-label">Show answers</span></label>
         <select id="sort" aria-label="Sort order">
           <option value="book">Book order</option>
           <option value="new">Newest first</option>
           <option value="old">Oldest first</option>
         </select>
-        <span class="random">
+        <span class="random" id="random-wrap">
           <input type="number" id="random-n" value="10" min="1" max="100" aria-label="How many random questions">
           <button id="add-random">Add random</button>
         </span>
@@ -124,6 +158,13 @@
     <button id="download" class="primary wide" disabled>Download PDF</button>
     <button id="clear-paper" class="ghost wide" disabled>Clear paper</button>
   </aside>
+  <aside id="decisions" class="panel paper decisions" aria-label="Your decisions" hidden>
+    <div class="panel-head">
+      <h2>Decisions <span class="count" id="dec-count">0</span></h2>
+      <button class="ghost only-narrow" data-close="decisions">Done</button>
+    </div>
+    <div id="dec-body"></div>
+  </aside>
 </div>
 <div class="scrim" id="scrim" hidden></div>
 
@@ -153,8 +194,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="paper.js"></script>
-<script src="app.js"></script>
 <script src="vault.js"></script>
 <script src="staff.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

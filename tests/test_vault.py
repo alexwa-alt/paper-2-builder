@@ -107,6 +107,7 @@ def test_browser_and_python_agree(staff, tmp_path):
     img = store.site_file(store.private_image_url("physics-p2", "gen-0007.png"))
     img.parent.mkdir(parents=True, exist_ok=True)
     img.write_bytes(vault.seal(key, b"\x89PNG fake image"))
+    store.save(key, data)                      # after the private change: meta.enc lists the banks with private files
     script = Path(__file__).with_name("vault_interop.mjs")
     out = subprocess.run(["node", str(script), str(tmp_path), PASSWORD], capture_output=True, text=True, check=True)
     result = json.loads(out.stdout)
