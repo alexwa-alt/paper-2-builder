@@ -84,3 +84,19 @@ def test_large_pages_are_shrunk(tmp_path):
     assert max(size) == 1200
     _, size = tag_claude.image_block(big, 0)
     assert size == (1300, 2200)
+
+
+def test_apply_results_accepts_a_bare_list(monkeypatch):
+    # A fallback model once sent [...] instead of {"results": [...]} and crashed the scheduled run.
+    monkeypatch.setattr(tag, "validate", lambda item, *a, **k: dict(item) if item.get("ok") else None)
+    monkeypatch.setattr(tag, "record_failure", lambda tags, qid, why, n: tags.setdefault(qid, {"failed": why}))
+    batch = [{"id": "q1"}, {"id": "q2"}]
+    for result in ([{"id": "q1", "ok": True}], {"results": [{"id": "q1", "ok": True}]}):
+        tags = {}
+        assert tag.apply_results(result, batch, {"kind": "mcq", "valid_codes": set(), "valid_sections": set(),
+                                                 "skills_allowed": [], "focus": "practical"},
+                                 tags, "m", 3) == 1
+        assert "failed" in tags["q2"] and tags["q1"]["model"] == "m"
+    tags = {}
+    assert tag.apply_results("nonsense", batch, {"kind": "mcq", "valid_codes": set(), "valid_sections": set(),
+                                                 "skills_allowed": [], "focus": "practical"}, tags, "m", 3) == 0

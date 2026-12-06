@@ -429,7 +429,12 @@ def batch_prompt(cfg, bank, batch, chapter, syllabus, sections, chapter_title=""
 
 def apply_results(result, batch, check, tags, model, max_attempts):
     """Save each question's checked tags, or count a failed attempt. Returns how many were saved."""
-    returned = {str(r.get("id")): r for r in (result or {}).get("results", []) if isinstance(r, dict)}
+    # Models usually send {"results": [...]}, but some send the bare list; anything else counts as empty.
+    if isinstance(result, dict):
+        result = result.get("results")
+    if not isinstance(result, list):
+        result = []
+    returned = {str(r.get("id")): r for r in result if isinstance(r, dict)}
     ok = 0
     for q in batch:
         clean = validate(returned.get(q["id"], {}), check["kind"], check["valid_codes"],
