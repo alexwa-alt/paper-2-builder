@@ -762,6 +762,18 @@
     }
   }
 
+  // A teacher exported a test containing reserved questions and said when it will be used and, optionally, when
+  // its reserved questions should go to students (YYYY-MM-DD). Sent at once, not queued in the Decisions panel:
+  // workflow 5 records the dates (a release date that has already come releases the question straight away) and
+  // workflow 7 releases the rest each morning. items: [{bank, id}].
+  async function schedule(items, use, release) {
+    if (!Vault.unlocked) throw new Error("Staff mode is locked, so the dates can't be sent.");
+    const decisions = items.map((i) => ({ bank: i.bank, id: i.id, action: "schedule", use, release: release || null }));
+    const sealed = await Vault.seal({ kind: "review", sent: Date.now(), groups: [], decisions });
+    if (sealed.length > MAX_REQUEST) throw new Error("This test has too many reserved questions to send at once.");
+    await dispatch("review.yml", sealed, newTicket());
+  }
+
   // Decisions as compact requests: those with no reason or edit are grouped by bank and action. A request that
   // is too long for GitHub's limit on workflow inputs is split in two, and so on.
   function toRequest(items) {
@@ -979,7 +991,7 @@
   if (document.readyState !== "loading") document.getElementById("open-staff")?.addEventListener("click", () => open());
 
   window.Staff = {
-    open, ready, reload, decide, decideMany, undo, undoLast, clearPending, send, counts, findDraft, readEdit,
+    open, ready, reload, decide, decideMany, undo, undoLast, clearPending, send, schedule, counts, findDraft, readEdit,
     draftBodyHTML, draftMeta, draftButtons, decisionHTML, editFormHTML, askReason, hydrate, keyOf,
     ACTION, DRAFT_ACTIONS,
     get drafts() { return draftsOf; },

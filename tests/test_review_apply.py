@@ -179,3 +179,119 @@ def test_receipt_lists_applied_and_skipped_decisions(setup):
         ("physics-p2/gen-0001", "decided"), ("physics-p2/gen-0002", "error")]
     store.save(KEY, data)
     assert store.load(KEY)["receipts"][-1]["ticket"] == "t2"           # kept in the encrypted meta file
+
+
+# ---- scheduling: a teacher exports a test containing a reserved question (PLAN-reserved-release-on-export)
+
+def reserve_both(cfg, data):
+    review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": i, "action": "reserve"}
+                                   for i in ("gen-0001", "gen-0002")], KEY)
+
+
+def private_q(qid):
+    return next(q for q in store.load_private(KEY, "physics-p2")["questions"] if q["id"] == qid)
+
+
+def test_schedule_records_the_dates_and_keeps_the_question_private(setup):
+    cfg, data, tmp = setup
+    reserve_both(cfg, data)
+    counts, _ = review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "schedule",
+                                                "use": "2999-01-10", "release": "2999-01-12"}], KEY)
+    assert counts["scheduled"] == 1 and counts["released"] == 0
+    q = private_q("gen-0001")
+    assert q["status"] == "reserved" and q["use_date"] == "2999-01-10" and q["release_on"] == "2999-01-12"
+    assert not (tmp / "data" / "generated.json").exists()
+
+
+def test_schedule_without_a_release_date_only_notes_the_use(setup):
+    cfg, data, _ = setup
+    reserve_both(cfg, data)
+    review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "schedule",
+                                    "use": "2999-01-10", "release": None}], KEY)
+    q = private_q("gen-0001")
+    assert q["use_date"] == "2999-01-10" and "release_on" not in q
+
+
+def test_a_later_schedule_never_delays_an_earlier_release(setup):
+    cfg, data, _ = setup
+    reserve_both(cfg, data)
+    for use, rel in (("2999-02-01", "2999-02-01"), ("2999-03-01", "2999-03-05"), ("2999-01-15", "2999-01-20")):
+        review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "schedule",
+                                        "use": use, "release": rel}], KEY)
+    q = private_q("gen-0001")
+    assert q["use_date"] == "2999-01-15" and q["release_on"] == "2999-01-20"
+    review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "schedule",
+                                    "use": "2999-06-01", "release": None}], KEY)
+    assert private_q("gen-0001")["release_on"] == "2999-01-20"
+
+
+def test_a_release_date_that_has_arrived_releases_at_once(setup):
+    cfg, data, tmp = setup
+    reserve_both(cfg, data)
+    counts, _ = review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "schedule",
+                                                "use": "2000-01-01", "release": "2000-01-01"}], KEY)
+    assert counts["released"] == 1 and counts["scheduled"] == 1
+    live = public(tmp)
+    assert [q["id"] for q in live] == ["gen-0001"] and live[0]["status"] == "live" and live[0]["released"]
+    assert (tmp / "images" / "gen" / "gen-0001.png").exists()
+    assert [q["id"] for q in store.load_private(KEY, "physics-p2")["questions"]] == ["gen-0002"]
+
+
+def test_bad_schedules_are_skipped(setup):
+    cfg, data, _ = setup
+    reserve_both(cfg, data)
+    review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0002", "action": "release"}], KEY)
+    counts, _ = review_apply.apply(cfg, data, [
+        {"bank": "physics-p2", "id": "gen-0002", "action": "schedule", "use": "2999-01-01"},      # already released
+        {"bank": "physics-p2", "id": "gen-0001", "action": "schedule", "use": "soon"},            # not a date
+        {"bank": "physics-p2", "id": "gen-0001", "action": "schedule", "use": "2999-01-01", "release": "31/12"},
+        {"bank": "physics-p2", "id": "gen-9999", "action": "schedule", "use": "2999-01-01"},      # unknown
+    ], KEY)
+    assert counts["skipped"] == 4 and counts["scheduled"] == 0
+    assert "use_date" not in private_q("gen-0001")
+
+
+def test_daily_release_takes_only_the_questions_that_are_due(setup):
+    import datetime
+    cfg, data, tmp = setup
+    reserve_both(cfg, data)
+    review_apply.apply(cfg, data, [
+        {"bank": "physics-p2", "id": "gen-0001", "action": "schedule", "use": "2999-01-10", "release": "2999-01-10"},
+        {"bank": "physics-p2", "id": "gen-0002", "action": "schedule", "use": "2999-01-10", "release": "2999-02-01"},
+    ], KEY)
+    banks = ["physics-p2"]
+    assert review_apply.due_releases(KEY, banks, datetime.date(2999, 1, 9)) == []
+    due = review_apply.due_releases(KEY, banks, datetime.date(2999, 1, 10))
+    assert [d["id"] for d in due] == ["gen-0001"]
+    counts, _ = review_apply.apply(cfg, data, due, KEY)
+    assert counts["released"] == 1
+    assert [q["id"] for q in public(tmp)] == ["gen-0001"]
+    assert [q["id"] for q in store.load_private(KEY, "physics-p2")["questions"]] == ["gen-0002"]
+    assert review_apply.due_releases(KEY, banks, datetime.date(2999, 1, 10)) == []        # runs again: nothing to do
+
+
+def test_release_due_command_releases_what_is_due_and_leaves_the_rest(setup, monkeypatch):
+    import datetime
+    cfg, data, tmp = setup
+    reserve_both(cfg, data)
+    review_apply.apply(cfg, data, [
+        {"bank": "physics-p2", "id": "gen-0001", "action": "schedule", "use": "2999-01-10", "release": "2999-01-10"},
+        {"bank": "physics-p2", "id": "gen-0002", "action": "schedule", "use": "2999-01-10", "release": "2999-02-01"},
+    ], KEY)
+    store.save(KEY, data)
+    monkeypatch.setattr(store, "load_lock", lambda: vault.new_lock("a long staff password"))
+    monkeypatch.setattr(review_apply.vault, "key_from_lock", lambda lock: KEY)
+    monkeypatch.setattr(review_apply, "school_today", lambda: datetime.date(2999, 1, 10))
+    monkeypatch.setattr(review_apply, "all_banks", lambda c: ["physics-p2"])
+    assert review_apply.main(["--release-due"]) == 0
+    assert [q["id"] for q in public(tmp)] == ["gen-0001"]
+    assert [q["id"] for q in store.load_private(KEY, "physics-p2")["questions"]] == ["gen-0002"]
+    assert review_apply.main(["--release-due"]) == 0                          # a second run changes nothing
+    assert [q["id"] for q in public(tmp)] == ["gen-0001"]
+
+
+def test_main_needs_exactly_one_of_request_or_release_due():
+    with pytest.raises(SystemExit):
+        review_apply.main([])
+    with pytest.raises(SystemExit):
+        review_apply.main(["--request", "x", "--release-due"])

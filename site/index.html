@@ -264,6 +264,32 @@ Mixed: one section from each paper you tick (for example multiple choice, then t
   </div>
 </dialog>
 
+<dialog id="use-dialog" class="kahoot-dialog use-dialog" aria-labelledby="use-title">
+  <h2 id="use-title">This test includes reserved questions</h2>
+  <p id="use-summary"></p>
+  <fieldset class="use-choice">
+    <legend>Are you going to use this test with students?</legend>
+    <label class="check"><input type="radio" name="use-students" value="yes"> <span>Yes, I'm going to set it</span></label>
+    <label class="check"><input type="radio" name="use-students" value="no"> <span>No, I'm only planning, checking or printing it for myself</span></label>
+  </fieldset>
+  <div id="use-details" hidden>
+    <label class="field"><span>When will students sit or see it?</span>
+      <input type="date" id="use-date" required></label>
+    <label class="switch"><input type="checkbox" id="use-release" role="switch" checked>
+      <span class="switch-track" aria-hidden="true"></span>
+      <span>Release these questions to students automatically</span></label>
+    <label class="field inline" id="use-release-wrap"><span>Release them on</span>
+      <input type="date" id="use-release-date"></label>
+    <p class="muted small" id="use-note"></p>
+  </div>
+  <p class="bad small" id="use-error" role="alert" hidden></p>
+  <div class="dialog-actions">
+    <button id="use-go" class="primary" disabled>Download</button>
+    <button id="use-skip" hidden>Download anyway</button>
+    <button id="use-cancel">Cancel</button>
+  </div>
+</dialog>
+
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" hidden>
   <div class="splash-inner">
     <p class="splash-kicker">Cambridge IGCSE past papers</p>

@@ -174,3 +174,20 @@ start again if someone saved first), so decisions never overwrite each other. Pr
    and checking that sent decisions were applied.
 4. Staff tools dialog: the Draft bank summary, the Approved questions sections, and slower progress checks.
 5. Generator changes and the README.
+
+## 9. Release on export (added later)
+
+Exporting (PDF, Word or Kahoot) a test that contains reserved questions asks whether it is for students and when:
+
+- **No**: nothing is recorded. **Yes**: the date of use is required, and a switch (on by default) releases the
+  questions automatically on a release date that starts as the date of use and can't be earlier than it.
+- The dates are sent at once, encrypted, as `schedule` decisions to workflow 5 (`Staff.schedule`), which stores
+  `use_date` and `release_on` on the reserved question. A release date that has already arrived releases it
+  immediately. An existing earlier date is never pushed back by a later export.
+- New workflow **7. Release scheduled questions** (`release-due.yml`, 06:00 Bangkok daily, `review_apply.py
+  --release-due`) releases every reserved question whose `release_on` has arrived, using the same code as
+  *Release to students*, and the site republishes afterwards. It saves with `sync.py`, so it can't overwrite decisions.
+- If the dates can't be sent (for example the GitHub token has expired) the dialog says so and offers *Try again* or
+  *Download anyway*; nothing is released unless the dates were saved.
+- A **Staff only** badge's tooltip shows the planned use and release dates.
+- Tests: `test_review_apply.py` (schedule, never-delay, immediate release, bad input, daily release, the command).

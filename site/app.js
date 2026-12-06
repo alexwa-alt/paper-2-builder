@@ -265,6 +265,7 @@
       const q = {
         id: g.id, chapter: g.chapter, section: g.section, levels: g.levels || [], answer: g.answer ?? null,
         generated: true, explanation: g.explanation || "", reserved: g.status === "reserved",
+        useDate: g.use_date || "", releaseOn: g.release_on || "",
         refs: [{ sn: last + i + 1, q: i + 1, paper: "AI-written", session: "ai", year, component: 0,
                  level: g.levels?.[0] || "both", answer: g.answer ?? null }],
       };
@@ -623,7 +624,7 @@
     const explain = q.generated && state.showAnswers && q.explanation
       ? `<p class="explain"><b>Why:</b> ${esc(q.explanation)}</p>` : "";
     if (q.generated) head.splice(1, 0, `<span class="ai-badge" title="Written by AI and checked by a teacher">AI-written</span>`);
-    if (q.reserved) head.splice(1, 0, `<span class="reserved-badge" title="Reserved for staff: students can't see this question">Staff only</span>`);
+    if (q.reserved) head.splice(1, 0, `<span class="reserved-badge" title="${esc("Reserved for staff: students can't see this question" + (q.releaseOn ? `. Planned for use on ${q.useDate}; it will be released to students on ${q.releaseOn}.` : q.useDate ? `. Planned for use on ${q.useDate}; it stays reserved until you release it.` : ""))}">Staff only</span>`);
 
     const actions = [];
     if (!isMCQ() && q.pages.length > 1) {
@@ -938,10 +939,118 @@
     $("#download").addEventListener("click", (e) => downloadPaper(e.currentTarget));
     $("#download-word").addEventListener("click", (e) => downloadPaper(e.currentTarget, "word"));
     wireKahoot();
+    wireUse();
     $("#leave-mixed").addEventListener("click", () => showMixed(false));
     $("#u-open-mixed").addEventListener("click", () => showMixed(true));
     $("#auto-build").addEventListener("click", autoBuild);
     wireUnitBox();
+  }
+
+  // ------------------------------------------------------------ reserved questions in an export
+  // A reserved question stays staff-only until a test using it is set. So exporting a test that contains any asks
+  // whether it's for students and when, and can release those questions on that date: the dates go to workflow 5
+  // (Staff.schedule) and workflow 7 releases them each morning. Answering "no" records nothing.
+  const reservedOf = (bank, qs) => qs.filter((q) => q.reserved).map((q) => ({ bank, id: q.id }));
+  const reservedInPaper = () => inMixed()
+    ? mixedSections().flatMap((s) => reservedOf(s.bank.key, s.questions))
+    : reservedOf(state.bank.key, paperQuestions());
+  // Only the questions that fit into the Kahoot file are exported.
+  function reservedInKahoot() {
+    const items = kahootItems(), fit = new Set(PaperKahoot.plan(items).rows.map((r) => r.id));
+    const bank = inMixed() ? mixedSections()[0].bank.key : state.bank.key;
+    return reservedOf(bank, items.map((i) => i.q).filter((q) => fit.has(q.id)));
+  }
+
+  const localDate = (d = new Date()) => d.toLocaleDateString("en-CA");     // YYYY-MM-DD in the teacher's time zone
+  let useAsk = null;                                                         // {list, resolve, failed}
+
+  // Resolves true when the export should go ahead (after saving the dates, if the teacher gave any), false if
+  // they cancelled. Resolves true at once when the test has no reserved questions.
+  function confirmReservedUse(list) {
+    if (!list.length || !state.staff || !window.Staff) return Promise.resolve(true);
+    const n = list.length, dlg = $("#use-dialog");
+    $("#use-summary").textContent = `${n === 1 ? "1 question" : n + " questions"} in this test ${n === 1 ? "is" : "are"} reserved for staff, so students haven't seen ${n === 1 ? "it" : "them"}. Once students sit the test they will have.`;
+    document.querySelectorAll('input[name="use-students"]').forEach((r) => { r.checked = false; });
+    $("#use-date").value = "";
+    $("#use-date").min = "";
+    $("#use-release").checked = true;
+    $("#use-release-date").value = "";
+    delete $("#use-release-date").dataset.byHand;
+    $("#use-error").hidden = $("#use-skip").hidden = true;
+    $("#use-go").textContent = "Download";
+    return new Promise((resolve) => {
+      useAsk = { list, resolve, failed: false };
+      updateUse();
+      dlg.showModal();
+    });
+  }
+
+  function useAnswer() { return document.querySelector('input[name="use-students"]:checked')?.value || ""; }
+
+  // Show or hide the date fields, keep the release date following the test date until it is chosen by hand, and
+  // enable Download only when the answer is complete.
+  function updateUse(e) {
+    if (!useAsk) return;
+    const yes = useAnswer() === "yes", rel = $("#use-release").checked;
+    const use = $("#use-date").value, relDate = $("#use-release-date");
+    $("#use-details").hidden = !yes;
+    $("#use-release-wrap").hidden = !rel;
+    if (e?.target.id === "use-release-date") relDate.dataset.byHand = "1";
+    else if (!relDate.dataset.byHand) relDate.value = use;          // follows the test date until chosen by hand
+    relDate.min = use;
+    let ok = !!useAnswer(), note = "";
+    if (yes) {
+      ok = !!use && (!rel || (!!relDate.value && relDate.value >= use));
+      if (rel && relDate.value && use && relDate.value < use) note = "Questions can't be released before the test is set.";
+      else if (rel && relDate.value) {
+        const n = useAsk.list.length, them = n === 1 ? "this question" : `these ${n} questions`;
+        note = (relDate.value <= localDate() ? `${them[0].toUpperCase()}${them.slice(1)} will be released within a few minutes of pressing Download.`
+          : `${them[0].toUpperCase()}${them.slice(1)} will be released at 6 am (Bangkok time) on ${new Date(relDate.value + "T12:00").toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" })}.`)
+          + " Released questions can't be made reserved again.";
+      } else if (!rel) note = "The questions stay reserved. You can release them later in Staff tools → Approved questions.";
+    }
+    $("#use-note").textContent = note;
+    $("#use-note").classList.toggle("bad", yes && rel && !!use && !!relDate.value && relDate.value < use);
+    if (e) { $("#use-error").hidden = true; }
+    $("#use-go").disabled = !ok;
+  }
+
+  function finishUse(ok) {
+    const a = useAsk;
+    if (!a) return;
+    useAsk = null;
+    const dlg = $("#use-dialog");
+    if (dlg.open) dlg.close();
+    a.resolve(ok);
+  }
+
+  async function useGo() {
+    const a = useAsk, btn = $("#use-go");
+    if (!a) return;
+    if (useAnswer() !== "yes") return finishUse(true);
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Saving…";
+    try {
+      await Staff.schedule(a.list, $("#use-date").value, $("#use-release").checked ? $("#use-release-date").value : null);
+      finishUse(true);
+    } catch (err) {
+      console.error(err);
+      $("#use-error").textContent = `The dates couldn't be saved: ${err.message}`;
+      $("#use-error").hidden = $("#use-skip").hidden = false;
+      btn.textContent = "Try again";
+      btn.disabled = false;
+    }
+  }
+
+  function wireUse() {
+    const dlg = $("#use-dialog");
+    dlg.addEventListener("input", updateUse);
+    dlg.addEventListener("change", updateUse);
+    dlg.addEventListener("close", () => finishUse(false));          // Esc
+    $("#use-go").addEventListener("click", useGo);
+    $("#use-skip").addEventListener("click", () => finishUse(true));
+    $("#use-cancel").addEventListener("click", () => finishUse(false));
   }
 
   // ------------------------------------------------------------ Kahoot
@@ -980,6 +1089,7 @@
 
   async function downloadKahoot() {
     const btn = $("#kahoot-go"), label = btn.textContent;
+    if (!(await confirmReservedUse(reservedInKahoot()))) return;
     btn.disabled = true;
     btn.textContent = "Building…";
     try {
@@ -1005,6 +1115,7 @@
   async function downloadPaper(btn, format = "pdf") {
     const word = format === "word";
     const label = btn.textContent;
+    if (!(await confirmReservedUse(reservedInPaper()))) return;
     btn.disabled = true;
     btn.textContent = word ? "Building Word file…" : "Building PDF…";
     const build = word ? PaperWord.build : null;

@@ -20,6 +20,11 @@ Private questions:
   release:           a reserved question is released to students (one way: it can never be made private again,
                      because the repository's history keeps every public file).
   remove:            a reserved or hidden question is deleted.
+  schedule:          a teacher exported a test containing a reserved question: the date they plan to use it
+                     ("use") and, optionally, the date it should be released to students ("release"), both
+                     YYYY-MM-DD. A release date that has already arrived releases the question at once. Otherwise
+                     the daily workflow 7 (release_due below) releases it once its date comes. An earlier release
+                     date, set by anyone, is never pushed back by a later one.
 
 Many teachers may send at once (PLAN-concurrency.md). sync.py then retries the whole change on top of whatever
 the others saved, so the slow part, drawing images, happens once before the first try (predraw) and each try reuses
@@ -28,6 +33,7 @@ applied and which were skipped and why, so the website can tell the teacher exac
 """
 import argparse
 import copy
+import datetime
 import json
 import os
 import sys
@@ -44,6 +50,7 @@ import render  # noqa: E402
 import store  # noqa: E402
 import vault  # noqa: E402
 
+SCHOOL_TZ = "Asia/Bangkok"      # "today" for release dates is the school's date, not UTC's
 EDITABLE = ("stem", "options", "answer", "explanation", "table")
 
 
@@ -180,7 +187,20 @@ def draw_entry(cfg, draft):
 
 DRAFT_ACTIONS = ("approve", "reserve", "reject")
 COUNT_NAMES = {"approve": "released", "reserve": "reserved", "reject": "rejected", "hide": "hidden",
-               "restore": "restored", "release": "released", "remove": "removed"}
+               "restore": "restored", "release": "released", "remove": "removed", "schedule": "scheduled"}
+
+
+def school_today():
+    from zoneinfo import ZoneInfo
+    return datetime.datetime.now(ZoneInfo(SCHOOL_TZ)).date()
+
+
+def parse_date(value, what):
+    """A YYYY-MM-DD string as a date; ValueError (so the decision is skipped) for anything else."""
+    try:
+        return datetime.date.fromisoformat(str(value))
+    except ValueError:
+        raise ValueError(f"{what} is not a date (YYYY-MM-DD)") from None
 
 
 def expand(req):
@@ -206,7 +226,8 @@ def apply(cfg, data_store, decisions, key=None, ticket=""):
     ticket: the website's reference for this job; a receipt of what happened is added to data_store under it.
     A skipped decision's "why" is "decided" when the question had already been decided (by a colleague, or by an
     earlier send) and "error" otherwise, with the message in "detail"."""
-    counts = {"released": 0, "reserved": 0, "rejected": 0, "hidden": 0, "restored": 0, "removed": 0, "skipped": 0}
+    counts = {"released": 0, "reserved": 0, "rejected": 0, "hidden": 0, "restored": 0, "removed": 0, "scheduled": 0,
+              "skipped": 0}
     applied, skipped = [], []
     generated, private = {}, {}
     changed, changed_private = set(), set()
@@ -227,6 +248,16 @@ def apply(cfg, data_store, decisions, key=None, ticket=""):
 
     def find(questions, qid):
         return next((x for x in questions if x["id"] == qid), None)
+
+    def release_private(bank_id, p, q):
+        """Move a reserved question out of the private store `p` into the bank's public questions."""
+        p["questions"].remove(q)
+        changed_private.add(bank_id)
+        store.to_public(key, q)
+        q["released"] = store.now()
+        g = gen(bank_id)
+        g["questions"] = [x for x in g["questions"] if x["id"] != q["id"]] + [q]
+        changed.add(bank_id)
 
     for d in decisions:
         bank_id, qid, action = d.get("bank", ""), d.get("id", ""), d.get("action", "")
@@ -265,21 +296,39 @@ def apply(cfg, data_store, decisions, key=None, ticket=""):
                 changed.add(bank_id)
                 changed_private.add(bank_id)
                 note(data_store, bank_id, reason, entry_text(q))
+            elif action == "schedule":
+                p = priv(bank_id)
+                q = find(p["questions"], qid)
+                if q is None or q.get("status") != "reserved":
+                    raise LookupError("not a reserved question (already released?)")
+                use = parse_date(d.get("use"), "the date of use")
+                rel = parse_date(d["release"], "the release date") if d.get("release") else None
+                if rel and rel <= school_today():
+                    release_private(bank_id, p, q)
+                    q["use_date"] = use.isoformat()
+                    counts["released"] += 1
+                else:
+                    q["use_date"] = min(use, parse_date(q["use_date"], "")).isoformat() if q.get("use_date") else use.isoformat()
+                    if rel:
+                        q["release_on"] = min(rel, parse_date(q["release_on"], "")).isoformat() if q.get("release_on") else rel.isoformat()
+                    changed_private.add(bank_id)
             elif action in ("restore", "release", "remove"):
                 p = priv(bank_id)
                 q = find(p["questions"], qid)
                 wanted = {"restore": ("hidden",), "release": ("reserved",), "remove": ("reserved", "hidden")}[action]
                 if q is None or q.get("status") not in wanted:
                     raise LookupError("not a " + " or ".join(wanted) + " question")
-                p["questions"].remove(q)
-                changed_private.add(bank_id)
-                if action == "remove":
+                if action == "release":
+                    release_private(bank_id, p, q)
+                elif action == "remove":
+                    p["questions"].remove(q)
+                    changed_private.add(bank_id)
                     store.delete_private_images(q)
                     note(data_store, bank_id, reason, entry_text(q))
-                else:
+                else:                                           # restore
+                    p["questions"].remove(q)
+                    changed_private.add(bank_id)
                     store.to_public(key, q)
-                    if action == "release":
-                        q["released"] = store.now()
                     g = gen(bank_id)
                     g["questions"] = [x for x in g["questions"] if x["id"] != qid] + [q]
                     changed.add(bank_id)
@@ -302,34 +351,56 @@ def apply(cfg, data_store, decisions, key=None, ticket=""):
     return counts, changed | changed_private
 
 
+def due_releases(key, banks, today):
+    """Release decisions for every reserved question whose release date has arrived (daily workflow 7)."""
+    out = []
+    for bank_id in banks:
+        for q in store.load_private(key, bank_id)["questions"]:
+            try:
+                due = q.get("status") == "reserved" and q.get("release_on") and \
+                    datetime.date.fromisoformat(q["release_on"]) <= today
+            except ValueError:
+                due = False
+            if due:
+                out.append({"bank": bank_id, "id": q["id"], "action": "release"})
+    return out
+
+
 def all_banks(cfg):
     return [f"{s}-{b}" for s, subj in cfg["subjects"].items() for b in subj["banks"]]
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--request", required=True, help="encrypted request from the website")
+    ap.add_argument("--request", default="", help="encrypted request from the website")
+    ap.add_argument("--release-due", action="store_true",
+                    help="instead of a request: release the reserved questions whose release date has arrived")
     ap.add_argument("--push", action="store_true", help="commit and push the changes (GitHub Actions only)")
     ap.add_argument("--ticket", default="", help="the website's reference for this job (for its receipt)")
     args = ap.parse_args(argv)
+    if bool(args.request) == args.release_due:
+        ap.error("give either --request or --release-due")
     cfg = load_config()
     key = vault.key_from_lock(store.load_lock())
-    try:
-        req = vault.open_request(key, args.request, "review")
-    except vault.BadRequest as e:
-        sys.exit(f"::error::{e}")
-
-    decisions = expand(req)
-    drawn = predraw(cfg, store.load(key), decisions)       # the slow part, once, before any save attempt
-    if drawn:
-        print(f"Drew {drawn} question(s).", flush=True)
+    if args.release_due:
+        decisions = None                                   # worked out on the newest data inside run()
+    else:
+        try:
+            req = vault.open_request(key, args.request, "review")
+        except vault.BadRequest as e:
+            sys.exit(f"::error::{e}")
+        decisions = expand(req)
+        drawn = predraw(cfg, store.load(key), decisions)   # the slow part, once, before any save attempt
+        if drawn:
+            print(f"Drew {drawn} question(s).", flush=True)
 
     def run():
         moved = store.move_hidden(cfg, key, all_banks(cfg))    # questions hidden before the private store existed
         if moved:
             print(f"Moved {moved} hidden question(s) into the private store.", flush=True)
         data_store = store.load(key)
-        result = apply(cfg, data_store, decisions, key, ticket=args.ticket[:40])
+        todo = due_releases(key, all_banks(cfg), school_today()) if args.release_due else decisions
+        result = apply(cfg, data_store, todo, key, ticket=args.ticket[:40])
         store.save(key, data_store)
         return result
     if args.push:
