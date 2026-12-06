@@ -58,7 +58,7 @@ letters for Paper 2) is real, editable Word text.
 
 Kahoot imports questions from an **Excel `.xlsx` file in its own template**, not from CSV, and a home-made layout "will
 likely not upload properly" (see sources below). So a bare CSV cannot be passed straight in. The plan is therefore to
-produce the **.xlsx file** and treat it as "the CSV that goes straight to Kahoot".
+produce the **.xlsx file** only.
 
 Template rules found (these must be re-checked against the template Kahoot offers today, because the published
 numbers disagree with each other):
@@ -105,9 +105,9 @@ The question numbers match the paper, so the teacher can swap those questions fo
 - Label the dialog: "Wording was typed by AI from the exam picture; check it before using in class." The
   transcriptions were written for searching, so a spot-check matters.
 
-### If a plain CSV is still wanted
-The same rows can be offered as a `.csv` for pasting into other tools. It costs almost nothing once the rows exist,
-but Kahoot will not take it. Left out unless you ask.
+### One format only
+The download is a single `.xlsx` file in Kahoot's official import template layout, the format Kahoot itself
+documents and every Kahoot import guide uses. There is no CSV, no Google Forms layout and no other variant.
 
 ## The download button
 
@@ -124,16 +124,54 @@ dialog above. Cover-page and key options are ignored for Kahoot, with a tooltip 
 | 2 | Word for Paper 4, 6 and mixed tests, large-file handling | medium | low |
 | 3 | Kahoot: fit check, report dialog, `.xlsx` from the official layout | medium | medium (text quality, limits) |
 
-## Things to decide
+## Decisions made
 
-1. **Copyright.** Past papers are Cambridge material. Editable Word files and Kahoot quizzes make copying easier than
-   a PDF. Should exports carry a "for school use only" line (cover and footer of the Word file)?
-2. **How many Paper 2 questions can go to Kahoot?** Unknown until the fit check is run on the real data. A quick
-   script over `site/data/tags.json` before building would say what share of the bank fits. This tells us whether
-   Kahoot is worth the effort or needs a "needs a diagram" workaround.
-3. **CSV as well as `.xlsx`?** See above.
-4. **Offline or CDN.** The libraries load from a CDN like jsPDF. If the school network blocks it, they would need to
+- No "school use only" line on exports.
+- Kahoot gets one format only: the official `.xlsx` template.
+- Character limits: use the **stricter** figures (question 95, answers 60), the ones in Kahoot's own template, so an
+  import is never rejected. The looser 120 / 75 figures would add only a few more questions (see below).
+
+## Still to decide
+
+1. **Is the Kahoot file worth building?** See the results below: only 8 to 25% of questions fit.
+2. **Offline or CDN.** The libraries load from a CDN like jsPDF. If the school network blocks it, they would need to
    be copied into `site/`.
+
+## How many Paper 2 questions fit Kahoot? (measured)
+
+A throwaway script ran the planned fit check over every Paper 2 question that has a transcription (`tags.json`). It
+splits the text into a stem and options A to D, then rejects questions that mention a diagram, graph or similar
+picture, contain a table, or exceed the limits.
+
+| Bank | Questions | Fit at 95 / 60 (chosen) | Fit at 120 / 75 |
+|---|---|---|---|
+| Physics Paper 2 | 1,484 | **126 (8%)** | 200 (13%) |
+| Biology Paper 2 | 1,462 | **368 (25%)** | 491 (34%) |
+
+Why the rest are left out (physics, at 95 / 60):
+
+| Reason | Questions |
+|---|---|
+| Needs a picture (diagram, graph, circuit...) | 599 |
+| An option is too long | 379 |
+| The stem is too long | 264 |
+| Contains a table | 107 |
+| Could not be split into stem and A to D | 7 |
+| No text yet | 2 |
+
+Biology: 508 need a picture, 397 have a stem that is too long, 163 an option that is too long, 17 a table.
+
+What this means:
+- The picture is the main obstacle in physics, and the length limits are the next. Neither can be fixed by
+  tidier code.
+- Physics topics are very uneven: of the 126, most are in Topic 1 (General physics) and only a handful in Topic 6
+  (Space physics). At 120 / 75 it is 75, 26, 31, 36, 26 and 6 for topics 1 to 6. A teacher building a Kahoot on one
+  topic may not find enough questions. The report dialog should say how many were left out, so this is visible.
+- Biology is more usable, with at least 9 questions on every topic at 120 / 75.
+- A teacher can only turn a built paper into a Kahoot if enough of it fits. Better to add a counter beside the menu
+  item, e.g. "Kahoot (14 of 40 questions fit)", and disable it below a small number such as 5.
+- The scoring excludes duplicate wording only roughly (past papers repeat questions), so treat the totals as
+  indicative, not exact.
 
 ## Testing
 
