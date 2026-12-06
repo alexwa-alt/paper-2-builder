@@ -2,7 +2,9 @@ name: 2. Tag questions with Gemini
 
 # Runs every hour. Each run tags a few batches, stops early if the free
 # quota is used up, and commits whatever it managed. Once everything is
-# tagged the runs finish in seconds; you can then disable this workflow.
+# tagged, a run writes a few draft questions instead, for the bank that needs
+# them most (gemini: auto_generate: in config.yaml; at most a few runs a day).
+# The log shows counts only, never question text.
 on:
   schedule:
     - cron: "23 * * * *"
@@ -26,14 +28,17 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Tag a few batches
+      - name: Tag a few batches (or write questions once tagging is done)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python scripts/tag.py
-      - name: Commit results
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/tag.py --push
+      - name: Commit results
+        run: |
           git add site/data
           if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Tag questions ($(date -u '+%Y-%m-%d %H:%M'))"

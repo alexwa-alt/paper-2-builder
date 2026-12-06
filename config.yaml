@@ -25,6 +25,13 @@ gemini:
   max_requests_per_run: 10  # the Action runs hourly; it stops early if the quota runs out
   seconds_between_requests: 15
   max_attempts: 3           # give up on a question after this many failed tagging attempts
+  # Once every question is tagged, each run writes draft questions instead (scripts/generator/auto.py): for the
+  # bank with the fewest AI questions, on whatever topic it needs most. Drafts still wait for a teacher's approval.
+  # Uses the generator: gemini: settings below, and the secrets GEMINI_API_KEY (and GEMINI_API_KEY2) and SITE_PASSWORD.
+  auto_generate:
+    enabled: true
+    count: 8                # questions asked for per run (Paper 4/6 banks write at most 6)
+    max_runs_per_day: 3     # these runs don't count towards the website's generator: max_runs_per_day
 
 # Tagging every remaining question in one paid go (workflow "2b. Tag all remaining questions with Claude",
 # scripts/tag_claude.py). Uses the Message Batches API, which costs half the normal price.

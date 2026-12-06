@@ -7,6 +7,9 @@ Designed to run on a schedule (see .github/workflows/tag.yml). Each run:
   3. saves results after every batch
   4. stops early (without failing) when Gemini is busy or the free quota runs out
   5. Paper 2 only: marks re-scanned copies of the same question as repeats
+  6. once every question is tagged, writes a few draft questions instead, for the
+     bank that needs them most (scripts/generator/auto.py; gemini: auto_generate:
+     in config.yaml)
 
 Every Gemini answer is checked against fixed lists before it is saved, so a
 bad response is simply retried on a later run.
@@ -16,6 +19,7 @@ Usage:
   python scripts/tag.py --max-requests 2      # a quick test
   python scripts/tag.py --bank biology-p4     # only one bank
   python scripts/tag.py --repeats-only        # just redo the repeat detection
+  python scripts/tag.py --no-generate         # don't write new questions when tagging is done
 """
 import argparse
 import datetime as dt
@@ -530,6 +534,10 @@ def main():
     ap.add_argument("--max-requests", type=int, help="override max_requests_per_run")
     ap.add_argument("--bank", help="only tag this bank, e.g. biology-p6")
     ap.add_argument("--repeats-only", action="store_true")
+    ap.add_argument("--no-generate", action="store_true",
+                    help="when everything is tagged, stop instead of writing new draft questions")
+    ap.add_argument("--push", action="store_true",
+                    help="save new draft questions straight to GitHub (GitHub Actions only)")
     args = ap.parse_args()
 
     cfg = load_config()
@@ -550,7 +558,9 @@ def main():
         return
 
     if not any(pending_in(b) for b in banks):
-        print("Every question is tagged. You can disable the tagging workflow.")
+        print("Every question is tagged.")
+        if not (args.no_generate or args.bank or args.max_requests):
+            write_drafts(cfg, args.push)
         return
 
     client = make_client()
@@ -608,6 +618,13 @@ def main():
         extra = f", {b['repeats']} marked as repeats" if "repeats" in b else ""
         print(f"{b['id']}: tagged {tagged}/{len(b['questions'])} questions "
               f"({failed} gave up after {gcfg['max_attempts']} attempts{extra}).")
+
+
+def write_drafts(cfg, push):
+    """Nothing left to tag: use this run's Gemini quota to write draft questions instead."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "generator"))
+    import auto
+    auto.run(cfg, push=push)
 
 
 def _physics_done(cfg, bank, data):
