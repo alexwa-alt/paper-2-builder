@@ -33,6 +33,9 @@ claude_tagging:
   effort: medium            # low, medium or high: how hard Claude thinks (higher costs more)
   max_usd: 40               # default spending cap; the workflow stops before sending if the estimate is higher
   prices: {input: 2.0, output: 10.0}   # US$ per million tokens at batch (half) price, for the estimate and log
+  output_tokens_per_question: 800     # for the estimate only (thinking included); the log after a run shows the real figure
+  max_image_edge: {mcq: 0, structured: 1200}   # shrink page images to this many pixels first (0 = as scanned).
+                            # Claude charges by image area: Paper 4/6 pages at 1200 px cost about 40% less and stay readable.
 
 # Writing new Paper 2 questions with AI (website: Generate questions; README "Generating questions").
 # Drafts wait in the encrypted draft bank until a teacher approves them.

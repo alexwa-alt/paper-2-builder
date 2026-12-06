@@ -17,12 +17,16 @@ Other options:
   submit --dry-run          # build the requests and show the size and estimated cost, send nothing
   submit --bank biology-p4  # only one bank
   submit --max-usd 40       # refuse to send if the estimated cost is higher than this
+  submit --limit 10         # a pilot: only 10 requests from each bank (to check quality and real cost)
+  submit --effort low       # override the effort set in config.yaml
 
 The key is read from the environment variable CLAUDE_API_KEY (the repository secret).
 """
 import argparse
 import base64
+import io
 import json
+import math
 import os
 import re
 import sys
@@ -49,6 +53,7 @@ def settings(cfg):
     c.setdefault("max_usd", 60)
     c.setdefault("prices", {"input": 2.0, "output": 10.0})   # US$ per million tokens, batch (half) price
     c.setdefault("output_tokens_per_question", 800)         # for the estimate only; includes thinking
+    c.setdefault("max_image_edge", {"mcq": 0, "structured": 1200})   # pixels; 0 = send as scanned
     return c
 
 
@@ -111,31 +116,49 @@ def parse_custom_id(cid):
 
 
 # ---------------------------------------------------------------- building requests
-def image_block(path):
-    data = base64.standard_b64encode(Path(path).read_bytes()).decode("ascii")
-    return {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": data}}
-
-
-def image_tokens(path):
-    """Roughly how many input tokens an image costs (width x height / 750)."""
+def image_block(path, max_edge=0):
+    """The image as a content block, shrunk first if its longer side is over max_edge pixels.
+    Claude charges by image area, so a full exam page at 1200 px costs about half as much as
+    at scan resolution and is still easily readable."""
     with Image.open(path) as im:
-        w, h = im.size
-    scale = min(1.0, 1568 / max(w, h))
-    return int(w * scale * h * scale / 750)
+        if max_edge and max(im.size) > max_edge:
+            im = im.copy()
+            im.thumbnail((max_edge, max_edge), Image.LANCZOS)
+            buf = io.BytesIO()
+            im.save(buf, "PNG")
+            raw, size = buf.getvalue(), im.size
+        else:
+            raw, size = Path(path).read_bytes(), im.size
+    data = base64.standard_b64encode(raw).decode("ascii")
+    return {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": data}}, size
 
 
-def build_requests(cfg, banks, cs):
-    """Every request, plus an estimate of the input tokens."""
+def image_tokens(w, h, max_edge=2576, max_tokens=4784):
+    """Input tokens for an image of w x h pixels on current Claude models: one per 28 x 28 tile,
+    after Claude shrinks anything over 2576 px or 4784 tiles."""
+    scale = min(1.0, max_edge / max(w, h))
+    while scale > 0 and math.ceil(w * scale / 28) * math.ceil(h * scale / 28) > max_tokens:
+        scale *= 0.99
+    return math.ceil(w * scale / 28) * math.ceil(h * scale / 28)
+
+
+def build_requests(cfg, banks, cs, effort=None, limit=None):
+    """Every request (or `limit` from each bank), plus an estimate of the input tokens."""
     requests, tokens = [], 0
     for b in banks:
-        for chapter, batch in batches_of(b):
+        max_edge = cs["max_image_edge"].get(b["cfg"]["kind"], 0)
+        groups = batches_of(b)
+        if limit is not None:   # a pilot: spread over the bank's topics, not just its first one
+            groups = groups[::max(1, len(groups) // limit)][:limit]
+        for chapter, batch in groups:
             parts, _ = batch_prompt(cfg, b["cfg"], batch, chapter, b["syllabus"], b["sections"],
                                     b["chapter_titles"].get(chapter, ""))
             content = []
             for p in parts:
                 if isinstance(p, Path):
-                    content.append(image_block(p))
-                    tokens += image_tokens(p)
+                    block, size = image_block(p, max_edge)
+                    content.append(block)
+                    tokens += image_tokens(*size)
                 else:
                     content.append({"type": "text", "text": p})
                     tokens += len(p) // 4
@@ -144,7 +167,7 @@ def build_requests(cfg, banks, cs):
                 "params": {
                     "model": cs["model"],
                     "max_tokens": cs["max_tokens"],
-                    "output_config": {"effort": cs["effort"]},
+                    "output_config": {"effort": effort or cs["effort"]},
                     "messages": [{"role": "user", "content": content}],
                 },
             })
@@ -177,14 +200,15 @@ def submit(args):
         return
     for b in banks:
         print(f"{b['id']}: {len(pending_in(b))} questions to tag")
-    requests, in_tokens = build_requests(cfg, banks, cs)
+    requests, in_tokens = build_requests(cfg, banks, cs, args.effort, args.limit)
     questions = sum(len(parse_custom_id(r["custom_id"])[1]) for r in requests)
     out_tokens = questions * cs["output_tokens_per_question"]
     p = cs["prices"]
     estimate = (in_tokens * p["input"] + out_tokens * p["output"]) / 1e6
     groups = split_by_size(requests)
-    print(f"\n{len(requests)} requests for {questions} questions, in {len(groups)} batch(es), "
-          f"using {cs['model']} at effort {cs['effort']}.")
+    mb = sum(len(json.dumps(r)) for r in requests) / 1e6
+    print(f"\n{len(requests)} requests for {questions} questions, in {len(groups)} batch(es) ({mb:.0f} MB), "
+          f"using {cs['model']} at effort {args.effort or cs['effort']}.")
     print(f"Estimated cost: about ${estimate:.2f} "
           f"(~{in_tokens / 1e6:.1f}M tokens in, ~{out_tokens / 1e6:.1f}M out, batch prices).")
     max_usd = args.max_usd if args.max_usd is not None else cs["max_usd"]
@@ -290,6 +314,10 @@ def apply(args):
           f"(they stay untagged for another run), {counts['errored']} questions were in requests that "
           f"failed, {counts['skipped']} were already tagged.")
     print(f"Tokens: {usage['in']:,} in, {usage['out']:,} out - about ${cost:.2f} at batch prices.")
+    answered = counts["saved"] + counts["invalid"]
+    if answered:
+        print(f"Per question: {usage['in'] // answered:,} tokens in, {usage['out'] // answered:,} out "
+              f"(set output_tokens_per_question in config.yaml to this for better estimates).")
 
 
 def main():
@@ -299,6 +327,8 @@ def main():
     s.add_argument("--bank")
     s.add_argument("--max-usd", type=float)
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--limit", type=int, help="only send this many requests from each bank (a pilot)")
+    s.add_argument("--effort", choices=["low", "medium", "high"], help="override config.yaml")
     s.add_argument("--force", action="store_true", help="send even if another batch is still running")
     w = sub.add_parser("wait")
     w.add_argument("--batch", required=True)

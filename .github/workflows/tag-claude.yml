@@ -18,6 +18,14 @@ on:
       max_usd:
         description: "Spending cap in US dollars (it stops before sending if the estimate is higher)"
         default: "40"
+      effort:
+        description: "How hard Claude thinks (blank = the setting in config.yaml; low is cheaper)"
+        type: choice
+        options: ["", low, medium, high]
+        default: ""
+      pilot:
+        description: "Pilot: only this many requests from each bank, e.g. 5 (blank = everything)"
+        required: false
       bank:
         description: "Only this bank, e.g. biology-p4 (blank = every bank with untagged questions)"
         required: false
@@ -50,8 +58,11 @@ jobs:
         env:
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
           BANK: ${{ inputs.bank }}
+          EFFORT: ${{ inputs.effort }}
+          PILOT: ${{ inputs.pilot }}
         run: |
-          python scripts/tag_claude.py submit --max-usd "${{ inputs.max_usd }}" ${BANK:+--bank "$BANK"}
+          python scripts/tag_claude.py submit --max-usd "${{ inputs.max_usd }}" ${BANK:+--bank "$BANK"} \
+            ${EFFORT:+--effort "$EFFORT"} ${PILOT:+--limit "$PILOT"}
       - name: Wait for Claude to finish
         id: wait
         if: (steps.send.outputs.batch || inputs.batch) != ''

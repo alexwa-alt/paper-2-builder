@@ -69,3 +69,18 @@ def test_split_by_size(monkeypatch):
     reqs = [{"custom_id": "x", "params": {"pad": "a" * 40}} for _ in range(5)]
     groups = tag_claude.split_by_size(reqs)
     assert sum(len(g) for g in groups) == 5 and len(groups) > 1
+
+
+def test_image_tokens_match_claude_tiles():
+    assert tag_claude.image_tokens(28 * 10, 28 * 20) == 200
+    assert tag_claude.image_tokens(1288, 2171) <= 4784          # capped, as Claude does
+
+
+def test_large_pages_are_shrunk(tmp_path):
+    from PIL import Image
+    big = tmp_path / "page.png"
+    Image.new("L", (1300, 2200), 255).save(big)
+    _, size = tag_claude.image_block(big, 1200)
+    assert max(size) == 1200
+    _, size = tag_claude.image_block(big, 0)
+    assert size == (1300, 2200)
