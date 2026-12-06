@@ -110,3 +110,22 @@ be public anyway.
   so a decision takes 1–3 minutes to show for others. Sharing out the work (6) is what prevents duplicate effort.
 - **"Claiming" drafts as you open them.** That would need every click to be saved through GitHub, which is too
   slow and would use up the shared request limit.
+
+## Rehearsal results (6 December 2026)
+
+15 real runs of workflow 5 were started within 19 seconds on a throwaway branch, using test drafts and a test
+password. Each released 3 questions, reserved 1 and rejected 2, and all 15 also released the same question, to
+force a clash.
+
+- **All 15 succeeded.** The last finished 1 minute 38 seconds after the first was started; each run took 32–86 seconds.
+- **Retries:** 0–4 per run (5 runs needed none), well under the limit of 30.
+- **Images were drawn once per run**, before the first save attempt, never again on retries.
+- **The data was exactly right:** 46 released questions with images, 15 reserved with encrypted images,
+  the 10 undecided drafts untouched, and 15 receipts. One run got the shared question; the other 14 recorded it
+  as "decided by a colleague".
+- **Publishing (the old settings, still on `main` during the rehearsal):** 13 of the 14 publishes started by
+  the runs were cancelled by the next one, and only the last finished after the saves stopped. This is problem 1
+  above, seen for real. The new `pages.yml` lets every started publish finish.
+
+The throwaway branch `rehearsal/concurrency-1796524916` has to be deleted on GitHub by hand (this session isn't
+allowed to delete branches).
