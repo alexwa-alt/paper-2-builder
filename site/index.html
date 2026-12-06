@@ -144,6 +144,40 @@
     </label>
     <button id="auto-build" class="primary wide" title="Replace your paper with a full, balanced paper chosen from the filtered questions">Auto-build a full paper</button>
     <p id="auto-summary" class="muted small auto-summary"></p>
+    <details id="unit-box" class="unit-box">
+      <summary>End-of-unit test</summary>
+      <p class="muted small">A balanced test on one unit: every section, a mix of question types and difficulties.
+        Your topic, learning-objective and tier filters are ignored here; the other filters still apply.</p>
+      <label class="field">
+        <span>Unit</span>
+        <select id="u-unit"></select>
+      </label>
+      <fieldset id="u-sections-wrap" class="u-sections">
+        <legend>Sections</legend>
+        <div id="u-sections"></div>
+      </fieldset>
+      <fieldset class="u-lengths">
+        <legend>Length</legend>
+        <div id="u-lengths"></div>
+        <label class="check u-custom"><input type="radio" name="u-len" value="custom">
+          <span>Custom:</span>
+          <input type="number" id="u-custom" min="1" max="120" aria-label="Custom length">
+          <span id="u-custom-unit">questions</span></label>
+      </fieldset>
+      <label class="field" id="u-tier-wrap" hidden>
+        <span>Tier</span>
+        <select id="u-tier">
+          <option value="">Core and Extended</option>
+          <option value="core">Core</option>
+          <option value="extended">Extended</option>
+        </select>
+      </label>
+      <label class="check" id="u-unseen-wrap" hidden><input type="checkbox" id="u-unseen" checked>
+        <span>Prefer questions students haven't seen (staff-only questions first)</span></label>
+      <p id="u-capacity" class="muted small"></p>
+      <button id="u-build" class="primary wide">Build unit test</button>
+      <button id="u-again" class="wide" hidden title="Another test on the same unit, with different questions">Make another version</button>
+    </details>
     <p id="auto-msg" class="msg" role="status"></p>
     <ol id="paper-list" class="paper-list"></ol>
     <p id="paper-empty" class="muted">Add questions from the list to build a paper.</p>
@@ -199,6 +233,7 @@
 <script src="paper.js"></script>
 <script src="vault.js"></script>
 <script src="staff.js"></script>
+<script src="unittest.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

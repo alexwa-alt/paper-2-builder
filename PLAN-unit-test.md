@@ -1,6 +1,6 @@
 # Plan: auto-build an end-of-unit test
 
-Status: plan, not started. Builds on the **Auto-build a full paper** button (`AUTO_FORMATS`, `chooseMCQ`,
+Status: phase 1 implemented (see README, "Using the site"). Phase 2 (mixed tests) not started. Builds on the **Auto-build a full paper** button (`AUTO_FORMATS`, `chooseMCQ`,
 `chooseStructured` near the end of `site/app.js`). Before starting, check this plan against whatever has changed on
 `main`.
 
@@ -10,7 +10,7 @@ A teacher picks **one unit** and a **test length**, presses **Build unit test**,
 from that unit, in the same paper list as now, so it can be reordered, edited, previewed and downloaded as a PDF with
 a cover page and answer key or mark schemes. Pressing again gives a different test; **Undo** restores the last paper.
 
-## Decisions to confirm (recommendations in bold)
+## Decisions (all recommendations agreed)
 
 1. **What is a unit?** **One syllabus topic** (e.g. Physics 4 "Electricity and magnetism"), with the option to untick
    some of its sections when a school unit covers only part of a topic (e.g. Physics 1.1–1.4). Units that span two
@@ -30,7 +30,8 @@ a cover page and answer key or mark schemes. Pressing again gives a different te
 
    Plus a "custom" box for a number of questions or marks.
 4. **Tier.** **Core / Extended / Both** choice for MCQ unit tests (using the existing tier data); Paper 4 and 6
-   banks are Extended only.
+   banks are Extended only. As built: the past-paper MCQ banks are all Extended (Paper 2 only), so the choice
+   appears only for units that have both kinds, e.g. once Core AI questions are released.
 
 ## How "balanced" is decided
 
@@ -59,8 +60,9 @@ Within the chosen unit, in this order of priority:
   (on by default) fills the test from reserved AI-written questions first, then past-paper questions. Students can
   find past-paper questions (and mark schemes) online and on the public site; reserved questions they cannot.
 - **Version B.** A **"Make another version"** button builds a second test on the same unit with the same balance but
-  no questions in common (as far as the bank allows), for a resit or a parallel class. Each version is saved as its
-  own paper (e.g. "Unit 4 test A", "Unit 4 test B").
+  no questions in common (as far as the bank allows), for a resit or a parallel class. As built: the site keeps one
+  paper per bank, so each version replaces the last (titled "…, version B"); download each before making the next,
+  and Undo goes back a version.
 - **Year range.** The existing year filter still applies, e.g. to keep the most recent series back for mocks.
 
 ## When the unit has too few questions
@@ -88,9 +90,9 @@ Choosing a unit does **not** change the main filters, so the list on the left st
 
 ## Behind the scenes
 
-- `site/app.js`: a `UNIT_LENGTHS` table (section 3 above), a `chooseUnitTest(pool, opts)` function built from the
-  existing `chooseMCQ` / `chooseStructured` with sections in place of topics and the extra objective, type and
-  difficulty scores, plus the interface code. No change to data files, scripts or workflows.
+- `site/unittest.js` (as built): the choosing, as pure functions so it runs in Node too. Structured tests finish
+  with a small knapsack calculation, so they reach the closest total the unit's questions can make.
+- `site/app.js`: the `UNIT_LENGTHS` table (section 3 above) and the interface code. No change to data files, scripts or workflows.
 - `site/index.html` / `styles.css`: the new block.
 - `site/paper.js`: no change for phase 1 (the title and time already come from the paper panel).
 - Phase 2 (mixed tests) would need: papers holding `{bank, id}` pairs, a sectioned cover page and a PDF builder that
