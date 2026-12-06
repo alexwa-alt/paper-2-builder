@@ -158,24 +158,6 @@ AI-written questions have their own &#x27;AI-written&#x27; session, so you can i
           <span id="mixed-where"></span></p>
         <button class="ghost" id="leave-mixed" title="Back to this paper's own paper. The mixed test is kept.">Back to this paper's own paper</button>
       </div>
-      <fieldset class="p-length" id="p-length">
-        <legend>Length <span class="help" data-help="How long the paper should take. It sets the time printed on the cover page, and the size of any paper you build: for Paper 2 a number of questions, for Papers 4 and 6 a number of marks (at the real exam&#x27;s pace: 40 questions in 45 minutes, 1 minute a mark for Paper 4, 1.5 for Paper 6).
-
-Exam length: the time follows the questions in your paper, so it stays right as you add and remove them.">Length</span></legend>
-        <label class="check"><input type="radio" name="p-len" value="" checked>
-          <span>Exam length <small>(time follows the questions)</small></span></label>
-        <div id="p-lengths">
-          <label class="check" data-len="30"><input type="radio" name="p-len" value="30"><span><span class="u-len-text"></span> <small></small></span></label>
-          <label class="check" data-len="45"><input type="radio" name="p-len" value="45"><span><span class="u-len-text"></span> <small></small></span></label>
-          <label class="check" data-len="60"><input type="radio" name="p-len" value="60"><span><span class="u-len-text"></span> <small></small></span></label>
-        </div>
-        <label class="check u-custom"><input type="radio" name="p-len" value="custom">
-          <span>Custom:</span>
-          <input type="number" id="p-len-custom" min="5" max="300" aria-label="Custom length in minutes">
-          <span>minutes</span></label>
-        <p id="p-len-hint" class="muted small"></p>
-      </fieldset>
-      <label class="check"><input type="checkbox" id="p-cover"> <span>Cover page <span class="help" data-help="Adds an exam-style front page with the title, boxes for name, class and date, the time allowed (the Length above) and the instructions to candidates.">Cover page</span></span></label>
     </section>
 
     <section class="step" aria-labelledby="step-add">
@@ -186,38 +168,39 @@ Exam length: the time follows the questions in your paper, so it stays right as 
         <label><input type="radio" name="p-mode" value="hand"><span>By hand</span></label>
       </div>
 
+      <fieldset class="p-kinds" id="p-kinds-wrap">
+        <legend>Paper <span class="help" data-help="Which paper to build. Paper 2, Paper 4 and Paper 6 match the real Cambridge papers exactly: 40 questions in 45 minutes, 80 marks in 1 hour 15 minutes and 40 marks in 1 hour. The time printed on the cover always follows from the marks.
+
+Balanced mix: 10 multiple-choice questions first (Section A), Paper 4 questions filling the middle (Section B) and one long Paper 6 question last (Section C), as one mixed test.
+
+Building a paper other than the one you are browsing switches the list to that paper.">Paper</span></legend>
+        <label class="check"><input type="radio" name="p-kind" value="p2" checked><span>Paper 2 <small></small></span></label>
+        <label class="check"><input type="radio" name="p-kind" value="p4"><span>Paper 4 <small></small></span></label>
+        <label class="check"><input type="radio" name="p-kind" value="p6"><span>Paper 6 <small></small></span></label>
+        <label class="check"><input type="radio" name="p-kind" value="mix"><span>Balanced mix <small></small></span></label>
+      </fieldset>
+
       <div id="mode-full" class="mode-panel">
         <p id="auto-summary" class="muted small auto-summary"></p>
-        <button id="auto-build" class="primary wide" title="Replace your paper with a full, balanced paper chosen from the filtered questions">Build full paper</button>
+        <button id="auto-build" class="primary wide" title="Replace your paper with a full, balanced paper chosen from the questions">Build full paper</button>
       </div>
 
       <div id="unit-box" class="mode-panel unit-box" hidden>
-        <p class="muted small">A balanced test on one unit: every section, a mix of question types and difficulties,
-          from this paper only or mixed from several papers. The length is the one above. Your topic,
-          learning-objective and tier filters are ignored here; the other filters still apply.
-          <span class="help" data-help="Builds a balanced test on one syllabus topic: every section you&#x27;ve taught gets a fair share, with a mix of question types and roughly a quarter easier, half standard and a quarter harder questions.
+        <p class="muted small">A balanced test on the topics you tick: every section, a mix of question types and
+          difficulties. Tick any mix of topics and subtopics, in any units. Your topic, learning-objective and tier
+          filters on the left are ignored here; the other filters still apply.
+          <span class="help" data-help="Builds a balanced test from the topics you tick: every section you&#x27;ve ticked gets a fair share (in proportion to how many questions it has), with a mix of question types and roughly a quarter easier, half standard and a quarter harder questions.
 
 It replaces your current paper; Undo brings it back. Use Make another version for a resit or a parallel class.">End-of-unit test</span></p>
-        <fieldset id="u-type-wrap" class="u-type">
-          <legend>Papers <span class="help" data-help="This paper only: every question comes from the paper you&#x27;re looking at.
-
-Mixed: one section from each paper you tick (for example multiple choice, then theory, then practical), numbered straight through in one PDF.">Papers</span></legend>
-          <label class="check"><input type="radio" name="u-type" value="single" checked> <span id="u-type-single">This paper only</span></label>
-          <label class="check"><input type="radio" name="u-type" value="mixed">
-            <span>Mixed: a section from each paper ticked below</span></label>
+        <fieldset class="u-topics-wrap">
+          <legend>Topics <span class="help" data-help="Tick a whole unit, or fold it out to tick only the subtopics you have taught. You can mix topics from any units. Numbers are how many questions each has.">Topics</span></legend>
+          <div id="u-topics" class="tree"></div>
         </fieldset>
         <label class="field">
-          <span>Unit</span>
-          <select id="u-unit"></select>
+          <span id="u-marks-label">Target marks</span>
+          <input type="number" id="u-marks" min="1" max="200" inputmode="numeric">
         </label>
-        <fieldset id="u-mixed" class="u-mixed" hidden>
-          <legend>Papers in the test</legend>
-          <div id="u-mixed-banks"></div>
-        </fieldset>
-        <fieldset id="u-sections-wrap" class="u-sections">
-          <legend>Sections <span class="help" data-help="Untick any sections of the unit you haven&#x27;t taught yet, and the test leaves them out.">Sections</span></legend>
-          <div id="u-sections"></div>
-        </fieldset>
+        <p id="u-marks-hint" class="muted small"></p>
         <label class="field" id="u-tier-wrap" hidden>
           <span>Tier</span>
           <select id="u-tier">
@@ -230,7 +213,7 @@ Mixed: one section from each paper you tick (for example multiple choice, then t
           <span>Prefer questions students haven't seen (staff-only questions first)</span> <span class="help" data-help="Uses reserved (staff-only) questions before ones students can browse on this site, so the test is less likely to contain questions they&#x27;ve already practised.">Unseen questions</span></label>
         <p id="u-capacity" class="muted small"></p>
         <button id="u-build" class="primary wide">Build unit test</button>
-        <button id="u-again" class="wide" hidden title="Another test on the same unit, with different questions">Make another version</button>
+        <button id="u-again" class="wide" hidden title="Another test on the same topics, with different questions">Make another version</button>
       </div>
 
       <div id="mode-hand" class="mode-panel" hidden>
@@ -250,6 +233,7 @@ Mixed: one section from each paper you tick (for example multiple choice, then t
     <section class="step" aria-labelledby="step-print">
       <h3 id="step-print"><span class="step-n">4</span> Print options</h3>
       <fieldset class="options">
+        <label class="check"><input type="checkbox" id="p-cover"> <span>Cover page <span class="help" data-help="Adds an exam-style front page with the title, boxes for name, class and date, the time allowed and the instructions to candidates. The time follows from the marks: the official time for a full Paper 2, 4 or 6.">Cover page</span></span></label>
         <label class="check"><input type="checkbox" id="p-key" checked> <span id="p-key-label">Answer key on the last page</span> <span class="help" data-help="Adds the answers (Paper 2) or mark schemes (Papers 4 and 6) at the end of the PDF. Untick it to print a copy for students; tick it to print a teacher&#x27;s copy.">Answer key</span></label>
         <label class="check"><input type="checkbox" id="p-refs"> <span>Print past-paper references <span class="help" data-help="Prints each question&#x27;s source in small grey text above it, for example 0625_m23_qp_22 Q1, or &#x27;AI-written&#x27;. Leave it off if you don&#x27;t want students looking up the original mark scheme.">Past-paper references</span></span></label>
       </fieldset>
