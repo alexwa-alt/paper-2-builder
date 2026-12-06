@@ -1,6 +1,6 @@
 # Plan: staff-only ("reserved") AI questions and Review mode
 
-Status: agreed, not started (waiting for other work to finish). Before starting, update the branch from the latest
+Status: implemented (see README, "Generating questions").
 `main` and check this plan against whatever has changed.
 
 ## Decisions

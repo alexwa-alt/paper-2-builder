@@ -93,17 +93,23 @@ cd site && python -m http.server 8000     # preview at http://localhost:8000
 
 ## Generating questions (teachers only)
 
-The **Generate questions** button at the top of the site opens the staff tools. They need the staff password; without it the rest of the site works exactly as before. Only Paper 2 (multiple choice) can be generated so far.
+The **Staff** button at the top of the site asks for the staff password. Without it the rest of the site works exactly as before: students never load any staff file. With it the page switches to *staff mode*: a Staff badge appears, the button becomes **Staff tools**, and the extra filters and the **Review** button described below appear. **Lock** leaves staff mode. A device can remember the password, so that staff mode returns when the page is reloaded. Only Paper 2 (multiple choice) can be generated so far.
 
-Any subject's Paper 2 can be used once its past papers have been extracted (workflow **1. Extract questions**) and at least partly tagged (workflow **2. Tag questions**, hourly). It then appears in the dialog's **Question bank** list. **Chemistry has no past-paper bank**, so its Paper 2 is *AI-only*: it started empty and holds only questions teachers approve. Students see Chemistry as "coming soon" until the first one is approved. Its learning objectives were read straight from `input/chemistry_syllabus.pdf` by `scripts/syllabus_from_pdf.py` (no AI). To fill it, generate in batches. **Whatever the bank needs most** spreads questions across the syllabus by writing for the topics with the fewest questions first. Once a few questions on a topic are approved, the AI uses them as its examples of the house style. In the Draft bank, **Approve all** marks every remaining draft in a bank as approved. Use it only after reading them. Another subject without past papers can be set up the same way: set `ai_only: true` for its bank in `config.yaml` and run `python scripts/syllabus_from_pdf.py <subject> --start-ai-bank p2`. While tagging is still running, the generator writes only about sections that already have some tagged questions, because those questions give the AI its examples of the house style.
+Any subject's Paper 2 can be used once its past papers have been extracted (workflow **1. Extract questions**) and at least partly tagged (workflow **2. Tag questions**, hourly). It then appears in the dialog's **Question bank** list. **Chemistry has no past-paper bank**, so its Paper 2 is *AI-only*: it started empty and holds only questions teachers approve. Students see Chemistry as "coming soon" until the first one is approved. Its learning objectives were read straight from `input/chemistry_syllabus.pdf` by `scripts/syllabus_from_pdf.py` (no AI). To fill it, generate in batches. **Whatever the bank needs most** spreads questions across the syllabus by writing for the topics with the fewest questions first. Once a few questions on a topic are approved, the AI uses them as its examples of the house style. In Review mode you can tick several drafts and release, reserve or reject them together. Use this only after reading them. Another subject without past papers can be set up the same way: set `ai_only: true` for its bank in `config.yaml` and run `python scripts/syllabus_from_pdf.py <subject> --start-ai-bank p2`. While tagging is still running, the generator writes only about sections that already have some tagged questions, because those questions give the AI its examples of the house style.
 
 **How it works**
 
 1. A teacher chooses a bank, a number of questions and, if they like, a topic, learning objectives, tier and difficulty. The site starts the GitHub workflow **4. Generate questions (staff)**.
 2. The AI (Gemini by default) writes the questions in batches of 8. Each draft goes through free code checks, then one AI review of the whole batch. A question that fails either is sent back for one repair, and dropped if it still fails. The code checks cover four distinct options, giveaways such as "all of the above", references to diagrams that can't be printed, and near-copies of existing questions. For calculations the code also redoes the arithmetic from the AI's working and checks it against the answer key.
-3. Questions that pass wait in the **draft bank**. The draft bank file, `site/data/staff/drafts.enc`, is encrypted with the staff password. The repository is public, so this is what keeps unreleased questions private; on GitHub the file looks like random characters.
-4. In **Staff tools → Draft bank** a teacher can approve, edit then approve, or reject each draft, giving a reason if they like, then press **Send decisions**. This starts workflow **5. Apply staff decisions**. It draws each approved question as an image in the same style as the past-paper images and adds it to the bank's public `generated.json`. Students then see it. When they tick "Show answers", they also see the explanation of why each option is right or wrong.
-5. **Staff tools → Released** lists approved questions, and any of them can be hidden from students again. Reasons given for rejecting or hiding a question are passed to the AI next time as things to avoid.
+3. Questions that pass wait in the **draft bank**, in `site/data/staff/drafts/` (one small file per bank and syllabus section, so that a save only rewrites the files it changes). The files are encrypted with the staff password. The repository is public, so this is what keeps unreleased questions private; on GitHub the files look like random characters.
+4. Teachers review drafts in **Review mode**: press **Review** at the top of the page (or **Staff tools → Draft bank → Review on the main page**). The main page then shows only drafts waiting for a decision, and all the usual filters (topic, objectives, difficulty and so on) narrow them down. Extra filters show drafts you have already decided but not yet sent, and **My share** splits the drafts between colleagues so that two people don't review the same ones. For each draft a teacher chooses:
+   - **Release**: students can see it;
+   - **Reserve**: staff only, for building tests with unseen questions;
+   - **Reject**: deleted, with a reason if they like;
+   - **Edit** first, then release or reserve.
+
+   Keyboard shortcuts: **r** release, **s** reserve, **x** reject, **e** edit, **u** undo, **j**/**k** or the arrow keys to move between drafts. Decisions collect in the **Decisions** panel at the side and are kept on that device until the teacher presses **Send decisions**. This starts workflow **5. Apply staff decisions**. It draws each question as an image in the same style as the past-paper images. Released questions go into the bank's public `generated.json`, and students then see them; when they tick "Show answers" they also see the explanation of why each option is right or wrong. Reserved questions and their images are encrypted into `site/data/staff/private/`. The page checks the published site afterwards and says which decisions were saved. If a colleague decided on the same draft first, their decision stands and the page says so.
+5. In staff mode, reserved questions are hidden until you choose **Question pool → Reserved (staff only)** or **All** in the filters. They can then be added to papers and PDFs like any other question. **Staff tools → Approved questions** lists reserved, released and hidden questions. A reserved question can be released later, but a released question can't be made reserved again (students may already have seen it); it can only be hidden. A hidden question can be restored or removed for good. Reasons given for rejecting or hiding a question are passed to the AI next time as things to avoid. Reserved questions count towards a bank's coverage and are used to stop the AI writing near-copies of them, but they are never sent to the AI as examples.
 
 On the site, students can pick **AI-written** under *Exam year* to see only these questions, or Feb/Mar, May/Jun and Oct/Nov to leave them out.
 
@@ -136,7 +142,7 @@ A batch of 8 uses roughly 12,000–15,000 tokens in total. That fits within Gemi
 
 - **New token** (when it expires): update `GEN_DISPATCH_TOKEN` and run workflow 0 again.
 - **New password:**
-  1. Add the old password as the secret `OLD_SITE_PASSWORD`, so the drafts can be re-encrypted.
+  1. Add the old password as the secret `OLD_SITE_PASSWORD`, so the drafts and reserved questions can be re-encrypted.
   2. Change `SITE_PASSWORD`.
   3. Run workflow 0 again.
   4. You can then delete `OLD_SITE_PASSWORD`.
@@ -158,7 +164,7 @@ Teachers can then choose **Claude** in the Generate form. Prices and models are 
 
 **Chemistry Papers 4 and 6.** There are no chemistry past papers for these banks, so they hold only AI-written questions that teachers approve (`ai_only: true` in `config.yaml`). The AI follows chemistry rules of its own (`scripts/generator/prompts/chemistry_p4_*` and `chemistry_p6_*`): equations, moles and Periodic Table masses for Paper 4; titrations, rates, temperature changes, chromatography and the syllabus tests for ions and gases for Paper 6. Paper 6 questions can show a burette or gas syringe reading. With no past papers to copy the spread of topics from, Paper 6 sections follow the weights in `ai_sections` (mostly practical topics such as identifying ions, rates and titrations).
 
-**Filling a whole bank.** Actions → **6. Fill a bank (staff)** → Run workflow. Choose the bank, the number of questions to aim for (drafts plus released questions), a spending cap in US dollars and the AI. It writes 48 questions per round and saves after each one. It stops when the bank reaches the target or the cap is reached. A GitHub job can run for at most 6 hours, so it stops after about 5 and starts itself again until it is finished. The site republishes about every 30 minutes, so teachers can start approving while it runs. Fill runs don't count towards the daily run limit. Every job that changes the draft bank saves on top of the newest version (`scripts/generator/sync.py`), so a fill and teachers' decisions never overwrite each other.
+**Filling a whole bank.** Actions → **6. Fill a bank (staff)** → Run workflow. Choose the bank, the number of questions to aim for (drafts plus released and reserved questions), a spending cap in US dollars and the AI. It writes 48 questions per round and saves after each one. It stops when the bank reaches the target or the cap is reached. A GitHub job can run for at most 6 hours, so it stops after about 5 and starts itself again until it is finished. The site republishes about every 30 minutes, so teachers can start approving while it runs. Fill runs don't count towards the daily run limit. Every job that changes the draft bank saves on top of the newest version (`scripts/generator/sync.py`), so a fill and teachers' decisions never overwrite each other.
 
 **Running by hand.** Actions → **4. Generate questions (staff)** → Run workflow. Leave *request* blank and choose the bank, number of questions and so on. To try the generator on your own computer without touching the draft bank, run:
 
@@ -171,7 +177,10 @@ This writes the questions and their images to `gen-test/`. It needs `GEMINI_API_
 ## Things to know
 
 - **Re-running an extraction** rebuilds that bank's images and question list but keeps its tags.
-- **Public repository, public site.** The repository, the question images, the release PDFs and the site are publicly reachable. The one exception is the encrypted draft bank of AI questions waiting for approval.
+- **Public repository, public site.** The repository, the question images, the release PDFs and the site are publicly reachable. The exceptions are the encrypted staff files: the draft bank and the reserved and hidden questions.
+- **Hidden questions stay in the history.** Hiding a released question encrypts it and removes its public image, but Git keeps every earlier version of the repository, so anyone determined could still find the old public copy. Treat a released question as seen by students. Reserved questions were never public, so they don't have this problem.
+- **Older hidden questions** (hidden before the private store existed) are moved into encrypted storage automatically by the next run of workflow 5, or straight away by running workflow 0 again.
+- **Several teachers at once.** Each **Send decisions** starts its own run of workflow 5, and generate runs (workflow 4) no longer wait in one shared queue, because GitHub keeps only one waiting run per queue and cancels the others. Runs that finish at the same time save on top of each other's work (`scripts/generator/sync.py`), retrying for a few minutes if needed.
 - **Gemini free tier.** Google may use free-tier requests to improve its models.
 - **Scheduled workflows** in public repositories are paused by GitHub after 60 days without any repository activity.
 
@@ -191,7 +200,8 @@ site/                           the website (published to GitHub Pages)
   data/biology/...              Biology objectives, p2/, p4/ and p6/ (images/biology/...)
   data/chemistry/...            Chemistry, the same way
   data/staff/lock.json          password check and encrypted token for the staff tools
-  data/staff/drafts.enc         ENCRYPTED draft bank of AI questions waiting for a teacher
+  data/staff/drafts/            ENCRYPTED draft bank of AI questions waiting for a teacher
+  data/staff/private/           ENCRYPTED reserved (staff-only) and hidden questions and their images
   .../generated.json            approved AI questions for a bank (images in <bank images>/gen/)
   staff.js, vault.js            the password-protected staff tools
 .github/workflows/
