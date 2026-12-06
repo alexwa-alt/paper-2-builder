@@ -26,14 +26,6 @@ window.PaperPDF = (() => {
     return questions.reduce((a, q) => a + q.tag.marks, 0);
   }
 
-  function suggestMinutes(questions, kind, minutesPerMark) {
-    const round5 = (m) => Math.max(5, Math.ceil(m / 5) * 5);
-    if (kind === "mcq") return round5((questions.length * 45) / 40);   // 40 questions in 45 min
-    const perMark = minutesPerMark || 1.5;                              // Paper 6: 40 marks in 60 min
-    const marks = totalMarks(questions, kind);
-    return marks ? round5(marks * perMark) : round5(questions.length * 10 * perMark);
-  }
-
   function fit(p, maxW = MAX_W, maxH = PH - MT - MB) {
     let w = p.w_mm, h = p.h_mm;
     if (w > maxW) { h *= maxW / w; w = maxW; }
@@ -203,6 +195,9 @@ window.PaperPDF = (() => {
     };
   }
 
+  // The time line on the cover, for the PDF and the Word file alike.
+  const timeAllowed = (opts) => `Time allowed: ${opts.minutes} minutes`;
+
   function drawCover(doc, opts, questions, totalPages) {
     const n = questions.length;
     const mcq = opts.kind === "mcq";
@@ -238,7 +233,7 @@ window.PaperPDF = (() => {
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(12);
-    doc.text(`Time allowed: ${opts.minutes} minutes`, ML, y);
+    doc.text(timeAllowed(opts), ML, y);
     y += 14;
 
     const block = (heading, items) => {
@@ -534,7 +529,7 @@ window.PaperPDF = (() => {
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(12);
-    doc.text(`Time allowed: ${opts.minutes} minutes`, ML, y);
+    doc.text(timeAllowed(opts), ML, y);
     y += 14;
 
     const block = (heading, items) => {
@@ -647,7 +642,7 @@ window.PaperPDF = (() => {
     save(doc, opts);
   }
 
-  return { build, buildMixed, estimatePages, estimateMixedPages, suggestMinutes, totalMarks,
+  return { build, buildMixed, estimatePages, estimateMixedPages, timeAllowed, totalMarks,
            // also used by the Word export (site/word.js)
            pagesOf, fit, refOf, loadImages, coverBlocks, sectionMarks, letters,
            limits: { PW, PH, ML, MR, MT, MB, NUMW, MAX_W } };

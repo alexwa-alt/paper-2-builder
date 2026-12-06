@@ -1,6 +1,6 @@
 # Plan: auto-build an end-of-unit test
 
-Status: phases 1 and 2 implemented (see README, "Using the site"). Builds on the **Auto-build a full paper** button (`AUTO_FORMATS`, `chooseMCQ`,
+Status: (the length and mode controls were later reworked: see README, "Your paper"). phases 1 and 2 implemented (see README, "Using the site"). Builds on the **Auto-build a full paper** button (`AUTO_FORMATS`, `chooseMCQ`,
 `chooseStructured` near the end of `site/app.js`). Before starting, check this plan against whatever has changed on
 `main`.
 

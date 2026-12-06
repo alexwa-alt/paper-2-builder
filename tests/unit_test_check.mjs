@@ -9,8 +9,7 @@ const require = createRequire(import.meta.url);
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const UnitTest = require(join(SITE, "unittest.js"));
 
-// The lengths offered on the site (UNIT_LENGTHS in site/app.js).
-const LENGTHS = { mcq: [25, 35, 45], theory: [30, 45, 60], practical: [20, 30, 40] };
+const Timing = require(join(SITE, "timing.js"));
 
 // A small seeded random-number generator, so a failure can be repeated.
 function seeded(seed) {
@@ -58,7 +57,8 @@ for (const subject of manifest.subjects) {
     const data = loadBank(bank);
     if (!data || !data.qs.length) continue;
     const kind = bank.kind === "mcq" ? "mcq" : "structured";
-    const lengths = LENGTHS[bank.kind === "mcq" ? "mcq" : bank.focus === "theory" ? "theory" : "practical"];
+    // The sizes offered on the site: each length in minutes, as questions or marks for this bank (site/timing.js).
+    const lengths = Timing.LENGTHS.map((m) => Timing.sizeFor(bank, m));
     const order = data.sections.map((s) => s.code);
     const units = [...new Set(data.qs.map(topicOf))];
     let exact = 0, builds = 0;

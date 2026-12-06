@@ -89,7 +89,7 @@
       try {
         localStorage.setItem(storeKey(), JSON.stringify({
           ids: state.paper, title: $("#p-title").value, cover: $("#p-cover").checked,
-          key: $("#p-key").checked, refs: $("#p-refs").checked, time: $("#p-time").value,
+          key: $("#p-key").checked, refs: $("#p-refs").checked, time: getLength(),
         }));
       } catch { /* storage unavailable: the paper just won't persist */ }
     },
@@ -117,7 +117,7 @@
   // Copy the panel (current section, title and options) into the mixed test.
   function syncMixed() {
     mixed.sections[state.bank.key] = state.paper.slice();
-    Object.assign(mixed, { title: $("#p-title").value, time: $("#p-time").value, cover: $("#p-cover").checked,
+    Object.assign(mixed, { title: $("#p-title").value, time: getLength(), cover: $("#p-cover").checked,
                            key: $("#p-key").checked, refs: $("#p-refs").checked });
   }
   function bankQuestion(bankKey, id) {
@@ -138,19 +138,17 @@
     return out;
   }
   const bankKind = (b) => (b.kind === "mcq" ? "mcq" : "structured");
-  function mixedMinutes(secs) {
-    const round5 = (m) => Math.max(5, Math.ceil(m / 5) * 5);
-    const raw = secs.reduce((a, sec) => a + (sec.bank.kind === "mcq" ? sec.questions.length * 45 / 40
-      : (PaperPDF.totalMarks(sec.questions, "structured") || sec.questions.length * 10) * (sec.bank.minutes_per_mark || 1.5)), 0);
-    return round5(raw);
-  }
+  // The time the real exam would allow, from site/timing.js (the one place the ratios live).
+  const mixedMinutes = (secs) => Timing.minutesForSections(secs.map((sec) =>
+    ({ bank: sec.bank, count: sec.questions.length, marks: PaperPDF.totalMarks(sec.questions, bankKind(sec.bank)) })));
+  const paperMinutes = (qs) => Timing.minutesFor(state.bank, qs.length, PaperPDF.totalMarks(qs, state.bank.kind));
   // Fill the panel from a saved paper or mixed test.
   function applyPanel(saved, defaultTitle) {
     $("#p-title").value = saved.title || defaultTitle;
     $("#p-cover").checked = !!saved.cover;
     $("#p-key").checked = saved.key !== undefined ? saved.key : true;
     $("#p-refs").checked = !!saved.refs;
-    $("#p-time").value = saved.time || "";
+    setLength(saved.time);
   }
   function bankDefaultTitle() {
     const subj = state.subject.name;
@@ -779,10 +777,7 @@
         `<small>${sec.ids.length} question${sec.ids.length === 1 ? "" : "s"}${marks ? `, ${marks} marks` : ""}</small></li>`;
       return head + sec.questions.map((q, i) => paperItemHTML(q, i, ++k, sec.ids.length, sec.bank.key)).join("");
     }).join("");
-    const auto = mixedMinutes(secs);
-    const mins = +$("#p-time").value || auto;
-    $("#p-time").placeholder = `auto (${auto})`;
-    $("#p-time-wrap").hidden = !$("#p-cover").checked;
+    const mins = getLength() || mixedMinutes(secs);
     const parts = [];
     if (n) {
       const plural = (x, w) => `${x} ${w}${x === 1 ? "" : "s"}`;
@@ -790,9 +785,10 @@
       parts.push(plural(n, "question"));
       if (marks.every((m) => m)) parts.push(plural(marks.reduce((a, m) => a + m, 0), "mark"));
       parts.push(`about ${plural(PaperPDF.estimateMixedPages(pdfSections(secs)), "page")} of questions`);
-      if ($("#p-cover").checked) parts.push(`${mins} minutes`);
+      parts.push(Timing.words(mins));
     }
     $("#p-summary").textContent = parts.length ? parts.join(", ") + "." : "";
+    refreshLength();
     if (!$("#preview").hidden) renderPreview();
   }
   const pdfSections = (secs) => secs.map((sec) => ({ kind: bankKind(sec.bank), name: sec.bank.long.replace(/ \(Extended\)$/, ""),
@@ -811,10 +807,7 @@
     $("#clear-paper").disabled = ids.length === 0;
     updateKahoot();
     $("#paper-list").innerHTML = ids.map((id, i) => paperItemHTML(state.byId.get(id), i, i + 1, ids.length)).join("");
-    const auto = PaperPDF.suggestMinutes(qs, state.bank.kind, state.bank.minutes_per_mark);
-    const mins = +$("#p-time").value || auto;
-    $("#p-time").placeholder = `auto (${auto})`;
-    $("#p-time-wrap").hidden = !$("#p-cover").checked;
+    const mins = getLength() || paperMinutes(qs);
     const marks = PaperPDF.totalMarks(qs, state.bank.kind);
     const parts = [];
     if (ids.length) {
@@ -822,9 +815,10 @@
       const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
       if (marks) parts.push(plural(marks, "mark"));
       parts.push(`about ${plural(PaperPDF.estimatePages(qs, state.bank.kind), "page")} of questions`);
-      if ($("#p-cover").checked) parts.push(`${mins} minutes`);
+      parts.push(Timing.words(mins));
     }
     $("#p-summary").textContent = parts.length ? parts.join(", ") + "." : "";
+    refreshLength();
     if (!$("#preview").hidden) renderPreview();
   }
 
@@ -925,8 +919,9 @@
       }
       paperChanged();
     });
-    ["#p-title", "#p-cover", "#p-key", "#p-refs", "#p-time"].forEach((s) =>
+    ["#p-title", "#p-cover", "#p-key", "#p-refs"].forEach((s) =>
       $(s).addEventListener("input", () => { store.save(); renderPaper(); }));
+    wireLength();
     $("#clear-paper").addEventListener("click", () => {
       if (inMixed()) {
         if (!confirm("Remove all questions from your mixed test, in every section?")) return;
@@ -1126,7 +1121,7 @@
           paperName: "Mixed test", subject: state.subject.key, subjectName: state.subject.name, code: state.subject.code,
           title: $("#p-title").value.trim() || "Mixed test",
           cover: $("#p-cover").checked, key: $("#p-key").checked, refs: $("#p-refs").checked,
-          minutes: +$("#p-time").value || mixedMinutes(secs),
+          minutes: getLength() || mixedMinutes(secs),
         };
         if (word) await build(pdfSections(secs), { ...o, mixed: true });
         else await PaperPDF.buildMixed(pdfSections(secs), o);
@@ -1136,12 +1131,11 @@
       const o = {
         kind: state.bank.kind, paperName: state.bank.long,
         subject: state.subject.key, subjectName: state.subject.name, code: state.subject.code,
-        title: $("#p-title").value.trim() || "Physics practice paper",
+        title: $("#p-title").value.trim() || bankDefaultTitle(),
         cover: $("#p-cover").checked,
         key: $("#p-key").checked,
         refs: $("#p-refs").checked,
-        minutes: +$("#p-time").value ||
-          PaperPDF.suggestMinutes(qs, state.bank.kind, state.bank.minutes_per_mark),
+        minutes: getLength() || paperMinutes(qs),
       };
       if (word) await build([{ kind: bankKind(state.bank), name: state.bank.long, questions: qs }], o);
       else await PaperPDF.build(qs, o);
@@ -1565,14 +1559,19 @@
   //   Paper 4: questions adding up to 80 marks (1 hour 15 minutes), each from a different topic where possible.
   //   Paper 6: questions adding up to 40 marks (1 hour), varying the topics and the practical skills.
   const AUTO_FORMATS = {
-    mcq: { count: 40, minutes: 45, summary: "40 questions · 45 minutes",
-           hint: "40 questions spread across every topic, roughly as often as each topic comes up in past papers." },
-    theory: { marks: 80, minutes: 75, summary: "80 marks · 1 hour 15 minutes",
-              hint: "Questions adding up to 80 marks, each from a different topic where possible." },
-    practical: { marks: 40, minutes: 60, summary: "40 marks · 1 hour",
-                 hint: "Questions adding up to 40 marks, with a mix of topics and practical skills." },
+    mcq: { count: 40, hint: "Questions spread across every topic, roughly as often as each topic comes up in past papers." },
+    theory: { marks: 80, hint: "Questions adding up to the marks, each from a different topic where possible." },
+    practical: { marks: 40, hint: "Questions adding up to the marks, with a mix of topics and practical skills." },
   };
-  const autoFormat = () => AUTO_FORMATS[isMCQ() ? "mcq" : isTheory() ? "theory" : "practical"];
+  // The exam's own size, unless a length is chosen: then the size that fits it (site/timing.js has the ratios).
+  const autoFormat = () => {
+    const f = { ...AUTO_FORMATS[isMCQ() ? "mcq" : isTheory() ? "theory" : "practical"] };
+    const chosen = getLength();
+    if (chosen) f[isMCQ() ? "count" : "marks"] = Timing.sizeFor(state.bank, chosen);
+    f.minutes = chosen || Timing.minutesFor(state.bank, f.count || 0, f.marks || null);
+    f.summary = `${f.count ? plural(f.count, "question") : plural(f.marks, "mark")} · ${Timing.words(f.minutes)}`;
+    return f;
+  };
   const topicOf = (q) => String(q.effSection || q.section || q.chapter || "?").split(".")[0];
   let undoPaper = null;
 
@@ -1690,11 +1689,12 @@
              poolTopics: new Set(pool.map(topicOf)).size };
   }
 
-  // What Undo puts back: the paper, its title and time, and the unit-test versions made so far.
+  // What Undo puts back: the paper, its title, length and options, and the unit-test versions made so far.
   // (and whether a mixed test was open, with a copy of it).
   function snapshot() {
     if (inMixed()) syncMixed();
-    return { ids: state.paper.slice(), title: $("#p-title").value, time: $("#p-time").value,
+    return { ids: state.paper.slice(), title: $("#p-title").value, time: getLength(),
+             cover: $("#p-cover").checked, key: $("#p-key").checked, refs: $("#p-refs").checked,
              run: unitRun && { ...unitRun, used: new Set(unitRun.used) },
              mixedOn: inMixed(), mixed: mixed && JSON.parse(JSON.stringify(mixed)) };
   }
@@ -1709,8 +1709,7 @@
     } else {
       if (mixed) mixed.on = false;
       state.paper = u.ids.filter((id) => state.byId.has(id));
-      $("#p-title").value = u.title;
-      $("#p-time").value = u.time;
+      applyPanel(u, u.title);
     }
     saveMixed();
     showPaperMode();
@@ -1758,7 +1757,6 @@
     undoPaper = snapshot();
     if (inMixed()) showMixed(false);                 // the mixed test stays saved
     state.paper = result.ids;
-    $("#p-time").value = fmt.minutes;               // the real paper's time, for the cover page
     paperChanged();
     const qs = paperQuestions();
     const topics = new Set(qs.map(topicOf)).size;
@@ -1774,9 +1772,13 @@
     setAutoMsg(text, "good", undoPaper.ids.length > 0);
   }
 
-  function showAutoFormat() {
+  // The note in the Full paper block: what it builds with the current length.
+  function renderAutoSummary() {
     const fmt = autoFormat();
     $("#auto-summary").textContent = `${fmt.summary}. ${fmt.hint} Ticked filters still apply.`;
+  }
+  function showAutoFormat() {
+    renderAutoSummary();
     setAutoMsg("");
   }
 
@@ -1786,20 +1788,92 @@
   // tier filters are ignored here (the block sets those); the other filters still apply.
   // Two kinds: "This paper only" (the paper being browsed), or "Mixed": a section from each ticked paper of the
   // subject (Paper 2 multiple choice first), opened as a mixed test in the paper panel.
-  const UNIT_LENGTHS = {
-    mcq: [{ minutes: 30, size: 25 }, { minutes: 45, size: 35 }, { minutes: 60, size: 45 }],
-    theory: [{ minutes: 30, size: 30 }, { minutes: 45, size: 45 }, { minutes: 60, size: 60 }],
-    practical: [{ minutes: 30, size: 20 }, { minutes: 45, size: 30 }, { minutes: 60, size: 40 }],
-  };
-  // Mixed tests: how the time is shared between the kinds of paper ticked (normalised to the ones ticked).
-  const MIXED_SHARE = { mcq: 0.3, theory: 0.5, practical: 0.3 };
-  const MIN_PER = { mcq: 45 / 40 };                    // minutes per question; structured papers use minutes_per_mark
-  const bankFocus = (b) => (b.kind === "mcq" ? "mcq" : b.focus === "theory" ? "theory" : "practical");
-  const unitLengths = () => UNIT_LENGTHS[isMCQ() ? "mcq" : isTheory() ? "theory" : "practical"];
+  // The three lengths offered (site/timing.js): minutes, and the size of the current paper that fits in them.
+  const unitLengths = () => Timing.LENGTHS.map((minutes) => ({ minutes, size: Timing.sizeFor(state.bank, minutes) }));
   const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
   const sizeWord = (b, n) => plural(n, b.kind === "mcq" ? "question" : "mark");
   const unitWord = (n) => sizeWord(state.bank, n);
-  const lenValue = () => document.querySelector("input[name=u-len]:checked")?.value || "";
+  const UNIT_DEFAULT_MINUTES = 45;     // a unit test's length when the Length follows the questions
+
+  // ---- Length: the one place the paper's time is chosen (the old separate "Time allowed" box is gone).
+  // getLength() is the minutes chosen, or "" when the time follows the questions (the exam's time for them).
+  function getLength() {
+    const v = document.querySelector("input[name=p-len]:checked")?.value || "";
+    if (v === "custom") return Math.round(+$("#p-len-custom").value) || "";
+    return v === "" ? "" : +v;
+  }
+  function setLength(v) {
+    v = v ? Math.round(+v) || "" : "";
+    const preset = Timing.LENGTHS.includes(v);
+    document.querySelector(`input[name=p-len][value="${v === "" ? "" : preset ? v : "custom"}"]`).checked = true;
+    if (v !== "" && !preset) $("#p-len-custom").value = v;
+    else if (v === "" || preset) $("#p-len-custom").value = "";
+  }
+  const modeValue = () => document.querySelector("input[name=p-mode]:checked")?.value || "full";
+  // The time the real exam would allow for what is in the paper now.
+  const autoMinutes = () => (inMixed() ? mixedMinutes(mixedSections()) : paperMinutes(paperQuestions()));
+
+  // Labels and the note under the Length choices. Called whenever the paper, the length or the mode changes.
+  function refreshLength() {
+    if (!state.bank || state.review) return;
+    const mode = modeValue();
+    document.querySelectorAll("#p-lengths [data-len]").forEach((label) => {
+      const m = +label.dataset.len;
+      label.querySelector(".u-len-text").textContent = mode === "hand" ? `${m} minutes`
+        : `${m} minutes · ${unitWord(Timing.sizeFor(state.bank, m))}`;
+      label.classList.remove("too-big");
+      label.querySelector("small").textContent = "";
+    });
+    if (mode === "unit") refreshUnitLengthLabels();
+    const chosen = getLength();
+    const n = inMixed() ? mixedSections().reduce((a, sec) => a + sec.ids.length, 0) : state.paper.length;
+    const lead = chosen ? `Fixed at ${Timing.words(chosen)} on the cover page.`
+      : `The time follows your questions${n ? `: ${Timing.words(autoMinutes())} for what is in your paper now` : ""}.`;
+    const tail = mode === "full" ? (chosen ? "" : " Build full paper makes an exam-sized paper.")
+      : mode === "unit" && !chosen ? ` A unit test builds ${UNIT_DEFAULT_MINUTES} minutes' worth unless you pick a length.` : "";
+    $("#p-len-hint").textContent = lead + tail;
+    renderAutoSummary();
+  }
+  // Unit-test mode: each length shows how much it holds, greyed out if the unit has less.
+  function refreshUnitLengthLabels() {
+    if (!$("#u-unit").options.length) return;
+    const text = (m, t, big, note) => {
+      const label = document.querySelector(`#p-lengths [data-len="${m}"]`);
+      label.querySelector(".u-len-text").textContent = `${m} minutes · ${t}`;
+      label.classList.toggle("too-big", big);
+      label.querySelector("small").textContent = note;
+    };
+    if (unitMode() === "mixed") {
+      Timing.LENGTHS.forEach((m) => {
+        const sizes = mixedPresetSizes(m);
+        text(m, mixedTicked().map((b) => sizeWord(b, sizes[b.key])).join(" + "), false, "");
+      });
+    } else {
+      const cap = UnitTest.capacity(unitPool(), isMCQ() ? "mcq" : "structured");
+      unitLengths().forEach((l) => text(l.minutes, unitWord(l.size), l.size > cap, l.size > cap ? "(more than this unit has)" : ""));
+    }
+  }
+  function lengthChanged() {
+    if (unitMode() === "mixed") fillMixedSizes();
+    store.save();
+    renderPaper();
+    refreshUnitBox();
+    saveUnitPrefs();
+  }
+  function setMode() {
+    const mode = modeValue();
+    ["full", "unit", "hand"].forEach((m) => { $(m === "unit" ? "#unit-box" : `#mode-${m}`).hidden = m !== mode; });
+    refreshLength();
+    if (mode === "unit") refreshUnitBox();
+  }
+  function wireLength() {
+    $("#p-length").addEventListener("change", lengthChanged);
+    $("#p-len-custom").addEventListener("input", () => {
+      document.querySelector("input[name=p-len][value=custom]").checked = true;
+      lengthChanged();
+    });
+    document.querySelectorAll("input[name=p-mode]").forEach((r) => r.addEventListener("change", setMode));
+  }
   const unitMode = () => document.querySelector("input[name=u-type]:checked")?.value || "single";
   const unitTicked = () => [...document.querySelectorAll("#u-sections input:checked")].map((b) => b.value);
   const allTicked = () => unitTicked().length === document.querySelectorAll("#u-sections input").length;
@@ -1811,28 +1885,9 @@
   const mixedTicked = () => mixedBanks().filter((b) => document.querySelector(`[data-mbank="${b.key}"]`)?.checked);
   const mixedSize = (b) => Math.round(+document.querySelector(`[data-msize="${b.key}"]`)?.value || 0);
 
-  function unitSize() {
-    const v = lenValue();
-    if (v === "custom") return Math.round(+$("#u-custom").value);
-    return unitLengths()[+v || 0]?.size || 0;
-  }
-  // Minutes for the cover page: the preset chosen, or "" (worked out from the questions) for custom sizes.
-  function unitMinutes() {
-    const v = lenValue();
-    if (v === "" || v === "custom") return "";
-    return unitLengths()[+v].minutes;
-  }
-  function mixedPresetSizes(minutes) {
-    const ticked = mixedTicked();
-    const share = ticked.reduce((a, b) => a + MIXED_SHARE[bankFocus(b)], 0) || 1;
-    const out = {};
-    ticked.forEach((b) => {
-      const mins = (minutes * MIXED_SHARE[bankFocus(b)]) / share;
-      const per = b.kind === "mcq" ? MIN_PER.mcq : b.minutes_per_mark || 1.5;
-      out[b.key] = Math.max(5, Math.round(mins / per / 5) * 5);
-    });
-    return out;
-  }
+  // Size of a single-paper unit test: the chosen length, or 45 minutes if the length follows the questions.
+  const unitSize = () => Timing.sizeFor(state.bank, getLength() || UNIT_DEFAULT_MINUTES);
+  const mixedPresetSizes = (minutes) => Timing.mixedSizes(mixedTicked(), minutes);
   function unitSig() {
     const what = unitMode() === "mixed"
       ? mixedTicked().map((b) => [b.key, mixedSize(b)]) : [state.bank.key, unitSize()];
@@ -1848,8 +1903,7 @@
       msizes[b.key] = document.querySelector(`[data-msize="${b.key}"]`)?.value || "";
       mticks[b.key] = !!document.querySelector(`[data-mbank="${b.key}"]`)?.checked;
     });
-    remember(`qbank.unit.${state.bank.key}`, JSON.stringify({ unit: $("#u-unit").value, len: lenValue(),
-      custom: $("#u-custom").value, tier: $("#u-tier").value, unseen: $("#u-unseen").checked,
+    remember(`qbank.unit.${state.bank.key}`, JSON.stringify({ unit: $("#u-unit").value, tier: $("#u-tier").value, unseen: $("#u-unseen").checked,
       mode: unitMode(), msizes, mticks }));
   }
 
@@ -1915,7 +1969,7 @@
     const mode = canMix && prefs.mode === "mixed" ? "mixed" : "single";
     document.querySelector(`input[name=u-type][value="${mode}"]`).checked = true;
     $("#u-mixed-banks").innerHTML = banks.map((b) => {
-      const ticked = prefs.mticks ? !!prefs.mticks[b.key] : bankFocus(b) !== "practical";
+      const ticked = prefs.mticks ? !!prefs.mticks[b.key] : Timing.focusOf(b) !== "practical";
       return `<div class="u-mbank" data-mrow="${b.key}">
         <label class="check"><input type="checkbox" data-mbank="${b.key}"${ticked ? " checked" : ""}>
           <span>${esc(b.label)}: ${esc(b.long.replace(/ \(Extended\)$/, ""))}</span></label>
@@ -1923,26 +1977,21 @@
           value="${esc(prefs.msizes?.[b.key] || "")}"> ${b.kind === "mcq" ? "questions" : "marks"}</span>
         <small class="u-mcap" data-mcap="${b.key}"></small></div>`;
     }).join("");
-    $("#u-lengths").innerHTML = [0, 1, 2].map((i) =>
-      `<label class="check" data-len="${i}"><input type="radio" name="u-len" value="${i}">
-        <span><span class="u-len-text"></span> <small></small></span></label>`).join("");
-    const len = document.querySelector(`input[name=u-len][value="${prefs.len}"]`) ||
-      document.querySelector('input[name=u-len][value="1"]');
-    len.checked = true;
-    $("#u-custom").value = prefs.custom || "";
-    $("#u-custom-unit").textContent = isMCQ() ? "questions" : "marks";
     $("#u-tier").value = prefs.tier || "";
     $("#u-unseen").checked = prefs.unseen !== false;
-    if (mode === "mixed" && lenValue() !== "") fillMixedSizes();
+    if (mode === "mixed") fillMixedSizes();
     fillUnitSections();
   }
 
-  // Mixed: put the chosen length's sizes in the boxes.
+  // Mixed: put the length's sizes in the boxes. With the length following the questions, only empty boxes are filled
+  // (from the unit-test length), so sizes you have typed are kept.
   function fillMixedSizes() {
-    const v = lenValue();
-    if (v === "" || v === "custom") return;
-    const sizes = mixedPresetSizes(UNIT_LENGTHS.mcq[+v].minutes);
-    Object.entries(sizes).forEach(([k, n]) => { document.querySelector(`[data-msize="${k}"]`).value = n; });
+    const chosen = getLength();
+    const sizes = mixedPresetSizes(chosen || UNIT_DEFAULT_MINUTES);
+    Object.entries(sizes).forEach(([k, n]) => {
+      const box = document.querySelector(`[data-msize="${k}"]`);
+      if (box && (chosen || !box.value)) box.value = n;
+    });
   }
 
   function fillUnitSections() {
@@ -1961,7 +2010,6 @@
     if (!state.bank || state.review || !$("#u-unit").options.length) return;
     const isMixed = unitMode() === "mixed";
     $("#u-mixed").hidden = !isMixed;
-    $(".u-custom").hidden = isMixed;
     $("#u-unseen-wrap").hidden = !state.staff;
     // Tier: only when the multiple-choice questions in play have both Core and Extended ones.
     const mcqBank = isMCQ() ? state.bank : isMixed ? mixedTicked().find((b) => b.kind === "mcq") : null;
@@ -1988,24 +2036,10 @@
           : `(${b.kind === "mcq" ? plural(cap, "question") : `${plural(cap, "mark")} in ${plural(pool.filter((q) => q.tag?.marks).length, "question")}`} on this unit)`;
         if (on) parts.push(`${b.label} ${sizeWord(b, mixedSize(b))}`);
       });
-      UNIT_LENGTHS.mcq.forEach((l, i) => {
-        const label = document.querySelector(`[data-len="${i}"]`);
-        const sizes = mixedPresetSizes(l.minutes);
-        label.querySelector(".u-len-text").textContent = `${l.minutes} minutes · ` +
-          mixedTicked().map((b) => sizeWord(b, sizes[b.key])).join(" + ");
-        label.classList.remove("too-big");
-        label.querySelector("small").textContent = "";
-      });
       $("#u-capacity").textContent = parts.length ? `This test: ${parts.join(", ")}.` : "Tick at least one paper.";
     } else {
       const pool = unitPool();
       const cap = UnitTest.capacity(pool, isMCQ() ? "mcq" : "structured");
-      unitLengths().forEach((l, i) => {
-        const label = document.querySelector(`[data-len="${i}"]`);
-        label.querySelector(".u-len-text").textContent = `${l.minutes} minutes · ${unitWord(l.size)}`;
-        label.classList.toggle("too-big", l.size > cap);
-        label.querySelector("small").textContent = l.size > cap ? "(more than this unit has)" : "";
-      });
       const reserved = pool.filter((q) => q.reserved).length;
       const marked = pool.filter((q) => q.tag?.marks).length;
       $("#u-capacity").textContent = (isMCQ()
@@ -2014,6 +2048,7 @@
         (state.staff && reserved ? ` (${reserved} staff-only)` : "") + ".";
     }
     $("#u-again").hidden = !(unitRun && unitRun.sig === unitSig());
+    refreshLength();
     showPaperMode();
   }
 
@@ -2088,7 +2123,6 @@
     if (inMixed()) showMixed(false);                 // the mixed test stays saved
     state.paper = r.ids;
     $("#p-title").value = unitTitle(name, letter);
-    $("#p-time").value = unitMinutes();
     paperChanged();
 
     const [easy, std, hard] = r.diffs;
@@ -2145,8 +2179,7 @@
     undoPaper = before;
     const sections = {};
     results.forEach((x) => { sections[x.b.key] = x.r.ids; });
-    const presetMins = lenValue() === "" || lenValue() === "custom" ? "" : UNIT_LENGTHS.mcq[+lenValue()].minutes;
-    mixed = { on: true, sections, title: unitTitle(name, letter), time: presetMins, cover: true,
+    mixed = { on: true, sections, title: unitTitle(name, letter), time: getLength(), cover: true,
               key: $("#p-key").checked, refs: $("#p-refs").checked };
     saveMixed();
     state.paper = (sections[state.bank.key] || []).slice();
@@ -2189,19 +2222,14 @@
     $("#unit-box").addEventListener("change", (e) => {
       const t = e.target;
       if (t.id === "u-unit") return;
-      if (t.id === "u-custom") document.querySelector("input[name=u-len][value=custom]").checked = true;
-      if (t.name === "u-type" && (lenValue() === "" || (unitMode() === "mixed" && lenValue() === "custom"))) {
-        document.querySelector('input[name=u-len][value="1"]').checked = true;
-      }
-      // Mixed: a preset length (or ticking a paper) refills the sizes; typing a size makes the length custom.
-      if (unitMode() === "mixed" && (t.name === "u-len" || t.dataset.mbank || t.name === "u-type")) fillMixedSizes();
-      if (t.dataset.msize) document.querySelectorAll("input[name=u-len]").forEach((r) => { r.checked = false; });
+      // Mixed: ticking a paper refills the sizes; typing a size makes the length follow the questions.
+      if (unitMode() === "mixed" && (t.dataset.mbank || t.name === "u-type")) fillMixedSizes();
+      if (t.dataset.msize) { setLength(""); store.save(); renderPaper(); }
       refreshUnitBox(); saveUnitPrefs();
     });
     $("#unit-box").addEventListener("input", (e) => {
-      if (e.target.id === "u-custom") document.querySelector("input[name=u-len][value=custom]").checked = true;
-      else if (e.target.dataset.msize) document.querySelectorAll("input[name=u-len]").forEach((r) => { r.checked = false; });
-      else return;
+      if (!e.target.dataset.msize) return;
+      setLength(""); store.save(); renderPaper();
       refreshUnitBox(); saveUnitPrefs();
     });
     $("#u-build").addEventListener("click", () => buildUnitTest(false));

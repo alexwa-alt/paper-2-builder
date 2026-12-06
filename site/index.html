@@ -146,85 +146,123 @@ AI-written questions have their own &#x27;AI-written&#x27; session, so you can i
       <h2>Your paper <span class="count" id="paper-count">0</span></h2>
       <button class="ghost only-narrow" data-close="paper">Done</button>
     </div>
-    <label class="field">
-      <span>Title <span class="help" data-help="Printed at the top of the cover page and in the downloaded file&#x27;s name.">Title</span></span>
-      <input type="text" id="p-title" value="Physics practice paper">
-    </label>
-    <div id="mixed-bar" class="mixed-bar" hidden>
-      <p><b>Mixed test</b>: sections from more than one paper, numbered straight through.
-        <span id="mixed-where"></span></p>
-      <button class="ghost" id="leave-mixed" title="Back to this paper's own paper. The mixed test is kept.">Back to this paper's own paper</button>
-    </div>
-    <button id="auto-build" class="primary wide" title="Replace your paper with a full, balanced paper chosen from the filtered questions">Auto-build a full paper</button>
-    <p id="auto-summary" class="muted small auto-summary"></p>
-    <details id="unit-box" class="unit-box">
-      <summary>End-of-unit test <span class="help" data-help="Builds a balanced test on one syllabus topic: every section you&#x27;ve taught gets a fair share, with a mix of question types and roughly a quarter easier, half standard and a quarter harder questions.
 
-It replaces your current paper; Undo brings it back. Use Make another version for a resit or a parallel class.">End-of-unit test</span></summary>
-      <p class="muted small">A balanced test on one unit: every section, a mix of question types and difficulties,
-        from this paper only or mixed from several papers. Your topic, learning-objective and tier filters are
-        ignored here; the other filters still apply.</p>
-      <fieldset id="u-type-wrap" class="u-type">
-        <legend>Papers <span class="help" data-help="This paper only: every question comes from the paper you&#x27;re looking at.
+    <section class="step" aria-labelledby="step-setup">
+      <h3 id="step-setup"><span class="step-n">1</span> Set up</h3>
+      <label class="field">
+        <span>Title <span class="help" data-help="Printed at the top of the cover page and in the downloaded file&#x27;s name.">Title</span></span>
+        <input type="text" id="p-title" value="Physics practice paper">
+      </label>
+      <div id="mixed-bar" class="mixed-bar" hidden>
+        <p><b>Mixed test</b>: sections from more than one paper, numbered straight through.
+          <span id="mixed-where"></span></p>
+        <button class="ghost" id="leave-mixed" title="Back to this paper's own paper. The mixed test is kept.">Back to this paper's own paper</button>
+      </div>
+      <fieldset class="p-length" id="p-length">
+        <legend>Length <span class="help" data-help="How long the paper should take. It sets the time printed on the cover page, and the size of any paper you build: for Paper 2 a number of questions, for Papers 4 and 6 a number of marks (at the real exam&#x27;s pace: 40 questions in 45 minutes, 1 minute a mark for Paper 4, 1.5 for Paper 6).
+
+Exam length: the time follows the questions in your paper, so it stays right as you add and remove them.">Length</span></legend>
+        <label class="check"><input type="radio" name="p-len" value="" checked>
+          <span>Exam length <small>(time follows the questions)</small></span></label>
+        <div id="p-lengths">
+          <label class="check" data-len="30"><input type="radio" name="p-len" value="30"><span><span class="u-len-text"></span> <small></small></span></label>
+          <label class="check" data-len="45"><input type="radio" name="p-len" value="45"><span><span class="u-len-text"></span> <small></small></span></label>
+          <label class="check" data-len="60"><input type="radio" name="p-len" value="60"><span><span class="u-len-text"></span> <small></small></span></label>
+        </div>
+        <label class="check u-custom"><input type="radio" name="p-len" value="custom">
+          <span>Custom:</span>
+          <input type="number" id="p-len-custom" min="5" max="300" aria-label="Custom length in minutes">
+          <span>minutes</span></label>
+        <p id="p-len-hint" class="muted small"></p>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="p-cover"> <span>Cover page <span class="help" data-help="Adds an exam-style front page with the title, boxes for name, class and date, the time allowed (the Length above) and the instructions to candidates.">Cover page</span></span></label>
+    </section>
+
+    <section class="step" aria-labelledby="step-add">
+      <h3 id="step-add"><span class="step-n">2</span> Add questions</h3>
+      <div class="mode" role="radiogroup" aria-label="How to add questions">
+        <label><input type="radio" name="p-mode" value="full" checked><span>Full paper</span></label>
+        <label><input type="radio" name="p-mode" value="unit"><span>End-of-unit test</span></label>
+        <label><input type="radio" name="p-mode" value="hand"><span>By hand</span></label>
+      </div>
+
+      <div id="mode-full" class="mode-panel">
+        <p id="auto-summary" class="muted small auto-summary"></p>
+        <button id="auto-build" class="primary wide" title="Replace your paper with a full, balanced paper chosen from the filtered questions">Build full paper</button>
+      </div>
+
+      <div id="unit-box" class="mode-panel unit-box" hidden>
+        <p class="muted small">A balanced test on one unit: every section, a mix of question types and difficulties,
+          from this paper only or mixed from several papers. The length is the one above. Your topic,
+          learning-objective and tier filters are ignored here; the other filters still apply.
+          <span class="help" data-help="Builds a balanced test on one syllabus topic: every section you&#x27;ve taught gets a fair share, with a mix of question types and roughly a quarter easier, half standard and a quarter harder questions.
+
+It replaces your current paper; Undo brings it back. Use Make another version for a resit or a parallel class.">End-of-unit test</span></p>
+        <fieldset id="u-type-wrap" class="u-type">
+          <legend>Papers <span class="help" data-help="This paper only: every question comes from the paper you&#x27;re looking at.
 
 Mixed: one section from each paper you tick (for example multiple choice, then theory, then practical), numbered straight through in one PDF.">Papers</span></legend>
-        <label class="check"><input type="radio" name="u-type" value="single" checked> <span id="u-type-single">This paper only</span></label>
-        <label class="check"><input type="radio" name="u-type" value="mixed">
-          <span>Mixed: a section from each paper ticked below</span></label>
-      </fieldset>
-      <label class="field">
-        <span>Unit</span>
-        <select id="u-unit"></select>
-      </label>
-      <fieldset id="u-mixed" class="u-mixed" hidden>
-        <legend>Papers in the test</legend>
-        <div id="u-mixed-banks"></div>
-      </fieldset>
-      <fieldset id="u-sections-wrap" class="u-sections">
-        <legend>Sections <span class="help" data-help="Untick any sections of the unit you haven&#x27;t taught yet, and the test leaves them out.">Sections</span></legend>
-        <div id="u-sections"></div>
-      </fieldset>
-      <fieldset class="u-lengths">
-        <legend>Length <span class="help" data-help="How long the test should take. For Paper 2 this sets the number of questions; for Papers 4 and 6 the number of marks. Greyed-out lengths need more questions than this unit has with your filters.">Length</span></legend>
-        <div id="u-lengths"></div>
-        <label class="check u-custom"><input type="radio" name="u-len" value="custom">
-          <span>Custom:</span>
-          <input type="number" id="u-custom" min="1" max="120" aria-label="Custom length">
-          <span id="u-custom-unit">questions</span></label>
-      </fieldset>
-      <label class="field" id="u-tier-wrap" hidden>
-        <span>Tier</span>
-        <select id="u-tier">
-          <option value="">Core and Extended</option>
-          <option value="core">Core</option>
-          <option value="extended">Extended</option>
-        </select>
-      </label>
-      <label class="check" id="u-unseen-wrap" hidden><input type="checkbox" id="u-unseen" checked>
-        <span>Prefer questions students haven't seen (staff-only questions first)</span> <span class="help" data-help="Uses reserved (staff-only) questions before ones students can browse on this site, so the test is less likely to contain questions they&#x27;ve already practised.">Unseen questions</span></label>
-      <p id="u-capacity" class="muted small"></p>
-      <button id="u-build" class="primary wide">Build unit test</button>
-      <button id="u-again" class="wide" hidden title="Another test on the same unit, with different questions">Make another version</button>
+          <label class="check"><input type="radio" name="u-type" value="single" checked> <span id="u-type-single">This paper only</span></label>
+          <label class="check"><input type="radio" name="u-type" value="mixed">
+            <span>Mixed: a section from each paper ticked below</span></label>
+        </fieldset>
+        <label class="field">
+          <span>Unit</span>
+          <select id="u-unit"></select>
+        </label>
+        <fieldset id="u-mixed" class="u-mixed" hidden>
+          <legend>Papers in the test</legend>
+          <div id="u-mixed-banks"></div>
+        </fieldset>
+        <fieldset id="u-sections-wrap" class="u-sections">
+          <legend>Sections <span class="help" data-help="Untick any sections of the unit you haven&#x27;t taught yet, and the test leaves them out.">Sections</span></legend>
+          <div id="u-sections"></div>
+        </fieldset>
+        <label class="field" id="u-tier-wrap" hidden>
+          <span>Tier</span>
+          <select id="u-tier">
+            <option value="">Core and Extended</option>
+            <option value="core">Core</option>
+            <option value="extended">Extended</option>
+          </select>
+        </label>
+        <label class="check" id="u-unseen-wrap" hidden><input type="checkbox" id="u-unseen" checked>
+          <span>Prefer questions students haven't seen (staff-only questions first)</span> <span class="help" data-help="Uses reserved (staff-only) questions before ones students can browse on this site, so the test is less likely to contain questions they&#x27;ve already practised.">Unseen questions</span></label>
+        <p id="u-capacity" class="muted small"></p>
+        <button id="u-build" class="primary wide">Build unit test</button>
+        <button id="u-again" class="wide" hidden title="Another test on the same unit, with different questions">Make another version</button>
+      </div>
+
+      <div id="mode-hand" class="mode-panel" hidden>
+        <p class="muted small">Use <b>Add to paper</b> on any question in the list. Filter first to find the ones you want.</p>
+      </div>
       <button id="u-open-mixed" class="ghost wide" hidden title="Open the mixed test you built earlier">Open your mixed test</button>
-    </details>
-    <p id="auto-msg" class="msg" role="status"></p>
-    <ol id="paper-list" class="paper-list"></ol>
-    <p id="paper-empty" class="muted">Add questions from the list to build a paper.</p>
-    <fieldset class="options">
-      <label class="check"><input type="checkbox" id="p-cover"> <span>Cover page <span class="help" data-help="Adds an exam-style front page with the title, boxes for name, class and date, the time allowed and the instructions to candidates.">Cover page</span></span></label>
-      <label class="field inline" id="p-time-wrap">
-        <span>Time allowed (minutes) <span class="help" data-help="Printed on the cover page. Leave it blank to use the time the real exam would allow for this many questions or marks (shown in grey).">Time allowed</span></span>
-        <input type="number" id="p-time" min="1" max="300" placeholder="auto">
-      </label>
-      <label class="check"><input type="checkbox" id="p-key" checked> <span id="p-key-label">Answer key on the last page</span> <span class="help" data-help="Adds the answers (Paper 2) or mark schemes (Papers 4 and 6) at the end of the PDF. Untick it to print a copy for students; tick it to print a teacher&#x27;s copy.">Answer key</span></label>
-      <label class="check"><input type="checkbox" id="p-refs"> <span>Print past-paper references <span class="help" data-help="Prints each question&#x27;s source in small grey text above it, for example 0625_m23_qp_22 Q1, or &#x27;AI-written&#x27;. Leave it off if you don&#x27;t want students looking up the original mark scheme.">Past-paper references</span></span></label>
-    </fieldset>
-    <p id="p-summary" class="muted small"></p>
-    <button id="preview-paper" class="wide" disabled>Preview paper</button>
-    <button id="download" class="primary wide" disabled>Download PDF</button>
-    <button id="download-word" class="wide" disabled title="An editable version: the questions are pictures, but the cover, headings and answer key are Word text">Download Word (.docx)</button>
-    <button id="download-kahoot" class="wide" hidden>Kahoot quiz (.xlsx)</button>
-    <button id="clear-paper" class="ghost wide" disabled>Clear paper</button>
+      <p id="auto-msg" class="msg" role="status"></p>
+    </section>
+
+    <section class="step" aria-labelledby="step-list">
+      <h3 id="step-list"><span class="step-n">3</span> Your questions</h3>
+      <ol id="paper-list" class="paper-list"></ol>
+      <p id="paper-empty" class="muted">Add questions from the list to build a paper.</p>
+      <p id="p-summary" class="muted small"></p>
+    </section>
+
+    <section class="step" aria-labelledby="step-print">
+      <h3 id="step-print"><span class="step-n">4</span> Print options</h3>
+      <fieldset class="options">
+        <label class="check"><input type="checkbox" id="p-key" checked> <span id="p-key-label">Answer key on the last page</span> <span class="help" data-help="Adds the answers (Paper 2) or mark schemes (Papers 4 and 6) at the end of the PDF. Untick it to print a copy for students; tick it to print a teacher&#x27;s copy.">Answer key</span></label>
+        <label class="check"><input type="checkbox" id="p-refs"> <span>Print past-paper references <span class="help" data-help="Prints each question&#x27;s source in small grey text above it, for example 0625_m23_qp_22 Q1, or &#x27;AI-written&#x27;. Leave it off if you don&#x27;t want students looking up the original mark scheme.">Past-paper references</span></span></label>
+      </fieldset>
+    </section>
+
+    <section class="step" aria-labelledby="step-export">
+      <h3 id="step-export"><span class="step-n">5</span> Export</h3>
+      <button id="preview-paper" class="wide" disabled>Preview paper</button>
+      <button id="download" class="primary wide" disabled>Download PDF</button>
+      <button id="download-word" class="wide" disabled title="An editable version: the questions are pictures, but the cover, headings and answer key are Word text">Download Word (.docx)</button>
+      <button id="download-kahoot" class="wide" hidden>Kahoot quiz (.xlsx)</button>
+      <button id="clear-paper" class="ghost wide" disabled>Clear paper</button>
+    </section>
   </aside>
   <aside id="decisions" class="panel paper decisions" aria-label="Your decisions" hidden>
     <div class="panel-head">
@@ -307,6 +345,7 @@ Mixed: one section from each paper you tick (for example multiple choice, then t
 <script src="kahoot.js"></script>
 <script src="vault.js"></script>
 <script src="staff.js"></script>
+<script src="timing.js"></script>
 <script src="unittest.js"></script>
 <script src="app.js"></script>
 </body>
