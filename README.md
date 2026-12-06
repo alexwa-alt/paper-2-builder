@@ -72,6 +72,13 @@ It works in three stages:
   - Paper 6: questions adding up to exactly 40 marks (1 hour), varying the topics and the practical skills.
 
   Questions come out in syllabus order, and the cover page time is set to the real paper's. Filters still apply, so you can, for example, auto-build a paper on topics 1 to 3 only. The paper sizes are in `AUTO_FORMATS` near the end of `site/app.js`.
+- **End-of-unit test** (the fold-out under *Auto-build*) builds a balanced test on one unit, meaning one syllabus topic. Choose the unit, untick any sections you haven't taught, choose a length and press **Build unit test**.
+  - Lengths: 30, 45 or 60 minutes (Paper 2: 25, 35 or 45 questions; Paper 4: 30, 45 or 60 marks; Paper 6: 20, 30 or 40 marks), or a custom number. The cover page time is set to match. Lengths the unit can't fill are greyed out.
+  - Balance: every section gets a share in proportion to how often it comes up, then as many different learning objectives as possible, a mix of question types (or practical skills), and about a quarter easier, half standard and a quarter harder questions, as far as the unit allows. Questions are in syllabus order, easier first within each section. Paper 4 and 6 tests hit the marks exactly when the unit's questions can make that total, otherwise the closest.
+  - **Make another version** builds another test with the same choices and no questions in common, for a resit or a parallel class (it says so if the unit is too small to avoid repeats). Download each version before making the next; *Undo* goes back one version.
+  - Your topic, learning-objective and tier filters are ignored here; the others (years, sessions, question type, difficulty, search) still apply. A tier choice appears only for units that have both Core and Extended questions.
+  - In staff mode, **Prefer questions students haven't seen** (on by default) uses staff-only questions first. If a unit is short of questions, a link opens the question writer on that unit's thinnest section.
+  - The lengths are in `UNIT_LENGTHS` in `site/app.js`; the choosing is in `site/unittest.js`, checked on every unit by `tests/test_unit_test.py`.
 - **Paper 2:** compiled papers flow the questions down the page, with an optional cover page (with an answer grid) and an answer key.
 - **Paper 4 and Paper 6:** every question starts on a new page and keeps its original page breaks. Mark schemes can be added at the end. The suggested time on the cover page is 1 minute per mark for Paper 4 and 1.5 for Paper 6 (`minutes_per_mark` in `config.yaml`).
 - Papers are remembered in that browser until you clear them.
