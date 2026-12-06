@@ -170,6 +170,16 @@ legend { font-weight: 700; padding: 0; margin-bottom: .4rem; }
   font-size: .92rem;
 }
 .auto-summary { margin: .3rem 0 0; }
+.unit-box { margin: .8rem 0 0; padding: .5rem .75rem; border: 1px solid var(--rule); border-radius: var(--radius); }
+.unit-box summary { font-weight: 700; cursor: pointer; }
+.unit-box[open] summary { margin-bottom: .5rem; }
+.unit-box .field, .unit-box fieldset { margin-bottom: .7rem; }
+.unit-box button + button { margin-top: .4rem; }
+.u-sections .check, .u-lengths .check { margin: .15rem 0; font-size: .92rem; }
+.u-lengths .too-big { color: var(--muted); }
+.u-lengths .too-big small { font-style: italic; }
+.u-custom { align-items: center; }
+.u-custom input[type=number] { width: 4.5rem; }
 .msg { margin: .4rem 0 0; font-size: .9rem; }
 .msg:empty { display: none; }
 .msg.good { color: #17572c; }

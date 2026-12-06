@@ -281,6 +281,7 @@
     renderBankTabs();
     showAutoFormat();
     buildFilters();
+    setupUnitBox();
     if (keepFilters) restoreFilters(keepFilters);
     showMode();
     renderPaper();
@@ -561,6 +562,7 @@
     state.filtered = sortList(state.questions.filter(matches));
     if (!keepLimit) state.limit = PAGE_SIZE;
     render();
+    refreshUnitBox();
   }
 
   function render() {
@@ -769,6 +771,7 @@
     });
     $("#download").addEventListener("click", (e) => downloadPaper(e.currentTarget));
     $("#auto-build").addEventListener("click", autoBuild);
+    wireUnitBox();
   }
 
   async function downloadPaper(btn) {
@@ -1331,19 +1334,34 @@
              poolTopics: new Set(pool.map(topicOf)).size };
   }
 
-  function setAutoMsg(text, kind, undo) {
+  // What Undo puts back: the paper, its title and time, and the unit-test versions made so far.
+  function snapshot() {
+    return { ids: state.paper.slice(), title: $("#p-title").value, time: $("#p-time").value,
+             run: unitRun && { ...unitRun, used: new Set(unitRun.used) } };
+  }
+
+  // A message under the auto-build buttons, with an optional Undo and one optional extra action {label, run}.
+  function setAutoMsg(text, kind, undo, extra) {
     const m = $("#auto-msg");
     m.className = "msg" + (kind ? " " + kind : "");
     m.textContent = text;
-    if (undo) {
+    const link = (label, run) => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "link"; b.textContent = "Undo";
-      b.addEventListener("click", () => {
-        state.paper = undoPaper.filter((id) => state.byId.has(id));
-        undoPaper = null; setAutoMsg(""); paperChanged();
-      });
+      b.type = "button"; b.className = "link"; b.textContent = label;
+      b.addEventListener("click", run);
       m.append(" ", b);
+    };
+    if (undo) {
+      link("Undo", () => {
+        const u = undoPaper;
+        state.paper = u.ids.filter((id) => state.byId.has(id));
+        $("#p-title").value = u.title;
+        $("#p-time").value = u.time;
+        unitRun = u.run;
+        undoPaper = null; setAutoMsg(""); paperChanged(); refreshUnitBox();
+      });
     }
+    if (extra) link(extra.label, extra.run);
   }
 
   function autoBuild() {
@@ -1362,7 +1380,7 @@
         ? "Try clearing some filters." : "This bank doesn't have enough questions yet."), "bad");
       return;
     }
-    undoPaper = state.paper.slice();
+    undoPaper = snapshot();
     state.paper = result.ids;
     $("#p-time").value = fmt.minutes;               // the real paper's time, for the cover page
     paperChanged();
@@ -1377,13 +1395,210 @@
     } else if (!isMCQ() && topics < Math.min(qs.length, result.poolTopics)) {
       text += " Some topics appear twice: the filtered questions are too few to avoid it.";
     }
-    setAutoMsg(text, "good", undoPaper.length > 0);
+    setAutoMsg(text, "good", undoPaper.ids.length > 0);
   }
 
   function showAutoFormat() {
     const fmt = autoFormat();
     $("#auto-summary").textContent = `${fmt.summary}. ${fmt.hint} Ticked filters still apply.`;
     setAutoMsg("");
+  }
+
+  // ------------------------------------------------------------ end-of-unit tests
+  // A balanced test on one unit (one syllabus topic, optionally only some of its sections). unittest.js chooses
+  // the questions; this part is the "End-of-unit test" block in the paper panel. The topic, learning-objective and
+  // tier filters are ignored here (the block sets those); the other filters still apply.
+  const UNIT_LENGTHS = {
+    mcq: [{ minutes: 30, size: 25 }, { minutes: 45, size: 35 }, { minutes: 60, size: 45 }],
+    theory: [{ minutes: 30, size: 30 }, { minutes: 45, size: 45 }, { minutes: 60, size: 60 }],
+    practical: [{ minutes: 30, size: 20 }, { minutes: 45, size: 30 }, { minutes: 60, size: 40 }],
+  };
+  const unitLengths = () => UNIT_LENGTHS[isMCQ() ? "mcq" : isTheory() ? "theory" : "practical"];
+  const unitWord = (n) => `${n} ${isMCQ() ? "question" : "mark"}${n === 1 ? "" : "s"}`;
+  const lenValue = () => document.querySelector("input[name=u-len]:checked")?.value || "1";
+  const unitTicked = () => [...document.querySelectorAll("#u-sections input:checked")].map((b) => b.value);
+  let unitRun = null;     // the versions built for one set of choices: {sig, used: Set of ids, version}
+
+  function unitSize() {
+    const v = lenValue();
+    return v === "custom" ? Math.round(+$("#u-custom").value) : unitLengths()[+v].size;
+  }
+  function unitSig() {
+    return JSON.stringify([state.bank.key, $("#u-unit").value, unitTicked(), unitSize(), $("#u-tier").value,
+                           $("#u-unseen").checked]);
+  }
+  function unitPrefs() {
+    try { return JSON.parse(recall(`qbank.unit.${state.bank.key}`)) || {}; } catch { return {}; }
+  }
+  function saveUnitPrefs() {
+    remember(`qbank.unit.${state.bank.key}`, JSON.stringify({ unit: $("#u-unit").value, len: lenValue(),
+      custom: $("#u-custom").value, tier: $("#u-tier").value, unseen: $("#u-unseen").checked }));
+  }
+
+  // The questions the current filters allow, ignoring topic, learning objective, tier and "hide questions in my
+  // paper". In staff mode with "prefer questions students haven't seen", staff-only questions are included.
+  function unitBase() {
+    const f = state.f;
+    const saved = { sections: f.sections, subpoint: f.subpoint, levels: f.levels, hidePaper: f.hidePaper, pool: f.pool };
+    Object.assign(f, { sections: new Set(), subpoint: "", levels: new Set(), hidePaper: false });
+    if (state.staff && $("#u-unseen").checked) f.pool = "all";
+    try { return state.questions.filter(matches); } finally { Object.assign(f, saved); }
+  }
+
+  function unitPool(base = unitBase()) {
+    const unit = $("#u-unit").value;
+    const boxes = document.querySelectorAll("#u-sections input").length;
+    const ticked = new Set(unitTicked());
+    const tier = $("#u-tier-wrap").hidden ? "" : $("#u-tier").value;
+    return base.filter((q) => topicOf(q) === unit && (ticked.size === boxes || ticked.has(q.effSection)) &&
+      (!tier || q.allLevels.includes(tier)));
+  }
+
+  // Called when the bank changes.
+  function setupUnitBox() {
+    const prefs = unitPrefs();
+    const counts = new Map();
+    state.questions.forEach((q) => { if (!q.reserved || state.staff) bump(counts, topicOf(q)); });
+    $("#u-unit").innerHTML = state.chapters.filter((ch) => counts.get(String(ch.num))).map((ch) =>
+      `<option value="${ch.num}">${ch.num} ${esc(ch.title)} (${counts.get(String(ch.num))})</option>`).join("");
+    if (prefs.unit && counts.get(prefs.unit)) $("#u-unit").value = prefs.unit;
+    $("#u-lengths").innerHTML = unitLengths().map((l, i) =>
+      `<label class="check" data-len="${i}"><input type="radio" name="u-len" value="${i}">
+        <span>${l.minutes} minutes · ${unitWord(l.size)} <small></small></span></label>`).join("");
+    const len = document.querySelector(`input[name=u-len][value="${prefs.len}"]`) ||
+      document.querySelector('input[name=u-len][value="1"]');
+    len.checked = true;
+    $("#u-custom").value = prefs.custom || "";
+    $("#u-custom-unit").textContent = isMCQ() ? "questions" : "marks";
+    $("#u-tier").value = prefs.tier || "";
+    $("#u-unseen").checked = prefs.unseen !== false;
+    unitRun = null;
+    fillUnitSections();
+  }
+
+  function fillUnitSections() {
+    const unit = $("#u-unit").value;
+    const counts = new Map();
+    state.questions.filter((q) => topicOf(q) === unit).forEach((q) => bump(counts, q.effSection));
+    const secs = state.sections.filter((s) => String(s.chapter) === unit && counts.get(s.code));
+    $("#u-sections-wrap").hidden = secs.length < 2;
+    $("#u-sections").innerHTML = secs.map((s) => `<label class="check"><input type="checkbox" value="${esc(s.code)}" checked>
+      <span>${esc(s.code)} ${esc(s.title)}</span></label>`).join("");
+    refreshUnitBox();
+  }
+
+  // Capacity line, lengths the unit can't fill, and which options show. Called after every filter change.
+  function refreshUnitBox() {
+    if (!state.bank || state.review || !$("#u-unit").options.length) return;
+    const base = unitBase();
+    const unit = $("#u-unit").value;
+    const tiers = new Set(base.filter((q) => topicOf(q) === unit).flatMap((q) => q.allLevels));
+    $("#u-tier-wrap").hidden = !(isMCQ() && tiers.has("core") && tiers.has("extended"));
+    $("#u-unseen-wrap").hidden = !state.staff;
+    const pool = unitPool(base);
+    const cap = UnitTest.capacity(pool, isMCQ() ? "mcq" : "structured");
+    unitLengths().forEach((l, i) => {
+      const label = document.querySelector(`[data-len="${i}"]`);
+      label.classList.toggle("too-big", l.size > cap);
+      label.querySelector("small").textContent = l.size > cap ? "(more than this unit has)" : "";
+    });
+    const reserved = pool.filter((q) => q.reserved).length;
+    const marked = pool.filter((q) => q.tag?.marks).length;
+    $("#u-capacity").textContent = (isMCQ()
+      ? `This unit has ${cap} matching question${cap === 1 ? "" : "s"}`
+      : `This unit has ${marked} matching tagged question${marked === 1 ? "" : "s"}, ${cap} marks in all`) +
+      (state.staff && reserved ? ` (${reserved} staff-only)` : "") + ".";
+    $("#u-again").hidden = !(unitRun && unitRun.sig === unitSig());
+  }
+
+  // Staff: open the question writer on the thinnest ticked section of the unit.
+  async function writeMoreFor(pool) {
+    const counts = new Map(unitTicked().map((c) => [c, 0]));
+    pool.forEach((q) => counts.has(q.effSection) && bump(counts, q.effSection));
+    const order = [...counts].sort((a, b) => a[1] - b[1]).map(([c]) => c);
+    if (!order.length) order.push($("#u-unit").value);
+    await Staff.open("generate");
+    const bankSel = document.getElementById("g-bank");
+    if (bankSel && bankSel.value !== state.bank.key && [...bankSel.options].some((o) => o.value === state.bank.key)) {
+      bankSel.value = state.bank.key;
+      bankSel.dispatchEvent(new Event("change", { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 300));
+    }
+    const sel = document.getElementById("g-section");
+    const code = sel && order.find((c) => [...sel.options].some((o) => o.value === c));
+    if (code) { sel.value = code; sel.dispatchEvent(new Event("change", { bubbles: true })); }
+  }
+
+  function buildUnitTest(again) {
+    const size = unitSize();
+    if (!(size >= 1)) { setAutoMsg("Type a length in the Custom box first.", "bad"); return; }
+    if (!unitTicked().length && !$("#u-sections-wrap").hidden) { setAutoMsg("Tick at least one section.", "bad"); return; }
+    const pool = unitPool();
+    const ch = state.chapters.find((c) => String(c.num) === $("#u-unit").value);
+    const name = `${ch.num} ${ch.title}`;
+    const sections = state.sections.map((s) => s.code);
+    const extra = state.staff ? { label: "Write more questions for this unit", run: () => writeMoreFor(pool) } : null;
+    if (!pool.length) {
+      setAutoMsg(`No questions in ${name} match your filters. Try clearing some filters or ticking more sections.`,
+        "bad", false, extra);
+      return;
+    }
+    const sig = unitSig();
+    const before = snapshot();
+    if (!again || !unitRun || unitRun.sig !== sig) unitRun = { sig, used: new Set(), version: 0 };
+    const kind = isMCQ() ? "mcq" : "structured";
+    const r = UnitTest.build(pool, { kind, size, sectionOrder: sections,
+      preferReserved: state.staff && $("#u-unseen").checked, avoid: unitRun.version ? unitRun.used : null });
+    if (!r.ids.length) {
+      setAutoMsg(`The questions in ${name} that match have no marks yet (they are still being tagged).`, "bad", false, extra);
+      return;
+    }
+    unitRun.version++;
+    r.ids.forEach((id) => unitRun.used.add(id));
+    const letter = String.fromCharCode(64 + unitRun.version);
+
+    undoPaper = before;
+    state.paper = r.ids;
+    const ticked = unitTicked(), boxes = document.querySelectorAll("#u-sections input").length;
+    const part = ticked.length < boxes ? ` (${ticked.join(", ")})` : "";
+    $("#p-title").value = `Unit test: ${name}${part}${unitRun.version > 1 ? `, version ${letter}` : ""}`;
+    $("#p-time").value = lenValue() === "custom" ? "" : unitLengths()[+lenValue()].minutes;
+    paperChanged();
+
+    const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    const an = (n) => (/^(8|11|18)/.test(String(n)) && !/^(8|11|18)\d\d\d/.test(String(n)) ? "an" : "a");
+    const [easy, std, hard] = r.diffs;
+    let text = (kind === "mcq"
+      ? `Built ${unitRun.version > 1 ? `version ${letter}: ` : ""}${an(r.count)} ${r.count}-question test on ${name}`
+      : `Built ${unitRun.version > 1 ? `version ${letter}: ` : ""}${an(r.marks)} ` +
+        `${r.marks}-mark test on ${name}, ${plural(r.count, "question")}`) +
+      ` from ${plural(r.sections, "section")}, covering ${plural(r.objectives, "learning objective")}` +
+      ` (${easy} easier, ${std} standard, ${hard} harder).`;
+    if (kind === "mcq" && r.count < size) text += ` The unit has only ${plural(r.count, "matching question")}.`;
+    if (kind !== "mcq" && r.marks < size) {
+      text += r.short ? ` The unit has only ${plural(r.capacity, "matching mark")}.`
+        : ` The unit's questions can't make exactly ${size} marks, so this is the closest.`;
+    }
+    if (r.reused) text += ` ${plural(r.reused, "question")} also appear${r.reused === 1 ? "s" : ""} in an earlier version: the unit is too small to avoid it.`;
+    if (state.staff && $("#u-unseen").checked) text += ` ${r.reserved} ${r.reserved === 1 ? "is" : "are"} staff-only.`;
+    if (unitRun.version > 1) text += ` Undo goes back to the previous version.`;
+    setAutoMsg(text, "good", before.ids.length > 0, r.short || r.reused ? extra : null);
+    refreshUnitBox();
+  }
+
+  function wireUnitBox() {
+    $("#u-unit").addEventListener("change", () => { fillUnitSections(); saveUnitPrefs(); });
+    $("#unit-box").addEventListener("change", (e) => {
+      if (e.target.id === "u-unit") return;
+      if (e.target.id === "u-custom") document.querySelector("input[name=u-len][value=custom]").checked = true;
+      refreshUnitBox(); saveUnitPrefs();
+    });
+    $("#u-custom").addEventListener("input", () => {
+      document.querySelector("input[name=u-len][value=custom]").checked = true;
+      refreshUnitBox(); saveUnitPrefs();
+    });
+    $("#u-build").addEventListener("click", () => buildUnitTest(false));
+    $("#u-again").addEventListener("click", () => buildUnitTest(true));
   }
 
   // ------------------------------------------------------------ drawers
