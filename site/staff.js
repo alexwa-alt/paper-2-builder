@@ -456,8 +456,9 @@
       if (!b) return;
       S.view = b.dataset.view;
       // New drafts can arrive at any time (a job started from GitHub, a fill): reload if the copy is a minute old.
+      // Switch at once; then, if the copy is a minute old, look for new drafts (which redraws only if something changed).
+      render();
       if (S.view !== "generate" && Vault.unlocked && Date.now() - S.loaded > 60 * 1000) reload();
-      else render();
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !d.hidden) close(); });
     $("#staff-body").addEventListener("click", onClick);
@@ -544,6 +545,7 @@
     const body = $("#staff-body");
     if (!S.banks.length) { body.innerHTML = `<p>No question bank is ready for AI questions yet.</p>`; return; }
     const info = await bankInfo(S.bankKey);
+    if (S.view !== "generate") return;          // the user switched tab while this was loading
     const structured = isStructured(S.bankKey);
     const theory = isTheory(S.bankKey);
     const skills = Object.entries(theory ? TYPES() : SKILLS()).filter(([k]) => k !== "tests");
@@ -642,6 +644,7 @@
         a reserved question can't be undone: once a question has been public it stays in the repository's history.</p></div>
       <div id="r-list"><p class="muted">Loading…</p></div>`;
     const info = await bankInfo(S.bankKey);
+    if (S.view !== "released") return;          // the user switched tab while this was loading
     const live = [...info.released].reverse();
     const reserved = info.private.filter((q) => q.status === "reserved").reverse();
     const hidden = info.private.filter((q) => q.status === "hidden").reverse();
