@@ -20,6 +20,8 @@ It works in three stages:
    - a check that each question is filed in the right section;
    - question type (Paper 2 and Paper 4), or practical skills (Paper 6);
    - total marks (Paper 4 and Paper 6).
+
+   **To finish tagging in one go (paid):** run workflow **2b. Tag all remaining questions with Claude (paid)** by hand. It sends every untagged question to Claude's Message Batches API at once (half the normal API price), waits for the answers (usually under an hour), checks them with the same rules and commits the tags. It prints an estimated cost first and stops if that is above the `max_usd` box (default $40). It needs the `CLAUDE_API_KEY` secret (see [Generating questions](#generating-questions-teachers-only)) and only tags subjects whose syllabus the Gemini tagger has already read. Settings are under `claude_tagging:` in `config.yaml`. Once it has finished you can disable workflow 2. To see the estimate without spending anything: `python scripts/tag_claude.py submit --dry-run`.
 3. **Publish** (GitHub Pages). A static site for filtering questions and downloading a PDF practice paper with an optional cover page and answer key or mark schemes.
 4. **Generate** (optional, teachers only). New Paper 2 multiple-choice questions written by AI, checked, approved by a teacher and then shown on the site beside the past-paper questions, marked "AI-written". See [Generating questions](#generating-questions-teachers-only).
 
@@ -178,7 +180,7 @@ This writes the questions and their images to `gen-test/`. It needs `GEMINI_API_
 ```
 config.yaml                     settings, subjects, banks and contents pages
 input/                          syllabus PDFs (bank PDFs live on the release)
-scripts/common.py, extract.py, tag.py
+scripts/common.py, extract.py, tag.py, tag_claude.py
 scripts/staff_setup.py          sets up the staff tools from the secrets (run by workflow 0)
 scripts/generator/              AI question writing (generate.py), checks, drawing, applying decisions
 tests/                          tests for the generator (run automatically on every push)
@@ -196,6 +198,7 @@ site/                           the website (published to GitHub Pages)
   setup-staff.yml               0. Set up staff tools (run by hand after setting the secrets)
   extract.yml                   1. Extract questions (run by hand, choose the bank)
   tag.yml                       2. Tag questions with Gemini (hourly)
+  tag-claude.yml                2b. Tag all remaining questions with Claude (paid, run by hand)
   pages.yml                     3. Publish site (automatic)
   generate.yml                  4. Generate questions (staff; started from the website)
   review.yml                    5. Apply staff decisions (started from the website)

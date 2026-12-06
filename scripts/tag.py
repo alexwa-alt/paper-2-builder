@@ -23,6 +23,7 @@ import os
 import re
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
@@ -380,8 +381,11 @@ def syllabus_topic(bank_title, chapter, syllabus_chapters):
     return best if score >= 0.5 else chapter
 
 
-def tag_batch(client, cfg, bank, batch, chapter, syllabus, sections, tags, chapter_title=""):
-    gcfg = cfg["gemini"]
+def batch_prompt(cfg, bank, batch, chapter, syllabus, sections, chapter_title=""):
+    """The request for one batch, shared by Gemini (tag.py) and Claude (tag_claude.py).
+
+    Returns (parts, check): parts is a list of strings and image Paths in order; check holds
+    what apply_results needs to validate the answer."""
     kind = bank["kind"]
     focus = bank.get("focus", "practical")
     if focus == "theory":
@@ -395,8 +399,6 @@ def tag_batch(client, cfg, bank, batch, chapter, syllabus, sections, tags, chapt
     objectives = [o for o in syllabus["objectives"] if o["code"].split(".")[0] == str(topic)]
     if len(objectives) < 3:   # the bank's topic numbers don't line up with the syllabus
         objectives = syllabus["objectives"]
-    valid_codes = {o["code"] for o in syllabus["objectives"]}
-    valid_sections = {s["code"] for s in sections}
     titles = {s["code"]: s["title"] for s in sections}
     template = (MCQ_PROMPT if kind == "mcq"
                 else THEORY_PROMPT if focus == "theory" else STRUCTURED_PROMPT)
@@ -414,8 +416,33 @@ def tag_batch(client, cfg, bank, batch, chapter, syllabus, sections, tags, chapt
         if kind == "mcq":
             intro += f'; correct answer {q["answer"] or "unknown"}'
         parts.append(intro + ".")
-        parts.extend(image_part(p) for p in question_images(q))
+        parts.extend(question_images(q))
+    check = {"kind": kind, "focus": focus, "skills_allowed": skills_allowed,
+             "valid_codes": {o["code"] for o in syllabus["objectives"]},
+             "valid_sections": {s["code"] for s in sections}}
+    return parts, check
 
+
+def apply_results(result, batch, check, tags, model, max_attempts):
+    """Save each question's checked tags, or count a failed attempt. Returns how many were saved."""
+    returned = {str(r.get("id")): r for r in (result or {}).get("results", []) if isinstance(r, dict)}
+    ok = 0
+    for q in batch:
+        clean = validate(returned.get(q["id"], {}), check["kind"], check["valid_codes"],
+                         check["valid_sections"], check["skills_allowed"], check["focus"])
+        if clean is None:
+            record_failure(tags, q["id"], "missing or invalid tags in response", max_attempts)
+            continue
+        clean.update({"model": model, "updated": now()})
+        tags[q["id"]] = clean
+        ok += 1
+    return ok
+
+
+def tag_batch(client, cfg, bank, batch, chapter, syllabus, sections, tags, chapter_title=""):
+    gcfg = cfg["gemini"]
+    parts, check = batch_prompt(cfg, bank, batch, chapter, syllabus, sections, chapter_title)
+    parts = [image_part(p) if isinstance(p, Path) else p for p in parts]
     try:
         result, used = ask(client, model_list(gcfg), parts)
     except QuotaExhausted:
@@ -424,20 +451,7 @@ def tag_batch(client, cfg, bank, batch, chapter, syllabus, sections, tags, chapt
         for q in batch:
             record_failure(tags, q["id"], f"request failed: {e}", gcfg["max_attempts"])
         return 0
-
-    returned = {str(r.get("id")): r for r in result.get("results", []) if isinstance(r, dict)}
-    ok = 0
-    for q in batch:
-        clean = validate(returned.get(q["id"], {}), kind, valid_codes, valid_sections,
-                         skills_allowed, focus)
-        if clean is None:
-            record_failure(tags, q["id"], "missing or invalid tags in response",
-                           gcfg["max_attempts"])
-            continue
-        clean.update({"model": used, "updated": now()})
-        tags[q["id"]] = clean
-        ok += 1
-    return ok
+    return apply_results(result, batch, check, tags, used, gcfg["max_attempts"])
 
 
 # ---------------------------------------------------------------- repeats

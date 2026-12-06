@@ -26,6 +26,14 @@ gemini:
   seconds_between_requests: 15
   max_attempts: 3           # give up on a question after this many failed tagging attempts
 
+# Tagging every remaining question in one paid go (workflow "2b. Tag all remaining questions with Claude",
+# scripts/tag_claude.py). Uses the Message Batches API, which costs half the normal price.
+claude_tagging:
+  model: claude-opus-5-5
+  effort: medium            # low, medium or high: how hard Claude thinks (higher costs more)
+  max_usd: 40               # default spending cap; the workflow stops before sending if the estimate is higher
+  prices: {input: 2.0, output: 10.0}   # US$ per million tokens at batch (half) price, for the estimate and log
+
 # Writing new Paper 2 questions with AI (website: Generate questions; README "Generating questions").
 # Drafts wait in the encrypted draft bank until a teacher approves them.
 generator:
