@@ -211,6 +211,7 @@
     <button id="preview-paper" class="wide" disabled>Preview paper</button>
     <button id="download" class="primary wide" disabled>Download PDF</button>
     <button id="download-word" class="wide" disabled title="An editable version: the questions are pictures, but the cover, headings and answer key are Word text">Download Word (.docx)</button>
+    <button id="download-kahoot" class="wide" hidden>Kahoot quiz (.xlsx)</button>
     <button id="clear-paper" class="ghost wide" disabled>Clear paper</button>
   </aside>
   <aside id="decisions" class="panel paper decisions" aria-label="Your decisions" hidden>
@@ -238,6 +239,19 @@
   <div class="preview-body" id="preview-list"></div>
 </div>
 
+<dialog id="kahoot-dialog" class="kahoot-dialog" aria-labelledby="kahoot-title">
+  <h2 id="kahoot-title">Kahoot quiz</h2>
+  <p id="kahoot-summary"></p>
+  <div id="kahoot-left-out"></div>
+  <label class="field inline"><span>Time for each question (seconds)</span>
+    <select id="kahoot-time"></select></label>
+  <p class="muted small">Kahoot takes plain text only, so questions that need a diagram, graph or table, or whose wording is too long, are left out (never shortened). The wording was typed by AI from the exam pictures: read it through before using it in class. In Kahoot, create a quiz and choose its spreadsheet import, then pick this file.</p>
+  <div class="dialog-actions">
+    <button id="kahoot-go" class="primary">Download .xlsx</button>
+    <button id="kahoot-cancel">Cancel</button>
+  </div>
+</dialog>
+
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" hidden>
   <div class="splash-inner">
     <p class="splash-kicker">Cambridge IGCSE past papers</p>
@@ -251,6 +265,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="paper.js"></script>
 <script src="word.js"></script>
+<script src="kahoot.js"></script>
 <script src="vault.js"></script>
 <script src="staff.js"></script>
 <script src="unittest.js"></script>

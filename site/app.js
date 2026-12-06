@@ -770,6 +770,7 @@
     $("#download").disabled = $("#download-word").disabled = n === 0;
     $("#preview-paper").disabled = n === 0;
     $("#clear-paper").disabled = n === 0;
+    updateKahoot();
     let k = 0;
     $("#paper-list").innerHTML = secs.map((sec) => {
       const marks = PaperPDF.totalMarks(sec.questions, bankKind(sec.bank));
@@ -807,6 +808,7 @@
     $("#download").disabled = $("#download-word").disabled = ids.length === 0;
     $("#preview-paper").disabled = ids.length === 0;
     $("#clear-paper").disabled = ids.length === 0;
+    updateKahoot();
     $("#paper-list").innerHTML = ids.map((id, i) => paperItemHTML(state.byId.get(id), i, i + 1, ids.length)).join("");
     const auto = PaperPDF.suggestMinutes(qs, state.bank.kind, state.bank.minutes_per_mark);
     const mins = +$("#p-time").value || auto;
@@ -935,10 +937,68 @@
     });
     $("#download").addEventListener("click", (e) => downloadPaper(e.currentTarget));
     $("#download-word").addEventListener("click", (e) => downloadPaper(e.currentTarget, "word"));
+    wireKahoot();
     $("#leave-mixed").addEventListener("click", () => showMixed(false));
     $("#u-open-mixed").addEventListener("click", () => showMixed(true));
     $("#auto-build").addEventListener("click", autoBuild);
     wireUnitBox();
+  }
+
+  // ------------------------------------------------------------ Kahoot
+  // The multiple-choice questions a Kahoot quiz can be made from: Paper 2, or Section A of a mixed test.
+  function kahootItems() {
+    if (inMixed()) {
+      const first = mixedSections()[0];
+      return first && first.bank.kind === "mcq" ? first.questions.map((q, i) => ({ q, n: i + 1 })) : [];
+    }
+    return state.bank.kind === "mcq" ? paperQuestions().map((q, i) => ({ q, n: i + 1 })) : [];
+  }
+
+  function updateKahoot() {
+    const items = kahootItems(), btn = $("#download-kahoot");
+    btn.hidden = !items.length;
+    if (!items.length) return;
+    const fit = PaperKahoot.plan(items).rows.length;
+    btn.textContent = `Kahoot quiz (.xlsx): ${fit} of ${items.length} question${items.length === 1 ? "" : "s"} fit`;
+    btn.disabled = fit === 0;
+  }
+
+  function openKahoot() {
+    const items = kahootItems(), dlg = $("#kahoot-dialog");
+    const p = PaperKahoot.plan(items), out = PaperKahoot.summarise(p.skipped);
+    const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    $("#kahoot-summary").textContent = `${p.rows.length} of ${plural(items.length, "question")} can go into the quiz` +
+      (inMixed() ? " (Section A only)." : ".");
+    $("#kahoot-left-out").innerHTML = out.length
+      ? `<p>Left out:</p><ul>${out.map((o) => `<li>${plural(o.count, "question")}: ${esc(o.reason)} (${o.numbers.map((n) => `Q${n}`).join(", ")})</li>`).join("")}</ul>`
+      : "";
+    $("#kahoot-time").innerHTML = PaperKahoot.TIME_LIMITS.map((t) =>
+      `<option value="${t}"${t === PaperKahoot.DEFAULT_TIME ? " selected" : ""}>${t}</option>`).join("");
+    $("#kahoot-go").disabled = !p.rows.length;
+    dlg.showModal();
+  }
+
+  async function downloadKahoot() {
+    const btn = $("#kahoot-go"), label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Building…";
+    try {
+      const rows = PaperKahoot.plan(kahootItems(), { time: +$("#kahoot-time").value }).rows;
+      await PaperKahoot.download(rows, $("#p-title").value.trim() || "quiz");
+      $("#kahoot-dialog").close();
+    } catch (err) {
+      console.error(err);
+      alert("The Kahoot file couldn't be built: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  }
+
+  function wireKahoot() {
+    $("#download-kahoot").addEventListener("click", openKahoot);
+    $("#kahoot-go").addEventListener("click", downloadKahoot);
+    $("#kahoot-cancel").addEventListener("click", () => $("#kahoot-dialog").close());
   }
 
   // format: "pdf" or "word" (an editable .docx, see site/word.js).

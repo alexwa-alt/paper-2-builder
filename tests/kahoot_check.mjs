@@ -28,9 +28,9 @@ check(ok("What is [H+] in acid?\nA a\nB b\nC c\nD d").ok, "a short bracket like 
 check(ok("Which row? [table] A a B b C c D d").reason === "needs its picture", "[table] note not rejected");
 check(ok("Which?\nmass | pressure\nA a\nB b\nC c\nD d").reason === "has a table", "bare | table not rejected");
 check(ok("Which?\n| | x |\n|---|---|\n| A | y |\nA a\nB b\nC c\nD d").reason === "has a table", "table not rejected");
-check(ok("x".repeat(96) + "?\nA a\nB b\nC c\nD d").reason === "question too long", "long question not rejected");
-check(ok("Short?\nA a\nB b\nC c\nD " + "y".repeat(61)).reason === "an answer is too long", "long answer not rejected");
-check(ok("x".repeat(95) + "\nA " + "y".repeat(60) + "\nB b\nC c\nD d").ok, "limits are inclusive (95 and 60 fit)");
+check(ok("x".repeat(121) + "?\nA a\nB b\nC c\nD d").reason === "question too long", "long question not rejected");
+check(ok("Short?\nA a\nB b\nC c\nD " + "y".repeat(76)).reason === "an answer is too long", "long answer not rejected");
+check(ok("x".repeat(120) + "\nA " + "y".repeat(75) + "\nB b\nC c\nD d").ok, "limits are inclusive (120 and 75 fit)");
 check(!K.check({ id: "n", answer: "A", tag: null }).ok, "question with no tag should be rejected");
 let threw = false; try { K.plan([], { time: 25 }); } catch { threw = true; }
 check(threw, "an invalid time limit should be refused");
@@ -40,13 +40,15 @@ check(p.rows.length === 1 && p.rows[0].n === 3 && p.rows[0].time === 20 && p.ski
 // ---- the real banks
 const BANKS = [["physics-p2", "data"], ["biology-p2", "data/biology/p2"]];
 const summary = [];
+let physicsRows = [];
 for (const [name, dir] of BANKS) {
   const qf = join(SITE, dir, "questions.json"), tf = join(SITE, dir, "tags.json");
   if (!existsSync(qf) || !existsSync(tf)) continue;
   const qd = JSON.parse(readFileSync(qf, "utf8")), tags = JSON.parse(readFileSync(tf, "utf8"));
   const qs = (qd.questions || qd).map((x) => ({ ...x, tag: tags[x.id] || null }));
   const out = K.plan(qs);
-  summary.push({ bank: name, questions: qs.length, exported: out.rows.length, left_out: K.summarise(out.skipped).map((s) => `${s.reason}: ${s.count}`) });
+  const fits = qs.filter((x) => K.check(x).ok).length;            // before the 200-question cap
+  summary.push({ bank: name, questions: qs.length, fit: fits, in_one_file: out.rows.length, left_out: K.summarise(out.skipped).map((s) => `${s.reason}: ${s.count}`) });
   for (const row of out.rows) {
     const id = row.id;
     check(row.question.length <= K.LIMITS.question, `${id}: question over ${K.LIMITS.question} characters`);
@@ -56,10 +58,27 @@ for (const [name, dir] of BANKS) {
     check(new Set(row.answers).size >= 3, `${id}: answers look the same: ${row.answers.join(" / ")}`);
   }
   check(out.rows.length + out.skipped.length === qs.length, `${name}: rows and left-out questions don't add up`);
-  // Guard against the parser quietly breaking: roughly 8% (physics) and 25% (biology) of questions fit.
-  const min = name === "physics-p2" ? 90 : 250;
-  check(out.rows.length >= min, `${name}: only ${out.rows.length} questions fit, expected at least ${min}`);
+  check(out.rows.length <= K.MAX_QUESTIONS, `${name}: more than ${K.MAX_QUESTIONS} rows`);
+  // Guard against the parser quietly breaking: roughly 13% (physics) and 30% (biology) of questions fit.
+  const min = name === "physics-p2" ? 150 : 400;
+  check(fits >= min, `${name}: only ${fits} questions fit, expected at least ${min}`);
+  if (name === "physics-p2") physicsRows = out.rows;
 }
 check(summary.length > 0, "no question banks were found");
+
+// ---- the .xlsx file: written into Kahoot's template; tests/test_kahoot.py reads it back with openpyxl
+const JSZip = require("jszip");
+const template = readFileSync(join(SITE, "kahoot-template.xlsx"));
+const sample = physicsRows.slice(0, 12);
+sample[0] = { ...sample[0], question: 'Is 5 < 6 & "quoted" <b>bold</b>?', answers: ["a & b", "<c>", "d \" e", "f 'g'"], correct: 2, time: 20 };
+if (process.env.KAHOOT_OUT) {
+  const { writeFileSync } = await import("node:fs");
+  writeFileSync(process.env.KAHOOT_OUT, await K.writeXlsx(sample, template, JSZip));
+  writeFileSync(process.env.KAHOOT_OUT + ".json", JSON.stringify(sample));
+}
+let refused = false;
+try { await K.writeXlsx([], template, JSZip); } catch { refused = true; }
+check(refused, "an empty file should be refused");
+try { await K.writeXlsx(Array(201).fill(sample[1]), template, JSZip); check(false, "201 rows should be refused"); } catch { /* expected */ }
 console.log(JSON.stringify({ summary, problems }, null, 1));
 process.exit(problems.length ? 1 : 0);

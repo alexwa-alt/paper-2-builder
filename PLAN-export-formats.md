@@ -1,6 +1,6 @@
 # Plan: Word and Kahoot downloads for a built paper
 
-Status: **Word export built** (`site/word.js`, tests in `tests/word_check.mjs`). Kahoot: the fit check and row-making are built (`site/kahoot.js`, `tests/kahoot_check.mjs`); the `.xlsx` writer and the menu item are waiting for a copy of Kahoot's official template. Same style as the other `PLAN-*.md` files. Before starting, check it against
+Status: **Word export built** (`site/word.js`, tests in `tests/word_check.mjs`). Kahoot export built too (`site/kahoot.js`, `site/kahoot-template.xlsx`, `tests/kahoot_check.mjs`). Note: Kahoot's actual template says question 120 / answer 75 characters, 200 questions and a longer list of time limits, so the build uses those, not the stricter 95 / 60 figures below. Same style as the other `PLAN-*.md` files. Before starting, check it against
 whatever has changed on `main`.
 
 ## Scope

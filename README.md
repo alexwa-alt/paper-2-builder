@@ -86,6 +86,7 @@ It works in three stages:
 - **Paper 2:** compiled papers flow the questions down the page, with an optional cover page (with an answer grid) and an answer key.
 - **Paper 4 and Paper 6:** every question starts on a new page and keeps its original page breaks. Mark schemes can be added at the end. The suggested time on the cover page is 1 minute per mark for Paper 4 and 1.5 for Paper 6 (`minutes_per_mark` in `config.yaml`).
 - **Download PDF** or **Download Word (.docx)** (under *Your paper*, and in the preview). The Word file is the same paper, with the same cover page, section headings, answer key and mark schemes, in a file a teacher can edit: change the title or instructions, delete or move questions, add writing space. The questions and mark schemes are still pictures (that is how past-paper questions are stored), so they can be moved or deleted but not retyped. Everything around them is real Word text. It works for Paper 2, 4, 6 and mixed tests, and uses the same options as the PDF (cover page, answer key or mark schemes, references). Page breaks follow Word's own layout, so they won't match the PDF exactly. The Word library (`docx`, from jsDelivr) is only loaded when you first press the Word button, so if a school network blocks it, only Word downloads stop working.
+- **Kahoot quiz (.xlsx)** appears under *Your paper* for Paper 2 (and for Section A of a mixed test). It makes a spreadsheet in Kahoot's own import template (`site/kahoot-template.xlsx`, filled in place so Kahoot's layout is untouched) that you import in Kahoot. The button shows how many of your questions fit, e.g. "12 of 40 questions fit". Kahoot takes plain text only (question up to 120 characters, answers up to 75, at most 200 questions), so questions that need a diagram, graph or table, or are too long, are **left out, never shortened**; a dialog lists which and why, and lets you choose the time per question. Roughly 13% of Physics and 30% of Biology Paper 2 questions fit. The wording is the AI transcription used for searching, so read it through before using it in class. The rules are in `site/kahoot.js`, checked on the real banks by `tests/test_kahoot.py`.
 - Papers are remembered in that browser until you clear them.
 - Links include the bank, e.g. `…/#biology-p6`, so you can bookmark one.
 
@@ -218,6 +219,7 @@ tests/                          tests for the generator and the Word builder (ru
                                 (the Word test needs `npm ci --prefix tests` once; it installs docx and jsPDF)
 site/                           the website (published to GitHub Pages)
   paper.js, word.js             build the PDF and the Word file (the cover-page wording is shared)
+  kahoot.js, kahoot-template.xlsx   the Kahoot quiz file (which questions fit, and Kahoot's own template)
   data/manifest.json            which subjects and banks exist (generated)
   data/, images/                Physics Paper 2 (data/syllabus.json = Physics objectives)
   data/p6/, images/p6/          Physics Paper 6 (Physics Paper 4 goes in data/physics/p4/)
