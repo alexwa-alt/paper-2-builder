@@ -1,16 +1,25 @@
-"""Apply teachers' decisions from the website's draft bank to the questions (run by review.yml).
+"""Apply teachers' decisions from the website to the AI-written questions (run by review.yml).
 
 The request (encrypted, vault.py) holds:
-  {"kind": "review", "sent": ms, "decisions": [
-      {"bank": "physics-p2", "id": "gen-0003", "action": "approve" | "reject" | "hide" | "restore",
-       "reason": "...",                      # reject / hide: fed back to the writer as things to avoid
-       "edit": {"stem", "options", "answer", "explanation", "table"}}]}   # approve only, optional
+  {"kind": "review", "sent": ms,
+   "groups": [{"bank": "physics-p2", "action": "approve", "ids": ["gen-0003", "gen-0004"]}],   # many at once
+   "decisions": [                                                                            # one at a time
+      {"bank": "physics-p2", "id": "gen-0003", "action": "...",
+       "reason": "...",                      # reject / hide / remove: fed back to the writer as things to avoid
+       "edit": {"stem", "options", "answer", "explanation", "table"}}]}   # approve / reserve only, optional
        (a structured draft's edit: {"context", "table", "parts": [{"text", "marks", "mark_points"}, ...]})
 
-approve: the draft (with any small edits) is drawn as a PNG and added to the bank's public generated.json, so
-         students see it; it leaves the draft bank.
-reject:  the draft is deleted.
-hide / restore: a released question is taken off the site or put back (it stays in generated.json).
+Drafts:
+  approve (release): drawn as images and added to the bank's public generated.json, so students see it.
+  reserve:           drawn as images and kept ENCRYPTED in the private store, for staff only (unseen tests).
+  reject:            deleted.
+Released questions:
+  hide:              taken off the site: moved into the private store (images encrypted, public copies deleted).
+Private questions:
+  restore:           a hidden question goes back on the site.
+  release:           a reserved question is released to students (one way: it can never be made private again,
+                     because the repository's history keeps every public file).
+  remove:            a reserved or hidden question is deleted.
 """
 import argparse
 import os
@@ -117,11 +126,34 @@ def released_entry(cfg, draft):
     }
 
 
-def apply(cfg, data_store, decisions):
-    """Apply decisions; returns (counts, changed banks). Raises nothing for a single bad decision: it is skipped."""
-    counts = {"approved": 0, "rejected": 0, "hidden": 0, "restored": 0, "skipped": 0}
-    generated = {}
-    changed = set()
+DRAFT_ACTIONS = ("approve", "reserve", "reject")
+COUNT_NAMES = {"approve": "released", "reserve": "reserved", "reject": "rejected", "hide": "hidden",
+               "restore": "restored", "release": "released", "remove": "removed"}
+
+
+def expand(req):
+    """The request's decisions as one list: grouped ones (no reason or edit) first, then the individual ones."""
+    out = []
+    for g in req.get("groups") or []:
+        out += [{"bank": g.get("bank", ""), "id": qid, "action": g.get("action", "")} for qid in g.get("ids") or []]
+    return out + list(req.get("decisions") or [])
+
+
+def note(data_store, bank_id, reason, text):
+    if reason:
+        data_store["notes"].append({"date": store.now(), "bank": bank_id, "reason": reason, "stem": text[:120]})
+
+
+def entry_text(q):
+    return (q.get("tag") or {}).get("text") or ""
+
+
+def apply(cfg, data_store, decisions, key=None):
+    """Apply decisions; returns (counts, changed banks). Raises nothing for a single bad decision: it is skipped.
+    key: the staff key, needed for anything that touches the private store (reserve, hide and the rest)."""
+    counts = {"released": 0, "reserved": 0, "rejected": 0, "hidden": 0, "restored": 0, "removed": 0, "skipped": 0}
+    generated, private = {}, {}
+    changed, changed_private = set(), set()
 
     def gen(bank_id):
         if bank_id not in generated:
@@ -129,47 +161,87 @@ def apply(cfg, data_store, decisions):
             generated[bank_id] = store.load_generated(cfg, bank_id)
         return generated[bank_id]
 
+    def priv(bank_id):
+        if key is None:
+            raise ValueError("the private store needs the staff key")
+        if bank_id not in private:
+            get_bank(cfg, bank_id)
+            private[bank_id] = store.load_private(key, bank_id)
+        return private[bank_id]
+
+    def find(questions, qid):
+        return next((x for x in questions if x["id"] == qid), None)
+
     for d in decisions:
         bank_id, qid, action = d.get("bank", ""), d.get("id", ""), d.get("action", "")
         reason = str(d.get("reason") or "").strip()[:300]
         try:
-            if action in ("approve", "reject"):
+            if action in DRAFT_ACTIONS:
                 drafts = store.bank_store(data_store, bank_id)["drafts"]
-                draft = next((q for q in drafts if q["id"] == qid), None)
+                draft = find(drafts, qid)
                 if draft is None:
-                    raise LookupError("not in the draft bank (already decided?)")
-                if action == "approve":
+                    raise LookupError("not in the draft bank (already decided by someone else?)")
+                if action == "reject":
+                    note(data_store, bank_id, reason,
+                         draft.get("stem") or draft.get("summary") or draft.get("context") or "")
+                else:
+                    p = priv(bank_id) if action == "reserve" else None
                     apply_edit(draft, d.get("edit"))
                     entry = released_entry(cfg, draft)
-                    g = gen(bank_id)
-                    g["questions"] = [q for q in g["questions"] if q["id"] != qid] + [entry]
-                    counts["approved"] += 1
-                    changed.add(bank_id)
-                else:
-                    counts["rejected"] += 1
-                    if reason:
-                        data_store["notes"].append({"date": store.now(), "bank": bank_id, "reason": reason,
-                                                    "stem": (draft.get("stem") or draft.get("summary") or "")[:120]})
+                    if action == "approve":
+                        g = gen(bank_id)
+                        g["questions"] = [q for q in g["questions"] if q["id"] != qid] + [entry]
+                        changed.add(bank_id)
+                    else:
+                        store.to_private(key, bank_id, entry, "reserved")
+                        p["questions"] = [q for q in p["questions"] if q["id"] != qid] + [entry]
+                        changed_private.add(bank_id)
                 drafts.remove(draft)
-            elif action in ("hide", "restore"):
+            elif action == "hide":
                 g = gen(bank_id)
-                q = next((x for x in g["questions"] if x["id"] == qid), None)
+                q = find(g["questions"], qid)
                 if q is None:
-                    raise LookupError("not a released question")
-                q["status"] = "hidden" if action == "hide" else "live"
-                counts["hidden" if action == "hide" else "restored"] += 1
+                    raise LookupError("not a question on the site")
+                p = priv(bank_id)
+                store.to_private(key, bank_id, q, "hidden")
+                g["questions"].remove(q)
+                p["questions"] = [x for x in p["questions"] if x["id"] != qid] + [q]
                 changed.add(bank_id)
-                if action == "hide" and reason:
-                    data_store["notes"].append({"date": store.now(), "bank": bank_id, "reason": reason,
-                                                "stem": q["tag"]["text"][:120]})
+                changed_private.add(bank_id)
+                note(data_store, bank_id, reason, entry_text(q))
+            elif action in ("restore", "release", "remove"):
+                p = priv(bank_id)
+                q = find(p["questions"], qid)
+                wanted = {"restore": ("hidden",), "release": ("reserved",), "remove": ("reserved", "hidden")}[action]
+                if q is None or q.get("status") not in wanted:
+                    raise LookupError("not a " + " or ".join(wanted) + " question")
+                p["questions"].remove(q)
+                changed_private.add(bank_id)
+                if action == "remove":
+                    store.delete_private_images(q)
+                    note(data_store, bank_id, reason, entry_text(q))
+                else:
+                    store.to_public(key, q)
+                    if action == "release":
+                        q["released"] = store.now()
+                    g = gen(bank_id)
+                    g["questions"] = [x for x in g["questions"] if x["id"] != qid] + [q]
+                    changed.add(bank_id)
             else:
                 raise ValueError(f"unknown action {action!r}")
+            counts[COUNT_NAMES[action]] += 1
         except (LookupError, ValueError) as e:
             counts["skipped"] += 1
             print(f"::warning::Skipped a decision ({action} {qid}): {e}", flush=True)
     for bank_id in changed:
         store.save_generated(cfg, bank_id, generated[bank_id])
-    return counts, changed
+    for bank_id in changed_private:
+        store.save_private(key, bank_id, private[bank_id])
+    return counts, changed | changed_private
+
+
+def all_banks(cfg):
+    return [f"{s}-{b}" for s, subj in cfg["subjects"].items() for b in subj["banks"]]
 
 
 def main(argv=None):
@@ -185,13 +257,18 @@ def main(argv=None):
         sys.exit(f"::error::{e}")
 
     def run():
+        moved = store.move_hidden(cfg, key, all_banks(cfg))    # questions hidden before the private store existed
+        if moved:
+            print(f"Moved {moved} hidden question(s) into the private store.", flush=True)
         data_store = store.load(key)
-        result = apply(cfg, data_store, req.get("decisions") or [])
+        result = apply(cfg, data_store, expand(req), key)
         store.save(key, data_store)
         return result
     if args.push:
         import sync
-        counts, changed = sync.publish(run, ["site/data", "site/images"], "Apply staff decisions on AI questions")
+        # Many teachers may send decisions at once: sync.py saves on top of whatever the others saved first.
+        counts, changed = sync.publish(run, ["site/data", "site/images"], "Apply staff decisions on AI questions",
+                                       attempts=30)
     else:
         counts, changed = run()
     print(", ".join(f"{v} {k}" for k, v in counts.items()), flush=True)

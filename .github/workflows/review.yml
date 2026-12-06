@@ -1,26 +1,31 @@
 name: 5. Apply staff decisions
+run-name: "5. Apply staff decisions ${{ inputs.ticket }}"
 
-# Started from the website's Draft bank ("Send decisions"). Approved questions are drawn as images and added to
-# the bank's public generated.json; rejected drafts are deleted; released questions can be hidden or restored.
+# Started from the website ("Send decisions"). Released questions are drawn as images and added to the bank's
+# public generated.json; reserved ones are drawn and kept encrypted for staff; rejected drafts are deleted; questions
+# on the site can be hidden (moved into encrypted storage) and private ones restored, released or removed.
 # The request is encrypted with the staff password, so this public log shows no question text or reasons.
+#
+# No concurrency group: many teachers may send decisions at the same time, and GitHub keeps only one waiting job
+# per group (it cancels the others). Instead every job saves on top of the newest version (scripts/generator/sync.py).
 on:
   workflow_dispatch:
     inputs:
       request:
         description: "Encrypted request from the website"
         required: true
+      ticket:
+        description: "Reference number, so the website can follow its own job (no question data)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
 
-concurrency:
-  group: data-writes
-  cancel-in-progress: false
-
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

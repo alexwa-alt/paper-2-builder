@@ -51,7 +51,7 @@ def chem(i):
 
 def test_fill_stops_at_target_and_budget(tmp_path, monkeypatch):
     cfg = load_config()
-    monkeypatch.setattr(store, "DRAFTS", tmp_path / "drafts.enc")
+    monkeypatch.setattr(store, "STAFF", tmp_path)
     monkeypatch.setattr(store, "load_generated", lambda c, b: {"questions": []})   # ignore the real released questions
     lock = vault.new_lock("a-long-password", "tok", "x/y", "main")
     key = vault.key_from_lock(lock, "a-long-password")

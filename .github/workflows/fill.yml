@@ -1,6 +1,6 @@
 name: 6. Fill a bank (staff)
 
-# Writes AI draft questions round after round until a bank holds the target number (drafts + released) or the
+# Writes AI draft questions round after round until a bank holds the target number (drafts + released + reserved) or the
 # spending cap is reached. Start it by hand: Actions -> "6. Fill a bank (staff)" -> Run workflow.
 # Drafts still wait in the encrypted draft bank for a teacher's approval. A GitHub job can run for at most 6 hours,
 # so this one stops after about 5 and starts itself again (same fill id, so the same spending cap) until done.

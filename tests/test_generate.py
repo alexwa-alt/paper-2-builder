@@ -81,7 +81,7 @@ def test_dry_run_writes_json_and_images(tmp_path, monkeypatch):
 def test_writes_to_encrypted_store(tmp_path, monkeypatch):
     import vault
     lock = vault.new_lock("correct horse battery")
-    monkeypatch.setattr(store, "DRAFTS", tmp_path / "drafts.enc")
+    monkeypatch.setattr(store, "STAFF", tmp_path)
     monkeypatch.setattr(store, "load_lock", lambda: lock)
     monkeypatch.setenv("SITE_PASSWORD", "correct horse battery")
     writer = FakeEngine([{"questions": [Q1, Q3]}])
@@ -91,9 +91,9 @@ def test_writes_to_encrypted_store(tmp_path, monkeypatch):
     req = vault.seal_request(key, {"kind": "generate", "bank": "physics-p2", "count": 2, "section": "1.1",
                                    "sent": __import__("time").time() * 1000})
     assert generate.main(["--request", req]) == 0
-    raw = (tmp_path / "drafts.enc").read_bytes()
-    assert b"micrometer" not in raw                      # unreadable without the password
-    data = store.load(key, tmp_path / "drafts.enc")
+    raw = b"".join(f.read_bytes() for f in tmp_path.glob("**/*.enc"))
+    assert raw and b"micrometer" not in raw              # unreadable without the password
+    data = store.load(key)
     drafts = data["banks"]["physics-p2"]["drafts"]
     assert [d["id"] for d in drafts] == ["gen-0001", "gen-0002"]
     assert data["runs"][-1]["drafted"] == 2
@@ -107,3 +107,18 @@ def test_claude_refused_from_site_unless_enabled(monkeypatch):
     with pytest.raises(SystemExit) as e:
         generate.main(["--request", "anything", "--engine", "claude"])
     assert "allow_claude_from_site" in str(e.value)
+
+
+def test_reserved_questions_are_checked_but_never_sent_to_the_ai():
+    cfg = load_config()
+    reserved = {"id": "gen-0900", "section": "1.1", "status": "reserved", "chapter": 1,
+                "tag": {"status": "done", "subpoints": ["1.1.1"], "difficulty": 2,
+                        "text": "Which instrument is most suitable for measuring the diameter of a thin wire?\n"
+                                "A metre rule\nB micrometer screw gauge\nC measuring tape\nD measuring cylinder"}}
+    writer = FakeEngine([{"questions": [Q1, Q3]}, {"questions": [Q3]}])
+    reviewer = FakeEngine([{"verdicts": [{"n": 1, "ok": True}]}, {"verdicts": [{"n": 1, "ok": True}]}])
+    request = {"bank": "physics-p2", "count": 2, "section": "1.1"}
+    drafts, _ = generate.generate(cfg, request, writer, reviewer, store.empty(), random.Random(1), private=[reserved])
+    assert Q1["stem"] not in [d["stem"] for d in drafts]          # a near-copy of the reserved question is refused
+    sent = json.dumps([str(c["contents"]) for c in writer.sent + reviewer.sent])
+    assert "gen-0900" not in sent and "thin wire" not in sent.replace(Q1["stem"], "")

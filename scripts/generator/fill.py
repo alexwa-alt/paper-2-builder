@@ -5,7 +5,7 @@ or a spending cap is reached. Started by the workflow "6. Fill a bank (staff)".
 
 Each round writes ROUND questions with generate.generate() (batches, checks, review and repairs as usual), then
 saves them to the encrypted draft bank (sync.py, so it never overwrites teachers' decisions made meanwhile). The
-bank counts as full when its drafts plus its live released questions reach the target. Spending is added up from
+bank counts as full when its drafts plus its live released and reserved questions reach the target. Spending is added up from
 the draft bank's run log (runs marked with this fill's id), so a restarted job carries on with the same cap.
 Fill runs don't count towards the website's daily run limit. Drafts still need a teacher's approval.
 
@@ -34,9 +34,11 @@ ROUND = 48                 # questions per round (one save per round keeps the r
 PAGES_EVERY_S = 30 * 60    # republish the site this often, so teachers can start approving
 
 
-def have(cfg, data_store, bank_id):
+def have(cfg, data_store, bank_id, private=()):
+    """Drafts, live released questions and reserved (staff-only) questions."""
     live = [q for q in store.load_generated(cfg, bank_id)["questions"] if q.get("status") == "live"]
-    return len(store.bank_store(data_store, bank_id)["drafts"]) + len(live)
+    reserved = [q for q in private if q.get("status") == "reserved"]
+    return len(store.bank_store(data_store, bank_id)["drafts"]) + len(live) + len(reserved)
 
 
 def spent(data_store, fill_id):
@@ -56,8 +58,10 @@ def fill(cfg, key, bank_id, target, max_usd, engine, fill_id, hours, push=False,
     start = last_pages = clock()
     while True:
         data_store = store.load(key)
-        n, usd = have(cfg, data_store, bank_id), spent(data_store, fill_id)
-        print(f"{bank_id}: {n}/{target} questions (drafts + released); ${usd:.2f} of ${max_usd:.2f} spent.", flush=True)
+        private = store.load_private(key, bank_id)["questions"]
+        n, usd = have(cfg, data_store, bank_id, private), spent(data_store, fill_id)
+        print(f"{bank_id}: {n}/{target} questions (drafts + released + reserved); ${usd:.2f} of ${max_usd:.2f} spent.",
+              flush=True)
         if n >= target:
             return "done"
         if usd >= max_usd:
@@ -77,7 +81,7 @@ def fill(cfg, key, bank_id, target, max_usd, engine, fill_id, hours, push=False,
         writer, reviewer, prices = make_engines(round_cfg["generator"], engine)
         request = {"bank": bank_id, "count": count}
         try:
-            drafts, stats = generate.generate(round_cfg, request, writer, reviewer, data_store)
+            drafts, stats = generate.generate(round_cfg, request, writer, reviewer, data_store, private=private)
         except QuotaError as e:
             print(f"::warning::{e}", flush=True)
             return "stopped"

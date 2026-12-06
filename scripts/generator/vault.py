@@ -5,9 +5,16 @@ password check live in site/data/staff/lock.json (public: none of them reveal th
 stored as nonce (12 bytes) + ciphertext. Workflows know the password from the SITE_PASSWORD secret.
 
 Requests from the website (Generate, Review) are encrypted the same way, because workflow inputs are visible to
-anyone on the repository's Actions tab: base64(JSON {"v": 1, "data": base64(nonce + ciphertext)}).
+anyone on the repository's Actions tab. Two forms are accepted:
+  version 1: base64(JSON {"v": 1, "data": base64(nonce + ciphertext)})
+  version 2: "2." + base64(nonce + ciphertext), the plaintext usually gzip-compressed (about half the length, so
+             more decisions fit in GitHub's limit on workflow inputs)
+
+JSON files (the draft bank, the private questions) are gzip-compressed before encryption; seal_json and
+unseal_json do both, and unseal_json also opens older files that were not compressed.
 """
 import base64
+import gzip
 import hashlib
 import json
 import os
@@ -36,6 +43,23 @@ def seal(key, data):
 
 def unseal(key, blob):
     return AESGCM(key).decrypt(blob[:12], blob[12:], None)
+
+
+GZIP_MAGIC = b"\x1f\x8b"
+
+
+def maybe_gunzip(data):
+    """JSON never starts with the gzip header, so compressed and uncompressed plaintext can be told apart."""
+    return gzip.decompress(data) if data[:2] == GZIP_MAGIC else data
+
+
+def seal_json(key, obj):
+    raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
+    return seal(key, gzip.compress(raw, mtime=0))
+
+
+def unseal_json(key, blob):
+    return json.loads(maybe_gunzip(unseal(key, blob)))
 
 
 def b64(b):
@@ -69,11 +93,15 @@ def key_from_lock(lock, password=None):
 
 def open_request(key, text, kind):
     """Decrypt a request sent by the website and check its kind and age."""
+    text = text.strip()
     try:
-        env = json.loads(base64.b64decode(text.strip()))
-        if env.get("v") != 1:
-            raise ValueError("unexpected format")
-        req = json.loads(unseal(key, base64.b64decode(env["data"])))
+        if text.startswith("2."):
+            req = json.loads(maybe_gunzip(unseal(key, base64.b64decode(text[2:]))))
+        else:
+            env = json.loads(base64.b64decode(text))
+            if env.get("v") != 1:
+                raise ValueError("unexpected format")
+            req = json.loads(maybe_gunzip(unseal(key, base64.b64decode(env["data"]))))
     except Exception as e:  # noqa: BLE001 - any failure means "not a request from the site"
         raise BadRequest("the request could not be opened (wrong password or damaged)") from e
     if req.get("kind") != kind:
@@ -84,6 +112,8 @@ def open_request(key, text, kind):
     return req
 
 
-def seal_request(key, req):
+def seal_request(key, req, version=2):
     """The Python twin of Vault.seal in site/vault.js (used by tests and for running by hand)."""
-    return b64(json.dumps({"v": 1, "data": b64(seal(key, json.dumps(req).encode()))}).encode())
+    if version == 1:
+        return b64(json.dumps({"v": 1, "data": b64(seal(key, json.dumps(req).encode()))}).encode())
+    return "2." + b64(seal(key, gzip.compress(json.dumps(req).encode(), mtime=0)))

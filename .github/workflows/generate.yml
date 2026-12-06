@@ -1,6 +1,7 @@
 name: 4. Generate questions (staff)
+run-name: "4. Generate questions (staff) ${{ inputs.ticket }}"
 
-# Writes new Paper 2 multiple-choice questions with AI into the encrypted draft bank (site/data/staff/drafts.enc).
+# Writes new questions with AI into the encrypted draft bank (site/data/staff/drafts/).
 # Normally started from the website (Generate questions -> password), which sends an encrypted request. You can
 # also run it by hand from the Actions tab: leave "request" blank and fill in the other boxes.
 # Teachers then approve or reject the drafts on the website (workflow 5). The log shows counts and cost only,
@@ -11,6 +12,10 @@ on:
       request:
         description: "Encrypted request from the website (leave blank when running by hand)"
         required: false
+      ticket:
+        description: "Reference number, so the website can follow its own job (no question data)"
+        required: false
+        default: ""
       engine:
         description: "AI to write with"
         type: choice
@@ -34,9 +39,8 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: data-writes
-  cancel-in-progress: false
+# No concurrency group: GitHub keeps only one waiting job per group and cancels the rest, which would lose requests
+# when several teachers generate at once. Jobs save on top of each other safely instead (scripts/generator/sync.py).
 
 jobs:
   gemini:

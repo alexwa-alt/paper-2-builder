@@ -3,8 +3,11 @@ import json
 import pytest
 import review_apply
 import store
+import vault
 from common import load_config
 from conftest import mcq
+
+KEY = vault.key_from_lock(vault.new_lock("a long staff password"), "a long staff password")
 
 
 @pytest.fixture
@@ -19,6 +22,9 @@ def setup(tmp_path, monkeypatch):
         return p
     monkeypatch.setattr(review_apply, "bank_paths", paths)
     monkeypatch.setattr(store, "generated_path", lambda c, b: tmp_path / "data" / "generated.json")
+    monkeypatch.setattr(store, "STAFF", tmp_path / "data" / "staff")
+    monkeypatch.setattr(store, "SITE_DIR", tmp_path)
+    assert real(cfg, "physics-p2")["image_prefix"] == "images"     # so site-relative paths resolve inside tmp_path
     data = store.empty()
     for stem in ("Which quantity is a vector?", "Which quantity is a scalar?"):
         d = mcq(stem=stem)
@@ -36,7 +42,7 @@ def test_approve_with_edit_and_reject(setup):
         {"bank": "physics-p2", "id": "gen-0002", "action": "reject", "reason": "too easy"},
         {"bank": "physics-p2", "id": "gen-0009", "action": "approve"},
     ])
-    assert counts["approved"] == 1 and counts["rejected"] == 1 and counts["skipped"] == 1
+    assert counts["released"] == 1 and counts["rejected"] == 1 and counts["skipped"] == 1
     assert store.bank_store(data, "physics-p2")["drafts"] == []
     assert data["notes"][-1]["reason"] == "too easy"
     gen = json.loads((tmp / "data" / "generated.json").read_text())
@@ -54,12 +60,83 @@ def test_bad_edit_is_skipped(setup):
     assert counts["skipped"] == 1 and len(store.bank_store(data, "physics-p2")["drafts"]) == 2
 
 
-def test_hide_and_restore(setup):
+def public(tmp):
+    return json.loads((tmp / "data" / "generated.json").read_text())["questions"]
+
+
+def test_hide_moves_the_question_into_encrypted_storage_and_restore_brings_it_back(setup):
     cfg, data, tmp = setup
-    review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "approve"}])
-    review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "hide", "reason": "wrong unit"}])
+    review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "approve"}], KEY)
+    png = tmp / "images" / "gen" / "gen-0001.png"
+    original = png.read_bytes()
+    counts, _ = review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "hide",
+                                                "reason": "wrong unit"}], KEY)
+    assert counts["hidden"] == 1 and public(tmp) == [] and not png.exists()
+    assert data["notes"][-1]["reason"] == "wrong unit"
+    priv = store.load_private(KEY, "physics-p2")["questions"]
+    assert priv[0]["status"] == "hidden" and priv[0]["image"].endswith(".enc")
+    enc = store.site_file(priv[0]["image"])
+    assert b"vector" not in (tmp / "data" / "staff" / "private" / "physics-p2.enc").read_bytes()
+    assert vault.unseal(KEY, enc.read_bytes()) == original
+    counts, _ = review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "restore"}], KEY)
+    assert counts["restored"] == 1 and png.read_bytes() == original and not enc.exists()
+    q = public(tmp)[0]
+    assert q["status"] == "live" and q["image"] == "images/gen/gen-0001.png" and "public_image" not in q
+    assert not (tmp / "data" / "staff" / "private" / "physics-p2.enc").exists()
+
+
+def test_reserve_keeps_the_question_private_until_it_is_released(setup):
+    cfg, data, tmp = setup
+    counts, _ = review_apply.apply(cfg, data, [
+        {"bank": "physics-p2", "id": "gen-0001", "action": "reserve", "edit": {"answer": "C"}},
+        {"bank": "physics-p2", "id": "gen-0002", "action": "restore"},          # not hidden: skipped
+    ], KEY)
+    assert counts["reserved"] == 1 and counts["skipped"] == 1
+    assert not (tmp / "data" / "generated.json").exists()                     # nothing public at all
+    assert not list((tmp / "images").glob("**/*.png"))
+    q = store.load_private(KEY, "physics-p2")["questions"][0]
+    assert q["status"] == "reserved" and q["answer"] == "C" and q["tag"]["text"].startswith("Which quantity")
+    assert [d["id"] for d in data["banks"]["physics-p2"]["drafts"]] == ["gen-0002"]
+    counts, _ = review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "release"}], KEY)
+    assert counts["released"] == 1
+    live = public(tmp)[0]
+    assert live["status"] == "live" and live["released"] and (tmp / "images" / "gen" / "gen-0001.png").exists()
+    assert store.load_private(KEY, "physics-p2")["questions"] == []
+
+
+def test_remove_deletes_a_private_question_and_its_images(setup):
+    cfg, data, tmp = setup
+    review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "reserve"}], KEY)
+    enc = store.site_file(store.load_private(KEY, "physics-p2")["questions"][0]["image"])
+    assert enc.exists()
+    counts, _ = review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "remove",
+                                                "reason": "ambiguous"}], KEY)
+    assert counts["removed"] == 1 and not enc.exists() and data["notes"][-1]["reason"] == "ambiguous"
+
+
+def test_a_draft_decided_twice_is_skipped_the_second_time(setup):
+    cfg, data, _ = setup
+    first, _ = review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "reject"}], KEY)
+    second, _ = review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "approve"}], KEY)
+    assert first["rejected"] == 1 and second["skipped"] == 1
+
+
+def test_grouped_requests_expand():
+    req = {"groups": [{"bank": "b", "action": "approve", "ids": ["gen-0001", "gen-0002"]}],
+           "decisions": [{"bank": "b", "id": "gen-0003", "action": "reject", "reason": "x"}]}
+    assert review_apply.expand(req) == [
+        {"bank": "b", "id": "gen-0001", "action": "approve"}, {"bank": "b", "id": "gen-0002", "action": "approve"},
+        {"bank": "b", "id": "gen-0003", "action": "reject", "reason": "x"}]
+
+
+def test_questions_hidden_the_old_way_are_moved(setup):
+    cfg, data, tmp = setup
+    review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "approve"},
+                                   {"bank": "physics-p2", "id": "gen-0002", "action": "approve"}], KEY)
     gen = json.loads((tmp / "data" / "generated.json").read_text())
-    assert gen["questions"][0]["status"] == "hidden" and data["notes"][-1]["reason"] == "wrong unit"
-    review_apply.apply(cfg, data, [{"bank": "physics-p2", "id": "gen-0001", "action": "restore"}])
-    gen = json.loads((tmp / "data" / "generated.json").read_text())
-    assert gen["questions"][0]["status"] == "live"
+    gen["questions"][0]["status"] = "hidden"                                # as the old site left it
+    (tmp / "data" / "generated.json").write_text(json.dumps(gen))
+    assert store.move_hidden(cfg, KEY, ["physics-p2"]) == 1
+    assert [q["id"] for q in public(tmp)] == ["gen-0002"] and not (tmp / "images" / "gen" / "gen-0001.png").exists()
+    assert store.load_private(KEY, "physics-p2")["questions"][0]["status"] == "hidden"
+    assert store.move_hidden(cfg, KEY, ["physics-p2"]) == 0                 # safe to run again

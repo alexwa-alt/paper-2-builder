@@ -353,15 +353,19 @@ def stems_for(extra, section):
             for q in extra if q.get("section") == section][-STEMS_IN_PROMPT:]
 
 
-def generate(cfg, request, writer, reviewer, data_store, rng=None):
-    """Write questions for one request. Returns (drafts, per-batch stats). Drafts are not yet in the store."""
+def generate(cfg, request, writer, reviewer, data_store, rng=None, private=()):
+    """Write questions for one request. Returns (drafts, per-batch stats). Drafts are not yet in the store.
+
+    private: the bank's reserved and hidden questions (store.load_private). They count when choosing what the bank
+    needs and in the free near-duplicate check, but are never sent to the AI: reserved questions must stay unseen."""
     rng = rng or random.Random()
     gcfg = cfg["generator"]
     bank_id = request["bank"]
     data = context.load_bank_data(cfg, bank_id)
     bank = data["bank"]
     released = store.load_generated(cfg, bank_id)["questions"]
-    extra = list(store.bank_store(data_store, bank_id)["drafts"]) + list(released)
+    shown = list(store.bank_store(data_store, bank_id)["drafts"]) + list(released)   # may appear in prompts
+    extra = shown + list(private)                                                     # checked by code only
     if bank["kind"] == "mcq":
         size, most = int(gcfg.get("batch_size", 8)), int(gcfg.get("max_questions_per_run", 24))
     else:
@@ -383,7 +387,7 @@ def generate(cfg, request, writer, reviewer, data_store, rng=None):
             b.focus = wanted or context.focus_skills(data, [q for q in extra if "parts" in q or q.get("pages")],
                                                      b.skills, 2, rng, "types" if b.theory else "skills")
         try:
-            kept = b.run(n, examples, stems_for(extra, target["section"]))
+            kept = b.run(n, examples, stems_for(shown, target["section"]))
         except QuotaError as e:
             log(f"::warning::Stopped early: {e}")
             stats.append(b.stats)
@@ -397,6 +401,7 @@ def generate(cfg, request, writer, reviewer, data_store, rng=None):
             add_previews(kept)
         out += kept
         extra += kept
+        shown += kept
         stats.append(b.stats)
         log(f"  written {b.stats['written']}, failed checks {b.stats['failed_checks']}, failed review "
             f"{b.stats['failed_review']}, kept {b.stats['kept']}"
@@ -426,7 +431,7 @@ def save_drafts(key, bank_id, drafts, run, push=False):
         store.save(key, data_store)
     if push:
         import sync
-        sync.publish(apply, [str(store.DRAFTS)], "Add AI draft questions (encrypted)")
+        sync.publish(apply, [str(store.STAFF)], "Add AI draft questions (encrypted)")
     else:
         apply()
 
@@ -502,7 +507,8 @@ def main(argv=None):
 
     writer, reviewer, prices = make_engines(gcfg, engine)
     try:
-        drafts, stats = generate(cfg, request, writer, reviewer, data_store)
+        private = store.load_private(key, request["bank"])["questions"] if key else []
+        drafts, stats = generate(cfg, request, writer, reviewer, data_store, private=private)
     except context.NoData as e:
         log(f"::error::{e}")
         set_output("added", 0)

@@ -32,5 +32,5 @@ def publish(apply, paths, message, attempts=ATTEMPTS, branch="main", sleep=time.
         if git("push", "--quiet", "origin", f"HEAD:{branch}", check=False).returncode == 0:
             return result
         print(f"Someone else saved first; trying again ({attempt}/{attempts}).", flush=True)
-        sleep(2 + random.random() * 5 * attempt)
+        sleep(2 + random.random() * min(5 * attempt, 30))     # spread out jobs that collided
     raise SystemExit("::error::Could not save the changes: the repository kept changing. Try again.")

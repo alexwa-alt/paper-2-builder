@@ -20,15 +20,60 @@ def test_lock_and_key():
     assert "ghp_token" not in json.dumps(lock)
 
 
-def test_store_round_trip(tmp_path):
+@pytest.fixture
+def staff(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "STAFF", tmp_path / "data" / "staff")
+    monkeypatch.setattr(store, "SITE_DIR", tmp_path)
+    return tmp_path / "data" / "staff"
+
+
+def test_store_round_trip(staff):
     key = vault.key_from_lock(vault.new_lock(PASSWORD), PASSWORD)
     data = store.empty()
     store.bank_store(data, "physics-p2")["drafts"].append({"id": store.new_id(data, "physics-p2"), "stem": "secret?"})
-    store.save(key, data, tmp_path / "d.enc")
-    assert b"secret" not in (tmp_path / "d.enc").read_bytes()
-    back = store.load(key, tmp_path / "d.enc")
+    store.save(key, data)
+    assert all(b"secret" not in f.read_bytes() for f in staff.glob("**/*.enc"))
+    back = store.load(key)
     assert back["banks"]["physics-p2"]["drafts"][0] == {"id": "gen-0001", "stem": "secret?"}
     assert back["banks"]["physics-p2"]["next"] == 2
+
+
+def test_old_and_new_request_forms():
+    key = vault.key_from_lock(vault.new_lock(PASSWORD), PASSWORD)
+    body = {"kind": "review", "sent": time.time() * 1000, "groups": [{"bank": "b", "action": "approve",
+                                                                      "ids": [f"gen-{i:04d}" for i in range(1500)]}]}
+    v1, v2 = vault.seal_request(key, body, version=1), vault.seal_request(key, body)
+    assert vault.open_request(key, v1, "review") == vault.open_request(key, v2, "review")
+    assert len(v2) < 60000 < len(v1) * 3            # compressed: 1,500 decisions fit in one workflow input
+
+
+def test_split_draft_bank_rewrites_only_what_changed(staff):
+    key = vault.key_from_lock(vault.new_lock(PASSWORD), PASSWORD)
+    data = store.empty()
+    for sec in ("1.1", "1.1", "2.3"):
+        d = {"id": store.new_id(data, "physics-p2"), "section": sec, "stem": "q"}
+        store.bank_store(data, "physics-p2")["drafts"].append(d)
+    store.save(key, data)
+    files = {f.name: f.read_bytes() for f in staff.glob("drafts/physics-p2/*.enc")}
+    assert set(files) == {"1.1.enc", "2.3.enc"}
+    back = store.load(key)
+    back["banks"]["physics-p2"]["drafts"] = [d for d in back["banks"]["physics-p2"]["drafts"] if d["section"] != "2.3"]
+    store.save(key, back)
+    after = {f.name: f.read_bytes() for f in staff.glob("drafts/physics-p2/*.enc")}
+    assert after == {"1.1.enc": files["1.1.enc"]}          # untouched file kept byte for byte; empty one deleted
+    assert [d["id"] for d in store.load(key)["banks"]["physics-p2"]["drafts"]] == ["gen-0001", "gen-0002"]
+
+
+def test_old_single_file_draft_bank_is_moved(staff):
+    key = vault.key_from_lock(vault.new_lock(PASSWORD), PASSWORD)
+    old = {"version": 1, "banks": {"physics-p2": {"next": 4, "drafts": [{"id": "gen-0003", "section": "1.1"}]}},
+           "notes": [{"reason": "too easy"}], "runs": [{"usd": 1}]}
+    staff.mkdir(parents=True)
+    store.legacy_path().write_bytes(vault.seal(key, json.dumps(old).encode()))      # the old, uncompressed form
+    data = store.load(key)
+    assert data["banks"]["physics-p2"]["next"] == 4 and data["notes"] == old["notes"]
+    store.save(key, data)
+    assert not store.legacy_path().exists() and store.load(key) == data
 
 
 def test_requests():
@@ -46,19 +91,34 @@ def test_requests():
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="Node.js is not installed")
-def test_browser_and_python_agree(tmp_path):
+def test_browser_and_python_agree(staff, tmp_path):
     lock = vault.new_lock(PASSWORD, "ghp_example", "owner/repo")
-    (tmp_path / "lock.json").write_text(json.dumps(lock))
+    staff.mkdir(parents=True, exist_ok=True)
+    (staff / "lock.json").write_text(json.dumps(lock))
     key = vault.key_from_lock(lock, PASSWORD)
     data = store.empty()
-    store.bank_store(data, "physics-p2")["drafts"].append({"id": "gen-0001", "stem": "Which is a vector?"})
-    store.save(key, data, tmp_path / "drafts.enc")
+    store.bank_store(data, "physics-p2")["drafts"].append({"id": "gen-0001", "stem": "Which is a vector?",
+                                                           "section": "1.1"})
+    store.bank_store(data, "physics-p4")["drafts"].append({"id": "gen-0001", "context": "A ball falls.",
+                                                           "section": "1.2"})
+    store.save(key, data)
+    store.save_private(key, "physics-p2", {"questions": [{"id": "gen-0007", "status": "reserved",
+                                                          "image": store.private_image_url("physics-p2", "gen-0007.png")}]})
+    img = store.site_file(store.private_image_url("physics-p2", "gen-0007.png"))
+    img.parent.mkdir(parents=True, exist_ok=True)
+    img.write_bytes(vault.seal(key, b"\x89PNG fake image"))
     script = Path(__file__).with_name("vault_interop.mjs")
     out = subprocess.run(["node", str(script), str(tmp_path), PASSWORD], capture_output=True, text=True, check=True)
     result = json.loads(out.stdout)
     assert result["wrong"] is False and result["ok"] is True
     assert result["token"] == "ghp_example"
     assert result["drafts"]["banks"]["physics-p2"]["drafts"][0]["stem"] == "Which is a vector?"
+    assert result["drafts"]["banks"]["physics-p4"]["drafts"][0]["context"] == "A ball falls."
+    assert result["private"]["questions"][0]["status"] == "reserved"
+    assert result["image"] == "\x89PNG fake image"
     assert result["resumedAfterLogout"] is False and result["resumed"] is True
     req = vault.open_request(key, result["sealed"], "review")
     assert req["decisions"] == [{"id": "gen-0001", "action": "reject"}]
+    assert result["sealed"].startswith("2.")
+    big = vault.open_request(key, result["sealedBig"], "review")
+    assert len(big["groups"][0]["ids"]) == 1500

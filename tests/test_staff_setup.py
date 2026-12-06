@@ -7,7 +7,9 @@ import vault
 @pytest.fixture
 def paths(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "LOCK", tmp_path / "lock.json")
-    monkeypatch.setattr(store, "DRAFTS", tmp_path / "drafts.enc")
+    monkeypatch.setattr(store, "STAFF", tmp_path)
+    monkeypatch.setattr(store, "SITE_DIR", tmp_path)
+    monkeypatch.setattr(store, "move_hidden", lambda cfg, key, banks: 0)     # the real site's generated.json
     return tmp_path
 
 
@@ -52,3 +54,17 @@ def test_refuses_short_password_or_missing_token(paths):
         staff_setup.setup("short", "ghp", "o/r", "main")
     with pytest.raises(SystemExit):
         staff_setup.setup("long enough password", "", "o/r", "main")
+
+
+def test_password_change_reencrypts_private_questions(paths):
+    staff_setup.setup("first password", "ghp_one", "o/r", "main")
+    key = vault.key_from_lock(store.load_lock(), "first password")
+    store.save_private(key, "physics-p2", {"questions": [{"id": "gen-0001", "status": "reserved",
+                                                          "image": store.private_image_url("physics-p2", "a.png")}]})
+    img = store.site_file(store.private_image_url("physics-p2", "a.png"))
+    img.parent.mkdir(parents=True)
+    img.write_bytes(vault.seal(key, b"png bytes"))
+    staff_setup.setup("second password", "ghp_one", "o/r", "main", ["first password"])
+    new = vault.key_from_lock(store.load_lock(), "second password")
+    assert store.load_private(new, "physics-p2")["questions"][0]["id"] == "gen-0001"
+    assert vault.unseal(new, img.read_bytes()) == b"png bytes"

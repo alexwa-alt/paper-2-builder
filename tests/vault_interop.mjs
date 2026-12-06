@@ -5,7 +5,7 @@ import { join } from "node:path";
 import vm from "node:vm";
 
 const [dir, password] = process.argv.slice(2);
-const files = { "data/staff/lock.json": join(dir, "lock.json"), "data/staff/drafts.enc": join(dir, "drafts.enc") };
+const files = (url) => join(dir, "site-root-not-used", url);
 const memory = {};
 const context = {
   window: {}, crypto: globalThis.crypto, atob, btoa, TextEncoder, TextDecoder, Uint8Array, JSON, String,
