@@ -24,6 +24,7 @@
   const S = {
     manifest: null, banks: [], bankInfo: {}, store: null, view: "generate", bankKey: "",
     pending: load(PENDING_KEY, {}), sent: load(SENT_KEY, {}), editing: null, watching: false,
+    loaded: 0, reloading: false,
   };
 
   function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }
@@ -65,7 +66,11 @@
     $("#staff-logout").addEventListener("click", () => { Vault.logout(); S.store = null; render(); });
     $("#staff-tabs").addEventListener("click", (e) => {
       const b = e.target.closest("[data-view]");
-      if (b) { S.view = b.dataset.view; render(); }
+      if (!b) return;
+      S.view = b.dataset.view;
+      // New drafts can arrive at any time (a job started from GitHub, a fill): reload if the copy is a minute old.
+      if (S.view !== "generate" && Vault.unlocked && Date.now() - S.loaded > 60 * 1000) reload();
+      else render();
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !d.hidden) close(); });
     $("#staff-body").addEventListener("click", onClick);
@@ -80,7 +85,7 @@
     if (!Vault.unlocked) {
       try { await Vault.resume(); } catch (e) { message(e.message, "bad"); }
     }
-    if (Vault.unlocked && !S.store) await refresh();
+    if (Vault.unlocked) await refresh();      // every time, so drafts written since the last visit show
     render();
     const w = load(WATCH_KEY, null);
     if (w && Vault.unlocked && !S.watching && Date.now() - w.since < WATCH_LIMIT) watch(w);
@@ -100,10 +105,12 @@
 
   // ------------------------------------------------------------ data
   async function refresh() {
-    S.manifest = S.manifest || (await getJSON("data/manifest.json", { subjects: [] }));
+    S.manifest = await getJSON("data/manifest.json", S.manifest || { subjects: [] });
+    S.bankInfo = {};
+    S.loaded = Date.now();
     S.banks = [];
     for (const s of S.manifest.subjects) {
-      for (const b of s.banks) if (b.kind === "mcq" && b.available) S.banks.push({ ...b, subject: s });
+      for (const b of s.banks) if ((b.ai ?? b.kind === "mcq") && b.available) S.banks.push({ ...b, subject: s });
     }
     if (!S.bankKey && S.banks.length) {
       const hash = location.hash.slice(1);
@@ -178,25 +185,37 @@
     return `Recent ${engine} runs cost about $${(usd / Math.max(kept, 1)).toFixed(3)} per question kept.`;
   }
 
+  const isStructured = (key) => S.banks.find((b) => b.key === key)?.kind === "structured";
+  const SKILLS = () => ({ ...(S.manifest?.skills || {}) });
+  const TYPES = () => ({ ...(S.manifest?.theory_types || {}) });
+  const isTheory = (key) => S.banks.find((b) => b.key === key)?.focus === "theory";
+
   async function renderGenerate() {
     const body = $("#staff-body");
-    if (!S.banks.length) { body.innerHTML = `<p>No multiple-choice bank has questions yet.</p>`; return; }
+    if (!S.banks.length) { body.innerHTML = `<p>No question bank is ready for AI questions yet.</p>`; return; }
     const info = await bankInfo(S.bankKey);
+    const structured = isStructured(S.bankKey);
+    const theory = isTheory(S.bankKey);
+    const skills = Object.entries(theory ? TYPES() : SKILLS()).filter(([k]) => k !== "tests");
     const today = new Date().toISOString().slice(0, 10);
     const runsToday = (S.store?.runs || []).filter((r) => String(r.date).startsWith(today)).length;
     body.innerHTML = `<form class="staff-form" data-form="generate">
-      <p class="muted">Writes new multiple-choice questions with AI. Each one is checked automatically and by a
+      <p class="muted">Writes new ${structured ? `${theory ? "Paper 4 (theory)" : "Paper 6 (alternative to practical)"} questions and their mark schemes`
+        : "multiple-choice questions"} with AI${structured ? " (graphs and grids are drawn by code, not by the AI)" : ""}. Each one is checked automatically and by a
         second AI review, then waits in the <b>Draft bank</b> until a teacher approves it. Students only see
         approved questions.</p>
       ${bankSelect("g-bank")}
       <label class="field"><span>Number of questions</span>
-        <select id="g-count"><option>4</option><option selected>8</option><option>16</option><option>24</option></select></label>
+        <select id="g-count">${(structured ? [1, 2, 4, 6] : [4, 8, 16, 24]).map((n) =>
+          `<option${n === (structured ? 2 : 8) ? " selected" : ""}>${n}</option>`).join("")}</select></label>
       <label class="field"><span>Topic</span>
         <select id="g-section"><option value="">Whatever the bank needs most</option>${info.sections.map((s) =>
           `<option value="${esc(s.code)}">${esc(s.code)} ${esc(s.title)}</option>`).join("")}</select></label>
       <fieldset id="g-objectives-wrap" hidden><legend>Learning objectives (optional)</legend><div id="g-objectives"></div></fieldset>
+      ${structured ? `<fieldset><legend>${theory ? "Question types" : "Practical skills"} to include (optional)</legend>${skills.map(([k, label]) =>
+        `<label class="check"><input type="checkbox" value="${esc(k)}" data-skill> <span>${esc(label)}</span></label>`).join("")}</fieldset>` : ""}
       <div class="row">
-        <label class="field"><span>Tier</span><select id="g-level">
+        <label class="field"${structured ? " hidden" : ""}><span>Tier</span><select id="g-level">
           <option value="">Mixed</option><option value="core">Core only</option><option value="extended">Extended</option></select></label>
         <label class="field"><span>Difficulty</span><select id="g-diff">
           <option value="">Mixed</option><option value="1">Easier</option><option value="2">Standard</option><option value="3">Harder</option></select></label>
@@ -214,10 +233,63 @@
         <span><b>${esc(o.code)}</b> ${o.level === "core" ? "" : "<i>(Supplement)</i> "}${esc(o.text)}</span></label>`).join("");
   }
 
+  // A graph or blank grid from a structured draft's figure spec, drawn in the browser (the PNG is made on approval).
+  function figureSVG(f, n, svg) {
+    if (svg) {        // circuits and scales: the real drawing, made when the draft was written
+      return `<figure class="draft-fig"><img alt="Fig. ${n}" src="data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svg)))}">
+        <figcaption>Fig. ${n}${f.kind === "scale" ? ` (${esc(f.instrument.replace("_", " "))} reading ${esc(f.reading)} ${esc(f.unit)})` : ""}</figcaption></figure>`;
+    }
+    if (f.kind === "circuit" || f.kind === "scale") {
+      return `<p class="muted small">Fig. ${n}: ${esc(f.kind)} (no preview: it is drawn when approved)</p>`;
+    }
+    const W = 280, H = 200, L = f.kind === "graph" ? 34 : 4, B = f.kind === "graph" ? 26 : 4;
+    const pw = W - L - 6, ph = H - B - 6;
+    const lines = [];
+    for (let i = 0; i <= 14; i++) lines.push(`<line x1="${L + i * pw / 14}" y1="6" x2="${L + i * pw / 14}" y2="${6 + ph}" stroke="#999" stroke-width="${i % 1 ? 0.3 : 0.6}"/>`);
+    for (let j = 0; j <= 10; j++) lines.push(`<line x1="${L}" y1="${6 + j * ph / 10}" x2="${L + pw}" y2="${6 + j * ph / 10}" stroke="#999" stroke-width="0.6"/>`);
+    let marks = "";
+    if (f.kind === "graph" && f.x_max > 0 && f.y_max > 0) {
+      const X = (x) => L + (x / f.x_max) * pw, Y = (y) => 6 + ph - (y / f.y_max) * ph;
+      const pts = (f.points || []).filter((p) => p.length === 2).sort((a, b) => a[0] - b[0]);
+      marks = pts.map(([x, y]) => `<path d="M${X(x) - 3} ${Y(y) - 3}l6 6m0 -6l-6 6" stroke="#000" stroke-width="1.2"/>`).join("");
+      if (f.line !== "none" && pts.length > 1) {
+        if (f.line === "straight") {
+          const n = pts.length, mx = pts.reduce((a, p) => a + p[0], 0) / n, my = pts.reduce((a, p) => a + p[1], 0) / n;
+          const sxx = pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0), sxy = pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0);
+          const m = sxx ? sxy / sxx : 0, c = my - m * mx, x1 = pts[n - 1][0] * 1.05;
+          marks += `<line x1="${X(0)}" y1="${Y(c)}" x2="${X(x1)}" y2="${Y(c + m * x1)}" stroke="#000" stroke-width="1"/>`;
+        } else marks += `<polyline fill="none" stroke="#000" stroke-width="1" points="${pts.map(([x, y]) => `${X(x)},${Y(y)}`).join(" ")}"/>`;
+      }
+      marks += `<text x="${L + pw / 2}" y="${H - 4}" font-size="10" text-anchor="middle">${esc(f.x_label)} (0 to ${esc(f.x_max)})</text>
+        <text x="10" y="${6 + ph / 2}" font-size="10" text-anchor="middle" transform="rotate(-90 10 ${6 + ph / 2})">${esc(f.y_label)} (0 to ${esc(f.y_max)})</text>`;
+    }
+    return `<figure class="draft-fig"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Fig. ${n}">${lines.join("")}${marks}</svg>
+      <figcaption>Fig. ${n}${f.kind === "grid" ? " (blank grid for the student's graph)" : ""}</figcaption></figure>`;
+  }
+
+  const ANSWER_SPACE = { lines: "dotted lines", value: "answer line", table: "completes Table 1", grid: "plots on the grid",
+    space: "space for a drawing", none: "no answer space" };
+
+  function structuredHTML(d) {
+    const table = (d.table || []).length ? `<table class="data">${d.table.map((r, i) =>
+      `<tr>${r.map((c) => (i ? `<td>${esc(c) || "<i>…</i>"}</td>` : `<th>${esc(c)}</th>`)).join("")}</tr>`).join("")}</table><p class="muted small">Table 1</p>` : "";
+    const total = d.parts.reduce((a, p) => a + (p.marks || 0), 0);
+    return `<p class="draft-stem">${esc(d.context)}</p>${table}
+      ${(d.figures || []).map((f, i) => figureSVG(f, i + 1, d.fig_svg?.[i])).join("")}
+      <ol class="draft-parts">${d.parts.map((p) => `<li><b>${esc(p.label)}</b> ${esc(p.text)}
+        ${p.answer === "value" ? `<span class="muted">${esc(p.prefix)} …… ${esc(p.unit)}</span>` : ""}
+        <span class="muted small">(${esc(ANSWER_SPACE[p.answer] || p.answer)})</span> <b>[${p.marks}]</b>
+        <ul class="draft-ms">${(p.mark_points || []).map((m) => `<li>${esc(m)}</li>`).join("")}</ul></li>`).join("")}</ol>
+      ${(d.review_concerns || []).length ? `<div class="draft-concerns"><b>The AI reviewer had concerns about this question.</b>
+        Check them before approving (edit or reject if they are right):<ul>${d.review_concerns.map((c) =>
+        `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
+      <p class="draft-explain"><b>Total ${total} marks.</b> ${isTheory(d.bank) ? "Types" : "Skills"}: ${esc((d.skills || []).map((k) => (isTheory(d.bank) ? TYPES() : SKILLS())[k] || k).join(", "))}</p>`;
+  }
+
   function draftHTML(d) {
     const p = S.pending[d.id];
     const objs = (d.subpoints || []).join(", ");
-    const meta = [d.section, objs, d.level === "core" ? "Core" : "Extended", DIFF[d.difficulty] || "",
+    const meta = [d.review_concerns?.length ? "⚠ reviewer concerns" : "", d.section, objs, d.parts ? "" : d.level === "core" ? "Core" : "Extended", DIFF[d.difficulty] || "",
       d.engine].filter(Boolean).map(esc).join(" · ");
     if (S.editing === d.id) return editHTML(d);
     const table = (d.table || []).length ? `<table class="data">${d.table.map((r, i) =>
@@ -226,10 +298,10 @@
       : "rejected"}${p.reason ? `: ${esc(p.reason)}` : ""} <button class="link" data-undo="${d.id}">Undo</button></p>` : "";
     return `<article class="draft${p ? " decided" : ""}" data-id="${d.id}">
       <p class="draft-meta">${esc(d.id)} · ${meta}</p>
-      <p class="draft-stem">${esc(d.stem)}</p>${table}
+      ${d.parts ? structuredHTML(d) : `<p class="draft-stem">${esc(d.stem)}</p>${table}
       <ol class="draft-opts" type="A">${d.options.map((o, i) =>
         `<li class="${"ABCD"[i] === d.answer ? "right" : ""}">${esc(o)}</li>`).join("")}</ol>
-      <p class="draft-explain"><b>Explanation:</b> ${esc(d.explanation)}</p>
+      <p class="draft-explain"><b>Explanation:</b> ${esc(d.explanation)}</p>`}
       ${d.working ? `<p class="draft-explain muted small">Working checked by code: <code>${esc(d.working)}</code></p>` : ""}
       ${status}
       <div class="draft-actions"${p ? " hidden" : ""}>
@@ -240,7 +312,25 @@
     </article>`;
   }
 
+  function editStructuredHTML(d) {
+    const e = S.pending[d.id]?.edit || {};
+    const parts = d.parts.map((p, i) => ({ ...p, ...(e.parts?.[i] || {}) }));
+    return `<form class="draft editing" data-form="edit" data-id="${d.id}">
+      <p class="draft-meta">${esc(d.id)} · editing</p>
+      <label class="field"><span>Opening text</span><textarea id="e-context" rows="5">${esc(e.context ?? d.context)}</textarea></label>
+      ${parts.map((p, i) => `<fieldset><legend>Part ${esc(p.label)}</legend>
+        <label class="field"><span>Question</span><textarea data-part-text="${i}" rows="2">${esc(p.text)}</textarea></label>
+        <label class="field"><span>Mark points (one per line: one line = one mark)</span>
+          <textarea data-part-ms="${i}" rows="${Math.max(2, p.mark_points.length + 1)}">${esc(p.mark_points.join("\n"))}</textarea></label>
+      </fieldset>`).join("")}
+      <p class="muted small">Table 1, graphs and answer spaces can't be edited here; reject the question if they are wrong.</p>
+      <div class="draft-actions"><button class="primary" type="submit">Approve with edits</button>
+        <button type="button" data-cancel-edit>Cancel</button></div>
+    </form>`;
+  }
+
   function editHTML(d) {
+    if (d.parts) return editStructuredHTML(d);
     const e = S.pending[d.id]?.edit || d;
     return `<form class="draft editing" data-form="edit" data-id="${d.id}">
       <p class="draft-meta">${esc(d.id)} · editing</p>
@@ -258,8 +348,18 @@
 
   function trayHTML() {
     const n = pendingCount();
+    const at = S.loaded ? new Date(S.loaded).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
     return `<div class="staff-tray"><span>${n ? `${n} decision${n === 1 ? "" : "s"} ready to send.` : "Approve or reject drafts, then send your decisions."}</span>
-      <button class="primary" id="send-decisions"${n && !S.watching ? "" : " disabled"}>Send decisions</button></div>`;
+      <button class="primary" id="send-decisions"${n && !S.watching ? "" : " disabled"}>Send decisions</button></div>
+      <p class="muted small staff-checked">Last checked ${esc(at)}
+        <button class="link" id="check-drafts"${S.reloading ? " disabled" : ""}>${S.reloading ? "Checking…" : "Check for new drafts"}</button></p>`;
+  }
+
+  async function reload() {
+    if (S.reloading) return;
+    S.reloading = true;
+    render();
+    try { await refresh(); } finally { S.reloading = false; render(); }
   }
 
   function renderDrafts() {
@@ -285,8 +385,9 @@
       return `<article class="draft${q.status === "hidden" ? " hidden-q" : ""}" data-id="${q.id}">
         <p class="draft-meta">${esc(q.id)} · ${esc(q.section)} · ${q.status === "hidden" ? "<b>hidden from students</b>" : "live"} ·
           approved ${esc(String(q.approved || "").slice(0, 10))}</p>
-        <img src="${esc(q.image)}" alt="" style="max-width:${q.w_mm * 4}px">
-        <p class="draft-explain"><b>Answer ${esc(q.answer)}.</b> ${esc(q.explanation)}</p>
+        ${q.pages ? [...q.pages, ...(q.ms || [])].map((pg) => `<img src="${esc(pg.image)}" alt="" style="max-width:${pg.w_mm * 4}px">`).join("")
+          : `<img src="${esc(q.image)}" alt="" style="max-width:${q.w_mm * 4}px">
+        <p class="draft-explain"><b>Answer ${esc(q.answer)}.</b> ${esc(q.explanation)}</p>`}
         ${status}
         <div class="draft-actions"${p ? " hidden" : ""}>${q.status === "hidden"
           ? `<button data-restore="${q.id}">Show to students again</button>`
@@ -318,6 +419,26 @@
       } catch (err) { message(err.message, "bad"); btn.disabled = false; }
     } else if (form.dataset.form === "generate") {
       generate();
+    } else if (form.dataset.form === "edit" && allDrafts().find((x) => x.id === form.dataset.id)?.parts) {
+      const id = form.dataset.id;
+      const d = allDrafts().find((x) => x.id === id);
+      const edit = {};
+      const context = $("#e-context").value.trim();
+      if (!context) { message("The opening text is empty.", "bad"); return; }
+      if (context !== d.context) edit.context = context;
+      const parts = d.parts.map((p, i) => {
+        const text = form.querySelector(`[data-part-text="${i}"]`).value.trim();
+        const ms = form.querySelector(`[data-part-ms="${i}"]`).value.split("\n").map((x) => x.trim()).filter(Boolean);
+        return { text, mark_points: ms, marks: ms.length };
+      });
+      const bad = parts.findIndex((p) => !p.text || !p.mark_points.length);
+      if (bad >= 0) { message(`Part ${d.parts[bad].label} needs its question and at least one mark point.`, "bad"); return; }
+      if (parts.some((p, i) => p.text !== d.parts[i].text || JSON.stringify(p.mark_points) !== JSON.stringify(d.parts[i].mark_points))) {
+        edit.parts = parts;
+      }
+      S.editing = null;
+      message("");
+      decide(id, "approve", Object.keys(edit).length ? { edit } : {});
     } else if (form.dataset.form === "edit") {
       const id = form.dataset.id;
       const d = allDrafts().find((x) => x.id === id);
@@ -369,6 +490,7 @@
     } else if (t.dataset.restore) decide(t.dataset.restore, "restore");
     else if (t.dataset.undo) { delete S.pending[t.dataset.undo]; save(PENDING_KEY, S.pending); render(); }
     else if (t.id === "send-decisions") sendDecisions();
+    else if (t.id === "check-drafts") reload();
   }
 
   // ------------------------------------------------------------ GitHub
@@ -397,6 +519,7 @@
     const payload = {
       kind: "generate", bank: $("#g-bank").value, count: +$("#g-count").value, section: $("#g-section").value,
       subpoints: objectives, level: $("#g-level").value, difficulty: $("#g-diff").value,
+      skills: [...document.querySelectorAll("[data-skill]:checked")].map((b) => b.value),
     };
     const engine = $("#g-engine").value;
     const since = Date.now();
@@ -404,7 +527,7 @@
     try {
       progress(3, "Sending the request…");
       await dispatch("generate.yml", payload, { engine });
-      const batches = Math.ceil(payload.count / 8);
+      const batches = Math.ceil(payload.count / (isStructured(payload.bank) ? 2 : 8));
       watch({ since, workflow: "generate.yml", what: `${payload.count} questions`, seconds: batches * SECONDS_PER_BATCH });
     } catch (err) {
       endProgress();

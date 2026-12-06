@@ -1,0 +1,108 @@
+name: 2b. Tag all remaining questions with Claude (paid)
+
+# A one-off, paid alternative to the hourly Gemini tagger (workflow 2). Start it by hand:
+# Actions -> "2b. Tag all remaining questions with Claude (paid)" -> Run workflow.
+#
+# It sends every untagged question to Claude's Message Batches API in one go (half the normal
+# price), waits for Claude to finish (usually under an hour, at most 24 hours), then saves the
+# tags exactly as the Gemini tagger would and commits them. The prompts and checks are the same.
+# Before sending, it prints an estimated cost and stops if that is above "max_usd".
+#
+# A GitHub job can run for at most 6 hours, so if Claude is still working after about 5.5 hours the job
+# starts itself again with the batch id filled in, and carries on waiting (nothing is sent twice).
+# If anything goes wrong after sending, the batch id is printed in the log: run this workflow
+# again with it in "batch" to collect the results without paying again (results are kept 29 days).
+on:
+  workflow_dispatch:
+    inputs:
+      max_usd:
+        description: "Spending cap in US dollars (it stops before sending if the estimate is higher)"
+        default: "40"
+      effort:
+        description: "How hard Claude thinks (blank = the setting in config.yaml; low is cheaper)"
+        type: choice
+        options: ["", low, medium, high]
+        default: ""
+      pilot:
+        description: "Pilot: only this many requests from each bank, e.g. 5 (blank = everything)"
+        required: false
+      bank:
+        description: "Only this bank, e.g. biology-p4 (blank = every bank with untagged questions)"
+        required: false
+      batch:
+        description: "Leave blank (an existing batch id to collect; used when the job restarts itself)"
+        required: false
+
+permissions:
+  contents: write
+  actions: write        # to start itself again if Claude takes longer than one job may run
+
+jobs:
+  send-and-wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment: claude    # where the Claude key may live (as for workflow 6)
+    outputs:
+      batch: ${{ steps.send.outputs.batch || inputs.batch }}
+      done: ${{ steps.wait.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt "anthropic>=2.15,<3"
+      - name: Send the questions to Claude
+        id: send
+        if: inputs.batch == ''
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          BANK: ${{ inputs.bank }}
+          EFFORT: ${{ inputs.effort }}
+          PILOT: ${{ inputs.pilot }}
+        run: |
+          python scripts/tag_claude.py submit --max-usd "${{ inputs.max_usd }}" ${BANK:+--bank "$BANK"} \
+            ${EFFORT:+--effort "$EFFORT"} ${PILOT:+--limit "$PILOT"}
+      - name: Wait for Claude to finish
+        id: wait
+        if: (steps.send.outputs.batch || inputs.batch) != ''
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+        run: python scripts/tag_claude.py wait --batch "${{ steps.send.outputs.batch || inputs.batch }}" --max-minutes 320
+      - name: Carry on waiting in a new job
+        if: steps.wait.outputs.done == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run tag-claude.yml --ref "${{ github.ref_name }}" -f max_usd="${{ inputs.max_usd }}" \
+            -f bank="${{ inputs.bank }}" -f batch="${{ steps.send.outputs.batch || inputs.batch }}"
+
+  save:
+    needs: send-and-wait
+    if: needs.send-and-wait.outputs.done == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: claude
+    concurrency:
+      group: data-writes   # waits its turn with the other workflows that change site/data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4    # checked out now, after the wait, so it has the latest tags
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt "anthropic>=2.15,<3"
+      - name: Save Claude's tags
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+        run: python scripts/tag_claude.py apply --batch "${{ needs.send-and-wait.outputs.batch }}"
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data
+          if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Tag questions with Claude (batch ${{ needs.send-and-wait.outputs.batch }})"
+          git pull --rebase
+          git push

@@ -20,6 +20,8 @@ It works in three stages:
    - a check that each question is filed in the right section;
    - question type (Paper 2 and Paper 4), or practical skills (Paper 6);
    - total marks (Paper 4 and Paper 6).
+
+   **To finish tagging in one go (paid):** run workflow **2b. Tag all remaining questions with Claude (paid)** by hand. It sends every untagged question to Claude's Message Batches API at once (half the normal API price), waits for the answers (usually under an hour), checks them with the same rules and commits the tags. It prints an estimated cost first and stops if that is above the `max_usd` box (default $40). It needs the `CLAUDE_API_KEY` secret (see [Generating questions](#generating-questions-teachers-only)) and only tags subjects whose syllabus the Gemini tagger has already read. Settings are under `claude_tagging:` in `config.yaml`. Once it has finished you can disable workflow 2. To see the estimate without spending anything: `python scripts/tag_claude.py submit --dry-run`. To check quality and the real cost first, fill in the **pilot** box (e.g. `5` sends 5 requests from each bank, about $1) and try **effort** `low`; the log ends with the actual tokens per question.
 3. **Publish** (GitHub Pages). A static site for filtering questions and downloading a PDF practice paper with an optional cover page and answer key or mark schemes.
 4. **Generate** (optional, teachers only). New Paper 2 multiple-choice questions written by AI, checked, approved by a teacher and then shown on the site beside the past-paper questions, marked "AI-written". See [Generating questions](#generating-questions-teachers-only).
 
@@ -148,6 +150,14 @@ Optional: Claude runs use the GitHub environment `claude` (Settings → Environm
 
 Teachers can then choose **Claude** in the Generate form. Prices and models are under `generator: claude:`.
 
+**Paper 6 (Physics).** Choose *Physics Paper 6* in Generate. Each question is one practical investigation with parts (a), (b)(i) … worth 5–12 marks, a Table 1 of readings, and graphs or blank grids. The AI only writes the numbers for a graph; code draws it (`scripts/generator/figures.py`), so graphs are always exact. Free code checks run first: each part's marks must equal its mark points, calculations must match the mark scheme, table headings must be "quantity / unit", and graph points must lie on the stated line. Then a second AI reviews it. You can tick practical skills to include. In the Draft bank you see the parts, mark points and a preview of each graph. *Edit* changes the opening text, each part's question and its mark points (one line = one mark). On approval the question and its mark scheme are drawn as pages like the past-paper ones, so they appear in the browser and in printed papers. The rules the AI follows are in `scripts/generator/prompts/p6_writer_rules.md`. Only the banks listed under `generator: structured: banks:` in `config.yaml` are offered. Batches are 2 questions; Claude costs roughly 5–10 US cents per question.
+
+**Paper 4 (Physics).** *Physics Paper 4* works the same way. Each question is a theory question on one context, with parts worth 5–11 marks in total. It mixes recall, explanation, calculations (mark points for the method and for the answer with its unit), data from Table 1 or a graph, and unfamiliar contexts. You can tick question types to include. Diagrams can't be printed yet, so set-ups are described in words, and drawing parts (ray or circuit diagrams) get a blank space. The rules are in `scripts/generator/prompts/p4_writer_rules.md`.
+
+**Circuits and instrument scales.** Paper 4 and 6 questions can include circuit diagrams and instruments showing a reading: ruler, thermometer, measuring cylinder, burette, gas syringe, ammeter, voltmeter or newton meter. The AI writes only a short description (the components in order, or the scale and the reading). Code draws the figure with IGCSE symbols (`scripts/generator/circuits.py`, `figures.py`), so figures always match the question. Free checks refuse unknown components, and readings that are off the scale or between marks a student couldn't read. They also check that the mark scheme gives the reading shown. The Draft bank shows the real drawing before you approve. Ray diagrams, magnetic field lines and apparatus pictures still can't be drawn.
+
+**Chemistry Papers 4 and 6.** There are no chemistry past papers for these banks, so they hold only AI-written questions that teachers approve (`ai_only: true` in `config.yaml`). The AI follows chemistry rules of its own (`scripts/generator/prompts/chemistry_p4_*` and `chemistry_p6_*`): equations, moles and Periodic Table masses for Paper 4; titrations, rates, temperature changes, chromatography and the syllabus tests for ions and gases for Paper 6. Paper 6 questions can show a burette or gas syringe reading. With no past papers to copy the spread of topics from, Paper 6 sections follow the weights in `ai_sections` (mostly practical topics such as identifying ions, rates and titrations).
+
 **Filling a whole bank.** Actions → **6. Fill a bank (staff)** → Run workflow. Choose the bank, the number of questions to aim for (drafts plus released questions), a spending cap in US dollars and the AI. It writes 48 questions per round and saves after each one. It stops when the bank reaches the target or the cap is reached. A GitHub job can run for at most 6 hours, so it stops after about 5 and starts itself again until it is finished. The site republishes about every 30 minutes, so teachers can start approving while it runs. Fill runs don't count towards the daily run limit. Every job that changes the draft bank saves on top of the newest version (`scripts/generator/sync.py`), so a fill and teachers' decisions never overwrite each other.
 
 **Running by hand.** Actions → **4. Generate questions (staff)** → Run workflow. Leave *request* blank and choose the bank, number of questions and so on. To try the generator on your own computer without touching the draft bank, run:
@@ -170,7 +180,7 @@ This writes the questions and their images to `gen-test/`. It needs `GEMINI_API_
 ```
 config.yaml                     settings, subjects, banks and contents pages
 input/                          syllabus PDFs (bank PDFs live on the release)
-scripts/common.py, extract.py, tag.py
+scripts/common.py, extract.py, tag.py, tag_claude.py
 scripts/staff_setup.py          sets up the staff tools from the secrets (run by workflow 0)
 scripts/generator/              AI question writing (generate.py), checks, drawing, applying decisions
 tests/                          tests for the generator (run automatically on every push)
@@ -188,6 +198,7 @@ site/                           the website (published to GitHub Pages)
   setup-staff.yml               0. Set up staff tools (run by hand after setting the secrets)
   extract.yml                   1. Extract questions (run by hand, choose the bank)
   tag.yml                       2. Tag questions with Gemini (hourly)
+  tag-claude.yml                2b. Tag all remaining questions with Claude (paid, run by hand)
   pages.yml                     3. Publish site (automatic)
   generate.yml                  4. Generate questions (staff; started from the website)
   review.yml                    5. Apply staff decisions (started from the website)

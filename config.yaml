@@ -26,6 +26,17 @@ gemini:
   seconds_between_requests: 15
   max_attempts: 3           # give up on a question after this many failed tagging attempts
 
+# Tagging every remaining question in one paid go (workflow "2b. Tag all remaining questions with Claude",
+# scripts/tag_claude.py). Uses the Message Batches API, which costs half the normal price.
+claude_tagging:
+  model: claude-sonnet-5-5
+  effort: medium            # low, medium or high: how hard Claude thinks (higher costs more)
+  max_usd: 40               # default spending cap; the workflow stops before sending if the estimate is higher
+  prices: {input: 1.0, output: 5.0}   # US$ per million tokens at batch (half) price, for the estimate and log
+  output_tokens_per_question: 800     # for the estimate only (thinking included); the log after a run shows the real figure
+  max_image_edge: {mcq: 0, structured: 1200}   # shrink page images to this many pixels first (0 = as scanned).
+                            # Claude charges by image area: Paper 4/6 pages at 1200 px cost about 40% less and stay readable.
+
 # Writing new Paper 2 questions with AI (website: Generate questions; README "Generating questions").
 # Drafts wait in the encrypted draft bank until a teacher approves them.
 generator:
@@ -36,6 +47,12 @@ generator:
   max_runs_per_day: 15      # across all subjects and both engines
   max_calls_per_run: 12     # per engine (writer and reviewer each): a hard cap on spending
   examples: 4               # past-paper questions shown to the writer as style examples (as short text)
+  structured:               # Paper 6 (alternative to practical) questions: long, so fewer per call
+    banks: [physics-p6, physics-p4, chemistry-p6, chemistry-p4]   # structured banks AI can write for
+    batch_size: 2
+    max_questions_per_run: 6
+    marks: [5, 12]          # Paper 6: total marks per question (real ones are mostly 6-11)
+    theory_marks: [5, 11]   # Paper 4: real ones are mostly 6-9
   gemini:
     model: gemini-3.8-flash          # writes the questions
     review_model: gemini-3.8-flash   # checks them (can be a cheaper model)
@@ -325,7 +342,9 @@ subjects:
         focus: theory          # tagged with theory_types rather than skills
         id_prefix: "p4-"
         minutes_per_mark: 1.0  # for the suggested time on the cover page
-        release_asset: chemistry_p4.pdf
+        # No past papers: AI-written questions only (rules in scripts/generator/prompts/chemistry_p4_*).
+        # Started with: python scripts/syllabus_from_pdf.py chemistry --start-ai-bank p4
+        ai_only: true
         data_dir: data/chemistry/p4
         image_dir: images/chemistry/p4
         footer_logo_pt: 700
@@ -335,7 +354,14 @@ subjects:
         long: "Alternative to practical"
         kind: structured
         minutes_per_mark: 1.5
-        release_asset: chemistry_p6.pdf
+        # No past papers: AI-written questions only (rules in scripts/generator/prompts/chemistry_p6_*).
+        # Started with: python scripts/syllabus_from_pdf.py chemistry --start-ai-bank p6
+        ai_only: true
+        ai_skills: [readings, tables, graphs, calculations, conclusions, planning, precautions, tests]
+        # How often each section appears in real Chemistry Paper 6 papers (relative weights): AI questions follow
+        # this spread when no section is chosen. Sections not listed are only written when asked for.
+        ai_sections: {"12.5": 6, "6.2": 5, "5.1": 4, "12.2": 4, "7.3": 3, "4.1": 3, "12.3": 3, "12.4": 3,
+                      "12.1": 3, "9.4": 2, "7.1": 2, "6.3": 1, "9.5": 1, "1.2": 1, "11.6": 1, "10.1": 1}
         data_dir: data/chemistry/p6
         image_dir: images/chemistry/p6
         footer_logo_pt: 700
