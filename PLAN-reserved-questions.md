@@ -11,6 +11,7 @@ Status: agreed, not started (waiting for other work to finish). Before starting,
 4. The site is not embedded in Moodle in an iframe, so that case needs no special testing.
 5. Drafts are reviewed on the main page in a **Review mode**, using the existing filters, instead of one long list
    in the Staff dialog (there are about 1,500 drafts).
+6. Up to about 15 staff may review at the same time, so saving must never lose or overwrite a decision (section 7).
 
 ## Why encryption, not just a tag
 
@@ -115,10 +116,44 @@ A **Review mode** switch appears in the top bar in staff mode only. When it is o
   runs already queue safely (`sync.py`). The site follows all of them before it reports that it's done.
 - No new workflows or secrets.
 
-## 7. Tests and docs
+## 7. Many staff reviewing at once
+
+Already safe: every job that changes the draft bank saves with `sync.py` (fetch the newest version, apply, push,
+start again if someone saved first), so decisions never overwrite each other. Problems found, and the fixes:
+
+1. **Lost decisions.** All data-writing workflows share the concurrency group `data-writes`. GitHub keeps one
+   running and only one waiting job per group, and cancels any older waiting one, so with several teachers sending
+   at once some decision jobs are cancelled while the site has already marked them sent.
+   - Workflow 5 leaves the `data-writes` group and relies on `sync.py`, with more retries and random back-off.
+   - After the site republishes, the browser checks that every sent draft has left the draft bank. Any that
+     haven't go back to the Decisions panel as unsent, with a message. Nothing is dropped silently.
+2. **Repository growth.** Each save rewrites the whole 1.2 MB encrypted draft bank, and encrypted files can't be
+   stored as differences, so 15 staff saving often would add hundreds of MB a day (the repository is already
+   about 600 MB).
+   - Split the draft bank into small encrypted files, one per bank and section
+     (`site/data/staff/drafts/<bank>/<section>.enc`), plus a small one for notes and run logs. A save rewrites only
+     the files it changes.
+   - Workflow 0 and the first run after the update move the existing `drafts.enc` into the new layout.
+   - Generate, Fill, Apply decisions, the password change and the browser all read and write the new layout.
+3. **Following the wrong job.** Each browser follows "the newest" decisions run, so it can report another
+   teacher's run as its own.
+   - Each send carries a random reference number in a second, plain workflow input that holds no question data.
+     The workflow shows it in its run name (`run-name:`), and the browser follows only the run with its own number.
+4. **Shared GitHub token limit** (5,000 requests an hour for everyone).
+   - Check progress every 30 seconds, not 10, and pause while the tab is in the background.
+   - Use one request per check where possible, and back off if GitHub reports the limit is near.
+5. **Two teachers deciding the same draft.** The first decision wins, as now.
+   - The browser tells the second teacher how many of their decisions had already been made by a colleague.
+   - Optional **My share** setting in Review mode: "reviewer 3 of 15" shows only the drafts assigned to that number
+     (worked out from the draft's id, so no shared list is needed). It combines with all the other filters.
+     Dividing work by topic with the filters also works.
+
+## 8. Tests and docs
 
 - `test_review_apply.py`: every new action, moving the existing hidden questions, and the grouped and split
   request format.
+- `sync.py`: many jobs saving at once all end up applied. Moving `drafts.enc` into the split layout keeps every
+  draft, note and run, and a second run changes nothing.
 - Encrypted files can't be read without the password; a password change keeps them readable.
 - Image encryption matches between Python and the browser (`vault_interop.mjs`).
 - Browser check (Playwright):
@@ -131,9 +166,11 @@ A **Review mode** switch appears in the top bar in staff mode only. When it is o
 
 ## Order
 
-1. Python: storage and actions, moving hidden questions, password-change re-encryption, the compact and split
-   request format, with tests.
+1. Python: split draft-bank storage and the move from `drafts.enc`, private storage and actions, moving hidden
+   questions, password-change re-encryption, the compact and split request format, workflow 5 leaving the shared
+   queue and its reference number. All with tests.
 2. Staff mode on the main site: badge, Lock, the pool filter, decrypted images and PDFs.
-3. Review mode on the main page: draft cards, adapted filters, Decisions panel, bulk actions, shortcuts.
-4. Staff tools dialog: the Draft bank summary and the Approved questions sections.
+3. Review mode on the main page: draft cards, adapted filters, Decisions panel, bulk actions, shortcuts, My share,
+   and checking that sent decisions were applied.
+4. Staff tools dialog: the Draft bank summary, the Approved questions sections, and slower progress checks.
 5. Generator changes and the README.
