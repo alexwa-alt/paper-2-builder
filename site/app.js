@@ -767,7 +767,7 @@
     $("#paper-count").textContent = n;
     $("#paper-count-top").textContent = n;
     $("#paper-empty").hidden = n > 0;
-    $("#download").disabled = n === 0;
+    $("#download").disabled = $("#download-word").disabled = n === 0;
     $("#preview-paper").disabled = n === 0;
     $("#clear-paper").disabled = n === 0;
     let k = 0;
@@ -804,7 +804,7 @@
     $("#paper-count").textContent = ids.length;
     $("#paper-count-top").textContent = ids.length;
     $("#paper-empty").hidden = ids.length > 0;
-    $("#download").disabled = ids.length === 0;
+    $("#download").disabled = $("#download-word").disabled = ids.length === 0;
     $("#preview-paper").disabled = ids.length === 0;
     $("#clear-paper").disabled = ids.length === 0;
     $("#paper-list").innerHTML = ids.map((id, i) => paperItemHTML(state.byId.get(id), i, i + 1, ids.length)).join("");
@@ -835,7 +835,7 @@
     const total = groups.reduce((a, g) => a + g.questions.length, 0);
     $("#preview-title").textContent = $("#p-title").value.trim() || "Your paper";
     $("#preview-summary").textContent = $("#p-summary").textContent;
-    $("#preview-download").disabled = total === 0;
+    $("#preview-download").disabled = $("#preview-download-word").disabled = total === 0;
     if (!total) {
       $("#preview-list").innerHTML = `<div class="empty"><p>Your paper is empty.</p><p>Close this preview and add some questions.</p></div>`;
       return;
@@ -885,6 +885,7 @@
     $("#preview-paper").addEventListener("click", openPreview);
     $("#preview-close").addEventListener("click", closePreview);
     $("#preview-download").addEventListener("click", (e) => downloadPaper(e.currentTarget));
+    $("#preview-download-word").addEventListener("click", (e) => downloadPaper(e.currentTarget, "word"));
     $("#preview-list").addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
@@ -933,28 +934,35 @@
       if (confirm("Remove all questions from your paper?")) { state.paper = []; paperChanged(); }
     });
     $("#download").addEventListener("click", (e) => downloadPaper(e.currentTarget));
+    $("#download-word").addEventListener("click", (e) => downloadPaper(e.currentTarget, "word"));
     $("#leave-mixed").addEventListener("click", () => showMixed(false));
     $("#u-open-mixed").addEventListener("click", () => showMixed(true));
     $("#auto-build").addEventListener("click", autoBuild);
     wireUnitBox();
   }
 
-  async function downloadPaper(btn) {
+  // format: "pdf" or "word" (an editable .docx, see site/word.js).
+  async function downloadPaper(btn, format = "pdf") {
+    const word = format === "word";
+    const label = btn.textContent;
     btn.disabled = true;
-    btn.textContent = "Building PDF…";
+    btn.textContent = word ? "Building Word file…" : "Building PDF…";
+    const build = word ? PaperWord.build : null;
     try {
       if (inMixed()) {
         const secs = mixedSections();
-        await PaperPDF.buildMixed(pdfSections(secs), {
+        const o = {
           paperName: "Mixed test", subject: state.subject.key, subjectName: state.subject.name, code: state.subject.code,
           title: $("#p-title").value.trim() || "Mixed test",
           cover: $("#p-cover").checked, key: $("#p-key").checked, refs: $("#p-refs").checked,
           minutes: +$("#p-time").value || mixedMinutes(secs),
-        });
+        };
+        if (word) await build(pdfSections(secs), { ...o, mixed: true });
+        else await PaperPDF.buildMixed(pdfSections(secs), o);
         return;
       }
       const qs = paperQuestions();
-      await PaperPDF.build(qs, {
+      const o = {
         kind: state.bank.kind, paperName: state.bank.long,
         subject: state.subject.key, subjectName: state.subject.name, code: state.subject.code,
         title: $("#p-title").value.trim() || "Physics practice paper",
@@ -963,13 +971,15 @@
         refs: $("#p-refs").checked,
         minutes: +$("#p-time").value ||
           PaperPDF.suggestMinutes(qs, state.bank.kind, state.bank.minutes_per_mark),
-      });
+      };
+      if (word) await build([{ kind: bankKind(state.bank), name: state.bank.long, questions: qs }], o);
+      else await PaperPDF.build(qs, o);
     } catch (err) {
       console.error(err);
-      alert("The PDF couldn't be built: " + err.message);
+      alert(`The ${word ? "Word file" : "PDF"} couldn't be built: ` + err.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = "Download PDF";
+      btn.textContent = label;
     }
   }
 

@@ -85,6 +85,7 @@ It works in three stages:
   - The lengths are in `UNIT_LENGTHS` and `MIXED_SHARE` in `site/app.js`; the choosing and the topic matching are in `site/unittest.js`, checked on every unit by `tests/test_unit_test.py`.
 - **Paper 2:** compiled papers flow the questions down the page, with an optional cover page (with an answer grid) and an answer key.
 - **Paper 4 and Paper 6:** every question starts on a new page and keeps its original page breaks. Mark schemes can be added at the end. The suggested time on the cover page is 1 minute per mark for Paper 4 and 1.5 for Paper 6 (`minutes_per_mark` in `config.yaml`).
+- **Download PDF** or **Download Word (.docx)** (under *Your paper*, and in the preview). The Word file is the same paper, with the same cover page, section headings, answer key and mark schemes, in a file a teacher can edit: change the title or instructions, delete or move questions, add writing space. The questions and mark schemes are still pictures (that is how past-paper questions are stored), so they can be moved or deleted but not retyped. Everything around them is real Word text. It works for Paper 2, 4, 6 and mixed tests, and uses the same options as the PDF (cover page, answer key or mark schemes, references). Page breaks follow Word's own layout, so they won't match the PDF exactly. The Word library (`docx`, from jsDelivr) is only loaded when you first press the Word button, so if a school network blocks it, only Word downloads stop working.
 - Papers are remembered in that browser until you clear them.
 - Links include the bank, e.g. `…/#biology-p6`, so you can bookmark one.
 
@@ -213,8 +214,10 @@ input/                          syllabus PDFs (bank PDFs live on the release)
 scripts/common.py, extract.py, tag.py, tag_claude.py
 scripts/staff_setup.py          sets up the staff tools from the secrets (run by workflow 0)
 scripts/generator/              AI question writing (generate.py), checks, drawing, applying decisions
-tests/                          tests for the generator (run automatically on every push)
+tests/                          tests for the generator and the Word builder (run automatically on every push)
+                                (the Word test needs `npm ci --prefix tests` once; it installs docx and jsPDF)
 site/                           the website (published to GitHub Pages)
+  paper.js, word.js             build the PDF and the Word file (the cover-page wording is shared)
   data/manifest.json            which subjects and banks exist (generated)
   data/, images/                Physics Paper 2 (data/syllabus.json = Physics objectives)
   data/p6/, images/p6/          Physics Paper 6 (Physics Paper 4 goes in data/physics/p4/)

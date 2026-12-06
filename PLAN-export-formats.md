@@ -1,6 +1,6 @@
 # Plan: Word and Kahoot downloads for a built paper
 
-Status: proposal, nothing built yet. Same style as the other `PLAN-*.md` files. Before starting, check it against
+Status: **Word export built** (`site/word.js`, tests in `tests/word_check.mjs`). Kahoot not started. Same style as the other `PLAN-*.md` files. Before starting, check it against
 whatever has changed on `main`.
 
 ## Scope

@@ -143,6 +143,66 @@ window.PaperPDF = (() => {
     }
   }
 
+  /* The wording on the cover page, shared by the PDF and the Word file so they cannot drift apart.
+     p = { mixed, n: number of questions, total: marks of a mixed test (or null),
+           secs: [{ letter, kind: "mcq" | "structured", marks }] }.  A single paper has one entry in secs. */
+  function coverBlocks(opts, p) {
+    const physics = (opts.subject || "physics") === "physics";
+    const gravity = physics ? ["Take the weight of 1.0 kg to be 9.8 N (acceleration of free fall = 9.8 m/s²)."] : [];
+    const n = p.n;
+    if (!p.mixed) {
+      const s = p.secs[0];
+      const count = `There ${n === 1 ? "is one question" : `are ${n} questions`} on this paper. Answer all questions.`;
+      if (s.kind === "mcq") {
+        return {
+          instructions: [
+            count,
+            "For each question there are four possible answers, A, B, C and D. Choose the one you consider correct and write its letter clearly next to the question number.",
+            "Use a black or dark blue pen. You may use a calculator.",
+            ...gravity,
+          ],
+          information: [
+            `Each correct answer scores one mark. The total mark for this paper is ${n}.`,
+            "Any rough working should be done on this paper.",
+          ],
+        };
+      }
+      return {
+        instructions: [
+          count,
+          "Write your answers in the spaces provided on the question paper.",
+          "Use a black or dark blue pen. You may use an HB pencil for any diagrams or graphs.",
+          "You may use a calculator. You should show all your working and use appropriate units.",
+        ],
+        information: [
+          ...(s.marks ? [`The total mark for this paper is ${s.marks}.`] : []),
+          "The number of marks for each question or part question is shown in brackets [ ].",
+        ],
+      };
+    }
+    const secs = p.secs;
+    const mcq = secs.filter((s) => s.kind === "mcq");
+    const structured = secs.filter((s) => s.kind !== "mcq");
+    const names = (list) => list.map((s) => s.letter).join(list.length === 2 ? " and " : ", ");
+    return {
+      instructions: [
+        `There ${n === 1 ? "is one question" : `are ${n} questions`} in ${secs.length} section${secs.length === 1 ? "" : "s"}. Answer all questions.`,
+        ...mcq.map((s) => `Section ${s.letter}: for each question there are four possible answers, A, B, C and D. ` +
+          "Choose the one you consider correct and write its letter clearly next to the question number."),
+        ...(structured.length ? [`Section${structured.length === 1 ? "" : "s"} ${names(structured)}: write your answers in the spaces provided. ` +
+          "Show all your working and use appropriate units."] : []),
+        "Use a black or dark blue pen. You may use an HB pencil for any diagrams or graphs. You may use a calculator.",
+        ...gravity,
+      ],
+      information: [
+        ...(p.total ? [`The total mark for this test is ${p.total}: ` +
+          secs.map((s) => `Section ${s.letter} ${s.marks}`).join(", ") + "."] : []),
+        ...(mcq.length ? ["Each correct multiple-choice answer scores one mark."] : []),
+        ...(structured.length ? ["The number of marks for each question or part question is shown in brackets [ ]."] : []),
+      ],
+    };
+  }
+
   function drawCover(doc, opts, questions, totalPages) {
     const n = questions.length;
     const mcq = opts.kind === "mcq";
@@ -196,31 +256,9 @@ window.PaperPDF = (() => {
       });
       y += 6;
     };
-    const count = `There ${n === 1 ? "is one question" : `are ${n} questions`} on this paper. Answer all questions.`;
-    if (mcq) {
-      block("Instructions", [
-        count,
-        "For each question there are four possible answers, A, B, C and D. Choose the one you consider correct and write its letter clearly next to the question number.",
-        "Use a black or dark blue pen. You may use a calculator.",
-        ...((opts.subject || "physics") === "physics"
-          ? ["Take the weight of 1.0 kg to be 9.8 N (acceleration of free fall = 9.8 m/s²)."] : []),
-      ]);
-      block("Information", [
-        `Each correct answer scores one mark. The total mark for this paper is ${n}.`,
-        "Any rough working should be done on this paper.",
-      ]);
-    } else {
-      block("Instructions", [
-        count,
-        "Write your answers in the spaces provided on the question paper.",
-        "Use a black or dark blue pen. You may use an HB pencil for any diagrams or graphs.",
-        "You may use a calculator. You should show all your working and use appropriate units.",
-      ]);
-      block("Information", [
-        ...(marks ? [`The total mark for this paper is ${marks}.`] : []),
-        "The number of marks for each question or part question is shown in brackets [ ].",
-      ]);
-    }
+    const words = coverBlocks(opts, { n, secs: [{ kind: opts.kind, marks }] });
+    block("Instructions", words.instructions);
+    block("Information", words.information);
 
     if (mcq) {
       const cols = 10, cellW = (PW - ML - MR) / cols, cellH = 9;
@@ -515,24 +553,9 @@ window.PaperPDF = (() => {
       y += 6;
     };
     const secs = plan.laid;
-    const names = (list) => list.map((s) => s.letter).join(list.length === 2 ? " and " : ", ");
-    const structured = secs.filter((s) => s.kind !== "mcq");
-    block("Instructions", [
-      `There ${n === 1 ? "is one question" : `are ${n} questions`} in ${secs.length} section${secs.length === 1 ? "" : "s"}. Answer all questions.`,
-      ...plan.mcq.map((s) => `Section ${s.letter}: for each question there are four possible answers, A, B, C and D. ` +
-        "Choose the one you consider correct and write its letter clearly next to the question number."),
-      ...(structured.length ? [`Section${structured.length === 1 ? "" : "s"} ${names(structured)}: write your answers in the spaces provided. ` +
-        "Show all your working and use appropriate units."] : []),
-      "Use a black or dark blue pen. You may use an HB pencil for any diagrams or graphs. You may use a calculator.",
-      ...((opts.subject || "physics") === "physics"
-        ? ["Take the weight of 1.0 kg to be 9.8 N (acceleration of free fall = 9.8 m/s²)."] : []),
-    ]);
-    block("Information", [
-      ...(total ? [`The total mark for this test is ${total}: ` +
-        secs.map((s, i) => `Section ${s.letter} ${marks[i]}`).join(", ") + "."] : []),
-      ...(plan.mcq.length ? ["Each correct multiple-choice answer scores one mark."] : []),
-      ...(structured.length ? ["The number of marks for each question or part question is shown in brackets [ ]."] : []),
-    ]);
+    const words = coverBlocks(opts, { mixed: true, n, total, secs: secs.map((s, i) => ({ letter: s.letter, kind: s.kind, marks: marks[i] })) });
+    block("Instructions", words.instructions);
+    block("Information", words.information);
 
     // For the marker: one cell per section and the total.
     const cw = 30, ch = 7;
@@ -624,5 +647,8 @@ window.PaperPDF = (() => {
     save(doc, opts);
   }
 
-  return { build, buildMixed, estimatePages, estimateMixedPages, suggestMinutes, totalMarks };
+  return { build, buildMixed, estimatePages, estimateMixedPages, suggestMinutes, totalMarks,
+           // also used by the Word export (site/word.js)
+           pagesOf, fit, refOf, loadImages, coverBlocks, sectionMarks, letters,
+           limits: { PW, PH, ML, MR, MT, MB, NUMW, MAX_W } };
 })();
