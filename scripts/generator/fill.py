@@ -2,6 +2,10 @@
 or a spending cap is reached. Started by the workflow "6. Fill a bank (staff)".
 
   python scripts/generator/fill.py --bank chemistry-p2 --target 1470 --max-usd 40 --engine claude --push
+  python scripts/generator/fill.py --bank all --target 150 --max-usd 100 --engine claude --push
+
+With --bank all it fills every bank AI can write for, one after another, each to the same target. The spending cap
+and the job's time are shared by all of them; banks already at the target are skipped in seconds.
 
 Each round writes ROUND questions with generate.generate() (batches, checks, review and repairs as usual), then
 saves them to the encrypted draft bank (sync.py, so it never overwrites teachers' decisions made meanwhile). The
@@ -103,9 +107,30 @@ def fill(cfg, key, bank_id, target, max_usd, engine, fill_id, hours, push=False,
             last_pages = clock()
 
 
+def ai_banks(cfg):
+    """Every bank AI can write for: all multiple-choice banks and the structured ones listed in config.yaml."""
+    structured = ((cfg.get("generator") or {}).get("structured") or {}).get("banks") or []
+    return [f"{s}-{b}" for s, subj in cfg["subjects"].items() for b, bank in subj["banks"].items()
+            if bank["kind"] == "mcq" or f"{s}-{b}" in structured]
+
+
+def fill_many(cfg, key, bank_ids, target, max_usd, engine, fill_id, hours, push=False, clock=time.monotonic, **kw):
+    """Fill banks in turn. Returns the overall result and each bank's result."""
+    start, results = clock(), {}
+    for bank_id in bank_ids:
+        left = hours - (clock() - start) / 3600
+        if left <= 0:
+            return "time", results
+        results[bank_id] = r = fill(cfg, key, bank_id, target, max_usd, engine, fill_id, left, push=push,
+                                    clock=clock, **kw)
+        if r in ("time", "budget"):
+            return r, results
+    return ("stopped" if "stopped" in results.values() else "done"), results
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--bank", required=True)
+    ap.add_argument("--bank", required=True, help='a bank id, or "all" for every bank AI can write for')
     ap.add_argument("--target", type=int, required=True, help="drafts + released questions to aim for")
     ap.add_argument("--max-usd", type=float, required=True, help="stop once this fill has spent this many dollars")
     ap.add_argument("--engine", choices=["gemini", "claude"], default="claude")
@@ -115,11 +140,16 @@ def main(argv=None):
     args = ap.parse_args(argv)
     cfg = load_config()
     key = vault.key_from_lock(store.load_lock())
-    result = fill(cfg, key, args.bank, args.target, args.max_usd, args.engine, args.fill_id, args.hours,
-                  push=args.push)
+    banks = ai_banks(cfg) if args.bank == "all" else [args.bank]
+    result, results = fill_many(cfg, key, banks, args.target, args.max_usd, args.engine, args.fill_id, args.hours,
+                                push=args.push)
+    if len(banks) > 1:
+        print("Banks: " + ", ".join(f"{b} {r}" for b, r in results.items()), flush=True)
     messages = {"done": "The bank has reached its target.", "budget": "The spending cap is reached.",
                 "time": "Out of time for this job: a new one will carry on.",
                 "stopped": "Stopped: the AI service refused or ran out of quota (see above)."}
+    if len(banks) > 1 and result == "done":
+        messages["done"] = "Every bank has reached its target."
     print(messages[result], flush=True)
     path = os.environ.get("GITHUB_OUTPUT")
     if path:

@@ -72,3 +72,27 @@ def test_fill_stops_at_target_and_budget(tmp_path, monkeypatch):
     # a cap of $2.50 stops a new fill after three rounds of $1
     assert fill.fill(cfg, key, "chemistry-p2", 500, 2.5, "claude", "f2", 5, make_engines=engines) == "budget"
     assert fill.spent(store.load(key), "f2") == 3.0
+
+
+def test_all_banks_lists_every_bank_ai_can_write_for():
+    banks = fill.ai_banks(load_config())
+    assert {"physics-p2", "biology-p2", "chemistry-p2", "physics-p6", "chemistry-p4"} <= set(banks)
+    assert "biology-p6" not in banks           # structured, but not in generator: structured: banks
+
+
+def test_fill_many_goes_bank_by_bank_and_stops_on_budget_or_time(monkeypatch):
+    calls = []
+
+    def fake_fill(cfg, key, bank_id, *args, **kw):
+        calls.append(bank_id)
+        return {"a": "done", "b": "stopped", "c": "budget"}.get(bank_id, "done")
+
+    monkeypatch.setattr(fill, "fill", fake_fill)
+    assert fill.fill_many({}, None, ["a", "b", "d"], 5, 10, "claude", "f", 5) == \
+        ("stopped", {"a": "done", "b": "stopped", "d": "done"})      # a refusal in one bank doesn't stop the others
+    calls.clear()
+    assert fill.fill_many({}, None, ["a", "c", "d"], 5, 10, "claude", "f", 5)[0] == "budget" and calls == ["a", "c"]
+    t = iter([0, 0, 6 * 3600])
+    calls.clear()
+    assert fill.fill_many({}, None, ["a", "a", "d"], 5, 10, "claude", "f", 5, clock=lambda: next(t))[0] == "time"
+    assert calls == ["a"]
