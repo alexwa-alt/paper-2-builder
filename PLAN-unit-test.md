@@ -1,6 +1,6 @@
 # Plan: auto-build an end-of-unit test
 
-Status: phase 1 implemented (see README, "Using the site"). Phase 2 (mixed tests) not started. Builds on the **Auto-build a full paper** button (`AUTO_FORMATS`, `chooseMCQ`,
+Status: phases 1 and 2 implemented (see README, "Using the site"). Builds on the **Auto-build a full paper** button (`AUTO_FORMATS`, `chooseMCQ`,
 `chooseStructured` near the end of `site/app.js`). Before starting, check this plan against whatever has changed on
 `main`.
 
@@ -114,3 +114,22 @@ Choosing a unit does **not** change the main filters, so the list on the left st
 4. Staff-only preference and Version B.
 5. README; publish.
 6. Phase 2 (mixed tests), only if wanted after using phase 1.
+
+## Phase 2 as built
+
+- **Choosing:** the End-of-unit test box has *Papers: [Paper n] only / Mixed*. Mixed shows each paper of the subject
+  with a tick and a size; 30/45/60 minutes fill the sizes (`MIXED_SHARE`: multiple choice 0.3, theory 0.5,
+  practical 0.3 of the time, normalised to the papers ticked). Each section is chosen by `UnitTest.build` exactly
+  as a single-paper unit test. Version B avoids every section's earlier questions.
+- **Matching units across papers** (`UnitTest.matchTopic`): same title, else same number if that paper's title for
+  it isn't one of this paper's. Needed because Biology Paper 4 and Paper 6 number topics differently. Filters that
+  belong to one paper (question type, search) aren't applied to the other papers' sections.
+- **Storing:** one mixed test per subject (`qbank.mixed.<subject>.v1`: sections by paper, title, time and options),
+  separate from each paper's own paper. While it is open, `state.paper` is the section of the paper being browsed,
+  so the question cards, "Add random", reorder and remove work unchanged; the panel and preview show every section.
+  Auto-build and single-paper unit tests close it first (it stays saved; Undo reopens it).
+- **PDF** (`PaperPDF.buildMixed`): mixed cover, section headings, numbering straight through, answer key per
+  multiple-choice section, then mark schemes. Single-paper PDFs are unchanged (checked page by page against the
+  previous code).
+- **Too-long questions:** when every question on the unit is longer than the size, `UnitTest.build` takes one of the
+  shortest and reports `over`.
