@@ -279,6 +279,7 @@
       : `${total.toLocaleString()} questions, ${tagged.toLocaleString()} tagged so far`);
 
     renderBankTabs();
+    showAutoFormat();
     buildFilters();
     if (keepFilters) restoreFilters(keepFilters);
     showMode();
@@ -767,6 +768,7 @@
       if (confirm("Remove all questions from your paper?")) { state.paper = []; paperChanged(); }
     });
     $("#download").addEventListener("click", (e) => downloadPaper(e.currentTarget));
+    $("#auto-build").addEventListener("click", autoBuild);
   }
 
   async function downloadPaper(btn) {
@@ -1170,6 +1172,194 @@
     });
     document.addEventListener("keydown", onReviewKey);
     window.QBank = { startReview: (bankKey) => enterReview(bankKey) };
+  }
+
+  // ------------------------------------------------------------ auto-build
+  // Builds a full paper in the shape of a real Cambridge IGCSE (Extended) paper from the questions that match
+  // the current filters, spreading it across the syllabus. It replaces the paper, with an Undo.
+  //   Paper 2: 40 one-mark questions (45 minutes). Each topic gets a share in proportion to how often it comes up
+  //            in the filtered bank (so roughly as often as in real papers), and at least one question each.
+  //   Paper 4: questions adding up to 80 marks (1 hour 15 minutes), each from a different topic where possible.
+  //   Paper 6: questions adding up to 40 marks (1 hour), varying the topics and the practical skills.
+  const AUTO_FORMATS = {
+    mcq: { count: 40, minutes: 45, summary: "40 questions · 45 minutes",
+           hint: "40 questions spread across every topic, roughly as often as each topic comes up in past papers." },
+    theory: { marks: 80, minutes: 75, summary: "80 marks · 1 hour 15 minutes",
+              hint: "Questions adding up to 80 marks, each from a different topic where possible." },
+    practical: { marks: 40, minutes: 60, summary: "40 marks · 1 hour",
+                 hint: "Questions adding up to 40 marks, with a mix of topics and practical skills." },
+  };
+  const autoFormat = () => AUTO_FORMATS[isMCQ() ? "mcq" : isTheory() ? "theory" : "practical"];
+  const topicOf = (q) => String(q.effSection || q.section || q.chapter || "?").split(".")[0];
+  let undoPaper = null;
+
+  function shuffled(a) {
+    a = a.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  const bump = (m, k) => m.set(k, (m.get(k) || 0) + 1);
+  const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
+
+  // Book order, as in a real paper: by section in syllabus order, then by place in the book.
+  function bookOrder(qs) {
+    const secIndex = new Map(state.sections.map((s, i) => [s.code, i]));
+    const at = (q) => secIndex.has(q.effSection) ? secIndex.get(q.effSection) : 1e6;
+    return qs.slice().sort((a, b) => at(a) - at(b) || a.refs[0].sn - b.refs[0].sn);
+  }
+
+  // Paper 2. Returns {ids} or {problem}.
+  function chooseMCQ(pool, fmt) {
+    const n = fmt.count;
+    if (pool.length < n) {
+      return { problem: `only ${pool.length} question${pool.length === 1 ? " matches" : "s match"} (${n} needed)` };
+    }
+    const byTopic = new Map();
+    pool.forEach((q) => { const t = topicOf(q); if (!byTopic.has(t)) byTopic.set(t, []); byTopic.get(t).push(q); });
+    const topics = [...byTopic.keys()];
+
+    // Share out the questions: one per topic first (if there's room), the rest in proportion to the topic's size
+    // (largest remainder), never more than a topic has.
+    const share = new Map(topics.map((t) => [t, 0]));
+    if (topics.length <= n) topics.forEach((t) => share.set(t, 1));
+    let left = n - [...share.values()].reduce((a, b) => a + b, 0);
+    while (left > 0) {
+      const room = topics.filter((t) => byTopic.get(t).length > share.get(t));
+      const total = room.reduce((a, t) => a + byTopic.get(t).length, 0);
+      const exact = room.map((t) => ({ t, x: (left * byTopic.get(t).length) / total }));
+      let given = 0;
+      exact.forEach((e) => {
+        const add = Math.min(Math.floor(e.x), byTopic.get(e.t).length - share.get(e.t));
+        share.set(e.t, share.get(e.t) + add); given += add;
+      });
+      left -= given;
+      // Hand out what's left one at a time, biggest remainders first (random among ties).
+      for (const e of shuffled(exact).sort((a, b) => (b.x % 1) - (a.x % 1))) {
+        if (left <= 0) break;
+        if (byTopic.get(e.t).length > share.get(e.t)) { share.set(e.t, share.get(e.t) + 1); left--; }
+      }
+    }
+
+    // Within each topic: spread the subtopics, and keep the difficulty mix close to the filtered bank's.
+    const diffTarget = new Map();
+    pool.forEach((q) => bump(diffTarget, q.tag?.difficulty || 0));
+    diffTarget.forEach((v, k) => diffTarget.set(k, (v * n) / pool.length));
+    const diffs = new Map(), chosen = [];
+    for (const t of shuffled(topics)) {
+      const options = shuffled(byTopic.get(t)), secs = new Map();
+      for (let k = 0; k < share.get(t); k++) {
+        let best = null, bestScore = Infinity;
+        for (const q of options) {
+          if (chosen.includes(q)) continue;
+          const d = q.tag?.difficulty || 0;
+          const score = (secs.get(q.effSection) || 0) * 2 + Math.max(0, (diffs.get(d) || 0) + 1 - diffTarget.get(d));
+          if (score < bestScore) { best = q; bestScore = score; }
+        }
+        chosen.push(best); bump(secs, best.effSection); bump(diffs, best.tag?.difficulty || 0);
+      }
+    }
+    return { ids: bookOrder(chosen).map((q) => q.id) };
+  }
+
+  // Paper 4 and Paper 6: hit the mark total exactly if the filtered questions allow it, with as little repetition of
+  // topics (and, for Paper 6, practical skills) as possible. Many random tries; pick at random among the best few,
+  // so pressing the button again gives a different paper.
+  function chooseStructured(pool, fmt) {
+    pool = pool.filter((q) => q.tag?.marks);
+    const target = fmt.marks;
+    const available = pool.reduce((a, q) => a + q.tag.marks, 0);
+    if (available < target) {
+      return { problem: `the matching tagged questions add up to only ${available} marks (${target} needed)` };
+    }
+    const smallest = Math.min(...pool.map((q) => q.tag.marks));
+    const papers = new Map();
+    for (let attempt = 0; attempt < 600; attempt++) {
+      const chosen = [], topics = new Map(), kinds = new Map();
+      let marks = 0, overlap = 0;
+      const cost = (q) => (topics.get(topicOf(q)) || 0) * 10 + q.kinds.reduce((a, k) => a + (kinds.get(k) || 0), 0);
+      const options = shuffled(pool);
+      while (target - marks >= smallest) {
+        const room = target - marks;
+        let best = null, bestScore = Infinity;
+        for (const q of options) {
+          if (q.tag.marks > room || chosen.includes(q)) continue;
+          // Prefer a question that finishes the paper exactly, or leaves room for at least one more.
+          const rest = room - q.tag.marks;
+          const score = cost(q) + (rest === 0 ? -1 : rest < smallest ? 3 : 0);
+          if (score < bestScore) { best = q; bestScore = score; }
+        }
+        if (!best) break;
+        overlap += cost(best);
+        chosen.push(best); marks += best.tag.marks;
+        bump(topics, topicOf(best)); best.kinds.forEach((k) => bump(kinds, k));
+      }
+      const score = Math.abs(target - marks) * 20 + overlap;
+      const key = chosen.map((q) => q.id).sort().join(" ");
+      if (!papers.has(key) || papers.get(key).score > score) papers.set(key, { chosen, marks, score });
+    }
+    const all = [...papers.values()];
+    const lowest = Math.min(...all.map((p) => p.score));
+    const pick = pickOne(all.filter((p) => p.score <= lowest + 2));
+    return { ids: bookOrder(pick.chosen).map((q) => q.id), marks: pick.marks,
+             poolTopics: new Set(pool.map(topicOf)).size };
+  }
+
+  function setAutoMsg(text, kind, undo) {
+    const m = $("#auto-msg");
+    m.className = "msg" + (kind ? " " + kind : "");
+    m.textContent = text;
+    if (undo) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "link"; b.textContent = "Undo";
+      b.addEventListener("click", () => {
+        state.paper = undoPaper.filter((id) => state.byId.has(id));
+        undoPaper = null; setAutoMsg(""); paperChanged();
+      });
+      m.append(" ", b);
+    }
+  }
+
+  function autoBuild() {
+    const fmt = autoFormat();
+    const pool = state.questions.filter((q) => {   // the current filters, but not "hide questions in my paper"
+      const hide = state.f.hidePaper;
+      state.f.hidePaper = false;
+      const ok = matches(q);
+      state.f.hidePaper = hide;
+      return ok;
+    });
+    const result = isMCQ() ? chooseMCQ(pool, fmt) : chooseStructured(pool, fmt);
+    if (result.problem) {
+      const filtered = pool.length < state.questions.length;
+      setAutoMsg(`Can't build a full paper: ${result.problem}. ` + (filtered
+        ? "Try clearing some filters." : "This bank doesn't have enough questions yet."), "bad");
+      return;
+    }
+    undoPaper = state.paper.slice();
+    state.paper = result.ids;
+    $("#p-time").value = fmt.minutes;               // the real paper's time, for the cover page
+    paperChanged();
+    const qs = paperQuestions();
+    const topics = new Set(qs.map(topicOf)).size;
+    let text = isMCQ()
+      ? `Built a ${qs.length}-question paper covering ${topics} topic${topics === 1 ? "" : "s"}.`
+      : `Built ${/^(8|11|18)/.test(String(result.marks)) ? "an" : "a"} ${result.marks}-mark paper: ` +
+        `${qs.length} questions from ${topics} topic${topics === 1 ? "" : "s"}.`;
+    if (!isMCQ() && result.marks !== fmt.marks) {
+      text += ` The filtered questions can't make exactly ${fmt.marks} marks, so this is the closest.`;
+    } else if (!isMCQ() && topics < Math.min(qs.length, result.poolTopics)) {
+      text += " Some topics appear twice: the filtered questions are too few to avoid it.";
+    }
+    setAutoMsg(text, "good", undoPaper.length > 0);
+  }
+
+  function showAutoFormat() {
+    const fmt = autoFormat();
+    $("#auto-summary").textContent = `${fmt.summary}. ${fmt.hint} Ticked filters still apply.`;
+    setAutoMsg("");
   }
 
   // ------------------------------------------------------------ drawers

@@ -66,6 +66,12 @@ It works in three stages:
 
   You can also search the question text.
 - *Add random* adds that many random questions from the current results to your paper.
+- **Auto-build a full paper** (top of *Your paper*) replaces your paper with a complete, balanced exam-style paper chosen from the questions that match your filters. Press it again for a different paper; *Undo* brings back the paper you had.
+  - Paper 2: 40 questions (45 minutes). Each topic gets a share in proportion to how often it comes up in the bank (so roughly as often as in real papers), with at least one question per topic, varied subtopics and the bank's usual mix of difficulty.
+  - Paper 4: questions adding up to exactly 80 marks (1 hour 15 minutes), each from a different topic where possible.
+  - Paper 6: questions adding up to exactly 40 marks (1 hour), varying the topics and the practical skills.
+
+  Questions come out in syllabus order, and the cover page time is set to the real paper's. Filters still apply, so you can, for example, auto-build a paper on topics 1 to 3 only. The paper sizes are in `AUTO_FORMATS` near the end of `site/app.js`.
 - **Paper 2:** compiled papers flow the questions down the page, with an optional cover page (with an answer grid) and an answer key.
 - **Paper 4 and Paper 6:** every question starts on a new page and keeps its original page breaks. Mark schemes can be added at the end. The suggested time on the cover page is 1 minute per mark for Paper 4 and 1.5 for Paper 6 (`minutes_per_mark` in `config.yaml`).
 - Papers are remembered in that browser until you clear them.
