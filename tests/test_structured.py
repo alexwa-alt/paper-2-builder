@@ -161,6 +161,18 @@ def test_rejected_by_review_is_kept_with_concerns():
     assert stats[0]["kept"] == 0 and stats[0]["flagged"] == 1
 
 
+def test_long_reviewer_concerns_are_not_truncated():
+    cfg = load_config()
+    long = "(c) " + "the scale is unclear because the divisions are not labelled; " * 20      # well over 400 chars
+    many = [f"{long}{i}" for i in range(8)]                                                  # more than 6 concerns
+    writer = FakeEngine([{"questions": [q()]}, {"questions": [q()]}])
+    reviewer = FakeEngine([{"verdicts": [{"n": 1, "ok": False, "problems": ["x"]}]},
+                           {"verdicts": [{"n": 1, "ok": False, "problems": many}]}])
+    request = {"bank": "physics-p6", "count": 1, "section": "1.1"}
+    drafts, _ = generate.generate(cfg, request, writer, reviewer, store.empty(), random.Random(3))
+    assert drafts[0]["review_concerns"] == many
+
+
 def test_working_found_anywhere_in_mark_point_and_unitless_headings():
     assert checks.in_mark_point(1.52, "n = sin 40 / sin 25 = 1.52")
     assert checks.in_mark_point(1.5, "n in range 1.4 to 1.6")

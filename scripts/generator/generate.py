@@ -284,7 +284,8 @@ class Batch:
         else:
             flagged = failed
         for q, problems in flagged:
-            q["review_concerns"] = [str(p)[:400] for p in problems][:6]
+            # Kept whole: a teacher needs the reviewer's full reasoning to judge it (cutting it mid-sentence hides it).
+            q["review_concerns"] = [str(p).strip() for p in problems if str(p).strip()]
         self.stats["kept"] = len(kept)
         self.stats["flagged"] = len(flagged)
         return kept + [q for q, _ in flagged]
