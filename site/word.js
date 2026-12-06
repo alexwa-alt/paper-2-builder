@@ -103,7 +103,7 @@ window.PaperWord = (() => {
         new D.TableRow({ children: [label("Name"), nameBox({ columnSpan: 3 })] }),
         new D.TableRow({ children: [label("Class"), nameBox(), label("Date"), nameBox()] }),
       ], [labelW, halfW, labelW, boxW - halfW - labelW], { borders: noBorders }));
-      out.push(text(`Time allowed: ${opts.minutes} minutes`, { bold: true, size: 24 }, { spacing: { before: 400, after: 200 } }));
+      out.push(text(P.timeAllowed(opts), { bold: true, size: 24 }, { spacing: { before: 400, after: 200 } }));
 
       out.push(heading("Instructions"), ...bullets(words.instructions));
       out.push(heading("Information"), ...bullets(words.information));
