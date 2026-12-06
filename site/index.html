@@ -41,21 +41,23 @@
     </div>
 
     <fieldset id="f-pool-wrap" class="staff-only" hidden>
-      <legend>Question pool <span class="staff-pill">Staff</span></legend>
+      <legend>Question pool <span class="staff-pill">Staff</span> <span class="help" data-help="Reserved questions are AI-written questions kept for staff only, for example for tests students haven&#x27;t practised on. Students never see them.
+
+Choose whether the list shows the normal student questions, the reserved ones, or both.">Question pool</span></legend>
       <label class="check"><input type="radio" name="f-pool" value="students" checked> Student pool only</label>
       <label class="check"><input type="radio" name="f-pool" value="all"> Student pool + reserved</label>
       <label class="check"><input type="radio" name="f-pool" value="reserved"> Reserved only</label>
     </fieldset>
 
     <fieldset id="f-decision-wrap" class="staff-only" hidden>
-      <legend>Decision</legend>
+      <legend>Decision <span class="help" data-help="Which drafts to list. Undecided: nobody has chosen yet. Decided, not yet sent: you have chosen Release, Reserve or Reject on this device but haven&#x27;t pressed Send decisions yet.">Decision</span></legend>
       <label class="check"><input type="radio" name="f-decision" value="undecided" checked> Undecided</label>
       <label class="check"><input type="radio" name="f-decision" value="pending"> Decided, not yet sent</label>
       <label class="check"><input type="radio" name="f-decision" value="all"> All</label>
     </fieldset>
 
     <fieldset id="f-share-wrap" class="staff-only" hidden>
-      <legend>My share (optional)</legend>
+      <legend>My share (optional) <span class="help" data-help="Splits the drafts between several reviewers so nobody checks the same question twice. If three of you are reviewing, set &#x27;of&#x27; to 3 and each pick a different number from 1 to 3.">My share</span></legend>
       <div class="row">
         <span>Reviewer</span>
         <input type="number" id="f-share-k" min="1" max="99" value="1" aria-label="Your reviewer number">
@@ -66,27 +68,33 @@
     </fieldset>
 
     <label class="field">
-      <span>Search question text</span>
+      <span>Search question text <span class="help" data-help="Finds questions containing every word you type, in any order. It searches the text read from each question during tagging, plus the past-paper reference (for example m23_qp_22).
+
+Questions that haven&#x27;t been tagged yet have no text to search, so they only match on their reference.">Search</span></span>
       <input type="search" id="f-text" placeholder="e.g. terminal velocity" autocomplete="off">
     </label>
 
     <fieldset>
-      <legend>Topic</legend>
+      <legend>Topic <span class="help" data-help="Tick a whole topic, or press + to open it and tick single sections. With nothing ticked, every topic is included.
+
+A question tagged as belonging to a different section from where the book files it is shown under the section it really tests, marked &#x27;moved from&#x27;.">Topic</span></legend>
       <div id="f-sections" class="tree"></div>
     </fieldset>
 
     <label class="field" id="f-subpoint-wrap">
-      <span>Learning objective</span>
+      <span>Learning objective <span class="help" data-help="A syllabus learning objective the question tests, matched by AI during tagging. The list only offers objectives in the topics you&#x27;ve ticked, and only ones at least one question has been matched to.">Learning objective</span></span>
       <select id="f-subpoint"><option value="">Any</option></select>
     </label>
 
     <fieldset id="f-levels-wrap">
-      <legend>Tier</legend>
+      <legend>Tier <span class="help" data-help="Core or Extended, from the past paper each question was printed in. Some questions appeared in both. With neither ticked, both tiers are shown.">Tier</span></legend>
       <div class="chips" id="f-levels"></div>
     </fieldset>
 
     <fieldset>
-      <legend id="f-year-legend">Exam year</legend>
+      <legend><span id="f-year-legend">Exam year</span> <span class="help" data-help="Only show questions from exams in these years. Tick a session (Feb/Mar, May/Jun or Oct/Nov) to narrow it further; with none ticked, every session is included.
+
+AI-written questions have their own &#x27;AI-written&#x27; session, so you can include or leave them out.">Exam year and session</span></legend>
       <div class="row">
         <select id="f-year-from" aria-label="From year"></select>
         <span class="muted">to</span>
@@ -96,12 +104,12 @@
     </fieldset>
 
     <fieldset>
-      <legend id="f-types-legend">Question type</legend>
+      <legend><span id="f-types-legend">Question type</span> <span class="help" data-help="The kind of question (for example a calculation), or for Paper 6 the practical skills it assesses. These are judged by AI during tagging, so questions not yet tagged are left out while any of these is ticked.">Question type or practical skill</span></legend>
       <div class="chips" id="f-types"></div>
     </fieldset>
 
     <fieldset>
-      <legend>Difficulty</legend>
+      <legend>Difficulty <span class="help" data-help="Easier, Standard or Harder compared with typical questions on this paper. It is an AI estimate made during tagging, so treat it as a guide, not a rule. Untagged questions are left out while any of these is ticked.">Difficulty</span></legend>
       <div class="chips" id="f-diffs"></div>
     </fieldset>
 
@@ -116,7 +124,7 @@
     <div class="toolbar">
       <p id="result-count" class="result-count"></p>
       <div class="toolbar-actions">
-        <label class="check" id="show-answers-wrap"><input type="checkbox" id="show-answers"> <span id="show-answers-label">Show answers</span></label>
+        <label class="check" id="show-answers-wrap"><input type="checkbox" id="show-answers"> <span id="show-answers-label">Show answers</span> <span class="help" data-help="Shows the correct answer (Paper 2) or the mark scheme (Papers 4 and 6) under each question in the list. It only changes what you see here: whether the downloaded paper has answers is set under Your paper.">Show answers</span></label>
         <select id="sort" aria-label="Sort order">
           <option value="book">Book order</option>
           <option value="new">Newest first</option>
@@ -124,7 +132,7 @@
         </select>
         <span class="random" id="random-wrap">
           <input type="number" id="random-n" value="10" min="1" max="100" aria-label="How many random questions">
-          <button id="add-random">Add random</button>
+          <button id="add-random">Add random</button> <span class="help" data-help="Adds this many questions, picked at random from the questions currently listed, to your paper. Questions already in your paper aren&#x27;t added twice.">Add random</span>
         </span>
       </div>
     </div>
@@ -139,7 +147,7 @@
       <button class="ghost only-narrow" data-close="paper">Done</button>
     </div>
     <label class="field">
-      <span>Title</span>
+      <span>Title <span class="help" data-help="Printed at the top of the cover page and in the downloaded file&#x27;s name.">Title</span></span>
       <input type="text" id="p-title" value="Physics practice paper">
     </label>
     <div id="mixed-bar" class="mixed-bar" hidden>
@@ -150,12 +158,16 @@
     <button id="auto-build" class="primary wide" title="Replace your paper with a full, balanced paper chosen from the filtered questions">Auto-build a full paper</button>
     <p id="auto-summary" class="muted small auto-summary"></p>
     <details id="unit-box" class="unit-box">
-      <summary>End-of-unit test</summary>
+      <summary>End-of-unit test <span class="help" data-help="Builds a balanced test on one syllabus topic: every section you&#x27;ve taught gets a fair share, with a mix of question types and roughly a quarter easier, half standard and a quarter harder questions.
+
+It replaces your current paper; Undo brings it back. Use Make another version for a resit or a parallel class.">End-of-unit test</span></summary>
       <p class="muted small">A balanced test on one unit: every section, a mix of question types and difficulties,
         from this paper only or mixed from several papers. Your topic, learning-objective and tier filters are
         ignored here; the other filters still apply.</p>
       <fieldset id="u-type-wrap" class="u-type">
-        <legend>Papers</legend>
+        <legend>Papers <span class="help" data-help="This paper only: every question comes from the paper you&#x27;re looking at.
+
+Mixed: one section from each paper you tick (for example multiple choice, then theory, then practical), numbered straight through in one PDF.">Papers</span></legend>
         <label class="check"><input type="radio" name="u-type" value="single" checked> <span id="u-type-single">This paper only</span></label>
         <label class="check"><input type="radio" name="u-type" value="mixed">
           <span>Mixed: a section from each paper ticked below</span></label>
@@ -169,11 +181,11 @@
         <div id="u-mixed-banks"></div>
       </fieldset>
       <fieldset id="u-sections-wrap" class="u-sections">
-        <legend>Sections</legend>
+        <legend>Sections <span class="help" data-help="Untick any sections of the unit you haven&#x27;t taught yet, and the test leaves them out.">Sections</span></legend>
         <div id="u-sections"></div>
       </fieldset>
       <fieldset class="u-lengths">
-        <legend>Length</legend>
+        <legend>Length <span class="help" data-help="How long the test should take. For Paper 2 this sets the number of questions; for Papers 4 and 6 the number of marks. Greyed-out lengths need more questions than this unit has with your filters.">Length</span></legend>
         <div id="u-lengths"></div>
         <label class="check u-custom"><input type="radio" name="u-len" value="custom">
           <span>Custom:</span>
@@ -189,7 +201,7 @@
         </select>
       </label>
       <label class="check" id="u-unseen-wrap" hidden><input type="checkbox" id="u-unseen" checked>
-        <span>Prefer questions students haven't seen (staff-only questions first)</span></label>
+        <span>Prefer questions students haven't seen (staff-only questions first)</span> <span class="help" data-help="Uses reserved (staff-only) questions before ones students can browse on this site, so the test is less likely to contain questions they&#x27;ve already practised.">Unseen questions</span></label>
       <p id="u-capacity" class="muted small"></p>
       <button id="u-build" class="primary wide">Build unit test</button>
       <button id="u-again" class="wide" hidden title="Another test on the same unit, with different questions">Make another version</button>
@@ -199,13 +211,13 @@
     <ol id="paper-list" class="paper-list"></ol>
     <p id="paper-empty" class="muted">Add questions from the list to build a paper.</p>
     <fieldset class="options">
-      <label class="check"><input type="checkbox" id="p-cover"> Cover page</label>
+      <label class="check"><input type="checkbox" id="p-cover"> <span>Cover page <span class="help" data-help="Adds an exam-style front page with the title, boxes for name, class and date, the time allowed and the instructions to candidates.">Cover page</span></span></label>
       <label class="field inline" id="p-time-wrap">
-        <span>Time allowed (minutes)</span>
+        <span>Time allowed (minutes) <span class="help" data-help="Printed on the cover page. Leave it blank to use the time the real exam would allow for this many questions or marks (shown in grey).">Time allowed</span></span>
         <input type="number" id="p-time" min="1" max="300" placeholder="auto">
       </label>
-      <label class="check"><input type="checkbox" id="p-key" checked> <span id="p-key-label">Answer key on the last page</span></label>
-      <label class="check"><input type="checkbox" id="p-refs"> Print past-paper references</label>
+      <label class="check"><input type="checkbox" id="p-key" checked> <span id="p-key-label">Answer key on the last page</span> <span class="help" data-help="Adds the answers (Paper 2) or mark schemes (Papers 4 and 6) at the end of the PDF. Untick it to print a copy for students; tick it to print a teacher&#x27;s copy.">Answer key</span></label>
+      <label class="check"><input type="checkbox" id="p-refs"> <span>Print past-paper references <span class="help" data-help="Prints each question&#x27;s source in small grey text above it, for example 0625_m23_qp_22 Q1, or &#x27;AI-written&#x27;. Leave it off if you don&#x27;t want students looking up the original mark scheme.">Past-paper references</span></span></label>
     </fieldset>
     <p id="p-summary" class="muted small"></p>
     <button id="preview-paper" class="wide" disabled>Preview paper</button>
@@ -247,6 +259,7 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="help.js"></script>
 <script src="paper.js"></script>
 <script src="vault.js"></script>
 <script src="staff.js"></script>

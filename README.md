@@ -87,6 +87,7 @@ It works in three stages:
 - **Paper 4 and Paper 6:** every question starts on a new page and keeps its original page breaks. Mark schemes can be added at the end. The suggested time on the cover page is 1 minute per mark for Paper 4 and 1.5 for Paper 6 (`minutes_per_mark` in `config.yaml`).
 - Papers are remembered in that browser until you clear them.
 - Links include the bank, e.g. `…/#biology-p6`, so you can bookmark one.
+- **Help icons.** The small round **?** beside filters, paper options and the staff tools explains that control: hover over it with a mouse, or tap it on a tablet or phone (tap again, press Escape or click elsewhere to close it). The wording lives in `site/index.html` (and the staff tools' form in `site/staff.js`), so it can be changed without touching the code. To add one, put `<span class="help" data-help="What it does.">Name</span>` after a label's text; a blank line inside `data-help` starts a new paragraph. `site/help.js` does the rest.
 
 ## Settings (`config.yaml`)
 

@@ -555,10 +555,10 @@
         second AI review, then waits in the <b>Draft bank</b> until a teacher releases it to students, reserves it
         for staff, or rejects it.</p>
       ${bankSelect("g-bank")}
-      <label class="field"><span>Number of questions</span>
+      <label class="field"><span>Number of questions${window.Help ? Help.icon('How many questions to ask for. Any that still fail the automatic checks after one repair attempt are dropped, so you can end up with fewer drafts than you asked for.', 'Number of questions') : ""}</span>
         <select id="g-count">${(structured ? [1, 2, 4, 6] : [4, 8, 16, 24]).map((n) =>
           `<option${n === (structured ? 2 : 8) ? " selected" : ""}>${n}</option>`).join("")}</select></label>
-      <label class="field"><span>Topic</span>
+      <label class="field"><span>Topic${window.Help ? Help.icon("Leave it on 'Whatever the bank needs most' to let the site pick the section with the fewest questions per learning objective. Choose a topic to aim at it, then optionally tick learning objectives.", 'Topic') : ""}</span>
         <select id="g-section"><option value="">Whatever the bank needs most</option>${info.sections.map((s) =>
           `<option value="${esc(s.code)}">${esc(s.code)} ${esc(s.title)}</option>`).join("")}</select></label>
       <fieldset id="g-objectives-wrap" hidden><legend>Learning objectives (optional)</legend><div id="g-objectives"></div></fieldset>
@@ -567,9 +567,9 @@
       <div class="row">
         <label class="field"${structured ? " hidden" : ""}><span>Tier</span><select id="g-level">
           <option value="">Mixed</option><option value="core">Core only</option><option value="extended">Extended</option></select></label>
-        <label class="field"><span>Difficulty</span><select id="g-diff">
+        <label class="field"><span>Difficulty${window.Help ? Help.icon('Mixed gives a spread of easier, standard and harder questions. Choose one level to fill a gap, for example more harder questions for top sets.', 'Difficulty') : ""}</span><select id="g-diff">
           <option value="">Mixed</option><option value="1">Easier</option><option value="2">Standard</option><option value="3">Harder</option></select></label>
-        <label class="field"><span>AI</span><select id="g-engine">
+        <label class="field"><span>AI${window.Help ? Help.icon("Gemini is free but has a daily limit. Claude is paid per use: roughly a few US cents per question, charged to the Claude API key set up for this site. Every draft still needs a teacher's approval either way.", 'Which AI') : ""}</span><select id="g-engine">
           <option value="gemini">Gemini</option><option value="claude">Claude (paid)</option></select></label>
       </div>
       <p class="muted small" id="g-cost">${esc(costText("gemini"))} Runs today: ${runsToday}.</p>
