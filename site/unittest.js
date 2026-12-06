@@ -159,6 +159,11 @@
     const target = Math.min(opts.size, capacity(pool, "structured"));
     if (!pool.length || !target) return { chosen: [], score: 0 };
     const smallest = Math.min(...pool.map(marksOf));
+    // Every question is longer than the test: take one of the shortest (the caller says so).
+    if (smallest > target) {
+      const shortest = pool.filter((q) => marksOf(q) === smallest);
+      return { chosen: [shortest[Math.floor(rand() * shortest.length)]], score: 0 };
+    }
     const mean = capacity(pool, "structured") / pool.length;
     const nEst = Math.max(1, Math.round(target / mean));
     const targets = diffTargets(pool, nEst, rand);
@@ -245,7 +250,8 @@
   }
 
   // Build a test. opts: {kind: "mcq" | "structured", size: questions (MCQ) or marks, sectionOrder: [codes],
-  // preferReserved, avoid: Set of ids, rand}. Returns {ids, count, marks, capacity, short, reused, reserved}.
+  // preferReserved, avoid: Set of ids, rand}. Returns {ids, count, marks, capacity, short, over, reused, reserved, …}.
+  // over: every question was longer than the marks asked for, so the test is one of the shortest questions.
   function build(pool, opts) {
     const rand = opts.rand || Math.random;
     const cap = capacity(pool, opts.kind);
@@ -268,6 +274,7 @@
       marks: opts.kind === "mcq" ? qs.length : qs.reduce((a, q) => a + marksOf(q), 0),
       capacity: cap,
       short: cap < opts.size,
+      over: opts.kind !== "mcq" && qs.length > 0 && qs.reduce((a, q) => a + marksOf(q), 0) > opts.size,
       reused: opts.avoid ? qs.filter((q) => opts.avoid.has(q.id)).length : 0,
       reserved: qs.filter((q) => q.reserved).length,
       sections: new Set(qs.map((q) => q.effSection)).size,
@@ -276,7 +283,22 @@
     };
   }
 
-  const api = { build, capacity, order, shareOut };
+  // The topic number in another paper that matches topic `num` of this paper: the topic with the same title, or
+  // else the same number if that topic's title isn't one of this paper's (an older name for the same topic, such
+  // as "General physics" for "Motion, forces and energy"). Papers can number their topics differently (Biology
+  // Paper 4 has no "Biological molecules"), so the number alone isn't enough. Returns a string, or null.
+  const normTitle = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  function matchTopic(ourChapters, num, otherChapters) {
+    num = String(num);
+    const ref = ourChapters.find((c) => String(c.num) === num);
+    const byTitle = otherChapters.find((c) => normTitle(c.title) === normTitle(ref?.title));
+    if (byTitle) return String(byTitle.num);
+    const ours = new Set(ourChapters.map((c) => normTitle(c.title)));
+    const same = otherChapters.find((c) => String(c.num) === num);
+    return same && !ours.has(normTitle(same.title)) ? num : null;
+  }
+
+  const api = { build, capacity, order, shareOut, matchTopic, normTitle };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.UnitTest = api;
 })(typeof window !== "undefined" ? window : globalThis);

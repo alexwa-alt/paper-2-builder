@@ -142,16 +142,32 @@
       <span>Title</span>
       <input type="text" id="p-title" value="Physics practice paper">
     </label>
+    <div id="mixed-bar" class="mixed-bar" hidden>
+      <p><b>Mixed test</b>: sections from more than one paper, numbered straight through.
+        <span id="mixed-where"></span></p>
+      <button class="ghost" id="leave-mixed" title="Back to this paper's own paper. The mixed test is kept.">Back to this paper's own paper</button>
+    </div>
     <button id="auto-build" class="primary wide" title="Replace your paper with a full, balanced paper chosen from the filtered questions">Auto-build a full paper</button>
     <p id="auto-summary" class="muted small auto-summary"></p>
     <details id="unit-box" class="unit-box">
       <summary>End-of-unit test</summary>
-      <p class="muted small">A balanced test on one unit: every section, a mix of question types and difficulties.
-        Your topic, learning-objective and tier filters are ignored here; the other filters still apply.</p>
+      <p class="muted small">A balanced test on one unit: every section, a mix of question types and difficulties,
+        from this paper only or mixed from several papers. Your topic, learning-objective and tier filters are
+        ignored here; the other filters still apply.</p>
+      <fieldset id="u-type-wrap" class="u-type">
+        <legend>Papers</legend>
+        <label class="check"><input type="radio" name="u-type" value="single" checked> <span id="u-type-single">This paper only</span></label>
+        <label class="check"><input type="radio" name="u-type" value="mixed">
+          <span>Mixed: a section from each paper ticked below</span></label>
+      </fieldset>
       <label class="field">
         <span>Unit</span>
         <select id="u-unit"></select>
       </label>
+      <fieldset id="u-mixed" class="u-mixed" hidden>
+        <legend>Papers in the test</legend>
+        <div id="u-mixed-banks"></div>
+      </fieldset>
       <fieldset id="u-sections-wrap" class="u-sections">
         <legend>Sections</legend>
         <div id="u-sections"></div>
@@ -177,6 +193,7 @@
       <p id="u-capacity" class="muted small"></p>
       <button id="u-build" class="primary wide">Build unit test</button>
       <button id="u-again" class="wide" hidden title="Another test on the same unit, with different questions">Make another version</button>
+      <button id="u-open-mixed" class="ghost wide" hidden title="Open the mixed test you built earlier">Open your mixed test</button>
     </details>
     <p id="auto-msg" class="msg" role="status"></p>
     <ol id="paper-list" class="paper-list"></ol>

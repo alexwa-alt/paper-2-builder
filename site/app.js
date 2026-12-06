@@ -85,6 +85,7 @@
       try { return JSON.parse(localStorage.getItem(storeKey())) || {}; } catch { return {}; }
     },
     save() {
+      if (inMixed()) { syncMixed(); saveMixed(); return; }
       try {
         localStorage.setItem(storeKey(), JSON.stringify({
           ids: state.paper, title: $("#p-title").value, cover: $("#p-cover").checked,
@@ -94,6 +95,93 @@
     },
   };
   function storeKey() { return LEGACY_STORE[state.bank.key] || `qbank.paper.${state.bank.key}.v1`; }
+
+  // ------------------------------------------------------------ mixed tests (state)
+  // A mixed test holds questions from several papers of one subject, in sections (Paper 2 multiple choice first,
+  // then Paper 4, then Paper 6), numbered straight through. While it is open, the paper panel shows the whole test
+  // and state.paper is the section of the paper being browsed, so adding, removing and reordering work as usual.
+  // Saved per subject: {on, sections: {bankKey: [ids]}, title, time, cover, key, refs}. The papers' own saved
+  // papers are left alone.
+  let mixed = null;
+  const inMixed = () => !!(mixed && mixed.on && state.bank && !state.review);
+  const mixedKey = () => `qbank.mixed.${state.subject.key}.v1`;
+  function loadMixed() {
+    try { mixed = JSON.parse(recall(mixedKey())) || null; } catch { mixed = null; }
+  }
+  function saveMixed() {
+    try {
+      if (mixed) localStorage.setItem(mixedKey(), JSON.stringify(mixed));
+      else localStorage.removeItem(mixedKey());
+    } catch { /* storage unavailable */ }
+  }
+  // Copy the panel (current section, title and options) into the mixed test.
+  function syncMixed() {
+    mixed.sections[state.bank.key] = state.paper.slice();
+    Object.assign(mixed, { title: $("#p-title").value, time: $("#p-time").value, cover: $("#p-cover").checked,
+                           key: $("#p-key").checked, refs: $("#p-refs").checked });
+  }
+  function bankQuestion(bankKey, id) {
+    const data = state.cache[bankKey];
+    if (!data) return null;
+    if (!data.byId) data.byId = new Map(data.all.map((q) => [q.id, q]));
+    return data.byId.get(id) || null;
+  }
+  // The test's sections in paper order: [{bank, ids, questions, letter}], empty sections left out.
+  function mixedSections() {
+    const out = [];
+    for (const b of state.subject.banks) {
+      const ids = (b.key === state.bank.key ? state.paper : mixed.sections[b.key] || [])
+        .filter((id) => bankQuestion(b.key, id));
+      if (ids.length) out.push({ bank: b, ids, questions: ids.map((id) => bankQuestion(b.key, id)) });
+    }
+    out.forEach((sec, i) => { sec.letter = String.fromCharCode(65 + i); });
+    return out;
+  }
+  const bankKind = (b) => (b.kind === "mcq" ? "mcq" : "structured");
+  function mixedMinutes(secs) {
+    const round5 = (m) => Math.max(5, Math.ceil(m / 5) * 5);
+    const raw = secs.reduce((a, sec) => a + (sec.bank.kind === "mcq" ? sec.questions.length * 45 / 40
+      : (PaperPDF.totalMarks(sec.questions, "structured") || sec.questions.length * 10) * (sec.bank.minutes_per_mark || 1.5)), 0);
+    return round5(raw);
+  }
+  // Fill the panel from a saved paper or mixed test.
+  function applyPanel(saved, defaultTitle) {
+    $("#p-title").value = saved.title || defaultTitle;
+    $("#p-cover").checked = !!saved.cover;
+    $("#p-key").checked = saved.key !== undefined ? saved.key : true;
+    $("#p-refs").checked = !!saved.refs;
+    $("#p-time").value = saved.time || "";
+  }
+  function bankDefaultTitle() {
+    const subj = state.subject.name;
+    return isMCQ() ? `${subj} practice paper` : isTheory() ? `${subj} theory paper` : `${subj} practical paper`;
+  }
+  // Show the mixed test in the panel (on) or go back to this paper's own paper (off). The mixed test stays saved.
+  function showMixed(on) {
+    if (!mixed) return;
+    if (!on && inMixed()) syncMixed();
+    mixed.on = on;
+    saveMixed();
+    if (on) {
+      state.paper = (mixed.sections[state.bank.key] || []).filter((id) => state.byId.has(id));
+      applyPanel(mixed, "Mixed test");
+    } else {
+      const saved = store.load();
+      state.paper = (saved.ids || []).filter((id) => state.byId.has(id));
+      applyPanel(saved, bankDefaultTitle());
+    }
+    showPaperMode();
+    renderPaper();
+    update(true);
+  }
+  function showPaperMode() {
+    const on = inMixed();
+    $("#mixed-bar").hidden = !on;
+    $("#u-open-mixed").hidden = on || !mixed || !Object.values(mixed.sections).some((ids) => ids.length);
+    $("#p-key-label").textContent = on ? "Answer key and mark schemes at the end"
+      : isMCQ() ? "Answer key on the last page" : "Mark schemes at the end";
+    if (on) $("#mixed-where").textContent = `Questions you add from ${state.bank.label} go into its section.`;
+  }
   function remember(key, value) { try { localStorage.setItem(key, value); } catch { /* ignore */ } }
   function recall(key) { try { return localStorage.getItem(key); } catch { return null; } }
 
@@ -217,6 +305,7 @@
     const subject = state.subjects.find((s) => s.key === key && s.banks.some((b) => b.ready));
     if (!subject) { showSplash(true); return; }
     state.subject = subject;
+    loadMixed();
     state.objectives = await loadSyllabus(subject);
     state.available = subject.banks.filter((b) => b.ready);
     $("#change-subject").textContent = subject.name;
@@ -256,20 +345,19 @@
     $("#f-text").value = "";
     $("#f-hide-paper").checked = false;
 
-    const saved = store.load();
-    state.paper = (saved.ids || []).filter((id) => state.byId.has(id));
-    const subj = state.subject.name;
-    $("#p-title").value = saved.title ||
-      (isMCQ() ? `${subj} practice paper` : isTheory() ? `${subj} theory paper` : `${subj} practical paper`);
-    $("#p-cover").checked = !!saved.cover;
-    $("#p-key").checked = saved.key !== undefined ? saved.key : true;
-    $("#p-refs").checked = !!saved.refs;
-    $("#p-time").value = saved.time || "";
+    if (inMixed()) {
+      state.paper = (mixed.sections[bank.key] || []).filter((id) => state.byId.has(id));
+      applyPanel(mixed, "Mixed test");
+    } else {
+      const saved = store.load();
+      state.paper = (saved.ids || []).filter((id) => state.byId.has(id));
+      applyPanel(saved, bankDefaultTitle());
+    }
 
     $("#f-levels-wrap").hidden = !isMCQ();
     $("#f-types-legend").textContent = isMCQ() || isTheory() ? "Question type" : "Practical skills";
     $("#show-answers-label").textContent = isMCQ() ? "Show answers" : "Show mark schemes";
-    $("#p-key-label").textContent = isMCQ() ? "Answer key on the last page" : "Mark schemes at the end";
+    showPaperMode();
     document.title = `${state.subject.name} ${bank.label} question bank`;
 
     const total = state.questions.length;
@@ -511,6 +599,7 @@
   function slipHTML(q) {
     const pos = state.paper.indexOf(q.id);
     const inPaper = pos >= 0;
+    const number = inMixed() ? mixedOffset() + pos + 1 : pos + 1;
     const refs = q.allRefs;
     const moved = q.effSection !== q.section
       ? `<span class="moved" title="Filed under ${esc(q.section)} in the book">moved from ${esc(q.section)}</span>` : "";
@@ -543,7 +632,7 @@
     if (!isMCQ()) {
       actions.push(`<button data-ms="${q.id}">${showMS ? "Hide mark scheme" : "Mark scheme"}</button>`);
     }
-    actions.push(`<button class="add-btn" data-toggle="${q.id}">${inPaper ? `Remove (question ${pos + 1})` : "Add to paper"}</button>`);
+    actions.push(`<button class="add-btn" data-toggle="${q.id}">${inPaper ? `Remove (question ${number})` : inMixed() ? "Add to test" : "Add to paper"}</button>`);
 
     return `<article class="slip${inPaper ? " in-paper" : ""}" data-id="${q.id}">
       <div class="slip-head">${head.join("")}</div>
@@ -650,8 +739,66 @@
 
   function paperQuestions() { return state.paper.map((id) => state.byId.get(id)); }
 
+  // Number of questions in the mixed test's sections before the current paper's section.
+  function mixedOffset() {
+    let n = 0;
+    for (const sec of mixedSections()) { if (sec.bank.key === state.bank.key) break; n += sec.ids.length; }
+    return n;
+  }
+
+  function paperItemHTML(q, i, n, len, bankKey) {
+    const sec = `${q.effSection} ${titleOfSection(bankKey, q.effSection)}`;
+    const b = bankKey ? ` data-bank="${bankKey}"` : "";
+    return `<li>
+        <span class="ref" title="${esc(sec)}">${esc(refText(q.refs[0]))}<small>${esc(sec)}</small></span>
+        <button data-move="-1" data-i="${i}"${b} aria-label="Move up" ${i === 0 ? "disabled" : ""}>↑</button>
+        <button data-move="1" data-i="${i}"${b} aria-label="Move down" ${i === len - 1 ? "disabled" : ""}>↓</button>
+        <button data-remove="${i}"${b} aria-label="Remove">✕</button>
+      </li>`;
+  }
+  function titleOfSection(bankKey, code) {
+    if (!bankKey || bankKey === state.bank.key) return state.sectionTitle[code] || "";
+    return (state.cache[bankKey]?.sections || []).find((s) => s.code === code)?.title || "";
+  }
+
+  function renderMixedPaper() {
+    const secs = mixedSections();
+    const n = secs.reduce((a, sec) => a + sec.ids.length, 0);
+    $("#paper-count").textContent = n;
+    $("#paper-count-top").textContent = n;
+    $("#paper-empty").hidden = n > 0;
+    $("#download").disabled = n === 0;
+    $("#preview-paper").disabled = n === 0;
+    $("#clear-paper").disabled = n === 0;
+    let k = 0;
+    $("#paper-list").innerHTML = secs.map((sec) => {
+      const marks = PaperPDF.totalMarks(sec.questions, bankKind(sec.bank));
+      const head = `<li class="sec-head">Section ${sec.letter}: ${esc(sec.bank.label)} ${esc(sec.bank.long)}` +
+        `<small>${sec.ids.length} question${sec.ids.length === 1 ? "" : "s"}${marks ? `, ${marks} marks` : ""}</small></li>`;
+      return head + sec.questions.map((q, i) => paperItemHTML(q, i, ++k, sec.ids.length, sec.bank.key)).join("");
+    }).join("");
+    const auto = mixedMinutes(secs);
+    const mins = +$("#p-time").value || auto;
+    $("#p-time").placeholder = `auto (${auto})`;
+    $("#p-time-wrap").hidden = !$("#p-cover").checked;
+    const parts = [];
+    if (n) {
+      const plural = (x, w) => `${x} ${w}${x === 1 ? "" : "s"}`;
+      const marks = secs.map((sec) => PaperPDF.totalMarks(sec.questions, bankKind(sec.bank)));
+      parts.push(plural(n, "question"));
+      if (marks.every((m) => m)) parts.push(plural(marks.reduce((a, m) => a + m, 0), "mark"));
+      parts.push(`about ${plural(PaperPDF.estimateMixedPages(pdfSections(secs)), "page")} of questions`);
+      if ($("#p-cover").checked) parts.push(`${mins} minutes`);
+    }
+    $("#p-summary").textContent = parts.length ? parts.join(", ") + "." : "";
+    if (!$("#preview").hidden) renderPreview();
+  }
+  const pdfSections = (secs) => secs.map((sec) => ({ kind: bankKind(sec.bank), name: sec.bank.long.replace(/ \(Extended\)$/, ""),
+                                                     questions: sec.questions }));
+
   function renderPaper() {
     if (state.review) return;
+    if (inMixed()) { renderMixedPaper(); return; }
     const ids = state.paper;
     const qs = paperQuestions();
     $("#paper-count").textContent = ids.length;
@@ -660,16 +807,7 @@
     $("#download").disabled = ids.length === 0;
     $("#preview-paper").disabled = ids.length === 0;
     $("#clear-paper").disabled = ids.length === 0;
-    $("#paper-list").innerHTML = ids.map((id, i) => {
-      const q = state.byId.get(id);
-      const sec = `${q.effSection} ${state.sectionTitle[q.effSection] || ""}`;
-      return `<li>
-        <span class="ref" title="${esc(sec)}">${esc(refText(q.refs[0]))}<small>${esc(sec)}</small></span>
-        <button data-move="-1" data-i="${i}" aria-label="Move up" ${i === 0 ? "disabled" : ""}>↑</button>
-        <button data-move="1" data-i="${i}" aria-label="Move down" ${i === ids.length - 1 ? "disabled" : ""}>↓</button>
-        <button data-remove="${i}" aria-label="Remove">✕</button>
-      </li>`;
-    }).join("");
+    $("#paper-list").innerHTML = ids.map((id, i) => paperItemHTML(state.byId.get(id), i, i + 1, ids.length)).join("");
     const auto = PaperPDF.suggestMinutes(qs, state.bank.kind, state.bank.minutes_per_mark);
     const mins = +$("#p-time").value || auto;
     $("#p-time").placeholder = `auto (${auto})`;
@@ -689,34 +827,43 @@
 
   // ------------------------------------------------------------ preview
   function renderPreview() {
-    const qs = paperQuestions();
+    // One group per section in a mixed test; otherwise a single group with no heading.
+    const groups = inMixed()
+      ? mixedSections().map((sec) => ({ bank: sec.bank, questions: sec.questions,
+          head: `Section ${sec.letter}: ${sec.bank.label} ${sec.bank.long}` }))
+      : [{ bank: state.bank, questions: paperQuestions(), head: "" }];
+    const total = groups.reduce((a, g) => a + g.questions.length, 0);
     $("#preview-title").textContent = $("#p-title").value.trim() || "Your paper";
     $("#preview-summary").textContent = $("#p-summary").textContent;
-    $("#preview-download").disabled = qs.length === 0;
-    if (!qs.length) {
+    $("#preview-download").disabled = total === 0;
+    if (!total) {
       $("#preview-list").innerHTML = `<div class="empty"><p>Your paper is empty.</p><p>Close this preview and add some questions.</p></div>`;
       return;
     }
-    $("#preview-list").innerHTML = qs.map((q, i) => {
-      const meta = [
-        `${q.effSection} ${state.sectionTitle[q.effSection] || ""}`,
-        refText(q.refs[0]),
-        ...(q.tag?.marks ? [`${q.tag.marks} marks`] : []),
-        ...(isMCQ() ? [`Answer ${q.answer || "?"}`] : []),
-      ];
-      return `<section class="preview-q" data-id="${q.id}">
+    let n = 0;
+    $("#preview-list").innerHTML = groups.map((g) => (g.head ? `<h3 class="preview-sec">${esc(g.head)}</h3>` : "") +
+      g.questions.map((q, i) => {
+        const num = ++n;
+        const b = inMixed() ? ` data-bank="${g.bank.key}"` : "";
+        const meta = [
+          `${q.effSection} ${titleOfSection(g.bank.key, q.effSection)}`,
+          refText(q.refs[0]),
+          ...(q.tag?.marks ? [`${q.tag.marks} marks`] : []),
+          ...(g.bank.kind === "mcq" ? [`Answer ${q.answer || "?"}`] : []),
+        ];
+        return `<section class="preview-q" data-id="${q.id}">
         <div class="preview-q-head">
-          <span class="preview-num">${i + 1}</span>
+          <span class="preview-num">${num}</span>
           <span class="preview-meta">${meta.map((m) => `<span>${esc(m)}</span>`).join("")}</span>
           <span class="preview-q-actions">
-            <button data-pmove="-1" data-i="${i}" aria-label="Move question ${i + 1} up" ${i === 0 ? "disabled" : ""}>↑</button>
-            <button data-pmove="1" data-i="${i}" aria-label="Move question ${i + 1} down" ${i === qs.length - 1 ? "disabled" : ""}>↓</button>
-            <button data-premove="${i}">Remove</button>
+            <button data-pmove="-1" data-i="${i}"${b} aria-label="Move question ${num} up" ${i === 0 ? "disabled" : ""}>↑</button>
+            <button data-pmove="1" data-i="${i}"${b} aria-label="Move question ${num} down" ${i === g.questions.length - 1 ? "disabled" : ""}>↓</button>
+            <button data-premove="${i}"${b}>Remove</button>
           </span>
         </div>
-        <div class="preview-pages">${q.pages.map((p, k) => imgTag(p, `Question ${i + 1}, page ${k + 1}`)).join("")}</div>
+        <div class="preview-pages">${q.pages.map((p, k) => imgTag(p, `Question ${num}, page ${k + 1}`)).join("")}</div>
       </section>`;
-    }).join("");
+      }).join("")).join("");
     hydrate($("#preview-list"));
   }
 
@@ -741,10 +888,11 @@
     $("#preview-list").addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
-      if (b.dataset.premove !== undefined) state.paper.splice(+b.dataset.premove, 1);
+      const list = listFor(b.dataset.bank);
+      if (b.dataset.premove !== undefined) list.splice(+b.dataset.premove, 1);
       if (b.dataset.pmove) {
         const i = +b.dataset.i, j = i + +b.dataset.pmove;
-        [state.paper[i], state.paper[j]] = [state.paper[j], state.paper[i]];
+        [list[i], list[j]] = [list[j], list[i]];
       }
       paperChanged();
     });
@@ -753,23 +901,40 @@
     });
   }
 
+  // The list a panel or preview button acts on: another paper's section of the mixed test, or state.paper.
+  function listFor(bankKey) {
+    if (!inMixed() || !bankKey || bankKey === state.bank.key) return state.paper;
+    // Keep only questions that still exist, so positions match what is shown.
+    mixed.sections[bankKey] = (mixed.sections[bankKey] || []).filter((id) => bankQuestion(bankKey, id));
+    return mixed.sections[bankKey];
+  }
+
   function wirePaper() {
     $("#paper-list").addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
-      if (b.dataset.remove !== undefined) state.paper.splice(+b.dataset.remove, 1);
+      const list = listFor(b.dataset.bank);
+      if (b.dataset.remove !== undefined) list.splice(+b.dataset.remove, 1);
       if (b.dataset.move) {
         const i = +b.dataset.i, j = i + +b.dataset.move;
-        [state.paper[i], state.paper[j]] = [state.paper[j], state.paper[i]];
+        [list[i], list[j]] = [list[j], list[i]];
       }
       paperChanged();
     });
     ["#p-title", "#p-cover", "#p-key", "#p-refs", "#p-time"].forEach((s) =>
       $(s).addEventListener("input", () => { store.save(); renderPaper(); }));
     $("#clear-paper").addEventListener("click", () => {
+      if (inMixed()) {
+        if (!confirm("Remove all questions from your mixed test, in every section?")) return;
+        Object.keys(mixed.sections).forEach((k) => { mixed.sections[k] = []; });
+        state.paper = []; paperChanged();
+        return;
+      }
       if (confirm("Remove all questions from your paper?")) { state.paper = []; paperChanged(); }
     });
     $("#download").addEventListener("click", (e) => downloadPaper(e.currentTarget));
+    $("#leave-mixed").addEventListener("click", () => showMixed(false));
+    $("#u-open-mixed").addEventListener("click", () => showMixed(true));
     $("#auto-build").addEventListener("click", autoBuild);
     wireUnitBox();
   }
@@ -778,6 +943,16 @@
     btn.disabled = true;
     btn.textContent = "Building PDF…";
     try {
+      if (inMixed()) {
+        const secs = mixedSections();
+        await PaperPDF.buildMixed(pdfSections(secs), {
+          paperName: "Mixed test", subject: state.subject.key, subjectName: state.subject.name, code: state.subject.code,
+          title: $("#p-title").value.trim() || "Mixed test",
+          cover: $("#p-cover").checked, key: $("#p-key").checked, refs: $("#p-refs").checked,
+          minutes: +$("#p-time").value || mixedMinutes(secs),
+        });
+        return;
+      }
       const qs = paperQuestions();
       await PaperPDF.build(qs, {
         kind: state.bank.kind, paperName: state.bank.long,
@@ -1335,9 +1510,31 @@
   }
 
   // What Undo puts back: the paper, its title and time, and the unit-test versions made so far.
+  // (and whether a mixed test was open, with a copy of it).
   function snapshot() {
+    if (inMixed()) syncMixed();
     return { ids: state.paper.slice(), title: $("#p-title").value, time: $("#p-time").value,
-             run: unitRun && { ...unitRun, used: new Set(unitRun.used) } };
+             run: unitRun && { ...unitRun, used: new Set(unitRun.used) },
+             mixedOn: inMixed(), mixed: mixed && JSON.parse(JSON.stringify(mixed)) };
+  }
+
+  function restore(u) {
+    mixed = u.mixed;
+    unitRun = u.run;
+    if (u.mixedOn) {
+      mixed.on = true;
+      state.paper = (mixed.sections[state.bank.key] || []).filter((id) => state.byId.has(id));
+      applyPanel(mixed, "Mixed test");
+    } else {
+      if (mixed) mixed.on = false;
+      state.paper = u.ids.filter((id) => state.byId.has(id));
+      $("#p-title").value = u.title;
+      $("#p-time").value = u.time;
+    }
+    saveMixed();
+    showPaperMode();
+    paperChanged();
+    refreshUnitBox();
   }
 
   // A message under the auto-build buttons, with an optional Undo and one optional extra action {label, run}.
@@ -1354,11 +1551,8 @@
     if (undo) {
       link("Undo", () => {
         const u = undoPaper;
-        state.paper = u.ids.filter((id) => state.byId.has(id));
-        $("#p-title").value = u.title;
-        $("#p-time").value = u.time;
-        unitRun = u.run;
-        undoPaper = null; setAutoMsg(""); paperChanged(); refreshUnitBox();
+        undoPaper = null; setAutoMsg("");
+        restore(u);
       });
     }
     if (extra) link(extra.label, extra.run);
@@ -1381,6 +1575,7 @@
       return;
     }
     undoPaper = snapshot();
+    if (inMixed()) showMixed(false);                 // the mixed test stays saved
     state.paper = result.ids;
     $("#p-time").value = fmt.minutes;               // the real paper's time, for the cover page
     paperChanged();
@@ -1408,50 +1603,120 @@
   // A balanced test on one unit (one syllabus topic, optionally only some of its sections). unittest.js chooses
   // the questions; this part is the "End-of-unit test" block in the paper panel. The topic, learning-objective and
   // tier filters are ignored here (the block sets those); the other filters still apply.
+  // Two kinds: "This paper only" (the paper being browsed), or "Mixed": a section from each ticked paper of the
+  // subject (Paper 2 multiple choice first), opened as a mixed test in the paper panel.
   const UNIT_LENGTHS = {
     mcq: [{ minutes: 30, size: 25 }, { minutes: 45, size: 35 }, { minutes: 60, size: 45 }],
     theory: [{ minutes: 30, size: 30 }, { minutes: 45, size: 45 }, { minutes: 60, size: 60 }],
     practical: [{ minutes: 30, size: 20 }, { minutes: 45, size: 30 }, { minutes: 60, size: 40 }],
   };
+  // Mixed tests: how the time is shared between the kinds of paper ticked (normalised to the ones ticked).
+  const MIXED_SHARE = { mcq: 0.3, theory: 0.5, practical: 0.3 };
+  const MIN_PER = { mcq: 45 / 40 };                    // minutes per question; structured papers use minutes_per_mark
+  const bankFocus = (b) => (b.kind === "mcq" ? "mcq" : b.focus === "theory" ? "theory" : "practical");
   const unitLengths = () => UNIT_LENGTHS[isMCQ() ? "mcq" : isTheory() ? "theory" : "practical"];
-  const unitWord = (n) => `${n} ${isMCQ() ? "question" : "mark"}${n === 1 ? "" : "s"}`;
-  const lenValue = () => document.querySelector("input[name=u-len]:checked")?.value || "1";
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const sizeWord = (b, n) => plural(n, b.kind === "mcq" ? "question" : "mark");
+  const unitWord = (n) => sizeWord(state.bank, n);
+  const lenValue = () => document.querySelector("input[name=u-len]:checked")?.value || "";
+  const unitMode = () => document.querySelector("input[name=u-type]:checked")?.value || "single";
   const unitTicked = () => [...document.querySelectorAll("#u-sections input:checked")].map((b) => b.value);
-  let unitRun = null;     // the versions built for one set of choices: {sig, used: Set of ids, version}
+  const allTicked = () => unitTicked().length === document.querySelectorAll("#u-sections input").length;
+  const normTitle = UnitTest.normTitle;
+  let unitRun = null;     // the versions built for one set of choices: {sig, used: Set of "bank|id", version}
+
+  // Papers of this subject that can be a section of a mixed test, with their size boxes.
+  const mixedBanks = () => state.subject.banks.filter((b) => b.ready && state.cache[b.key]);
+  const mixedTicked = () => mixedBanks().filter((b) => document.querySelector(`[data-mbank="${b.key}"]`)?.checked);
+  const mixedSize = (b) => Math.round(+document.querySelector(`[data-msize="${b.key}"]`)?.value || 0);
 
   function unitSize() {
     const v = lenValue();
-    return v === "custom" ? Math.round(+$("#u-custom").value) : unitLengths()[+v].size;
+    if (v === "custom") return Math.round(+$("#u-custom").value);
+    return unitLengths()[+v || 0]?.size || 0;
+  }
+  // Minutes for the cover page: the preset chosen, or "" (worked out from the questions) for custom sizes.
+  function unitMinutes() {
+    const v = lenValue();
+    if (v === "" || v === "custom") return "";
+    return unitLengths()[+v].minutes;
+  }
+  function mixedPresetSizes(minutes) {
+    const ticked = mixedTicked();
+    const share = ticked.reduce((a, b) => a + MIXED_SHARE[bankFocus(b)], 0) || 1;
+    const out = {};
+    ticked.forEach((b) => {
+      const mins = (minutes * MIXED_SHARE[bankFocus(b)]) / share;
+      const per = b.kind === "mcq" ? MIN_PER.mcq : b.minutes_per_mark || 1.5;
+      out[b.key] = Math.max(5, Math.round(mins / per / 5) * 5);
+    });
+    return out;
   }
   function unitSig() {
-    return JSON.stringify([state.bank.key, $("#u-unit").value, unitTicked(), unitSize(), $("#u-tier").value,
+    const what = unitMode() === "mixed"
+      ? mixedTicked().map((b) => [b.key, mixedSize(b)]) : [state.bank.key, unitSize()];
+    return JSON.stringify([unitMode(), state.bank.key, $("#u-unit").value, unitTicked(), what, $("#u-tier").value,
                            $("#u-unseen").checked]);
   }
   function unitPrefs() {
     try { return JSON.parse(recall(`qbank.unit.${state.bank.key}`)) || {}; } catch { return {}; }
   }
   function saveUnitPrefs() {
+    const msizes = {}, mticks = {};
+    mixedBanks().forEach((b) => {
+      msizes[b.key] = document.querySelector(`[data-msize="${b.key}"]`)?.value || "";
+      mticks[b.key] = !!document.querySelector(`[data-mbank="${b.key}"]`)?.checked;
+    });
     remember(`qbank.unit.${state.bank.key}`, JSON.stringify({ unit: $("#u-unit").value, len: lenValue(),
-      custom: $("#u-custom").value, tier: $("#u-tier").value, unseen: $("#u-unseen").checked }));
+      custom: $("#u-custom").value, tier: $("#u-tier").value, unseen: $("#u-unseen").checked,
+      mode: unitMode(), msizes, mticks }));
   }
 
   // The questions the current filters allow, ignoring topic, learning objective, tier and "hide questions in my
   // paper". In staff mode with "prefer questions students haven't seen", staff-only questions are included.
-  function unitBase() {
+  // For another paper (neutral), the question-type filter and search are ignored too: they belong to this paper.
+  function unitBase(list = state.questions, neutral = false) {
     const f = state.f;
-    const saved = { sections: f.sections, subpoint: f.subpoint, levels: f.levels, hidePaper: f.hidePaper, pool: f.pool };
+    const saved = { sections: f.sections, subpoint: f.subpoint, levels: f.levels, hidePaper: f.hidePaper, pool: f.pool,
+                    types: f.types, text: f.text };
     Object.assign(f, { sections: new Set(), subpoint: "", levels: new Set(), hidePaper: false });
+    if (neutral) Object.assign(f, { types: new Set(), text: "" });
     if (state.staff && $("#u-unseen").checked) f.pool = "all";
-    try { return state.questions.filter(matches); } finally { Object.assign(f, saved); }
+    try { return list.filter(matches); } finally { Object.assign(f, saved); }
   }
 
-  function unitPool(base = unitBase()) {
+  // The unit's topic number in another paper: the topic with the same title, or else the same number if that
+  // topic's title isn't one of this paper's (an older name for the same topic, e.g. "General physics").
+  function unitIn(bankKey) {
     const unit = $("#u-unit").value;
-    const boxes = document.querySelectorAll("#u-sections input").length;
-    const ticked = new Set(unitTicked());
+    if (bankKey === state.bank.key) return unit;
+    return UnitTest.matchTopic(state.chapters, unit, state.cache[bankKey]?.chapters || []);
+  }
+
+  // Whether a question from another paper is in the ticked sections: by section code if that paper numbers the
+  // unit the same way, otherwise by section title. Topic-only sections (no subtopics) always count.
+  function inTickedSections(q, bankKey, num) {
+    if (allTicked()) return true;
+    const code = q.effSection;
+    if (code === num) return true;
+    if (num === $("#u-unit").value && unitTicked().includes(code)) return true;
+    const titles = new Set(unitTicked().map((c) => normTitle(state.sectionTitle[c])));
+    const title = (state.cache[bankKey]?.sections || []).find((s) => s.code === code)?.title;
+    return titles.has(normTitle(title));
+  }
+
+  // The unit's questions in one paper (this one by default), after filters, sections and tier.
+  function unitPool(bank = state.bank) {
     const tier = $("#u-tier-wrap").hidden ? "" : $("#u-tier").value;
-    return base.filter((q) => topicOf(q) === unit && (ticked.size === boxes || ticked.has(q.effSection)) &&
-      (!tier || q.allLevels.includes(tier)));
+    const tierOK = (q) => bank.kind !== "mcq" || !tier || q.allLevels.includes(tier);
+    if (bank.key === state.bank.key) {
+      const unit = $("#u-unit").value, ticked = new Set(unitTicked()), all = allTicked();
+      return unitBase().filter((q) => topicOf(q) === unit && (all || ticked.has(q.effSection)) && tierOK(q));
+    }
+    const num = unitIn(bank.key);
+    if (num == null) return [];
+    return unitBase(state.cache[bank.key].questions, true)
+      .filter((q) => topicOf(q) === num && inTickedSections(q, bank.key, num) && tierOK(q));
   }
 
   // Called when the bank changes.
@@ -1462,9 +1727,24 @@
     $("#u-unit").innerHTML = state.chapters.filter((ch) => counts.get(String(ch.num))).map((ch) =>
       `<option value="${ch.num}">${ch.num} ${esc(ch.title)} (${counts.get(String(ch.num))})</option>`).join("");
     if (prefs.unit && counts.get(prefs.unit)) $("#u-unit").value = prefs.unit;
-    $("#u-lengths").innerHTML = unitLengths().map((l, i) =>
+    $("#u-type-single").textContent = `${state.bank.label} only`;
+    const banks = mixedBanks();
+    const canMix = banks.length > 1;
+    $("#u-type-wrap").hidden = !canMix;
+    const mode = canMix && prefs.mode === "mixed" ? "mixed" : "single";
+    document.querySelector(`input[name=u-type][value="${mode}"]`).checked = true;
+    $("#u-mixed-banks").innerHTML = banks.map((b) => {
+      const ticked = prefs.mticks ? !!prefs.mticks[b.key] : bankFocus(b) !== "practical";
+      return `<div class="u-mbank" data-mrow="${b.key}">
+        <label class="check"><input type="checkbox" data-mbank="${b.key}"${ticked ? " checked" : ""}>
+          <span>${esc(b.label)}: ${esc(b.long.replace(/ \(Extended\)$/, ""))}</span></label>
+        <span class="u-msize"><input type="number" min="1" max="120" data-msize="${b.key}" aria-label="${esc(b.label)} size"
+          value="${esc(prefs.msizes?.[b.key] || "")}"> ${b.kind === "mcq" ? "questions" : "marks"}</span>
+        <small class="u-mcap" data-mcap="${b.key}"></small></div>`;
+    }).join("");
+    $("#u-lengths").innerHTML = [0, 1, 2].map((i) =>
       `<label class="check" data-len="${i}"><input type="radio" name="u-len" value="${i}">
-        <span>${l.minutes} minutes · ${unitWord(l.size)} <small></small></span></label>`).join("");
+        <span><span class="u-len-text"></span> <small></small></span></label>`).join("");
     const len = document.querySelector(`input[name=u-len][value="${prefs.len}"]`) ||
       document.querySelector('input[name=u-len][value="1"]');
     len.checked = true;
@@ -1472,8 +1752,16 @@
     $("#u-custom-unit").textContent = isMCQ() ? "questions" : "marks";
     $("#u-tier").value = prefs.tier || "";
     $("#u-unseen").checked = prefs.unseen !== false;
-    unitRun = null;
+    if (mode === "mixed" && lenValue() !== "") fillMixedSizes();
     fillUnitSections();
+  }
+
+  // Mixed: put the chosen length's sizes in the boxes.
+  function fillMixedSizes() {
+    const v = lenValue();
+    if (v === "" || v === "custom") return;
+    const sizes = mixedPresetSizes(UNIT_LENGTHS.mcq[+v].minutes);
+    Object.entries(sizes).forEach(([k, n]) => { document.querySelector(`[data-msize="${k}"]`).value = n; });
   }
 
   function fillUnitSections() {
@@ -1487,55 +1775,114 @@
     refreshUnitBox();
   }
 
-  // Capacity line, lengths the unit can't fill, and which options show. Called after every filter change.
+  // Capacity, lengths the unit can't fill, and which options show. Called after every filter change.
   function refreshUnitBox() {
     if (!state.bank || state.review || !$("#u-unit").options.length) return;
-    const base = unitBase();
-    const unit = $("#u-unit").value;
-    const tiers = new Set(base.filter((q) => topicOf(q) === unit).flatMap((q) => q.allLevels));
-    $("#u-tier-wrap").hidden = !(isMCQ() && tiers.has("core") && tiers.has("extended"));
+    const isMixed = unitMode() === "mixed";
+    $("#u-mixed").hidden = !isMixed;
+    $(".u-custom").hidden = isMixed;
     $("#u-unseen-wrap").hidden = !state.staff;
-    const pool = unitPool(base);
-    const cap = UnitTest.capacity(pool, isMCQ() ? "mcq" : "structured");
-    unitLengths().forEach((l, i) => {
-      const label = document.querySelector(`[data-len="${i}"]`);
-      label.classList.toggle("too-big", l.size > cap);
-      label.querySelector("small").textContent = l.size > cap ? "(more than this unit has)" : "";
-    });
-    const reserved = pool.filter((q) => q.reserved).length;
-    const marked = pool.filter((q) => q.tag?.marks).length;
-    $("#u-capacity").textContent = (isMCQ()
-      ? `This unit has ${cap} matching question${cap === 1 ? "" : "s"}`
-      : `This unit has ${marked} matching tagged question${marked === 1 ? "" : "s"}, ${cap} marks in all`) +
-      (state.staff && reserved ? ` (${reserved} staff-only)` : "") + ".";
+    // Tier: only when the multiple-choice questions in play have both Core and Extended ones.
+    const mcqBank = isMCQ() ? state.bank : isMixed ? mixedTicked().find((b) => b.kind === "mcq") : null;
+    let tiers = new Set();
+    if (mcqBank) {
+      const wasHidden = $("#u-tier-wrap").hidden;
+      $("#u-tier-wrap").hidden = true;                  // so the pool isn't narrowed by the tier itself
+      tiers = new Set(unitPool(mcqBank).flatMap((q) => q.allLevels));
+      $("#u-tier-wrap").hidden = wasHidden;
+    }
+    $("#u-tier-wrap").hidden = !(tiers.has("core") && tiers.has("extended"));
+
+    if (isMixed) {
+      const parts = [];
+      mixedBanks().forEach((b) => {
+        const pool = unitPool(b);
+        const cap = UnitTest.capacity(pool, bankKind(b));
+        const on = !!document.querySelector(`[data-mbank="${b.key}"]`)?.checked;
+        const row = document.querySelector(`[data-mrow="${b.key}"]`);
+        row.classList.toggle("off", !on);
+        row.classList.toggle("too-big", on && mixedSize(b) > cap);
+        document.querySelector(`[data-mcap="${b.key}"]`).textContent = unitIn(b.key) == null
+          ? "(this paper has no questions on this unit)"
+          : `(${b.kind === "mcq" ? plural(cap, "question") : `${plural(cap, "mark")} in ${plural(pool.filter((q) => q.tag?.marks).length, "question")}`} on this unit)`;
+        if (on) parts.push(`${b.label} ${sizeWord(b, mixedSize(b))}`);
+      });
+      UNIT_LENGTHS.mcq.forEach((l, i) => {
+        const label = document.querySelector(`[data-len="${i}"]`);
+        const sizes = mixedPresetSizes(l.minutes);
+        label.querySelector(".u-len-text").textContent = `${l.minutes} minutes · ` +
+          mixedTicked().map((b) => sizeWord(b, sizes[b.key])).join(" + ");
+        label.classList.remove("too-big");
+        label.querySelector("small").textContent = "";
+      });
+      $("#u-capacity").textContent = parts.length ? `This test: ${parts.join(", ")}.` : "Tick at least one paper.";
+    } else {
+      const pool = unitPool();
+      const cap = UnitTest.capacity(pool, isMCQ() ? "mcq" : "structured");
+      unitLengths().forEach((l, i) => {
+        const label = document.querySelector(`[data-len="${i}"]`);
+        label.querySelector(".u-len-text").textContent = `${l.minutes} minutes · ${unitWord(l.size)}`;
+        label.classList.toggle("too-big", l.size > cap);
+        label.querySelector("small").textContent = l.size > cap ? "(more than this unit has)" : "";
+      });
+      const reserved = pool.filter((q) => q.reserved).length;
+      const marked = pool.filter((q) => q.tag?.marks).length;
+      $("#u-capacity").textContent = (isMCQ()
+        ? `This unit has ${plural(cap, "matching question")}`
+        : `This unit has ${plural(marked, "matching tagged question")}, ${cap} marks in all`) +
+        (state.staff && reserved ? ` (${reserved} staff-only)` : "") + ".";
+    }
     $("#u-again").hidden = !(unitRun && unitRun.sig === unitSig());
+    showPaperMode();
   }
 
   // Staff: open the question writer on the thinnest ticked section of the unit.
-  async function writeMoreFor(pool) {
+  async function writeMoreFor(pool, bank = state.bank) {
     const counts = new Map(unitTicked().map((c) => [c, 0]));
     pool.forEach((q) => counts.has(q.effSection) && bump(counts, q.effSection));
     const order = [...counts].sort((a, b) => a[1] - b[1]).map(([c]) => c);
-    if (!order.length) order.push($("#u-unit").value);
+    const num = unitIn(bank.key);
+    if (bank.key !== state.bank.key) order.length = 0;   // another paper numbers its sections its own way
+    if (!order.length && num) order.push(num);
     await Staff.open("generate");
     const bankSel = document.getElementById("g-bank");
-    if (bankSel && bankSel.value !== state.bank.key && [...bankSel.options].some((o) => o.value === state.bank.key)) {
-      bankSel.value = state.bank.key;
+    if (bankSel && bankSel.value !== bank.key && [...bankSel.options].some((o) => o.value === bank.key)) {
+      bankSel.value = bank.key;
       bankSel.dispatchEvent(new Event("change", { bubbles: true }));
       await new Promise((r) => setTimeout(r, 300));
     }
     const sel = document.getElementById("g-section");
-    const code = sel && order.find((c) => [...sel.options].some((o) => o.value === c));
+    const code = sel && (order.find((c) => [...sel.options].some((o) => o.value === c)) ||
+      [...sel.options].find((o) => num && o.value.split(".")[0] === num)?.value);
     if (code) { sel.value = code; sel.dispatchEvent(new Event("change", { bubbles: true })); }
   }
 
+  const avoidFor = (bankKey) => {
+    if (!unitRun?.version) return null;
+    const pre = `${bankKey}|`;
+    return new Set([...unitRun.used].filter((k) => k.startsWith(pre)).map((k) => k.slice(pre.length)));
+  };
+  const unitName = () => {
+    const ch = state.chapters.find((c) => String(c.num) === $("#u-unit").value);
+    return `${ch.num} ${ch.title}`;
+  };
+  const unitTitle = (name, letter) => {
+    const part = allTicked() ? "" : ` (${unitTicked().join(", ")})`;
+    return `Unit test: ${name}${part}${unitRun.version > 1 ? `, version ${letter}` : ""}`;
+  };
+  const an = (n) => (/^(8|11|18)/.test(String(n)) && !/^(8|11|18)\d\d\d/.test(String(n)) ? "an" : "a");
+  const startRun = (again) => {
+    const sig = unitSig();
+    if (!again || !unitRun || unitRun.sig !== sig) unitRun = { sig, used: new Set(), version: 0 };
+  };
+
   function buildUnitTest(again) {
+    if (unitMode() === "mixed") { buildMixedTest(again); return; }
     const size = unitSize();
     if (!(size >= 1)) { setAutoMsg("Type a length in the Custom box first.", "bad"); return; }
     if (!unitTicked().length && !$("#u-sections-wrap").hidden) { setAutoMsg("Tick at least one section.", "bad"); return; }
     const pool = unitPool();
-    const ch = state.chapters.find((c) => String(c.num) === $("#u-unit").value);
-    const name = `${ch.num} ${ch.title}`;
+    const name = unitName();
     const sections = state.sections.map((s) => s.code);
     const extra = state.staff ? { label: "Write more questions for this unit", run: () => writeMoreFor(pool) } : null;
     if (!pool.length) {
@@ -1543,30 +1890,26 @@
         "bad", false, extra);
       return;
     }
-    const sig = unitSig();
     const before = snapshot();
-    if (!again || !unitRun || unitRun.sig !== sig) unitRun = { sig, used: new Set(), version: 0 };
+    startRun(again);
     const kind = isMCQ() ? "mcq" : "structured";
     const r = UnitTest.build(pool, { kind, size, sectionOrder: sections,
-      preferReserved: state.staff && $("#u-unseen").checked, avoid: unitRun.version ? unitRun.used : null });
+      preferReserved: state.staff && $("#u-unseen").checked, avoid: avoidFor(state.bank.key) });
     if (!r.ids.length) {
       setAutoMsg(`The questions in ${name} that match have no marks yet (they are still being tagged).`, "bad", false, extra);
       return;
     }
     unitRun.version++;
-    r.ids.forEach((id) => unitRun.used.add(id));
+    r.ids.forEach((id) => unitRun.used.add(`${state.bank.key}|${id}`));
     const letter = String.fromCharCode(64 + unitRun.version);
 
     undoPaper = before;
+    if (inMixed()) showMixed(false);                 // the mixed test stays saved
     state.paper = r.ids;
-    const ticked = unitTicked(), boxes = document.querySelectorAll("#u-sections input").length;
-    const part = ticked.length < boxes ? ` (${ticked.join(", ")})` : "";
-    $("#p-title").value = `Unit test: ${name}${part}${unitRun.version > 1 ? `, version ${letter}` : ""}`;
-    $("#p-time").value = lenValue() === "custom" ? "" : unitLengths()[+lenValue()].minutes;
+    $("#p-title").value = unitTitle(name, letter);
+    $("#p-time").value = unitMinutes();
     paperChanged();
 
-    const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-    const an = (n) => (/^(8|11|18)/.test(String(n)) && !/^(8|11|18)\d\d\d/.test(String(n)) ? "an" : "a");
     const [easy, std, hard] = r.diffs;
     let text = (kind === "mcq"
       ? `Built ${unitRun.version > 1 ? `version ${letter}: ` : ""}${an(r.count)} ${r.count}-question test on ${name}`
@@ -1575,26 +1918,109 @@
       ` from ${plural(r.sections, "section")}, covering ${plural(r.objectives, "learning objective")}` +
       ` (${easy} easier, ${std} standard, ${hard} harder).`;
     if (kind === "mcq" && r.count < size) text += ` The unit has only ${plural(r.count, "matching question")}.`;
-    if (kind !== "mcq" && r.marks < size) {
+    if (r.over) text += ` Every matching question on this unit is longer than ${size} marks, so this is one of the shortest.`;
+    else if (kind !== "mcq" && r.marks < size) {
       text += r.short ? ` The unit has only ${plural(r.capacity, "matching mark")}.`
         : ` The unit's questions can't make exactly ${size} marks, so this is the closest.`;
     }
     if (r.reused) text += ` ${plural(r.reused, "question")} also appear${r.reused === 1 ? "s" : ""} in an earlier version: the unit is too small to avoid it.`;
     if (state.staff && $("#u-unseen").checked) text += ` ${r.reserved} ${r.reserved === 1 ? "is" : "are"} staff-only.`;
     if (unitRun.version > 1) text += ` Undo goes back to the previous version.`;
-    setAutoMsg(text, "good", before.ids.length > 0, r.short || r.reused ? extra : null);
+    setAutoMsg(text, "good", before.ids.length > 0 || before.mixedOn, r.short || r.reused ? extra : null);
+    refreshUnitBox();
+  }
+
+  // Mixed: one section per ticked paper, each chosen like a single-paper unit test, opened as a mixed test.
+  function buildMixedTest(again) {
+    const banks = mixedTicked();
+    if (!banks.length) { setAutoMsg("Tick at least one paper for the mixed test.", "bad"); return; }
+    if (banks.some((b) => !(mixedSize(b) >= 1))) { setAutoMsg("Type a size for each ticked paper.", "bad"); return; }
+    if (!unitTicked().length && !$("#u-sections-wrap").hidden) { setAutoMsg("Tick at least one section.", "bad"); return; }
+    const name = unitName();
+    const plans = banks.map((b) => ({ b, size: mixedSize(b), pool: unitPool(b) }));
+    const empty = plans.filter((p) => !p.pool.length);
+    if (empty.length === plans.length) {
+      setAutoMsg(`No questions in ${name} match your filters in ${empty.map((p) => p.b.label).join(" or ")}.`, "bad");
+      return;
+    }
+    const before = snapshot();
+    startRun(again);
+    let results = plans.filter((p) => p.pool.length).map((p) => {
+      const sections = (state.cache[p.b.key].sections || []).map((s) => s.code);
+      const r = UnitTest.build(p.pool, { kind: bankKind(p.b), size: p.size, sectionOrder: sections,
+        preferReserved: state.staff && $("#u-unseen").checked, avoid: avoidFor(p.b.key) });
+      return { ...p, r };
+    });
+    results.filter((x) => !x.r.ids.length).forEach((x) => empty.push(x));
+    results.splice(0, results.length, ...results.filter((x) => x.r.ids.length));
+    if (!results.length) {
+      setAutoMsg(`The questions in ${name} that match have no marks yet (they are still being tagged).`, "bad");
+      return;
+    }
+    unitRun.version++;
+    results.forEach((x) => x.r.ids.forEach((id) => unitRun.used.add(`${x.b.key}|${id}`)));
+    const letter = String.fromCharCode(64 + unitRun.version);
+
+    undoPaper = before;
+    const sections = {};
+    results.forEach((x) => { sections[x.b.key] = x.r.ids; });
+    const presetMins = lenValue() === "" || lenValue() === "custom" ? "" : UNIT_LENGTHS.mcq[+lenValue()].minutes;
+    mixed = { on: true, sections, title: unitTitle(name, letter), time: presetMins, cover: true,
+              key: $("#p-key").checked, refs: $("#p-refs").checked };
+    saveMixed();
+    state.paper = (sections[state.bank.key] || []).slice();
+    applyPanel(mixed, "Mixed test");
+    showPaperMode();
+    paperChanged();
+
+    const secs = mixedSections();
+    const parts = secs.map((sec) => {
+      const x = results.find((y) => y.b.key === sec.bank.key);
+      return `Section ${sec.letter}, ${sec.bank.label}: ` + (sec.bank.kind === "mcq"
+        ? plural(x.r.count, "question") : `${plural(x.r.marks, "mark")} in ${plural(x.r.count, "question")}`);
+    });
+    let text = `Built ${unitRun.version > 1 ? `version ${letter} of ` : ""}a mixed test on ${name}: ${parts.join("; ")}.`;
+    const notes = [];
+    results.forEach((x) => {
+      if (x.r.over) notes.push(`every ${x.b.label} question on this unit is longer than ${x.size} marks, so it has one of the shortest`);
+      else if (x.r.marks < x.size) notes.push(x.r.short
+        ? `${x.b.label} has only ${sizeWord(x.b, x.r.capacity)} on this unit`
+        : `${x.b.label}'s questions can't make exactly ${x.size} marks, so it has the closest`);
+      if (x.r.reused) notes.push(`${plural(x.r.reused, `${x.b.label} question`)} also appear${x.r.reused === 1 ? "s" : ""} in an earlier version`);
+    });
+    empty.forEach((p) => notes.push(`${p.b.label} has no matching questions on this unit, so it is left out`));
+    if (notes.length) text += ` Note: ${notes.join("; ")}.`;
+    if (state.staff && $("#u-unseen").checked) {
+      const n = results.reduce((a, x) => a + x.r.reserved, 0);
+      text += ` ${n} ${n === 1 ? "is" : "are"} staff-only.`;
+    }
+    text += " Questions you add now go into the test.";
+    if (unitRun.version > 1) text += " Undo goes back to the previous version.";
+    const short = results.find((x) => x.r.short || x.r.reused) || (empty.length ? { b: empty[0].b, pool: [] } : null);
+    const extra = state.staff && short
+      ? { label: `Write more ${short.b.label} questions for this unit`, run: () => writeMoreFor(short.pool, short.b) } : null;
+    setAutoMsg(text, "good", true, extra);
     refreshUnitBox();
   }
 
   function wireUnitBox() {
     $("#u-unit").addEventListener("change", () => { fillUnitSections(); saveUnitPrefs(); });
     $("#unit-box").addEventListener("change", (e) => {
-      if (e.target.id === "u-unit") return;
-      if (e.target.id === "u-custom") document.querySelector("input[name=u-len][value=custom]").checked = true;
+      const t = e.target;
+      if (t.id === "u-unit") return;
+      if (t.id === "u-custom") document.querySelector("input[name=u-len][value=custom]").checked = true;
+      if (t.name === "u-type" && (lenValue() === "" || (unitMode() === "mixed" && lenValue() === "custom"))) {
+        document.querySelector('input[name=u-len][value="1"]').checked = true;
+      }
+      // Mixed: a preset length (or ticking a paper) refills the sizes; typing a size makes the length custom.
+      if (unitMode() === "mixed" && (t.name === "u-len" || t.dataset.mbank || t.name === "u-type")) fillMixedSizes();
+      if (t.dataset.msize) document.querySelectorAll("input[name=u-len]").forEach((r) => { r.checked = false; });
       refreshUnitBox(); saveUnitPrefs();
     });
-    $("#u-custom").addEventListener("input", () => {
-      document.querySelector("input[name=u-len][value=custom]").checked = true;
+    $("#unit-box").addEventListener("input", (e) => {
+      if (e.target.id === "u-custom") document.querySelector("input[name=u-len][value=custom]").checked = true;
+      else if (e.target.dataset.msize) document.querySelectorAll("input[name=u-len]").forEach((r) => { r.checked = false; });
+      else return;
       refreshUnitBox(); saveUnitPrefs();
     });
     $("#u-build").addEventListener("click", () => buildUnitTest(false));
