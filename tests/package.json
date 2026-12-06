@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "description": "Node libraries used only by the tests of the site's PDF and Word builders",
+  "dependencies": {
+    "docx": "8.5.0",
+    "jspdf": "2.5.1",
+    "jszip": "3.10.1"
+  }
+}
