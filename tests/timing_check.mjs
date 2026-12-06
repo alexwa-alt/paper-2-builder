@@ -38,5 +38,14 @@ eq(T.words(45), "45 minutes", "words 45");
 eq(T.words(60), "1 hour", "words 60");
 eq(T.words(80), "1 hour 20 minutes", "words 80");
 
+// Balanced split: adds up to the total (to the nearest 5, at least 15), in fives, Paper 4 the biggest share.
+for (const total of [10, 15, 20, 25, 30, 47, 60, 80, 100, 150, 300]) {
+  const s = T.balancedSplit(total), want = Math.max(15, Math.round(total / 5) * 5);
+  eq(s.p2 + s.p4 + s.p6, want, `balanced split of ${total} adds up`);
+  if ([s.p2, s.p4, s.p6].some((n) => n < 5 || n % 5)) problems.push(`balanced split of ${total}: ${JSON.stringify(s)} not in fives`);
+  if (want >= 30 && !(s.p4 >= s.p2 && s.p4 >= s.p6)) problems.push(`balanced split of ${total}: Paper 4 not the largest ${JSON.stringify(s)}`);
+}
+eq(JSON.stringify(T.balancedSplit(60)), JSON.stringify({ p2: 20, p4: 30, p6: 10 }), "balanced split of 60");
+
 console.log(JSON.stringify({ problems }));
 process.exit(problems.length ? 1 : 0);

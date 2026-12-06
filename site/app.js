@@ -1754,9 +1754,9 @@
   }
 
   // ---- the topic picker (End-of-unit test): the left panel's tree, with its own ticks. It lists the topics of the
-  // paper being built (Paper 2's for a balanced mix); other papers are matched to it by title (UnitTest.matchTopic).
+  // paper being built (the paper being browsed); other papers are matched to it by title (UnitTest.matchTopic).
   let treeKey = null;                                   // the bank the tree was built from
-  const treeBank = () => (kindValue() === "mix" ? mixBanks().p2 : bankForKind(kindValue())) || state.bank;
+  const treeBank = () => state.bank;
   const unitTicked = () => [...document.querySelectorAll("#u-topics [data-usec]:checked")].map((b) => b.dataset.usec);
 
   // Sections that have questions, by chapter, for one bank.
@@ -1872,15 +1872,18 @@
   }
 
   // ---- what the panel shows
-  const targetMarks = () => Math.round(+$("#u-marks").value) || 0;
+  // End-of-unit test: the marks asked for from each paper (Paper 2: questions). 0 = not in the test.
+  const PAPER_KINDS = ["p2", "p4", "p6"];
+  const stepEl = (k) => document.querySelector(`[data-ustep="${k}"]`);
+  const unitSizes = () => Object.fromEntries(PAPER_KINDS.map((k) => [k, Math.max(0, Math.round(+stepEl(k)?.value || 0))]));
   function unitSig() {
-    return JSON.stringify([kindValue(), unitTicked(), targetMarks(), $("#u-tier").value, $("#u-unseen").checked]);
+    return JSON.stringify([unitSizes(), unitTicked(), $("#u-tier").value, $("#u-unseen").checked]);
   }
   const prefsKey = () => `qbank.unit.${state.subject.key}`;
   function saveUnitPrefs() {
     if (!treeKey) return;
-    remember(prefsKey(), JSON.stringify({ bank: treeKey, codes: unitTicked(), marks: $("#u-marks").value,
-      tier: $("#u-tier").value, unseen: $("#u-unseen").checked }));
+    remember(prefsKey(), JSON.stringify({ bank: treeKey, codes: unitTicked(), sizes: unitSizes(),
+      mix: $("#u-mix-total").value, tier: $("#u-tier").value, unseen: $("#u-unseen").checked }));
   }
   let prefsFor = null;
   // Called when the bank changes: the paper radios follow the paper being browsed, the tree is rebuilt.
@@ -1894,7 +1897,8 @@
       if (r) r.checked = true;
     }
     if (first) {
-      $("#u-marks").value = prefs.marks || "";
+      PAPER_KINDS.forEach((k) => { stepEl(k).value = prefs.sizes?.[k] || 0; });
+      $("#u-mix-total").value = prefs.mix || "";
       $("#u-tier").value = prefs.tier || "";
       $("#u-unseen").checked = prefs.unseen !== false;
     }
@@ -1907,23 +1911,17 @@
   function refreshKinds() {
     if (!state.bank || state.review) return;
     const mode = modeValue();
-    $("#p-kinds-wrap").hidden = mode === "hand";
+    $("#p-kinds-wrap").hidden = mode !== "full";
     document.querySelectorAll("input[name=p-kind]").forEach((r) => {
       const k = r.value, ok = k === "mix" ? canMix() : !!bankForKind(k);
       r.closest("label").hidden = !ok;
       r.disabled = !ok;
-      r.closest("label").querySelector("small").textContent = mode === "full"
-        ? (k === "mix" ? `(about ${MIX_TOTAL} marks: ${MIX_MCQ} multiple choice, Paper 4, one long Paper 6 question)`
-          : `(${officialText(k)})`)
-        : (k === "mix" ? "(multiple choice, Paper 4 and one long Paper 6 question)" : "");
+      r.closest("label").querySelector("small").textContent = k === "mix"
+        ? `(about ${MIX_TOTAL} marks: ${MIX_MCQ} multiple choice, Paper 4, one long Paper 6 question)` : `(${officialText(k)})`;
     });
     const checked = document.querySelector("input[name=p-kind]:checked");
     if (!checked || checked.disabled) document.querySelector("input[name=p-kind]:not(:disabled)").checked = true;
     renderAutoSummary();
-    $("#u-marks-label").textContent = kindValue() === "p2" ? "Target marks (one per question)" : "Target marks";
-    $("#u-marks-hint").textContent = kindValue() === "mix"
-      ? `The total: ${MIX_MCQ} multiple choice, one long Paper 6 question, and Paper 4 for the rest. The time follows from the marks.`
-      : "The time follows from the marks, at the official pace.";
   }
   // The note in the Full paper block: what it builds.
   function renderAutoSummary() {
@@ -1953,38 +1951,40 @@
     if (mode === "unit") refreshUnitBox();
   }
 
-  // Capacity of the ticked topics, and which options show. Called after every filter change.
+  // Capacity of the ticked topics for each paper, and which options show. Called after every filter change.
   function refreshUnitBox() {
     if (!state.bank || state.review || !treeKey) return;
     $("#u-unseen-wrap").hidden = !state.staff;
-    const k = kindValue();
+    const ticked = unitTicked().length, sizes = unitSizes(), p2 = bankForKind("p2");
     // Tier: only when the multiple-choice questions in play have both Core and Extended ones.
-    const mcqBank = k === "p2" || k === "mix" ? mixBanks().p2 || bankForKind("p2") : null;
     let tiers = new Set();
-    if (mcqBank && unitTicked().length) {
+    if (p2 && ticked) {
       const wasHidden = $("#u-tier-wrap").hidden;
       $("#u-tier-wrap").hidden = true;                  // so the pool isn't narrowed by the tier itself
-      tiers = new Set(unitPoolFor(mcqBank).flatMap((q) => q.allLevels));
+      tiers = new Set(unitPoolFor(p2).flatMap((q) => q.allLevels));
       $("#u-tier-wrap").hidden = wasHidden;
     }
     $("#u-tier-wrap").hidden = !(tiers.has("core") && tiers.has("extended"));
 
-    const cap = (b) => {
-      const pool = unitPoolFor(b);
-      const c = UnitTest.capacity(pool, bankKind(b));
-      return b.kind === "mcq" ? plural(c, "question")
-        : `${plural(c, "mark")} in ${plural(pool.filter((q) => q.tag?.marks).length, "question")}`;
-    };
-    let text;
-    if (!unitTicked().length) text = "Tick at least one topic.";
-    else if (k === "mix") {
-      const m = mixBanks();
-      text = `These topics have: ${m.p2.label} ${cap(m.p2)}; ${m.p4.label} ${cap(m.p4)}; ${m.p6.label} ${cap(m.p6)}.`;
-    } else {
-      const b = bankForKind(k), pool = unitPoolFor(b), reserved = pool.filter((q) => q.reserved).length;
-      text = `${b.label} has ${cap(b)} on these topics` + (state.staff && reserved ? ` (${reserved} staff-only)` : "") + ".";
-    }
-    $("#u-capacity").textContent = text;
+    const parts = [];
+    let total = 0;
+    PAPER_KINDS.forEach((k) => {
+      const row = document.querySelector(`[data-urow="${k}"]`), b = bankForKind(k);
+      row.hidden = !b;
+      if (!b) return;
+      let note = "";
+      if (ticked) {
+        const pool = unitPoolFor(b), cap = UnitTest.capacity(pool, bankKind(b));
+        note = b.kind === "mcq" ? `${plural(cap, "question")} on these topics`
+          : `${plural(cap, "mark")} in ${plural(pool.filter((q) => q.tag?.marks).length, "question")} on these topics`;
+        row.classList.toggle("too-big", sizes[k] > cap);
+      } else row.classList.remove("too-big");
+      row.querySelector(".u-pcap").textContent = note;
+      if (sizes[k] > 0) { parts.push(`${b.label} ${sizeWord(b, sizes[k])}`); total += sizes[k]; }
+    });
+    $("#u-capacity").textContent = !ticked ? "Tick at least one topic."
+      : !parts.length ? "Set the marks for at least one paper."
+      : `This test: ${parts.join(", ")}${parts.length > 1 ? ` (${total} marks)` : ""}.`;
     $("#u-again").hidden = !(unitRun && unitRun.sig === unitSig());
     showPaperMode();
   }
@@ -2023,17 +2023,19 @@
   }
 
   async function buildPaper(full, again) {
-    const k = kindValue();
-    let target;
-    if (full) target = k === "mix" ? MIX_TOTAL : Timing.officialOf(bankForKind(k)).size;
-    else {
-      target = targetMarks();
-      if (!unitTicked().length) { setAutoMsg("Tick at least one topic.", "bad"); return; }
-      if (!(target >= 1)) { setAutoMsg("Type the target marks first.", "bad"); return; }
+    if (full) {
+      const k = kindValue();
+      saveUnitPrefs();
+      if (k === "mix") buildMix();
+      else await buildSingle(k, true, false, Timing.officialOf(bankForKind(k)).size);
+      return;
     }
+    if (!unitTicked().length) { setAutoMsg("Tick at least one topic.", "bad"); return; }
+    const sizes = unitSizes(), kinds = PAPER_KINDS.filter((k) => sizes[k] > 0 && bankForKind(k));
+    if (!kinds.length) { setAutoMsg("Set the marks for at least one paper.", "bad"); return; }
     saveUnitPrefs();
-    if (k === "mix") buildMix(full, again, target);
-    else await buildSingle(k, full, again, target);
+    if (kinds.length === 1) await buildSingle(kinds[0], false, again, sizes[kinds[0]]);
+    else buildCustomMixed(sizes, kinds, again);
   }
 
   async function buildSingle(k, full, again, target) {
@@ -2095,58 +2097,102 @@
     refreshUnitBox();
   }
 
-  // Balanced mix: Section A, MIX_MCQ one-mark questions; Section C, one long Paper 6 question; Section B, Paper 4
-  // for the rest. Opens as a mixed test.
-  function buildMix(full, again, target) {
-    const m = mixBanks();
-    const pools = Object.fromEntries(Object.entries(m).map(([k, b]) => [k, full ? fullPool(b, true) : unitPoolFor(b)]));
-    const name = full ? "" : unitName();
-    const extra = state.staff && !full ? { label: "Write more questions for these topics", run: () => writeMoreFor(pools.p4, m.p4) } : null;
-    const empty = Object.entries(pools).filter(([, p]) => !p.length).map(([k]) => m[k].label);
-    if (empty.length) {
-      setAutoMsg(`${full ? "Can't build a balanced mix" : `No questions in ${name} match your filters`}: no ${empty.join(" or ")} questions${full ? "" : " there"}. Try clearing some filters${full ? "" : " or ticking more topics"}.`, "bad", false, extra);
-      return;
-    }
-    if (!full) startRun(again);
-    const a = Math.min(MIX_MCQ, pools.p2.length);
-    const longest = (avoid, max) => longQuestion(pools.p6, avoid, max);
-    const six = longest(avoidFor(m.p6.key), target - a - MIX_MIN_STRUCTURED) || longest(null, target - a - MIX_MIN_STRUCTURED);
-    if (!six) {
-      const least = Math.min(...pools.p6.filter((q) => q.tag?.marks).map((q) => q.tag.marks));
-      setAutoMsg(Number.isFinite(least) ? `A balanced mix needs at least ${a + least + MIX_MIN_STRUCTURED} marks here (${a} multiple choice, a ${least}-mark Paper 6 question and at least ${MIX_MIN_STRUCTURED} of Paper 4). Raise the target marks.`
-        : "The Paper 6 questions that match have no marks yet (they are still being tagged).", "bad", false, extra);
-      return;
-    }
-    const c = six.tag.marks, bMarks = target - a - c;
-    const A = chooseFor(m.p2, pools.p2, a, full), B = chooseFor(m.p4, pools.p4, bMarks, full);
-    const bad = [A, B].find((x) => x.problem);
-    if (bad) { setAutoMsg(`Can't build a balanced mix: ${bad.problem}.`, "bad", false, extra); return; }
-
-    const before = snapshot();
-    undoPaper = before;
-    if (!full) {
-      unitRun.version++;
-      [[m.p2, A.ids], [m.p4, B.ids], [m.p6, [six.id]]].forEach(([b, ids]) => ids.forEach((id) => unitRun.used.add(`${b.key}|${id}`)));
-    }
-    const letter = full ? "" : String.fromCharCode(64 + unitRun.version);
-    const sections = { [m.p2.key]: A.ids, [m.p4.key]: B.ids, [m.p6.key]: [six.id] };
-    mixed = { on: true, sections, title: full ? `${state.subject.name} balanced mix` : unitTitle(name, letter), cover: true,
-              key: $("#p-key").checked, refs: $("#p-refs").checked };
+  // Open sections ({bankKey: ids}) as the mixed test, cover on, replacing the one before (Undo brings it back).
+  function openMixed(sections, title) {
+    mixed = { on: true, sections, title, cover: true, key: $("#p-key").checked, refs: $("#p-refs").checked };
     saveMixed();
     state.paper = (sections[state.bank.key] || []).slice();
     applyPanel(mixed, "Mixed test");
     showPaperMode();
     paperChanged();
+  }
 
+  // Full paper, Balanced mix: Section A, MIX_MCQ one-mark questions; Section C, one long Paper 6 question; Section B,
+  // Paper 4 for the rest (MIX_TOTAL marks in all), from the whole syllabus. Opens as a mixed test.
+  function buildMix() {
+    const m = mixBanks(), target = MIX_TOTAL;
+    const pools = Object.fromEntries(Object.entries(m).map(([k, b]) => [k, fullPool(b, true)]));
+    const empty = Object.entries(pools).filter(([, p]) => !p.length).map(([k]) => m[k].label);
+    if (empty.length) {
+      setAutoMsg(`Can't build a balanced mix: no ${empty.join(" or ")} questions. Try clearing some filters.`, "bad");
+      return;
+    }
+    const a = Math.min(MIX_MCQ, pools.p2.length);
+    const six = longQuestion(pools.p6, null, target - a - MIX_MIN_STRUCTURED);
+    if (!six) {
+      setAutoMsg("The Paper 6 questions that match have no marks yet (they are still being tagged).", "bad");
+      return;
+    }
+    const c = six.tag.marks, bMarks = target - a - c;
+    const A = chooseFor(m.p2, pools.p2, a, true), B = chooseFor(m.p4, pools.p4, bMarks, true);
+    const bad = [A, B].find((x) => x.problem);
+    if (bad) { setAutoMsg(`Can't build a balanced mix: ${bad.problem}.`, "bad"); return; }
+
+    undoPaper = snapshot();
+    openMixed({ [m.p2.key]: A.ids, [m.p4.key]: B.ids, [m.p6.key]: [six.id] }, `${state.subject.name} balanced mix`);
     const total = A.marks + B.marks + c;
-    let text = `Built ${full ? "a" : unitRun.version > 1 ? `version ${letter} of a` : "a"} balanced mix${full ? "" : ` on ${name}`}, ${total} marks: ` +
-      `Section A, ${plural(A.ids.length, "multiple-choice question")}; Section B, ${B.marks} marks of Paper 4 in ${plural(B.ids.length, "question")}; ` +
-      `Section C, one ${c}-mark Paper 6 question.`;
+    let text = `Built a balanced mix, ${total} marks: Section A, ${plural(A.ids.length, "multiple-choice question")}; ` +
+      `Section B, ${B.marks} marks of Paper 4 in ${plural(B.ids.length, "question")}; Section C, one ${c}-mark Paper 6 question.`;
     if (total !== target) text += ` The questions can't make exactly ${target} marks, so this is the closest.`;
-    if (!full && B.reused) text += ` ${plural(B.reused, "Paper 4 question")} also appear${B.reused === 1 ? "s" : ""} in an earlier version.`;
-    text += " Questions you add now go into the test.";
-    if (!full && unitRun.version > 1) text += " Undo goes back to the previous version.";
-    setAutoMsg(text, "good", true, extra);
+    setAutoMsg(text + " Questions you add now go into the test.", "good", true);
+    refreshUnitBox();
+  }
+
+  // End-of-unit test with marks from two or three papers: one section per paper, each chosen like a single-paper
+  // unit test, opened as a mixed test.
+  function buildCustomMixed(sizes, kinds, again) {
+    const name = unitName();
+    const parts = kinds.map((k) => ({ k, b: bankForKind(k), size: sizes[k] }));
+    parts.forEach((p) => { p.pool = unitPoolFor(p.b); });
+    const live = parts.filter((p) => p.pool.length), empty = parts.filter((p) => !p.pool.length);
+    const thin = live[0] || parts[0];
+    const extra = state.staff ? { label: `Write more ${thin.b.label} questions for these topics`, run: () => writeMoreFor(thin.pool, thin.b) } : null;
+    if (!live.length) {
+      setAutoMsg(`No questions in ${name} match your filters in ${empty.map((p) => p.b.label).join(" or ")}. Try clearing some filters or ticking more topics.`, "bad", false, extra);
+      return;
+    }
+    startRun(again);
+    const built = live.map((p) => ({ ...p, r: chooseFor(p.b, p.pool, p.size, false) }));
+    const results = built.filter((x) => !x.r.problem);
+    built.filter((x) => x.r.problem).forEach((x) => empty.push(x));
+    if (!results.length) {
+      setAutoMsg(`The questions in ${name} that match have no marks yet (they are still being tagged).`, "bad", false, extra);
+      return;
+    }
+    undoPaper = snapshot();
+    unitRun.version++;
+    results.forEach((x) => x.r.ids.forEach((id) => unitRun.used.add(`${x.b.key}|${id}`)));
+    const letter = String.fromCharCode(64 + unitRun.version);
+    const sections = {};
+    results.forEach((x) => { sections[x.b.key] = x.r.ids; });
+    openMixed(sections, unitTitle(name, letter));
+
+    const secs = mixedSections();
+    const text = secs.map((sec) => {
+      const x = results.find((y) => y.b.key === sec.bank.key);
+      return `Section ${sec.letter}, ${sec.bank.label}: ` + (sec.bank.kind === "mcq"
+        ? plural(x.r.count, "question") : `${plural(x.r.marks, "mark")} in ${plural(x.r.count, "question")}`);
+    });
+    let msg = `Built ${unitRun.version > 1 ? `version ${letter} of ` : ""}a mixed test on ${name}: ${text.join("; ")}.`;
+    const notes = [];
+    results.forEach((x) => {
+      const asked = sizeWord(x.b, x.size);
+      if (x.b.kind === "mcq" && x.r.count < x.size) notes.push(`${x.b.label} has only ${plural(x.r.count, "matching question")} on these topics`);
+      else if (x.r.over) notes.push(`every ${x.b.label} question on these topics is longer than ${asked}, so it has one of the shortest`);
+      else if (x.b.kind !== "mcq" && x.r.marks < x.size) notes.push(x.r.short
+        ? `${x.b.label} has only ${plural(x.r.capacity, "matching mark")} on these topics`
+        : `${x.b.label}'s questions can't make exactly ${asked}, so it has the closest`);
+      if (x.r.reused) notes.push(`${plural(x.r.reused, `${x.b.label} question`)} also appear${x.r.reused === 1 ? "s" : ""} in an earlier version`);
+    });
+    empty.forEach((p) => notes.push(`${p.b.label} has no matching questions on these topics, so it is left out`));
+    if (notes.length) msg += ` Note: ${notes.join("; ")}.`;
+    if (state.staff && $("#u-unseen").checked) {
+      const n = results.reduce((a, x) => a + (x.r.reserved || 0), 0);
+      msg += ` ${n} ${n === 1 ? "is" : "are"} staff-only.`;
+    }
+    msg += " Questions you add now go into the test.";
+    if (unitRun.version > 1) msg += " Undo goes back to the previous version.";
+    setAutoMsg(msg, "good", true, notes.length ? extra : null);
     refreshUnitBox();
   }
 
@@ -2172,9 +2218,7 @@
   function wireBuilder() {
     document.querySelectorAll("input[name=p-mode]").forEach((r) => r.addEventListener("change", setMode));
     document.querySelectorAll("input[name=p-kind]").forEach((r) => r.addEventListener("change", () => {
-      buildUnitTree();
       refreshKinds();
-      refreshUnitBox();
       saveUnitPrefs();
     }));
     $("#u-topics").addEventListener("change", (e) => {
@@ -2189,9 +2233,18 @@
       if (e.target.matches("summary input")) e.stopPropagation();
     }, true);
     $("#unit-box").addEventListener("change", (e) => {
-      if (e.target.id === "u-marks" || e.target.id === "u-tier" || e.target.id === "u-unseen") { refreshUnitBox(); saveUnitPrefs(); }
+      if (e.target.id === "u-tier" || e.target.id === "u-unseen") { refreshUnitBox(); saveUnitPrefs(); }
     });
-    $("#u-marks").addEventListener("input", () => { refreshUnitBox(); saveUnitPrefs(); });
+    $("#u-papers").addEventListener("input", () => { refreshUnitBox(); saveUnitPrefs(); });
+    // Quick fill: spread a total across the papers (the steppers can be changed afterwards).
+    $("#u-mix-fill").addEventListener("click", () => {
+      const total = Math.round(+$("#u-mix-total").value);
+      if (!(total >= 15)) { setAutoMsg("Type a total of at least 15 marks to fill.", "bad"); return; }
+      const split = Timing.balancedSplit(total);
+      PAPER_KINDS.forEach((k) => { if (bankForKind(k)) stepEl(k).value = split[k]; });
+      setAutoMsg("");
+      refreshUnitBox(); saveUnitPrefs();
+    });
     $("#auto-build").addEventListener("click", () => buildPaper(true, false));
     $("#u-build").addEventListener("click", () => buildPaper(false, false));
     $("#u-again").addEventListener("click", () => buildPaper(false, true));

@@ -36,6 +36,17 @@
   // Mixed test: sections is [{bank, count, marks}]; the sections' times are added before rounding.
   const minutesForSections = (sections) => round5(sections.reduce((a, s) => a + rawMinutes(s.bank, s.count, s.marks), 0));
 
+  // The quick "balanced mix" split of a total between the papers: about 30% multiple choice (questions, one mark
+  // each), 50% Paper 4 and 20% Paper 6, each to a multiple of 5 and at least 5; Paper 4 takes the remainder, so the
+  // three add up to the total rounded to the nearest 5 (at least 15).
+  const BALANCED_SHARE = { p2: 0.3, p6: 0.2 };
+  function balancedSplit(total) {
+    const t = Math.max(15, Math.round(total / 5) * 5);
+    const part = (share) => Math.max(5, Math.round((t * share) / 5) * 5);
+    const p2 = part(BALANCED_SHARE.p2), p6 = part(BALANCED_SHARE.p6);
+    return { p2, p4: Math.max(5, t - p2 - p6), p6 };
+  }
+
   // Words for a time: 45 -> "45 minutes", 60 -> "1 hour", 75 -> "1 hour 15 minutes".
   function words(minutes) {
     const h = Math.floor(minutes / 60), m = minutes % 60;
@@ -44,7 +55,7 @@
     return [hour, min].filter(Boolean).join(" ");
   }
 
-  const api = { OFFICIAL, focusOf, officialOf, perUnit, round5, rawMinutes, minutesFor, minutesForSections, words };
+  const api = { OFFICIAL, focusOf, officialOf, perUnit, round5, rawMinutes, minutesFor, minutesForSections, balancedSplit, words };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.Timing = api;
 })(typeof window !== "undefined" ? window : globalThis);
