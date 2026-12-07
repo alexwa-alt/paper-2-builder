@@ -6201,5 +6201,177 @@
   "marks": 10,
   "model": "manual",
   "updated": "2026-12-07T05:21:13+00:00"
+ },
+ "p4-107": {
+  "status": "done",
+  "subpoints": [
+   "14.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question concerns meningitis caused by the bacterium Neisseria meningitidis. Part (a) asks for a definition of a transmissible disease. Part (b) requires stating what is meant by a nerve impulse. Part (c) explores active immunity through vaccination, explaining how it works and why vaccines should continue to be used even if a disease disappears from a country. Part (d) examines passive immunity via antibody injections, asking why antibodies must be injected rather than taken orally and why passive immunity does not provide long-term protection.",
+  "types": [
+   "recall",
+   "explanation"
+  ],
+  "marks": 14,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T05:45:59+00:00"
+ },
+ "p4-138": {
+  "status": "done",
+  "subpoints": [
+   "15.1.3",
+   "15.1.5",
+   "15.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "This question uses data on daily doses of erythromycin and bacterial resistance over a 13-year period. Students calculate percentage change in resistant infections between 1993 and 1995 to two significant figures, describe the trends shown in the graph, and suggest reasons for the observed changes. Further parts require explaining how bacteria develop antibiotic resistance by natural selection, stating two features of all prokaryotes, and giving the function of a bacterial flagellum.",
+  "types": [
+   "calculation",
+   "data",
+   "explanation",
+   "recall"
+  ],
+  "marks": 16,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T05:46:17+00:00"
+ },
+ "p4-139": {
+  "status": "done",
+  "subpoints": [
+   "15.1.5",
+   "15.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "Students begin by stating two features found in animal and plant cells that are absent in prokaryotes. They then examine a diagram showing how a population of pathogenic bacteria in patient 1 develops antibiotic resistance during treatment with antibiotic Z and how resistant bacteria are transmitted to patient 2, including plasmid transfer. Based on this, students explain how antibiotic resistance develops and spreads in human populations, and finally explain how the development of resistant strains such as MRSA can be minimised.",
+  "types": [
+   "recall",
+   "explanation",
+   "data"
+  ],
+  "marks": 11,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T05:46:17+00:00"
+ },
+ "p4-147": {
+  "status": "done",
+  "subpoints": [
+   "16.3.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "An investigation into plant growth responses in roots and shoots using bean seedlings in Petri dishes kept in the dark. Petri dish 1 is in a fixed position, while Petri dish 2 is rotated constantly. Students describe the pattern of growth, name the growth responses, and explain how auxin causes differences in growth between seedlings B and E. Additionally, students state another environmental condition affecting seed germination and suggest why oxygen and water are required for germination.",
+  "types": [
+   "recall",
+   "explanation",
+   "data"
+  ],
+  "marks": 10,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T05:46:45+00:00"
+ },
+ "p4-167": {
+  "status": "done",
+  "subpoints": [
+   "17.1.8",
+   "17.1.2",
+   "17.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Part (a) requires completing a table with the name, function, and site of action of three digestive enzymes: pepsin, trypsin, and maltase. Part (b) explores protein synthesis using a diagram showing stages 1, 2, and 3. Students must name parts A (gene) and C (ribosome), describe the events of stage 2 (transcription/mRNA formation), and state what determines the order in which parts B (amino acids) are assembled. Part (c) asks students to explain why the shape of a protein, specifically an enzyme's active site, is important for its function, referencing complementarity with substrates.",
+  "types": [
+   "recall",
+   "explanation"
+  ],
+  "marks": 11,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T05:47:02+00:00"
+ },
+ "p4-216": {
+  "status": "retry",
+  "attempts": 1,
+  "error": "missing or invalid tags in response: no valid syllabus subpoint",
+  "updated": "2026-12-07T05:47:19+00:00"
+ },
+ "p4-231": {
+  "status": "done",
+  "subpoints": [
+   "20.1.2",
+   "20.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "This question investigates photosynthesis in sunflower leaves using an apparatus that measures carbon dioxide changes. Part (a) asks students to explain the effect of temperature and low humidity on photosynthesis, and how carbon dioxide readings can be used to calculate photosynthetic rate. Part (b) involves reading graph data to complete a table of carbon dioxide uptake and release in light and dark conditions at different temperatures, explaining why carbon dioxide usage in photosynthesis exceeds net uptake, and justifying the use of units per cm^2 of leaf. Part (c) requires a discussion on the advantages of growing crops in glasshouses.",
+  "types": [
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 20,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T05:47:38+00:00"
+ },
+ "p4-294": {
+  "status": "done",
+  "subpoints": [
+   "21.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question concerns plant classification and adaptations. Students use a provided dichotomous key to identify six different plant species based on floral diagrams shown in Fig. 6.1. They list four structural adaptations of insect-pollinated flowers and state another morphological feature distinguishing flowering plants from ferns. Finally, students state what enzyme biotechnologists use to increase the volume of fruit juice produced from pear fruit.",
+  "types": [
+   "recall",
+   "data"
+  ],
+  "marks": 10,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T05:47:56+00:00"
+ },
+ "p4-295": {
+  "status": "done",
+  "subpoints": [
+   "21.2.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question explores biological washing powders containing enzymes. Students describe how these washing powders remove egg stains using protease enzymes that break down insoluble proteins into soluble amino acids. They explain why the washing powder works best at 30 °C due to kinetic energy and optimal collision rates, and why it should not be used above 50 °C because high temperatures denature the enzymes by altering their active site shape. Finally, students outline the roles of bile in the body, including neutralising stomach acid to provide an optimal pH for enzymes and emulsifying fats to increase surface area.",
+  "types": [
+   "recall",
+   "explanation"
+  ],
+  "marks": 11,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T05:47:56+00:00"
+ },
+ "p4-296": {
+  "status": "done",
+  "subpoints": [
+   "21.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question tests knowledge of the small intestine, transport mechanisms, biological levels of organization, and enzyme activity. Students state another part of the small intestine, contrast active transport with diffusion, and explain the importance of microvilli. They identify goblet cells, name their protective substance (mucus), and explain its necessity in the intestines. Students describe the roles of lacteals and classify biological structures into levels of organization using a provided list. Finally, they interpret an investigation involving fungal extracts tested on starch and pectin agar plates, concluding which enzymes are present based on clear zones, and predict the effect of a lower temperature on the results.",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 21,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T05:48:14+00:00"
  }
 }
