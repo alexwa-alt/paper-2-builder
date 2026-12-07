@@ -29,6 +29,8 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Tag a few batches (or write questions once tagging is done)
+        # Ends this step (not the whole job) if it hangs, so the next step can still save what was tagged.
+        timeout-minutes: 22
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
@@ -37,6 +39,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python scripts/tag.py --push
       - name: Commit results
+        if: always()   # also after a timeout or crash: tag.py saves progress to disk after every batch
         run: |
           git add site/data
           if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi

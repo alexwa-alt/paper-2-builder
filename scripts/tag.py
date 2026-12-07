@@ -65,13 +65,24 @@ def now():
 
 
 # ---------------------------------------------------------------- Gemini
+REQUEST_TIMEOUT_S = 120      # give up on a single Gemini request after this long
+RUN_BUDGET_S = 18 * 60       # start no new request after this long, so the run ends before the workflow's limit
+_DEADLINE = [time.monotonic() + RUN_BUDGET_S]
+
+
+def out_of_time():
+    return time.monotonic() > _DEADLINE[0]
+
+
 def make_client():
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         sys.exit("GEMINI_API_KEY is not set. Add it as a repository secret "
                  "(Settings > Secrets and variables > Actions).")
     from google import genai
-    return genai.Client(api_key=key)
+    # Without a timeout, one request that never gets an answer can hang the whole run until GitHub cancels it
+    # (run #197). google-genai takes milliseconds; a timed-out request counts as temporary and is retried.
+    return genai.Client(api_key=key, http_options={"timeout": REQUEST_TIMEOUT_S * 1000})
 
 
 def model_list(gcfg):
@@ -110,6 +121,9 @@ def ask(client, models, parts):
     for model in models:
         if model in UNAVAILABLE:
             continue
+        if out_of_time():
+            last = last or TimeoutError("run time budget used up")
+            break
         for attempt in range(len(waits) + 1):
             try:
                 resp = client.models.generate_content(model=model, contents=parts,
@@ -128,6 +142,8 @@ def ask(client, models, parts):
                 if attempt == len(waits):
                     print(f"  {model} still unavailable - switching model for this run")
                     UNAVAILABLE.add(model)
+                    break
+                if out_of_time():
                     break
                 print(f"  {model} busy or rate limited ({code or type(e).__name__})"
                       f" - waiting {waits[attempt]} s")
@@ -600,6 +616,8 @@ def main():
             for chapter, batch in batches:
                 if requests >= max_requests:
                     break
+                if out_of_time():
+                    raise QuotaExhausted("this run's time budget is used up")
                 print(f"[{b['id']}] tagging {', '.join(q['id'] for q in batch)}")
                 tag_batch(client, cfg, b["cfg"], batch, chapter, syllabus, b["sections"], b["tags"],
                           b["chapter_titles"].get(chapter, ""))
