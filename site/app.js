@@ -1916,6 +1916,7 @@
       const k = r.value, ok = k === "mix" ? canMix() : !!bankForKind(k);
       r.closest("label").hidden = !ok;
       r.disabled = !ok;
+      if (!ok) return;   // this subject has no such paper yet (e.g. Chemistry has only Paper 2): nothing to describe
       r.closest("label").querySelector("small").textContent = k === "mix"
         ? `(about ${MIX_TOTAL} marks: ${MIX_MCQ} multiple choice, Paper 4, one long Paper 6 question)` : `(${officialText(k)})`;
     });
