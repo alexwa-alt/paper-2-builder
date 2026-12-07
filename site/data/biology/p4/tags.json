@@ -1262,9 +1262,9 @@
  },
  "p4-225": {
   "status": "retry",
-  "attempts": 1,
+  "attempts": 2,
   "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "updated": "2026-12-07T01:51:15+00:00"
  },
  "p4-283": {
   "status": "done",
@@ -1428,16 +1428,36 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-295": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "4",
+  "difficulty": 2,
+  "text": "This question concerns the use of enzymes in biological washing powders and the functions of bile. Part (a)(i) asks how biological washing powder removes egg stains containing protein. Part (a)(ii) requires an explanation of why the washing powder works best at 30 °C and why temperatures above 50 °C should be avoided, focusing on optimum temperature and denaturation of enzymes. Part (b) asks students to outline the roles of bile in the body, such as neutralising stomach acid and emulsifying fats to increase surface area for lipase activity.",
+  "types": [
+   "recall",
+   "explanation"
+  ],
+  "marks": 11,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-07T01:53:52+00:00"
  },
  "p4-296": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "6",
+  "difficulty": 2,
+  "text": "This question focuses on the structure and function of the small intestine and an enzyme investigation. Part (a) asks to name another part of the small intestine besides the ileum. Part (b) requires describing how active transport differs from diffusion and explaining the importance of microvilli. Part (c) asks about mucus produced by goblet cells and its protective function. Part (d) asks for the role of lacteals. Part (e) requires identifying levels of biological organisation for listed structures. Part (f) examines an experiment using agar plates containing starch or pectin to identify enzymes in a fungal extract, asking for conclusions backed by evidence and the effect of reduced temperature.",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 21,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-07T01:54:30+00:00"
  },
  "p4-42": {
   "status": "done",
@@ -2214,9 +2234,9 @@
  },
  "p4-228": {
   "status": "retry",
-  "attempts": 1,
+  "attempts": 2,
   "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "updated": "2026-12-07T01:51:15+00:00"
  },
  "p4-229": {
   "status": "done",
@@ -2987,16 +3007,37 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-215": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "18",
+  "difficulty": 2,
+  "text": "This question focuses on an aquatic ecosystem food web based on student observation notes. Candidates are required to construct a food web with arrows representing energy flow, identify missing trophic levels and corresponding organisms in a table, and outline how energy in primary consumers is converted to secondary consumer biomass. Additionally, the question asks to predict the ecological impacts of overharvesting salmon on other trophic levels, define the term decomposer, and explain why consuming crop plants directly is significantly more energy efficient for humans than consuming livestock fed on crop plants.",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 18,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-07T01:49:29+00:00"
  },
  "p4-216": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "1",
+  "difficulty": 1,
+  "text": "This question covers phytoplankton classification and identification. Candidates must name another kingdom besides Protoctista whose organisms contain chloroplasts. They are required to convert the actual length of an algal specimen from millimetres to micrometres. Candidates then use a detailed dichotomous key to identify seven species of algae (A to G) shown in diagrams based on structural features such as spine-like extensions and shape. Finally, the question asks candidates to describe the importance of photosynthetic phytoplankton as primary producers in lake ecosystems.",
+  "types": [
+   "recall",
+   "calculation",
+   "data"
+  ],
+  "marks": 10,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-07T01:49:29+00:00"
  },
  "p4-26": {
   "status": "done",
@@ -3039,10 +3080,21 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-289": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "20",
+  "difficulty": 2,
+  "text": "This question explores the use of bacteria in biotechnology and their growth in a fermenter. Part (a) requires naming two cell structures found in both animal and bacterial cells. Part (b) asks why bacteria are useful in biotechnology. Part (c) presents a graph of bacterial population over time in a fermenter: (i) identifying the lag phase, (ii) indicating where birth rate equals death rate, (iii) calculating the time taken for the population to reduce by half after 24 hours, (iv) describing and explaining the decrease in population from 24 to 50 hours, (v) explaining the importance of optimum temperature for enzymes, and (vi) stating why amino acids are included in the medium.",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "calculation"
+  ],
+  "marks": 15,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-07T01:53:52+00:00"
  },
  "p4-290": {
   "status": "done",
@@ -4339,16 +4391,43 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-269": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "20.2.4",
+   "20.4.4",
+   "20.4.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question focuses on the conservation of the endangered Mulanje cedar (Widdringtonia whytei) in Malawi. Part (a) asks for the genus name from the binomial name. Part (b) asks candidates to explain the undesirable effects of deforestation on mountain habitats, such as soil erosion and loss of biodiversity. Part (c) asks for the benefits to other organisms of conserving the tree in its natural habitat. Part (d) asks why seed banks should collect seeds from many individual trees rather than just one, focusing on maintaining genetic variation.",
+  "types": [
+   "recall",
+   "explanation",
+   "application"
+  ],
+  "marks": 8,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-07T01:53:03+00:00"
  },
  "p4-270": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "20.2.4",
+   "20.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question examines the causes, impacts, and prevention of acid rain and forest destruction. Part (a) asks candidates to describe how acid rain destroys forests, such as leaching essential minerals from the soil. Part (b) requires an explanation of the negative environmental consequences of forest destruction, including habitat loss, soil erosion, and climate change. Part (c) asks why amphibians are particularly vulnerable to pollutants like acid rain. Part (d) asks how countries have reduced acid rain emissions.",
+  "types": [
+   "recall",
+   "explanation",
+   "application"
+  ],
+  "marks": 12,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-07T01:53:03+00:00"
  },
  "p4-303": {
   "status": "done",
@@ -5246,16 +5325,37 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-166": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "16",
+  "difficulty": 2,
+  "text": "A diagram of a DNA molecule is provided. Candidates circle a base pair on the diagram and calculate the percentage of guanine bases present in a DNA sample given the percentage of thymine bases. Next, candidates state the name of a length of DNA that codes for a protein and explain the process of protein synthesis in a cell. Finally, they state two specific types of proteins found in cell membranes.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "data"
+  ],
+  "marks": 10,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-07T01:49:01+00:00"
  },
  "p4-167": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "4",
+  "difficulty": 2,
+  "text": "Candidates complete a table detailing the functions and sites of action of the digestive enzymes pepsin, trypsin, and maltase. Next, using a diagram depicting the stages of protein synthesis, candidates identify specific structures such as a gene and a ribosome, describe the movement of mRNA from the nucleus to the cytoplasm, and state what determines the sequence of amino acids. Finally, they explain the importance of molecular shape to enzyme function.",
+  "types": [
+   "recall",
+   "explanation",
+   "data"
+  ],
+  "marks": 11,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-07T01:49:01+00:00"
  },
  "p4-38": {
   "status": "done",
@@ -5380,10 +5480,21 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-64": {
-  "status": "retry",
-  "attempts": 2,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T10:38:06+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "9",
+  "difficulty": 2,
+  "text": "This question focuses on bacteria, bacterial pathogens, and antibiotic resistance. Part (a)(i) requires students to describe two similarities and two differences between a bacterial cell (Vibrio cholerae) shown in a diagram and a palisade mesophyll cell. Part (a)(ii) asks for an explanation of how the cholera bacterium causes diarrhoea. Part (b)(i) asks students to interpret a diagram showing a disk-diffusion experiment to explain why antibiotic E is most effective against a bacterial pathogen. Part (b)(ii) requires an explanation of how bacteria develop resistance to antibiotics through mutation and natural selection. Part (b)(iii) asks how to minimise the risk of antibiotic resistance developing.",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 13,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-07T01:48:35+00:00"
  },
  "p4-192": {
   "status": "done",

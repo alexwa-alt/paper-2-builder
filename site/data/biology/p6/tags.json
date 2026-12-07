@@ -202,16 +202,47 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p6-5": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "3.1.5",
+   "3.2.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "A student investigated the effect of temperature on the diffusion of vitamin C using dialysis tubing bags filled with vitamin C solution placed in large test-tubes containing hot and cold water. After 15 minutes, DCPIP solution was added to the surrounding liquid to measure vitamin C diffusion. Students read thermometers and syringe volumes, constructed a table, stated a conclusion, identified sources of error and variables, and explained the rinsing of the dialysis tubing. Finally, students planned an independent investigation on how different concentrations of sugar solutions affect water movement into or out of dialysis tubing.",
+  "skills": [
+   "readings",
+   "tables",
+   "conclusions",
+   "precautions",
+   "planning"
+  ],
+  "marks": 19,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T01:56:28+00:00"
  },
  "p6-6": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "3.2.5",
+   "3.2.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "A student investigated the effect of temperature on the rate of osmosis using raisins placed in cold and hot water beakers. Initial and final lengths of 10 raisins lined up along a ruler were measured, along with water temperatures. Results were tabulated, changes in length calculated, and conclusions stated. In part (c), another student investigated the effect of sodium chloride solution concentrations on osmosis in potato cylinders. Initial and final masses were recorded, percentage changes in mass calculated, data plotted on a line graph, and the isotonic concentration estimated. Questions also addressed precautions and experimental design choices.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "graphs",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 22,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T01:56:28+00:00"
  },
  "p6-26": {
   "status": "done",
@@ -847,16 +878,48 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p6-1": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "3.1.5",
+   "3.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigated the effect of temperature on the diffusion of methylene blue dye from dyed potato cells into water using three test-tubes (C, W, H) set at different temperatures. Thermometer readings were recorded before and after a 15-minute period, and the intensity of the blue colour was noted. In part (b), another student investigated the effect of surface area on diffusion by placing potato cubes of different sizes into methylene blue solution, then transferring them to water and measuring the percentage of light absorbed by the dye using a light sensor. The question requires reading thermometers, constructing results tables, drawing conclusions, identifying sources of error, safety hazards, and improvements, stating variables, and interpreting a line graph to estimate light absorption.",
+  "skills": [
+   "readings",
+   "tables",
+   "conclusions",
+   "precautions",
+   "calculations",
+   "graphs"
+  ],
+  "marks": 14,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T01:56:09+00:00"
  },
  "p6-2": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:56+00:00"
+  "status": "done",
+  "subpoints": [
+   "3.1.5",
+   "3.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigated the effect of temperature on the leakage of a coloured pigment from beetroot cells into water. Two beetroot cylinders of equal length were placed in test-tubes with cold and hot water, respectively. Thermometer readings were recorded, and the colour of the liquid was observed after 10 minutes. In part (b), the student repeated the investigation at five different temperatures across three trials, measuring the percentage of light passing through the liquid. The questions involve reading thermometers, constructing a results table, stating conclusions, explaining control variables, identifying errors and apparatus, suggesting improvements, defining anomalous results, plotting a line graph of temperature against average light transmission, and estimating values from the graph.",
+  "skills": [
+   "readings",
+   "tables",
+   "conclusions",
+   "precautions",
+   "calculations",
+   "graphs"
+  ],
+  "marks": 20,
+  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-07T01:56:09+00:00"
  },
  "p6-32": {
   "status": "done",
@@ -1080,9 +1143,9 @@
  },
  "p6-81": {
   "status": "retry",
-  "attempts": 1,
+  "attempts": 2,
   "error": "missing or invalid tags in response",
-  "updated": "2026-12-06T01:33:57+00:00"
+  "updated": "2026-12-07T01:56:45+00:00"
  },
  "p6-82": {
   "status": "done",
