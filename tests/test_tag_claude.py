@@ -100,3 +100,34 @@ def test_apply_results_accepts_a_bare_list(monkeypatch):
     tags = {}
     assert tag.apply_results("nonsense", batch, {"kind": "mcq", "valid_codes": set(), "valid_sections": set(),
                                                  "skills_allowed": [], "focus": "practical"}, tags, "m", 3) == 0
+
+
+def test_apply_saves_answers_for_questions_that_had_failed(tmp_path, monkeypatch):
+    """--retry-failed sends failed questions; the save step reads the file again, where they still say failed."""
+    bank = make_bank(tmp_path)
+    bank["tags"] = {"q1": {"status": "failed", "attempts": 3, "error": "x"},
+                    "q2": {"status": "done", "subpoints": ["2.1.1"], "text": "kept as it was"}}
+    (tmp_path / "syllabus.json").write_text(json.dumps(bank["syllabus"]))
+    answer = {"results": [
+        {"id": q, "subpoints": ["2.1.2"], "section_ok": True, "suggested_section": None,
+         "type": "conceptual", "difficulty": 2, "text": "Which part of a cell ... A B C D"} for q in ("q1", "q2")]}
+    usage = NS(input_tokens=10, output_tokens=5, cache_read_input_tokens=0, cache_creation_input_tokens=0)
+    msg = NS(model="claude-test", usage=usage, content=[NS(type="text", text=json.dumps(answer))])
+    item = NS(custom_id="biology-p2_q1_q2", result=NS(type="succeeded", message=msg))
+
+    class Client:
+        class messages:
+            class batches:
+                @staticmethod
+                def results(batch_id):
+                    return [item]
+
+    monkeypatch.setattr(tag_claude, "make_client", lambda: Client)
+    monkeypatch.setattr(tag_claude, "load_bank", lambda cfg, bank_id: bank)
+    monkeypatch.setattr(tag_claude, "load_json", lambda path, default=None: bank["syllabus"])
+    monkeypatch.setattr(tag_claude, "mark_repeats", lambda q, t: 0)
+    tag_claude.apply(NS(batch="msgbatch_1"))
+
+    saved = json.loads((tmp_path / "tags.json").read_text())
+    assert saved["q1"]["status"] == "done" and saved["q1"]["model"] == "claude-test"   # retried question saved
+    assert saved["q2"]["text"] == "kept as it was"                                       # done one untouched
