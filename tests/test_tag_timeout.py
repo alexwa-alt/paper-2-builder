@@ -30,3 +30,29 @@ def test_ask_stops_cleanly_when_time_budget_is_used(monkeypatch):
 
     with pytest.raises(tag.QuotaExhausted):
         tag.ask(Boom, ["m1", "m2"], ["hi"])
+
+
+def _enums(node, path=""):
+    if isinstance(node, dict):
+        if "enum" in node:
+            yield path, node["enum"]
+        for k, v in node.items():
+            yield from _enums(v, f"{path}/{k}")
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            yield from _enums(v, f"{path}[{i}]")
+
+
+def test_generator_schema_has_no_empty_enum_choice():
+    """Gemini rejects "" as an enum value (400 INVALID_ARGUMENT), which failed run #201."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "generator"))
+    import schema
+    from pydantic import BaseModel
+    models = [v for v in vars(schema).values()
+              if isinstance(v, type) and issubclass(v, BaseModel) and v is not BaseModel]
+    assert models
+    for m in models:
+        for path, values in _enums(m.model_json_schema()):
+            assert "" not in values, f"{m.__name__}{path} allows an empty string"

@@ -63,7 +63,8 @@ class Figure(BaseModel):
     line: Literal["straight", "curve", "none"] = Field(default="none", description="graph only: line drawn "
                                                                                    "through the points")
     # circuit only
-    supply: Literal["cell", "battery", "dc", "ac", ""] = Field(default="", description="circuit only")
+    # Gemini's response schema rejects an empty string as a choice (400 INVALID_ARGUMENT), so "none" means unused.
+    supply: Literal["cell", "battery", "dc", "ac", "none"] = Field(default="none", description="circuit only")
     series: list[str] = Field(default_factory=list, description="circuit only: components in the main loop after "
                                                                 "the supply, e.g. 'switch', 'resistor R1', 'ammeter'")
     parallel: list[list[str]] = Field(default_factory=list, description="circuit only: 2+ branches between two "
@@ -71,8 +72,8 @@ class Figure(BaseModel):
     voltmeters: list[str] = Field(default_factory=list, description="circuit only: labels of components with a "
                                                                     "voltmeter across them, e.g. ['R1']")
     # scale only
-    instrument: Literal["ruler", "thermometer", "measuring_cylinder", "burette", "gas_syringe", "ammeter", "voltmeter", "newton_meter", ""] = \
-        Field(default="", description="scale only")
+    instrument: Literal["ruler", "thermometer", "measuring_cylinder", "burette", "gas_syringe", "ammeter", "voltmeter", "newton_meter", "none"] = \
+        Field(default="none", description="scale only")
     scale_min: float = Field(default=0, description="scale only")
     scale_max: float = Field(default=0, description="scale only")
     major_step: float = Field(default=0, description="scale only: numbered divisions")
