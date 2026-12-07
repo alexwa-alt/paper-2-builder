@@ -2245,10 +2245,21 @@
   "updated": "2026-12-06T01:33:56+00:00"
  },
  "p4-228": {
-  "status": "failed",
-  "attempts": 3,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-07T03:59:14+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "9",
+  "difficulty": 2,
+  "text": "Question on measles, a transmissible disease. Fig. 5.1 plots the percentage of a country's population vaccinated against measles and the number of confirmed measles cases, 1975-2010. (a)(i) Calculate the percentage change in measles cases between 1980 and 1990. (ii) Describe the data in Fig. 5.1. (iii) Explain how vaccination protects people against a transmissible disease such as measles. (b)(i) State two chemical barriers of the body to pathogens. (ii) Describe the process of blood clotting. The question is entirely about disease and immunity, not ecology.",
+  "types": [
+   "calculation",
+   "data",
+   "explanation",
+   "recall"
+  ],
+  "marks": 16,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-07T05:08:04+00:00"
  },
  "p4-229": {
   "status": "done",

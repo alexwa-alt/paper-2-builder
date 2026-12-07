@@ -10941,16 +10941,26 @@
   "updated": "2026-10-20T07:54:48+00:00"
  },
  "q845": {
-  "status": "failed",
-  "attempts": 3,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-10-20T18:33:08+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "4.2",
+  "difficulty": 1,
+  "text": "A resistor and a battery are connected in series. The value of the resistor is 20 ohm. The potential difference (p.d.) of the battery is 4.0 V. What is the current in the resistor? A 0.20 A B 4.0 A C 5.0 A D 80 A",
+  "type": "calculation",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-07T05:08:04+00:00"
  },
  "q846": {
-  "status": "failed",
-  "attempts": 3,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-10-20T18:33:08+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "4.2",
+  "difficulty": 2,
+  "text": "There is a current I in a resistor for a time t. The potential difference (p.d.) across the resistor is V. A student calculates the product IVt. In which unit is the student's answer measured? A ampere B coulomb C joule D watt",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-07T05:08:04+00:00"
  },
  "q847": {
   "status": "done",

@@ -1142,10 +1142,25 @@
   "updated": "2026-12-06T01:33:57+00:00"
  },
  "p6-81": {
-  "status": "failed",
-  "attempts": 3,
-  "error": "missing or invalid tags in response",
-  "updated": "2026-12-07T03:59:32+00:00"
+  "status": "done",
+  "subpoints": [
+   "16.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A photograph of half an apple (magnification x1.2) is given. (a)(i) Make a large drawing of the apple. (ii) Measure line XY and calculate the actual width of the apple using the magnification formula, to the nearest whole number. (b) A table gives apple juice volumes collected in 3 trials with pectinase concentrations of 0 to 10%. Identify the independent variable, explain why an anomalous trial 3 result was excluded from the average, and describe the test for reducing sugars with its positive result. (c) Plan an investigation to find the optimum temperature for amylase activity on starch in apple juice.",
+  "skills": [
+   "drawings",
+   "calculations",
+   "conclusions",
+   "tests",
+   "planning",
+   "graphs"
+  ],
+  "marks": 18,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-07T05:08:04+00:00"
  },
  "p6-82": {
   "status": "done",
