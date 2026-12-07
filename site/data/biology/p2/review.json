@@ -3,7 +3,8 @@
   "images_without_a_question": 1,
   "unreadable_reference_lines": 13,
   "duplicates_in_different_sections": 11,
-  "duplicates_with_different_answers": 2
+  "duplicates_with_different_answers": 0,
+  "references_dropped_as_configured": 2
  },
  "duplicates_merged": 20,
  "images_without_a_question": [
@@ -37,8 +38,9 @@
   "352: 6.1, 7.2",
   "1340: 19.4, 20.4, 21.2"
  ],
- "duplicates_with_different_answers": [
-  "0610_m17_qp_22 Q10=B, 0610_m17_qp_22 Q11=D",
-  "0610_s17_qp_22 Q37=B, 0610_s17_qp_21 Q37=B, 0610_s17_qp_21 Q38=C"
+ "duplicates_with_different_answers": [],
+ "references_dropped_as_configured": [
+  "0610_m17_qp_22 Q10",
+  "0610_s17_qp_21 Q38"
  ]
 }

@@ -4647,10 +4647,17 @@
   "updated": "2026-12-01T02:41:02+00:00"
  },
  "q352": {
-  "status": "failed",
-  "attempts": 4,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-07T05:08:04+00:00"
+  "status": "done",
+  "subpoints": [
+   "7.2.2"
+  ],
+  "section_ok": false,
+  "suggested_section": "7.2",
+  "difficulty": 1,
+  "text": "Which term is defined as the taking of substances into the body through the mouth?\n\nA absorption\nB assimilation\nC digestion\nD ingestion",
+  "type": "conceptual",
+  "model": "manual",
+  "updated": "2026-12-07T05:13:08+00:00"
  },
  "q353": {
   "status": "done",

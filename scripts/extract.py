@@ -45,6 +45,39 @@ ANSWER_RE = re.compile(r"(\d+)\s+(\d{4}_[a-z]\d{2}_qp_\d{2})\s+(\d+)\s+([ABCD])\
 # Running headers, e.g. "1.1. LENGTH AND TIME 7" and "6 CHAPTER 1. GENERAL PHYSICS"
 HEADER_SECTION_RE = re.compile(r"^(\d{1,2})\.(\d{1,2})\.?\s+([A-Za-z][^0-9]*?)\s*\d*$")
 HEADER_CHAPTER_RE = re.compile(r"CHAPTER\s+(\d{1,2})\.?\s+([A-Za-z][^0-9]*?)\s*\d*$", re.I)
+# A chapter's first page has no running header: just a title page starting "Chapter 16" on a line of its own.
+CHAPTER_OPENER_RE = re.compile(r"Chapter\s+(\d{1,2})\s*$", re.I)
+
+
+def chapter_opening(text, known_sections):
+    """The section code a "Chapter 16" title line starts, for banks whose sections are plain topic numbers.
+
+    The contents page of such a bank gives page numbers that can be out of date (they drifted by up to 20 pages
+    in Biology Paper 4), so the questions after a title page are filed by the title page itself.
+    """
+    m = CHAPTER_OPENER_RE.fullmatch(text.strip())
+    return m[1].lstrip("0") if m and known_sections and m[1].lstrip("0") in known_sections else None
+
+
+def drop_wrong_refs(refs, dropped):
+    """(references to keep, references dropped). At least one reference is always kept."""
+    wrong = [r for r in refs if (r["paper"], r["q"]) in dropped]
+    if not wrong or len(wrong) == len(refs):
+        return refs, []
+    return [r for r in refs if r not in wrong], wrong
+
+
+def parse_dropped_refs(bank):
+    """{(paper, question number)} from a bank's drop_refs: references to ignore, written "0610_m17_qp_22 Q10".
+
+    The compiled book sometimes prints one question's picture under another question's reference. Both appear in
+    the bank as one merged question, and the wrong reference's answer disagrees with the right one.
+    """
+    out = set()
+    for item in bank.get("drop_refs") or []:
+        paper, _, num = item.rpartition(" Q")
+        out.add((paper.strip(), int(num)))
+    return out
 
 # Reference lines, tolerant of OCR slips (l for 1, O for 0, missing underscores).
 D = r"[0-9lIi|oO]"
@@ -353,6 +386,11 @@ def scan_pdf(doc, cfg, bank, review, stats):
             text = line["text"]
             if line.get("x1", 100) < 35 or line.get("x0", 100) > 560:
                 continue   # the sideways watermark in the margin
+            opening = None if in_answers else chapter_opening(text, known_sections)
+            if opening:
+                items.append(("section", line["y0"], opening))
+                skip.append(pymupdf.Rect(line.get("x0", 0), line["y0"], line.get("x1", 600), line["y1"]))
+                continue
             if line["y1"] <= hz:
                 if printed is None:
                     printed = printed_page_number(text)
@@ -522,10 +560,13 @@ def build_mcq(doc, cfg, bank, paths, raw, answers, review):
             print(f"  rendered {i}/{len(raw)}")
 
     groups = find_duplicate_groups(records, cfg)
+    dropped = parse_dropped_refs(bank)
     questions = []
     for g in sorted(groups, key=lambda g: records[g[0]]["sn"]):
         keep = records[g[0]]
         refs = [records[i]["ref"] for i in g]
+        refs, wrong = drop_wrong_refs(refs, dropped)
+        review["references_dropped_as_configured"].extend(f'{r["paper"]} Q{r["q"]}' for r in wrong)
         for i in g[1:]:
             records[i]["_file"].unlink()
         answers_seen = {r["answer"] for r in refs if r["answer"]}
