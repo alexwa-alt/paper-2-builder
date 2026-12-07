@@ -256,6 +256,10 @@ subjects:
         image_dir: images/biology/p2
         footer_logo_pt: 700
         questions_per_request: 8
+        # The compiled book prints one question's picture under another question's reference (checked in the PDF):
+        # Q10 here is the same "ingestion" picture as Q11 (sn 424), and Q38 is the predator-prey graph of Q37.
+        # Their answer-key letters belong to the questions that are missing, so they must not set this answer.
+        drop_refs: ["0610_m17_qp_22 Q10", "0610_s17_qp_21 Q38"]
       p4:
         label: "Paper 4"
         long: "Theory (Extended)"
@@ -297,6 +301,9 @@ subjects:
           - {num: 18, title: "Organisms and their environment"}
           - {num: 19, title: "Human influences on ecosystems"}
           - {num: 20, title: "Biotechnology and genetic modification"}
+        # start_page: where each topic's title page ("Chapter N") really is in biology_p4.pdf. The book's own contents
+        # page is out of date (its numbers drift by up to 20 pages), which filed the first questions of 12 topics
+        # under the topic before. The extractor also files by the title pages themselves (extract.py).
         sections:
           - {code: "1", title: "Characteristics and classification of living organisms", start_page: 7}
           - {code: "2", title: "Organisation of the organism", start_page: 13}
@@ -305,19 +312,19 @@ subjects:
           - {code: "5", title: "Plant nutrition", start_page: 25}
           - {code: "6", title: "Human nutrition", start_page: 43}
           - {code: "7", title: "Transport in plants", start_page: 89}
-          - {code: "8", title: "Transport in animals", start_page: 139}
-          - {code: "9", title: "Diseases and immunity", start_page: 187}
-          - {code: "10", title: "Gas exchange in humans", start_page: 237}
-          - {code: "11", title: "Respiration", start_page: 263}
-          - {code: "12", title: "Excretion in humans", start_page: 295}
-          - {code: "13", title: "Coordination and response", start_page: 313}
-          - {code: "14", title: "Drugs", start_page: 397}
-          - {code: "15", title: "Reproduction", start_page: 417}
-          - {code: "16", title: "Inheritance", start_page: 473}
-          - {code: "17", title: "Variation and selection", start_page: 575}
-          - {code: "18", title: "Organisms and their environment", start_page: 617}
-          - {code: "19", title: "Human influences on ecosystems", start_page: 667}
-          - {code: "20", title: "Biotechnology and genetic modification", start_page: 837}
+          - {code: "8", title: "Transport in animals", start_page: 137}
+          - {code: "9", title: "Diseases and immunity", start_page: 183}
+          - {code: "10", title: "Gas exchange in humans", start_page: 233}
+          - {code: "11", title: "Respiration", start_page: 257}
+          - {code: "12", title: "Excretion in humans", start_page: 287}
+          - {code: "13", title: "Coordination and response", start_page: 305}
+          - {code: "14", title: "Drugs", start_page: 389}
+          - {code: "15", title: "Reproduction", start_page: 409}
+          - {code: "16", title: "Inheritance", start_page: 465}
+          - {code: "17", title: "Variation and selection", start_page: 567}
+          - {code: "18", title: "Organisms and their environment", start_page: 607}
+          - {code: "19", title: "Human influences on ecosystems", start_page: 653}
+          - {code: "20", title: "Biotechnology and genetic modification", start_page: 817}
       p6:
         label: "Paper 6"
         long: "Alternative to practical"
