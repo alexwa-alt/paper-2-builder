@@ -6297,10 +6297,24 @@
   "updated": "2026-12-07T05:47:02+00:00"
  },
  "p4-216": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no valid syllabus subpoint",
-  "updated": "2026-12-07T05:47:19+00:00"
+  "status": "done",
+  "subpoints": [
+   "19.2.4",
+   "19.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "This question focuses on phytoplankton species in lake ecosystems. In part (a), candidates state another kingdom containing chloroplasts. In part (b), they convert the actual length of an alga from millimetres to micrometres. In part (c), candidates use a dichotomous key based on morphological features to identify seven algal species (A–G). In part (d), candidates describe the role and importance of photosynthetic phytoplankton as producers in lake food webs, transferring chemical energy to herbivores and higher trophic levels.",
+  "types": [
+   "recall",
+   "calculation",
+   "data",
+   "explanation"
+  ],
+  "marks": 10,
+  "model": "gemini-3.6-flash",
+  "updated": "2026-12-07T11:49:34+00:00"
  },
  "p4-231": {
   "status": "done",
