@@ -447,9 +447,14 @@ def scan_pdf(doc, cfg, bank, review, stats):
             items.append(("image", rect.y0, rect))
 
         items.sort(key=lambda t: (t[1], t[0] == "image"))
+        has_heading = any(k == "section" for k, _, _ in items)
         for kind, _, val in items:
             if kind == "header_section":
-                current_section = val   # applies to questions starting on this page
+                # The running header names the section whose heading is on this page, even when that heading is
+                # lower down, so questions above it still belong to the section before. Use the header only when
+                # the page shows no heading of its own (or nothing is known yet).
+                if current_section is None or not has_heading:
+                    current_section = val
             elif kind == "heading":
                 current = None
             elif kind == "section" and not in_answers:
