@@ -273,8 +273,9 @@ def apply(args):
                 banks[bank_id]["syllabus"] = load_json(banks[bank_id]["paths"]["syllabus"])
             b = banks[bank_id]
             by_id = {q["id"]: q for q in b["questions"]}
-            # only questions still waiting: one may have been tagged (or removed) since the batch was sent
-            batch = [by_id[i] for i in qids if i in by_id and b["tags"].get(i, {}).get("status") in (None, "retry")]
+            # skip only questions that are tagged (or removed) since the batch was sent. One marked "failed" is
+            # kept: a --retry-failed batch is sent for exactly those, and the file on disk still says "failed".
+            batch = [by_id[i] for i in qids if i in by_id and b["tags"].get(i, {}).get("status") != "done"]
             counts["skipped"] += len(qids) - len(batch)
             if not batch:
                 continue
