@@ -323,38 +323,48 @@ Return JSON exactly in this form:
 {{"results": [{{"id": "p4-1", "subpoints": ["1.2.3"], "section_ok": true, "suggested_section": null, "types": ["recall", "explanation"], "difficulty": 2, "marks": 12, "text": "..."}}]}}"""
 
 
-def validate(item, kind, valid_codes, valid_sections, skills_allowed, focus="practical"):
-    """Return a clean tag record, or None if the answer is unusable."""
+def validate(item, kind, valid_codes, valid_sections, skills_allowed, focus="practical", why=None):
+    """Return a clean tag record, or None if the answer is unusable.
+
+    If `why` is a list, the reason for a rejection is appended to it (so the log can say which check failed).
+    """
+    def no(reason):
+        if why is not None:
+            why.append(reason)
+        return None
+
     subpoints = [str(c).strip() for c in item.get("subpoints") or []]
     subpoints = [c for c in subpoints if c in valid_codes][:3]
     section_ok = item.get("section_ok")
     if not isinstance(section_ok, bool):
-        return None
+        return no("section_ok missing or not true/false")
     suggested = item.get("suggested_section")
     suggested = suggested if suggested in valid_sections else None
     if not section_ok and suggested is None:
         section_ok = True  # a "misfiled" claim without a valid target is ignored
     if not subpoints and section_ok:
-        return None
+        return no("no valid syllabus subpoint")
     try:
         difficulty = int(item.get("difficulty"))
     except (TypeError, ValueError):
-        return None
+        return no("difficulty missing")
     text = str(item.get("text") or "").strip()
-    if difficulty not in (1, 2, 3) or len(text) < 10:
-        return None
+    if difficulty not in (1, 2, 3):
+        return no("difficulty not 1, 2 or 3")
+    if len(text) < 10:
+        return no("question text missing or too short")
     out = {"status": "done", "subpoints": subpoints, "section_ok": section_ok,
            "suggested_section": None if section_ok else suggested,
            "difficulty": difficulty, "text": text}
     if kind == "mcq":
         if item.get("type") not in MCQ_TYPES:
-            return None
+            return no("question type not one of the allowed types")
         out["type"] = item["type"]
     else:
         field = "types" if focus == "theory" else "skills"
         values = [s for s in item.get(field) or [] if s in skills_allowed]
         if not values:
-            return None
+            return no(f"no valid {field}")
         out[field] = list(dict.fromkeys(values))
         try:
             marks = int(item.get("marks"))
@@ -453,10 +463,13 @@ def apply_results(result, batch, check, tags, model, max_attempts):
     returned = {str(r.get("id")): r for r in result if isinstance(r, dict)}
     ok = 0
     for q in batch:
-        clean = validate(returned.get(q["id"], {}), check["kind"], check["valid_codes"],
-                         check["valid_sections"], check["skills_allowed"], check["focus"])
+        why = []
+        item = returned.get(q["id"])
+        clean = validate(item or {}, check["kind"], check["valid_codes"],
+                         check["valid_sections"], check["skills_allowed"], check["focus"], why)
         if clean is None:
-            record_failure(tags, q["id"], "missing or invalid tags in response", max_attempts)
+            reason = "no answer for this question in the response" if item is None else why[0]
+            record_failure(tags, q["id"], f"missing or invalid tags in response: {reason}", max_attempts)
             continue
         clean.update({"model": model, "updated": now()})
         tags[q["id"]] = clean
@@ -544,6 +557,14 @@ def reopen_dropped(tags):
     return tags
 
 
+def reopen_failed(tags):
+    """Forget the questions that gave up after their last attempts, so they are tried again. Returns how many."""
+    gone = [qid for qid, t in tags.items() if t.get("status") == "failed"]
+    for qid in gone:
+        del tags[qid]
+    return len(gone)
+
+
 def pending_in(bank):
     return [q for q in bank["questions"]
             if q.get("section") and bank["tags"].get(q["id"], {}).get("status") in (None, "retry")]
@@ -555,6 +576,8 @@ def main():
     ap.add_argument("--max-requests", type=int, help="override max_requests_per_run")
     ap.add_argument("--bank", help="only tag this bank, e.g. biology-p6")
     ap.add_argument("--repeats-only", action="store_true")
+    ap.add_argument("--retry-failed", action="store_true",
+                    help="also try again the questions that gave up after their last attempts")
     ap.add_argument("--no-generate", action="store_true",
                     help="when everything is tagged, stop instead of writing new draft questions")
     ap.add_argument("--push", action="store_true",
@@ -577,6 +600,13 @@ def main():
                 save_json(b["paths"]["tags"], b["tags"])
                 print(f"{b['id']}: marked {n} repeats.")
         return
+
+    if args.retry_failed:
+        for b in banks:
+            n = reopen_failed(b["tags"])
+            if n:
+                save_json(b["paths"]["tags"], b["tags"])
+                print(f"{b['id']}: trying {n} previously failed question(s) again.")
 
     if not any(pending_in(b) for b in banks):
         print("Every question is tagged.")

@@ -37,7 +37,7 @@ from PIL import Image
 
 from common import get_bank, iter_banks, load_config, load_json, parse_json_text, save_json
 from tag import (_physics_done, apply_results, batch_prompt, load_bank, mark_repeats,
-                 pending_in, record_failure)
+                 pending_in, record_failure, reopen_failed)
 
 KEY_VAR = "CLAUDE_API_KEY"
 MAX_BATCH_BYTES = 200_000_000     # Anthropic's limit is 256 MB per batch; leave room for the JSON around it
@@ -75,12 +75,16 @@ def gh_output(**values):
 
 
 # ---------------------------------------------------------------- which questions
-def ready_banks(cfg, only=None):
+def ready_banks(cfg, only=None, retry_failed=False):
     """Banks with untagged questions whose subject's syllabus has already been read."""
     ids = [get_bank(cfg, only)["id"]] if only else [i for i, _ in iter_banks(cfg)]
     out = []
     for bank_id in ids:
         b = load_bank(cfg, bank_id)
+        if b and retry_failed:
+            n = reopen_failed(b["tags"])      # in memory only: the answers saved later replace these records
+            if n:
+                print(f"{bank_id}: including {n} question(s) that failed before.")
         if not b or not pending_in(b):
             continue
         syllabus = load_json(b["paths"]["syllabus"])
@@ -193,7 +197,7 @@ def split_by_size(requests):
 def submit(args):
     cfg = load_config()
     cs = settings(cfg)
-    banks = ready_banks(cfg, args.bank)
+    banks = ready_banks(cfg, args.bank, args.retry_failed)
     if not banks:
         print("Nothing to tag: every question whose syllabus has been read is already tagged.")
         gh_output(batch="")
@@ -327,6 +331,8 @@ def main():
     s.add_argument("--bank")
     s.add_argument("--max-usd", type=float)
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--retry-failed", action="store_true",
+                   help="also send the questions that gave up after their last attempts")
     s.add_argument("--limit", type=int, help="only send this many requests from each bank (a pilot)")
     s.add_argument("--effort", choices=["low", "medium", "high"], help="override config.yaml")
     s.add_argument("--force", action="store_true", help="send even if another batch is still running")
