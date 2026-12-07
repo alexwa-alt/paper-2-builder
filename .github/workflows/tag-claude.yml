@@ -29,6 +29,10 @@ on:
       bank:
         description: "Only this bank, e.g. biology-p4 (blank = every bank with untagged questions)"
         required: false
+      retry_failed:
+        description: "Also send the questions that gave up after their last attempts (they are not retried otherwise)"
+        type: boolean
+        default: false
       batch:
         description: "Leave blank (an existing batch id to collect; used when the job restarts itself)"
         required: false
@@ -60,9 +64,12 @@ jobs:
           BANK: ${{ inputs.bank }}
           EFFORT: ${{ inputs.effort }}
           PILOT: ${{ inputs.pilot }}
+          RETRY: ${{ inputs.retry_failed }}
         run: |
+          extra=""
+          if [ "$RETRY" = "true" ]; then extra="--retry-failed"; fi
           python scripts/tag_claude.py submit --max-usd "${{ inputs.max_usd }}" ${BANK:+--bank "$BANK"} \
-            ${EFFORT:+--effort "$EFFORT"} ${PILOT:+--limit "$PILOT"}
+            ${EFFORT:+--effort "$EFFORT"} ${PILOT:+--limit "$PILOT"} $extra
       - name: Wait for Claude to finish
         id: wait
         if: (steps.send.outputs.batch || inputs.batch) != ''

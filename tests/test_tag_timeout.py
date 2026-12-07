@@ -56,3 +56,28 @@ def test_generator_schema_has_no_empty_enum_choice():
     for m in models:
         for path, values in _enums(m.model_json_schema()):
             assert "" not in values, f"{m.__name__}{path} allows an empty string"
+
+
+def _item(**kw):
+    base = {"section_ok": True, "subpoints": ["1.1"], "difficulty": 2, "text": "A question about cells.",
+            "type": "conceptual"}
+    base.update(kw)
+    return base
+
+
+def test_validate_says_why_it_rejected_an_answer():
+    for bad, expect in [({"section_ok": "yes"}, "section_ok"), ({"subpoints": ["9.9"]}, "subpoint"),
+                        ({"difficulty": 7}, "difficulty"), ({"difficulty": None}, "difficulty"),
+                        ({"text": "hi"}, "text"), ({"type": "nonsense"}, "type")]:
+        why = []
+        assert tag.validate(_item(**bad), "mcq", {"1.1"}, {"1"}, [], "practical", why) is None
+        assert expect in why[0], (bad, why)
+
+
+def test_failed_questions_are_only_retried_when_asked():
+    tags = {"q1": {"status": "failed", "attempts": 3}, "q2": {"status": "done"}, "q3": {"status": "retry"}}
+    bank = {"questions": [{"id": i, "section": "1"} for i in ("q1", "q2", "q3", "q4")], "tags": tags}
+    assert [q["id"] for q in tag.pending_in(bank)] == ["q3", "q4"]      # the failed one stays out
+    assert tag.reopen_failed(tags) == 1
+    assert [q["id"] for q in tag.pending_in(bank)] == ["q1", "q3", "q4"]
+    assert tags["q2"]["status"] == "done"
