@@ -1,0 +1,36 @@
+{
+ "bank": "biology-p2",
+ "questions": [
+  {
+   "id": "gen-0032",
+   "image": "images/biology/p2/gen/gen-0032.png",
+   "w_mm": 137.9,
+   "h_mm": 35.6,
+   "chapter": 1,
+   "section": "1.3",
+   "levels": [
+    "extended"
+   ],
+   "answer": "B",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T05:01:36+00:00",
+   "approved": "2026-12-08T07:57:30+00:00",
+   "explanation": "Fungi have cell walls, no chloroplasts and feed by absorbing nutrients from dead material. Animals have no cell walls. Plants photosynthesise. Protoctists are mostly single-celled and do not typically show this body structure.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.3.4",
+     "1.3.6"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "An organism is multicellular, has cells with cell walls and cannot photosynthesise. It feeds by absorbing nutrients from dead material. To which kingdom does it belong?\nA animal\nB fungus\nC plant\nD protoctist"
+   }
+  }
+ ],
+ "updated": "2026-12-08T07:57:30+00:00"
+}
