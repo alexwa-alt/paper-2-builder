@@ -293,7 +293,94 @@
     "type": "conceptual",
     "text": "A single-celled organism has a nucleus and chloroplasts and lives in pond water. Which kingdom does it belong to?\nA prokaryote\nB protoctist\nC fungus\nD animal"
    }
+  },
+  {
+   "id": "gen-0097",
+   "image": "images/biology/p2/gen/gen-0097.png",
+   "w_mm": 131.6,
+   "h_mm": 35.6,
+   "chapter": 9,
+   "section": "9.2",
+   "levels": [
+    "core"
+   ],
+   "answer": "A",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T05:06:21+00:00",
+   "approved": "2026-12-08T08:14:33+00:00",
+   "explanation": "A stethoscope lets a doctor hear valves closing. Pulse rate counts beats felt in an artery. An ECG records electrical activity, not sound. Blood pressure measures force on artery walls, not valve sounds.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "9.2.3"
+    ],
+    "section_ok": true,
+    "difficulty": 1,
+    "type": "conceptual",
+    "text": "Which method of monitoring the activity of the heart involves detecting the sounds made when the valves close?\nA listening with a stethoscope\nB measuring the pulse rate\nC recording an ECG\nD measuring blood pressure"
+   }
+  },
+  {
+   "id": "gen-0098",
+   "image": "images/biology/p2/gen/gen-0098.png",
+   "w_mm": 114.0,
+   "h_mm": 31.1,
+   "chapter": 9,
+   "section": "9.2",
+   "levels": [
+    "extended"
+   ],
+   "answer": "B",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T05:06:21+00:00",
+   "approved": "2026-12-08T08:14:33+00:00",
+   "explanation": "The left ventricle needs thick muscle to generate high pressure to reach the whole body. Pumping to the lungs is the right ventricle's job and needs less pressure. Both ventricles hold similar volumes. The right atrium receives blood from the vena cava.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "9.2.8"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "Why is the wall of the left ventricle thicker than the wall of the right ventricle?\nA It pumps blood a short distance to the lungs.\nB It pumps blood at high pressure around the whole body.\nC It holds a larger volume of blood than the right ventricle.\nD It receives blood directly from the vena cava."
+   }
+  },
+  {
+   "id": "gen-0099",
+   "image": "images/biology/p2/gen/gen-0099.png",
+   "w_mm": 109.7,
+   "h_mm": 35.6,
+   "chapter": 9,
+   "section": "9.2",
+   "levels": [
+    "extended"
+   ],
+   "answer": "B",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T05:06:21+00:00",
+   "approved": "2026-12-08T08:14:33+00:00",
+   "explanation": "Atria only move blood to the neighbouring ventricles, so little force is needed. Ventricles, not atria, pump blood to lungs and body. Valves do not reduce the pressure needed. Atria receive blood at low pressure from veins.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "9.2.8"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "Why are the muscle walls of the atria thinner than those of the ventricles?\nA Atria pump blood to the lungs and body.\nB Atria only push blood into the ventricles, a short distance.\nC Atria contain valves that reduce the pressure needed.\nD Atria receive blood at higher pressure than ventricles."
+   }
   }
  ],
- "updated": "2026-12-08T08:08:35+00:00"
+ "updated": "2026-12-08T08:14:33+00:00"
 }
