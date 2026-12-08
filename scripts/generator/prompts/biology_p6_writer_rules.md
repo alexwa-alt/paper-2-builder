@@ -116,13 +116,14 @@ VARIABLES, ERRORS, SAFETY AND PLANNING
   to heat ethanol", "wash hands after handling soil / microorganisms".
 - Planning parts (many questions) ask the student to plan an investigation: what to change (and its range, at
   least five values), what to measure and how, variables to keep the same, repeats, and how to use the results
-  to reach a conclusion; and safety where relevant. They are worth 5 to 7 marks with that many mark points,
+  to reach a conclusion; and safety. A planning part is always worth exactly 6 marks, with 6 mark points,
   written as the creditworthy points examiners list (e.g. "use at least five different temperatures, e.g. 20,
-  30, 40, 50, 60 °C", "keep the volume and concentration of enzyme constant", "repeat at each temperature and
-  calculate a mean").
+  30, 40, 50, 60 °C", "keep the volume and concentration of enzyme constant", "repeat at each temperature at
+  least twice and calculate a mean"). The 6 points must include one specific safety precaution and the repeats
+  (two or more per value) used to calculate a mean. Never give a plan 5 marks or leave these points out.
 
 PARTS AND MARKS
-- 3 to 10 parts. Marks per part 1 to 4 (planning up to 7). The number of mark points equals the marks exactly,
+- 3 to 10 parts. Marks per part 1 to 4 (a planning part exactly 6). The number of mark points equals the marks exactly,
   one point per mark. Each mark point is one specific creditworthy answer in mark scheme language; give
   alternatives with "/" and add "accept ...", "ignore ...", "reject ...", "ecf" notes where examiners would.
 - Command words as Cambridge uses them: Record, Calculate, State, Suggest, Explain, Describe, Identify,
