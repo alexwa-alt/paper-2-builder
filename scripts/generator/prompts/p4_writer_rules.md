@@ -71,7 +71,11 @@ PARTS AND MARKS
 SYLLABUS AND TYPES
 - Cite in "subpoints" the codes (from the list given) the question genuinely assesses, and in "skills" the
   question types (from the list given) its parts use.
-- Stay inside the syllabus: no physics beyond the objectives listed.
+- Stay inside the syllabus: no physics beyond the objectives listed. Every part (a), (b), (c)... must assess a
+  cited objective: never add a part (e.g. a final part (e)) that no objective covers.
+- Astronomy is a common trap. CAIE IGCSE does not assess standard candles or supernova brightness as a distance
+  method, or calculations from changes in spectral wavelengths of galaxies (e.g. tables of hydrogen wavelengths).
+  Keep to what the objectives state; don't build a question around these.
 - Difficulty 1 = mostly recall and one-step calculations; 2 = typical paper; 3 = unfamiliar context, multi-step
   calculation or demanding explanation.
 

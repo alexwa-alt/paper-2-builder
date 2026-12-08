@@ -14,7 +14,16 @@ QUESTION STYLE
   Never use "all of the above", "none of the above" or "both A and B".
 - Code moves the options so answers are spread across A-D and puts numerical options in order, so never name an
   option by its letter: in the explanation quote its words.
-- Use the syllabus wording and IGCSE command style ("Which...", "What is...", "Which row is correct?").
+- Use the syllabus wording and IGCSE command style ("Which...", "What is...", "Which row is correct?"). Use the
+  exact syllabus term (e.g. "orbital period", not "orbital duration").
+- Never let the stem or the options give the answer away. Don't show a structure or notation that makes the
+  answer obvious (e.g. drawing the double bond when asking which compound is saturated), and don't use a word in
+  the stem that makes some options obviously wrong (e.g. saying "plant" when two options are animal features).
+  Check that a student who hasn't learned the idea would find every option equally tempting.
+- Avoid ambiguous words that two options could both fit (e.g. "tear" vs "cut"): name the action precisely or ask
+  a different question.
+- When the options are long or multi-part comparisons (explanations of day and night, tides, etc.), set them out
+  as "Which row is correct?" in the table, not as convoluted sentences.
 - Mix recall, understanding and application; include calculations where the objectives involve equations.
 - Short and plain: most stems under 40 words. Use the contexts real papers use (lab experiments, everyday
   devices, organisms, reactions); no trick questions.
@@ -42,7 +51,8 @@ LEVEL AND DIFFICULTY
 
 SYLLABUS
 - Cite in "subpoints" the codes (from the list given) that each question genuinely assesses.
-- Stay inside the syllabus: no content beyond the objectives listed.
+- Stay inside the syllabus: no content beyond the objectives listed. Don't rely on an idea the objectives don't
+  state, even if it is true (e.g. how gravitational field strength changes with distance from a body).
 
 EXPLANATION
 - For students reading after they answer, under 60 words: why the correct option is right and why each other
