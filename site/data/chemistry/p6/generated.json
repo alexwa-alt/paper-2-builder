@@ -1,5 +1,56 @@
 {
  "bank": "chemistry-p6",
- "questions": [],
- "updated": "2026-12-08T02:50:53+00:00"
+ "questions": [
+  {
+   "id": "gen-0053",
+   "pages": [
+    {
+     "image": "images/chemistry/p6/gen/gen-0053_1.png",
+     "w_mm": 160.0,
+     "h_mm": 133.7
+    },
+    {
+     "image": "images/chemistry/p6/gen/gen-0053_2.png",
+     "w_mm": 160.0,
+     "h_mm": 237.4
+    }
+   ],
+   "ms": [
+    {
+     "image": "images/chemistry/p6/gen/gen-0053_ms1.png",
+     "w_mm": 163.1,
+     "h_mm": 90.8
+    }
+   ],
+   "ms_status": "ok",
+   "chapter": 4,
+   "section": "4.1",
+   "levels": [],
+   "answer": null,
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T11:45:45+00:00",
+   "approved": "2026-12-08T02:53:20+00:00",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "4.1.3"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "marks": 10,
+    "skills": [
+     "readings",
+     "tables",
+     "graphs",
+     "tests",
+     "conclusions"
+    ],
+    "text": "Electrolysis of dilute sulfuric acid with platinum electrodes: reason for inert electrodes, plotting gas volume against time, reading the graph, gas tests at each electrode, and effect of increasing current. A student electrolysed dilute sulfuric acid using inert platinum electrodes. The acid was placed in an electrolysis cell. Each electrode was covered by an inverted measuring tube filled with the acid so that the gas formed at each electrode could be collected. The student switched on the current and measured the volume of gas collected at the cathode and at the anode every 2 minutes. The results are shown in Table 1. The gas at the cathode was tested with a lighted splint and the gas at the anode was tested with a glowing splint."
+   }
+  }
+ ],
+ "updated": "2026-12-08T02:53:20+00:00"
 }
