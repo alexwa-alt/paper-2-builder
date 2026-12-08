@@ -586,7 +586,416 @@
     "type": "conceptual",
     "text": "Which compound is a structural isomer of CH₃CH₂CH₂CH₂OH?\nA CH₃CH₂CH₂COOH\nB CH₃CH₂CH₂CH₃\nC CH₃CH(OH)CH₂CH₃\nD CH₃CH₂CH₂OH"
    }
+  },
+  {
+   "id": "gen-0273",
+   "image": "images/chemistry/p2/gen/gen-0273.png",
+   "w_mm": 104.0,
+   "h_mm": 31.1,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "A",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:34:06+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "Liquid particles touch but are not in a pattern, and they slide past each other. The row with fixed positions describes a solid. The two rows with far apart particles describe a gas.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.2"
+    ],
+    "section_ok": true,
+    "difficulty": 1,
+    "type": "conceptual",
+    "text": "Which row correctly describes the particles in a liquid?\nA close together, irregular arrangement, move around each other\nB close together, regular arrangement, vibrate about fixed positions\nC far apart, irregular arrangement, move randomly at high speed\nD far apart, regular arrangement, vibrate about fixed positions"
+   }
+  },
+  {
+   "id": "gen-0274",
+   "image": "images/chemistry/p2/gen/gen-0274.png",
+   "w_mm": 85.5,
+   "h_mm": 31.1,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "A",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:34:06+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "A gas fills its container and is easily compressed because its particles are far apart. The first row describes a solid. The third row describes a liquid. The second row is not true of any state.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.1"
+    ],
+    "section_ok": true,
+    "difficulty": 1,
+    "type": "conceptual",
+    "text": "Which row describes the properties of a gas?\nA no fixed shape; no fixed volume; can be compressed\nB fixed shape; no fixed volume; can be compressed\nC no fixed shape; fixed volume; cannot be compressed\nD fixed shape; fixed volume; cannot be compressed"
+   }
+  },
+  {
+   "id": "gen-0275",
+   "image": "images/chemistry/p2/gen/gen-0275.png",
+   "w_mm": 138.4,
+   "h_mm": 35.6,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "B",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:34:06+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "Gas turning to liquid on cooling is condensing. Boiling and evaporating are liquid to gas changes. Freezing is liquid to solid, which would make ice rather than droplets.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.3"
+    ],
+    "section_ok": true,
+    "difficulty": 1,
+    "type": "conceptual",
+    "text": "Which change of state occurs when water vapour in the air touches a cold window and forms droplets?\nA boiling\nB condensing\nC evaporating\nD freezing"
+   }
+  },
+  {
+   "id": "gen-0276",
+   "image": "images/chemistry/p2/gen/gen-0276.png",
+   "w_mm": 135.4,
+   "h_mm": 35.6,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "extended"
+   ],
+   "answer": "D",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:34:06+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "During melting, energy breaks the attractions holding particles in position, so the average kinetic energy stays the same. Heat is still being supplied, not lost. Particles never stop moving. Faster vibration would raise the temperature.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.5"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "A pure solid is heated steadily until it melts. During melting the temperature stays constant. Why?\nA The energy supplied makes the particles vibrate faster\nB The energy supplied is lost to the surroundings\nC The particles stop moving while the solid melts\nD The energy supplied is used to overcome forces between particles"
+   }
+  },
+  {
+   "id": "gen-0277",
+   "image": "images/chemistry/p2/gen/gen-0277.png",
+   "w_mm": 132.6,
+   "h_mm": 35.6,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "extended"
+   ],
+   "answer": "D",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:34:06+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "Hotter particles move faster and hit the plunger harder, so it is pushed out until the pressures balance. Slowing particles would mean a decrease. Particles do not expand. A constant number of particles does not fix the volume.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.4",
+     "1.1.6"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "A fixed mass of gas in a sealed syringe is heated while the plunger is free to move. What happens to the volume of the gas?\nA It decreases because the particles slow down\nB It increases because the particles expand\nC It stays the same because the number of particles is constant\nD It increases because the particles hit the plunger harder"
+   }
+  },
+  {
+   "id": "gen-0278",
+   "image": "images/chemistry/p2/gen/gen-0278.png",
+   "w_mm": 131.4,
+   "h_mm": 35.6,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "extended"
+   ],
+   "answer": "B",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:34:06+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "Compression brings particles closer, so collisions with the walls are more frequent. Particle size does not change. Their speed is constant at constant temperature. Gas particles do not clump together because of lost energy.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.6"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "The pressure on a fixed mass of gas at constant temperature is increased. Why does its volume decrease?\nA The particles become smaller so they take up less space\nB The particles are closer so they hit the walls more often\nC The particles move more slowly so they hit the walls less often\nD The particles lose energy so they attract each other strongly"
+   }
+  },
+  {
+   "id": "gen-0280",
+   "image": "images/chemistry/p2/gen/gen-0280.png",
+   "w_mm": 124.3,
+   "h_mm": 31.1,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "C",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:34:06+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "Evaporation takes place only at the surface and can happen below the boiling point. Boiling happens throughout the liquid, not only at the surface. Evaporation does not need the boiling point. Boiling occurs only at one fixed temperature, not any temperature.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.3"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "Which statement correctly describes a difference between evaporation and boiling?\nA Evaporation occurs only at the boiling point\nB Boiling occurs only at the surface of a liquid\nC Evaporation occurs only at the surface of a liquid\nD Boiling occurs at any temperature of a liquid"
+   }
+  },
+  {
+   "id": "gen-0279",
+   "image": "images/chemistry/p2/gen/gen-0279.png",
+   "w_mm": 136.8,
+   "h_mm": 35.6,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "extended"
+   ],
+   "answer": "C",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:34:06+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "While freezing, particles form attractions and settle into fixed positions, releasing energy that keeps the temperature constant. Losing all kinetic energy is impossible at 80 °C. Moving more slowly would lower the temperature. Moving further apart happens on heating, not freezing.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.5",
+     "1.1.3"
+    ],
+    "section_ok": true,
+    "difficulty": 3,
+    "type": "conceptual",
+    "text": "A pure liquid is cooled steadily and solidifies at 80 °C. The temperature stays constant at 80 °C while it solidifies. What is happening to the particles during this time?\nA They lose all of their kinetic energy\nB They move more slowly as the liquid cools\nC They form attractions and release energy\nD They move further apart and spread out"
+   }
+  },
+  {
+   "id": "gen-0424",
+   "image": "images/chemistry/p2/gen/gen-0424.png",
+   "w_mm": 94.5,
+   "h_mm": 31.1,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "B",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:42:57+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "Solid particles are tightly packed in a regular pattern and only vibrate about fixed positions. Sliding randomly describes a liquid, being far apart describes a gas, and a regular pattern in which particles move from place to place is not true of solids.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.2"
+    ],
+    "section_ok": true,
+    "difficulty": 1,
+    "type": "conceptual",
+    "text": "Which statement about the particles in a solid is correct?\nA They move randomly and slide past each other\nB They vibrate about fixed positions in a regular pattern\nC They are far apart and move quickly in all directions\nD They are in a regular pattern and move from place to place"
+   }
+  },
+  {
+   "id": "gen-0425",
+   "image": "images/chemistry/p2/gen/gen-0425.png",
+   "w_mm": 82.9,
+   "h_mm": 31.1,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "C",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:42:57+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "A liquid takes the shape of its container but has a fixed volume because it is hardly compressible. Fixed shape and volume describes a solid, no fixed shape or volume describes a gas, and fixed shape with variable volume is not a state.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.1"
+    ],
+    "section_ok": true,
+    "difficulty": 1,
+    "type": "conceptual",
+    "text": "Which row describes the shape and volume of a liquid?\nA fixed shape; fixed volume\nB no fixed shape; no fixed volume\nC no fixed shape; fixed volume\nD fixed shape; no fixed volume"
+   }
+  },
+  {
+   "id": "gen-0426",
+   "image": "images/chemistry/p2/gen/gen-0426.png",
+   "w_mm": 136.9,
+   "h_mm": 35.6,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "C",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:42:57+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "Liquid ethanol turns to gas below its boiling point by evaporation at the surface. Condensing is gas to liquid, melting is solid to liquid, and subliming is solid to gas, which does not apply to a liquid.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.3"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "A sample of ethanol at 20 °C is left in an open dish and slowly disappears. Which change of state has taken place?\nA Condensing\nB Melting\nC Evaporating\nD Subliming"
+   }
+  },
+  {
+   "id": "gen-0427",
+   "image": "images/chemistry/p2/gen/gen-0427.png",
+   "w_mm": 135.9,
+   "h_mm": 35.6,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "extended"
+   ],
+   "answer": "D",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:42:57+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "At the boiling point, energy overcomes attractions between particles, so they separate into a gas while temperature stays constant. Kinetic energy would raise temperature, bonds within particles stay intact, and stronger vibration in fixed positions describes heating a solid.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.5"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "A heating curve for a pure substance has a flat section at its boiling point. What happens to the energy supplied during this flat section?\nA It makes the particles vibrate more strongly in fixed positions\nB It increases the average kinetic energy of the particles\nC It breaks the bonds inside each particle into atoms\nD It overcomes the forces between particles so they separate"
+   }
+  },
+  {
+   "id": "gen-0428",
+   "image": "images/chemistry/p2/gen/gen-0428.png",
+   "w_mm": 119.4,
+   "h_mm": 35.6,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "extended"
+   ],
+   "answer": "B",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:42:57+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "Volume is proportional to kelvin temperature at constant pressure, so doubling the kelvin temperature doubles the volume. Doubling °C does not double the kelvin value, halving kelvin halves the volume, and a 100 °C rise gives no simple doubling.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.4",
+     "1.1.6"
+    ],
+    "section_ok": true,
+    "difficulty": 3,
+    "type": "conceptual",
+    "text": "The volume of a fixed mass of gas at constant pressure is measured at different temperatures. Which change would double its volume?\nA Doubling the temperature in °C\nB Doubling the temperature in kelvin\nC Halving the temperature in kelvin\nD Raising the temperature by 100 °C"
+   }
+  },
+  {
+   "id": "gen-0429",
+   "image": "images/chemistry/p2/gen/gen-0429.png",
+   "w_mm": 130.7,
+   "h_mm": 35.6,
+   "chapter": 1,
+   "section": "1.1",
+   "levels": [
+    "extended"
+   ],
+   "answer": "D",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T05:42:57+00:00",
+   "approved": "2026-12-08T08:03:58+00:00",
+   "explanation": "Between the two flat sections, added energy speeds up particles, so average kinetic energy and temperature both rise. Constant kinetic energy with rising temperature is contradictory, and constant temperature only happens during a change of state.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.1.5"
+    ],
+    "section_ok": true,
+    "difficulty": 3,
+    "type": "conceptual",
+    "text": "A pure solid is heated until it melts, and then the liquid is heated until it boils. Which row describes the particles as the liquid is heated between melting and boiling points?\nA average kinetic energy stays constant; temperature stays constant\nB average kinetic energy stays constant; temperature rises\nC average kinetic energy increases; temperature stays constant\nD average kinetic energy increases; temperature rises"
+   }
   }
  ],
- "updated": "2026-12-08T08:00:40+00:00"
+ "updated": "2026-12-08T08:03:58+00:00"
 }
