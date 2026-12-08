@@ -58,7 +58,36 @@
     "type": "conceptual",
     "text": "In which regions of the electromagnetic spectrum does the Sun radiate most of its energy?\nA gamma rays, X-rays and ultraviolet\nB radio waves, microwaves and infrared\nC microwaves, infrared and visible light\nD infrared, visible light and ultraviolet"
    }
+  },
+  {
+   "id": "gen-0143",
+   "image": "images/gen/gen-0143.png",
+   "w_mm": 135.3,
+   "h_mm": 35.6,
+   "chapter": 2,
+   "section": "2.3",
+   "levels": [
+    "core"
+   ],
+   "answer": "B",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T03:27:22+00:00",
+   "approved": "2026-12-08T07:55:32+00:00",
+   "explanation": "Hot objects emit infrared radiation, which the hand absorbs. Air is a poor conductor, so conduction through air is small. Convection does not occur in solid metal. Evaporation does not apply to a solid metal block.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "2.3.3.1"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "A student places a hand beside a hot metal block, not touching it, and feels warmth. Which process transfers most of the energy to the hand?\nA Conduction through the air particles\nB Infrared radiation emitted by the block\nC Convection currents in the metal block\nD Evaporation of particles from the block"
+   }
   }
  ],
- "updated": "2026-12-05T09:44:22+00:00"
+ "updated": "2026-12-08T07:55:32+00:00"
 }
