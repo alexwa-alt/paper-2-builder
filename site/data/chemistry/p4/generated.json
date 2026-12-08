@@ -1,0 +1,52 @@
+{
+ "bank": "chemistry-p4",
+ "questions": [
+  {
+   "id": "gen-0087",
+   "pages": [
+    {
+     "image": "images/chemistry/p4/gen/gen-0087_1.png",
+     "w_mm": 160.0,
+     "h_mm": 214.1
+    }
+   ],
+   "ms": [
+    {
+     "image": "images/chemistry/p4/gen/gen-0087_ms1.png",
+     "w_mm": 163.1,
+     "h_mm": 95.1
+    }
+   ],
+   "ms_status": "ok",
+   "chapter": 1,
+   "section": "1.2",
+   "levels": [],
+   "answer": null,
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-05T12:53:23+00:00",
+   "approved": "2026-12-08T02:25:10+00:00",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "1.2.1",
+     "1.2.2"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "marks": 10,
+    "types": [
+     "recall",
+     "calculation",
+     "data",
+     "explanation",
+     "application"
+    ],
+    "text": "Ammonia and HCl diffusing in a tube: equation with state symbols, Mr calculations, using Mr to explain the ring position, distance from Table 1, and why the ring position is unchanged at a higher temperature. Two cotton wool pads are placed at opposite ends of a sealed horizontal glass tube 90 cm long. One is soaked in concentrated ammonia solution and the other in concentrated hydrochloric acid. Ammonia gas, NH₃, and hydrogen chloride gas, HCl, diffuse along the tube and a white ring of ammonium chloride forms where they meet. Table 1 shows the distance of the ring from the ammonia end when the experiment is done at two temperatures. The ring forms when the gases meet, so each experiment is left until the ring appears."
+   }
+  }
+ ],
+ "updated": "2026-12-08T02:25:10+00:00"
+}
