@@ -77,7 +77,7 @@ p { margin: 0 0 7pt 0; }
 p.cap { text-align: center; font-weight: bold; margin: 3pt 0 9pt 0; }
 table.data { border-collapse: collapse; margin: 4pt auto 2pt auto; }
 table.data td, table.data th { border: 0.7pt solid black; padding: 3pt 8pt; text-align: center; min-width: 40pt; }
-table.data th { font-weight: bold; white-space: nowrap; }
+table.data th { font-weight: bold; }
 table.part { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt 0; }
 table.part td { vertical-align: top; padding: 0; }
 td.lab { font-weight: bold; width: 42pt; }
@@ -110,9 +110,9 @@ def table_html(rows):
     e = html.escape
     head = "".join(f"<th>{e(c)}</th>" for c in rows[0])
     body = "".join("<tr>" + "".join(f"<td>{e(c) or '&nbsp;'}</td>" for c in r) + "</tr>" for r in rows[1:])
-    side = max(2, 50 - 8 * len(rows[0]))      # centred with spacer cells (the HTML engine ignores auto margins)
-    return (f'<table style="width:100%"><tr><td style="width:{side}%"></td><td>'
-            f'<table class="data"><tr>{head}</tr>{body}</table></td><td style="width:{side}%"></td></tr></table>'
+    # One table across the text width. (Nesting it in a centring table made the HTML engine shrink it to its
+    # narrowest possible columns, so long column headings ran out of their cells and overprinted each other.)
+    return (f'<table class="data" width="100%"><tr>{head}</tr>{body}</table>'
             '<p class="cap">Table 1</p>')
 
 
