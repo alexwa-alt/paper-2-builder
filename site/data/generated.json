@@ -87,7 +87,269 @@
     "type": "conceptual",
     "text": "A student places a hand beside a hot metal block, not touching it, and feels warmth. Which process transfers most of the energy to the hand?\nA Conduction through the air particles\nB Infrared radiation emitted by the block\nC Convection currents in the metal block\nD Evaporation of particles from the block"
    }
+  },
+  {
+   "id": "gen-0009",
+   "image": "images/gen/gen-0009.png",
+   "w_mm": 130.8,
+   "h_mm": 35.6,
+   "chapter": 6,
+   "section": "6.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "B",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T03:18:25+00:00",
+   "approved": "2026-12-08T08:04:08+00:00",
+   "explanation": "Earth's spin on its axis every 24 hours makes the Sun appear to move. Earth takes a year, not 24 hours, to orbit the Sun. The Sun does not orbit Earth. The tilt stays fixed in direction daily and explains seasons, not day and night.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "6.1.1.1"
+    ],
+    "section_ok": true,
+    "difficulty": 1,
+    "type": "conceptual",
+    "text": "Which statement explains why the Sun appears to move across the sky during the day?\nA Earth orbits the Sun once in approximately 24 hours\nB Earth rotates on its axis once in approximately 24 hours\nC The Sun orbits Earth once in approximately 24 hours\nD Earth's axis tilts towards and away from the Sun each day"
+   }
+  },
+  {
+   "id": "gen-0010",
+   "image": "images/gen/gen-0010.png",
+   "w_mm": 135.3,
+   "h_mm": 34.9,
+   "chapter": 6,
+   "section": "6.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "C",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T03:18:25+00:00",
+   "approved": "2026-12-08T08:04:08+00:00",
+   "explanation": "Field strength decreases as distance from the planet increases. It does not increase with distance. It does not stay constant, because it depends on distance. It only approaches zero at very large distances and is not zero at 14 000 km.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "6.1.2.3"
+    ],
+    "section_ok": true,
+    "difficulty": 1,
+    "type": "conceptual",
+    "text": "A satellite moves from 7000 km to 14 000 km from the centre of a planet. What happens to the gravitational field strength acting on it?\nA It stays the same\nB It increases\nC It decreases\nD It becomes zero"
+   }
+  },
+  {
+   "id": "gen-0013",
+   "image": "images/gen/gen-0013.png",
+   "w_mm": 127.5,
+   "h_mm": 35.6,
+   "chapter": 6,
+   "section": "6.1",
+   "levels": [
+    "extended"
+   ],
+   "answer": "A",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T03:18:25+00:00",
+   "approved": "2026-12-08T08:04:08+00:00",
+   "explanation": "Moving closer to the Sun, the comet loses gravitational potential energy, which becomes kinetic energy, so it speeds up. Both energy and speed falling would break energy conservation. Gaining potential energy is wrong when approaching. Neither stays constant in an ellipse.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "6.1.2.10"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "A comet in an elliptical orbit moves from its furthest point towards the Sun. Which row describes its energy and speed?\nA gravitational potential energy decreases; speed increases\nB gravitational potential energy decreases; speed decreases\nC gravitational potential energy increases; speed increases\nD gravitational potential energy stays constant; speed stays constant"
+   }
+  },
+  {
+   "id": "gen-0014",
+   "image": "images/gen/gen-0014.png",
+   "w_mm": 130.7,
+   "h_mm": 35.6,
+   "chapter": 6,
+   "section": "6.1",
+   "levels": [
+    "extended"
+   ],
+   "answer": "C",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T03:18:25+00:00",
+   "approved": "2026-12-08T08:04:08+00:00",
+   "explanation": "Total energy is conserved, so lower gravitational potential energy near the Sun means more kinetic energy and higher speed. Potential energy does not rise when closer. The field is stronger, not weaker, nearer the Sun. Radiation does not add to orbital energy.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "6.1.2.10",
+     "6.1.2.9"
+    ],
+    "section_ok": true,
+    "difficulty": 3,
+    "type": "conceptual",
+    "text": "A planet moves in an elliptical orbit around the Sun. Why is its speed greatest when it is closest to the Sun?\nA The Sun's gravitational field is weaker there so it pulls less\nB Its gravitational potential energy increases as its kinetic energy decreases\nC Its kinetic energy increases as its gravitational potential energy decreases\nD The planet gains total energy from the Sun's radiation"
+   }
+  },
+  {
+   "id": "gen-0015",
+   "image": "images/gen/gen-0015.png",
+   "w_mm": 134.7,
+   "h_mm": 35.6,
+   "chapter": 6,
+   "section": "6.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "D",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T03:18:25+00:00",
+   "approved": "2026-12-08T08:04:08+00:00",
+   "explanation": "For planets of equal radius, surface field strength increases with mass, so P has the greater value. It is not the same everywhere, as it depends on the planet. Less mass gives a weaker field, not a stronger one. Temperature does not determine it.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "6.1.2.3"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "Planets P and Q have the same radius. Planet P has a greater mass than planet Q. Which statement about the gravitational field strength at their surfaces is correct?\nA It depends only on the temperature of each planet\nB It is the same at both surfaces because gravity is a constant\nC It is greater at the surface of Q because Q has less mass\nD It is greater at the surface of P because P has more mass"
+   }
+  },
+  {
+   "id": "gen-0016",
+   "image": "images/gen/gen-0016.png",
+   "w_mm": 89.9,
+   "h_mm": 31.1,
+   "chapter": 6,
+   "section": "6.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "D",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T03:18:25+00:00",
+   "approved": "2026-12-08T08:04:08+00:00",
+   "explanation": "The Sun has most of the mass, so its gravitational pull is strong enough to hold the planets in orbit. High temperature does not cause orbiting. The Sun is not the largest object in the galaxy. Light does not push planets round their orbits.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "6.1.2.5"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "Which statement explains why the planets orbit the Sun?\nA The Sun produces light that pushes planets round\nB The Sun is the hottest object in the Solar System\nC The Sun is the largest object in the galaxy\nD The Sun contains most of the mass of the Solar System"
+   }
+  },
+  {
+   "id": "gen-0031",
+   "image": "images/gen/gen-0031.png",
+   "w_mm": 135.8,
+   "h_mm": 35.2,
+   "chapter": 6,
+   "section": "6.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "B",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T03:18:25+00:00",
+   "approved": "2026-12-08T08:04:08+00:00",
+   "explanation": "Time = distance ÷ speed = 1.5 × 10¹¹ ÷ 3.0 × 10⁸ = 5.0 × 10² s. The 2.0 × 10⁻³ s option inverts the ratio. The 4.5 × 10¹⁹ s option multiplies. The 5.0 × 10⁵ s option makes a power-of-ten slip.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "6.1.2.4"
+    ],
+    "section_ok": true,
+    "difficulty": 1,
+    "type": "calculation",
+    "text": "The Sun is 1.5 × 10¹¹ m from Earth. Light travels at 3.0 × 10⁸ m/s. How long does light from the Sun take to reach Earth?\nA 2.0 × 10⁻³ s\nB 5.0 × 10² s\nC 5.0 × 10⁵ s\nD 4.5 × 10¹⁹ s"
+   }
+  },
+  {
+   "id": "gen-0032",
+   "image": "images/gen/gen-0032.png",
+   "w_mm": 135.6,
+   "h_mm": 31.1,
+   "chapter": 6,
+   "section": "6.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "D",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T03:18:25+00:00",
+   "approved": "2026-12-08T08:04:08+00:00",
+   "explanation": "The four inner planets are small and rocky and the four outer planets are large and gaseous. The other rows swap or mix the size and nature of the two groups.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "6.1.2.2"
+    ],
+    "section_ok": true,
+    "difficulty": 1,
+    "type": "conceptual",
+    "text": "Which row correctly describes the inner planets and the outer planets of the Solar System?\nA inner planets: large and rocky; outer planets: small and gaseous\nB inner planets: large and gaseous; outer planets: small and rocky\nC inner planets: small and gaseous; outer planets: large and rocky\nD inner planets: small and rocky; outer planets: large and gaseous"
+   }
+  },
+  {
+   "id": "gen-0011",
+   "image": "images/gen/gen-0011.png",
+   "w_mm": 124.5,
+   "h_mm": 31.1,
+   "chapter": 6,
+   "section": "6.1",
+   "levels": [
+    "core"
+   ],
+   "answer": "B",
+   "status": "live",
+   "generated": true,
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "created": "2026-12-06T03:18:25+00:00",
+   "approved": "2026-12-08T08:04:08+00:00",
+   "explanation": "The Sun's gravity pulls Earth towards the Sun, changing its direction to keep it in orbit. A force along the motion would change speed, not curve the path. Magnetism is not the cause. Friction in space is negligible and does not hold the orbit.",
+   "tag": {
+    "status": "done",
+    "subpoints": [
+     "6.1.2.6"
+    ],
+    "section_ok": true,
+    "difficulty": 2,
+    "type": "conceptual",
+    "text": "Which force keeps Earth in orbit around the Sun, and in which direction does it act?\nA gravitational force; along the direction of Earth's motion\nB gravitational force; towards the Sun\nC magnetic force; towards the Sun\nD friction from space; opposite to the direction of motion"
+   }
   }
  ],
- "updated": "2026-12-08T07:55:32+00:00"
+ "updated": "2026-12-08T08:04:08+00:00"
 }
