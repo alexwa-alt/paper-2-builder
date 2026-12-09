@@ -199,3 +199,26 @@ def test_parse_json_text_still_rejects_text_with_no_json():
     for text in ("I could not read these pages.", "", "Sorry [no] answer {here}", "Result: {not json}"):
         with pytest.raises(ValueError):
             common.parse_json_text(text)
+
+
+# ---- the real malformed reply from Claude workflow run 48218557125 ----
+
+BROKEN = ('{"results": [{"id": "p6-278, "section": "1.4", "confidence": "low", "reason": "Volume measurement with a '
+          'measuring cylinder."}, {"id": "p6-279", "section": "4.3", "confidence": "high", "reason": "LDR circuit."}]}')
+
+
+def test_a_missing_quote_after_an_id_is_repaired():
+    got = common.parse_json_text(BROKEN)
+    assert [r["id"] for r in got["results"]] == ["p6-278", "p6-279"]
+    assert got["results"][0]["section"] == "1.4"
+
+
+def test_the_repair_also_works_with_a_lead_in_sentence_and_code_fence():
+    got = common.parse_json_text("Here you go:\n```json\n" + BROKEN + "\n```")
+    assert [r["id"] for r in got["results"]] == ["p6-278", "p6-279"]
+
+
+def test_a_fragment_is_never_returned_when_the_whole_reply_is_broken():
+    broken_elsewhere = '{"results": [{"id": "p6-1", "section": "1.4" "confidence": "high"}, {"id": "p6-2", "section": "3.2"}]}'
+    with pytest.raises(ValueError):
+        common.parse_json_text(broken_elsewhere)      # the inner {"id": "p6-2", ...} must not be handed back alone

@@ -158,23 +158,39 @@ def section_ranges(bank_cfg):
     return out
 
 
+# Where a JSON document plausibly begins: "{" then a quote, or "[" then a value. Prose like "[the diagram]" doesn't match.
+_JSON_START = re.compile(r'\{\s*"|\[\s*[{\["\d-]')
+
+
+def repair_json_text(text):
+    """Fix the one slip seen in model answers: a missing closing quote after an "id" value, as in
+    {"id": "p6-278, "section": "1.4"} (Claude workflow run 48218557125, in both requests that failed).
+    Callers still check every id against the real question ids, so a wrong repair cannot misfile anything."""
+    return re.sub(r'("id"\s*:\s*"[^",\n{}]*),(\s*"\w+"\s*:)', r'\1",\2', text)
+
+
 def parse_json_text(text):
-    """Parse a model response that should be JSON, tolerating code fences and a sentence before or after the JSON
-    (a model that is not thinking sometimes opens with "Here are the results:")."""
+    """Parse a model response that should be JSON. Tolerates code fences, a sentence before or after the JSON
+    (a model that is not thinking sometimes opens with "Here are the results:"), and a missing quote after an id.
+    Only the JSON that starts where the first JSON-looking text starts is accepted, never a fragment found
+    further in. Raises ValueError otherwise."""
     text = text.strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
     try:
         return json.loads(text)
     except ValueError as first:
-        decoder = json.JSONDecoder()
-        for m in re.finditer(r"[{\[]", text):
-            try:
-                value, _ = decoder.raw_decode(text, m.start())
-            except ValueError:
-                continue
-            if isinstance(value, (dict, list)) and value:
-                return value
-        raise first
+        error = first
+    for attempt in (text, repair_json_text(text)):
+        m = _JSON_START.search(attempt)
+        if not m:
+            continue
+        try:
+            value, _ = json.JSONDecoder().raw_decode(attempt, m.start())
+        except ValueError:
+            continue
+        if isinstance(value, (dict, list)) and value:
+            return value
+    raise error
 
 
 if __name__ == "__main__":
