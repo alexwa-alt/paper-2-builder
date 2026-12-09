@@ -140,7 +140,7 @@ def main():
     have = {(r["paper"], r["q"]) for q in existing["questions"] for r in q.get("refs", [])}
     sn = max([r["sn"] for q in existing["questions"] for r in q.get("refs", [])] or [0])
 
-    doc = open_pdfs(args.pdf)
+    doc = open_pdfs(args.pdf, lambda fid: wanted_paper(bank, fid))
     files = find_files(doc)
     papers = sorted((f for f in files if "_qp_" in f and wanted_paper(bank, f)
                      and (not args.only or f.startswith(args.only))),
