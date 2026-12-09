@@ -44,6 +44,23 @@ PAD = 5
 QP_SCALE, MS_SCALE = 0.82, 0.70
 
 
+def open_pdfs(paths):
+    """One document from one or more compiled PDFs (compile_papers.gs makes several parts when there is a lot)."""
+    if len(paths) == 1:
+        return pymupdf.open(paths[0])
+    doc = pymupdf.open()
+    for path in paths:
+        with pymupdf.open(path) as part:
+            doc.insert_pdf(part)
+    return doc
+
+
+def wanted_paper(bank, paper_id):
+    """True when a paper id such as 0620_s25_qp_41 belongs to this bank: its subject code and paper number
+    (bank "chemistry-p4" takes 0620 papers 4x). A mega PDF holds every subject and paper type."""
+    return paper_id.startswith(bank["code"] + "_") and paper_id.split("_")[-1][0] == bank["id"][-1]
+
+
 def find_files(doc):
     """{file id: [first page, last page]} (0-based, inclusive, divider page excluded)."""
     marks = []
@@ -269,7 +286,7 @@ def render(doc, pno, rect, dpi, path, scale):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--bank", required=True, help="a structured bank, e.g. physics-p6")
-    ap.add_argument("--pdf", required=True, help="the compiled super PDF")
+    ap.add_argument("--pdf", required=True, nargs="+", help="the compiled super PDF (all parts, if there are several)")
     ap.add_argument("--only", help="only paper ids starting with this, e.g. 0625_s25")
     ap.add_argument("--dry-run", action="store_true", help="report what would be added; write nothing")
     args = ap.parse_args()
@@ -289,10 +306,11 @@ def main():
     have = {(r["paper"], r["q"]) for q in existing["questions"] for r in q.get("refs", [])}
     sn = max([r["sn"] for q in existing["questions"] for r in q.get("refs", [])] or [0])
 
-    doc = pymupdf.open(args.pdf)
+    doc = open_pdfs(args.pdf)
     files = find_files(doc)
-    papers = sorted(f for f in files if "_qp_" in f and (not args.only or f.startswith(args.only)))
-    print(f"{args.pdf}: {len(doc)} pages, {len(files)} source files, {len(papers)} question papers to read")
+    papers = sorted(f for f in files if "_qp_" in f and wanted_paper(bank, f)
+                    and (not args.only or f.startswith(args.only)))
+    print(f"{', '.join(args.pdf)}: {len(doc)} pages, {len(files)} source files, {len(papers)} question papers to read")
 
     warnings, added, skipped = [], [], 0
     chrono = lambda f: (int(f.split("_")[1][1:3]), "msw".index(f.split("_")[1][0]), f)
