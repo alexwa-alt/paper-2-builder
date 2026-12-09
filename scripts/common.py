@@ -59,6 +59,7 @@ def bank_paths(cfg, bank_id):
         "image_prefix": b["image_dir"].strip("/"),
         "questions": data / "questions.json",
         "tags": data / "tags.json",
+        "placements": data / "placements.json",
         "review": data / "review.json",
         "syllabus": SITE / b["data_root"] / "syllabus.json",
     }

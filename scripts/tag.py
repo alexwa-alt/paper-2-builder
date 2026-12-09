@@ -32,6 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import place
 from common import (ROOT, SITE, bank_paths, get_bank, iter_banks, load_config,
                     load_json, parse_json_text, save_json, write_manifest)
 
@@ -540,7 +541,8 @@ def load_bank(cfg, bank_id):
     qdata = load_json(paths["questions"])
     if not qdata:
         return None
-    return {"id": bank_id, "cfg": get_bank(cfg, bank_id), "paths": paths,
+    return {"id": bank_id, "cfg": get_bank(cfg, bank_id), "paths": paths, "qdata": qdata,
+            "placements": load_json(paths["placements"], {}),
             "questions": qdata["questions"], "sections": qdata["sections"],
             "chapter_titles": {c["num"]: c["title"] for c in qdata.get("chapters", [])},
             "tags": reopen_dropped(load_json(paths["tags"], {}))}
@@ -570,12 +572,49 @@ def pending_in(bank):
             if q.get("section") and bank["tags"].get(q["id"], {}).get("status") in (None, "retry")]
 
 
+def save_placements(b, questions=True):
+    """Save placement progress, and (unless told not to) the questions, which gain a section when placed."""
+    save_json(b["paths"]["placements"], b["placements"])
+    if questions:
+        save_json(b["paths"]["questions"], b["qdata"], compact=True)
+
+
+def place_bank(client, cfg, b, requests, max_requests):
+    """Give the bank's section-less questions a section (see place.py). Returns the updated request count."""
+    gcfg = cfg["gemini"]
+    size = gcfg.get("placement_per_request", place.DEFAULT_PER_REQUEST)
+    todo = place.unplaced(b)
+    for i in range(0, len(todo), size):
+        if requests >= max_requests:
+            break
+        if out_of_time():
+            raise QuotaExhausted("this run's time budget is used up")
+        batch = todo[i:i + size]
+        print(f"[{b['id']}] filing {', '.join(q['id'] for q in batch)} under a topic section")
+        parts, check = place.build_request(b, batch, question_images)
+        parts = [image_part(p) if isinstance(p, Path) else p for p in parts]
+        try:
+            result, _ = ask(client, model_list(gcfg), parts)
+        except QuotaExhausted:
+            raise
+        except Exception as e:   # malformed JSON, server error, etc.: counts as a failed attempt
+            print(f"  request failed: {e}")
+            result = None
+        place.apply_results(result, batch, check, b, gcfg["max_attempts"])
+        requests += 1
+        save_placements(b)
+        time.sleep(gcfg["seconds_between_requests"])
+    return requests
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--max-requests", type=int, help="override max_requests_per_run")
     ap.add_argument("--bank", help="only tag this bank, e.g. biology-p6")
     ap.add_argument("--repeats-only", action="store_true")
+    ap.add_argument("--place-only", action="store_true",
+                    help="only give section-less questions a topic section; skip the tagging")
     ap.add_argument("--retry-failed", action="store_true",
                     help="also try again the questions that gave up after their last attempts")
     ap.add_argument("--no-generate", action="store_true",
@@ -608,7 +647,7 @@ def main():
                 save_json(b["paths"]["tags"], b["tags"])
                 print(f"{b['id']}: trying {n} previously failed question(s) again.")
 
-    if not any(pending_in(b) for b in banks):
+    if not any(pending_in(b) or place.unplaced(b) for b in banks):
         print("Every question is tagged.")
         if not (args.no_generate or args.bank or args.max_requests):
             write_drafts(cfg, args.push)
@@ -619,8 +658,10 @@ def main():
     requests = 0
     syllabi = {}
     try:
+        for b in banks:   # first: questions with no section can't be tagged until they have one
+            requests = place_bank(client, cfg, b, requests, max_requests)
         for b in banks:
-            if not pending_in(b):
+            if args.place_only or not pending_in(b):
                 continue
             subject = b["cfg"]["subject"]
             if subject not in syllabi:
@@ -659,11 +700,16 @@ def main():
               "The next scheduled run will continue.")
     finally:
         for b in banks:
+            if b["placements"]:
+                save_placements(b, questions=False)
             if b["cfg"]["kind"] == "mcq":
                 b["repeats"] = mark_repeats(b["questions"], b["tags"])
             save_json(b["paths"]["tags"], b["tags"])
 
     print()
+    for b in banks:
+        if b["placements"]:
+            print(place.summary(b))
     for b in banks:
         tags = b["tags"]
         tagged = sum(1 for t in tags.values() if t.get("status") == "done")
