@@ -56,9 +56,11 @@ def open_pdfs(paths):
 
 
 def wanted_paper(bank, paper_id):
-    """True when a paper id such as 0620_s25_qp_41 belongs to this bank: its subject code and paper number
-    (bank "chemistry-p4" takes 0620 papers 4x). A mega PDF holds every subject and paper type."""
-    return paper_id.startswith(bank["code"] + "_") and paper_id.split("_")[-1][0] == bank["id"][-1]
+    """True when a paper id such as 0620_s25_qp_41 belongs to this bank: its subject code and paper number.
+    A mega PDF holds every subject and paper type. Core and Extended papers share a bank: Paper 2 takes papers 1
+    and 2 (multiple choice), Paper 4 takes papers 3 and 4 (theory), Paper 6 takes 6. Each question records its tier."""
+    digits = {"2": "12", "4": "34"}.get(bank["id"][-1], bank["id"][-1])
+    return paper_id.startswith(bank["code"] + "_") and paper_id.split("_")[-1][0] in digits
 
 
 def find_files(doc):
@@ -361,7 +363,8 @@ def main():
             added.append({
                 "id": f'{bank.get("id_prefix", "p6-")}{sn}',
                 "pages": qimgs, "ms": mimgs, "ms_status": status,
-                "chapter": None, "section": None, "levels": [], "answer": None,
+                "chapter": None, "section": None,
+                "levels": [] if meta["level"] == "both" else [meta["level"]], "answer": None,
                 "refs": [{"sn": sn, "q": q, **meta}],
             })
         extra = sorted(set(segs) - {q for q, _, _ in qs})

@@ -515,9 +515,18 @@ def mark_repeats(questions, tags):
     groups = {}
     for q in questions:
         t = tags.get(q["id"])
-        if not t or t.get("status") != "done" or not q.get("answer"):
+        if not t or t.get("status") != "done":
             continue
-        key = (q["chapter"], q["answer"], text_key(t["text"]))
+        if "pages" in q:
+            # Theory (Paper 3 / 4): the Core and Extended papers share some questions. Only those pairs are matched,
+            # by transcription and marks (a re-sit variant inside one tier is left alone).
+            if not q.get("levels") or not t.get("marks"):
+                continue
+            key = ("pages", t["marks"], text_key(t.get("text") or ""))
+        else:
+            if not q.get("answer"):
+                continue
+            key = (q["chapter"], q["answer"], text_key(t.get("text") or ""))
         if len(key[2]) < 30:
             continue
         groups.setdefault(key, []).append(q)
@@ -526,13 +535,21 @@ def mark_repeats(questions, tags):
         if len(group) < 2:
             continue
         first = group[0]
-        h0 = small_hash(SITE / first["image"])
+        h0 = small_hash(SITE / first_image(first)["image"])
         for q in group[1:]:
-            size_close = abs(q["w_mm"] - first["w_mm"]) < 2 and abs(q["h_mm"] - first["h_mm"]) < 2
-            if size_close and (small_hash(SITE / q["image"]) ^ h0).bit_count() <= 10:
+            if "pages" in q and set(q["levels"]) == set(first["levels"]):
+                continue                    # same tier: not a Core/Extended repeat
+            a, b = first_image(first), first_image(q)
+            size_close = abs(b["w_mm"] - a["w_mm"]) < 2 and abs(b["h_mm"] - a["h_mm"]) < 2
+            if size_close and (small_hash(SITE / b["image"]) ^ h0).bit_count() <= 10:
                 tags[q["id"]]["repeat_of"] = first["id"]
                 marked += 1
     return marked
+
+
+def first_image(q):
+    """{image, w_mm, h_mm} of a question's picture (its first page, for a theory or practical question)."""
+    return q["pages"][0] if "pages" in q else q
 
 
 # ---------------------------------------------------------------- main
@@ -702,7 +719,7 @@ def main():
         for b in banks:
             if b["placements"]:
                 save_placements(b, questions=False)
-            if b["cfg"]["kind"] == "mcq":
+            if b["cfg"]["kind"] == "mcq" or b["cfg"].get("focus") == "theory":
                 b["repeats"] = mark_repeats(b["questions"], b["tags"])
             save_json(b["paths"]["tags"], b["tags"])
 

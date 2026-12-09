@@ -81,7 +81,9 @@ def write_manifest(cfg):
         for bkey, b in s["banks"].items():
             bid = f"{skey}-{bkey}"
             banks.append({
-                "key": bid, "label": b["label"], "long": b["long"], "kind": b["kind"],
+                "key": bid, "label": b["label"], "kind": b["kind"],
+                # Paper 4 holds Core (Paper 3) and Extended questions, so the site's name for it has no "(Extended)"
+                "long": b["long"].replace(" (Extended)", "") if b["kind"] == "structured" else b["long"],
                 "focus": b.get("focus", "practical" if b["kind"] == "structured" else None),
                 "minutes_per_mark": b.get("minutes_per_mark"),
                 "data": b["data_dir"],
@@ -133,7 +135,8 @@ def parse_paper(code):
     if not m:
         return None
     _, session, yy, comp = m.groups()
-    level = {"1": "core", "2": "extended"}.get(comp[0], "both")
+    # Papers 1 and 3 are the Core versions of 2 and 4; Paper 6 (alternative to practical) is sat by both tiers
+    level = {"1": "core", "2": "extended", "3": "core", "4": "extended"}.get(comp[0], "both")
     return {
         "paper": code,
         "session": session,

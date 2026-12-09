@@ -16,15 +16,15 @@
     subjects: [
       { key: "biology", name: "Biology", code: "0610", syllabus: "data/biology/syllabus.json", banks: [
         { key: "biology-p2", label: "Paper 2", long: "Multiple choice", kind: "mcq", data: "data/biology/p2" },
-        { key: "biology-p4", label: "Paper 4", long: "Theory (Extended)", kind: "structured", focus: "theory", minutes_per_mark: 1, data: "data/biology/p4" },
+        { key: "biology-p4", label: "Paper 4", long: "Theory", kind: "structured", focus: "theory", minutes_per_mark: 1, data: "data/biology/p4" },
         { key: "biology-p6", label: "Paper 6", long: "Alternative to practical", kind: "structured", data: "data/biology/p6" }] },
       { key: "chemistry", name: "Chemistry", code: "0620", syllabus: "data/chemistry/syllabus.json", banks: [
         { key: "chemistry-p2", label: "Paper 2", long: "Multiple choice", kind: "mcq", data: "data/chemistry/p2" },
-        { key: "chemistry-p4", label: "Paper 4", long: "Theory (Extended)", kind: "structured", focus: "theory", minutes_per_mark: 1, data: "data/chemistry/p4" },
+        { key: "chemistry-p4", label: "Paper 4", long: "Theory", kind: "structured", focus: "theory", minutes_per_mark: 1, data: "data/chemistry/p4" },
         { key: "chemistry-p6", label: "Paper 6", long: "Alternative to practical", kind: "structured", data: "data/chemistry/p6" }] },
       { key: "physics", name: "Physics", code: "0625", syllabus: "data/syllabus.json", banks: [
         { key: "physics-p2", label: "Paper 2", long: "Multiple choice", kind: "mcq", data: "data" },
-        { key: "physics-p4", label: "Paper 4", long: "Theory (Extended)", kind: "structured", focus: "theory", minutes_per_mark: 1, data: "data/physics/p4" },
+        { key: "physics-p4", label: "Paper 4", long: "Theory", kind: "structured", focus: "theory", minutes_per_mark: 1, data: "data/physics/p4" },
         { key: "physics-p6", label: "Paper 6", long: "Alternative to practical", kind: "structured", data: "data/p6" }] },
     ],
     skills: {
@@ -70,6 +70,12 @@
     reviewLoaded: 0,            // when the drafts shown were loaded (Staff.loadedAt)
   };
   const isMCQ = () => state.bank.kind === "mcq";
+  // Tier (Core / Extended): always for multiple choice; for theory and practical banks only once some of their
+  // questions record a tier (Paper 4 has Extended and, from Paper 3, Core questions; Paper 6 has none).
+  const hasTiers = () => isMCQ() || state.questions.some((q) => q.allLevels.length);
+  const tierLabel = (levels) => levels.map((l) => (l === "core" ? "Core" : "Extended")).join(" + ");
+  // True when a question passes a set of ticked tiers (none ticked = all). Questions with no tier always pass.
+  const tierOK = (q, set) => !set.size || !q.allLevels.length || q.allLevels.some((l) => set.has(l));
   const isTheory = () => state.bank.focus === "theory";
   const kindLabels = () => (isMCQ() ? TYPE_LABEL : isTheory() ? THEORY_LABEL : SKILL_LABEL);
 
@@ -352,7 +358,7 @@
       applyPanel(saved, bankDefaultTitle());
     }
 
-    $("#f-levels-wrap").hidden = !isMCQ();
+    $("#f-levels-wrap").hidden = !hasTiers();
     $("#f-types-legend").textContent = isMCQ() || isTheory() ? "Question type" : "Practical skills";
     $("#show-answers-label").textContent = isMCQ() ? "Show answers" : "Show mark schemes";
     showPaperMode();
@@ -543,7 +549,7 @@
       if (f.pool === "reserved" && !q.reserved) return false;
     } else if (q.reserved) return false;
     if (f.sections.size && !f.sections.has(q.effSection)) return false;
-    if (isMCQ() && f.levels.size && !q.allLevels.some((l) => f.levels.has(l))) return false;
+    if (f.levels.size && !tierOK(q, f.levels)) return false;
     if (f.sessions.size && !q.sessions.some((s) => f.sessions.has(s))) return false;
     if (!q.years.some((y) => y >= f.yearFrom && y <= f.yearTo)) return false;
     if (f.types.size && !q.kinds.some((k) => f.types.has(k))) return false;
@@ -607,8 +613,9 @@
       `<span class="slip-refs" title="${esc(refs.map(refText).join("\n"))}">${esc(refText(refs[0]))}${refs.length > 1 ? ` and ${refs.length - 1} more` : ""}</span>`,
     ];
     if (isMCQ()) {
-      head.push(`<span class="slip-refs">${q.allLevels.map((l) => (l === "core" ? "Core" : "Extended")).join(" + ")}</span>`);
+      head.push(`<span class="slip-refs">${tierLabel(q.allLevels)}</span>`);
     } else {
+      if (q.allLevels.length) head.push(`<span class="slip-refs">${tierLabel(q.allLevels)}</span>`);
       if (q.tag?.marks) head.push(`<span class="slip-refs">${q.tag.marks} marks</span>`);
       head.push(`<span class="slip-refs">${q.pages.length} page${q.pages.length === 1 ? "" : "s"}</span>`);
     }
@@ -1164,7 +1171,7 @@
     $("#decisions").hidden = !r;
     $("#open-paper-label").textContent = r ? "Decisions" : "Your paper";
     $("#f-year-legend").textContent = r ? "Date written" : "Exam year";
-    if (state.bank) $("#f-levels-wrap").hidden = !isMCQ();
+    if (state.bank) $("#f-levels-wrap").hidden = !hasTiers();
     updateReviewCount();
   }
 
@@ -1868,7 +1875,7 @@
     const tier = $("#u-tier-wrap").hidden ? "" : $("#u-tier").value;
     const codes = mapCodes(treeKey, bank.key, unitTicked());
     const base = bank.key === state.bank.key ? unitBase() : unitBase(state.cache[bank.key].questions, true);
-    return base.filter((q) => codes.has(q.effSection) && (bank.kind !== "mcq" || !tier || q.allLevels.includes(tier)));
+    return base.filter((q) => codes.has(q.effSection) && (!tier || !q.allLevels.length || q.allLevels.includes(tier)));
   }
 
   // ---- what the panel shows
@@ -1957,12 +1964,14 @@
     if (!state.bank || state.review || !treeKey) return;
     $("#u-unseen-wrap").hidden = !state.staff;
     const ticked = unitTicked().length, sizes = unitSizes(), p2 = bankForKind("p2");
-    // Tier: only when the multiple-choice questions in play have both Core and Extended ones.
+    // Tier: only when the multiple-choice or theory questions in play have both Core and Extended ones.
     let tiers = new Set();
-    if (p2 && ticked) {
+    if (ticked) {
       const wasHidden = $("#u-tier-wrap").hidden;
       $("#u-tier-wrap").hidden = true;                  // so the pool isn't narrowed by the tier itself
-      tiers = new Set(unitPoolFor(p2).flatMap((q) => q.allLevels));
+      for (const b of [p2, bankForKind("p4")].filter((x) => x && (x.key === state.bank.key || state.cache[x.key]))) {
+        unitPoolFor(b).forEach((q) => q.allLevels.forEach((l) => tiers.add(l)));
+      }
       $("#u-tier-wrap").hidden = wasHidden;
     }
     $("#u-tier-wrap").hidden = !(tiers.has("core") && tiers.has("extended"));
@@ -2112,7 +2121,9 @@
   // Paper 4 for the rest (MIX_TOTAL marks in all), from the whole syllabus. Opens as a mixed test.
   function buildMix() {
     const m = mixBanks(), target = MIX_TOTAL;
-    const pools = Object.fromEntries(Object.entries(m).map(([k, b]) => [k, fullPool(b, true)]));
+    // The Tier chips on the left apply here (the other filters are ignored for a balanced mix).
+    const pools = Object.fromEntries(Object.entries(m).map(([k, b]) =>
+      [k, fullPool(b, true).filter((q) => tierOK(q, state.f.levels))]));
     const empty = Object.entries(pools).filter(([, p]) => !p.length).map(([k]) => m[k].label);
     if (empty.length) {
       setAutoMsg(`Can't build a balanced mix: no ${empty.join(" or ")} questions. Try clearing some filters.`, "bad");

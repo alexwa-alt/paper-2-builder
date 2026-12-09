@@ -403,7 +403,7 @@ def apply(args):
         if bank_id in placing and not b["tags"]:
             continue
         extra = ""
-        if b["cfg"]["kind"] == "mcq":
+        if b["cfg"]["kind"] == "mcq" or b["cfg"].get("focus") == "theory":
             extra = f", {mark_repeats(b['questions'], b['tags'])} marked as repeats"
         save_json(b["paths"]["tags"], b["tags"])
         tags = b["tags"]
