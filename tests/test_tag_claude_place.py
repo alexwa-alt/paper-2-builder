@@ -211,3 +211,11 @@ def test_apply_reports_what_an_unreadable_answer_looked_like(run_apply, capsys):
     bank = run_apply([NS(custom_id="place_physics-p6_p6-1_p6-2", result=bad)])
     assert bank["placements"]["p6-1"]["status"] == "retry"
     assert "I could not read the page images." in capsys.readouterr().out
+
+
+def test_apply_says_what_came_back_when_the_ids_do_not_match(run_apply, capsys):
+    """Run 48218557125: answers parsed but 8 questions got none; the log must show what the reply held."""
+    odd = reply(("278", "1.4", "high", "x"), ("279", "3.2", "high", "y"))     # ids without the "p6-" prefix
+    run_apply([NS(custom_id="place_physics-p6_p6-1_p6-2", result=odd)])
+    out = capsys.readouterr().out
+    assert "no answer found for p6-1, p6-2" in out and "'278'" in out
