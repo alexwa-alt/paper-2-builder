@@ -43,7 +43,7 @@ async function compilePapers() {
   const wanted = files.filter(f => f.component[0] === CONFIG.componentDigit);
   wanted.sort(compareFiles_);
   Logger.log("Found %s matching PDFs (of %s recognised for subject %s).",
-             wanted.length, files.length, CONFIG.subjectCode);
+             String(wanted.length), String(files.length), CONFIG.subjectCode);
   if (!wanted.length) throw new Error("No matching PDFs. Check folderId, subjectCode and componentDigit.");
 
   const unpaired = findUnpaired_(wanted);
@@ -68,7 +68,9 @@ async function appendFile_(PDFLib, doc, f) {
   let src;
   try {
     const raw = f.file.getBlob().getBytes();
-    src = await PDFLib.PDFDocument.load(new Uint8Array(raw), { ignoreEncryption: true });
+    const loaded = await quietWarnings_(() => PDFLib.PDFDocument.load(new Uint8Array(raw), { ignoreEncryption: true }));
+    src = loaded.result;
+    if (loaded.count) Logger.log("Note: %s had %s minor oddities in its PDF structure (ignored).", f.id, String(loaded.count));
     const font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
     const page = doc.addPage([595, 842]);
     page.drawText("SOURCE FILE", { x: 60, y: 760, size: 14, font });
@@ -139,9 +141,25 @@ function findUnpaired_(files) {
 /* ---------- loading pdf-lib and waiting for its promises ---------- */
 
 function loadPdfLib_() {
+  // pdf-lib pauses now and then while reading big files, using setTimeout, which Apps Script doesn't have.
+  // Running the callback straight away is all it needs.
+  if (typeof setTimeout === "undefined") {
+    globalThis.setTimeout = (fn) => { fn(); return 0; };
+  }
   const code = UrlFetchApp.fetch(CONFIG.pdfLibUrl).getContentText();
   // The library attaches itself to the global object when run as a plain function.
   const lib = new Function(code + "\nreturn (typeof PDFLib !== 'undefined') ? PDFLib : this.PDFLib;")();
   if (!lib) throw new Error("Could not load pdf-lib from " + CONFIG.pdfLibUrl);
   return lib;
+}
+
+/**
+ * pdf-lib warns "Trying to parse invalid object" / "Invalid object ref" about small oddities inside some
+ * Cambridge PDFs. They don't stop it reading the file, so they are counted per file instead of filling the log.
+ */
+function quietWarnings_(fn) {
+  const original = console.warn;
+  let count = 0;
+  console.warn = () => { count++; };
+  return fn().finally(() => { console.warn = original; }).then(result => ({ result, count }));
 }
