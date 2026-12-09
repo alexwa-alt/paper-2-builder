@@ -23,6 +23,11 @@ on:
         type: choice
         options: ["", low, medium, high]
         default: ""
+      mode:
+        description: "tag = tag the questions (default). place = first give questions that have no topic section a section (needed for papers added with ingest_papers.py; run this, then tag)"
+        type: choice
+        options: [tag, place]
+        default: tag
       pilot:
         description: "Pilot: only this many requests from each bank, e.g. 5 (blank = everything)"
         required: false
@@ -65,10 +70,11 @@ jobs:
           EFFORT: ${{ inputs.effort }}
           PILOT: ${{ inputs.pilot }}
           RETRY: ${{ inputs.retry_failed }}
+          MODE: ${{ inputs.mode }}
         run: |
           extra=""
           if [ "$RETRY" = "true" ]; then extra="--retry-failed"; fi
-          python scripts/tag_claude.py submit --max-usd "${{ inputs.max_usd }}" ${BANK:+--bank "$BANK"} \
+          python scripts/tag_claude.py submit --mode "${MODE:-tag}" --max-usd "${{ inputs.max_usd }}" ${BANK:+--bank "$BANK"} \
             ${EFFORT:+--effort "$EFFORT"} ${PILOT:+--limit "$PILOT"} $extra
       - name: Wait for Claude to finish
         id: wait
@@ -110,5 +116,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data
           if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
-          git commit -m "Tag questions with Claude (batch ${{ needs.send-and-wait.outputs.batch }})"
+          git commit -m "Tag or place questions with Claude (batch ${{ needs.send-and-wait.outputs.batch }})"
           bash scripts/push_retry.sh
