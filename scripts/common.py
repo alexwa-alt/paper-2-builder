@@ -159,10 +159,22 @@ def section_ranges(bank_cfg):
 
 
 def parse_json_text(text):
-    """Parse a model response that should be JSON, tolerating code fences."""
+    """Parse a model response that should be JSON, tolerating code fences and a sentence before or after the JSON
+    (a model that is not thinking sometimes opens with "Here are the results:")."""
     text = text.strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
-    return json.loads(text)
+    try:
+        return json.loads(text)
+    except ValueError as first:
+        decoder = json.JSONDecoder()
+        for m in re.finditer(r"[{\[]", text):
+            try:
+                value, _ = decoder.raw_decode(text, m.start())
+            except ValueError:
+                continue
+            if isinstance(value, (dict, list)) and value:
+                return value
+        raise first
 
 
 if __name__ == "__main__":
