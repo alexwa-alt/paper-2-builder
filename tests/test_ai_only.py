@@ -27,10 +27,13 @@ def test_syllabus_read_from_pdf():
     assert not any(re.search(r"(?:\b[A-Z]\b ){5,}", o["text"]) for o in objectives)
 
 
-def test_empty_ai_only_bank_can_generate():
+def test_empty_bank_can_generate():
+    """A bank with no past papers (the way Chemistry started) can still be written for. Chemistry now holds real
+    papers, so the test empties the loaded data to stand in for a bank that has none."""
     cfg = load_config()
+    cfg["subjects"]["chemistry"]["banks"]["p2"]["ai_only"] = True
     data = context.load_bank_data(cfg, "chemistry-p2")
-    assert data["questions"] == [] and data["bank"]["ai_only"]
+    data["questions"] = []
     writer = FakeEngine([{"questions": [CHEM]}])
     reviewer = FakeEngine([{"verdicts": [{"n": 1, "ok": True}]}])
     request = {"bank": "chemistry-p2", "count": 1, "section": "12.5"}

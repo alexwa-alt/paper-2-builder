@@ -356,9 +356,8 @@ subjects:
         label: "Paper 2"
         long: "Multiple choice"
         kind: mcq
-        # No past-paper bank exists for Chemistry: this bank holds only AI-written questions that teachers approve.
+        # Past papers (2021 onwards) are ingested by scripts/ingest_mcq.py; AI-written questions teachers approve sit alongside them.
         # Started with: python scripts/syllabus_from_pdf.py chemistry --start-ai-bank p2
-        ai_only: true
         data_dir: data/chemistry/p2
         image_dir: images/chemistry/p2
         footer_logo_pt: 700
@@ -370,9 +369,8 @@ subjects:
         focus: theory          # tagged with theory_types rather than skills
         id_prefix: "p4-"
         minutes_per_mark: 1.0  # for the suggested time on the cover page
-        # No past papers: AI-written questions only (rules in scripts/generator/prompts/chemistry_p4_*).
+        # Past papers ingested from the compiled PDFs; AI-written questions (rules in scripts/generator/prompts/chemistry_p4_*) sit alongside them.
         # Started with: python scripts/syllabus_from_pdf.py chemistry --start-ai-bank p4
-        ai_only: true
         data_dir: data/chemistry/p4
         image_dir: images/chemistry/p4
         footer_logo_pt: 700
@@ -382,9 +380,8 @@ subjects:
         long: "Alternative to practical"
         kind: structured
         minutes_per_mark: 1.5
-        # No past papers: AI-written questions only (rules in scripts/generator/prompts/chemistry_p6_*).
+        # Past papers ingested from the compiled PDFs; AI-written questions (rules in scripts/generator/prompts/chemistry_p6_*) sit alongside them.
         # Started with: python scripts/syllabus_from_pdf.py chemistry --start-ai-bank p6
-        ai_only: true
         ai_skills: [readings, tables, graphs, calculations, conclusions, planning, precautions, tests]
         # How often each section appears in real Chemistry Paper 6 papers (relative weights): AI questions follow
         # this spread when no section is chosen. Sections not listed are only written when asked for.

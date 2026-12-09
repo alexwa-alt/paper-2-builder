@@ -44,14 +44,26 @@ PAD = 5
 QP_SCALE, MS_SCALE = 0.82, 0.70
 
 
-def open_pdfs(paths):
-    """One document from one or more compiled PDFs (compile_papers.gs makes several parts when there is a lot)."""
-    if len(paths) == 1:
+def part_number(path):
+    m = re.search(r"(\d+)(?!.*\d)", str(path).rsplit("/", 1)[-1])
+    return (int(m[1]) if m else 0, str(path))
+
+
+def open_pdfs(paths, keep=None):
+    """One document from one or more compiled PDFs (compile_papers.gs makes many parts for a big run). With keep,
+    a function of a file id such as 0620_s25_qp_41, only the files it accepts are copied in (with their divider
+    page), so the other subjects and papers in a 350 MB set never take up memory."""
+    if len(paths) == 1 and keep is None:
         return pymupdf.open(paths[0])
     doc = pymupdf.open()
-    for path in paths:
+    for path in sorted(paths, key=part_number):          # part2 before part10
         with pymupdf.open(path) as part:
-            doc.insert_pdf(part)
+            if keep is None:
+                doc.insert_pdf(part)
+                continue
+            for fid, (first, last) in find_files(part).items():
+                if keep(fid):
+                    doc.insert_pdf(part, from_page=first - 1, to_page=last)   # divider page, then the file
     return doc
 
 
@@ -308,7 +320,7 @@ def main():
     have = {(r["paper"], r["q"]) for q in existing["questions"] for r in q.get("refs", [])}
     sn = max([r["sn"] for q in existing["questions"] for r in q.get("refs", [])] or [0])
 
-    doc = open_pdfs(args.pdf)
+    doc = open_pdfs(args.pdf, lambda fid: wanted_paper(bank, fid))
     files = find_files(doc)
     papers = sorted(f for f in files if "_qp_" in f and wanted_paper(bank, f)
                     and (not args.only or f.startswith(args.only)))
