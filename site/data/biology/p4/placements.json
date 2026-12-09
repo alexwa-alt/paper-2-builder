@@ -1584,10 +1584,12 @@
   "updated": "2026-12-09T08:07:06+00:00"
  },
  "p4-399": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "no answer returned for this question",
-  "updated": "2026-12-09T08:07:06+00:00"
+  "status": "placed",
+  "section": "17",
+  "confidence": "high",
+  "reason": "Discontinuous variation in blood groups, plus mutations and the effect of ionising radiation on mutation rate.",
+  "attempts": 2,
+  "updated": "2026-12-09T08:26:18+00:00"
  },
  "p4-400": {
   "status": "placed",
@@ -2063,9 +2065,9 @@
  },
  "p4-323": {
   "status": "retry",
-  "attempts": 1,
+  "attempts": 2,
   "error": "no answer returned for this question",
-  "updated": "2026-12-09T08:07:06+00:00"
+  "updated": "2026-12-09T08:26:18+00:00"
  },
  "p4-324": {
   "status": "placed",
