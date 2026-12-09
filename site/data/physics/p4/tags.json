@@ -11105,5 +11105,2112 @@
   "marks": null,
   "model": "gemini-3.6-flash",
   "updated": "2026-11-23T15:05:43+00:00"
+ },
+ "p4-635": {
+  "status": "done",
+  "subpoints": [
+   "4.5.2.1",
+   "4.5.2.2",
+   "4.5.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A simple a.c. generator with a rotating coil between N and S poles, slip rings and brushes, connected to a lamp. (a)(i) Explain the function of the slip rings and brushes. (ii) Describe how an alternating current is generated in the lamp. (iii) State two changes that give a larger maximum current. (b) A graph of e.m.f. against time for the coil: (i) determine the number of revolutions from time 0 to E; (ii) match coil positions in end-view diagrams to the times A, B, C and D on the graph, with the coil rotating anticlockwise.",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-645": {
+  "status": "done",
+  "subpoints": [
+   "4.2.3.2",
+   "4.2.2.5",
+   "4.2.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A circuit has two identical cells in series with a switch, ammeter, thermistor and fixed resistor in series, and a voltmeter across the thermistor and resistor. The voltmeter reads 9.0 V and the ammeter reads 4.6 mA. (a) Determine the e.m.f. of one cell and give the unit. (b) Complete the sentence defining electric current. (c) The fixed resistor is 480 ohm; calculate the resistance of the thermistor. (d) The thermistor is placed in ice so its temperature falls; state how the voltmeter and ammeter readings change.",
+  "types": [
+   "recall",
+   "calculation",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-642": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.5",
+   "2.3.3.1",
+   "2.3.3.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "An outdoor heater warms people sitting at a table. (a) State the method of thermal energy transfer that warms the people (radiation). (b)(i) Complete sentences about energy transfers warming the table: energy goes to the thermal store, and the rate of energy absorbed is greater than the rate emitted. (ii) Explain why a white cloth over the table lowers the table's temperature (white surface reflects more infrared, so less is absorbed). (c) The heater has power 2.5 kW and is on for 3 hours; calculate the electrical energy transferred in kWh.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-643": {
+  "status": "done",
+  "subpoints": [
+   "2.1.3.3",
+   "2.1.2.1",
+   "2.2.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "(a) Air at atmospheric pressure 1.0 x 10^5 Pa, volume 1.02 m^3, is pumped into a car tyre where its pressure is 2.6 x 10^5 Pa; calculate the volume in the tyre using pV = constant. (b)(i) Describe the structure of a gas in terms of particle separation, arrangement and motion. (ii) Explain in terms of particles why the internal energy of a gas decreases at a lower temperature (lower average kinetic energy of particles).",
+  "types": [
+   "calculation",
+   "recall",
+   "explanation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-651": {
+  "status": "done",
+  "subpoints": [
+   "2.1.2.7",
+   "2.1.3.2",
+   "2.1.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Part (a): a satellite in circular orbit around the Earth; state the direction of the force on it, then calculate the initial acceleration of a rocket carrying it from the initial mass 1.5 x 10^4 kg and force 1.9 x 10^5 N. Part (b): a helium-filled balloon floats in the atmosphere; explain in terms of particles how the helium exerts pressure on the inside of the balloon, then convert an air temperature of 228 K to degrees Celsius. Only the gas pressure and temperature conversion parts relate to the particle model; the rest is forces and motion, so the question is mixed-topic.",
+  "types": [
+   "recall",
+   "calculation",
+   "explanation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-652": {
+  "status": "done",
+  "subpoints": [
+   "2.2.2.3",
+   "2.2.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "An electric shower heats water from 15 °C to 38 °C. Given density 1000 kg/m^3 and specific heat capacity 4200 J/(kg °C). (a)(i) Show that the mass of water leaving in 4.0 min is 18 kg, given a flow rate of 0.0045 m^3/min. (ii) Calculate the energy needed to heat 18 kg of water from 15 °C to 38 °C. (iii) Calculate the power transferred to the water if this energy is delivered in 4.0 min. (b) Suggest one reason why the outlet temperature is higher at another time when the power supplied is constant (for example a lower flow rate).",
+  "types": [
+   "calculation",
+   "explanation",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-588": {
+  "status": "done",
+  "subpoints": [
+   "1.2.11",
+   "1.2.12",
+   "1.2.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Speed-time graph of an ice skater: constant 11 m/s from 0 to 3 s, then decreasing in a straight line and then a curve down to about 0.6 m/s at 12 s. (a) Describe the motion between t = 0 and 3.0 s. (b) Calculate the distance travelled in that time (area under graph). (c)(i) State what is meant by deceleration. (c)(ii) Draw a tangent to the graph at t = 9.0 s and use its gradient to calculate the deceleration at that time.",
+  "types": [
+   "recall",
+   "calculation",
+   "data"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-589": {
+  "status": "done",
+  "subpoints": [
+   "1.5.2.2",
+   "1.5.2.5",
+   "1.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "A uniform wooden metre ruler is balanced on a pivot at 42 cm, with a 0.34 N weight hung at 10 cm and a 0.12 N weight at 80 cm. Width 2.6x10^-2 m and thickness 6.0x10^-3 m are given. (a) Define the moment of a force. (b) Mark the centre of gravity X on the diagram and label its distance from the 0 cm end. (c)(i) Show using moments that the ruler's mass is 0.081 kg. (ii) Calculate the density of the wood from the mass and the ruler's dimensions.",
+  "types": [
+   "recall",
+   "calculation",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-579": {
+  "status": "done",
+  "subpoints": [
+   "1.5.1.5",
+   "1.5.2.6",
+   "1.5.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A resultant force acts on an object moving in a straight line with velocity v. (a)(i) State two different changes to the motion the resultant force may cause (speed and direction). (ii) State one other way forces may change a stationary object (size or shape). (b) Describe how a uniform metre ruler, a pivot and a selection of masses can be used to demonstrate that there is no resultant moment on an object in equilibrium, optionally with a labelled diagram: balance the ruler, hang masses either side, measure distances, and compare the clockwise and anticlockwise moments.",
+  "types": [
+   "recall",
+   "explanation"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-580": {
+  "status": "done",
+  "subpoints": [
+   "1.7.1.3",
+   "1.7.1.5",
+   "1.6.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Fig. 3.1 shows a side view of a concrete skateboard park track with points A, B and C. (a) A skateboarder starts at rest at A, passes B and comes to rest at C; describe the energy transfers along the track. (b)(i) B is at ground level and C is 2.8 m higher; the skateboarder's mass is 65 kg. Calculate the work done on her from B to C. (ii) She falls off at B and stops within milliseconds; state the equation defining the force F with which she hits the track, and the meaning of the symbols used (F = change in momentum / time).",
+  "types": [
+   "explanation",
+   "calculation",
+   "recall"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-615": {
+  "status": "done",
+  "subpoints": [
+   "4.3.2.10",
+   "4.2.4.1",
+   "4.2.3.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Circuit with a 6.0 V battery, switches S1 and S2 and three identical resistors; R1 and R2 are in series, and R3 is in parallel with that pair via S2. (a) With S1 closed and S2 open, the ammeter reads 0.080 A; calculate the resistance of R1. (b) With both switches closed: (i) determine the ammeter reading, showing working, by combining the branch currents; (ii) explain, in terms of work done and potential difference, why R3 has a larger heating effect than R1, since R3 has the full battery p.d. across it while R1 has only half.",
+  "types": [
+   "calculation",
+   "explanation",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-616": {
+  "status": "done",
+  "subpoints": [
+   "4.5.3.1",
+   "4.5.3.3",
+   "4.5.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Part (a): a solenoid is connected to a battery and switch. (i) Draw four complete magnetic field lines showing the pattern and direction inside and outside the solenoid. (ii) Mark a point B where the field is strong and explain how the diagram shows this (lines close together). Part (b): an electric bell circuit with solenoid, soft iron arm, springy metal, contacts and striker. (i) Complete the circuit with the d.c. supply symbol. (ii) Explain why the soft iron arm pivots and the striker hits the bell when the switch closes. (iii) Explain why the arm pivots back after the strike (contacts break, magnetism lost, spring returns it).",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-585": {
+  "status": "done",
+  "subpoints": [
+   "4.5.2.1",
+   "4.5.2.2",
+   "4.5.6.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A simple a.c. generator with a magnet, a rotating coil on an axle, and a soft iron core is shown. (a) Identify the brushes and slip rings, and describe the effect of the soft iron core on the generator. (b) The coil rotates at two revolutions per second; sketch the e.m.f. against time graph over 1 s, starting from the position in the figure. (c) Power station transformers step up the voltage for transmission: explain the advantages of high-voltage transmission, and calculate the number of secondary turns when 25 000 V is stepped up to 300 000 V with 450 primary turns.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "data"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-594": {
+  "status": "done",
+  "subpoints": [
+   "4.2.1.8",
+   "4.2.1.4",
+   "4.2.5.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Electrostatics and electrical energy. (a) State what is meant by an electric field. (b) A plastic rod rubbed with a cloth becomes negatively charged and the cloth positive: explain why, in terms of electron transfer; state what happens to a suspended negatively charged rod when another negatively charged rod is brought close. (c) Define the kilowatt-hour in words; for a 25 W oven lamp used 220 hours a year at 230 V, calculate the energy transferred in kWh and the current in the lamp.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-567": {
+  "status": "done",
+  "subpoints": [
+   "4.3.1.2",
+   "4.3.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Digital electronics question. (a) Draw the circuit symbols for a diode and a NOT gate. (b)(i) Complete a truth table for a circuit in which a NOR gate has both inputs joined to I1 giving Z, and Z and I2 feed a second NOR gate giving O. (b)(ii) State a single gate equivalent to the first part of the circuit between I1 and Z. (c) Design and draw a circuit using two logic gates with two inputs and two outputs that produces a given truth table (output 1 an OR function, output 2 a NAND function).",
+  "types": [
+   "recall",
+   "data",
+   "application"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-570": {
+  "status": "done",
+  "subpoints": [
+   "4.2.5.2",
+   "4.2.5.3",
+   "4.4.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A mains electric heater with two heating elements and a shiny metal reflecting surface. (a) State the region of the electromagnetic spectrum radiating thermal energy. (b) Explain why the shiny surface increases the thermal energy radiated into the room. (c) State why earthing the metal casing is a safety feature. (d) Mains is 230 V and two identical 89 ohm elements are in parallel: calculate the current in one element, show the power is about 1200 W, and calculate thermal energy emitted in 60 s at 95% efficiency to two significant figures.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-601": {
+  "status": "done",
+  "subpoints": [
+   "2.3.1.2",
+   "2.2.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A pan with a copper base sits on a hotplate and heats water (Fig. 4.1). (a) Explain how thermal energy is conducted through the copper base, in terms of lattice vibrations and free electrons. (b)(i) Define specific heat capacity in words. (b)(ii) A metal object heated to 100 °C is placed in an insulated cup holding 50 g of water at 22 °C; the final temperature is 31 °C. Using c of water = 4.2 J/(g°C) and a metal mass of 54 g, calculate the specific heat capacity of the metal by equating energy lost and gained.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-612": {
+  "status": "done",
+  "subpoints": [
+   "2.3.1.2",
+   "2.2.2.3",
+   "2.3.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "(a) A 12 V, 50 W immersion heater heats 0.15 kg of water from 20 °C to 58 °C; c of water = 4200 J/(kg°C). Calculate the energy supplied. (b) The heater is removed, and a metal rod and a plastic rod, both at 20 °C, are placed in the beaker of hot water (Fig. 4.1). Describe how the temperature at point X, 2 cm from the end of each rod, changes, and explain the answer in terms of conduction in metals and in plastic (insulator).",
+  "types": [
+   "calculation",
+   "explanation",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-609": {
+  "status": "done",
+  "subpoints": [
+   "1.7.1.4",
+   "1.5.1.11",
+   "1.2.12"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A 440 000 kg train moves at a constant velocity of 56 m/s on horizontal track. (a) State the difference between velocity and speed. (b) Calculate the kinetic energy of the moving train. (c)(i) The train decelerates uniformly at 1.2 m/s^2; calculate the constant braking force that brings it to rest. (c)(ii) Calculate the distance travelled by the train as it comes to rest. Mixes vector/scalar recall, kinetic energy, F = ma and constant-acceleration motion calculations.",
+  "types": [
+   "recall",
+   "calculation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-610": {
+  "status": "done",
+  "subpoints": [
+   "1.3.3",
+   "1.4.1",
+   "1.5.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Table of data for Mars: mass 6.4 x 10^23 kg, surface gravitational field strength 3.7 N/kg, average density 3900 kg/m^3. (a) Define gravitational field strength. (b)(i) An object weighs 42 N on Earth; calculate its weight on Mars. (b)(ii) Calculate the volume of Mars from mass and density. (c) A space buggy tested on Earth moves at constant speed with a 30 N driving force; draw and label an arrow for the resistive force. With less air resistance on Mars and the same driving force, state the effect on resultant force and the relationship between resistive, driving and resultant force.",
+  "types": [
+   "recall",
+   "calculation",
+   "data",
+   "application"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-647": {
+  "status": "done",
+  "subpoints": [
+   "5.2.2.3",
+   "5.2.2.2",
+   "5.2.2.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A beam of alpha particles and gamma radiation enters an electric field between a positively charged plate P (top) and a negatively charged plate Q (bottom). (a) Draw and label the paths of the alpha particles (deflected towards the negative plate) and the gamma radiation (undeviated). (b) State how a sheet of paper in the beam's path affects the alpha particles (absorbed) and the gamma radiation (unaffected). (c) For a beam of beta particles, state and explain the path in the field using electrostatic force: negative charge attracted to the positive plate, deflected more than alpha because of smaller mass.",
+  "types": [
+   "recall",
+   "explanation",
+   "application",
+   "data"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-658": {
+  "status": "done",
+  "subpoints": [
+   "5.1.2.5",
+   "5.2.4.1",
+   "5.2.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Carbon-14 is a naturally occurring radioactive isotope of carbon. (a)(i) State one similarity and one difference in the nuclear composition of isotopes of the same element. (ii) A tree contains 16 µg of carbon-14 when it dies; the half-life is 5700 years. Sketch a graph of mass against time for the first 15000 years, showing working and labelling a suitable point on the axes. (b) Complete a sentence naming the radiation always present in the environment (background). (c) State one source that contributes significantly to this background radiation.",
+  "types": [
+   "recall",
+   "calculation",
+   "data"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-655": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.2",
+   "3.2.3.3",
+   "3.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Three-part question on lenses and the electromagnetic spectrum. (a) Complete the definition of the principal focus of a lens (a point on the principal axis where rays parallel to the axis converge). (b) On a full-scale grid diagram of a converging lens with an object O and focal points F marked, draw two rays to locate the image and label it I. (c) State the name of the region of the electromagnetic spectrum with the lowest frequency (radio waves).",
+  "types": [
+   "recall",
+   "data"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-656": {
+  "status": "done",
+  "subpoints": [
+   "3.4.1",
+   "3.1.4",
+   "3.4.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Question on a loudspeaker. (a)(i) Complete sentences describing how a loudspeaker produces sound: the current in the coil gives a changing magnetic field, which interacts with the field of the magnet, making the cone vibrate and the vibrating air transfer energy as sound. (ii) Calculate the wavelength of a 440 Hz sound travelling at 340 m/s and state the unit. (b) Define ultrasound as sound with frequency above 20 kHz.",
+  "types": [
+   "recall",
+   "calculation",
+   "explanation"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-622": {
+  "status": "done",
+  "subpoints": [
+   "2.1.3.3",
+   "2.1.2.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Gas is trapped in a cylinder by a piston (Fig. 4.1). (a)(i) The volume is 240 cm^3 and the piston is pushed in so pressure rises from 1.0 x 10^5 Pa to 1.4 x 10^5 Pa at constant temperature; calculate the new volume using pV = constant. (ii) Given piston area 1.9 x 10^-3 m^2, calculate the force exerted by the gas on the piston. (iii) Calculate the work done by the piston for a distance of 0.036 m and average force of 220 N, stating the equation. (b) Explain in terms of particles why gases can be compressed but liquids cannot.",
+  "types": [
+   "calculation",
+   "explanation",
+   "recall"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-623": {
+  "status": "done",
+  "subpoints": [
+   "2.2.3.4",
+   "2.2.3.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A large puddle of water on a road evaporates. (a)(i) Describe how evaporation from the puddle occurs, using ideas about particles. (ii) State and explain one change in the weather that causes a faster rate of evaporation. (b) A car travels on a dry road and the driver presses the brakes, giving a braking distance before it stops. State and explain how the braking distance changes when the road is wet (reduced friction between tyres and road).",
+  "types": [
+   "explanation",
+   "application",
+   "recall"
+  ],
+  "marks": 5,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-633": {
+  "status": "done",
+  "subpoints": [
+   "3.3.3",
+   "3.1.5",
+   "3.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Multi-part question on waves. (a)(i) Match four uses (security marking, Bluetooth, optical fibres, cancer detection) to regions of the e-m spectrum with lines. (a)(ii) State one advantage of microwaves over radio waves for mobile phone signals. (b) Describe the difference between transverse and longitudinal waves. (c) Diagram of seismic P-waves passing through the Earth: state the type of wave P-waves are modelled as, and explain the sudden change in direction at the mantle-liquid core boundary (refraction due to change of speed). (d) Explain the 0.75 °C rise in average Earth surface temperature over 50 years (greenhouse effect).",
+  "types": [
+   "recall",
+   "explanation",
+   "application"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-644": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.2",
+   "3.2.3.4",
+   "3.2.3.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A full-scale drawing shows an object O, a thin converging lens L and the real image I. (a)(i) Identify the labelled line Z (principal axis). (ii) Determine the focal length of the lens from the drawing, showing working (e.g. ray construction). (iii) The image is inverted; state two other characteristics (e.g. real, diminished). (b) A different converging lens with focal length F is used as a magnifying glass: mark an X for an object position giving a magnified image (inside the focal length), and tick two statements describing the position of the magnified image (same side as the object, further from the lens).",
+  "types": [
+   "recall",
+   "data",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-581": {
+  "status": "done",
+  "subpoints": [
+   "2.3.2.2",
+   "2.3.4.1",
+   "2.3.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A room heater is shown in a diagram. (a)(i) State the main method of thermal energy transfer throughout the air in the room. (ii) Explain how the heater warms all the air in the room, using convection and density changes. (b) The heater has power 2.0 kW on a 230 V mains supply. (i) Show that the current is approximately 8.7 A using P = IV. (ii) Choose the correct fuse from 3 A, 5 A, 10 A and 13 A and explain the choice: the rating must be just above the operating current.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "application"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-591": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.3",
+   "2.3.3.4",
+   "2.3.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Two metal containers of very hot water, A with a dull black outer surface and B with a shiny white outer surface, both have lids. (a)(i) State which container has the larger temperature change in 5 minutes and explain. (ii) After 30 minutes A's temperature is constant; state why in terms of energy transfers. (iii) Name the additional energy transfer method when the lids are removed. (b) A metal pan has a wooden handle; explain why the rate of energy transfer through the metal is much greater than through the wood.",
+  "types": [
+   "recall",
+   "explanation",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-650": {
+  "status": "done",
+  "subpoints": [
+   "1.2.5",
+   "1.2.7",
+   "1.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Part (a) gives a speed-time graph of a car journey with points A to E, with speed 14 m/s at 18 s. (i) State the motion between A and B, C and D, and D and E (constant acceleration, constant speed, decreasing deceleration). (ii) Calculate the distance travelled from 0 to 18 s using the area under the graph. Part (b) on vectors: (i) complete the sentence that a vector has magnitude and direction; (ii) underline the vector quantities in a list (acceleration, electric field strength, energy, mass, time, weight).",
+  "types": [
+   "recall",
+   "calculation",
+   "data"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-653": {
+  "status": "done",
+  "subpoints": [
+   "1.6.2",
+   "1.6.4",
+   "1.8.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "(a) Define impulse in words. (b) A 55 kg student jumps from a low wall and lands at 4.6 m/s. (i) Calculate the resultant force on her when she stops 0.95 s after her feet touch the ground, using change in momentum over time. (ii) Explain, using force, momentum and time, how bending her knees prevents injury. (iii) Another student's weight is 530 N and contact area with the ground is 380 cm^2. Calculate the pressure exerted and state the unit.",
+  "types": [
+   "recall",
+   "calculation",
+   "explanation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-654": {
+  "status": "done",
+  "subpoints": [
+   "2.2.3.8",
+   "2.2.3.4",
+   "2.2.3.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student wets his skin with cold water on a hot day and the water evaporates. (a) Explain in terms of particles why the skin temperature decreases (more energetic particles escape from the surface, leaving a lower average kinetic energy, so energy is removed from the skin). (b) A figure shows wet clothes on a line in the open air. State two factors that affect the rate of evaporation of the water, such as temperature, surface area or air movement.",
+  "types": [
+   "recall",
+   "explanation"
+  ],
+  "marks": 5,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-663": {
+  "status": "done",
+  "subpoints": [
+   "2.1.2.7",
+   "2.1.3.3",
+   "1.7.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A balloon contains helium gas. (a) Explain how the helium particles exert a pressure on the inside of the balloon (collisions with the walls, force per unit area). (b) The balloon holds 12 m^3 of helium at 110 kPa and rises to height h where the pressure is 52 kPa, with temperature and mass constant. (i) Calculate the volume at height h using pV = constant. (ii) The balloon, mass 2.5 kg, has gained 120 kJ of gravitational potential energy; calculate the height h.",
+  "types": [
+   "explanation",
+   "calculation",
+   "application"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-568": {
+  "status": "done",
+  "subpoints": [
+   "1.5.1.9",
+   "1.5.1.10",
+   "1.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A force–extension graph for a spring is shown, with straight line through the origin extending to negative extension (compression). (a) Calculate the spring constant from the gradient. (b) State how the graph shows the spring has not reached its limit of proportionality at 4500 N. (c) Determine the force that compresses the spring by an extension of -0.025 m. (d) State whether force is a scalar or vector quantity and explain.",
+  "types": [
+   "calculation",
+   "data",
+   "recall",
+   "explanation"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-569": {
+  "status": "done",
+  "subpoints": [
+   "1.6.3",
+   "1.6.4",
+   "1.6.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Trolley A moves at 0.44 m/s on a frictionless bench and collides with stationary trolley B. (a) State the momentum of B before collision and explain. (b) After collision the trolleys join and move at 0.18 m/s; with A's mass 0.75 kg, calculate B's mass using conservation of momentum. (c) (i) On a rough surface a constant force stops the trolleys in 2.6 s; calculate the force. (ii) State and explain how a smaller resistive force affects the stopping time.",
+  "types": [
+   "calculation",
+   "explanation",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-593": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.6",
+   "3.2.3.2",
+   "3.2.3.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Part (a): a full-size diagram shows a converging lens (focal length 3.0 cm) and a virtual image I. Students mark the two principal focuses, draw two rays from the image to locate the object and draw it, then state one characteristic of the image when the object is 6 cm from the lens. Part (b): a simplified eye diagram with rays from a near object needs correction for long-sightedness. Students draw the ray paths inside the eye showing focusing behind the retina, then draw a suitable converging lens to correct the defect.",
+  "types": [
+   "data",
+   "application",
+   "recall"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-602": {
+  "status": "done",
+  "subpoints": [
+   "3.2.2.6",
+   "3.2.2.7",
+   "3.2.2.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A swimming pool spotlight emits four red light rays P, Q, R and S shown in a diagram. (a) Define refractive index in words for light going from air to water. (b) Draw the paths of rays P and Q at the water-air boundary. (c) Ray R is incident at 49° and emerges along the water surface; calculate the refractive index of water. (d) Explain why ray S is totally internally reflected at the water surface, in terms of the angle of incidence exceeding the critical angle.",
+  "types": [
+   "recall",
+   "calculation",
+   "explanation",
+   "data"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-659": {
+  "status": "done",
+  "subpoints": [
+   "1.7.3.1",
+   "1.7.3.2",
+   "1.7.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Nuclear fission in a power station. (a)(i) Describe the fission process in heavy nuclei (3 marks). (a)(ii) Complete sentences on how thermal energy heats water to make steam at high pressure, which drives a turbine connected to a generator. (a)(iii) State one advantage and one disadvantage of nuclear energy compared with solar cells for generating electricity. (b) State one other energy resource whose main source is not the Sun (e.g. geothermal or tidal).",
+  "types": [
+   "recall",
+   "explanation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-661": {
+  "status": "done",
+  "subpoints": [
+   "1.2.4",
+   "1.2.7",
+   "1.2.11"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A speed-time graph for a toy aircraft is given (Figure 1.1): accelerates uniformly to 45 m/s at 18 s, constant speed until 110 s, then decelerates to rest at 136 s. (a)(i) Describe the motion for 18-110 s and 110-136 s. (ii) Calculate the distance travelled from 0 to 110 s (area under graph). (iii) Calculate the acceleration from 0 to 18 s. (b) A small aircraft of mass 820 kg travels at constant 60 m/s; calculate its kinetic energy.",
+  "types": [
+   "data",
+   "calculation",
+   "recall"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-614": {
+  "status": "done",
+  "subpoints": [
+   "3.2.2.9",
+   "3.2.2.8",
+   "3.2.2.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "An optical fibre used for high-speed broadband is shown in a diagram with a ray hitting the fibre wall. (a) State two advantages of optical fibres over electrical signals on copper wires. (b)(i) Calculate the critical angle for glass of refractive index 1.4. (ii) State the meaning of critical angle. (iii) On the diagram, label the angle of incidence where the ray hits the wall and continue the ray until it leaves the fibre, showing total internal reflection.",
+  "types": [
+   "recall",
+   "calculation",
+   "data"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-624": {
+  "status": "done",
+  "subpoints": [
+   "3.1.7",
+   "3.2.2.5",
+   "3.2.2.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "(a) Diagram shows water wave crests approaching a boundary between region A and region B. (i) Given the wave speed is lower in region B, draw the crests in region B (shorter wavelength, bent toward the normal). (ii) Name the wave effect at the boundary (refraction). (b)(i) State two conditions necessary for total internal reflection of light. (ii) State two advantages of using optical fibres for transmitting high-speed broadband.",
+  "types": [
+   "recall",
+   "data",
+   "explanation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-599": {
+  "status": "done",
+  "subpoints": [
+   "1.6.1",
+   "1.6.3",
+   "1.5.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A space vehicle of mass 840 kg moves at 7800 m/s. (a) Show that its momentum is about 6.55 x 10^6 kg m/s. (b) The capsule (720 kg) ejects a 120 kg nose cone which moves at 7850 m/s; use conservation of momentum to find the capsule's velocity to 3 significant figures. (c) A different capsule descends by parachute at terminal velocity with an upward force of 120 kN; calculate its mass, using the balance of weight and upward force and g = 9.8 N/kg or 10 N/kg.",
+  "types": [
+   "calculation",
+   "application"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-600": {
+  "status": "done",
+  "subpoints": [
+   "1.7.2.2",
+   "1.7.1.4",
+   "1.7.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "An archer pulls back a bow string, doing 110 J of work while her hand moves 0.45 m. (a) Show that the average force applied is about 240 N. (b)(i) All the energy is transferred to an arrow of mass 0.030 kg; calculate its initial speed using kinetic energy. (ii) Explain why the arrow's speed when it hits the target is less than the initial speed, referring to air resistance and energy transfer.",
+  "types": [
+   "calculation",
+   "explanation"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-640": {
+  "status": "done",
+  "subpoints": [
+   "1.4.1",
+   "1.4.3",
+   "1.5.1.11"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A steel container ship floats on the sea. (a)(i) State the equation linking density, mass and volume. (ii) Calculate the volume of a 110 kg solid steel cube of density 7900 kg/m^3. (iii) State why the steel cube sinks in sea water of density 1030 kg/m^3. (iv) Explain why the steel ship floats on sea water. (b) The ship has mass 3.5 x 10^7 kg and accelerates at 0.75 m/s^2. (i) Calculate the force causing the acceleration using F = ma. (ii) Explain why the engine force must be larger than this value (resistive forces such as drag act against it).",
+  "types": [
+   "recall",
+   "calculation",
+   "explanation",
+   "application"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-641": {
+  "status": "done",
+  "subpoints": [
+   "1.8.1",
+   "1.3.3",
+   "1.8.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A polar bear and a person stand on thick ice; a table gives mass and area in contact with ice for each (590 kg, 1.12 m^2 and 84 kg, 0.020 m^2). (a)(i) Calculate the weight of the polar bear. (ii) Calculate the pressure the bear exerts on the ice. (iii) Complete equations using given numbers to compare the masses, contact areas and pressures of bear and person (ratios). (b) Sea water of density 1030 kg/m^3 lies under the ice; calculate the change in pressure between the top of the water and a depth of 2.50 m using the equation for pressure change with depth.",
+  "types": [
+   "calculation",
+   "data",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-626": {
+  "status": "done",
+  "subpoints": [
+   "4.5.1.4",
+   "4.5.1.3",
+   "4.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "Part (a) asks for the definition of a magnetic field. Part (b) shows a trolley carrying a magnet rolling on a curved track through a coil connected to an ammeter. (i) Asks why the trolley has a lower maximum speed when it travels back from left to right. (ii) Given a close-up of the zero-centre ammeter that deflects left as the trolley enters moving right to left, asks the student to state and explain the changes to the deflection when the trolley re-enters moving left to right: a smaller deflection, in the opposite direction, because of the lower speed and reversed direction of motion.",
+  "types": [
+   "recall",
+   "explanation",
+   "application"
+  ],
+  "marks": 5,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-634": {
+  "status": "done",
+  "subpoints": [
+   "4.3.3.3",
+   "4.3.1.2",
+   "4.2.4.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "Part (a): a 5.0 V supply with a 400 ohm resistor in series with an LDR, with a voltmeter across the LDR reading 1.8 V in bright light. (i) Calculate the current in the 400 ohm resistor. (ii) State and explain the effect on the voltmeter reading when the room becomes dark. Part (b): a red and a green LED connected in parallel with a series resistor and ammeter, with 2.0 V across the LEDs. (i) Use the current-p.d. graph to determine the ammeter current. (ii) State the ammeter reading when the power supply connections are reversed.",
+  "types": [
+   "calculation",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-632": {
+  "status": "done",
+  "subpoints": [
+   "1.4.1",
+   "1.8.4",
+   "1.8.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Multi-part question. (a)(i) Calculate the density of a liquid from its volume of 3.0 m^3 and mass of 2800 kg. (a)(ii) A metal block sits on the bottom of a tank, with its top surface 1.1 m below the liquid surface; block dimensions are 0.45 m by 0.30 m. Calculate the force exerted by the liquid on the top of the block, using pressure from depth and area. (b) State why gaps are needed between steel railway rail sections and explain in terms of particles (thermal expansion). (c) Explain why plastic is a suitable handle material for a saucepan (poor thermal conductor).",
+  "types": [
+   "calculation",
+   "explanation",
+   "application"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-639": {
+  "status": "done",
+  "subpoints": [
+   "1.2.4",
+   "1.2.6",
+   "1.2.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A student cycles from home to school, shown on a distance-time graph with points A to E. (a) State the distance between home and school from the graph. (b) Identify one point where the student accelerates and one where the student decelerates. (c) Use the graph to calculate the student's maximum speed in km/h, by finding the steepest gradient section (B to C), converting minutes to hours.",
+  "types": [
+   "data",
+   "calculation"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-638": {
+  "status": "done",
+  "subpoints": [
+   "6.1.2.10",
+   "6.1.2.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A comet orbits the Sun. (a) Sketch the comet's orbital path, an ellipse, and mark the Sun's position with an S (the Sun is off-centre, at one focus). (b) Mark with a cross labelled L the point where the comet travels slowest, which is the point furthest from the Sun. (c) Explain why the comet's speed changes around its orbit using conservation of energy: as it moves away from the Sun its gravitational potential energy increases and its kinetic energy decreases, so it slows, and it speeds up as it approaches the Sun.",
+  "types": [
+   "recall",
+   "explanation",
+   "application"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-648": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Planetary nebulae form as part of the life cycle of stars. (a)(i) Complete the sentence: when stars run out of hydrogen they expand, and a red giant forms a planetary nebula. (a)(ii) State what is at the centre of a planetary nebula (a white dwarf). (b) A nebula emits blue and red light at wavelengths of 5.0 × 10^-7 m and 6.6 × 10^-7 m. (i) Explain why 5.0 × 10^-7 m is blue light (it is the shorter wavelength). (ii) Calculate the frequency of the blue light using v = fλ with c = 3.0 × 10^8 m/s.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation"
+  ],
+  "marks": 5,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-671": {
+  "status": "done",
+  "subpoints": [
+   "6.2.1.2",
+   "6.2.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Question on the Sun as a stable star. (a) Describe the process that releases energy in the Sun (nuclear fusion of hydrogen into helium). (b) Complete a sentence: the Sun radiates most of its energy in the infrared, visible and ultraviolet regions of the electromagnetic spectrum. (c) Solar wind is a stream of charged particles; a charge of 240 C passes through a region of space in 180 s, and the student calculates the current using I = Q/t.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-577": {
+  "status": "done",
+  "subpoints": [
+   "6.1.1.2",
+   "6.1.1.4",
+   "6.1.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Diagram of the Earth's tilted axis at four positions E, F, G and H in its orbit around the Sun, with X a point on Earth. (a) Find the number of days for the Earth to move from F to G (a quarter of an orbit, about 91 days) and explain. (b) Identify the orbital positions when it is summer and winter at X. (c) Given an orbital speed of 3.0 × 10^4 m/s, calculate the average radius of Earth's orbit using v = 2πr/T with T of one year. (d) State one other naturally occurring object in the Solar System.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "data"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-587": {
+  "status": "done",
+  "subpoints": [
+   "6.1.2.2",
+   "6.1.2.3",
+   "6.1.2.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Jupiter and the Earth as planets of the Solar System. (a) Describe the composition of Jupiter (gaseous) and the Earth (rocky). (b) Given surface gravitational field strengths of 9.8 N/kg for Earth and 23 N/kg for Jupiter, define gravitational field strength and state one factor causing the difference (planet mass). (c) State and explain the difference between the orbital speeds of Jupiter and Earth: Jupiter is slower because it is further from the Sun, where the Sun's gravitational field is weaker.",
+  "types": [
+   "recall",
+   "explanation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-664": {
+  "status": "done",
+  "subpoints": [
+   "2.2.2.3",
+   "2.1.2.1",
+   "2.3.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A pan containing 200 g of water sits on a hotplate (Figure 4.1); the specific heat capacity of water is 4.2 J/(g°C). (a)(i) Show that heating the water from 22°C to 80°C transfers about 49 kJ. (ii) Given the heating takes 41 s, calculate the minimum power of the hotplate. (iii) State one reason the hotplate's power must be greater than this calculated value, such as energy lost to the pan or surroundings. (b) Describe, in terms of particles and their motion, two ways in which a gas differs from a liquid, such as particle separation and freedom of movement.",
+  "types": [
+   "calculation",
+   "recall",
+   "explanation"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-611": {
+  "status": "done",
+  "subpoints": [
+   "1.7.3.7",
+   "1.7.1.2",
+   "1.7.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Context: a simplified solar cell with a black coating, connected to a voltmeter. (a) Describe the energy transfer in the solar cell (light to electrical). (b) Suggest how the black coating lets the cell transfer more energy (absorbs more light). (c)(i) Calculate the output power for 0.72 kW of incident light at 75% efficiency. (ii) State the meaning of kilowatt-hour. (iii) Each cell produces energy for 6 hours per day; a household uses about 7400 kWh per year. Calculate the whole number of solar cells needed to supply the household.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "application"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-619": {
+  "status": "done",
+  "subpoints": [
+   "1.1.4",
+   "1.1.5",
+   "1.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "(a)(i) State the difference between a scalar and a vector quantity. (ii) From a list (acceleration, mass, momentum, electric field strength, energy, temperature), underline each scalar quantity. (b) A tennis player throws a ball of mass 5.8 × 10^-2 kg upward; it reaches a maximum height of 5.0 m above the release point. (i) Show that the initial velocity is 9.9 m/s upwards. (ii) Calculate the momentum of the ball as it leaves the hand.",
+  "types": [
+   "recall",
+   "calculation",
+   "application"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-596": {
+  "status": "done",
+  "subpoints": [
+   "5.2.1.1",
+   "5.2.3.5",
+   "5.2.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Question on radioactivity and medical uses. (a)(i) State what background radiation is. (a)(ii) Name one significant source of background radiation. (b)(i) Complete the nuclide equation for alpha decay of radium-223 (Z=88) into radon. (b)(ii) Explain why the alpha-emitting radium-223 must be injected inside the body to treat an organ. (c) A technetium isotope with a 6 hour half-life emitting gamma radiation is injected to detect cancer. (c)(i) Explain why a gamma source is used (detected outside the body). (c)(ii) Explain why a short half-life source must be used.",
+  "types": [
+   "recall",
+   "explanation",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-608": {
+  "status": "done",
+  "subpoints": [
+   "5.2.4.1",
+   "5.2.3.5",
+   "5.2.2.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Question on radioactive decay. (a) Define the half-life of a radioactive source. (b) A protactinium nucleus (nucleon number 234, proton number 91) decays to uranium by beta emission. (b)(i) Complete the nuclear equation, giving the uranium nuclide and the beta particle with their nucleon and proton numbers. (b)(ii) State the change occurring in the nucleus during beta decay (a neutron changes to a proton and an electron). (c) Give two reasons why alpha particles are more strongly ionising than beta particles, in terms of charge, mass and energy.",
+  "types": [
+   "recall",
+   "explanation"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-665": {
+  "status": "done",
+  "subpoints": [
+   "3.1.6",
+   "3.1.4",
+   "3.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Waves question on transverse and longitudinal waves. (a) Complete a sentence about the direction of vibration in a longitudinal wave and give one example. (b) A vibrating rod makes ripple tank waves with wavelength 0.016 m and speed 0.12 m/s: calculate the frequency and give its unit; then tick a table to show how wavelength, frequency and speed change going from shallow to deep water. (c) Figure 5.1 shows waves diffracting through a small gap: name the effect and state two changes that would increase the curvature of the wavefronts.",
+  "types": [
+   "recall",
+   "calculation",
+   "data",
+   "application"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-666": {
+  "status": "done",
+  "subpoints": [
+   "3.2.1.4",
+   "3.2.2.7",
+   "3.2.2.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Light question. (a) A scale diagram shows an object O, an eye and a plane mirror 240 cm away: mark the position of the image and draw the light path from O to the eye via the mirror. (b) Three rays travel in glass from source S towards a glass-water boundary; one ray refracts with angle 25° in glass and 28° in water, and another travels along the boundary. Calculate the refractive index of the glass-water boundary, label the critical angle on the diagram, and continue ray X after it reaches the boundary (total internal reflection).",
+  "types": [
+   "data",
+   "calculation",
+   "application",
+   "recall"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-573": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.3",
+   "3.2.3.4",
+   "3.2.3.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A thin converging lens L of focal length 3.0 cm has an object O placed 5.0 cm from its centre (full-scale diagram). (a)(i) Label the principal axis P. (ii) Mark a focal point X. (iii) Draw two rays from O to locate the tip of the image. (iv) Tick all the terms in a table (diminished, enlarged, inverted, real, same size, upright, virtual) that describe the image. (b) The object moves closer so that its distance from L is less than the focal length; describe how the new image differs from the earlier one (virtual, upright, enlarged, same side as object).",
+  "types": [
+   "recall",
+   "data",
+   "application"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-574": {
+  "status": "done",
+  "subpoints": [
+   "3.1.9",
+   "3.1.4",
+   "3.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "(a) A scale drawing (1.0 cm : 4.0 × 10^-7 m) shows light wavefronts approaching a narrow slit in a barrier. (i) Name the wave effect produced by the slit (diffraction). (ii) Measure the drawing to determine the wavelength to two significant figures. (iii) Draw three wavefronts after they pass through the slit. (b) A foghorn emits sound of frequency 380 Hz heard by a ship 2.5 km away; speed of sound is 330 m/s. (i) Show that the wavelength is about 0.9 m, stating the equation. (ii) Calculate the time for sound to reach the ship.",
+  "types": [
+   "recall",
+   "calculation",
+   "data",
+   "application"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-667": {
+  "status": "done",
+  "subpoints": [
+   "4.3.3.3",
+   "4.2.2.3",
+   "4.2.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A 12 V battery is connected in series with a component X (a light-dependent resistor) and a 240 ohm fixed resistor, with a voltmeter across the fixed resistor. (a) Name the particles that flow in metal wires. (b)(i) Name component X. (b)(ii) With X at 400 ohm in bright light, calculate the voltmeter reading using the potential divider or series resistance. (c) State how the current in the fixed resistor and the voltmeter reading change when X's resistance increases as the light dims.",
+  "types": [
+   "recall",
+   "calculation",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-668": {
+  "status": "done",
+  "subpoints": [
+   "4.5.3.3",
+   "4.5.6.3",
+   "4.5.6.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "(a) An intruder alarm uses a relay: a door switch S, battery, coil on a soft-iron bar, a pivoted soft-iron arm with contacts, and a bell circuit. Complete sentences explaining how it works (current/magnetic field produced, bar magnetised, contacts touching completes the bell circuit). (b) A 100% efficient transformer has 360 primary turns, 40 secondary turns and a 240 V a.c. input. (i) Calculate the secondary voltage. (ii) Explain why there is no secondary voltage when the primary is connected to d.c.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-662": {
+  "status": "done",
+  "subpoints": [
+   "1.5.2.2",
+   "1.5.2.3",
+   "1.8.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A car brake pedal diagram shows the driver applying a 14 N force at 19.6 cm from the pivot, and a brake fluid piston applying a 72 N force to the pedal at distance d from the pivot. (a) Show that the moment of the 14 N force about the pivot is about 270 N cm. (b) The pedal is stationary: use the principle of moments to calculate the distance d. (c) Given the brake fluid pressure on the piston is 8.4 x 10^4 Pa, calculate the cross-sectional area of the piston using pressure = force / area with the 72 N force.",
+  "types": [
+   "calculation",
+   "data"
+  ],
+  "marks": 5,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-630": {
+  "status": "done",
+  "subpoints": [
+   "1.6.1",
+   "1.6.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A cricket ball of mass 0.14 kg travels horizontally at 25 m/s and is caught by a player, coming to rest. (a) Calculate the change in momentum of the ball during the catch. (b) The player's hands are in contact with the moving ball for 9.7 ms; calculate the horizontal force exerted by her hands to bring the ball to rest, using force equal to change in momentum per unit time.",
+  "types": [
+   "calculation"
+  ],
+  "marks": 5,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-631": {
+  "status": "done",
+  "subpoints": [
+   "1.7.3.7",
+   "1.7.1.6",
+   "1.7.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Fig. 3.1 is a Sankey diagram for a coal-fired power station: 3400 MW power input from fuel, 2200 MW wasted as thermal energy, 40 MW used in the power station and 25 MW used in transmission. (a)(i) Show the useful power output is approximately 1100 MW. (ii) Calculate the efficiency of the power station. (b) Describe how useful energy may be obtained from geothermal resources.",
+  "types": [
+   "calculation",
+   "data",
+   "recall",
+   "explanation"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-646": {
+  "status": "done",
+  "subpoints": [
+   "4.5.6.3",
+   "4.5.6.7",
+   "4.5.6.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A step-down transformer has 6200 primary turns and 43 secondary turns, with an output of 230 V. (a)(i) Calculate the input voltage using the turns ratio. (a)(ii) A 2.2 kW kettle is connected to the secondary coil; calculate the primary current assuming 100% efficiency. (b) A power station produces 1.3 GW and uses a step-up transformer before transmission. (b)(i) State the equation for power loss in transmission. (b)(ii) Explain how the step-up transformer reduces power losses (higher voltage, lower current, so less I^2R loss).",
+  "types": [
+   "recall",
+   "calculation",
+   "explanation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-657": {
+  "status": "done",
+  "subpoints": [
+   "4.2.1.8",
+   "4.2.1.10",
+   "4.5.3.3"
+  ],
+  "section_ok": false,
+  "suggested_section": "4.2",
+  "difficulty": 2,
+  "text": "(a)(i) Complete the definition of an electric field (a region where a charge experiences a force). (a)(ii) Draw four field lines between two parallel oppositely charged plates (top negative, bottom positive), showing pattern and direction. (b) A circuit contains a thermistor, a component X (a fuse symbol) and a relay operating a lamp. (b)(i) Identify X. (b)(ii) Complete sentences explaining in terms of p.d. and resistance why the lamp lights as temperature rises. (b)(iii) Calculate the charge through the lamp carrying 3.2 A in 120 s using Q = It.",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "calculation",
+   "application"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-627": {
+  "status": "done",
+  "subpoints": [
+   "5.2.2.3",
+   "5.2.4.3",
+   "5.2.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Part (a): a beam of alpha, beta and gamma radiation enters a region of strong uniform magnetic field directed into the page. Draw and label the paths of the alpha particles, beta particles and gamma radiation on the diagram. Part (b): a table lists five radioactive sources (P to T) with their radiation type and half-life. (i) Define half-life. (ii) For a machine that controls the thickness of aluminium sheets using a source and detector, choose the most suitable source and explain the choice, and why the other sources are unsuitable, using penetrating ability and half-life.",
+  "types": [
+   "recall",
+   "explanation",
+   "application",
+   "data"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-636": {
+  "status": "done",
+  "subpoints": [
+   "5.1.1.3",
+   "5.2.2.3",
+   "5.2.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "(a) State conclusions about the atom from alpha scattering by gold foil: most particles pass straight through, and a few bounce back or are deflected through large angles. (b) Fig. 8.1 shows three beams (P, Q, R) passing between charged parallel plates. Identify which path is the alpha particles and explain, then state and explain the direction of the electric field. (c) Curium-242 is an alpha emitter with half-life 160 days; after 480 days the mass is 2.4 × 10^-3 g. Calculate the initial mass of the sample.",
+  "types": [
+   "recall",
+   "explanation",
+   "application",
+   "calculation",
+   "data"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-590": {
+  "status": "done",
+  "subpoints": [
+   "1.6.3",
+   "1.6.1",
+   "1.6.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Momentum question using toy trains. (a) Define momentum. (b) Train A (0.45 kg, 0.34 m/s right) collides with train B (0.21 kg, 0.12 m/s left) and they stick together; calculate the velocity (magnitude and direction) just after the collision using conservation of momentum, taking direction into account. (c) A different train has momentum 0.26 kg m/s and stops after 2.1 s; calculate the average force on it using force = change in momentum / time.",
+  "types": [
+   "recall",
+   "calculation",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-598": {
+  "status": "done",
+  "subpoints": [
+   "1.2.7",
+   "1.2.11",
+   "1.2.12"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A car travelling at 20 m/s brakes for a red traffic light; a speed-time graph is given showing constant speed for 0.5 s then uniform decrease to zero at 4.0 s. (a) Read the speed at 2.0 s from the graph. (b) Calculate the distance travelled between 0 and 4.0 s using the area under the graph. (c) Calculate the deceleration between 0.5 s and 4.0 s from the gradient of the graph.",
+  "types": [
+   "data",
+   "calculation"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-605": {
+  "status": "done",
+  "subpoints": [
+   "4.2.1.8",
+   "4.2.1.10",
+   "4.2.3.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Electric fields and charge. (a)(i) State what is meant by an electric field. (ii) Draw four field lines showing the pattern and direction of the field around a negative point charge. (b) A lightning strike has p.d. 2.9 x 10^8 V and transfers 4.5 x 10^5 MJ of energy; calculate the charge that flows using V = W/Q. (c) A lamp carries a current of 2.0 A for 120 s; calculate the charge that flows using Q = It.",
+  "types": [
+   "recall",
+   "calculation",
+   "data"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-606": {
+  "status": "done",
+  "subpoints": [
+   "4.5.6.6",
+   "4.5.6.3",
+   "4.5.6.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Transformer with soft-iron core, primary and secondary coils (Fig. 9.1). (a)(i) Describe how an alternating current in the primary coil produces an alternating current in the secondary coil. (ii) A step-up transformer has turns ratio 1:20 and primary voltage 12 V; calculate the secondary voltage. (b) Power lost in a cable is 1.25 x 10^-3 W and its resistance is 0.050 ohm; calculate the current using P = I^2 R. (c) State two advantages of high-voltage transmission.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-603": {
+  "status": "done",
+  "subpoints": [
+   "3.4.12",
+   "3.4.9",
+   "3.1.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Ultrasound as a longitudinal wave. (a) Define ultrasound. (b) Describe what is meant by a longitudinal wave. (c)(i) Describe how ultrasound is used to locate an object below the sea surface, optionally with a labelled diagram (pulse emitted, reflected from object, time measured). (ii) State one other use of ultrasound.",
+  "types": [
+   "recall",
+   "explanation"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-613": {
+  "status": "done",
+  "subpoints": [
+   "3.4.3",
+   "3.4.7",
+   "3.4.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Dolphins communicate underwater with sounds of 7-15 kHz. (a) State the speed of sound in air and how the speed in water differs. (b) State and explain whether humans with normal hearing can hear all the dolphin sounds. (c) Complete a table giving loudness and pitch for sounds of different frequency and amplitude. (d) Complete sentences describing sound transmission through water: vibrating particles, compressions as regions of high pressure, rarefactions as low pressure, longitudinal wave travelling parallel to vibrations.",
+  "types": [
+   "recall",
+   "explanation",
+   "data"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-572": {
+  "status": "done",
+  "subpoints": [
+   "4.3.3.2",
+   "4.3.1.1",
+   "4.2.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Light-dependent resistor has low resistance in bright light and high resistance in the dark. (a) Sketch a graph of resistance against light intensity for an LDR. (b) Fig. 5.1 shows part of a circuit with a cell, a fixed resistor and a lamp used to switch a light on in the dark. (i) Complete the circuit by drawing the LDR symbol. (ii) Explain, using ideas about potential difference, why the lamp is off in the light and on in the dark. This requires the potential divider idea: the p.d. across the lamp changes as the LDR resistance changes with light level.",
+  "types": [
+   "recall",
+   "data",
+   "explanation",
+   "application"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-575": {
+  "status": "done",
+  "subpoints": [
+   "4.5.4.2",
+   "4.5.5.2",
+   "4.5.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A metal rod is suspended in the magnetic field between the poles of a pair of permanent magnets, connected to a cell so there is a current in it. (a) State the direction of the force on the rod and explain it, using the relative directions of field and current. (b) State how reversing the connections to the cell affects the force. (c) A simple electric motor made from two magnets, a cell and a coil is shown in Fig. 8.2; describe the function of the labelled parts J, K, L and M (brushes, coil, axle and split-ring commutator)).",
+  "types": [
+   "recall",
+   "explanation",
+   "application",
+   "data"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-649": {
+  "status": "done",
+  "subpoints": [
+   "6.1.1.4",
+   "6.1.2.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Orbital speed of objects in the Solar System, given by v = 2πr/T. (a) Define r and T in the equation. (b) Saturn's average orbital speed is 9600 m/s. (i) Explain why this orbital speed is an average value (the orbit is elliptical, so the speed varies). (ii) Saturn is 1.4 × 10^12 m from the Sun; show that one Saturn year is approximately 30 Earth years, by calculating the period from T = 2πr/v and converting to years.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-660": {
+  "status": "done",
+  "subpoints": [
+   "6.1.1.1",
+   "6.1.2.4",
+   "6.2.3.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "(a) Match statements about the Earth (orbits Sun, rotates on axis, light travelling from Sun, Moon orbits Earth) to times (8.3 minutes, 24 hours, 1 month, 365 days); one is given. (b) Jupiter's average orbital radius is 7.78 × 10^8 km and its average speed is 4.70 × 10^4 km/h; show that its orbital period is 11.9 years. (c)(i) Define a light-year in words. (ii) A galaxy is 1.6 × 10^8 light-years away and the Hubble constant is 2.2 × 10^-18 per second; calculate the recession speed in m/s.",
+  "types": [
+   "recall",
+   "calculation",
+   "explanation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-621": {
+  "status": "done",
+  "subpoints": [
+   "4.2.2.5",
+   "4.2.2.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Solar panels on a house roof charge a large rechargeable battery; the panels have a maximum output of 3.5 kW and an efficiency of 16%. (a) State and explain one advantage of black solar panels. (b) Calculate the power the panels receive from the Sun using efficiency. (c) State the difference between alternating and direct current. (d) Suggest one advantage of storing energy in the battery. (e) Calculate the charge flowing into the battery for a current of 4.0 A for 2.0 hours, using Q = It with the time converted to seconds.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-625": {
+  "status": "done",
+  "subpoints": [
+   "4.3.1.1",
+   "4.2.5.3",
+   "4.3.2.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A circuit has an a.c. supply and two lamps connected in parallel. (a) Draw the circuit diagram. (b) The supply e.m.f. is 230 V and the lamps have resistances of 1200 ohm and 800 ohm. (i) Calculate the current in the 800 ohm lamp. (ii) Calculate the energy used by the 800 ohm lamp in 5.0 hours, giving the answer in kWh. (iii) Calculate the combined resistance of the two lamps in parallel.",
+  "types": [
+   "recall",
+   "calculation"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-620": {
+  "status": "done",
+  "subpoints": [
+   "1.5.1.11",
+   "1.2.9",
+   "1.5.1.12"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Part (a): a truck of mass 3700 kg accelerates uniformly from 13 m/s to 22 m/s in 4.5 s. Calculate the resultant force (acceleration, then F = ma), then state two forces that act opposite to the engine's forward force (e.g. air resistance and friction). Part (b): Fig. 2.1 shows a car moving at constant speed round a circular track. Draw an arrow showing the direction of the force on the car (towards the centre), then state two possible reasons a different car slides off the track at point P (e.g. speed too high, insufficient friction, wet track, larger mass, tighter radius).",
+  "types": [
+   "calculation",
+   "recall",
+   "application"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-629": {
+  "status": "done",
+  "subpoints": [
+   "1.2.11",
+   "1.2.7",
+   "1.7.1.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A hard ball is dropped with air resistance ignored, and a speed-time graph (Fig. 1.1) is given. (a) Describe the motion (constant acceleration), show that the distance fallen is 1.8 m using the area under the graph, calculate the gravitational potential energy of the 0.54 kg ball before release, and find its kinetic energy halfway down. (b) Explain, using forces, how the vertical motion of a ball dropped from an aeroplane changes when air resistance acts (acceleration decreasing, terminal velocity). (c) Explain, using a height-time graph for a soft bouncing ball, why the rise from B to C is less than the fall from A to B (energy lost on impact).",
+  "types": [
+   "data",
+   "calculation",
+   "explanation",
+   "application"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-597": {
+  "status": "done",
+  "subpoints": [
+   "6.1.2.8",
+   "6.1.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Table 10.1 gives surface temperature (K), diameter (km) and gravitational field strength (N/kg) for four planets A to D. (i) State and explain which planet is closest to the Sun, using the surface temperatures. (ii) Convert the surface temperature of planet D from kelvin to degrees Celsius. (iii) An object falls 2 m on each planet; state and explain on which planet the fall takes the shortest time, ignoring the atmosphere, using the largest gravitational field strength giving the greatest acceleration.",
+  "types": [
+   "data",
+   "explanation",
+   "calculation",
+   "application"
+  ],
+  "marks": 5,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-607": {
+  "status": "done",
+  "subpoints": [
+   "6.2.3.9",
+   "6.2.2.2",
+   "6.2.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Question on light-years, light travel time, the Hubble constant and redshift. (a) Define a light-year in words. (b) Light takes 490 s to travel from the Sun to the Earth; calculate the Sun-Earth distance using the speed of light. (c) Fig. 10.1 is a scatter graph of galaxy recession speed (10^4 km/s) against distance from Earth (10^20 km) with a best-fit line; use the gradient of the line to determine the Hubble constant. (d) Describe what is meant by redshift of light from a receding galaxy.",
+  "types": [
+   "recall",
+   "calculation",
+   "data",
+   "explanation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-617": {
+  "status": "done",
+  "subpoints": [
+   "6.2.1.2",
+   "6.2.2.3",
+   "6.2.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Question on helium and stars. (a) Describe the structure of a helium-4 atom (protons, neutrons, electrons, nucleus). (b)(i) State what happens in nuclear fusion reactions that form helium. (b)(ii) State two regions of the electromagnetic spectrum from which the Sun radiates most of its energy. (c) Describe what happens to a star when most of the fuel in its centre has been converted to helium (it expands and becomes a red giant).",
+  "types": [
+   "recall",
+   "explanation"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-618": {
+  "status": "done",
+  "subpoints": [
+   "6.1.2.7",
+   "6.1.2.10",
+   "6.2.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Fig. 10.1 shows the near-circular orbit of the Earth (A) and a highly elliptical orbit (B) of a comet around the Sun. (a) Identify which orbit is the comet's and explain. (b) Describe and explain how the comet's motion changes as it orbits the Sun (speeds up when closer, slows when further, due to gravitational attraction/energy conservation). (c)(i) State the meaning of light-year. (ii) Determine the distance in metres when the comet is 6.6 × 10^-6 light-years from Earth, using 9.5 × 10^15 m per light-year.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "data"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-670": {
+  "status": "done",
+  "subpoints": [
+   "5.2.3.5",
+   "5.1.2.5",
+   "5.2.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Carbon-14 and carbon-11 are isotopes of carbon used in medicine. (a) State one similarity and one difference in the composition of their nuclei (same protons, different neutrons). (b)(i) Complete the nuclear equation for beta decay of carbon-14 (14, 6) into nitrogen plus a beta particle. (ii) State the change in the nucleus during decay (a neutron changes into a proton). (c) An ancient wooden object now contains 1.0 x 10^-10 g of carbon-14 compared with 8.0 x 10^-10 g originally; with a half-life of 5700 years, estimate its age using three half-lives.",
+  "types": [
+   "recall",
+   "calculation",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-571": {
+  "status": "done",
+  "subpoints": [
+   "1.2.9",
+   "1.5.1.11",
+   "1.2.12"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A train has a maximum speed of 200 km/h and accelerates from rest at 0.70 m/s^2. (a)(i) Define acceleration. (ii) Show that the maximum speed is approximately 56 m/s by converting units. (iii) Calculate the time taken to reach maximum speed using a = change in speed / time. (b)(i) Calculate the force causing the acceleration for a train of mass 440 000 kg using F = ma. (ii) A headwind opposes the motion; state and explain its effect on the train's motion, for example a reduced resultant force and so a smaller acceleration.",
+  "types": [
+   "recall",
+   "calculation",
+   "explanation"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-578": {
+  "status": "done",
+  "subpoints": [
+   "1.1.6",
+   "1.2.7",
+   "1.2.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "(a) Circle the vector quantities from a list: acceleration, mass, speed, time, velocity. (b) Fig. 1.1 shows a speed-time graph for a train going from station A to station B. (i) State the maximum speed. (ii) Describe the motion of the train between the stations: constant acceleration, constant speed, then deceleration. (iii) Calculate the distance between the stations from the area under the graph. (iv) On another day the journey takes 650 s; suggest one change to the train's motion that gives the longer time, such as a lower maximum speed or slower acceleration.",
+  "types": [
+   "recall",
+   "data",
+   "calculation",
+   "explanation",
+   "application"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-583": {
+  "status": "done",
+  "subpoints": [
+   "4.1.4",
+   "4.1.9",
+   "4.1.11"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A magnetic window cleaner has an inside part and an outside part, each containing two bar magnets, which attract through the glass window. (a) State the difference between magnetic and non-magnetic materials. (b) Suggest a suitable material for the magnets and explain the choice (steel, a permanent magnet material). (c) Label the poles of the magnets on the diagram of the field between the parts. (d) State how the field lines show different strengths of magnetic field between the magnets (closeness of the lines).",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 4,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-584": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.4",
+   "4.2.4.1",
+   "4.2.5.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "(a) A sketched current-voltage graph shows current only for positive voltage. (i) Name the component (diode) and explain how it was identified from the graph. (ii) Draw its circuit symbol. (b) Two identical heaters A and B are connected in parallel to a 230 V mains supply, with switches S1 and S2 and an ammeter. With S1 closed and S2 open the ammeter reads 3.9 A. (i) Calculate the resistance of heater A. (ii) Calculate the energy transferred by A in 5.0 minutes. (iii) With S2 also closed, determine the ammeter reading, showing working (7.8 A).",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "data",
+   "application"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-669": {
+  "status": "done",
+  "subpoints": [
+   "4.5.4.2",
+   "4.5.5.2",
+   "4.5.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Part (a): a copper cylinder rests on two horizontal metal rods between the poles X and Y of a magnet, connected to a battery and switch. Students mark the current direction on the diagram, deduce which pole is north and which south from the cylinder moving left, and suggest two changes that increase the force on the cylinder. Part (b): a d.c. motor with a coil, split-ring commutator and brushes. Students explain how the commutator lets the coil rotate continuously and explain the purpose of the brushes.",
+  "types": [
+   "recall",
+   "explanation",
+   "application",
+   "data"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-628": {
+  "status": "done",
+  "subpoints": [
+   "6.1.2.2",
+   "6.1.2.4",
+   "6.2.3.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Part (a): fill in gaps describing how an accretion model explains Solar System formation: inner planets small and rocky, outer planets large and gaseous, cloud of gas and dust collapsing due to gravity, rotation forming an accretion disc. Part (b): light takes 1.3 s to travel from the Moon to the Earth; calculate the Moon's distance in metres using the speed of light. Part (c): the Whirlpool galaxy is 2.3 × 10^7 light-years away and the Hubble constant is 2.2 × 10^-18 per second; calculate its recession speed using v = H0 d, converting light-years to metres.",
+  "types": [
+   "recall",
+   "calculation"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-637": {
+  "status": "done",
+  "subpoints": [
+   "6.2.3.6",
+   "6.1.1.4",
+   "6.1.2.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Part (a): cosmic microwave background radiation is observed in all directions. (i) State when it was produced. (ii) State and explain how its wavelength has changed since formation (increased as the Universe expanded). Part (b): Table 9.1 gives orbit radius, orbital period and surface temperature for Venus, Earth, Mars, Jupiter and Saturn. (i) Calculate Venus's average orbital speed in km/h using v = 2πr/T, converting years to hours. (ii) State how average surface temperature changes as distance from the Sun increases.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "data"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-595": {
+  "status": "done",
+  "subpoints": [
+   "4.5.2.1",
+   "4.3.2.8",
+   "4.5.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Part (a): a simplified a.c. generator diagram with a coil rotating between N and S poles. Name the slip rings (P, Q) and the brushes (X, Y), explain why an e.m.f. is induced only when the coil turns (field lines are cut), and state one change that gives a larger e.m.f. Part (b): a parallel circuit of identical resistors A, B+C in series, and D, with a voltmeter across the combination. Given the current in A is 2.4 A, state and explain the current in B, calculate the total current I, and calculate the resistance of A from the 5.0 V reading.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "data"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-604": {
+  "status": "done",
+  "subpoints": [
+   "4.3.2.8",
+   "4.2.4.1",
+   "4.3.2.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A 12 V supply drives a circuit with a 6.0 ohm resistor in series with a parallel pair of resistors, R and 20 ohm, plus an ammeter. The current through the 6.0 ohm resistor is 0.50 A. Students determine the ammeter reading (same as series current), calculate the p.d. across the 6.0 ohm resistor, show that the p.d. across the 20 ohm resistor is 9.0 V, and calculate the resistance of R using the branch currents (I1 = 0.50 - I2).",
+  "types": [
+   "calculation",
+   "data"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-582": {
+  "status": "done",
+  "subpoints": [
+   "3.2.2.6",
+   "3.2.2.7",
+   "3.2.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A ray of light enters a soap film (refractive index 1.28) from air at 30 degrees to the surface, as shown in Fig. 5.1. (a) Define refractive index in terms of the speed of light. (b)(i) Show the angle of refraction is about 43 degrees, using the incidence angle (60 degrees from the normal). (b)(ii) Draw the refracted ray in the soap film and label the angle of refraction. (c) Monochromatic red light has wavelength 680 nm in air: define monochromatic and calculate the frequency of the light using v = f x wavelength.",
+  "types": [
+   "recall",
+   "calculation",
+   "data"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-592": {
+  "status": "done",
+  "subpoints": [
+   "3.4.6",
+   "3.3.7",
+   "3.3.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "(a) Describe an experiment to determine the speed of sound in air, stating the apparatus, the measurements taken and how to calculate the speed from them; a labelled diagram may be drawn. (b) Bluetooth connects a phone to headphones. (i) Name the region of the electromagnetic spectrum Bluetooth uses. (ii) State the speed of electromagnetic waves in air. (iii) Calculate the wavelength of the waves for a Bluetooth network of frequency 2.48 GHz.",
+  "types": [
+   "explanation",
+   "recall",
+   "calculation"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-576": {
+  "status": "done",
+  "subpoints": [
+   "5.1.2.5",
+   "5.2.4.3",
+   "5.1.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Strontium-90 (nuclide notation 90/38 Sr) is a radioactive isotope. (a)(i) Explain what isotopes are. (a)(ii) Complete a table giving the numbers and locations of electrons, neutrons and protons in one atom. (b)(i) Suggest why strontium-90, a beta emitter, is suitable as a source for measuring the thickness of 0.75 mm metal sheets. (b)(ii) Using a decay curve (half-life about 27 years), suggest why a source more than 15 years old must be replaced, since its activity has fallen significantly and the detector reading becomes unreliable.",
+  "types": [
+   "recall",
+   "explanation",
+   "data",
+   "application"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
+ },
+ "p4-586": {
+  "status": "done",
+  "subpoints": [
+   "5.2.3.5",
+   "5.2.4.2",
+   "5.2.5.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Strontium-90 (38 protons, 52 neutrons) decays by beta emission to yttrium. (a)(i) Suggest how a stable strontium isotope's nucleus differs from strontium-90, and explain. (a)(ii) Complete the nuclide equation for the beta decay to yttrium. (a)(iii) Explain why scientists limit exposure time to radioactive strontium. (b) A table gives the count rate of an yttrium sample over time; using a graph of count rate due to yttrium, determine the half-life with working, and explain the difference between the tabulated count rate and the plotted one (background radiation).",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "data",
+   "application"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T04:19:34+00:00"
  }
 }
