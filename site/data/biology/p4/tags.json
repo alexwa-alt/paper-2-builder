@@ -9496,16 +9496,16 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "p4-324": {
-  "status": "retry",
-  "attempts": 2,
+  "status": "failed",
+  "attempts": 3,
   "error": "missing or invalid tags in response: no valid syllabus subpoint",
-  "updated": "2026-12-09T08:32:46+00:00"
+  "updated": "2026-12-09T09:03:06+00:00"
  },
  "p4-333": {
-  "status": "retry",
-  "attempts": 2,
+  "status": "failed",
+  "attempts": 3,
   "error": "missing or invalid tags in response: no valid syllabus subpoint",
-  "updated": "2026-12-09T08:32:46+00:00"
+  "updated": "2026-12-09T09:03:06+00:00"
  },
  "p4-519": {
   "status": "done",
@@ -12717,5 +12717,24 @@
   "marks": 7,
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "p4-323": {
+  "status": "done",
+  "subpoints": [
+   "7.2.1",
+   "7.2.2",
+   "7.4.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Fig. 1.1 shows the alimentary canal and associated organs, labelled A to K. (a) Give the letter of the part where alcohol is broken down, egestion occurs, hydrochloric acid is produced, mechanical digestion occurs, salivary amylase is produced, and the most absorption occurs (six items). (b) Name the parts labelled B (oesophagus) and H (gall bladder). (c) Name the three parts of the large intestine (colon, rectum, anus). The question is mainly identification of organs from a diagram and recall of their functions.",
+  "types": [
+   "recall",
+   "data"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T09:03:06+00:00"
  }
 }
