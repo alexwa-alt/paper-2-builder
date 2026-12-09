@@ -40,3 +40,22 @@ def mcq(stem="Which quantity is a vector?", options=("mass", "speed", "velocity"
     return {"stem": stem, "options": list(options), "answer": answer, "subpoints": list(subpoints),
             "working": working, "explanation": explanation, "level": level, "difficulty": difficulty,
             "table": [list(r) for r in table]}
+
+
+import pytest
+
+
+@pytest.fixture
+def chemistry_p2_empty(monkeypatch):
+    """Chemistry Paper 2 now holds real past papers, but several tests are about a bank that has none yet (AI
+    questions only). This makes context.load_bank_data report it empty, as it was when those tests were written."""
+    import context
+    real = context.load_bank_data
+
+    def load(cfg, bank_id):
+        data = real(cfg, bank_id)
+        if bank_id == "chemistry-p2":
+            data = dict(data, questions=[], tags={})
+            data["bank"] = dict(data["bank"], ai_only=True)
+        return data
+    monkeypatch.setattr(context, "load_bank_data", load)
