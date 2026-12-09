@@ -317,7 +317,7 @@ def test_chemistry_p6_sections_follow_weights():
     from common import get_bank
     cfg = load_config()
     data = context.load_bank_data(cfg, "chemistry-p6")
-    assert data["questions"] == []
+    data["questions"] = []          # the bank now holds real papers; this test is about a bank with none
     weights = get_bank(cfg, "chemistry-p6")["ai_sections"]
     made, rng = [], random.Random(1)
     for _ in range(40):
