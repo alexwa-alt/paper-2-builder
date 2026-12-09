@@ -6849,16 +6849,41 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "p4-391": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "status": "done",
+  "subpoints": [
+   "11.1.2",
+   "11.1.4",
+   "11.1.3"
+  ],
+  "section_ok": false,
+  "suggested_section": "10",
+  "difficulty": 1,
+  "text": "Fig. 5.1 shows the human gas exchange system. (a) Label four parts on the diagram from a given list (alveolus, bronchiole, bronchus, diaphragm, larynx, rib, trachea). (b) Name the part of the body through which air enters and leaves. (c) Complete sentences comparing inspired and expired air: oxygen, carbon dioxide and water vapour concentration. (d) Name the chemical used to test for carbon dioxide (limewater).",
+  "types": [
+   "recall",
+   "data"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p4-406": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "status": "done",
+  "subpoints": [
+   "11.1.1",
+   "11.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "(a) Complete sentences on features of gas exchange surfaces: large surface area, very short distance, good blood supply and good ventilation with air. (b) Fig. 5.1 shows an alveolus with a blood capillary and direction of blood flow. (i) Name structure W (alveolus). (ii) State which letters show where blood carbon dioxide concentration is highest and where oxygen concentration is highest. (iii) Name the process where molecules move down a concentration gradient (diffusion).",
+  "types": [
+   "recall",
+   "data"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p4-396": {
   "status": "done",
@@ -7274,16 +7299,43 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "p4-564": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "status": "done",
+  "subpoints": [
+   "2.1.6",
+   "2.1.4",
+   "2.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Fig. 1.1 shows five specialised cells: red blood cell, neurone, root hair cell, sperm cell and a plant cell. (a) Identify by letter the cells that contain an acrosome, contain haemoglobin, are found in plants, and are found in the peripheral nervous system. (b)(i) State the function of the nucleus; (ii) name two cell components present in all the cells shown. (c) Describe how cell C (root hair cell) is adapted for its function. (d) State the two pieces of information needed to calculate the actual length of a cell viewed with a light microscope (measured image size and magnification).",
+  "types": [
+   "recall",
+   "data",
+   "explanation"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p4-606": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "status": "done",
+  "subpoints": [
+   "2.1.3",
+   "2.1.4",
+   "2.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Fig. 3.1 is a labelled diagram of an animal cell. (a)(i) State the letters identifying the cytoplasm, a ribosome and the structure that controls the cell's activities (nucleus). (ii) Name structure K (a mitochondrion). (b) State one structure present in plant cells but absent from animal cells. (c) State the word equation for aerobic respiration (glucose + oxygen to carbon dioxide + water).",
+  "types": [
+   "recall",
+   "data"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p4-635": {
   "status": "done",
@@ -8908,10 +8960,21 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "p4-407": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no valid syllabus subpoint",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "status": "done",
+  "subpoints": [
+   "15.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Survey of adults on age and tobacco smoking, with a bar chart (Fig. 6.1) of the percentage with chronic bronchitis in smokers and non-smokers across five age groups from 20-29 to 60-69. (a) Describe the data shown in the chart. (b)(i) State two diseases other than chronic bronchitis that tobacco smoking can cause. (b)(ii) List three major toxic components of tobacco smoke.",
+  "types": [
+   "data",
+   "recall"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p4-469": {
   "status": "done",
@@ -9434,15 +9497,15 @@
  },
  "p4-324": {
   "status": "retry",
-  "attempts": 1,
+  "attempts": 2,
   "error": "missing or invalid tags in response: no valid syllabus subpoint",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p4-333": {
   "status": "retry",
-  "attempts": 1,
+  "attempts": 2,
   "error": "missing or invalid tags in response: no valid syllabus subpoint",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p4-519": {
   "status": "done",
@@ -10292,16 +10355,45 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "p4-423": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "status": "done",
+  "subpoints": [
+   "16.3.4",
+   "16.3.1",
+   "16.3.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Question on flowering plants. (a) Photomicrograph of spiky insect-pollinated pollen; describe two ways wind-pollinated pollen differs. (b) Annotate a section diagram of an insect-pollinated flower: mark X where fertilisation occurs, circle where pollination occurs, label the pollen-producing part (anther). (c) State two conditions needed for seed germination. (d) Describe how xylem tissue structure is adapted for transport and support (lignin, hollow vessels, no end walls). The xylem part belongs to transport in plants, but most of the question is reproduction.",
+  "types": [
+   "recall",
+   "data",
+   "explanation"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p4-448": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "status": "done",
+  "subpoints": [
+   "16.4.4",
+   "16.4.6",
+   "16.4.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Human reproduction. (a) Explain the importance of the acrosome and mitochondria in sperm cells. (b) Complete a table comparing egg and sperm cells for relative size, motility and numbers produced. (c) Calculate the percentage decrease in egg number from 1.5 million at birth to 350000 at puberty, to one decimal place. (d) Using a diagram of a fetus in the uterus, name the amniotic sac (T), state the functions of the umbilical cord (R) and amniotic fluid (S), and describe the functions of the placenta.",
+  "types": [
+   "recall",
+   "explanation",
+   "calculation",
+   "data"
+  ],
+  "marks": 15,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p4-325": {
   "status": "done",
@@ -12552,10 +12644,21 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "p4-595": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no valid syllabus subpoint",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "17",
+  "difficulty": 2,
+  "text": "Question on xerophytes as plants adapted to dry habitats. (a) Complete a definition of adaptive feature (inherited feature that helps an organism survive and reproduce in its environment). (b) Using a photomicrograph of a marram grass leaf cross-section, describe visible features identifying it as a xerophyte leaf, such as a rolled leaf, hairs and a thick cuticle. (c) Convert 1.276 micrometres to mm; name the carbohydrate used for cell walls (cellulose); suggest one stem adaptation for dry habitats. (d) Describe two root systems, one shallow and widespread and one very deep, and suggest how each is an adaptation to dry environments.",
+  "types": [
+   "recall",
+   "data",
+   "application",
+   "calculation"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p4-341": {
   "status": "done",
@@ -12595,5 +12698,24 @@
   "marks": 10,
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
+ },
+ "p4-399": {
+  "status": "done",
+  "subpoints": [
+   "18.1.3",
+   "18.1.8",
+   "18.1.6"
+  ],
+  "section_ok": false,
+  "suggested_section": "17",
+  "difficulty": 1,
+  "text": "Question on blood group variation. (a)(i) Using a bar chart of the percentage of the population with blood groups A, B, AB and O in two countries X and Y, complete sentences giving the rarest group in both countries, the most common group in each country, and the percentage of country X with group A. (ii) Suggest the type of variation shown (discontinuous) and give a reason (limited number of distinct phenotypes with no intermediates, inherited). (b) A student's notebook states that a mutation is a genetic change and that ionising radiation decreases the mutation rate; identify the incorrect word (decreases, should be increases).",
+  "types": [
+   "data",
+   "recall"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  }
 }

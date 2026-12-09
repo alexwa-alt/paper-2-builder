@@ -2708,16 +2708,46 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "p6-108": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "status": "done",
+  "subpoints": [
+   "14.5.2",
+   "14.5.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Seedlings and phototropism. (a)(i) Make a large drawing of a seedling from a photograph (Fig. 2.1). (ii) Measure line AB across the seedling width, then calculate magnification from the actual width of 9 mm, giving the answer to two significant figures. (iii) Compare photographs of two seedlings P and Q, giving one similarity and two differences. (b) Describe the tests for starch and reducing sugars in a sample of seedlings. (c) Plan an investigation into how light intensity affects the angle at which a seedling grows towards a light source (Fig. 2.3), with the angle of growth shown on the diagram.",
+  "skills": [
+   "drawings",
+   "readings",
+   "calculations",
+   "conclusions",
+   "tests",
+   "planning"
+  ],
+  "marks": 19,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p6-135": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "status": "done",
+  "subpoints": [
+   "14.4.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "King penguin and insulation. (a)(i) Make a large drawing of the head of a king penguin from a photograph (Fig. 3.1, magnification x0.42). (ii) Measure line AB representing the beak length and use the magnification formula to calculate the actual beak length to one decimal place. (b) Compare photographs of gentoo and black-footed penguin heads and state two differences other than size. (c) Plan an investigation using a beaker of hot water to represent a penguin, to determine how the thickness of an insulating material affects heat loss.",
+  "skills": [
+   "drawings",
+   "readings",
+   "calculations",
+   "conclusions",
+   "planning"
+  ],
+  "marks": 15,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p6-104": {
   "status": "done",

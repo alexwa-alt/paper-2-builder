@@ -17421,7 +17421,7 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1071"
+  "repeat_of": "q1031"
  },
  "q1133": {
   "status": "done",
@@ -30278,10 +30278,18 @@
   "updated": "2026-12-09T08:19:53+00:00"
  },
  "q1031": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: question type not one of the allowed types",
-  "updated": "2026-12-09T08:19:53+00:00"
+  "status": "done",
+  "subpoints": [
+   "6.3.10",
+   "6.3.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The scheme shows four stages in the conversion of sulfur to sulfuric acid. In which stage is a catalyst used? [Flow diagram: sulfur -(stage A, air)-> sulfur dioxide -(stage B, air)-> sulfur trioxide -(stage C, concentrated sulfuric acid)-> oleum -(stage D, water)-> concentrated sulfuric acid] A stage A B stage B C stage C D stage D",
+  "type": "graph_or_diagram",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "q1055": {
   "status": "done",
@@ -30337,7 +30345,8 @@
   "text": "The scheme shows four stages in the conversion of sulfur to sulfuric acid. [Flow diagram: sulfur -(stage A, air)-> sulfur dioxide -(stage B, air)-> sulfur trioxide -(stage C, concentrated sulfuric acid)-> oleum -(stage D, water)-> concentrated sulfuric acid.] In which stage is a catalyst used? A stage A B stage B C stage C D stage D",
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00"
+  "updated": "2026-12-09T08:19:53+00:00",
+  "repeat_of": "q1031"
  },
  "q1093": {
   "status": "done",
@@ -38734,5 +38743,147 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
+ },
+ "q729": {
+  "status": "done",
+  "subpoints": [
+   "3.3.8",
+   "3.2.2"
+  ],
+  "section_ok": false,
+  "suggested_section": "3.3",
+  "difficulty": 2,
+  "text": "Compounds that contain nitrogen can be used as fertilisers. Which compound contains the greatest proportion of nitrogen by mass? A CH4N2O B NH4Cl C NH4NO3 D (NH4)2SO4",
+  "type": "calculation",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q2749": {
+  "status": "done",
+  "subpoints": [
+   "4.1.11",
+   "4.1.5",
+   "4.1.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Aluminium is extracted by the electrolysis of purified bauxite. Which row shows the half-equations at the electrodes and explains why one of the electrodes has to be replaced regularly? [Table: columns half-equation at anode, half-equation at cathode, electrode replacement] A: anode 2O^2- → O2 + 4e^-; cathode Al^3+ + 3e^- → Al; cathode replaced as it gets coated with aluminium. B: anode 2O^2- → O2 + 4e^-; cathode Al^3+ + 3e^- → Al; anode replaced as it burns away in oxygen. C: anode Al^3+ + 3e^- → Al; cathode 2O^2- → O2 + 4e^-; cathode replaced as it burns away in oxygen. D: anode Al^3+ + 3e^- → Al; cathode 2O^2- → O2 + 4e^-; anode replaced as it gets coated with aluminium.",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q865": {
+  "status": "done",
+  "subpoints": [
+   "2.2.1",
+   "2.2.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which row describes an atom of a noble gas? Table of number of protons, neutrons, electrons: A 2, 2, 0; B 2, 2, 2; C 8, 8, 8; D 8, 8, 10.",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q1925": {
+  "status": "done",
+  "subpoints": [
+   "2.6.4",
+   "2.6.1",
+   "2.6.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The structures of three substances are shown. [1: graphite layered hexagonal structure with dashed lines between layers; 2: diamond tetrahedral giant structure; 3: silicon(IV) oxide giant structure with black and grey atoms] Which substances are hard and have a high melting point? A 1, 2 and 3 B 1 only C 2 only D 2 and 3 only",
+  "type": "graph_or_diagram",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q117": {
+  "status": "done",
+  "subpoints": [
+   "11.8.2",
+   "11.8.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Which structure represents poly(ethene)? [A: repeat unit with C-C single bonds, each C bearing two H, in brackets with no n; B: same with n written before the bracket; C: repeat unit containing C=C double bond with subscript n; D: repeat unit with C-C single bonds, each C bearing two H, in brackets with subscript n]",
+  "type": "graph_or_diagram",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q1473": {
+  "status": "done",
+  "subpoints": [
+   "11.3.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Petroleum is separated into fractions by fractional distillation. Which row describes a use of the named fraction? A bitumen - fuel for ships B refinery gas - jet fuel C fuel oil - road making D gasoline - fuel for cars",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q1637": {
+  "status": "done",
+  "subpoints": [
+   "11.8.10",
+   "11.8.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which term describes nylon? A addition polymer B natural polymer C polyamide D polyester",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q1757": {
+  "status": "done",
+  "subpoints": [
+   "11.5.6",
+   "11.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "Which statements about the reaction of ethene with steam are correct? 1 The product has a higher molecular mass than ethane. 2 The product reacts with aqueous bromine. 3 The number of electrons shared between carbon atoms decreases. 4 The reaction produces an alcohol and hydrogen. A 1 and 2 B 1 and 3 C 2 and 4 D 3 and 4",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q2357": {
+  "status": "done",
+  "subpoints": [
+   "11.5.1",
+   "11.3.3",
+   "11.8.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Some words used to describe organic compounds are listed. 1 hydrocarbon 2 monomer 3 saturated 4 unreactive. Which words describe ethene? A 1 and 2 B 1 and 3 C 2 and 4 D 3 and 4",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q2757": {
+  "status": "done",
+  "subpoints": [
+   "11.6.4",
+   "11.6.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Ethanol is produced by the fermentation of aqueous glucose or by the catalytic addition of steam to ethene. Which row shows some advantages and disadvantages of these processes? [Table: fermentation advantage/disadvantage; steam addition advantage/disadvantage] A fast reaction; ethanol produced continuously; almost pure ethanol formed; renewable raw material B ethanol produced in batches; slow reaction; fast reaction; ethanol produced continuously C renewable raw material; ethanol produced in batches; almost pure ethanol formed; slow reaction D renewable raw material; dilute aqueous ethanol formed; fast reaction; non-renewable raw material",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  }
 }

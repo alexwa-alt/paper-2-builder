@@ -41287,10 +41287,17 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "q3110": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:52+00:00"
+  "status": "done",
+  "subpoints": [
+   "2.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "What is the formula for calculating the magnification of specimens? A actual size ÷ image size B actual size × image size C image size – actual size D image size ÷ actual size",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "q3147": {
   "status": "done",
@@ -49415,5 +49422,197 @@
   "type": "practical",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
+ },
+ "q2063": {
+  "status": "done",
+  "subpoints": [
+   "12.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which process could continue without energy from respiration? A active transport B growth C osmosis D protein synthesis",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q2455": {
+  "status": "done",
+  "subpoints": [
+   "17.2.1",
+   "17.2.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which row shows correct information about mitosis? Columns: cells produced by mitosis; number of chromosomes in the daughter cells compared to the parent cell. A: genetically different to the parent cell; half the number. B: genetically different to the parent cell; the same number. C: genetically identical to the parent cell; half the number. D: genetically identical to the parent cell; the same number.",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q3333": {
+  "status": "done",
+  "subpoints": [
+   "17.2.4",
+   "17.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows the chromosomes in the nucleus of a cell that divides by mitosis. [Nucleus containing 8 chromosomes of various shapes and sizes.] Which diagram shows the chromosomes in the nucleus of one of the daughter cells produced? A: [nucleus with 5 chromosomes] B: [nucleus with 5 chromosomes, different shapes] C: [nucleus with 8 chromosomes matching the parent cell] D: [nucleus with 8 chromosomes, but shapes differ from the parent cell]",
+  "type": "graph_or_diagram",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q3334": {
+  "status": "done",
+  "subpoints": [
+   "17.4.14",
+   "17.4.18"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A farmer bred together male cattle with white hair and female cattle with red hair. All the offspring produced had roan hair (a mixture of red and white). He then repeatedly bred together two roan cattle, and the offspring were in the ratio of 1 red : 2 roan : 1 white. What explains why the farmer obtained this ratio? A: The red phenotype is dominant to the white phenotype. B: The roan phenotype is an example of codominance. C: The roan phenotype is dominant to the red phenotype and the white phenotype. D: The white phenotype is dominant to the red phenotype.",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q2295": {
+  "status": "done",
+  "subpoints": [
+   "18.1.2",
+   "18.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The graph shows the frequency of a human characteristic, X. [Bell-shaped normal distribution curve; y-axis frequency, x-axis X]. Which characteristics can be represented by X? Table columns: blood groups, height, sex. A: blood groups yes, height yes, sex no. B: blood groups no, height no, sex yes. C: blood groups no, height yes, sex no. D: blood groups yes, height no, sex yes. (key: tick = yes, cross = no)",
+  "type": "graph_or_diagram",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q2247": {
+  "status": "done",
+  "subpoints": [
+   "11.1.1",
+   "11.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram represents the exchange of gases during breathing and during respiration in the body. [Flow diagram: oxygen arrow into box X; carbon dioxide arrow out of X; X to 'oxygen in blood' to box Y; Y to 'carbon dioxide in blood' back to X.] What is represented by X? A heart B kidneys C liver D lungs",
+  "type": "graph_or_diagram",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q3207": {
+  "status": "done",
+  "subpoints": [
+   "13.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "23 Which organ excretes urea? A bladder B kidney C lung D stomach",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q3331": {
+  "status": "done",
+  "subpoints": [
+   "16.1.2",
+   "16.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "The diagram shows one parent Hydra growing and releasing an offspring from the side of its body. [Diagram: three stages of a Hydra budding, with the offspring labelled next to the parent Hydra] Which row is correct? Columns: parent and offspring are genetically identical; involves asexual reproduction. A yes, yes. B yes, no. C no, yes. D no, no.",
+  "type": "graph_or_diagram",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q3332": {
+  "status": "done",
+  "subpoints": [
+   "16.5.4",
+   "16.5.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "The diagram shows the changing concentrations of some hormones involved in the menstrual cycle. [Graph: hormone concentration against days 0-28, with four curves. W is a solid line with a sharp peak at about day 14. Y is a dashed line with a peak at about day 13 and a second broad peak at about day 24. A dotted line rises after day 14 and a dash-dot line has a small peak at day 14.] Which letters identify two of the hormones? A W is FSH and Y is oestrogen. B W is LH and Y is oestrogen. C W is progesterone and Y is FSH. D W is progesterone and Y is LH.",
+  "type": "graph_or_diagram",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q2703": {
+  "status": "done",
+  "subpoints": [
+   "21.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "39 What is a use of ethanol? A biofuel production B biological washing powder C bread-making D fruit juice production",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q2755": {
+  "status": "done",
+  "subpoints": [
+   "6.2.2",
+   "6.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "The diagram shows a section through the leaf of a flowering plant. [Diagram of a leaf section showing palisade and spongy mesophyll cells containing chloroplasts, with a vascular bundle in the centre. Label 1 points to a palisade cell with chloroplasts, 2 to a cell in the vascular bundle (phloem), 3 to a xylem vessel, 4 to a mesophyll cell containing chloroplasts.] Where does photosynthesis take place? A 1 and 2 B 1 and 4 C 2 and 3 D 3 and 4",
+  "type": "graph_or_diagram",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q2511": {
+  "status": "done",
+  "subpoints": [
+   "3.3.2",
+   "3.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Which process requires active transport? A oxygen movement from the alveoli to the blood B ion uptake by root hair cells from the soil C water movement through a plant by transpiration pull D absorption of water into a lacteal in a small intestine villus",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q3351": {
+  "status": "done",
+  "subpoints": [
+   "3.2.5",
+   "3.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Uncooked potato cylinders of identical size were placed in four different liquids for two hours. The liquids: 1 pure water; 2 a sugar solution less concentrated than the contents of the potato cells; 3 a sugar solution more concentrated than the contents of the potato cells; 4 a sugar solution the same concentration as the contents of the potato cells. In which liquids will the potato cylinders increase in length? A 1 and 2 B 1 and 3 C 2 and 4 D 3 and 4",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "q2595": {
+  "status": "done",
+  "subpoints": [
+   "4.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Large molecules are made from smaller molecules. Which row names the large molecule and the small molecules it is made from? [table: large molecule | small molecules] A cellulose | glucose; B fat | glycogen; C glycogen | fatty acid; D starch | amino acid",
+  "type": "conceptual",
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  }
 }

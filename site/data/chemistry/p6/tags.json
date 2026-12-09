@@ -657,16 +657,44 @@
   "updated": "2026-12-09T08:19:53+00:00"
  },
  "p6-57": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:53+00:00"
+  "status": "done",
+  "subpoints": [
+   "11.5.2",
+   "11.5.4",
+   "11.5.3"
+  ],
+  "section_ok": false,
+  "suggested_section": "11.5",
+  "difficulty": 2,
+  "text": "Cracking of a long-chain alkane: vapour is passed over hot aluminium oxide catalyst and the gaseous alkenes are collected over water in an inverted tube. Asks to name the trough (A), explain why several small catalyst pieces work better than one large piece (surface area), name the heating apparatus (Bunsen burner), add arrows showing where to heat, explain why aqueous bromine does not decolourise for the first bubbles (displaced air), and explain suck-back of water if the delivery tube is not removed when heating stops.",
+  "skills": [
+   "precautions",
+   "conclusions",
+   "drawings"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p6-61": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:53+00:00"
+  "status": "done",
+  "subpoints": [
+   "11.6.1",
+   "11.6.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Making ethanol by fermentation of sugar cane juice. Steps: crush cane, dissolve sugar in hot water, remove solids, cool, add yeast, then ferment in a conical flask with delivery tube into limewater. Asks to name the flask (A), why hot water is used, name filtration and draw a diagram, why the solution is cooled before adding yeast (enzymes denatured), how limewater changes (turns milky), how to tell fermentation is complete (bubbling stops), and the process to separate ethanol (fractional distillation).",
+  "skills": [
+   "drawings",
+   "tests",
+   "precautions",
+   "conclusions"
+  ],
+  "marks": 8,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p6-54": {
   "status": "done",
@@ -999,16 +1027,42 @@
   "updated": "2026-12-09T08:19:53+00:00"
  },
  "p6-49": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:53+00:00"
+  "status": "done",
+  "subpoints": [
+   "12.3.1",
+   "12.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A paper chromatography set-up is shown in a diagram: a beaker with a lid, paper hanging inside and a baseline. The mixture contains three coloured compounds. Parts ask students to name the beaker (A), to draw on the diagram a spot on the baseline and the solvent level (below the baseline), to name an item of apparatus for placing a drop of mixture on the paper (e.g. capillary tube), to state when the paper should be removed from the solvent (before the solvent reaches the top), and to name the separation method (chromatography).",
+  "skills": [
+   "drawings",
+   "precautions",
+   "tests"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p6-51": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:53+00:00"
+  "status": "done",
+  "subpoints": [
+   "12.5.4",
+   "12.5.1",
+   "12.5.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Qualitative analysis of two solids. Solid I gives effervescence with dilute hydrochloric acid, the gas turns limewater milky, and the resulting solution gives a red flame test. Students identify the gas (carbon dioxide) and solid I (lithium carbonate). Solid J is aluminium chloride, dissolved to make a solution split into four portions. Students give observations for adding aqueous sodium hydroxide dropwise then in excess, aqueous ammonia dropwise then in excess, dilute nitric acid with barium nitrate, and dilute nitric acid with silver nitrate.",
+  "skills": [
+   "tests",
+   "conclusions"
+  ],
+  "marks": 9,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p6-39": {
   "status": "done",
@@ -1203,16 +1257,42 @@
   "updated": "2026-12-09T08:19:53+00:00"
  },
  "p6-67": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:53+00:00"
+  "status": "done",
+  "subpoints": [
+   "12.5.4",
+   "12.5.1",
+   "12.5.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Qualitative analysis of solution F and solid G. A table gives results for solution F: flame test gives a light green colour; aluminium foil with aqueous sodium hydroxide gives effervescence and a gas that turns damp red litmus blue; dilute nitric acid and silver nitrate give no change. Students describe how to do a flame test, identify the gas (ammonia), identify solution F (barium nitrate), and state the observation when dilute sulfuric acid is added (white precipitate). For solid G, iron(II) carbonate, they give observations on adding dilute sulfuric acid and testing the gas, then on adding aqueous sodium hydroxide dropwise and in excess to the product.",
+  "skills": [
+   "tests",
+   "conclusions"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p6-68": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T08:19:53+00:00"
+  "status": "done",
+  "subpoints": [
+   "12.4.1",
+   "12.4.2",
+   "12.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Plan an experiment to find the percentage by mass of silicon(IV) oxide in a metal polish that contains propanol, ethanoic acid, iron(III) oxide and silicon(IV) oxide. A table gives solubility in water and reaction with dilute nitric acid. Students must use the provided polish, dilute nitric acid and common apparatus. They should describe weighing the sample, warming with excess nitric acid, filtering, washing and drying the residue, weighing it, and calculating the percentage of silicon(IV) oxide from the residue mass divided by the sample mass times 100.",
+  "skills": [
+   "planning",
+   "calculations"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  },
  "p6-111": {
   "status": "done",
@@ -2600,5 +2680,65 @@
   "marks": 5,
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
+ },
+ "p6-35": {
+  "status": "done",
+  "subpoints": [
+   "12.5.2",
+   "12.5.1",
+   "12.5.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "Qualitative analysis of solid E (ammonium sulfate) and solution F. Solution E is tested with aqueous sodium hydroxide and warmed, with the gas tested (expected observations and gas identity). Dilute nitric acid with aqueous silver nitrate is added to one portion, and dilute nitric acid with aqueous barium nitrate to another, and the expected observations are given. For solution F, universal indicator paper turns orange and F fizzes with sodium carbonate, giving a gas that turns limewater milky. Students deduce the pH of F and identify the positive ion in F.",
+  "skills": [
+   "tests",
+   "conclusions"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "p6-36": {
+  "status": "done",
+  "subpoints": [
+   "12.4.1",
+   "12.4.2",
+   "12.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Plan an investigation to find the concentration, in g/dm^3, of dissolved solids in a small sample (less than 1 dm^3) of muddy river water containing water, dissolved solids and insoluble mud. Students must describe a method using common laboratory apparatus, such as measuring a known volume, filtering to remove the mud, evaporating the filtrate to dryness, and weighing the residue. They must also state how the concentration in g/dm^3 is worked out from the mass and the volume.",
+  "skills": [
+   "planning",
+   "calculations"
+  ],
+  "marks": 6,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
+ },
+ "p6-34": {
+  "status": "done",
+  "subpoints": [
+   "6.2.3",
+   "6.2.4",
+   "6.2.8"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Magnesium ribbon reacts with excess dilute hydrochloric acid, C and D (different concentrations), in a conical flask. The hydrogen produced is collected in an inverted measuring cylinder over water. Students read thermometer diagrams (initial and final temperatures) and measuring cylinder diagrams every 20 s, and record the results in tables for both experiments. They then plot two smooth line graphs through (0,0) with a self-chosen y-axis scale, and read off the gas volume at 50 s for Experiment 2. Further parts ask what the results show about the concentrations of C and D, the temperature change and its effect on the total gas volume, how to reduce the temperature change, why the bung is replaced immediately, and the advantage of timing every 10 s instead of 20 s.",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 20,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:32:46+00:00"
  }
 }
