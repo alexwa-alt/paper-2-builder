@@ -5431,5 +5431,2053 @@
   "marks": 7,
   "model": "gemini-3.6-flash",
   "updated": "2026-11-28T04:06:39+00:00"
+ },
+ "p6-277": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.3",
+   "4.2.4.2",
+   "4.2.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Planning question: investigate how the diameter of a wire affects its resistance. Apparatus: wires of different diameters, a diameter-measuring instrument, metre ruler, ammeter, voltmeter and power supply. Students must draw a circuit diagram, explain briefly how to carry out the investigation, state one key variable to keep constant (e.g. wire length), draw a results table with column headings (no readings needed), using R = V/I, and explain how to use the results to reach a conclusion about the relationship between diameter and resistance.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-279": {
+  "status": "done",
+  "subpoints": [
+   "4.3.1.1",
+   "4.2.4.1",
+   "4.3.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates a light-dependent resistor in series with a 470 ohm resistor, a switch and a power supply. Tasks: choose the LDR symbol and complete the circuit; draw a voltmeter across the 470 ohm resistor; read an analogue voltmeter for V_XY; calculate current using I = V/R; calculate LDR resistance in bright light and in the dark using given voltages; describe from a table how the p.d. across the LDR changes as a card is lifted away; and show how the change in current affects the total p.d. V_XY + V_YZ.",
+  "skills": [
+   "readings",
+   "calculations",
+   "conclusions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-373": {
+  "status": "done",
+  "subpoints": [
+   "2.2.2.3",
+   "2.2.2.4",
+   "2.2.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Planning question: a student investigates the rate at which the temperature of water in a beaker rises when heated by an electrical water heater. The candidate must choose one variable to investigate (for example mass or volume of water), name other apparatus needed (thermometer, stopwatch, balance or measuring cylinder), and briefly describe the method and what is measured. They must state the key variables kept constant, draw a table with column headings but no readings, and explain how the readings are used to reach a conclusion. Apparatus given: beakers, water heater, water supply.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-369": {
+  "status": "done",
+  "subpoints": [
+   "1.2.13",
+   "1.1.2",
+   "1.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Planning question. A student releases a small metal ball from rest above oil in a tall glass cylinder and times its fall between two marked lines. The candidate must plan an experiment on how one variable (for example ball mass or size) affects the fall time t. They state the chosen variable, name extra apparatus (stopwatch), describe the method and what is measured, list variables to keep constant, draw a table with column headings, and explain how to use the readings to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-370": {
+  "status": "done",
+  "subpoints": [
+   "1.4.2",
+   "1.4.1",
+   "1.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Density of an identical coin found by two methods. Method 1: read the balance mass of one coin (2 s.f.), read the measuring cylinder before and after lowering five coins into water, calculate the volume of one coin, describe a technique for an accurate volume reading (eye level with the meniscus), and calculate the density with its unit. Method 2: measure the height of a stack of five coins from a full-size drawing, calculate the volume using pi r^2 h, and calculate the density from m5/V5. Finally, decide with a calculation whether the two densities agree within 10%.",
+  "skills": [
+   "readings",
+   "calculations",
+   "precautions",
+   "conclusions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-325": {
+  "status": "done",
+  "subpoints": [
+   "4.3.3.1",
+   "4.3.1.1",
+   "4.2.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Plan an experiment to investigate how the brightness of a lamp depends on the current through it. Apparatus: lamp and power supply, light meter, ammeter and variable resistor. Complete the circuit diagram (Fig. 4.1) by connecting the variable resistor in series to control the current. State the key variables to keep constant, such as the distance between lamp and light meter and the supply voltage. Briefly explain the method. Draw a table with column headings for current and light intensity. Explain how to use the readings to reach a conclusion, for example by plotting a graph or looking for a trend.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-327": {
+  "status": "done",
+  "subpoints": [
+   "4.3.2.10",
+   "4.2.4.2",
+   "4.2.3.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Three resistors are connected in different combinations between terminals P and Q: Circuit A (series), Circuit B (one resistor in series with two in parallel) and Circuit C (all three in parallel). (a) Draw a voltmeter across P and Q. (b) Read the voltmeter and ammeter scales and record V and I for Circuit A in a table. (c) Calculate R = V/I for each circuit and add units to the column headings. (d) Calculate RA, RB and RC using the given equations, then state whether the results support the suggestion that they should all be equal, with justification. (e) Draw the variable resistor symbol and suggest an advantage of using a variable resistor to change the current.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-357": {
+  "status": "done",
+  "subpoints": [
+   "2.2.3.7",
+   "2.2.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Planning question on evaporation of water from an open dish. The student compares how dish diameter affects evaporation. Mass evaporated is m_e = m_b - m_a. Apparatus: shallow dishes of different diameters, an adjustable lamp with variable power supply, a stop-watch, and cold water. The answer must list extra apparatus (e.g. a balance, a ruler), explain the method and measurements, state the variables to keep constant (volume of water, lamp distance and power, time), draw a results table with column headings, and explain how to reach a conclusion from the readings. Fig. 4.1 shows the lamp above the dish on a bench.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-361": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.5",
+   "2.2.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Planning question on the rate of cooling of hot water in a container with a lid. The student investigates how different starting temperatures affect the rate of cooling. Apparatus: a beaker, a measuring cylinder, a supply of hot water and a lid. The answer must state any additional apparatus (e.g. thermometer, stop-watch), explain briefly how to do the investigation, state the key variables to keep constant (volume of water, beaker, lid, room conditions), draw a table with column headings for the readings, and explain how to use the readings to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-331": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.1",
+   "4.2.4.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the resistance of a resistance wire BC using a circuit with a cell/supply, switch, ammeter, voltmeter and a sliding contact S at distance d from B. (a) Read the analogue ammeter and voltmeter with units for d = 50.0 cm, calculate resistance R50 = V/I with unit, then resistance per cm r1 = R50/d. (b) Given V75, R75 and r2 for d = 75.0 cm, state whether the results support the suggestion that resistance per cm is constant, with justification. Suggest additional lengths d for a graph of R against d. (c) Draw the symbol for a variable resistor.",
+  "skills": [
+   "readings",
+   "calculations",
+   "conclusions",
+   "planning"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-335": {
+  "status": "done",
+  "subpoints": [
+   "4.3.1.2",
+   "4.2.4.1",
+   "4.2.4.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the resistance R of a diode in a circuit with ammeter, voltmeter across the diode, switch and resistors of 10, 3 and 7 ohms connected in series between X and Y. (a) Read the analogue voltmeter and ammeter and record them in Table 2.1. (b) Calculate R = V/I to appropriate significant figures. (c) Complete the table for the added resistors by finding missing R and I values. (d) State the relationship of the current with the p.d. across the diode and with the diode resistance. (e) Suggest why the ammeter gives no reading (e.g. connected incorrectly). (f) Name a single device to control the current instead of extra resistors, and draw its symbol (variable resistor).",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-365": {
+  "status": "done",
+  "subpoints": [
+   "2.3.1.1",
+   "2.3.1.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Plan an experiment to compare how quickly water reaches boiling point in five identical containers (A to E) made of different metals, heated on an electric hotplate. Students name extra apparatus (e.g. thermometer, stopwatch, measuring cylinder), describe the method and what is measured, and say how to ensure accuracy. They state the variables to keep constant (volume and starting temperature of water, same hotplate setting). They draw a results table with column headings and explain how to use the times to conclude which metal is the best conductor.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-367": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.8",
+   "2.3.3.3",
+   "2.3.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Two thermometers, one with white card and one with black card on the bulb, are placed either side of a lamp to compare absorption of thermal radiation. Students measure distance d2 on a diagram to the nearest mm, and read both thermometers after 4.0 minutes into a table. They determine temperature increases, calculate rates of temperature increase to 2 significant figures with units, and write a conclusion comparing the cards. They then suggest why the comparison is unfair (the distances from the lamp differ) and why the conclusion would be unchanged with a fair comparison.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-274": {
+  "status": "done",
+  "subpoints": [
+   "1.4.2",
+   "1.4.1",
+   "1.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the density of a ball. A ball sits between two wooden blocks seen from above, and the student measures d1 and d2 on the diagram to find the diameter, then explains why this method is used. Next he calculates the volume with V = 0.52d^3 and gives the unit. He reads the combined mass of dish and ball from a balance diagram (114.1 g) and subtracts the dish mass (102.5 g) to get the ball's mass. Finally he calculates density = m/V to a suitable number of significant figures, with the unit.",
+  "skills": [
+   "readings",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-278": {
+  "status": "done",
+  "subpoints": [
+   "1.1.1",
+   "1.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the internal diameter d of a test-tube by pouring water from a 100 cm^3 measuring cylinder into a clamped test-tube. He measures the water height h on a full-size diagram to the nearest mm. He reads the remaining volume R from a measuring cylinder diagram and calculates V = 100 - R, recording both in a table with four further results. Then he describes how to avoid parallax errors, plots V against h from the origin with a best-fit line, determines the gradient G, calculates d = k√G with k = 1.13 cm, and suggests why d is only approximate.",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-282": {
+  "status": "done",
+  "subpoints": [
+   "1.5.2.5",
+   "1.5.2.4",
+   "1.5.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A metre ruler is supported at one end by a clamp and at the other by force meter X. A 1.50 N load hangs from the ruler at distance d from the 0.0 cm mark. Students describe how to check the ruler is horizontal, read d from a ruler scale diagram and read force meter X. They plot Fx against d from a table of five readings with a best-fit line, then find the intercept F0 at d = 0 and calculate the ruler's weight WR = 2 × F0. They comment on how easy the best-fit line was to choose, and suggest why another student's readings are all 0.05 N higher (e.g. zero error).",
+  "skills": [
+   "readings",
+   "graphs",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-286": {
+  "status": "done",
+  "subpoints": [
+   "1.1.3",
+   "1.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates how the period of a simple pendulum depends on its length l. He explains how to measure to the centre of the bob accurately, then times 20 oscillations for l = 50.0 cm. Students calculate T and T^2 and record them in a table alongside given values for four other lengths. They plot T^2 against l with a suitable non-zero start to the axis, determine the gradient G showing the construction on the graph, and explain why timing 20 oscillations gives a more accurate period than timing one.",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-339": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.5",
+   "2.3.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates how the volume of hot water in a beaker (200 cm^3 and 75 cm^3) affects its cooling rate. She reads room temperature from a thermometer diagram, describes two precautions for accurate temperature readings, and adds units to the table headings (t/s, θ/°C). She concludes how volume affects cooling rate, justifying from the results. She calculates average cooling rates x1 and x2 for the first and last 90 s with units, and explains whether these support the need for the same initial temperature. Finally she states two other variables to control.",
+  "skills": [
+   "readings",
+   "precautions",
+   "tables",
+   "conclusions",
+   "calculations"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-343": {
+  "status": "done",
+  "subpoints": [
+   "2.3.4.1",
+   "2.3.1.1",
+   "2.3.3.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates how insulation affects cooling of 200 cm^3 of hot water in beaker A (insulated) and beaker B (uninsulated). He reads room temperature from a thermometer diagram and describes a technique for an accurate reading. He suggests a technique for timing exactly every 30 s. Using Table 2.1, he concludes whether insulation affects cooling rate, citing values. He calculates average cooling rates x1 and x2 for beaker B with units, and uses them to explain whether equal starting temperatures are needed. He suggests a change to eliminate surface heat loss and its effect on cooling rates.",
+  "skills": [
+   "readings",
+   "precautions",
+   "conclusions",
+   "calculations",
+   "tables"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-341": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.5",
+   "4.2.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "Plan an experiment to investigate how the diameter of a wire affects its electrical resistance, using R = V/I. Apparatus includes wires of different known diameters. The student must list additional apparatus (ammeter, voltmeter, micrometer, ruler, etc.), complete a circuit diagram (Fig. 4.1) with an ammeter in series and a voltmeter across the wire, explain the method and measurements, state key variables to keep constant (length, material, temperature), draw a results table with column headings, and explain how to use the readings to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-345": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.5",
+   "4.2.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "Plan an experiment to investigate how the length of a wire affects its resistance, using R = V/I. Apparatus includes a selection of wires, a variable power supply, an ammeter and a voltmeter. The student lists additional apparatus (e.g. metre rule, crocodile clips, switch), completes Fig. 4.1 by connecting a voltmeter across the wire, explains the method and measurements for determining resistance, states key variables to keep constant (wire material, diameter, temperature), draws a results table with headings, and explains how to use the readings to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-328": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.3",
+   "3.2.3.4",
+   "3.2.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the focal length of a converging lens by two methods, using an illuminated object, lens and screen on a bench with a scale diagram. Parts ask for a setup precaution, a technique for a sharp image, and measuring v1 on the diagram and scaling it by 10. Next, measure object and image heights, calculate magnification, and find f1 = V1/(M+1). Then describe a difficulty measuring the image height and suggest an improvement. Finally, calculate f2 = uV2/(u+V2) for u = 40.0 cm and V2 = 25.1 cm, and say which focal length is more accurate.",
+  "skills": [
+   "readings",
+   "calculations",
+   "precautions",
+   "conclusions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-332": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.3",
+   "3.2.3.4",
+   "3.2.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the image formed by a lens using an illuminated triangular object, lens and screen, with Fig. 3.1 drawn to scale. Parts ask for measuring the object height ho on Fig. 3.2, measuring x on the diagram and calculating the scale ratio r = u/x with u = 20.0 cm. Then measure y and calculate the actual v = ry, and calculate f = uv/(u+v) to a suitable number of significant figures. Also suggest two precautions or techniques for judging the sharpest image, and draw the enlarged image seen on the screen (inverted).",
+  "skills": [
+   "readings",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-371": {
+  "status": "done",
+  "subpoints": [
+   "1.5.1.2",
+   "1.5.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates how the extension e of a spring depends on the mass m hung from it. Figure 2.1 shows a spring in a clamp with original length l0 and stretched length L. Part (a) asks the student to draw a double-headed arrow showing the extension and to describe two techniques for measuring the spring length accurately. Part (b) asks for calculating the missing extension for 40 g using e = L - l0 and entering it in the table. The student then plots e against m from the origin with a best-fit line, and uses the graph to find L for a 12 g mass, showing the working on the graph. Part (c) asks for one safety precaution.",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-342": {
+  "status": "done",
+  "subpoints": [
+   "1.5.1.2",
+   "1.5.1.9",
+   "1.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student hangs masses from a spring and measures its stretched length l. (a) Describe two techniques for measuring the spring length accurately. (b) Plot a graph of l/cm against m/g from a table for 100 to 500 g, axes from the origin, with a best-fit line. (c) Use the graph to find the unloaded length l0. (d) Measure the stretched length lX of the spring with object X in Fig. 1.2, then use the graph, showing the construction, to find the mass mX. (e) State and explain which of two recorded masses, 132.6 g or 130 g, has the more suitable number of significant figures.",
+  "skills": [
+   "readings",
+   "graphs",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-346": {
+  "status": "done",
+  "subpoints": [
+   "1.5.2.3",
+   "1.5.2.2",
+   "1.5.3.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student balances a metre ruler on a pivot at 50.0 cm with object Q at the 90.0 cm mark and a load on the other side. (a) Determine the distance y from the pivot to Q. (b) With a 2.0 N load at x = 21.5 cm, calculate the weight W of Q using W = (x/y) × 2.0 N to suitable significant figures. Repeat with a 3.0 N load at x = 14.8 cm. (c) State and explain whether the two W values are equal within experimental accuracy. (d) Explain how to ensure Q is centred over the 90.0 cm mark. (e) Explain how to overcome the difficulty of finding the exact balance position. (f) From a scale diagram, determine the distance d between the 50.0 cm mark and the ruler's centre of mass.",
+  "skills": [
+   "readings",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-300": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.3",
+   "4.2.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates a resistance wire using a circuit with a resistor, switch, ammeter and a crocodile clip that sets the length l of wire. Part (a) asks for a voltmeter to be drawn across length l. Part (b) asks for the V and I readings to be taken from analogue meter scales at l = 20.0 cm and entered in a table, then R = V/I to be calculated. Part (c) asks for a graph of R against l, with a best-fit line. Part (d) asks for the gradient G, taken as the resistance per unit length R0. Part (e) asks for one practical reason why other students' readings might differ.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "graphs",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-305": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.1",
+   "4.2.4.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Plan an experiment to investigate how the resistance of a low-voltage filament lamp changes as the current through it increases. The apparatus is a power supply, lamp, ammeter, voltmeter and connecting wires, plus other normal laboratory items. The answer should include a circuit diagram, a brief method that says how to change the current (for example a variable resistor or a variable supply voltage), a table with headings and units for V, I and R = V/I, and an explanation of how to use the readings to reach a conclusion about how the resistance changes.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-295": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.3",
+   "2.3.3.7",
+   "2.3.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student compares the cooling of 150 cm^3 of hot water in beaker A (covered with black card) and beaker B (covered with shiny metal foil). Each beaker has a lid and a thermometer. Parts ask for: reading room temperature from a thermometer scale; a precaution for an accurate temperature reading; adding units to table headings (time and temperature every 30 s); a conclusion on whether surface colour affects cooling rate, justified from the data; calculating average cooling rates for A and B with units; suggesting an extra experiment to test whether the black card acts as an insulator; naming two variables to control; and predicting how beaker A's cooling rate would compare if the theory is correct.",
+  "skills": [
+   "readings",
+   "tables",
+   "conclusions",
+   "calculations",
+   "precautions",
+   "planning"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-297": {
+  "status": "done",
+  "subpoints": [
+   "2.2.1.1",
+   "2.1.3.1"
+  ],
+  "section_ok": false,
+  "suggested_section": "1.7",
+  "difficulty": 3,
+  "text": "Plan an experiment to investigate how the bounce height of a hollow rubber squash ball changes as its temperature rises. Apparatus given: squash balls, standard heating equipment, a beaker big enough for a ball, and cold water. The answer must list additional apparatus (e.g. thermometer, metre rule, stopwatch), explain the method with precautions for reliable results (optionally with a diagram), state the key variables to keep constant (drop height, same ball, surface), draw a results table with column headings, and explain how the readings would be used to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "precautions",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-326": {
+  "status": "retry",
+  "attempts": 1,
+  "error": "missing or invalid tags in response: no answer for this question in the response",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-330": {
+  "status": "retry",
+  "attempts": 1,
+  "error": "missing or invalid tags in response: no answer for this question in the response",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-321": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.2",
+   "3.2.4.1",
+   "3.2.3.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "Plan an experiment to investigate how the colour of light affects the focal length of a converging lens, using f = uv/(u+v). Apparatus: illuminated object, coloured filters, converging lens, screen and metre ruler. The answer must include a labelled diagram of the arrangement, a brief method with the measurements to take (u and v for a sharp image with each filter), a table with column headings (not filled in) and a statement of how the calculated f values would be used to reach a conclusion. Control variables should be stated and results repeated for each colour.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-324": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.2",
+   "3.2.3.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the focal length of a converging lens using an illuminated object, lens and screen on a bench. (a) Describe the technique for getting a sharp image on the screen: initial screen position and how to find an accurate position. (b) Calculate u/v for u = 20.0 cm in Table 3.1. (c) Plot a graph of u/cm against u/v starting at the origin and draw the best-fit line. (d) Read the intercept u0 where u/v = 0, and find the gradient, equal to f, showing the construction on the graph. (e) Suggest one precaution to ensure accurate measurements.",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-298": {
+  "status": "done",
+  "subpoints": [
+   "1.4.2",
+   "1.1.1",
+   "1.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the diameter of a marble and the density of its material by two methods. Method 1: measure the length D of five marbles in a row on a full-size figure with a ruler, calculate the average diameter d1, and explain why measuring five is more accurate than measuring one. Method 2: describe, with a diagram, how two wooden blocks and a marble give an accurate diameter. Then read top pan balance values M0 and M5 and calculate the mass of one marble. Read measuring cylinder volumes V1 and V2, calculate the volume of one marble, and calculate density ρ = m/V. Finally give one source of inaccuracy and one improvement.",
+  "skills": [
+   "readings",
+   "calculations",
+   "precautions",
+   "planning"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-301": {
+  "status": "done",
+  "subpoints": [
+   "1.2.1",
+   "1.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "Plan an experiment to investigate how the range of a ball launched through the air depends on the launch angle. Apparatus: a flexible channel bent to different angles, and balls of different diameter and mass. Range is the horizontal distance travelled after leaving the end of the channel until hitting the floor. The plan should list additional apparatus, briefly explain the procedure (the figure may be annotated), state key variables to keep constant, draw a table with column headings for the readings (no data entered), and explain how to use the results to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-358": {
+  "status": "done",
+  "subpoints": [
+   "1.4.2",
+   "1.1.1",
+   "1.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the density of a glass ball by displacement. A measuring cylinder with about half full of water is placed on a top-pan balance (m1 = 125.6 g). Asks for a balance technique for an accurate reading, reading the water volume V1 from a measuring cylinder diagram, and two techniques for accurate volume reading. Four glass balls are added (m2 = 132.8 g, V2 = 94 cm^3). Calculate the mass and volume of one ball, then the density with its unit using rho = m/V. Finally suggest two improvements for a more accurate volume of a ball.",
+  "skills": [
+   "readings",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-359": {
+  "status": "done",
+  "subpoints": [
+   "1.5.1.2",
+   "1.5.1.9",
+   "1.5.1.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the behaviour of a spring hung from a clamp stand beside a metre ruler. Describe two techniques for accurately measuring spring length, then read the unloaded length l0 from a diagram, excluding the end loops, and show the measurement. Complete a table of load L (1.0 to 5.0 N), length l and extension x = l - l0. Plot a graph of L against x from the origin and draw a best-fit line. State and explain whether the line shows L and x are directly proportional.",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-362": {
+  "status": "done",
+  "subpoints": [
+   "1.5.2.3",
+   "1.5.2.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student balances a metre ruler on a pivot at the 50.0 cm mark. Object P is placed at a set distance x from the pivot and object Q is moved until the ruler balances, giving distance y. Five pairs of x and y values are given in a table. Parts: (a) plot a graph of y against x and draw a best-fit line; (b) find the gradient G, showing the method on the graph; (c) use G = WP/WQ with WP = 2.0 N to calculate WQ; (d) explain, with a diagram, how to place the centre of P accurately on the 10.0 cm mark.",
+  "skills": [
+   "graphs",
+   "calculations",
+   "precautions",
+   "readings"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-366": {
+  "status": "done",
+  "subpoints": [
+   "1.4.2",
+   "1.4.1",
+   "1.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the density of a wooden block by two methods. Method 1: measure length, width and height from a full-size diagram to the nearest mm, calculate the volume, read the mass from a balance (16.42 g) to the nearest gram, and calculate density ρ1 = M/V. Method 2: the block floats in beaker X, and water is poured from a measuring cylinder into beaker Y until the levels match. Read the cylinder volumes V1 and V2, find the displaced volume V, and calculate ρ2 = kV/VB. Then decide whether ρ1 and ρ2 agree within 10%, and state a technique used to match the water levels.",
+  "skills": [
+   "readings",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-307": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.5",
+   "2.2.3.5",
+   "2.3.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the cooling of 200 cm^3 of hot water in a lidded beaker, with a thermometer clamped in the water. (a) Read the room temperature from a thermometer scale diagram. (b) Complete the column headings (t/s, θ/°C) and enter the times at 30 s intervals for seven temperature readings. (c) Calculate the temperature decrease over 180 s and the average rate of cooling with its unit. (d) Suggest two changes that would increase the cooling rate without changing the starting temperature. (e) State a precaution for accurate temperature readings and explain it. (f) Explain why a measuring cylinder is read at the bottom of the meniscus.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-313": {
+  "status": "done",
+  "subpoints": [
+   "2.3.4.1",
+   "2.3.1.1",
+   "2.3.3.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Plan an experiment to compare the effect of lids of different thicknesses on the rate of cooling of hot water in a beaker. Apparatus given: a beaker, a supply of hot water and insulating material from which lids can be cut. The answer should list additional apparatus, explain how to do the experiment including the measurements needed to determine the rate of cooling, state the key variables to keep constant, draw a table with column headings for the readings, and explain how to use the readings to reach a conclusion. A diagram is optional.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-275": {
+  "status": "done",
+  "subpoints": [
+   "2.2.2.1",
+   "2.3.4.1",
+   "2.3.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student mixes 100 cm^3 of hot water in a beaker with successive 20 cm^3 portions of cold water, measuring the temperature after each addition. Parts: (a) mark a room temperature of 22 °C on a thermometer scale; (b) complete the table column headings with units for V and temperature; (c) plot a graph of temperature against total volume and draw a best-fit curve; (d) explain why cold water is added without delay and why the water is stirred before reading; (e) suggest two ways to reduce thermal energy loss from the beaker; (f) name the apparatus for measuring volume (measuring cylinder).",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-281": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.9",
+   "2.3.4.1",
+   "2.2.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "Plan an experiment to investigate whether the rate of cooling of hot water in a glass beaker over 5 minutes depends on the initial temperature. Available: cold water, electric kettle, 250 cm^3 beaker, measuring cylinder, plus other common apparatus. The plan must list extra apparatus (thermometer, stopwatch), describe the method and measurements with accuracy steps, state the variables to control (volume of water, beaker, surroundings), give a results table without readings, and explain how rate of cooling is calculated as temperature decrease divided by time to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-355": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.3.2.10",
+   "4.2.3.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the resistance of identical resistance wires connected in parallel, using a circuit with a protective resistor Rp, an ammeter, a switch and crocodile clips A, B and C on 80.0 cm lengths of wire. Parts ask for a voltmeter to be drawn across X and Y, an arrow marking the 80.0 cm length on the wire, and readings of V and I from analogue meters. She then calculates R = V/I for circuits A, B and C and RB = 2R and RC = 3R. She decides whether RA, RB and RC are equal, explains why Rp must stay in place, and suggests how to reduce wire heating.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-360": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.3.2.4",
+   "4.3.2.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates circuits containing different combinations of identical resistors of resistance X: one resistor, four resistors in two parallel series pairs, and nine resistors in three parallel branches of three. Each circuit has a battery, switch, ammeter and voltmeter. She reads analogue voltmeter and ammeter scales into a table and calculates R = V/I to 2 significant figures. She judges whether the results support the theory that circuits 1 and 2 have the same resistance, and predicts the resistance of circuit 3. Further parts ask for an advantage of a digital meter, converting 290 mA to amperes, and two reasons for opening the switch after readings.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 12,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-323": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.4",
+   "2.3.3.5",
+   "2.2.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Cooling of hot water in beaker A placed inside beaker B containing 100 cm^3 of cold or warm water, with thermometers and a lid. (a) Read the thermometer scale for the initial cold-water temperature. (b) Give a precaution for accurate temperature readings. (c) From a table of temperature against time for the two surrounding-water temperatures, conclude how the surrounding temperature affects the rate of cooling, quoting values. (d) Calculate the average cooling rate with its unit. (e) State two other variables to control. (f) The surrounding water had warmed to 49 °C: explain how this affects the results and R, and suggest a change to reduce the effect.",
+  "skills": [
+   "readings",
+   "precautions",
+   "conclusions",
+   "calculations"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-329": {
+  "status": "done",
+  "subpoints": [
+   "2.3.4.1",
+   "2.3.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Plan an experiment to investigate how the thickness of insulation around a glass beaker affects the rate of cooling of hot water in it. Apparatus given: glass beaker, hot water supply, lid, strips of insulation cut to size. The plan must list additional apparatus (e.g. thermometer, stopwatch), explain the procedure and the measurements needed to find the cooling rate, state the key variables to keep constant, draw a results table with column headings, and explain how to use the readings to reach a conclusion. A diagram is optional.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-299": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.5",
+   "2.2.2.1"
+  ],
+  "section_ok": false,
+  "suggested_section": "2.2",
+  "difficulty": 2,
+  "text": "A student investigates the cooling of 100 cm^3 of hot water in a beaker from different initial temperatures, using a thermometer on a stand. (a) Read room temperature from a thermometer diagram and describe a precaution for an accurate reading. (b) Record the initial temperature for Experiment B, equal to the Experiment A value at 90 s, in a table of temperature against time. (c) Write a conclusion on how the starting temperature affects the cooling rate, citing values. (d) Calculate the average cooling rates x1 and x2 with units, and state whether the results support the suggestion that they should be the same. (e) State two variables to control so the comparison is valid.",
+  "skills": [
+   "readings",
+   "precautions",
+   "calculations",
+   "conclusions",
+   "tables"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-303": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.5",
+   "2.2.2.1"
+  ],
+  "section_ok": false,
+  "suggested_section": "2.2",
+  "difficulty": 2,
+  "text": "A student investigates the cooling of 200 cm^3 of hot water in a beaker, with a thermometer clamped on a stand. (a) Read room temperature from a thermometer scale diagram. (b) Complete the column headings and the time column (30 s intervals) in a table of temperature readings. (c) Calculate the temperature decrease over 180 s and the average rate of cooling with its unit. (d) Suggest a change to the experiment to test whether the cooling rate decreases nearer room temperature, and how to display results to show the trend. (e) Explain why the thermometer is read at right angles. (f) Suggest a precaution for accurately measuring volume in a measuring cylinder.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "planning",
+   "graphs",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-344": {
+  "status": "done",
+  "subpoints": [
+   "3.2.2.2",
+   "3.2.2.1",
+   "3.2.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Ray-trace of refraction through a transparent rectangular block ABCD on a printed sheet with pins P1 to P4. Students draw a normal at N and measure the angle between LN and EN. They measure the distance between pins P1 and P2 and judge whether it is suitable. They draw the line through P3 and P4, label points F, G, H and J, and measure angles alpha and beta with CD. They state whether the results support alpha equal to beta, and justify the answer with values. They describe two techniques for accurate results and give one reason why different students get different results.",
+  "skills": [
+   "readings",
+   "drawings",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-348": {
+  "status": "done",
+  "subpoints": [
+   "3.2.2.2",
+   "3.2.2.1",
+   "3.2.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Ray-trace experiment on refraction in a transparent block ABCD, with pins P3 and P4 already marked on the sheet. Students draw a normal NL 2.0 cm from A and label S. They draw a ray RS at incidence angle 30° and mark suitable pin positions on it. They draw the line through P3 and P4 to meet the normal at E, label F, and measure the angle theta. They tick the best pin separation (5.0 cm) and suggest two techniques for an accurate ray-trace. They also list suitable further values of angle i for testing the relationship between i and theta.",
+  "skills": [
+   "readings",
+   "drawings",
+   "precautions",
+   "planning"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-372": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.3.2.6",
+   "4.3.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the resistance of combinations of identical resistors connected in parallel. (a) Complete a circuit diagram by adding a voltmeter across the resistor and an ammeter in series. (b) Read the current from an analogue ammeter scale and record it in a table. (c) Complete the table column headings with units, calculate R = V/I for one resistor, describe the relationship between the number of resistors and the resistance using values from the table, and suggest two improvements to reduce heating of the resistors. (d) Identify the anomalous reading in repeat ammeter readings for three resistors and suggest a reason for it.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-333": {
+  "status": "done",
+  "subpoints": [
+   "1.5.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Plan an experiment to investigate how much composite wood strips, made of two or more glued identical layers, bend when loaded at one end. The strip is clamped to a bench as in Fig. 4.2. The answer must state the variable tested (number of layers), list additional apparatus (load, ruler), explain the method (measure the end's deflection), state the key variables to keep constant, draw a results table with column headings, and explain how to use the readings to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-334": {
+  "status": "done",
+  "subpoints": [
+   "1.5.1.9",
+   "1.1.3",
+   "1.5.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the spring constant k of a spring by two methods. Method 1: a 500 g mass on a spring oscillates; read a stop-watch for 20 oscillations, record t, calculate period T, suggest an improvement to increase accuracy, and calculate k1 = 19.7/T^2. Method 2: measure the spring length on a one-quarter scale drawing and calculate the actual stretched length l. Complete the table of l against mass m, plot a graph of l against m, find the gradient G, calculate k2 = 1/G, and compare k1 and k2 within 10% with a calculation.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "graphs",
+   "precautions",
+   "conclusions"
+  ],
+  "marks": 13,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-364": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.3",
+   "3.2.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates real images formed by a converging lens, using an illuminated triangular object, lens and screen on a bench. (a) Measure the object height h_O from a diagram, in cm to the nearest mm, with the unit. (b) With the object 20.0 cm from the lens, measure the lens-to-screen distance v on a 1/5 scale diagram and calculate the actual V. (c) Calculate magnification m1 = h1/h_O from h1 = 3.3 cm, to a suitable number of significant figures. (d) With the lens moved to distance V, h2 = 0.6 cm; calculate m2. (e) State whether the results support m1 × m2 = 1.00 and justify. (f) Suggest two techniques for judging the sharpest image position.",
+  "skills": [
+   "readings",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-312": {
+  "status": "done",
+  "subpoints": [
+   "3.2.1.3",
+   "3.2.1.4",
+   "3.2.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates reflection of light by two plane mirrors set at 100° using a full-size ray-trace sheet and pins. Parts ask: draw a normal to the mirror at N and label L; measure the acute angle between AN and the mirror; measure the distance between pins P1 and P2 and judge whether it suits accurate ray tracing; draw the line through P3 and P4 and label R and B; repeat for 40° with pins P5 and P6, drawing line CT and measuring the angle alpha between BR and CT; state a relationship between alpha and the angles theta1 and theta2 using results; suggest two precautions for accuracy; and give one reason why careful students get different results.",
+  "skills": [
+   "readings",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-316": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.3",
+   "3.2.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates magnification of the image formed by a converging lens, with an illuminated object, lens and screen on a bench, Fig. 3.1 drawn to 1/10 scale. Parts ask: measure the object height h_O on Fig. 3.2; measure u on the scale diagram; determine the actual image distance V for U = 20.0 cm from the measured v, showing working; calculate magnification m = V/U and the ratio h_I/h_O in a table; state whether the results for U = 20.0 and 30.0 cm support the suggestion that m equals h_I/h_O, justified with the data; and suggest how to continue with the same apparatus to test this suggestion.",
+  "skills": [
+   "readings",
+   "calculations",
+   "tables",
+   "conclusions",
+   "planning"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-363": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.1",
+   "4.2.4.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A circuit with a switch, an ammeter, a voltmeter and a resistance wire BC of length l is used to find the wire's resistance. (a) Read the current and p.d. from the analogue meter diagrams, giving units. Calculate the resistance R1 = V/I and the resistance per cm of the 50 cm wire. (b) Count the turns N of the same wire wound on a rod, then calculate its length l1 = N*pi*d from the diameter d = 2.3 cm. (c) Calculate R2 from the given V2 and I2, then the length l2 = R2/r to the nearest mm. (d) Say whether l1 or l2 is more accurate and give a reason comparing the two methods.",
+  "skills": [
+   "readings",
+   "calculations",
+   "precautions",
+   "conclusions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-368": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.3.3.3",
+   "4.3.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Resistor X is in series with a known resistor R, which is changed from 10 to 33 ohms. (a) Draw a voltmeter in parallel with X on the circuit diagram and read the p.d. from an analogue voltmeter scale for R = 10 ohm. (b) Calculate 1/V for each reading and record it to 2 significant figures in the table. (c) Plot a graph of 1/V against R from the origin and draw a best-fit line. (d) Find the gradient G, showing the working on the graph. (e) Read the y-intercept c. (f) Calculate Rx = c/G to the nearest ohm.",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "calculations"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-317": {
+  "status": "done",
+  "subpoints": [
+   "2.2.3.7",
+   "2.2.3.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Planning task: a student investigates the time for water in a shallow dish to evaporate to dryness when heated from above by a constant-power infrared heater. Available: water at room temperature and a metre ruler. The candidate must plan an experiment on how one factor (such as heater height, water volume or surface area) affects the evaporation time. They must state additional apparatus (e.g. stopwatch, measuring cylinder), explain the method, list the key variables kept constant, draw a table with column headings, and explain how the readings would be used to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-320": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.5",
+   "2.2.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the cooling of 200 cm^3 of hot water in a beaker with a thermometer. (a) Read room temperature from a thermometer scale diagram. (b) Complete the time column (30 s intervals) and the column headings with units in a table of temperature readings. (c) Calculate temperature decreases over successive 90 s periods and the differences between water temperature and room temperature. (d) Decide whether results agree with the suggestion that the temperature fall is greater when the starting temperature is greater, justifying with the results, and suggest how to continue the experiment. (e) Estimate the water temperature after a further 90 s.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "planning"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-353": {
+  "status": "done",
+  "subpoints": [
+   "1.7.1.5",
+   "1.7.1.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Planning question. A metal ball rolls from rest down a flexible track supported by two clamps and stands, up the other side, and stops momentarily at height h above the bench. The student must plan an experiment on how one variable (e.g. starting height or ball mass) affects h. The plan states the chosen variable, lists additional apparatus (e.g. metre rule), explains the method, names the key variables to keep constant, draws a results table with column headings, and explains how to use the readings to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-354": {
+  "status": "done",
+  "subpoints": [
+   "1.1.1",
+   "1.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 1,
+  "text": "A student finds the volume of a modelling clay block by two methods. Method 1: measure length, width and height from a full-size diagram to the nearest mm and calculate V_A = l x w x h; suggest why V_A is only approximate and how to improve it; explain why a much smaller block gives less accurate measurements. Method 2: read the measuring cylinder volume V1 of water, describe how to read a cylinder accurately, read V2 with the clay submerged on thread, calculate V_B = V2 - V1, and suggest one source of inaccuracy and an improvement.",
+  "skills": [
+   "readings",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-290": {
+  "status": "done",
+  "subpoints": [
+   "2.2.2.3",
+   "2.2.2.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student mixes 100 cm^3 of hot water with 100 cm^3 of cold water in a beaker, with a thermometer in a stand. Part (a) reads room temperature from a thermometer scale. Given the cold, hot and mixture temperatures, the student suggests two precautions for an accurate highest mixture temperature, and calculates the temperature decrease of the hot water and the increase of the cold water, with units. She then calculates the average of the hot and cold temperatures, states whether it equals the mixture temperature within experimental accuracy and justifies this, and gives two requirements for reading a measuring cylinder accurately.",
+  "skills": [
+   "readings",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-294": {
+  "status": "done",
+  "subpoints": [],
+  "section_ok": false,
+  "suggested_section": "1.1",
+  "difficulty": 2,
+  "text": "A student finds the inside diameter of a boiling tube by adding measured volumes of water from a measuring cylinder and measuring the height of the water level above the bench. She suggests a precaution for accurately measuring the initial height h0, and measures the new height h from a full-size diagram for 5.0 cm^3. She calculates the height increase H = h - h0 and completes a table. She plots V against H, finds the gradient, and calculates D = sqrt(4G/π). She explains why a small initial volume of water is needed, and why adding 1.0 cm^3 volumes is inaccurate for a narrow test-tube.",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-315": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.5",
+   "4.2.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the resistance of a resistance wire using a circuit with a switch, ammeter, voltmeter and a sliding contact C at length l from end B. Meter scales are shown. Part (a): read the current and the p.d. for l = 20.0 cm, calculate R = V/I and R/l, and complete the column headings with units. Part (b): use R/l values for 60 cm and 100 cm to draw and justify a conclusion about the relationship between R and l (R proportional to l). Part (c): use the table values to estimate the resistance of 2.000 m of wire, showing working.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-319": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.1",
+   "4.2.4.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the resistance of a wire using a circuit with a switch, ammeter, voltmeter and sliding contact S at length l from B. Part (a): read the current from an analogue ammeter and the p.d. from a voltmeter for l = 40.0 cm. Part (b): calculate R = V/I for l = 40 to 80 cm from given p.d. values and complete the table column headings with units. Part (c): plot a graph of R against V starting both axes at the origin and draw the best-fit line. Part (d): determine the gradient G, showing the construction on the graph.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "graphs"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-318": {
+  "status": "done",
+  "subpoints": [
+   "1.1.3",
+   "1.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates how the period of a simple pendulum depends on the distance d from the clamp to the centre of the bob. For d = 50.0 cm he reads a digital stop-watch for 10 oscillations, calculates the period T and T^2, and adds units to the table headings. A second row for d = 100.0 cm is given. Questions ask how to test whether T^2 is directly proportional to d, suggest further values of d, explain with a diagram how to measure d accurately, and explain why timing 10 oscillations is more accurate than timing one.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "planning",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-322": {
+  "status": "done",
+  "subpoints": [
+   "1.4.2",
+   "1.4.1",
+   "1.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the density of sand by two methods. Method 1: she reads the balance for an empty measuring cylinder and for the cylinder with sand, finds the mass m, uses the sand volume of 108 cm^3 and calculates density with a unit. Method 2: she adds 100 cm^3 of water to the sand, reads the new water level V2 from a magnified scale, and calculates density from m/(V2 - k). She also draws the correct line of sight for reading the meniscus. Final parts ask why method 1 is unsuitable for the particle density, why method 2 is more accurate, and for two sources of inaccuracy.",
+  "skills": [
+   "readings",
+   "calculations",
+   "precautions",
+   "conclusions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-293": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.3",
+   "4.2.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Planning task: a student investigates how the resistance of a resistance wire changes as tension is increased by adding loads to a hanger hooked over a pulley. The apparatus is a clamped wire, power source, ammeter, voltmeter, crocodile clips, loads and a hanger. Candidates complete the circuit diagram with a voltmeter across the wire, explain how to carry out the investigation, state the variables to keep constant, draw a table with column headings (load or tension, p.d. V, current I, resistance R = V/I), and explain how the readings would be used to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-296": {
+  "status": "done",
+  "subpoints": [
+   "4.3.2.10",
+   "4.3.2.9",
+   "4.2.4.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Circuit with resistor S in series with parallel resistors P and Q, an ammeter and a switch. Candidates complete the circuit by adding a voltmeter across the parallel pair. They read analogue voltmeter and ammeter scales for V and total current I_T, and calculate R_PQ = V/I_T. They read V_S and calculate R_S. They read I_P and I_Q and decide whether the results support I_T = I_P + I_Q, justifying with values. Finally they draw the variable resistor symbol, mark where to connect it to control the current in S, and state a disadvantage of swapping in different fixed resistors instead.",
+  "skills": [
+   "readings",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-350": {
+  "status": "done",
+  "subpoints": [
+   "3.2.1.3",
+   "3.2.1.4",
+   "3.2.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates reflection of light by a plane mirror using a ray-trace. Candidates draw a normal at M to line LN and mark Q on line PR 10.0 cm below. They draw a 14.0 cm line OM at 10 degrees to the normal, then draw the reflected ray through X1 and X2 to meet PR at T. They measure QT (a) and MT (b), calculate r = a/b to 2 s.f. and complete a table with values for 20 and 30 degrees. They decide whether r is directly proportional to theta, justifying with values, suggest how to gain more confidence in the conclusion, and give one source of inaccuracy.",
+  "skills": [
+   "drawings",
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-356": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.3",
+   "3.2.3.4",
+   "3.2.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the image formed by a converging lens using an illuminated triangular object, lens and screen on a bench. Candidates describe a technique to get a sharp image, measure image height h_I from a full-size screen diagram, and calculate D = 1/h_I for u = 20.0 cm. They plot u against D from tabulated data with a best-fit line, determine the intercept u0 and gradient G, measure object height h_o from a figure, and calculate focal length f = (G/h_o) x k. Finally they describe a difficulty measuring image height and an improvement.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "graphs",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-289": {
+  "status": "done",
+  "subpoints": [
+   "1.2.1",
+   "1.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 3,
+  "text": "Planning question. A metal ball rolls down a plastic track clamped at the left; the right-hand end can be raised to different angles to the bench, and the ball leaves the track and lands on the floor. Students must plan an investigation of how the horizontal distance travelled depends on the angle of the right-hand end. They list extra apparatus (protractor, metre rule, carbon paper), describe the method and measurements, state the key variables to keep constant (same ball, release point), draw a results table with headings, and explain how to reach a conclusion from the results.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-292": {
+  "status": "done",
+  "subpoints": [
+   "1.5.2.3",
+   "1.5.2.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A metre rule balances on a pivot with an object Q fixed at the 90.0 cm mark. (a) Read the balance point S from a magnified scale diagram. (b) Suggest how to get an accurate scale reading given the rule is 4 mm thick and the pivot is under it (avoid parallax). (c) Add the unit to the 1/P column in a table of load P and distance a. (d) Plot a graph of a against 1/P, starting the y-axis at 30. (e) Determine the gradient G, showing the working on the graph. (f) Give the distance d between the pivot and Q to a suitable number of significant figures.",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-310": {
+  "status": "done",
+  "subpoints": [
+   "1.5.2.5",
+   "1.5.2.3",
+   "1.5.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the mass of a metre ruler by balancing it on a pivot with a 20 g circular load placed at the 5.0 cm mark. (a) Read the distance d0 of the load centre from the zero end using a not-to-scale ruler diagram. (b) Describe a technique for getting the ruler as near as possible to balance, and calculate b/a for M = 20 g in the table of M, a, b and b/a. (c) Plot M against b/a and draw the best-fit line. (d) Find the gradient G, which is numerically equal to the ruler's mass, and state it with its unit. (e) Suggest how to test that the centre of mass is at 50.0 cm, and how the procedure changes if it is at 48.7 cm.",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "calculations",
+   "precautions",
+   "planning"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-314": {
+  "status": "done",
+  "subpoints": [
+   "1.5.2.5",
+   "1.5.2.3",
+   "1.5.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student determines the weight of a metre ruler by balancing it on a pivot with a load P placed at several marks (90, 85, 80, 75 and 70 cm). (a) Calculate distance a from the 90.0 cm mark to the pivot when it balances at 75.0 cm, and record it in the table of a and b. (b) Plot a graph of a against b, starting the y-axis at 0 and choosing a suitable x-axis start, and draw the best-fit line. (c) Find the gradient G, showing the working on the graph. (d) Calculate the weight W, which equals 2G. (e) Give a practical reason why a and b are hard to read accurately. (f) Explain how to find the centre of mass of the ruler using only the apparatus provided.",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "calculations",
+   "precautions",
+   "planning"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-285": {
+  "status": "done",
+  "subpoints": [
+   "3.2.2.1",
+   "3.2.2.2",
+   "3.2.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Plan an experiment to investigate how the concentration of a transparent gel block affects the angle at which a narrow ray of light is refracted when passing from air into the gel. Apparatus given: gel samples of labelled concentrations (g/cm^3) and a ray-lamp. Students list additional apparatus (e.g. protractor, ruler, paper, pencil), explain the method and measurements (angles of incidence and refraction), state the key variable to keep constant (angle of incidence), draw a results table with column headings, and explain how to use the readings to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-291": {
+  "status": "done",
+  "subpoints": [
+   "3.2.1.3",
+   "3.2.1.4",
+   "3.2.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A ray-trace experiment on the image position in a plane mirror. On a sheet, the student draws a normal NL to the mirror line MR, labels point B, and draws a 7.0 cm line at an angle of incidence of 30 degrees to the normal. He suggests a suitable separation for pins P1 and P2 with a reason, then draws a line through P3 and P4 and measures the angle beta. He adds units to Table 2.1 and calculates (alpha + beta) for 45 degrees. He suggests a relationship, proposes further incidence angles, and gives a practical reason for deviation from theory.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "precautions",
+   "planning"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-304": {
+  "status": "done",
+  "subpoints": [
+   "3.2.2.2",
+   "3.2.2.1",
+   "3.2.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Ray-trace investigation of refraction using a semicircular transparent block. Part (a): draw and label the normal NL and point C on the ray-trace sheet. Part (b): draw line DC at i = 30° to the normal and mark pin positions P1 and P2. Part (c): join pins P3 and P4, extend to AB and label E, then measure the angle alpha between NL and CE. Part (d): state one precaution for an accurate ray trace. Part (e): block moved, light enters through the curved side; measure the angle beta between AB and CF and calculate theta between CF and the normal. Part (f): decide whether alpha equals theta and justify using the results.",
+  "skills": [
+   "readings",
+   "calculations",
+   "conclusions",
+   "precautions",
+   "drawings"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-308": {
+  "status": "done",
+  "subpoints": [
+   "3.2.2.2",
+   "3.2.2.1",
+   "3.2.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Ray-trace investigation of refraction using a semicircular transparent block. Part (a): draw and label normal NL and point C, draw line DC at i = 20° to the normal, and mark pin positions P1 and P2. Part (b): join P3 and P4, extend to AB, label E, and measure the acute angle theta between NL and EC; part (c) asks for one precaution for accuracy. Part (d): block repositioned with light entering the curved side; draw the line through P5 and P6 to C, label G, measure alpha between AB and GC, calculate beta between GC and the normal. Part (e): state whether beta equals i = 20° and justify.",
+  "skills": [
+   "readings",
+   "calculations",
+   "conclusions",
+   "precautions",
+   "drawings"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-283": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.5",
+   "2.2.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the cooling of hot water in a beaker, with a thermometer clamped on a stand. (a) Read room temperature from an enlarged thermometer scale. (b) Describe one technique for accurate temperature readings. (c) Estimate the temperature at 300 s from the trend in a table of temperature every 30 s. (d) Calculate average cooling rates over the first, middle and last 90 s, with units. (e) Describe the pattern of cooling rate, justified with the results, and estimate the final temperature after several hours. (f) Predict how cooling rates compare if the starting temperature is lower, explain it, and state one variable to control.",
+  "skills": [
+   "readings",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-288": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.5",
+   "2.2.2.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates how starting temperature affects the cooling rate of water in a beaker, with a thermometer on a stand. (a) Read room temperature from a thermometer scale. (b) Complete the time column of a table for readings every 30 s of 200 cm^3 of hot water. (c) Calculate the temperature decrease over 180 s and the average cooling rate with unit. (d) For warm water, calculate the decrease over 90 s and the cooling rate. (e) Write a conclusion on the effect of initial temperature on cooling rate, justified with values. (f) State two requirements for accurately reading a measuring cylinder. (g) Suggest two variables to keep constant.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-284": {
+  "status": "done",
+  "subpoints": [
+   "4.3.2.4",
+   "4.2.4.2",
+   "4.3.2.10"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates circuits with resistors R1 and R2 arranged in parallel (circuit A), R1 alone (circuit B) and R1 and R2 in series (circuit C), between terminals P and Q, with a protective resistor Rp, an ammeter and a switch. Tasks: complete the circuit with a voltmeter across PQ; read V and I from analogue meter scales and enter them in a table; calculate R = V/I for each circuit; calculate RA, RB and RC and decide whether they should be equal, justifying with values; explain why Rp must stay in place using the 3 V supply; draw the variable resistor symbol and state one advantage of using one to control the current.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-287": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.1",
+   "4.3.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the resistance of a lamp using a circuit with a lamp, a switch, an ammeter and a resistance wire CE with a sliding contact S. Tasks: draw a voltmeter across the lamp; read V1 and I1 from analogue meters with S near C and calculate R1 with its unit; with S at the mid-point D and near E, use the given V and I values to calculate R2 (to a suitable number of significant figures) and R3; complete statements about how lamp brightness and lamp resistance change as more wire is included; draw a circuit with a variable resistor replacing the wire, including an ammeter and a voltmeter.",
+  "skills": [
+   "readings",
+   "calculations",
+   "conclusions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-349": {
+  "status": "done",
+  "subpoints": [
+   "2.2.2.3",
+   "2.2.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Plan an experiment to compare how quickly five 12 V electrical heaters raise the temperature of water to boiling point. Apparatus available: five heaters, beakers, water, 12 V power supply and leads, plus other normal laboratory equipment. The answer must list additional apparatus (thermometer, stopwatch, measuring cylinder), explain the method and the measurements taken, state key variables kept constant (volume and starting temperature of water, same beaker), draw a results table with column headings, and explain how results lead to a conclusion about which heater is most efficient.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-352": {
+  "status": "done",
+  "subpoints": [
+   "2.3.3.1",
+   "2.3.3.5"
+  ],
+  "section_ok": false,
+  "suggested_section": "2.2",
+  "difficulty": 2,
+  "text": "A student investigates the cooling of 60 cm^3 of hot water in a beaker with a thermometer on a stand. Room temperature is 21.5 °C. Parts: read the thermometer in Fig. 3.2 to the nearest 0.5 °C and complete the time column of Table 3.1 (one-minute intervals for 5 minutes); explain why the student waits 30 s before measuring and how readings are made accurate; calculate temperature decrease in the first two minutes; calculate the average rate of cooling R1 with unit and R2 for the final two minutes; write a conclusion comparing the rates; estimate the temperature after a further 5 and 50 minutes.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-309": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Planning question. A circuit has a switch, an ammeter and two electrodes dipping into a conducting liquid in a container. Students must plan an experiment to investigate how the current changes as the distance between the electrodes is changed. They should briefly explain the method, state the key variables to keep constant (for example the p.d. of the supply, liquid, depth of immersion, electrode size), draw a results table with column headings, and explain how to use the readings to reach a conclusion.",
+  "skills": [
+   "planning",
+   "tables",
+   "conclusions"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-311": {
+  "status": "done",
+  "subpoints": [
+   "4.3.2.6",
+   "4.2.4.1",
+   "4.2.4.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates resistor U in series with 3 ohm resistors, with different parallel combinations between P and Q. (a) Complete the circuit with a voltmeter across U. (b) Read analogue voltmeter and ammeter scales and record V and I for circuit A. (c) Circuits B and C use two and three 3 ohm resistors in parallel; calculate R = V/I for U in each case and state whether the results support the suggestion that R is the same, with justification. (d) Add a variable resistor to the circuit and explain an advantage of this method. (e) State how a graph of p.d. against current would confirm proportionality.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "conclusions",
+   "planning"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-276": {
+  "status": "done",
+  "subpoints": [
+   "3.2.1.3",
+   "3.2.1.4",
+   "3.2.1.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Ray-trace experiment with a plane mirror on a ray-trace sheet (Fig. 3.1, mirror line MR, pins P3 and P4, eye position). Student marks pins P1 and P2 on line AB at a suitable separation, draws a line through P3 and P4 to meet MR and measures the acute angle alpha with MR. The mirror is turned through 180 degrees and a reflected ray BD of 10.0 cm is drawn with angle of reflection equal to the 50 degree angle of incidence. Student suggests a relationship between alpha and beta with justification, and states two techniques for an accurate ray trace.",
+  "skills": [
+   "readings",
+   "drawings",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-280": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.3",
+   "3.2.3.4",
+   "3.2.3.2"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Student investigates the image formed by a converging lens using an illuminated triangular object, lens and screen at distance D = 80.0 cm. Measures object distance x on a one-fifth scale diagram and calculates actual X. Second sharp diminished image gives Y = 59.8 cm; draws the diminished inverted image, calculates d = Y - X, and finds focal length f1 from f = (D^2 - d^2)/4D to 3 s.f. Repeats with D = 100.0 cm to get f2, then decides whether f1 and f2 are equal within 10% using a calculation. Finally states a focusing technique and why a darkened room helps.",
+  "skills": [
+   "readings",
+   "calculations",
+   "drawings",
+   "conclusions",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-336": {
+  "status": "done",
+  "subpoints": [
+   "3.2.2.1",
+   "3.2.2.2",
+   "3.2.2.7"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Ray-trace refraction experiment with a rectangular transparent block ABCD on a full-size ray-trace sheet. The student draws a normal at E, labelling N, M and the point where it meets CD, and measures the angle of incidence. The emergent ray is drawn through two crosses. The ray FE is extended to Z, the emergent line is drawn to H and J, and EH is drawn. The student measures l (EH) and the perpendicular distance d, then calculates d/l. The student suggests how to check that d/l is reproducible and one source of inaccuracy. Finally L (GH) is measured and n = 0.866 × l/L is calculated.",
+  "skills": [
+   "readings",
+   "calculations",
+   "precautions",
+   "planning"
+  ],
+  "marks": 10,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-340": {
+  "status": "done",
+  "subpoints": [
+   "3.2.3.2",
+   "3.2.3.3",
+   "3.2.3.4"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "Determining the focal length of a converging lens using an illuminated object, lens and screen on a bench, with object distance u set at 25.0 cm. Part (a) asks for a technique to get the sharpest image. The student measures object height h_O and image height h_I from full-size shapes and calculates W = h_O/h_I. A table of u, h_I and W for five values of u is given. The student plots u against W with a best-fit line, determines the gradient G, and takes f as numerically equal to G. Finally the student explains why larger u values give less accurate W.",
+  "skills": [
+   "readings",
+   "calculations",
+   "graphs",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-302": {
+  "status": "done",
+  "subpoints": [
+   "1.5.2.5",
+   "1.5.3.2",
+   "1.5.2.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student balances a metre ruler on a pivot at 50.0 cm with an object Q centred at the 90.0 cm mark. (a) Calculate the distance y from Q to the 100 cm end. (b) A load P is moved until the ruler balances, and the distance x is measured for P = 2.0 to 6.0 N (table given); describe the main difficulty in doing this accurately. (c) Plot P against x and draw the best-fit line. (d) Use the graph to find x for P = 3.5 N, showing the working on the graph. (e) Explain how to find the centre of mass of the ruler using the Fig. 1.1 apparatus.",
+  "skills": [
+   "calculations",
+   "precautions",
+   "graphs",
+   "planning"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-306": {
+  "status": "done",
+  "subpoints": [
+   "1.5.1.2",
+   "1.5.1.9",
+   "1.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates stretching of a spring hung beside a metre ruler on a clamp stand. (a) Draw a diagram of the spring showing its unloaded length l0 = 16 mm. (b) Loads from 0.20 N to 1.00 N are added and the new lengths l recorded; calculate extension e = l - l0 for each load, record in the table, and complete the column headings with units. (c) Plot a graph of load L (y-axis) against extension e (x-axis) and draw the best-fit line. (d) Use the graph to find the extension eA produced by a 0.50 N load, showing the method on the graph.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "graphs"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-347": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.1",
+   "4.2.4.3"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates how the resistance of a resistance wire BC depends on its length. The circuit has a cell and switch, an ammeter in series with the wire and a voltmeter connected to a sliding contact S. (a) Read the ammeter in Fig. 2.2. (b) Read the voltmeter in Fig. 2.3 for d = 100.0 cm, calculate R = V/I, and complete the column headings with units in Table 2.1. (c) Plot a graph of R against d and draw a best-fit line. (d) Use the graph to find the resistance for d = 75.0 cm, showing the construction on the graph.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "graphs"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-351": {
+  "status": "done",
+  "subpoints": [
+   "4.2.4.2",
+   "4.2.4.1",
+   "4.2.3.5"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the resistance of an unknown resistor Z using a circuit with a gap between X and Y, a switch and a voltmeter. (a) Read the voltmeter V0 from Fig. 2.2. (b) Resistors of 10, 22, 39, 47 and 68 ohm are connected between X and Y, and the voltmeter reading is recorded in Table 2.1. Calculate the current for the 10 ohm resistor to 2 significant figures and calculate the missing V for 47 ohm. (c) Plot V against I from the origin and draw a best-fit line. (d) Determine the gradient. (e) State the gradient as the resistance of Z to the nearest ohm.",
+  "skills": [
+   "readings",
+   "tables",
+   "calculations",
+   "graphs"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-337": {
+  "status": "done",
+  "subpoints": [
+   "1.7.1.5",
+   "1.2.8"
+  ],
+  "section_ok": false,
+  "suggested_section": "1.2",
+  "difficulty": 3,
+  "text": "Plan an experiment to investigate how one variable affects the horizontal distance d travelled through the air by a metal ball that rolls from rest down a flexible track at a bench edge and lands in a tray of sand on the floor. Apparatus: flexible track, clamp, boss and stand, selection of metal balls. The plan must state the chosen variable, list additional apparatus, explain the method, state variables kept constant, draw a table with column headings, and explain how to use the readings to reach a conclusion.",
+  "skills": [
+   "planning"
+  ],
+  "marks": 7,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
+ },
+ "p6-338": {
+  "status": "done",
+  "subpoints": [
+   "1.4.2",
+   "1.4.1",
+   "1.1.1"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the density of modelling clay by two methods. Method 1: measure l, w and h of a block from a diagram to the nearest mm, calculate the volume l×w×h, and suggest why this is only approximate and how to improve it. Read the mass from a top-pan balance (80.4 g) and calculate density with a unit. Method 2: read the weight of a smaller block on a force meter, read the measuring cylinder volumes before and after immersing the clay, describe how to read a measuring cylinder, and calculate density using ρ = W×k/(V2−V1) with k = 100 g/N. Finally decide which density value is more accurate and justify it.",
+  "skills": [
+   "readings",
+   "calculations",
+   "precautions",
+   "conclusions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T03:46:38+00:00"
  }
 }
