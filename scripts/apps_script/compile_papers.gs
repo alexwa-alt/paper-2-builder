@@ -50,7 +50,7 @@ const CONFIG_ALL = {
   components: ["1", "2", "3", "4", "6"],
   outputFolderId: "",                // blank = save in My Drive
   outputName: "all_papers_compiled", // -> all_papers_compiled_part1.pdf ...
-  maxPartMB: 35,
+  maxPartMB: 12,                     // Apps Script has little memory: Biology's picture-heavy files ran out at 35
   stopAfterSeconds: 240,             // leave time to save before Apps Script's 6 minute limit
 };
 const PAPER_TITLES = {
@@ -101,7 +101,8 @@ async function compilePapers() {
 async function compileAll() {
   const started = Date.now();
   const props = PropertiesService.getScriptProperties();
-  const state = JSON.parse(props.getProperty("compileAll") || '{"done":[],"part":1}');
+  // done: groups (subject + paper) completely saved. partial: files of the group in progress that are already saved.
+  const state = Object.assign({ done: [], part: 1, partial: null }, JSON.parse(props.getProperty("compileAll") || "{}"));
   const PDFLib = loadPdfLib_();
 
   // every group = one subject + one paper type, e.g. Chemistry Paper 4
@@ -119,29 +120,48 @@ async function compileAll() {
     }
   }
 
-  let doc = null, bytesIn = 0, inDoc = [];
+  let doc = null, bytesIn = 0, ids = [];
+  let cur = null;               // the group being read: {key, saved: ids of its files that are in a saved part or in doc}
+  let pendingDone = [];         // groups fully read into doc; they count as done once doc is saved
+  const persist = () => props.setProperty("compileAll", JSON.stringify(state));
   const saveNow = async () => {
     if (!doc) return;
-    await saveAll_(doc, state.part++, inDoc.map(g => g.key));
-    state.done.push(...inDoc.map(g => g.key));
-    props.setProperty("compileAll", JSON.stringify(state));
-    doc = null; bytesIn = 0; inDoc = [];
+    const d = doc;
+    doc = null; bytesIn = 0;                          // let the memory go before the (big) save
+    await saveAll_(d, state.part++, ids.length);
+    ids = [];
+    state.done.push(...pendingDone);
+    pendingDone = [];
+    // files of an unfinished group that are now safely saved (so a restart does not repeat them)
+    state.partial = cur && cur.saved.length && state.done.indexOf(cur.key) < 0 ? { key: cur.key, ids: cur.saved.slice() } : null;
+    persist();
   };
+  const timeUp = () => (Date.now() - started) / 1000 > CONFIG_ALL.stopAfterSeconds;
 
   for (const g of groups) {
     if (state.done.indexOf(g.key) >= 0) { Logger.log("Already done: %s", g.key); continue; }
-    const groupBytes = g.wanted.reduce((n, f) => n + f.file.getSize(), 0);
-    if (doc && bytesIn + groupBytes > CONFIG_ALL.maxPartMB * 1048576) await saveNow();
-    if ((Date.now() - started) / 1000 > CONFIG_ALL.stopAfterSeconds) {
-      await saveNow();
-      Logger.log("STOPPED EARLY to stay inside Apps Script's time limit. Run compileAll again to carry on.");
-      return;
+    const before = state.partial && state.partial.key === g.key ? state.partial.ids : [];
+    const todo = g.wanted.filter(f => before.indexOf(f.id) < 0);
+    cur = { key: g.key, saved: before.slice() };
+    let section = before.length ? "continued" : "new";    // the section page to print before the next file
+    for (const f of todo) {
+      // start a new part only before a question paper, so a paper and its mark scheme stay together
+      if (doc && f.kind === "qp" && bytesIn > CONFIG_ALL.maxPartMB * 1048576) {
+        await saveNow();
+        section = "continued";
+      }
+      if (timeUp()) {
+        await saveNow();
+        Logger.log("STOPPED EARLY to stay inside Apps Script's time limit. Run compileAll again to carry on.");
+        return;
+      }
+      if (!doc) { doc = await PDFLib.PDFDocument.create(); section = section || "continued"; }
+      if (section) { await addSectionPage_(PDFLib, doc, g, section === "continued"); section = null; }
+      const n = await appendFile_(PDFLib, doc, f);
+      if (n) { bytesIn += n; ids.push(f.id); cur.saved.push(f.id); }
     }
-    if (!doc) doc = await PDFLib.PDFDocument.create();
-    await addSectionPage_(PDFLib, doc, g);
-    for (const f of g.wanted) bytesIn += await appendFile_(PDFLib, doc, f);
-    inDoc.push(g);
-    Logger.log("Added %s (%s files)", g.key, String(g.wanted.length));
+    pendingDone.push(g.key);
+    Logger.log("Read %s (%s files)", g.key, String(g.wanted.length));
   }
   await saveNow();
   Logger.log("ALL DONE. Parts saved: %s. Put every all_papers_compiled_part*.pdf in one GitHub release.", String(state.part - 1));
@@ -154,22 +174,24 @@ function resetCompileAll() {
 }
 
 /** A page that says which subject and paper the next files belong to. The ingest scripts ignore it; people read it. */
-async function addSectionPage_(PDFLib, doc, g) {
+async function addSectionPage_(PDFLib, doc, g, continued) {
   const font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
   const page = doc.addPage([595, 842]);
   page.drawText("SECTION", { x: 60, y: 760, size: 14, font });
   page.drawText(`${g.job.name} (${g.job.subject})`, { x: 60, y: 710, size: 30, font });
   page.drawText(PAPER_TITLES[g.c], { x: 60, y: 670, size: 20, font });
-  page.drawText(`${g.wanted.length} files follow: each question paper, then its mark scheme`, { x: 60, y: 640, size: 10, font });
+  page.drawText(continued ? "(continued from the previous file)"
+                           : `${g.wanted.length} files in this section: each question paper, then its mark scheme`,
+                { x: 60, y: 640, size: 10, font });
 }
 
-async function saveAll_(doc, part, groupKeys) {
+async function saveAll_(doc, part, fileCount) {
   const bytes = await doc.save();
   const name = `${CONFIG_ALL.outputName}_part${part}.pdf`;
   const blob = Utilities.newBlob(Utilities.base64Decode(Utilities.base64Encode(bytes)), "application/pdf", name);
   const folder = CONFIG_ALL.outputFolderId ? DriveApp.getFolderById(CONFIG_ALL.outputFolderId) : DriveApp.getRootFolder();
   const out = folder.createFile(blob);
-  Logger.log("Saved %s (%s MB; sections: %s)\n%s", name, (bytes.length / 1048576).toFixed(1), groupKeys.join(", "), out.getUrl());
+  Logger.log("Saved %s (%s MB, %s source files)\n%s", name, (bytes.length / 1048576).toFixed(1), String(fileCount), out.getUrl());
 }
 
 /** Append a divider page and then the file's pages. Returns bytes read, or 0 if the file was skipped. */
