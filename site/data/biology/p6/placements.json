@@ -104,11 +104,12 @@
   "updated": "2026-12-09T08:07:06+00:00"
  },
  "p6-103": {
-  "status": "unplaced",
-  "section": null,
-  "attempts": 1,
-  "reason": "Drawing an onion epidermal cell and calculating magnification does not fit any listed section.",
-  "updated": "2026-12-09T08:07:06+00:00"
+  "status": "placed",
+  "section": "4.2",
+  "confidence": "low",
+  "reason": "Placed by hand (Claude did not place this one): draw an onion epidermal plant cell from a photomicrograph and calculate magnification. No section is about cells, so the nearest plant-structure section was used.",
+  "attempts": 3,
+  "updated": "2026-12-09T09:08:09+00:00"
  },
  "p6-104": {
   "status": "placed",
