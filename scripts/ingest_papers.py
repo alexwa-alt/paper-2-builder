@@ -30,6 +30,8 @@ from common import bank_paths, get_bank, load_config, parse_paper, save_json, wr
 
 DIVIDER_RE = re.compile(r"\s*SOURCE FILE\s*\n\s*(\d{4}_[msw]\d{2}_(?:qp|ms)_\d{2})\b")
 TOTAL_RE = re.compile(r"\[Total:\s*(\d+)\]")
+# A mark as printed in the Marks column: "1" in Paper 6, "B1", "C1", "A2" (a type letter and the number) in Paper 4
+MARK_RE = re.compile(r"^[ABCM]?(\d)$")
 LABEL_RE = re.compile(r"^(\d{1,2})(?:\([a-z]+\))?(?:\([ivx]+\))?$")
 
 # Question paper page geometry (points, A4 portrait): header (barcode, page number) above HEADER_Y,
@@ -67,7 +69,8 @@ def is_front_or_back(text):
 def question_start(page):
     """The question number a page opens, or None: a number at the top left, just under the header."""
     for x0, y0, x1, y1, txt, *_ in page.get_text("blocks"):
-        m = re.match(r"(\d{1,2})\s*(?:\n|$)", txt)
+        # "1 \nA train..." normally; question 10 and up print the text on the same line: "10 Fig. 10.1 shows..."
+        m = re.match(r"(\d{1,2})\s*(?:\n|$)", txt) or re.match(r"(1\d)\s+(?=[A-Z(])", txt)
         if m and x0 < 60 and HEADER_Y - 4 <= y0 <= HEADER_Y + 30:
             return int(m[1])
     return None
@@ -79,16 +82,19 @@ def split_questions(doc, first, last, warnings, label):
     for pno in range(first, last + 1):
         page = doc[pno]
         text = page.get_text()
-        if is_front_or_back(text):
-            continue
         n = question_start(page)
+        # the copyright notice can share the last page with the final question, so only a page that opens no
+        # question counts as a cover or back page
+        if n is None and is_front_or_back(text):
+            continue
         if n == expected:
             current = {"q": n, "pages": [], "text": ""}
             questions.append(current)
             expected += 1
         elif n is not None and current:
-            warnings.append(f"{label}: page {pno + 1} looks like the start of question {n} "
-                            f"but question {expected} was expected; kept with question {current['q']}")
+            warnings.append(f"{label}: SKIPPED - page {pno + 1} looks like the start of question {n} but question "
+                            f"{expected} was expected (questions that start part-way down a page are not supported yet)")
+            return []
         if current is None:
             continue   # cover or instruction page before question 1
         current["pages"].append(pno)
@@ -241,7 +247,8 @@ def ms_segments(doc, first, last, warn):
             # the first block on a page keeps the table's header row so the crop reads on its own
             top = table_top if i == 0 else y0
             rect = pymupdf.Rect(cols[0] - 3, top, cols[-1] + 3, y1 + 1)
-            marks = [int(w[4]) for w in words if mx0 <= w[0] < mx1 and w[4].isdigit() and y0 - 1 <= w[1] <= y1
+            marks = [int(m[1]) for w in words if mx0 <= w[0] < mx1 and (m := MARK_RE.match(w[4]))
+                     and y0 - 1 <= w[1] <= y1
                      and w[1] > header_bottom]
             out[q].append((pno, rect, marks))
         if merged:
@@ -332,7 +339,7 @@ def main():
                 warnings.append(f"{ref}: no mark scheme rows found")
             else:
                 status = "ok"
-                if total is not None and mark_sum != total:
+                if total is not None and mark_sum != total and meta["component"] // 10 != 4:
                     warnings.append(f"{ref}: mark scheme marks add up to {mark_sum}, paper says [Total: {total}] - check")
             if total is None:
                 warnings.append(f"{ref}: no [Total: n] line found (cannot cross-check marks)")
