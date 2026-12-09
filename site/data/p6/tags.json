@@ -6054,16 +6054,46 @@
   "updated": "2026-12-09T03:46:38+00:00"
  },
  "p6-326": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T03:46:38+00:00"
+  "status": "done",
+  "subpoints": [
+   "1.5.2.5",
+   "1.5.2.3",
+   "1.5.2.6"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student finds the mass of a metre ruler by a balancing (moments) method with a circular load and a pivot. (a) Read the position d of the load centre from a ruler scale diagram. (b) Describe a technique for getting the ruler as near as possible to balanced; calculate a = 50.0 - d and b = pivot position - d. (c) Plot a graph of a against b from a table of five load positions, draw the best-fit line and find its gradient G. (d) Calculate the mass M = k/(G-1) with k = 25 g, giving a unit. (e) Judge whether adding modelling clay to one end to make the unloaded ruler balance at 50 cm is suitable.",
+  "skills": [
+   "readings",
+   "calculations",
+   "graphs",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:19:52+00:00"
  },
  "p6-330": {
-  "status": "retry",
-  "attempts": 1,
-  "error": "missing or invalid tags in response: no answer for this question in the response",
-  "updated": "2026-12-09T03:46:38+00:00"
+  "status": "done",
+  "subpoints": [
+   "1.5.1.2",
+   "1.5.1.9"
+  ],
+  "section_ok": true,
+  "suggested_section": null,
+  "difficulty": 2,
+  "text": "A student investigates the stretching of a spring hung from a clamp stand beside a metre ruler. (a) Describe, with a diagram, a technique for accurately measuring the unstretched length l0. (b) Calculate the extension e = l - l0 for the 5.00 N load and record it in the table of loads 0 to 5 N with lengths l and extensions e. (c) Plot a graph of load L against extension e starting both axes at the origin, and draw the best-fit line. (d) Determine the gradient G, showing the working on the graph. (e) State the spring constant k, equal to G, to a suitable number of significant figures with its unit.",
+  "skills": [
+   "readings",
+   "tables",
+   "graphs",
+   "calculations",
+   "precautions"
+  ],
+  "marks": 11,
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-09T08:19:52+00:00"
  },
  "p6-321": {
   "status": "done",
