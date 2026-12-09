@@ -46,13 +46,20 @@ const CONFIG_ALL = {
     { subject: "0620", name: "Chemistry", folderId: "1rj6wMFaFGir-CoLTFPU33Jkq-usFkMil" },
     { subject: "0610", name: "Biology",   folderId: "123gHgurqKAtxuiLWXkwt_Vndfmxu7zX2" },
   ],
-  components: ["2", "4", "6"],       // Paper 2 (multiple choice), 4 (theory), 6 (practical); extended papers
+  // Paper 1 and 3 are the Core versions of Paper 2 and 4 (same layout, easier); 6 is the alternative to practical.
+  components: ["1", "2", "3", "4", "6"],
   outputFolderId: "",                // blank = save in My Drive
   outputName: "all_papers_compiled", // -> all_papers_compiled_part1.pdf ...
   maxPartMB: 35,
   stopAfterSeconds: 240,             // leave time to save before Apps Script's 6 minute limit
 };
-const PAPER_TITLES = { "2": "Paper 2 - Multiple choice", "4": "Paper 4 - Theory (Extended)", "6": "Paper 6 - Alternative to practical" };
+const PAPER_TITLES = {
+  "1": "Paper 1 - Multiple choice (Core)",
+  "2": "Paper 2 - Multiple choice (Extended)",
+  "3": "Paper 3 - Theory (Core)",
+  "4": "Paper 4 - Theory (Extended)",
+  "6": "Paper 6 - Alternative to practical",
+};
 
 const MONTH_TO_SESSION = {
   feb: "m", february: "m", mar: "m", march: "m",
