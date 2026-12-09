@@ -49,6 +49,8 @@ It works in three stages:
 
 **Topic numbering.** Older banks can number their topics differently from the current syllabus. For example, the Biology Paper 4 bank has no "Biological molecules" topic, so from Enzymes onwards its numbers are one behind. When tagging, each bank topic is matched to the syllabus topic with the same title, falling back to the topic number when no title matches.
 
+**Image size.** Every question image is saved as 16-shade greyscale (about half to a third of the size of a full render, same look). Newly extracted and ingested questions already are. To convert images saved earlier, run workflow **1b. Compress question images** by hand: leave **dry run** ticked first to see the saving. It is safe to run again, and it leaves any image with real colour alone.
+
 ## Adding raw past papers (individual question papers and mark schemes)
 
 The compiled PDFs above are sorted by topic. Cambridge's own papers are not: each is one paper in exam order, with its mark scheme in a separate file. These are added to a bank that already exists (so far Physics Paper 6) like this:
