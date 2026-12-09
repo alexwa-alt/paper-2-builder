@@ -134,12 +134,32 @@ def content_rect(page):
 
 # ---------- mark schemes ----------
 
+def page_words(page):
+    """Words as [x0, y0, x1, y1, text, ...] in the page as it is displayed. Some mark schemes (June 2023 and 2024)
+    are stored as portrait pages rotated 90 degrees, and PyMuPDF reports their text and lines unrotated."""
+    words = page.get_text("words")
+    if not page.rotation:
+        return words
+    out = []
+    for w in words:
+        r = (pymupdf.Rect(w[:4]) * page.rotation_matrix).normalize()
+        out.append((r.x0, r.y0, r.x1, r.y1) + tuple(w[4:]))
+    return out
+
+
+def page_rects(page):
+    """Rectangles of every drawing on the page, as displayed."""
+    for d in page.get_drawings():
+        r = d["rect"]
+        yield (r * page.rotation_matrix).normalize() if page.rotation else r
+
+
 def ms_table_pages(doc, first, last):
     out = []
     for pno in range(first, last + 1):
-        words = doc[pno].get_text("words")
-        head = {w[4]: w for w in words if w[1] < 75 and w[4] in ("Question", "Answer", "Marks")}
-        if len(head) == 3:
+        words = page_words(doc[pno])
+        head = {w[4]: w for w in words if w[1] < 75 and w[4] in ("Question", "Answer", "Marks", "Guidance")}
+        if {"Question", "Answer", "Marks"} <= set(head):
             out.append((pno, head))
     return out
 
@@ -147,22 +167,34 @@ def ms_table_pages(doc, first, last):
 def row_lines(page):
     """y positions of horizontal table borders."""
     ys = set()
-    for d in page.get_drawings():
-        r = d["rect"]
+    for r in page_rects(page):
         if r.width > 250 and r.height < 3:
             ys.add(round((r.y0 + r.y1) / 2, 1))
     return sorted(ys)
 
 
-def column_borders(page):
-    """x of the table's vertical borders [left, Question|Answer, Answer|Marks, right], or None."""
+def column_borders(page, head=None):
+    """x of the table's vertical borders: [left, Question|Answer, Answer|Marks, right], or from 2026 on
+    [left, Question|Answer, Answer|Marks, Marks|Guidance, right]. None if they can't be found."""
     count = defaultdict(int)
-    for d in page.get_drawings():
-        r = d["rect"]
+    for r in page_rects(page):
         if r.width < 3 and r.height > 10:
             count[round((r.x0 + r.x1) / 2)] += 1
-    xs = sorted(x for x, n in count.items() if n >= 3)
-    return xs if len(xs) == 4 else None
+    xs = sorted(x for x, n in count.items() if n >= 2)
+    if len(xs) in (4, 5) and (head is None or len(xs) == 4 + ("Guidance" in head)):
+        return xs
+    if head is None or len(xs) < 4:
+        return None
+    # Extra vertical lines (a table inside an answer, say). Headings are centred in their columns, so find
+    # each border from the heading words instead: first line right of "Question", last line left of "Marks",
+    # first line right of "Marks" (when a Guidance column follows).
+    q_a = min((x for x in xs if x > head["Question"][2]), default=None)
+    a_m = max((x for x in xs if x <= head["Marks"][0]), default=None)
+    out = [xs[0], q_a, a_m]
+    if "Guidance" in head:
+        out.append(min((x for x in xs if x >= head["Marks"][2]), default=None))
+    out.append(xs[-1])
+    return out if None not in out and out == sorted(out) else None
 
 
 def ms_segments(doc, first, last, warn):
@@ -171,13 +203,14 @@ def ms_segments(doc, first, last, warn):
     prev_q = None
     for pno, head in ms_table_pages(doc, first, last):
         page = doc[pno]
-        words = page.get_text("words")
+        words = page_words(page)
         lines = row_lines(page)
-        cols = column_borders(page)
+        cols = column_borders(page, head)
         if cols is None:
             warn.append(f"mark scheme page {pno + 1}: table borders not found, column positions guessed")
             cols = [page.rect.x0 + 40, head["Question"][2] + 16, head["Marks"][0] - 8, page.rect.x1 - 40]
         qx1, mx0 = cols[1] - 2, cols[2] + 2                # Question column ends / Marks column starts
+        mx1 = cols[3] + 2 if len(cols) == 5 else page.rect.x1   # ... and ends (a Guidance column may follow)
         header_bottom = head["Marks"][3] + 4
         labels = sorted(((w[1], w[4]) for w in words if w[0] < qx1 and w[1] > header_bottom
                          and LABEL_RE.match(w[4])), key=lambda t: t[0])
@@ -207,8 +240,8 @@ def ms_segments(doc, first, last, warn):
             y1 = merged[i + 1][0] if i + 1 < len(merged) else bottom
             # the first block on a page keeps the table's header row so the crop reads on its own
             top = table_top if i == 0 else y0
-            rect = pymupdf.Rect(cols[0] - 3, top, cols[3] + 3, y1 + 1)
-            marks = [int(w[4]) for w in words if w[0] >= mx0 and w[4].isdigit() and y0 - 1 <= w[1] <= y1
+            rect = pymupdf.Rect(cols[0] - 3, top, cols[-1] + 3, y1 + 1)
+            marks = [int(w[4]) for w in words if mx0 <= w[0] < mx1 and w[4].isdigit() and y0 - 1 <= w[1] <= y1
                      and w[1] > header_bottom]
             out[q].append((pno, rect, marks))
         if merged:
@@ -221,6 +254,10 @@ def ms_segments(doc, first, last, warn):
 def render(doc, pno, rect, dpi, path, scale):
     pix = doc[pno].get_pixmap(clip=rect, dpi=dpi)
     img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    # Exam papers are black on white, so keep one grey channel and only 16 shades of it: about a third of the
+    # size, and identical to the eye (checked on the fine graph grids). Still an ordinary greyscale PNG, so
+    # the PDF and Word exports read it like any other.
+    img = img.convert("L").point(lambda v: min(255, round(v / 17) * 17))
     img.save(path, optimize=True)
     return {"w_mm": round(img.width / dpi * 25.4 * scale, 1), "h_mm": round(img.height / dpi * 25.4 * scale, 1)}
 
