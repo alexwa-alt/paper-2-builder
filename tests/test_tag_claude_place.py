@@ -195,3 +195,19 @@ def test_a_mixed_batch_places_and_tags(tmp_path, monkeypatch):
     assert bank["questions"][0]["section"] == "1.4"
     assert bank["tags"]["p6-3"]["status"] == "retry"
     assert (tmp_path / "placements.json").exists() and (tmp_path / "tags.json").exists()
+
+
+def test_apply_places_questions_when_claude_adds_a_sentence_before_the_json(run_apply):
+    """Run 48217406169: two of three requests were rejected because the JSON had a lead-in sentence."""
+    good = reply(("p6-1", "1.4", "high", "Density"), ("p6-2", "3.2", "high", "Mirror"))
+    good.message.content[0].text = "Looking at both experiments, here are the sections:\n\n" + good.message.content[0].text
+    bank = run_apply([NS(custom_id="place_physics-p6_p6-1_p6-2", result=good)])
+    assert [q["section"] for q in bank["questions"]][:2] == ["1.4", "3.2"]
+
+
+def test_apply_reports_what_an_unreadable_answer_looked_like(run_apply, capsys):
+    bad = reply()
+    bad.message.content[0].text = "I could not read the page images."
+    bank = run_apply([NS(custom_id="place_physics-p6_p6-1_p6-2", result=bad)])
+    assert bank["placements"]["p6-1"]["status"] == "retry"
+    assert "I could not read the page images." in capsys.readouterr().out

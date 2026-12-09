@@ -331,6 +331,7 @@ def apply_placement(item, qids, b, by_id, max_attempts, counts, usage):
         result = parse_json_text(text)
     except ValueError:
         result = None
+        print(f"  {item.custom_id}: the answer was not valid JSON; it began {text.strip()[:160]!r}")
     check = {"valid_sections": {s["code"] for s in b["sections"]}}
     ok = place.apply_results(result, batch, check, b, max_attempts)
     counts["saved"] += ok

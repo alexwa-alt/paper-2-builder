@@ -173,3 +173,29 @@ def test_placed_questions_become_ready_for_tagging(tmp_path, fake_model):
     assert tag.pending_in(bank) == [bank["questions"][2]]             # only p6-3 had a section
     tag.place_bank(None, CFG, bank, 0, 10)
     assert {q["id"] for q in tag.pending_in(bank)} == {"p6-1", "p6-2", "p6-3"}
+
+
+# ---- parse_json_text: a model that is not thinking may add a sentence around the JSON ----
+
+import common
+
+
+@pytest.mark.parametrize("text", [
+    '{"results": [{"id": "p6-1", "section": "1.4"}]}',
+    '```json\n{"results": [{"id": "p6-1", "section": "1.4"}]}\n```',
+    'Here are the results:\n\n{"results": [{"id": "p6-1", "section": "1.4"}]}',
+    'Here are the results:\n```json\n{"results": [{"id": "p6-1", "section": "1.4"}]}\n```\nLet me know if you need more.',
+    'Looking at [the diagram] first.\n{"results": [{"id": "p6-1", "section": "1.4"}]}',
+])
+def test_parse_json_text_finds_the_json(text):
+    assert common.parse_json_text(text) == {"results": [{"id": "p6-1", "section": "1.4"}]}
+
+
+def test_valid_but_empty_json_is_returned_as_before():
+    assert common.parse_json_text("{}") == {} and common.parse_json_text("[]") == []
+
+
+def test_parse_json_text_still_rejects_text_with_no_json():
+    for text in ("I could not read these pages.", "", "Sorry [no] answer {here}", "Result: {not json}"):
+        with pytest.raises(ValueError):
+            common.parse_json_text(text)
