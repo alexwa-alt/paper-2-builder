@@ -38,7 +38,7 @@ import pymupdf
 from PIL import Image
 
 from common import (ROOT, bank_paths, get_bank, load_config, norm, parse_paper,
-                    save_json, section_ranges, write_manifest)
+                    save_json, section_ranges, to_16_grey, write_manifest)
 
 SECTION_RE = re.compile(r"^(\d{1,2})\.(\d{1,2})\s+([A-Za-z].*)$")
 ANSWER_RE = re.compile(r"(\d+)\s+(\d{4}_[a-z]\d{2}_qp_\d{2})\s+(\d+)\s+([ABCD])\b")
@@ -503,7 +503,7 @@ def render_pages(doc, segments, dpi, prefix, stem, folder):
         # instead of trimming, to keep table borders at the edges.
         img = render_question(doc, [(pno, by_page[pno])], dpi, margin=2)
         name = f"{stem}{k}.png"
-        img.save(folder / name, optimize=True)
+        to_16_grey(img).save(folder / name, optimize=True)
         out.append({"image": f"{prefix}/{name}",
                     "w_mm": round(img.width / dpi * 25.4, 1),
                     "h_mm": round(img.height / dpi * 25.4, 1)})
@@ -548,7 +548,7 @@ def build_mcq(doc, cfg, bank, paths, raw, answers, review):
 
         img = render_question(doc, q["segments"], dpi)
         path = paths["images"] / f'{q["sn"]}.png'
-        img.save(path, optimize=True)
+        to_16_grey(img).save(path, optimize=True)
         meta = parse_paper(q["paper"])
         records.append({
             "sn": q["sn"], "section": section,
