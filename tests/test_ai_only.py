@@ -27,7 +27,7 @@ def test_syllabus_read_from_pdf():
     assert not any(re.search(r"(?:\b[A-Z]\b ){5,}", o["text"]) for o in objectives)
 
 
-def test_empty_bank_can_generate():
+def test_empty_bank_can_generate(chemistry_p2_empty):
     """A bank with no past papers (the way Chemistry started) can still be written for. Chemistry now holds real
     papers, so the test empties the loaded data to stand in for a bank that has none."""
     cfg = load_config()
@@ -42,7 +42,7 @@ def test_empty_bank_can_generate():
     assert "EXAMPLE QUESTIONS" not in writer.sent[0]["contents"][1]       # nothing to show yet
 
 
-def test_approved_questions_become_examples():
+def test_approved_questions_become_examples(chemistry_p2_empty):
     cfg = load_config()
     data = context.load_bank_data(cfg, "chemistry-p2")
     target = context.choose_targets(data, {"section": "12.5"}, rng=random.Random(1))

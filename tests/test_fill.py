@@ -50,7 +50,7 @@ def chem(i):
                answer="A", subpoints=["1.1.1"], explanation="Only the first statement matches the data given.")
 
 
-def test_fill_stops_at_target_and_budget(tmp_path, monkeypatch):
+def test_fill_stops_at_target_and_budget(tmp_path, monkeypatch, chemistry_p2_empty):
     cfg = load_config()
     monkeypatch.setattr(store, "STAFF", tmp_path)
     monkeypatch.setattr(store, "load_generated", lambda c, b: {"questions": []})   # ignore the real released questions

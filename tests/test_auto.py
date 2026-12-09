@@ -28,7 +28,7 @@ def engines():
     return make
 
 
-def test_writes_for_the_neediest_bank_and_stops_at_the_daily_limit(tmp_path, monkeypatch):
+def test_writes_for_the_neediest_bank_and_stops_at_the_daily_limit(tmp_path, monkeypatch, chemistry_p2_empty):
     cfg, key = setup(tmp_path, monkeypatch)
     # every bank but chemistry-p2 already holds plenty of AI questions
     monkeypatch.setattr(fill, "have", lambda c, d, b, p=(): 0 if b == "chemistry-p2" else 50)
