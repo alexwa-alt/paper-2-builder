@@ -1,0 +1,59 @@
+name: 1b. Compress question images (16-shade greyscale)
+
+# Run this by hand (Actions tab > "1b. Compress question images" > Run workflow).
+# Converts the older question images to the same 16-shade greyscale PNG format that newly ingested questions use,
+# which roughly halves their size. Safe to run again: images already converted are skipped. It leaves any image that
+# really has colour or transparency alone and lists it in the log. Nothing about the questions changes (same pixel
+# size, same file names), so no tags, answers or question lists are touched.
+#
+# Leave "dry run" ticked first: it reports the saving and writes nothing. Untick it to do the conversion.
+# Note: the old images stay in the repository's git history, so a fresh clone does not get smaller; the website
+# (GitHub Pages) does.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: report the saving, change nothing"
+        type: boolean
+        default: true
+      only:
+        description: "Only this folder under site/images (e.g. biology/p4). Leave empty for all images."
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Convert the images
+        env:
+          DRY: ${{ inputs.dry_run }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          args=()
+          if [ "$DRY" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          python scripts/compress_images.py "${args[@]}"
+      - name: Commit results
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A site/images
+          if git diff --staged --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Compress question images to 16-shade greyscale"
+          bash scripts/push_retry.sh

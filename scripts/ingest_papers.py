@@ -26,7 +26,7 @@ from collections import defaultdict
 import pymupdf
 from PIL import Image
 
-from common import bank_paths, get_bank, load_config, parse_paper, save_json, write_manifest
+from common import bank_paths, get_bank, load_config, parse_paper, save_json, to_16_grey, write_manifest
 
 DIVIDER_RE = re.compile(r"\s*SOURCE FILE\s*\n\s*(\d{4}_[msw]\d{2}_(?:qp|ms)_\d{2})\b")
 TOTAL_RE = re.compile(r"\[Total:\s*(\d+)\]")
@@ -254,10 +254,7 @@ def ms_segments(doc, first, last, warn):
 def render(doc, pno, rect, dpi, path, scale):
     pix = doc[pno].get_pixmap(clip=rect, dpi=dpi)
     img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-    # Exam papers are black on white, so keep one grey channel and only 16 shades of it: about a third of the
-    # size, and identical to the eye (checked on the fine graph grids). Still an ordinary greyscale PNG, so
-    # the PDF and Word exports read it like any other.
-    img = img.convert("L").point(lambda v: min(255, round(v / 17) * 17))
+    img = to_16_grey(img)  # 16 shades of grey: about a third of the size, same look (see common.py)
     img.save(path, optimize=True)
     return {"w_mm": round(img.width / dpi * 25.4 * scale, 1), "h_mm": round(img.height / dpi * 25.4 * scale, 1)}
 

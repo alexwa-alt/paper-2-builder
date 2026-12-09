@@ -19,6 +19,13 @@ MANIFEST_FILE = SITE / "data" / "manifest.json"
 PAPER_RE = re.compile(r"(\d{4})_([a-z])(\d{2})_qp_(\d{2})")
 
 
+def to_16_grey(img):
+    """A question image as 16-shade greyscale (mode "L", values 0, 17, 34 ... 255). Exam papers are black on white,
+    so this is about a third of the size of a full render and looks the same (checked on fine graph grids). Still
+    an ordinary greyscale PNG, so the PDF and Word exports read it like any other."""
+    return img.convert("L").point(lambda v: min(255, round(v / 17) * 17))
+
+
 def load_config():
     with open(ROOT / "config.yaml", encoding="utf-8") as f:
         return yaml.safe_load(f)
