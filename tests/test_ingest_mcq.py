@@ -53,3 +53,36 @@ def test_answer_key_is_read_from_the_mark_scheme_table(tmp_path):
         page.insert_text((400, y), "1", fontsize=10)
         y += 20
     assert ingest_mcq.answer_key(doc, 0, 0) == {1: "C", 2: "B", 3: "D"}
+
+
+# ---- Core and Extended share banks ----
+
+def test_core_papers_get_the_core_tier_and_share_the_extended_banks():
+    import common
+    import ingest_papers
+    assert common.parse_paper("0620_s25_qp_11")["level"] == "core"
+    assert common.parse_paper("0620_s25_qp_22")["level"] == "extended"
+    assert common.parse_paper("0620_s25_qp_33")["level"] == "core"
+    assert common.parse_paper("0620_s25_qp_42")["level"] == "extended"
+    assert common.parse_paper("0620_s25_qp_61")["level"] == "both"
+    p2, p4, p6 = ({"code": "0620", "id": f"chemistry-{k}"} for k in ("p2", "p4", "p6"))
+    assert [ingest_papers.wanted_paper(p2, f"0620_s25_qp_{n}") for n in (11, 22, 33, 42, 61)] == [True, True, False, False, False]
+    assert [ingest_papers.wanted_paper(p4, f"0620_s25_qp_{n}") for n in (11, 22, 33, 42, 61)] == [False, False, True, True, False]
+    assert [ingest_papers.wanted_paper(p6, f"0620_s25_qp_{n}") for n in (11, 42, 61)] == [False, False, True]
+    assert not ingest_papers.wanted_paper(p2, "0610_s25_qp_21")      # another subject
+
+
+def test_a_core_theory_question_matching_an_extended_one_is_marked_a_repeat(tmp_path, monkeypatch):
+    import tag
+    from PIL import Image
+    img = tmp_path / "a.png"
+    Image.new("L", (200, 100), 255).save(img)
+    monkeypatch.setattr(tag, "SITE", tmp_path)
+    page = {"image": "a.png", "w_mm": 100, "h_mm": 50}
+    text = "Explain why the rate of reaction increases when the temperature is raised, using the particle model."
+    qs = [{"id": "p4-1", "pages": [page], "levels": ["extended"]}, {"id": "p4-2", "pages": [page], "levels": ["core"]},
+          {"id": "p4-3", "pages": [page], "levels": ["extended"]}]
+    tags = {q["id"]: {"status": "done", "text": text, "marks": 6} for q in qs}
+    assert tag.mark_repeats(qs, tags) == 1
+    assert tags["p4-2"]["repeat_of"] == "p4-1"          # core copy points at the earlier question
+    assert "repeat_of" not in tags["p4-3"]               # a same-tier re-sit is left alone
