@@ -333,6 +333,12 @@ def apply_placement(item, qids, b, by_id, max_attempts, counts, usage):
         result = None
         print(f"  {item.custom_id}: the answer was not valid JSON; it began {text.strip()[:160]!r}")
     check = {"valid_sections": {s["code"] for s in b["sections"]}}
+    answered = result.get("results") if isinstance(result, dict) else result
+    got = {str(r.get("id")) for r in answered if isinstance(r, dict)} if isinstance(answered, list) else set()
+    missing = [q["id"] for q in batch if q["id"] not in got]
+    if missing and result is not None:   # parsed, but not in the shape (or with the ids) we asked for
+        print(f"  {item.custom_id}: no answer found for {', '.join(missing)}; "
+              f"it returned {type(result).__name__} {sorted(got)[:8]}; the reply began {text.strip()[:300]!r}")
     ok = place.apply_results(result, batch, check, b, max_attempts)
     counts["saved"] += ok
     counts["invalid"] += len(batch) - ok
