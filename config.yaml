@@ -41,6 +41,8 @@ claude_tagging:
   effort: medium            # low, medium or high: how hard Claude thinks (higher costs more)
   max_usd: 40               # default spending cap; the workflow stops before sending if the estimate is higher
   prices: {input: 1.0, output: 5.0}   # US$ per million tokens at batch (half) price, for the estimate and log
+  place_effort: low                   # placement mode (filing section-less questions under a topic): little thinking is needed
+  place_output_tokens_per_question: 150   # for the placement estimate only
   output_tokens_per_question: 800     # for the estimate only (thinking included); the log after a run shows the real figure
   max_image_edge: {mcq: 0, structured: 1200}   # shrink page images to this many pixels first (0 = as scanned).
                             # Claude charges by image area: Paper 4/6 pages at 1200 px cost about 40% less and stay readable.
