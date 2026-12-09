@@ -17,6 +17,16 @@
  *   - Puts a divider page in front of every file with its ID in plain text, e.g. "0625_s25_qp_61",
  *     so the extraction script can tell where each paper starts and stops.
  *
+ * ONE FILE FOR EVERYTHING (Biology, Chemistry, ...): choose  compileAll  instead and fill in CONFIG_ALL below.
+ *   - It does every subject and paper in CONFIG_ALL.jobs in one go, and puts a SECTION page in front of each group
+ *     ("Chemistry (0620)  /  Paper 4") so you can see where one paper type ends and the next starts.
+ *   - Apps Script stops any run after 6 minutes, so compileAll stops itself at about 4, saves what it has, and tells
+ *     you to run it again. It remembers what is done (in "script properties"), so just keep pressing Run until the
+ *     log says ALL DONE. Run  resetCompileAll  first if you want to start over.
+ *   - Output is  all_papers_compiled_part1.pdf, part2, ...  (the files are cut at about CONFIG_ALL.maxPartMB because
+ *     Apps Script runs out of memory on one huge PDF). Put all the parts in ONE GitHub release; the ingest scripts
+ *     read the section and file divider pages, so it does not matter where a part ends.
+ *
  * pdf-lib is a free PDF library. Apps Script cannot merge PDFs by itself, so this file downloads pdf-lib from a CDN
  * (a public file host) each time it runs. If your school network or Google blocks that, the log will say so.
  */
@@ -29,6 +39,20 @@ const CONFIG = {
   maxPartMB: 35,                                    // start a new output file after this much input (memory guard)
   pdfLibUrl: "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js",
 };
+
+/** Settings for compileAll (several subjects and papers into one set of files). */
+const CONFIG_ALL = {
+  jobs: [
+    { subject: "0620", name: "Chemistry", folderId: "1rj6wMFaFGir-CoLTFPU33Jkq-usFkMil" },
+    { subject: "0610", name: "Biology",   folderId: "123gHgurqKAtxuiLWXkwt_Vndfmxu7zX2" },
+  ],
+  components: ["2", "4", "6"],       // Paper 2 (multiple choice), 4 (theory), 6 (practical); extended papers
+  outputFolderId: "",                // blank = save in My Drive
+  outputName: "all_papers_compiled", // -> all_papers_compiled_part1.pdf ...
+  maxPartMB: 35,
+  stopAfterSeconds: 240,             // leave time to save before Apps Script's 6 minute limit
+};
+const PAPER_TITLES = { "2": "Paper 2 - Multiple choice", "4": "Paper 4 - Theory (Extended)", "6": "Paper 6 - Alternative to practical" };
 
 const MONTH_TO_SESSION = {
   feb: "m", february: "m", mar: "m", march: "m",
@@ -61,6 +85,84 @@ async function compilePapers() {
     if (size) { bytesIn += size; added.push(f.id); }
   }
   if (doc) await save_(doc, part, added);
+}
+
+/**
+ * Several subjects and papers into one set of files, with a SECTION page before each group. Safe to run again:
+ * groups already saved are skipped (see the notes at the top of this file).
+ */
+async function compileAll() {
+  const started = Date.now();
+  const props = PropertiesService.getScriptProperties();
+  const state = JSON.parse(props.getProperty("compileAll") || '{"done":[],"part":1}');
+  const PDFLib = loadPdfLib_();
+
+  // every group = one subject + one paper type, e.g. Chemistry Paper 4
+  const groups = [];
+  for (const job of CONFIG_ALL.jobs) {
+    const files = collectFiles_(DriveApp.getFolderById(job.folderId), [], job.subject);
+    for (const c of CONFIG_ALL.components) {
+      const wanted = files.filter(f => f.component[0] === c).sort(compareFiles_);
+      const key = `${job.subject}_paper${c}`;
+      Logger.log("%s %s: %s PDFs (%s question papers, %s mark schemes)", job.name, PAPER_TITLES[c], String(wanted.length),
+                 String(wanted.filter(f => f.kind === "qp").length), String(wanted.filter(f => f.kind === "ms").length));
+      const unpaired = findUnpaired_(wanted);
+      if (unpaired.length) Logger.log("  WARNING: no partner file for: %s", unpaired.join(", "));
+      if (wanted.length) groups.push({ key, job, c, wanted });
+    }
+  }
+
+  let doc = null, bytesIn = 0, inDoc = [];
+  const saveNow = async () => {
+    if (!doc) return;
+    await saveAll_(doc, state.part++, inDoc.map(g => g.key));
+    state.done.push(...inDoc.map(g => g.key));
+    props.setProperty("compileAll", JSON.stringify(state));
+    doc = null; bytesIn = 0; inDoc = [];
+  };
+
+  for (const g of groups) {
+    if (state.done.indexOf(g.key) >= 0) { Logger.log("Already done: %s", g.key); continue; }
+    const groupBytes = g.wanted.reduce((n, f) => n + f.file.getSize(), 0);
+    if (doc && bytesIn + groupBytes > CONFIG_ALL.maxPartMB * 1048576) await saveNow();
+    if ((Date.now() - started) / 1000 > CONFIG_ALL.stopAfterSeconds) {
+      await saveNow();
+      Logger.log("STOPPED EARLY to stay inside Apps Script's time limit. Run compileAll again to carry on.");
+      return;
+    }
+    if (!doc) doc = await PDFLib.PDFDocument.create();
+    await addSectionPage_(PDFLib, doc, g);
+    for (const f of g.wanted) bytesIn += await appendFile_(PDFLib, doc, f);
+    inDoc.push(g);
+    Logger.log("Added %s (%s files)", g.key, String(g.wanted.length));
+  }
+  await saveNow();
+  Logger.log("ALL DONE. Parts saved: %s. Put every all_papers_compiled_part*.pdf in one GitHub release.", String(state.part - 1));
+}
+
+/** Forget what compileAll has finished, so the next run starts from the beginning. */
+function resetCompileAll() {
+  PropertiesService.getScriptProperties().deleteProperty("compileAll");
+  Logger.log("compileAll progress cleared.");
+}
+
+/** A page that says which subject and paper the next files belong to. The ingest scripts ignore it; people read it. */
+async function addSectionPage_(PDFLib, doc, g) {
+  const font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+  const page = doc.addPage([595, 842]);
+  page.drawText("SECTION", { x: 60, y: 760, size: 14, font });
+  page.drawText(`${g.job.name} (${g.job.subject})`, { x: 60, y: 710, size: 30, font });
+  page.drawText(PAPER_TITLES[g.c], { x: 60, y: 670, size: 20, font });
+  page.drawText(`${g.wanted.length} files follow: each question paper, then its mark scheme`, { x: 60, y: 640, size: 10, font });
+}
+
+async function saveAll_(doc, part, groupKeys) {
+  const bytes = await doc.save();
+  const name = `${CONFIG_ALL.outputName}_part${part}.pdf`;
+  const blob = Utilities.newBlob(Utilities.base64Decode(Utilities.base64Encode(bytes)), "application/pdf", name);
+  const folder = CONFIG_ALL.outputFolderId ? DriveApp.getFolderById(CONFIG_ALL.outputFolderId) : DriveApp.getRootFolder();
+  const out = folder.createFile(blob);
+  Logger.log("Saved %s (%s MB; sections: %s)\n%s", name, (bytes.length / 1048576).toFixed(1), groupKeys.join(", "), out.getUrl());
 }
 
 /** Append a divider page and then the file's pages. Returns bytes read, or 0 if the file was skipped. */
@@ -98,16 +200,17 @@ async function save_(doc, part, ids) {
 
 /* ---------- finding and naming files ---------- */
 
-function collectFiles_(folder, out) {
+function collectFiles_(folder, out, subject) {
   out = out || [];
+  subject = subject || CONFIG.subjectCode;
   const files = folder.getFilesByType(MimeType.PDF);
   while (files.hasNext()) {
     const file = files.next();
     const info = parseName_(file.getName());
-    if (info && info.subject === CONFIG.subjectCode) out.push(Object.assign({ file, name: file.getName() }, info));
+    if (info && info.subject === subject) out.push(Object.assign({ file, name: file.getName() }, info));
   }
   const subs = folder.getFolders();
-  while (subs.hasNext()) collectFiles_(subs.next(), out);
+  while (subs.hasNext()) collectFiles_(subs.next(), out, subject);
   return out;
 }
 

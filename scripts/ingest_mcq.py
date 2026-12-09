@@ -26,7 +26,7 @@ import pymupdf
 from PIL import Image
 
 from common import bank_paths, get_bank, load_config, parse_paper, save_json, to_16_grey, write_manifest
-from ingest_papers import find_files, is_front_or_back
+from ingest_papers import find_files, is_front_or_back, open_pdfs, wanted_paper
 
 QUESTIONS = 40
 LEFT_X, RIGHT_X = 38, 566
@@ -123,7 +123,7 @@ def trim(img, pad=8, threshold=200):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--bank", required=True, help="an MCQ bank, e.g. physics-p2")
-    ap.add_argument("--pdf", required=True, help="the compiled super PDF")
+    ap.add_argument("--pdf", required=True, nargs="+", help="the compiled super PDF (all parts, if there are several)")
     ap.add_argument("--only", help="only paper ids starting with this, e.g. 0625_s25")
     ap.add_argument("--dry-run", action="store_true", help="report what would be added; write nothing")
     args = ap.parse_args()
@@ -140,11 +140,12 @@ def main():
     have = {(r["paper"], r["q"]) for q in existing["questions"] for r in q.get("refs", [])}
     sn = max([r["sn"] for q in existing["questions"] for r in q.get("refs", [])] or [0])
 
-    doc = pymupdf.open(args.pdf)
+    doc = open_pdfs(args.pdf)
     files = find_files(doc)
-    papers = sorted((f for f in files if "_qp_" in f and (not args.only or f.startswith(args.only))),
+    papers = sorted((f for f in files if "_qp_" in f and wanted_paper(bank, f)
+                     and (not args.only or f.startswith(args.only))),
                     key=lambda f: (int(f.split("_")[1][1:3]), "msw".index(f.split("_")[1][0]), f))
-    print(f"{args.pdf}: {len(doc)} pages, {len(files)} source files, {len(papers)} question papers to read")
+    print(f"{', '.join(args.pdf)}: {len(doc)} pages, {len(files)} source files, {len(papers)} question papers to read")
     if not args.dry_run:
         folder.mkdir(parents=True, exist_ok=True)
 
