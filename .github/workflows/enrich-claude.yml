@@ -1,0 +1,131 @@
+name: 2c. Read structured questions into text with Claude (paid)
+
+# A one-off, paid job. Start it by hand: Actions -> "2c. Read structured questions into text with Claude (paid)" -> Run workflow.
+#
+# Sends every Paper 4 and Paper 6 question (its pages and its mark scheme pages) to Claude's Message Batches API (half the
+# normal price), one question per request, and saves a full text version of each: wording, table values, figure
+# descriptions and mark scheme answers. An AI paper builder can then read the questions without seeing the pictures.
+# Results are saved as enriched.json in each bank's data folder (enriched_<variant>.json for a pilot).
+#
+# DO A PILOT FIRST: fill in "pilot" (e.g. 5 = five questions from each bank, about 30 in all, well under $1), once with
+# effort low and once with effort medium. They pick the same questions, so after the second pilot a comparison report
+# (pilot-reports/enrich-pilot-compare.md) is written for you to read.
+#
+# It prints an estimated cost first and stops if that is above "max_usd". If anything goes wrong after sending, the batch id
+# is printed in the log: run this workflow again with it in "batch" to collect the results without paying again.
+on:
+  workflow_dispatch:
+    inputs:
+      max_usd:
+        description: "Spending cap in US dollars (it stops before sending if the estimate is higher)"
+        default: "40"
+      effort:
+        description: "How hard Claude thinks (blank = the setting in config.yaml)"
+        type: choice
+        options: ["", low, medium, high]
+        default: ""
+      pilot:
+        description: "Pilot: only this many questions from each bank, e.g. 5 (blank = everything)"
+        required: false
+      bank:
+        description: "Only this bank, e.g. biology-p4 (blank = all six Paper 4 and Paper 6 banks)"
+        required: false
+      retry_failed:
+        description: "Also send questions whose last answer was unusable"
+        type: boolean
+        default: false
+      batch:
+        description: "Leave blank (an existing batch id to collect; used when the job restarts itself)"
+        required: false
+      variant:
+        description: "Leave blank (the file name suffix; a pilot uses pilot-<effort>)"
+        required: false
+
+permissions:
+  contents: write
+  actions: write        # to start itself again if Claude takes longer than one job may run
+
+jobs:
+  send-and-wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment: claude    # where the Claude key may live (as for workflow 2b)
+    outputs:
+      batch: ${{ steps.send.outputs.batch || inputs.batch }}
+      variant: ${{ steps.send.outputs.variant || inputs.variant }}
+      done: ${{ steps.wait.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt "anthropic>=2.15,<3"
+      - name: Send the questions to Claude
+        id: send
+        if: inputs.batch == ''
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          BANK: ${{ inputs.bank }}
+          EFFORT: ${{ inputs.effort }}
+          PILOT: ${{ inputs.pilot }}
+          RETRY: ${{ inputs.retry_failed }}
+        run: |
+          extra=""
+          if [ "$RETRY" = "true" ]; then extra="--retry-failed"; fi
+          python scripts/enrich_claude.py submit --max-usd "${{ inputs.max_usd }}" ${BANK:+--bank "$BANK"} \
+            ${EFFORT:+--effort "$EFFORT"} ${PILOT:+--limit "$PILOT"} $extra
+      - name: Wait for Claude to finish
+        id: wait
+        if: (steps.send.outputs.batch || inputs.batch) != ''
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+        run: python scripts/enrich_claude.py wait --batch "${{ steps.send.outputs.batch || inputs.batch }}" --max-minutes 320
+      - name: Carry on waiting in a new job
+        if: steps.wait.outputs.done == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run enrich-claude.yml --ref "${{ github.ref_name }}" -f max_usd="${{ inputs.max_usd }}" \
+            -f bank="${{ inputs.bank }}" -f effort="${{ inputs.effort }}" \
+            -f variant="${{ steps.send.outputs.variant || inputs.variant }}" \
+            -f batch="${{ steps.send.outputs.batch || inputs.batch }}"
+
+  save:
+    needs: send-and-wait
+    if: needs.send-and-wait.outputs.done == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: claude
+    concurrency:
+      group: data-writes   # waits its turn with the other workflows that change site/data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4    # checked out now, after the wait, so it has the latest data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt "anthropic>=2.15,<3"
+      - name: Save the text versions
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+        run: |
+          python scripts/enrich_claude.py apply --batch "${{ needs.send-and-wait.outputs.batch }}" \
+            --variant "${{ needs.send-and-wait.outputs.variant }}" --effort "${{ inputs.effort }}" | tee apply.log
+      - name: Compare the two pilots (once both have run)
+        run: |
+          mkdir -p pilot-reports
+          if [ -n "$(find site/data -name enriched_pilot-low.json)" ] && [ -n "$(find site/data -name enriched_pilot-medium.json)" ]; then
+            python scripts/enrich_claude.py compare --a pilot-low --b pilot-medium --out pilot-reports/enrich-pilot-compare.md
+          else
+            echo "Only one pilot has run so far: run the other (low and medium) to get the comparison."
+          fi
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data pilot-reports
+          if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Read structured questions into text with Claude (batch ${{ needs.send-and-wait.outputs.batch }})"
+          bash scripts/push_retry.sh
