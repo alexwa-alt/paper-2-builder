@@ -1,0 +1,449 @@
+{
+ "p4-1": {
+  "context": "All living organisms are placed into groups according to their features.\nMyriapods are one of the main groups of arthropods.",
+  "tables": [
+   {
+    "label": "Table 1.1",
+    "rows": [
+     [
+      "class",
+      "letter(s) of species from Fig. 1.3 in each class"
+     ],
+     [
+      "1",
+      ""
+     ],
+     [
+      "2",
+      ""
+     ],
+     [
+      "3",
+      ""
+     ],
+     [
+      "4",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Classification diagram: a box 'arthropods' at the top with four arrows pointing down to four boxes: 'group 1 myriapods', 'group 2', 'group 3', 'group 4'."
+   },
+   {
+    "label": "Fig. 1.2",
+    "description": "Dichotomous key flow chart starting with 'myriapods'. It splits into 'no eyes' and 'eyes present'. 'no eyes' splits into 'hairs on most body segments' leading to class 1, and 'no hairs on body segments' leading to class 2. 'eyes present' splits into 'one leg on each side of each body segment' leading to class 3, and 'two legs on each side of each body segment' leading to class 4."
+   },
+   {
+    "label": "Fig. 1.3",
+    "description": "Six line drawings of myriapods, labelled species J, K, L, M, N, O, not to scale. J is a short wide body with distinct segments, hairs and legs at the sides, and two long projections at the rear. K is a curved, long, many-segmented body with an antenna and a head with an eye. L is a segmented body with long antennae and a tapered tail. M is a long centipede-like body with one pair of legs per segment, long antennae and long rear legs. N is a long, cylindrical, curved millipede with many fine legs and a head with antennae. O is a small body with very long, thin legs and antennae spreading out."
+   },
+   {
+    "label": "Fig. 1.4",
+    "description": "Photograph of the myriapod Apheloria virginiensis on soil and leaf litter, with a scale line labelled 5 cm along the length of the body."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "text": "State two features of myriapods that can be used to distinguish them from other arthropods.\n1\n2"
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "State the names of two of the other groups of arthropods in Fig. 1.1.\n1\n2"
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "text": "Myriapods can be classified into four classes, 1, 2, 3 and 4.\nFig. 1.2 is a dichotomous key that can be used to distinguish the four classes of myriapods.\nComplete Table 1.1 by using the key in Fig. 1.2 to classify the six myriapods in Fig. 1.3 into the four classes."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "text": "Fig. 1.4 is a photograph of the myriapod, Apheloria virginiensis.\nState the genus name and kingdom name for the myriapod shown in Fig. 1.4.\ngenus\nkingdom"
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "A. virginiensis releases the poison cyanide when it is attacked by predators.\nCyanide stops enzymes in the mitochondria from functioning.\n\nSuggest why cells die if the mitochondria do not function."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "points": [
+     "many (body) segments ;",
+     "head and, body (segments) / AW ;",
+     "many legs / many pairs of legs;",
+     "elongated bodies ;"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "crustaceans ;",
+     "arachnids ;",
+     "insects ;"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "points": [
+     "class 1: J; class 2: L; class 3: M; class 4: K, N, O",
+     "4 rows correct = 3",
+     "2 or 3 rows correct = 2",
+     "1 row correct = 1"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "points": [
+     "(genus) Apheloria ;",
+     "(kingdom) animal ;"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "no (aerobic) respiration ; ora",
+     "cannot release energy ; ora"
+    ]
+   }
+  ],
+  "concepts": [
+   "arthropod classes",
+   "myriapod features",
+   "dichotomous key",
+   "binomial naming: genus and kingdom",
+   "mitochondria and aerobic respiration"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 6922,
+  "tokens_out": 1538,
+  "updated": "2026-12-10T00:10:44+00:00"
+ },
+ "p4-129": {
+  "context": "The liver is an important organ in many processes.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 5.1",
+    "description": "Line graph. x-axis: alcohol consumption / g per day, 0 to 160 in steps of 20. y-axis: risk of dying from liver disease / arbitrary units, 0 to 60 in steps of 10. Key: solid line = men, dashed line = women. Men (solid) curve starts at 0, rises slowly (about 1.5 at 40, about 3 at 50, about 10 at 80, 20 at 100), then steeply, crossing the women's line at about 112 g per day at risk about 30, reaching about 40 at 120 and 60 at 140. Women (dashed) curve starts at 0, rises more steadily and is higher than men at low consumption (about 7 at 40, about 18 at 80, about 25 at 100, about 30 at 112), reaching about 46 at 140. Both lines end at 140 g per day."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 3,
+    "text": "The liver responds to changes in insulin concentration. Insulin is a hormone. Define the term hormone."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "text": "Describe how the liver responds to an increase in insulin concentration."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "text": "The liver is also involved in the processing of amino acids. Describe how excess amino acids are broken down."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "State the name of the process that assembles amino acids to form proteins."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "text": "The liver is also involved in the processing of toxins. Lactic acid is an example of a toxin that is produced during vigorous exercise and processed in the liver. Describe how lactic acid is processed."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 4,
+    "text": "Alcohol is another toxin that is processed in the liver. The effect of alcohol consumption on the risk of dying from liver disease was investigated in men and women. The results are shown in Fig. 5.1. Describe the results shown in Fig. 5.1."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 3,
+    "points": [
+     "chemical substance produced by a (endocrine) gland ;",
+     "carried by the blood ;",
+     "alters the activity of specific target organs / AW ;"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "points": [
+     "(insulin) stimulates enzymes (production) ;",
+     "conversion of glucose to glycogen ;",
+     "glycogen is stored / insoluble ;",
+     "increased, uptake / absorption / respiration, of glucose by liver (cells) ;"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "points": [
+     "deamination / removal of nitrogen containing part (of amino acids) ;",
+     "to form urea ;",
+     "(part of) amino acid converted to ammonia ;",
+     "ammonia converted to urea ;"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "(protein) synthesis ;"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "points": [
+     "aerobic / using oxygen ;",
+     "respiration / (to produce) carbon dioxide and water;",
+     "ref. to enzymes ;",
+     "AVP ; converted back to, glucose"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 4,
+    "points": [
+     "as alcohol consumption increases risk of dying of liver disease increases ;",
+     "similar trend in males and females ;",
+     "comparative data quote with units for g per day ;",
+     "men exponential / women are not exponential / AW ;",
+     "at low consumption females have higher risk ; ora",
+     "same risk at 112 g per day ;"
+    ]
+   }
+  ],
+  "concepts": [
+   "hormone definition",
+   "insulin and glycogen storage in liver",
+   "deamination and urea formation",
+   "protein synthesis",
+   "lactic acid processed by aerobic respiration",
+   "describing graph trends with data"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 4597,
+  "tokens_out": 1293,
+  "updated": "2026-12-10T00:10:44+00:00"
+ },
+ "p4-513": {
+  "context": "Fig. 4.1 is a diagram of part of the human male reproductive system.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 4.1",
+    "description": "Diagram of part of the human male reproductive system showing the bladder at the top, two sperm ducts looping up and over, glands (grey) near the base of the bladder, two testes with coiled epididymis, and a central tube (urethra) running through the penis. Labels: P points to a looped tube (sperm duct) at upper right; Q points to a grey gland near the base of the bladder; R points to the scrotum sac around the right testis (lower right); S points to the penis (lower right of the central structure); T points to the central tube/penis (lower left); U points to the left testis (left side)."
+   },
+   {
+    "label": "Fig. 4.2",
+    "description": "Line graph. x-axis: testis size / arbitrary units, 0 to 10. y-axis: length of sperm / µm, 60 to 120. The line starts at (1, 60), rises steeply to about 89 at 2, about 102 at 3, about 109 at 4, about 115 at 5, peaks at about 118 at 6, then falls gradually: about 117 at 7, 114 at 8, 112 at 9, and 108 at 10."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "text": "Identify the letter in Fig. 4.1 for the structure that: produces sperm; places sperm into the vagina; carries urine out of the body; holds the testes outside the body."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "Scientists investigated the link between testis size and length of sperm in bird species. Fig. 4.2 shows the results. Using the information shown in Fig. 4.2: Describe how the length of the sperm changes as the testis size increases."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "Calculate the difference in length between the longest sperm and the shortest sperm."
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 1,
+    "text": "State the testis size that has the longest sperm."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "points": [
+     "U;",
+     "S / T;",
+     "T;",
+     "R;"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "(it) increases and then decreases;"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "58 (µm);"
+    ]
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 1,
+    "points": [
+     "6 (arbitrary units);"
+    ]
+   }
+  ],
+  "concepts": [
+   "male reproductive system structures",
+   "testis produces sperm",
+   "penis and urethra functions",
+   "scrotum holds testes outside body",
+   "describing trends in a graph",
+   "reading values and calculating range"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 4683,
+  "tokens_out": 1052,
+  "updated": "2026-12-10T00:10:44+00:00"
+ },
+ "p4-257": {
+  "context": "Pollution is the harm done to the environment by the release of substances from human activities.\n\nTable 4.1 shows the names of some pollutants, their sources and their effects on the environment.",
+  "tables": [
+   {
+    "label": "Table 4.1",
+    "rows": [
+     [
+      "pollutant",
+      "source",
+      "effect on environment"
+     ],
+     [
+      "",
+      "",
+      "acid rain"
+     ],
+     [
+      "carbon dioxide",
+      "",
+      "enhanced greenhouse effect"
+     ],
+     [
+      "",
+      "cattle and rice farming",
+      "enhanced greenhouse effect"
+     ],
+     [
+      "fertilisers",
+      "crop farming",
+      "eutrophication"
+     ]
+    ]
+   }
+  ],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "text": "Complete Table 4.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "When fertiliser is applied to fields, it can lead to eutrophication in lakes and rivers."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 6,
+    "text": "Describe and explain what happens in lakes when eutrophication occurs."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "text": "Suggest ways in which a farmer could reduce the chances of eutrophication occurring when applying fertiliser to crops."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "points": [
+     "Row 1: pollutant sulfur dioxide ; source (burning) fossil fuels ; effect acid rain",
+     "Row 2: carbon dioxide ; source (burning fossil) fuels ; effect enhanced greenhouse effect",
+     "Row 3: pollutant methane ; source cattle and rice farming ; effect enhanced greenhouse effect",
+     "Row 4: fertilisers ; source arable agriculture ; effect eutrophication"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 6,
+    "points": [
+     "(named) fertiliser leached into, rivers / streams / lakes ;",
+     "producer growth / algal bloom / algae growth / plant growth ;",
+     "death of producers ;",
+     "increased decomposition / increased decomposers ;",
+     "increased respiration (aerobic) ;",
+     "decomposers use up the oxygen in the water ;",
+     "organisms / fish / creatures, die / suffocate / migrate, due to lack of oxygen ;",
+     "AVP ;"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "points": [
+     "use, less / correct amount, of fertiliser / calculate how much fertiliser is needed ;",
+     "use slow-release fertilisers ;",
+     "do not apply, during / after, rain / when rain is forecast / limit watering ;",
+     "do not use near water / make channels between land and water body ;",
+     "only apply when crops, will take-up fertiliser / are growing ; ora"
+    ]
+   }
+  ],
+  "concepts": [
+   "eutrophication",
+   "pollutants and their sources",
+   "enhanced greenhouse effect",
+   "acid rain and sulfur dioxide",
+   "methane from cattle and rice farming",
+   "fertiliser leaching and application"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 3978,
+  "tokens_out": 1085,
+  "updated": "2026-12-10T00:10:44+00:00"
+ }
+}

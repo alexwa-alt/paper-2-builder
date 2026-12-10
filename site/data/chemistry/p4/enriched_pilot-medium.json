@@ -1,0 +1,570 @@
+{
+ "p4-292": {
+  "context": "A homologous series is a family of organic compounds whose members have similar chemical properties.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 6.1",
+    "description": "Displayed general structure of an amino acid: a central carbon atom bonded to H (below), to R (above), to N on the left and to C on the right. N is bonded to two H atoms (one upper left, one lower left). The right-hand C is double bonded to O (upper right) and single bonded to O, which is bonded to H (lower right, O-H)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "text": "Give two characteristics that are the same for all members of a homologous series. 1 ... 2 ..."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "In terms of structure, state how one member of a homologous series differs from the next member of that homologous series."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 3,
+    "text": "A, B and C are organic compounds. A has the molecular formula C12H24. B has the name tetradecane. C has three carbon atoms and is in the homologous series with the general formula CnH2n+1COOH. Name the homologous series each organic compound belongs to. A ... B ... C ..."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 2,
+    "text": "Name C and draw its displayed formula. name ... displayed formula"
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "text": "Amino acids are a homologous series where each member has the general structure shown in Fig. 6.1. The R side chain contains carbon and hydrogen atoms only. An amino acid has a relative molecular mass of 103. Deduce the formula of the R side chain in this amino acid. Show your working."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "State the name given to the natural polyamides formed from amino acid monomers."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "points": [
+     "M1 (same) general formula (1)",
+     "M2 (contain the same) functional group (1)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "-CH2- unit"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 3,
+    "points": [
+     "M1 alkenes (1)",
+     "M2 alkanes (1)",
+     "M3 carboxylic acids (1)"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 2,
+    "points": [
+     "M1 propanoic acid (1)",
+     "M2 displayed formula of propanoic acid (1)"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "points": [
+     "M1 working to give the mass of atoms shown in Fig 6.1: 103 – 14 – (2 × 12) – (2 × 16) – (4 × 1) (= 29)",
+     "M2 'R' = C2H5"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "proteins"
+    ]
+   }
+  ],
+  "concepts": [
+   "homologous series",
+   "general formula and functional group",
+   "CH2 difference between successive members",
+   "alkenes, alkanes and carboxylic acids",
+   "amino acid structure and Mr calculation",
+   "proteins as natural polyamides"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 6066,
+  "tokens_out": 1103,
+  "updated": "2026-12-10T00:10:44+00:00"
+ },
+ "p4-195": {
+  "context": "The table shows the melting points, boiling points and electrical conductivities of six substances, D, E, F, G, H and I.",
+  "tables": [
+   {
+    "label": "Table",
+    "rows": [
+     [
+      "substance",
+      "melting point /°C",
+      "boiling point /°C",
+      "conducts electricity when solid",
+      "conducts electricity when liquid"
+     ],
+     [
+      "D",
+      "1083",
+      "2567",
+      "yes",
+      "yes"
+     ],
+     [
+      "E",
+      "–117",
+      "79",
+      "no",
+      "no"
+     ],
+     [
+      "F",
+      "3550",
+      "4827",
+      "no",
+      "no"
+     ],
+     [
+      "G",
+      "119",
+      "445",
+      "no",
+      "no"
+     ],
+     [
+      "H",
+      "–210",
+      "–196",
+      "no",
+      "no"
+     ],
+     [
+      "I",
+      "801",
+      "1413",
+      "no",
+      "yes"
+     ]
+    ]
+   }
+  ],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Identify the substance, D, E, F, G, H or I, which is: a liquid at 25 °C"
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "a gas at 25 °C"
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "a solid consisting of simple molecules at 25 °C."
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "Identify the substance, D, E, F, G, H or I, which is a metal. Give a reason for your choice.\nsubstance\nreason"
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "text": "Identify the substance, D, E, F, G, H or I, which has a macromolecular structure. Give two reasons for your choice.\nsubstance\nreason 1\nreason 2"
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "text": "Identify the substance, D, E, F, G, H or I, which is an ionic solid. Give a reason for your choice.\nsubstance\nreason"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "E"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "H"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "points": [
+     "G"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "M1 D (1)",
+     "M2 conducts electricity when solid (1)"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "points": [
+     "M1 F (1)",
+     "M2 high melting point (1)",
+     "M3 non-conductor of electricity when solid and liquid (1)"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "points": [
+     "M1 I (1)",
+     "M2 conducts electricity when liquid but not when solid / ONLY conducts when liquid (1)"
+    ]
+   }
+  ],
+  "concepts": [
+   "melting and boiling points and states at 25 °C",
+   "simple molecular substances",
+   "metallic conductivity",
+   "macromolecular (giant covalent) structure",
+   "ionic compounds conduct only when liquid"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 3139,
+  "tokens_out": 1015,
+  "updated": "2026-12-10T00:10:44+00:00"
+ },
+ "p4-98": {
+  "context": "(a) Dilute sulfuric acid and aqueous sodium hydroxide can be used to prepare sodium sulfate crystals using a method that involves titration.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 5.1",
+    "description": "Titration apparatus: a burette (with tap) containing dilute sulfuric acid, positioned above a conical flask. The conical flask contains 25.0 cm3 aqueous sodium hydroxide. Labels: 'dilute sulfuric acid', 'conical flask', '25.0 cm3 aqueous sodium hydroxide'."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Suggest why universal indicator is not suitable for this titration."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Name an indicator that can be used in this titration."
+   },
+   {
+    "label": "(b)",
+    "marks": 5,
+    "text": "20.0 cm3 of dilute sulfuric acid neutralises 25.0 cm3 of 1.00 mol/dm3 aqueous sodium hydroxide. At the end of the titration the conical flask contains aqueous sodium sulfate with the dissolved indicator as an impurity.\n\nDescribe how to prepare a pure sample of sodium sulfate crystals from the original solutions of dilute sulfuric acid and aqueous sodium hydroxide of the same concentrations.\n\nYou are not required to give details of how to carry out the titration."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "Sodium hydrogensulfate, NaHSO4, dissolves in water to produce an aqueous solution, X, containing Na+, H+ and SO4 2- ions.\n\nState the observations when the following tests are done.\n\nA flame test is carried out on X."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 2,
+    "text": "Copper(II) oxide is warmed with an excess of X."
+   },
+   {
+    "label": "(c)(iii)",
+    "marks": 1,
+    "text": "Acidified aqueous barium nitrate is added to X."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "too many colour changes"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "Any acid-base indicator, e.g. methyl orange or phenolphthalein"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 5,
+    "points": [
+     "M1 repeat without indicator using same volumes OR remove indicator by adding charcoal or carbon and filtering (1)",
+     "M2 evaporate / heat / warm / boil / leave in hot place (1)",
+     "M3 until most of the water is gone / some water left / saturation(point) / crystallisation (point) / evaporate some of the water (1)",
+     "M4 cool / leave to crystallise (1)",
+     "M5 description of drying (1)"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "yellow flame"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 2,
+    "points": [
+     "M1 solid dissolves / disappears (1)",
+     "M2 blue solution (1)"
+    ]
+   },
+   {
+    "label": "(c)(iii)",
+    "marks": 1,
+    "points": [
+     "white precipitate"
+    ]
+   }
+  ],
+  "concepts": [
+   "titration",
+   "choice of indicator",
+   "preparing a soluble salt",
+   "crystallisation by evaporation",
+   "flame test for sodium",
+   "test for sulfate ions"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 4171,
+  "tokens_out": 1232,
+  "updated": "2026-12-10T00:10:44+00:00"
+ },
+ "p4-1": {
+  "context": "The diagram shows part of the Periodic Table.\n\nAnswer the following questions using only the symbols of the elements in the diagram.\nEach symbol may be used once, more than once or not at all.\n\nGive the symbol of the element that:",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Periodic Table diagram",
+    "description": "Part of the Periodic Table drawn as a grid with group headings I, II (left) and III, IV, V, VI, VII, VIII (right). A single box above the grid sits at roughly the position of hydrogen, with the right-hand top box at the group VIII position. Period 2 shows C, N, O, F under groups IV to VII. Period 3 shows Mg (group II), Al (group III), Cl (group VII), Ar (group VIII). Period 4 shows K, Ca, Cr, Fe, Cu, Zn, Br (group VII). Period 5 shows I (group VII). Period 6 shows Pt. All other boxes are empty."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "is extracted from bauxite"
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "forms 21% of clean, dry air"
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "text": "forms an oxide which contributes to acid rain"
+   },
+   {
+    "label": "(d)",
+    "marks": 1,
+    "text": "forms an aqueous ion that gives a red-brown precipitate on addition of aqueous sodium hydroxide"
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "text": "has an atom with a complete outer electron shell."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "Al"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "O"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "points": [
+     "N"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 1,
+    "points": [
+     "Fe"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "points": [
+     "Ar"
+    ]
+   }
+  ],
+  "concepts": [
+   "Periodic Table element symbols",
+   "extraction of aluminium from bauxite",
+   "composition of air",
+   "acid rain and nitrogen oxides",
+   "test for Fe3+ ions with sodium hydroxide",
+   "noble gases have full outer shells"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 3093,
+  "tokens_out": 815,
+  "updated": "2026-12-10T00:10:44+00:00"
+ },
+ "p4-389": {
+  "context": "Alkenes are manufactured by cracking larger alkane molecules.",
+  "tables": [],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "State the source of the large alkane molecules used in cracking."
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "State two conditions needed for cracking large alkane molecules.\n1\n2"
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "text": "When one molecule of dodecane, C12H26, is cracked, three molecules of but-1-ene and one other product are formed.\nUse molecular formulae to complete the symbol equation for this reaction.\nC12H26 → ....... + ......."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "text": "Suggest the type of chemical reaction which happens during cracking."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "text": "Propene will undergo polymerisation.\nSuggest the name of the polymer formed from propene."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 3,
+    "text": "Draw part of this polymer molecule to show three repeat units."
+   },
+   {
+    "label": "(d)(iii)",
+    "marks": 1,
+    "text": "State the type of polymerisation propene undergoes."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "petroleum"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "M1 high temperature",
+     "M2 catalyst"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "points": [
+     "C12H26 → 3C4H8 + H2",
+     "M1 C4H8",
+     "M2 correct equation"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "points": [
+     "thermal decomposition"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "points": [
+     "poly(propene)"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 3,
+    "points": [
+     "M1 chain of six C atoms joined by single bonds in a chain",
+     "M2 three correctly placed CH3 groups",
+     "M3 correct structure AND continuation bonds"
+    ]
+   },
+   {
+    "label": "(d)(iii)",
+    "marks": 1,
+    "points": [
+     "addition"
+    ]
+   }
+  ],
+  "concepts": [
+   "cracking of alkanes",
+   "petroleum fraction source",
+   "thermal decomposition",
+   "addition polymerisation",
+   "poly(propene) repeat unit",
+   "balancing symbol equations"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 3225,
+  "tokens_out": 864,
+  "updated": "2026-12-10T00:10:44+00:00"
+ }
+}

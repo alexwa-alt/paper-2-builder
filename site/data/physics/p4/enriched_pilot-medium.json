@@ -1,0 +1,445 @@
+{
+ "p4-1": {
+  "context": "",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "quantity",
+      "device"
+     ],
+     [
+      "volume of water in a glass",
+      ""
+     ],
+     [
+      "width of a small swimming pool",
+      ""
+     ],
+     [
+      "thickness of a piece of aluminium foil",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 3,
+    "text": "A pendulum swings with a time period of approximately one second.\n\nDescribe how to use a stop-watch to determine the time period of the pendulum."
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "text": "Complete Table 2.1 by writing in each space of the right-hand column which one of the following devices is used to measure the quantity in the left-hand column.\n\ndigital balance    measuring cylinder    metre rule\nmicrometer screw gauge    stop-watch    thermocouple"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 3,
+    "points": [
+     "(use stop-watch to) time oscillations",
+     "(use of fiduciary) aid to determine a complete cycle",
+     "(use of) multiple oscillations AND division (to determine period)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "points": [
+     "volume of water in a glass: measuring cylinder",
+     "width of a small swimming pool: metre rule",
+     "thickness of a piece of aluminium foil: micrometer screw gauge",
+     "1 mark for each correct response"
+    ]
+   }
+  ],
+  "concepts": [
+   "time period of a pendulum",
+   "timing multiple oscillations and dividing",
+   "fiduciary marker",
+   "choosing measuring instruments",
+   "micrometer screw gauge for small thickness",
+   "measuring cylinder for volume"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 3392,
+  "tokens_out": 585,
+  "updated": "2026-12-10T00:10:44+00:00"
+ },
+ "p4-537": {
+  "context": "",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 11.1",
+    "description": "Diagram of two horizontal parallel charged plates. The top plate is labelled 'charged plate' and has + signs along it (10 plus signs). The bottom plate is labelled 'charged plate' and has - signs along it (10 minus signs). The region between the plates is labelled 'electric field'. A horizontal arrow labelled 'beam of α-particles' enters from the left, midway between the plates, pointing right toward the gap."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "State the type of radioactive emission that causes the proton number of a nuclide to increase by 1,"
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "State the type of radioactive emission that causes the nucleon number of a nuclide to decrease by 4,"
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "State the type of radioactive emission that causes no change in the proton number and no change in the nucleon number of a nuclide."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "The isotope radon-220 is radioactive and it decays by α-particle emission. Fig. 11.1 shows a beam of α-particles entering the electric field between two charged plates. On Fig. 11.1, sketch the path that the beam of α-particles follows in the electric field."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 3,
+    "text": "The half-life of radon-220 is 56 s. A sample of this isotope contains 7.2 × 10^6 atoms. Predict the number of α-particles that the radon-220 in the sample emits in the next 168 s."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "β(-particles)"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "α(-particles)"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "points": [
+     "γ(-rays)"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "downward curve"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 3,
+    "points": [
+     "3 (half-lives identified) OR 168 ÷ 56",
+     "1 ÷ 8 OR 9.0 × 10^5 (Rn) atoms remain",
+     "(7.2 × 10^6 − 9.0 × 10^5 =) 6.3 × 10^6 (α-particles emitted)"
+    ]
+   }
+  ],
+  "concepts": [
+   "beta, alpha and gamma emission effects on nuclide",
+   "proton and nucleon number change",
+   "alpha particles deflect in electric field toward negative plate",
+   "half-life",
+   "number of half-lives and fraction remaining",
+   "decays = initial atoms minus remaining"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 2790,
+  "tokens_out": 1031,
+  "updated": "2026-12-10T00:10:44+00:00"
+ },
+ "p4-135": {
+  "context": "",
+  "tables": [],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Define pressure."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "text": "Describe how pressure in a liquid varies with its depth and with its density.\nvariation with depth\nvariation with density"
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "State two energy resources for which the Sun is not the main source.\n1\n2"
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "text": "State and explain whether each of the following methods of electrical power generation is renewable.\npower generation in a nuclear power station\nstatement\nexplanation"
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 2,
+    "text": "power generation from waves in the sea\nstatement\nexplanation"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "(pressure is) force per unit area"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "points": [
+     "(variation with depth) increases (as depth increases)",
+     "(variation with density) increases (as density increases)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "any two from: geothermal; nuclear; tidal"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "points": [
+     "(statement) non-renewable / not renewable / no",
+     "(explanation) (nuclear) fuel is used up"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 2,
+    "points": [
+     "(statement) renewable / yes",
+     "(explanation) waves will always continue OR produced by wind which will always continue OR nothing used up"
+    ]
+   }
+  ],
+  "concepts": [
+   "pressure = force per unit area",
+   "liquid pressure increases with depth",
+   "liquid pressure increases with density",
+   "energy resources not from the Sun",
+   "renewable vs non-renewable resources"
+  ],
+  "status": "done",
+  "warnings": [
+   "(b): 2 marks but only 1 mark points"
+  ],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 3091,
+  "tokens_out": 603,
+  "updated": "2026-12-10T00:10:44+00:00"
+ },
+ "p4-269": {
+  "context": "The lens in a magnifying glass is a converging lens.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 4.1",
+    "description": "Ray-diagram outline: a horizontal principal axis with a converging lens drawn at the centre (labelled 'lens' with a line pointing to it). Focal point F1 is marked with a dot on the axis to the left of the lens, and F2 with a dot on the axis to the right of the lens. The axis is labelled 'principal axis' at the left. No rays are drawn."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "text": "Fig. 4.1 shows the lens of the magnifying glass, its two focal points, F1 and F2, and its principal axis. State what is meant by 'focal point'."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "A student using the magnifying glass sees a magnified image of an object. On Fig. 4.1, mark: a point X on the principal axis for a possible position of the object; a point E for a possible position of the student's eye."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "Underline two words in the list that describe the image produced in (a)(ii). inverted real upright virtual"
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "text": "The refractive index of the glass used to make the lens is 1.5. The speed of light in air is 3.0 × 10^8 m/s. Calculate the speed of light in the glass."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "State what happens to the wavelength of light as it passes into the lens."
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "text": "Converging lenses are used in spectacles (glasses) to correct one problem with vision. State the name of the problem and explain how a converging lens is used to correct it. You may draw a diagram. name of problem:"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "points": [
+     "(point on principal axis) where rays of light parallel (to the principal axis, incident on converging lens)",
+     "(rays) meet / converge after passing through lens / refraction"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "X marked between one of the focal points and the lens AND E marked on other side of lens"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "points": [
+     "virtual AND upright"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "points": [
+     "C1: n = c / vg OR (vg =) c / n OR (vg =) 3(.0) × 10^8 / 1.5",
+     "A2: 2.0 × 10^8 m/s"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "(wavelength) decreases"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "points": [
+     "long-sightedness",
+     "it moves the image towards the lens / back of the eye / retina OR reduces / shortens focal length of (combined lens)",
+     "(converging lens) focuses image on back of eye / retina"
+    ]
+   }
+  ],
+  "concepts": [
+   "focal point of converging lens",
+   "magnifying glass: object inside focal length gives virtual upright image",
+   "refractive index n = c / v",
+   "wavelength decreases in glass",
+   "long-sightedness corrected by converging lens"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 4556,
+  "tokens_out": 1064,
+  "updated": "2026-12-10T00:10:44+00:00"
+ },
+ "p4-403": {
+  "context": "Fig. 9.1 shows a circuit with a 3-position switch.\n\nThe moving part of the switch is always connected to point Y around which it pivots. The other end of the moving part, labelled X, can be connected to one of the points A, B or C.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 9.1",
+    "description": "Circuit diagram. A 12 V supply (gap with two open terminals) at the top. The left wire goes down to a junction dot; from the junction a resistor runs along the top to the right, and then down to point C (a dot). Also from the junction a wire goes down to point B (a dot). Point A is a dot lower left with no connection. The switch arm is pivoted at Y (right end) and its other end X can swing (double-headed arrow) between A, B and C. From Y a wire goes down to a motor (circle with M) and then right and up to the right side of the 12 V supply."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 0,
+    "text": "The resistance of the motor is 2.0 Ω and the resistance of the resistor is 3.0 Ω.\n\nDetermine the current in the motor when the switch is connected to:"
+   },
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "point A"
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "text": "point B"
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 2,
+    "text": "point C."
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "text": "Two resistors of resistance 2.0 Ω and 3.0 Ω are connected in parallel.\n\nCalculate the combined resistance of the resistors in this arrangement."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "0 (A)"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "points": [
+     "(I = 12/2 =) 6.0 A",
+     "(I =) V/R in any form"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 2,
+    "points": [
+     "(I = 12/5 =) 2.4 A",
+     "(Rs = R1 + R2 = 2 + 3 =) 5 (Ω)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "points": [
+     "(Rp = 6/5 =) 1.2 Ω",
+     "1/Rp = 1/R1 + 1/R2 OR (Rp =) R1R2/(R1 + R2)",
+     "1/Rp = 1/2 + 1/3 OR (Rp =) 2 × 3/(2 + 3)"
+    ]
+   }
+  ],
+  "concepts": [
+   "I = V/R",
+   "open circuit gives zero current",
+   "resistors in series add",
+   "resistors in parallel combined resistance",
+   "switch selecting circuit paths"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "tokens_in": 2833,
+  "tokens_out": 965,
+  "updated": "2026-12-10T00:10:44+00:00"
+ }
+}
