@@ -86,7 +86,7 @@ def main():
     est_in = est_out = 0
     blocks = {}
     for it in items:
-        blocks[it["id"]], size = image_block(SITE / it["image"], 0)
+        blocks[(it["subject"], it["id"])], size = image_block(SITE / it["image"], 0)
         est_in += image_tokens(*size) + 450
         est_out += 450
     est = (est_in * PRICES["input"] + est_out * PRICES["output"]) / 1e6
@@ -104,7 +104,7 @@ def main():
         try:
             msg = client.messages.create(
                 model=model, max_tokens=4000, output_config={"effort": args.effort},
-                messages=[{"role": "user", "content": [{"type": "text", "text": PROMPT}, blocks[it["id"]]]}])
+                messages=[{"role": "user", "content": [{"type": "text", "text": PROMPT}, blocks[(it["subject"], it["id"])]]}])
             text = "".join(b.text for b in msg.content if b.type == "text")
             result = parse_json_text(text)
             tin += msg.usage.input_tokens
