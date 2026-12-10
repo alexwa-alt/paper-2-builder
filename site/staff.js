@@ -745,6 +745,16 @@
     });
   }
 
+  // Send a sealed request to a staff workflow and return its ticket (used by the AI paper builder).
+  async function sendJob(workflow, payload) {
+    if (!Vault.unlocked) throw new Error("Staff mode is locked, so the request can't be sent.");
+    const ticket = newTicket();
+    const sealed = await Vault.seal({ ...payload, ticket, sent: Date.now() });
+    if (sealed.length > MAX_REQUEST) throw new Error("This request is too large to send.");
+    await dispatch(workflow, sealed, ticket);
+    return ticket;
+  }
+
   async function generate() {
     const objectives = [...document.querySelectorAll("[data-obj]:checked")].map((b) => b.value);
     const payload = {
@@ -997,7 +1007,7 @@
   if (document.readyState !== "loading") document.getElementById("open-staff")?.addEventListener("click", () => open());
 
   window.Staff = {
-    open, ready, reload, decide, decideMany, undo, undoLast, clearPending, send, schedule, counts, findDraft, readEdit,
+    open, ready, reload, sendJob, decide, decideMany, undo, undoLast, clearPending, send, schedule, counts, findDraft, readEdit,
     draftBodyHTML, draftMeta, draftButtons, decisionHTML, editFormHTML, askReason, hydrate, keyOf,
     ACTION, DRAFT_ACTIONS,
     get drafts() { return draftsOf; },

@@ -1,0 +1,62 @@
+// Checks site/aibuild.js (the request for the AI paper builder, and reading its result). Called by tests/test_aibuild_site.py.
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import assert from "node:assert/strict";
+
+const require = createRequire(import.meta.url);
+const AIBuild = require(join(dirname(fileURLToPath(import.meta.url)), "..", "site", "aibuild.js"));
+
+let seed = 7;
+const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+
+// A pool of 120 questions in 6 sections; the "paper" is 12 of them (2 per section).
+const pool = Array.from({ length: 120 }, (_, i) => ({ id: `q${i}`, effSection: `1.${(i % 6) + 1}`, tag: { marks: (i % 5) + 1 } }));
+const ids = pool.filter((q, i) => i < 12).map((q) => q.id);
+
+// MCQ plan: count target, quotas within one of the paper, extras only from the paper's sections, no duplicates.
+{
+  const p = AIBuild.plan({ pool, ids, mcq: true, requested: 12, rand });
+  assert.deepEqual(p.target, { count: 12 });
+  assert.equal(new Set(p.shortlist).size, p.shortlist.length);
+  assert.deepEqual(p.shortlist.slice(0, 12), ids, "the paper's own questions come first");
+  assert.equal(p.shortlist.length, 30, "2.5 times the paper");
+  assert.deepEqual(p.quotas["1.1"], { min: 1, max: 3 });
+  const sections = new Set(ids.map((id) => pool.find((q) => q.id === id).effSection));
+  for (const id of p.shortlist) assert.ok(sections.has(pool.find((q) => q.id === id).effSection));
+}
+
+// Structured plan: exact marks when the paper reached them; otherwise a range up to the requested marks.
+{
+  const total = ids.reduce((a, id) => a + pool.find((q) => q.id === id).tag.marks, 0);
+  assert.deepEqual(AIBuild.plan({ pool, ids, mcq: false, requested: total, rand }).target, { marks: total });
+  assert.deepEqual(AIBuild.plan({ pool, ids, mcq: false, requested: total + 3, rand }).target, { min_marks: total, max_marks: total + 3 });
+}
+
+// Structured: questions without marks are never shortlisted as extras.
+{
+  const odd = pool.map((q, i) => (i >= 12 ? { ...q, tag: null } : q));
+  const p = AIBuild.plan({ pool: odd, ids, mcq: false, requested: 30, rand });
+  assert.equal(p.shortlist.length, 12);
+}
+
+// The shortlist never passes the limit.
+{
+  const p = AIBuild.plan({ pool, ids, mcq: true, requested: 12, rand, limit: 20 });
+  assert.equal(p.shortlist.length, 20);
+}
+
+// Reading a result.
+{
+  const ok = AIBuild.summarize({ mode: "build", order: ["a", "b"], reasons: { a: "x", b: "" }, concerns: [{ ids: ["a", "b"], kind: "giveaway", explanation: "b reveals a" }],
+    swaps: [{ out: "c", in: "b", why: "overlap" }], unfixed: ["u"], data_notes: ["n"], usage: { usd: 0.0712 } });
+  assert.ok(ok.ok);
+  assert.equal(ok.concerns[0], "Give-away (a, b): b reveals a");
+  assert.equal(ok.swaps[0], "c replaced by b: overlap");
+  assert.equal(ok.cost, 0.0712);
+  assert.deepEqual(ok.reasons, [{ id: "a", text: "x" }, { id: "b", text: "" }]);
+  assert.equal(AIBuild.summarize({ fallback: true, why: ["z"], order: [] }).ok, false);
+  assert.equal(AIBuild.summarize({ error: "quota", order: ["a"] }).ok, false);
+  assert.equal(AIBuild.summarize(null).ok, false);
+}
+console.log("ok");

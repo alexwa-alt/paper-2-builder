@@ -604,3 +604,14 @@ kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4p
 .u-paper small { color: var(--muted); font-weight: 400; }
 .u-paper .u-pcap { display: block; margin-top: .1rem; }
 .u-paper.too-big .u-pcap { color: #8a1c12; }
+
+/* AI paper builder (staff only) */
+.ai-box { margin: .6rem 0 0; padding: .5rem .6rem; border: 1px dashed #9aa7bd; border-radius: 6px; background: #f6f8fc; }
+.ai-box textarea { width: 100%; box-sizing: border-box; font: inherit; }
+.ai-notes { margin: .5rem 0; padding: .6rem .75rem; border: 1px solid #9aa7bd; border-left: 4px solid #3b5bdb; border-radius: 6px; background: #f6f8fc; font-size: .88rem; }
+.ai-notes h4 { margin: 0 0 .3rem; font-size: .95rem; display: flex; justify-content: space-between; align-items: center; }
+.ai-notes h5 { margin: .6rem 0 .2rem; font-size: .85rem; }
+.ai-notes ul { margin: .2rem 0; padding-left: 1.1rem; }
+.ai-notes li { margin: .15rem 0; }
+.ai-notes .ai-id { color: var(--muted); font-size: .8rem; }
+.ai-notes .ai-bad { color: #8a1c12; }
