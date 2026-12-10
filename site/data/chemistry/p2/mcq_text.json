@@ -1,4 +1,334 @@
 {
+ "q7": {
+  "stem": "Which definition of isotopes is correct?",
+  "options": [
+   "atoms of the same element that have the same number of electrons and nucleons",
+   "atoms of the same element that have the same number of neutrons and protons",
+   "atoms of the same element that have the same number of protons but a different number of electrons",
+   "atoms of the same element that have the same number of protons but a different number of nucleons"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:36+00:00"
+ },
+ "q8": {
+  "stem": "In which molecule are all the outer shell electrons from each atom used to form covalent bonds?",
+  "options": [
+   "CH_{4}",
+   "Cl_{2}",
+   "H_{2}O",
+   "NH_{3}"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:36+00:00"
+ },
+ "q9": {
+  "stem": "What is the balanced chemical equation for the reaction between calcium and water?",
+  "options": [
+   "Ca + H_{2}O → CaOH + H_{2}",
+   "Ca + H_{2}O → Ca(OH)_{2} + H_{2}",
+   "Ca + 2H_{2}O → CaOH + H_{2}",
+   "Ca + 2H_{2}O → Ca(OH)_{2} + H_{2}"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:36+00:00"
+ },
+ "q12": {
+  "stem": "Three substances are electrolysed using inert electrodes.\n\nWhich substances produce hydrogen at the negative electrode?\n\n1 concentrated hydrochloric acid\n2 concentrated aqueous sodium chloride\n3 dilute sulfuric acid",
+  "options": [
+   "1, 2 and 3",
+   "1 and 2 only",
+   "1 and 3 only",
+   "2 and 3 only"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:36+00:00"
+ },
+ "q14": {
+  "stem": "Fuels release heat energy when they burn.\n\nWhich substances are used as fuels?\n\n1 argon\n2 butane\n3 hydrogen\n4 methane",
+  "options": [
+   "1 and 3 only",
+   "1, 3 and 4",
+   "2, 3 and 4",
+   "2 and 4 only"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:36+00:00"
+ },
+ "q18": {
+  "stem": "Which property is shown by the alkali sodium hydroxide?",
+  "options": [
+   "It has a pH less than pH 7.",
+   "It produces a gas when it is warmed with ammonium chloride.",
+   "It turns blue litmus red.",
+   "It turns universal indicator green."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:37+00:00"
+ },
+ "q20": {
+  "stem": "When aqueous sodium hydroxide is added to a solution of a metal ion, a grey-green precipitate forms, which dissolves in excess to form a dark green solution.\n\nWhat is the identity of the metal ion?",
+  "options": [
+   "chromium(III)",
+   "iron(II)",
+   "iron(III)",
+   "copper(II)"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:37+00:00"
+ },
+ "q21": {
+  "stem": "Which statements describe the Periodic Table?\n\n1 The elements are arranged in order of their nucleon number.\n2 The elements are arranged in order of their proton number.\n3 It is used to predict the properties of elements.",
+  "options": [
+   "1 and 3",
+   "1 only",
+   "2 and 3",
+   "2 only"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:37+00:00"
+ },
+ "q25": {
+  "stem": "Pure iron is a soft metal.\n\nWhen mixed with small amounts of tungsten it produces a hard alloy called tungsten steel.\n\nWhich statements are correct?\n\n1 Pure iron is a transition element.\n2 The particles in pure iron are arranged in ordered layers.\n3 Tungsten steel is a compound.",
+  "options": [
+   "1, 2 and 3",
+   "1 and 2 only",
+   "1 only",
+   "2 and 3 only"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:38+00:00"
+ },
+ "q27": {
+  "stem": "Four equations are shown.\n\n1 C + O_{2} → CO_{2}\n2 CaCO_{3} → CaO + CO_{2}\n3 SiO_{2} + 2CO → Si + 2CO_{2}\n4 Fe_{2}O_{3} + 3CO → 2Fe + 3CO_{2}\n\nWhich equations represent reactions that take place during the extraction of iron from hematite?",
+  "options": [
+   "1, 2 and 3",
+   "1, 2 and 4",
+   "2, 3 and 4",
+   "3 and 4 only"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:38+00:00"
+ },
+ "q28": {
+  "stem": "Copper is used to make saucepans.\n\nWhich properties of copper make it suitable for this use?\n\n1 Copper has a relatively high melting point.\n2 Copper has a low density.\n3 Copper is a good conductor of electricity.\n4 Copper is a good conductor of heat.",
+  "options": [
+   "1 and 2",
+   "1 and 4",
+   "2 and 4",
+   "3 and 4"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:38+00:00"
+ },
+ "q29": {
+  "stem": "Which pollutants are responsible for the erosion of buildings and statues?\n\n1 carbon monoxide\n2 oxides of nitrogen\n3 sulfur dioxide",
+  "options": [
+   "1, 2 and 3",
+   "1 and 2 only",
+   "2 and 3 only",
+   "3 only"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:39+00:00"
+ },
+ "q31": {
+  "stem": "X is produced when petrol burns completely in air.\n\nWhat is X?",
+  "options": [
+   "argon",
+   "carbon dioxide",
+   "carbon monoxide",
+   "hydrogen"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:39+00:00"
+ },
+ "q32": {
+  "stem": "Which substance is used as a bleach in the manufacture of paper?",
+  "options": [
+   "carbon dioxide",
+   "nitrogen dioxide",
+   "silicon dioxide",
+   "sulfur dioxide"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:38+00:00"
+ },
+ "q33": {
+  "stem": "What is an industrial use of calcium carbonate?",
+  "options": [
+   "cracking of hydrocarbons",
+   "manufacture of aluminium",
+   "manufacture of cement",
+   "purification of water"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:38+00:00"
+ },
+ "q34": {
+  "stem": "Which product is formed when calcium carbonate undergoes thermal decomposition?",
+  "options": [
+   "calcium",
+   "calcium hydroxide",
+   "calcium oxide",
+   "calcium silicate"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:39+00:00"
+ },
+ "q36": {
+  "stem": "Which fraction, obtained from petroleum, is used for jet fuel?",
+  "options": [
+   "bitumen",
+   "gasoline",
+   "kerosene",
+   "naphtha"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:39+00:00"
+ },
+ "q40": {
+  "stem": "Which substance has long-chain molecules and is a constituent of food?",
+  "options": [
+   "carbohydrate",
+   "nylon",
+   "poly(ethene)",
+   "Terylene"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:40+00:00"
+ },
+ "q44": {
+  "stem": "Which statement about the atoms of all the isotopes of carbon is correct?",
+  "options": [
+   "They are all radioactive.",
+   "They have the same mass.",
+   "They have the same number of neutrons.",
+   "They have the same number of electrons in the outer shell."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:40+00:00"
+ },
+ "q47": {
+  "stem": "How many electrons are used to form covalent bonds in a molecule of methanol, CH_{3}OH?",
+  "options": [
+   "5",
+   "6",
+   "8",
+   "10"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:40+00:00"
+ },
+ "q55": {
+  "stem": "Hydrogen fuel cells can be used to power cars.\n\nWhich statements about a fuel cell are correct?\n\n1 The balanced equation for the reaction is H_{2} + O_{2} → H_{2}O.\n2 The fuel cell generates electricity.\n3 In the fuel cell hydrogen is reduced.\n4 The reactants are gases at room temperature.",
+  "options": [
+   "1 and 2",
+   "1 and 3",
+   "2 and 4",
+   "3 and 4"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:41+00:00"
+ },
+ "q58": {
+  "stem": "Magnesium reacts with copper(II) oxide to give magnesium oxide and copper.\n\nWhich substance is the oxidising agent in this reaction?",
+  "options": [
+   "copper",
+   "copper(II) oxide",
+   "magnesium",
+   "magnesium oxide"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:41+00:00"
+ },
+ "q61": {
+  "stem": "Which statements about strong acids are correct?\n1 They have a high concentration of OH^{-} ions.\n2 They have a pH value of 1.\n3 They completely ionise in water.\n4 They turn red litmus blue.",
+  "options": [
+   "1 and 3",
+   "1 and 4",
+   "2 and 3",
+   "2 and 4"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:41+00:00"
+ },
+ "q62": {
+  "stem": "Metal X reacts with non-metal Y to form an ionic compound with the formula X_{2}Y.\n\nWhich statements are correct?\n\n1 X is in Group I of the Periodic Table.\n2 X is in Group II of the Periodic Table.\n3 Y is in Group VI of the Periodic Table.\n4 Y is in Group VII of the Periodic Table.",
+  "options": [
+   "1 and 3",
+   "1 and 4",
+   "2 and 3",
+   "2 and 4"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:42+00:00"
+ },
+ "q65": {
+  "stem": "Why is cryolite used in the extraction of aluminium from bauxite?",
+  "options": [
+   "as a catalyst for the process",
+   "as a solvent for aluminium oxide",
+   "it stops the carbon anodes burning away",
+   "it reduces aluminium ions in aluminium oxide"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:41+00:00"
+ },
+ "q66": {
+  "stem": "Which statements about the uses of metals are correct?\n\n1 Iron is used to make aircraft because iron has a low density.\n2 Copper is used to make electric cables because copper is a good conductor of electricity.\n3 Aluminium is used to make brass because aluminium is strong and hard.\n4 Iron is mixed with additives to make an alloy used in chemical plant.",
+  "options": [
+   "1 and 2",
+   "3 and 4",
+   "1 and 3",
+   "2 and 4"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:42+00:00"
+ },
+ "q68": {
+  "stem": "The properties of an element are listed.\n\nIts melting point is 3414 °C.\n\nSome of its compounds are catalysts.\n\nIt has variable oxidation states.\n\nWhere is the element found in the Periodic Table?",
+  "options": [
+   "alkali metals",
+   "halogens",
+   "noble gases",
+   "transition elements"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:42+00:00"
+ },
+ "q69": {
+  "stem": "Petrol burns in a car engine to produce waste gases which leave through the car exhaust.\n\nOne of these waste gases is an oxide of nitrogen.\n\nWhich statement describes how this oxide of nitrogen is formed?",
+  "options": [
+   "Carbon dioxide reacts with nitrogen in the catalytic converter.",
+   "Nitrogen reacts with oxygen in the car engine.",
+   "Nitrogen reacts with oxygen in the catalytic converter.",
+   "Petrol combines with nitrogen in the car engine."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:43+00:00"
+ },
+ "q71": {
+  "stem": "Which process does not produce carbon dioxide?",
+  "options": [
+   "combustion of a hydrocarbon",
+   "photosynthesis",
+   "reaction between an acid and a metal carbonate",
+   "respiration"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:42+00:00"
+ },
+ "q76": {
+  "stem": "Which statement describes the reaction between ethene and steam?",
+  "options": [
+   "a cracking reaction which produces ethane and hydrogen gas as products",
+   "an addition reaction which produces ethanol as the only product",
+   "an oxidation reaction which produces ethanoic acid as the only product",
+   "a slow reaction producing ethanol and carbon dioxide"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:30:43+00:00"
+ },
  "q387": {
   "stem": "Which statement about metals and their uses is correct?",
   "options": [
