@@ -30,7 +30,9 @@ less and is a good first version to ship.
 
 ## Who can use it, and where it lives
 
-**Staff only**, like Generate and Review. The site now opens on a **Students / Staff** landing screen (#62). Students
+**Staff only, confirmed.** **The existing auto-builder (Full paper and End-of-unit test) stays exactly as it is, available
+to students and staff alike: this feature adds to it and changes nothing for students.** The AI builder is a staff
+extra on top, like Generate and Review. The site now opens on a **Students / Staff** landing screen (#62). Students
 never log in and never load a staff file, so they never see the AI buttons. Staff log in with the staff password, and
 (#63) go straight to the question bank, so the AI buttons sit with the other paper-building controls in staff mode. Staff
 only is needed anyway: the request is sealed with the staff password, the workflow token is held encrypted in
@@ -38,6 +40,8 @@ only is needed anyway: the request is sealed with the staff password, the workfl
 
 What the landing change means for the design:
 
+- The conventional builders, their code (`chooseMCQ`, `chooseStructured`, `site/unittest.js`) and their behaviour are not
+  changed by this feature. They are also the fallback when an AI build fails, so they must keep working on their own.
 - Show **Build with AI** and **Check my paper with AI** only when `state.staff` is true (the same switch that shows the
   Review button). Nothing to add for students.
 - **Log out** (formerly Lock) switches back to student mode, reloads the question data without the reserved questions and
@@ -154,8 +158,8 @@ should be tried on the same test set (below) before being offered.
    a figure, graph or table (a cheap code filter finds them), about $5 to 10, rather than sending images at build time.
 5. **Teacher's note.** Allow a free-text instruction ("avoid circuits, I taught them last week"). Recommend yes; it
    passes through a short list of forbidden overrides (cannot change marks total or sections).
-6. **Who can use it.** Staff only (see "Who can use it"). A student-facing version would need a server holding the API
-   key and its own spending limit; not recommended.
+6. **Who can use it.** **Decided: staff only.** The old auto-builder stays available to students as it is today. (A
+   student-facing AI version would need a server holding the API key and its own spending limit; not planned.)
 7. **Mixed tests.** Leave for phase 4: Section A, B and C each get their own shortlist and selection, then one final
    cross-section check, since a Paper 4 question can give away a Paper 2 answer.
 
