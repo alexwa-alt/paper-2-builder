@@ -86,3 +86,28 @@ def test_a_core_theory_question_matching_an_extended_one_is_marked_a_repeat(tmp_
     assert tag.mark_repeats(qs, tags) == 1
     assert tags["p4-2"]["repeat_of"] == "p4-1"          # core copy points at the earlier question
     assert "repeat_of" not in tags["p4-3"]               # a same-tier re-sit is left alone
+
+
+# ---- missing mark schemes ----
+
+def test_unanswered_questions_are_counted_by_paper_and_reported(capsys, tmp_path, monkeypatch):
+    questions = [{"id": "q1", "answer": "A", "refs": [{"paper": "p1", "q": 1, "answer": "A"}]},
+                 {"id": "q2", "answer": None, "refs": [{"paper": "p2", "q": 1, "answer": None}]},
+                 {"id": "q3", "answer": None, "refs": [{"paper": "p2", "q": 2, "answer": None}]}]
+    assert ingest_mcq.unanswered_by_paper(questions) == {"p2": 2}
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    ingest_mcq.report_missing(["p2"], questions)
+    out = capsys.readouterr().out
+    assert "MISSING MARK SCHEMES" in out and "p2 (2)" in out and "NO mark scheme" in out
+    assert "p2 (2)" in summary.read_text()
+    ingest_mcq.report_missing([], [questions[0]])          # nothing missing: silent
+    assert capsys.readouterr().out == ""
+
+
+def test_a_mark_scheme_that_arrives_later_fills_in_only_missing_answers():
+    q = {"id": "q1", "answer": None, "refs": [{"paper": "p1", "q": 3, "answer": None}, {"paper": "p2", "q": 9, "answer": None}]}
+    assert ingest_mcq.fill_answer(q, "p1", 3, "C") is True
+    assert q["answer"] == "C" and q["refs"][0]["answer"] == "C" and q["refs"][1]["answer"] is None
+    assert ingest_mcq.fill_answer(q, "p1", 3, "D") is False and q["answer"] == "C"      # never overwrites an answer
+    assert ingest_mcq.fill_answer({"id": "q2", "refs": []}, "p1", 1, None) is False       # no mark scheme: nothing to fill

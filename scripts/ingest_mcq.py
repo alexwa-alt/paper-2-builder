@@ -7,7 +7,11 @@ componentDigit to "2"). No AI is used. For each question paper this script
   * reads the answer letter for each question from the answer-key table in the matching mark scheme,
   * adds the question to site/data/<bank>/questions.json in the format the older MCQ bank uses.
 
-Questions already in the bank (same paper and question number) are skipped, so it is safe to run again.
+Questions already in the bank (same paper and question number) are skipped, so it is safe to run again. The one
+exception: a banked question that has NO answer yet gets it filled in when the mark scheme is now in the PDF (so adding a
+missing mark scheme and running this again repairs the answers). Question papers with no mark scheme are listed in a
+"MISSING MARK SCHEMES" block at the end (and in the workflow's summary page when run on GitHub), because their questions
+have no answer letter, which weakens answer keys, Kahoot and the AI builder's give-away check.
 New questions have no topic section yet (raw papers are in exam order). Run placement, then tagging:
 workflow "2b" with mode place, then mode tag.
 
@@ -19,6 +23,7 @@ Usage:
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import sys
 
@@ -120,6 +125,48 @@ def trim(img, pad=8, threshold=200):
     return img.crop((max(0, x0 - pad), max(0, y0 - pad), min(img.width, x1 + pad), min(img.height, y1 + pad)))
 
 
+def fill_answer(question, paper, number, letter):
+    """Give a banked question the answer letter from a mark scheme, only if it has none yet. True if it changed."""
+    if not letter or question.get("answer"):
+        return False
+    question["answer"] = letter
+    for r in question.get("refs", []):
+        if r.get("paper") == paper and r.get("q") == number:
+            r["answer"] = letter
+    return True
+
+
+def unanswered_by_paper(questions):
+    """{paper id: how many of its banked questions have no answer letter}."""
+    out = {}
+    for q in questions:
+        for r in q.get("refs", []):
+            if not (q.get("answer") or r.get("answer")):
+                out[r["paper"]] = out.get(r["paper"], 0) + 1
+    return out
+
+
+def report_missing(no_scheme, questions, file_count=0):
+    """Say clearly (in the log and, on GitHub, on the run's summary page) which papers have no answers."""
+    gaps = unanswered_by_paper(questions)
+    lines = []
+    if no_scheme:
+        lines.append("Question papers with NO mark scheme in the PDF (add the mark scheme to the Drive folder, compile again "
+                     "and run this script again to fill the answers in): " + ", ".join(sorted(no_scheme)))
+    if gaps:
+        lines.append("Banked questions that still have no answer letter: "
+                     + ", ".join(f"{p} ({n})" for p, n in sorted(gaps.items())))
+    if not lines:
+        return
+    print("\nMISSING MARK SCHEMES / ANSWERS")
+    for line in lines:
+        print("  " + line)
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("## Missing mark schemes / answers\n\n" + "\n\n".join(lines) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--bank", required=True, help="an MCQ bank, e.g. physics-p2")
@@ -149,7 +196,8 @@ def main():
     if not args.dry_run:
         folder.mkdir(parents=True, exist_ok=True)
 
-    warnings, added, skipped = [], [], 0
+    warnings, added, skipped, filled, no_scheme = [], [], 0, [], []
+    by_ref = {(r["paper"], r["q"]): q for q in existing["questions"] for r in q.get("refs", [])}
     for qp_id in papers:
         meta = parse_paper(qp_id)
         ms_id = qp_id.replace("_qp_", "_ms_")
@@ -157,6 +205,7 @@ def main():
         key = answer_key(doc, *files[ms_id]) if ms_id in files else {}
         if ms_id not in files:
             warnings.append(f"{qp_id}: no mark scheme in the PDF, so no answers")
+            no_scheme.append(qp_id)
         print(f"  {qp_id}: {len(segs)} questions, {len(key)} answers")
         if len(segs) != QUESTIONS:
             warnings.append(f"{qp_id}: found {len(segs)} questions, expected {QUESTIONS}")
@@ -165,6 +214,9 @@ def main():
         for q in sorted(segs):
             if (qp_id, q) in have:
                 skipped += 1
+                old = by_ref.get((qp_id, q))
+                if old is not None and fill_answer(old, qp_id, q, key.get(q)):     # a mark scheme that arrived later
+                    filled.append(old["id"])
                 continue
             text = " ".join(doc[pno].get_text(clip=pymupdf.Rect(LEFT_X, y0, RIGHT_X, y1)) for pno, y0, y1 in segs[q])
             if "has been removed from the question paper" in text:
@@ -182,10 +234,12 @@ def main():
                 "refs": [{"sn": sn, "q": q, **meta, "answer": answer}],
             })
 
-    print(f"\nAdded {len(added)} questions, skipped {skipped} already in the bank, {len(warnings)} warnings")
+    print(f"\nAdded {len(added)} questions, skipped {skipped} already in the bank, {len(filled)} answers filled in, "
+          f"{len(warnings)} warnings")
     for w in warnings:
         print("  !", w)
-    if args.dry_run or not added:
+    report_missing(no_scheme, existing["questions"], len(files))
+    if args.dry_run or not (added or filled):
         return
     existing["questions"] += added
     existing["generated"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
