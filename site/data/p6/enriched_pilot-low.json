@@ -1,0 +1,705 @@
+{
+ "p6-299": {
+  "context": "A student investigates the cooling of hot water from different initial temperatures.\nShe uses the apparatus shown in Fig. 2.1.",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "t/s",
+      "θA/°C",
+      "θB/°C"
+     ],
+     [
+      "0",
+      "92.0",
+      ""
+     ],
+     [
+      "30",
+      "89.5",
+      "83.5"
+     ],
+     [
+      "60",
+      "87.0",
+      "81.5"
+     ],
+     [
+      "90",
+      "85.0",
+      "79.5"
+     ],
+     [
+      "120",
+      "83.5",
+      "78.0"
+     ],
+     [
+      "150",
+      "82.0",
+      "76.5"
+     ],
+     [
+      "180",
+      "80.0",
+      "75.0"
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 2.1",
+    "description": "Apparatus: an empty beaker on a bench, and a thermometer held by a clamp attached by a boss to a stand. A magnified circle shows the thermometer scale with labelled marks 10, 20, 30; the liquid column top is at 20 (a little above the 20 mark). Labels: thermometer, clamp, boss, stand, beaker, bench."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "The student measures the room temperature.\nRecord room temperature θR shown on the thermometer in Fig. 2.1.\nθR = ........ °C"
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Describe one precaution that the student takes to ensure that this temperature reading is as accurate as possible."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "Experiment A\nThe student pours a volume of 100 cm^3 of hot water into the beaker and records the temperature θA at time t = 0 s.\nShe records the temperature of the water in the beaker every 30 s.\nHer readings for Experiment A are shown in Table 2.1.\nExperiment B\nThe student repeats the process. She waits until the initial temperature θB of the water is the same value as the temperature θA at 90 s in Experiment A.\nIn the first line of Table 2.1, record her initial temperature θB for Experiment B.\nHer readings for the remainder of Experiment B are shown in Table 2.1."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "Write a conclusion stating how the temperature at t = 0 s affects the rate of cooling of the water.\nJustify your answer by reference to values from the results."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "text": "Calculate the average cooling rate x1 during the second half of Experiment A.\nUse the readings from Table 2.1 and the equation\nx1 = (θA90 − θA180)/T\nwhere T = 90 s and θA90 and θA180 are the temperatures at t = 90 s and t = 180 s in Experiment A.\nInclude the unit for the cooling rate.\nx1 = ........"
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "Calculate the average cooling rate x2 during the first half of Experiment B.\nUse the readings from Table 2.1 and the equation\nx2 = (θB0 − θB90)/T\nwhere T = 90 s and θB0 and θB90 are the temperatures at t = 0 s and t = 90 s in Experiment B.\nx2 = ........"
+   },
+   {
+    "label": "(d)(iii)",
+    "marks": 2,
+    "text": "A student suggests that x1 and x2 should be the same.\nState whether your results support this suggestion.\nJustify your statement by reference to your results.\nstatement ........\njustification ........"
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "text": "State two variables which must be controlled so that the comparison of x1 and x2 is valid.\n1 ........\n2 ........"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "θR = 21(.0)(°C)"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "view (scale reading) perpendicularly / owtte"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "θB = 85.0 seen in table at t = 0 s"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "statement matching readings in table",
+     "comparison of temperature changes over 180 s, matching statement"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "points": [
+     "x1 = 0.056 and x2 present"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "unit °C / s"
+    ]
+   },
+   {
+    "label": "(d)(iii)",
+    "marks": 2,
+    "points": [
+     "statement matching results.",
+     "justification referencing 'limits of experimental accuracy' with values quoted"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "points": [
+     "two suitable controls e.g.: same volume of water, same material / thickness / surface area / shape of beaker, same room temp / named appropriate environmental condition"
+    ]
+   }
+  ],
+  "concepts": [
+   "cooling rate",
+   "thermometer reading without parallax",
+   "control variables",
+   "average rate = temperature change / time",
+   "drawing conclusions from data",
+   "experimental accuracy limits"
+  ],
+  "status": "done",
+  "warnings": [
+   "(e): 2 marks but only 1 mark points"
+  ],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 6542,
+  "tokens_out": 1626,
+  "updated": "2026-12-10T00:06:00+00:00"
+ },
+ "p6-226": {
+  "context": "A student is investigating the resistance of three wires A, B and C. He is using the circuit shown in Fig. 2.1.\n\nThe circuit is set up to test wire A. The length, l of each wire is measured and recorded.",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "wire",
+      "l/m",
+      "V/V",
+      "I/A",
+      "R/Ω"
+     ],
+     [
+      "A",
+      "0.900",
+      "",
+      "",
+      ""
+     ],
+     [
+      "B",
+      "0.500",
+      "2.4",
+      "0.75",
+      ""
+     ],
+     [
+      "C",
+      "0.400",
+      "2.2",
+      "0.85",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 2.1",
+    "description": "Circuit diagram: power supply and open switch in the top wire, ammeter (A) on the left side, in series, leading down to a crocodile clip on the left end of wire A. The right side leads down to a second crocodile clip on wire A near its right end. Three horizontal resistance wires labelled A (longest, thick), B (shorter) and C (shortest) are drawn below. Labels: crocodile clip, resistance wires. No voltmeter is drawn."
+   },
+   {
+    "label": "Fig. 2.2",
+    "description": "Voltmeter dial scale 0 to 5 with the pointer between 2 and 3, close to 3 (about 2.7). Labelled V."
+   },
+   {
+    "label": "Fig. 2.3",
+    "description": "Ammeter dial scale 0 to 1.0 with marks 0.2, 0.4, 0.6, 0.8, 1.0. Pointer is just before 0.5, between 0.4 and 0.6 (about 0.48). Labelled A."
+   },
+   {
+    "label": "Fig. 2.4",
+    "description": "A resistance wire (horizontal line) with a crocodile clip near each end. Each clip has a connecting lead going up. Labels: connecting lead, crocodile clip, resistance wire."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "On Fig. 2.1, draw a voltmeter connected so that it will measure the potential difference across wire A."
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "In the first line of Table 2.1, record the potential difference V and current I for wire A, as shown in Figs. 2.2 and 2.3."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "The student connects the crocodile clips to wire B and then wire C in turn. His readings of potential difference and current are shown in Table 2.1.\n\nCalculate, and record in Table 2.1, the resistance R of each wire.\n\nUse the equation R = V/I."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "text": "Calculate the resistance per unit length r of each wire using the equation r = R/l. Include the unit.\n\nr for wire A =\nr for wire B =\nr for wire C ="
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 2,
+    "text": "Another student suggests that r should be the same for each wire.\n\nState whether your results support this suggestion. Justify your statement with reference to your results.\n\nstatement\njustification"
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "text": "The student measures the length of each wire to be tested.\n\nOn Fig. 2.4, draw an arrow (<-->) to indicate precisely between which two points he should measure l."
+   },
+   {
+    "label": "(f)",
+    "marks": 1,
+    "text": "One possible problem with this type of experiment is heating of the resistance wires.\n\nSuggest a precaution that could be taken to reduce this."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "correct voltmeter symbol shown in parallel"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "V = 2.7 (V)",
+     "I = 0.48 (A)"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "correct calculations of R – 5.63/ecf, 3.20, 2.59",
+     "consistent 2 or consistent 3 sig figs"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "points": [
+     "correct calculations of r – 6.26, 6.40, 6.48 or ecf from R values",
+     "Ω/m seen at least once and not contradicted"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 2,
+    "points": [
+     "statement matching results",
+     "justification matching statement and results – 'within limits of experimental accuracy'/owtte"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "points": [
+     "arrow on wire between the inside edge of each crocodile clip"
+    ]
+   },
+   {
+    "label": "(f)",
+    "marks": 1,
+    "points": [
+     "any suitable precaution: reduce current/voltage, use longer/thinner resistance wires,"
+    ]
+   }
+  ],
+  "concepts": [
+   "voltmeter in parallel",
+   "R = V/I",
+   "resistance per unit length",
+   "reading meter scales",
+   "measuring wire length between clips",
+   "heating effect of current"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 5829,
+  "tokens_out": 1562,
+  "updated": "2026-12-10T00:06:00+00:00"
+ },
+ "p6-75": {
+  "context": "The IGCSE class is carrying out a moments experiment by balancing a metre rule on a small pivot.",
+  "tables": [
+   {
+    "label": "Table 1.1",
+    "rows": [
+     [
+      "weight of P/N",
+      "weight of Q/N",
+      "x/",
+      "y/"
+     ],
+     [
+      "2.0",
+      "5.0",
+      "39.0",
+      "15.5"
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Metre rule drawn horizontally resting on a triangular pivot (labelled pivot). Load P, a small block, sits on the rule to the left of the pivot at distance x (dimension arrow from P's dashed line to the pivot's dashed line). Load Q, a larger block, sits on the rule to the right of the pivot at distance y (dimension arrow from the pivot's dashed line to Q's dashed line). The rule is labelled metre rule, with the label line pointing to its right end."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "A student has a small pivot and a metre rule.\n\nExplain briefly how the student finds the position of the centre of mass of the metre rule."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "The student finds that the centre of mass is not in the middle of the rule but at the 50.2 cm mark.\n\nExplain what the student could do to prevent this from affecting her results."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "The student places the metre rule on a pivot so that it balances.\n\nShe places a load P on one side of the metre rule at a distance x from the pivot. She places another load Q on the metre rule and adjusts the position of the load Q so that the rule balances, as shown in Fig. 1.1.\n\nThe load Q is a distance y from the pivot.\n\nThe readings are shown in Table 1.1.\n\nComplete the column headings in the table."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "text": "Calculate the clockwise moment and the anticlockwise moment using the equation moment of a force = force × perpendicular distance to the pivot."
+   },
+   {
+    "label": "(d)",
+    "marks": 1,
+    "text": "In practice, it is difficult to adjust the loads to make the rule balance exactly.\n\nExplain briefly how you would reduce the uncertainty in the position of Q required for exact balance."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "rule balanced and pivot at centre of mass"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "EITHER take readings from 50.2 cm mark",
+     "OR add mass/weight/load",
+     "OR place pivot at 50.2 cm mark"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "cm, cm"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "points": [
+     "clockwise 77.5 (or 78) (N cm)",
+     "anticlockwise 78 (N cm)"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 1,
+    "points": [
+     "EITHER repeats",
+     "OR estimate between two best positions that almost balance but tip opposite sides o.w.t.t.e",
+     "OR suitable method to locate centre of mass Q"
+    ]
+   }
+  ],
+  "concepts": [
+   "centre of mass",
+   "balancing a metre rule on a pivot",
+   "moment = force × perpendicular distance",
+   "principle of moments",
+   "units of distance (cm) and moment (N cm)",
+   "reducing uncertainty by repeating readings"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 4991,
+  "tokens_out": 1114,
+  "updated": "2026-12-10T00:06:00+00:00"
+ },
+ "p6-1": {
+  "context": "A student investigates the period of a pendulum. Fig. 1.1 and Fig. 1.2 show the apparatus she uses.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Pendulum hanging from a clamp at the top. A bob is at the bottom of a vertical string. A vertical double-headed arrow labelled d runs from the clamp level (dashed line) down to the bottom/level of the bob (dashed line). The bob is labelled."
+   },
+   {
+    "label": "Fig. 1.2",
+    "description": "Pendulum hanging from a clamp, with the bob at the centre and dashed positions of the bob and string at the left and right extremes. Arrows below show the swing left and right. Labelled 'one complete oscillation'."
+   },
+   {
+    "label": "Fig. 1.3",
+    "description": "Stopwatch display with labels m, s, 1/100 s. It reads 00:28.12."
+   },
+   {
+    "label": "Fig. 1.4",
+    "description": "Top-pan balance with the bob on the pan. The display reads 51.65 g."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 3,
+    "text": "Explain briefly, with the help of a diagram, how you would use a metre rule and set square to measure the length d of a pendulum as accurately as possible. Diagram:"
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "The student adjusts the pendulum so that d = 50.0 cm. She displaces the bob slightly and releases it so that it swings. Fig. 1.2 shows one complete oscillation of the pendulum. She measures the time t1 for 20 complete oscillations. Record the time t1 shown in Fig. 1.3. t1 ="
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "Calculate the period T1 of the pendulum. The period is the time for one complete oscillation. T1 ="
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "text": "The student adjusts the pendulum until the distance d is 100.0 cm. She repeats the procedure and records the time t2 for 20 oscillations and the period T2. t2 = 39.80 s, T2 = 1.99 s. She measures the mass mA of the pendulum bob. The reading on the balance is shown in Fig. 1.4. Record mass mA of the pendulum bob to the nearest gram. mA = ... g. The student repeats the procedure using a pendulum bob of mass mB. mB = 109 g. She obtains these results: distance d = 50.0 cm, period T3 = 1.39 s, distance d = 100.0 cm, period T4 = 2.02 s."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "text": "Using the results T1, T2, T3 and T4, for the period of each of the pendulums, tick (✓) the response that matches your results within the limits of experimental accuracy. [ ] the period T is affected by d only [ ] the period T is affected by both d and m [ ] the period T is affected by m only [ ] the period T is not affected by d or m"
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "Justify your answer to (d)(i) by reference to the results."
+   },
+   {
+    "label": "(e)(i)",
+    "marks": 2,
+    "text": "The student now investigates the effect of the size of the oscillations on the period of the pendulum. Suggest briefly how you would measure the size of an oscillation. You may draw a diagram."
+   },
+   {
+    "label": "(e)(ii)",
+    "marks": 1,
+    "text": "State one variable that you would keep constant during this part of the investigation."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 3,
+    "points": [
+     "clear diagram showing use of set square and rule with horizontal line of set square across to vertical rule from approximate centre of bob",
+     "rule positioned to enable measurement of d from bottom of clamp",
+     "wording to include perpendicular viewing of the rule"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "t1 = 28.12 (s)"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "T1 = 1.406 (s)"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "points": [
+     "mA = 52"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "points": [
+     "first box only ticked (error carried forward possible)"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "justified by correct reference to results"
+    ]
+   },
+   {
+    "label": "(e)(i)",
+    "marks": 2,
+    "points": [
+     "rule or protractor used",
+     "method explained / diagram drawn"
+    ]
+   },
+   {
+    "label": "(e)(ii)",
+    "marks": 1,
+    "points": [
+     "length"
+    ]
+   }
+  ],
+  "concepts": [
+   "pendulum period",
+   "measuring length with set square and rule",
+   "period = time for 20 oscillations / 20",
+   "dependence of period on length and mass",
+   "amplitude of oscillation",
+   "control of variables"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 5725,
+  "tokens_out": 1583,
+  "updated": "2026-12-10T00:06:00+00:00"
+ },
+ "p6-150": {
+  "context": "The IGCSE class is investigating the rate of cooling of water.\n\nFig. 2.1 shows the apparatus.",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "t/s",
+      "θ/°C"
+     ],
+     [
+      "0",
+      "86"
+     ],
+     [
+      "30",
+      "75"
+     ],
+     [
+      "60",
+      "67"
+     ],
+     [
+      "90",
+      "61"
+     ],
+     [
+      "120",
+      "56"
+     ],
+     [
+      "150",
+      "52"
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 2.1",
+    "description": "Apparatus diagram: a beaker containing water (labelled 'water') with a thermometer (labelled 'thermometer') dipping into the water. The thermometer is held by a clamp attached to a vertical stand with a flat base."
+   },
+   {
+    "label": "Thermometer scale for part (a)",
+    "description": "Thermometer with scale from -10 to 110 °C, labelled every 10 °C (-10, 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110 °C), with small divisions between labels. The liquid column ends just past the 20 mark, at about 23 °C."
+   },
+   {
+    "label": "Graph grid",
+    "description": "Blank graph grid with small squares and heavier lines every 10 small squares, for plotting θ/°C (y-axis) against t/s (x-axis)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "Record the value of room temperature θR shown on the thermometer."
+   },
+   {
+    "label": "(b)",
+    "marks": 5,
+    "text": "A student pours approximately 200 cm3 of hot water into the beaker. She measures the temperature θ of the water. She starts a stopclock and records the temperature θ of the water at 30 s intervals up to time t = 150 s. The readings are shown in Table 2.1.\n\nPlot a graph of θ/°C (y-axis) against t/s (x-axis)."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "As you read these words, this experiment is actually being carried out by candidates in many different countries, using identical apparatus.\n\nSuggest two differences in the conditions in the various laboratories that might lead to different graphs.\n1.\n2."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "23 °C need unit for the mark"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 5,
+    "points": [
+     "Axes correctly labelled with quantity and unit",
+     "Suitable scales",
+     "All plots correct to 1/2 small square",
+     "Good line judgement",
+     "Thin, continuous line"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "Two from: Room temperature/humidity/sun through window/air conditioning",
+     "Draughts",
+     "Initial water temperature"
+    ]
+   }
+  ],
+  "concepts": [
+   "cooling curve",
+   "plotting a graph",
+   "room temperature",
+   "thermometer reading",
+   "factors affecting cooling rate",
+   "draughts"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 4371,
+  "tokens_out": 1003,
+  "updated": "2026-12-10T00:06:00+00:00"
+ }
+}

@@ -1,0 +1,500 @@
+{
+ "p6-29": {
+  "context": "Calcium carbonate reacts with dilute hydrochloric acid. The products of the reaction are aqueous calcium chloride, water and carbon dioxide gas.\n\nA student investigated the rate of the reaction between calcium carbonate and dilute hydrochloric acid using the apparatus shown.\n\nThe mass of the flask and contents was recorded every 30 seconds.\nWhen the reaction stopped there were still small pieces of calcium carbonate in the flask.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Apparatus diagram: a conical flask with a piece of cotton wool in its neck, containing dilute hydrochloric acid and pieces of calcium carbonate at the bottom. The flask stands on a top-pan balance whose display reads 124.25 g. Labels: cotton wool, flask, calcium carbonate, dilute hydrochloric acid, balance."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "text": "State what happens to the reading on the balance as the reaction takes place.\nExplain your answer."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "There is a piece of cotton wool in the neck of the flask.\nSuggest why a bung is not used in the neck of the flask."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "Suggest why cotton wool is placed in the neck of the flask rather than leaving the flask open."
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "text": "State which reactant is in excess."
+   },
+   {
+    "label": "(d)",
+    "marks": 3,
+    "text": "Describe how crystals of calcium chloride can be obtained from the mixture left in the flask after the reaction has stopped."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "points": [
+     "decreases / goes down",
+     "gas / carbon dioxide escapes / lost / released (from flask)"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "gas/carbon dioxide cannot escape (so the mass will not change when a bung is used)"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "trap / prevent / stop acid spray"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "points": [
+     "calcium carbonate"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 3,
+    "points": [
+     "filter (to remove calcium carbonate)",
+     "heat (to evaporate water)",
+     "until crystals start to form / point of crystallisation / until saturated (then leave to cool) / until half evaporated"
+    ]
+   }
+  ],
+  "concepts": [
+   "rate of reaction by mass loss",
+   "carbon dioxide escapes",
+   "excess reactant",
+   "filtration",
+   "crystallisation by evaporation",
+   "cotton wool prevents spray loss"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 3617,
+  "tokens_out": 994,
+  "updated": "2026-12-10T00:06:00+00:00"
+ },
+ "p6-113": {
+  "context": "Inks contain different coloured substances called dyes.\nA student used chromatography to investigate the coloured dyes contained in six different inks.\n\nThe student drew a baseline on a sheet of chromatography paper.\nThe student then placed a spot of each ink on the chromatography paper and set up the apparatus as shown in Fig. 1.1.\n\nThe student made two errors.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Beaker/tank with a lid containing chromatography paper hanging vertically. Baseline drawn near the bottom of the paper, with six spots labelled left to right: yellow ink, orange ink, green ink, blue ink, purple ink, black ink. Spots are above the baseline label area (on/near the baseline). Water is at the bottom of the container, below the bottom edge of the paper (the paper does not reach the water). Labels: lid, chromatography paper, baseline, water."
+   },
+   {
+    "label": "Fig. 1.2",
+    "description": "Chromatogram with baseline at the bottom and six ink columns labelled yellow, orange, green, blue, purple, black. Spots: yellow ink has 1 spot at the top height; orange has 3 spots (top, middle, bottom); green has 2 spots (top and bottom); blue has 1 spot at the bottom; purple has 2 spots (middle and bottom); black has 4 spots (top, middle, middle lower, bottom) - black appears to have spots at top, second, and bottom heights. Exact heights approximate."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "text": "Identify the two errors the student made.\n1\n2"
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "State the name of the equipment used to draw a baseline on chromatography paper."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "The student corrects the errors and then carries out the chromatography.\n\nThe chromatogram in Fig. 1.2 shows the student's results.\n\nIdentify an ink which could contain only one coloured dye."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "text": "Deduce which ink could be mixed with the blue ink to make the black ink."
+   },
+   {
+    "label": "(c)(iii)",
+    "marks": 1,
+    "text": "Deduce the colour of one dye that is contained in all three of the orange, green and black inks."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "points": [
+     "M1 ink spots should be on baseline",
+     "M2 water should reach the paper / water should be between bottom of paper and ink spots"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "pencil / graphite"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "yellow OR blue"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "points": [
+     "orange"
+    ]
+   },
+   {
+    "label": "(c)(iii)",
+    "marks": 1,
+    "points": [
+     "yellow"
+    ]
+   }
+  ],
+  "concepts": [
+   "paper chromatography method",
+   "baseline drawn in pencil",
+   "solvent level below the baseline",
+   "interpreting a chromatogram",
+   "pure substance gives one spot",
+   "mixtures give multiple spots"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 4692,
+  "tokens_out": 1044,
+  "updated": "2026-12-10T00:06:00+00:00"
+ },
+ "p6-57": {
+  "context": "Long-chain alkanes can be broken down into shorter chain alkanes and gaseous alkenes. Vapour from a long-chain alkane is passed over a very hot catalyst and the gases formed are collected over water. The apparatus used is shown in Fig. 1.1.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Apparatus diagram. A horizontal hard-glass test-tube, held with a bung at its open end, contains long-chain alkane on mineral wool at the closed end (left) and aluminium oxide catalyst pieces further along. A delivery tube leaves the bung, bends down and passes into a trough of water. An inverted tube filled with gas (labelled gaseous alkenes) is held over the end of the delivery tube in the water, with bubbles rising into it. The trough/container holding the water is labelled A. Other labels: delivery tube, water."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "Name the item of apparatus labelled A in Fig. 1.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "The catalyst is small pieces of aluminium oxide.\n\nExplain why several small pieces of aluminium oxide speed up the reaction more than one large piece of aluminium oxide."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "Name the item of apparatus that can be used to heat the long-chain alkane and catalyst."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "text": "Add two arrows to Fig. 1.1 to show where the apparatus should be heated."
+   },
+   {
+    "label": "(d)",
+    "marks": 1,
+    "text": "The gas collected is tested using aqueous bromine. Alkenes turn aqueous bromine from orange to colourless.\nWhen the first few bubbles of gas collected are tested, the aqueous bromine does not change colour.\n\nExplain why the aqueous bromine does not change colour."
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "text": "As soon as the experiment is over and the heating is stopped, the delivery tube must be removed from the water.\n\nExplain what happens if the delivery tube is not removed from the water as soon as the heating is stopped."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "water-bath / trough"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "larger surface area"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "Bunsen (burner)"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "points": [
+     "one arrow pointing upwards in each of the areas shown (one under the alkane on mineral wool, one under the aluminium oxide)"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 1,
+    "points": [
+     "it is air"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "points": [
+     "M1 suck back / water goes into tube",
+     "M2 test-tube / boiling tube breaks / cracks"
+    ]
+   }
+  ],
+  "concepts": [
+   "cracking of alkanes",
+   "catalyst surface area and rate",
+   "collecting gas over water",
+   "test for alkenes with bromine water",
+   "suck-back when heating stops",
+   "Bunsen burner heating"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 4520,
+  "tokens_out": 1054,
+  "updated": "2026-12-10T00:06:00+00:00"
+ },
+ "p6-1": {
+  "context": "Silver chloride is an ionic compound and is insoluble in water. Molten silver chloride breaks down during electrolysis. The products are chlorine and silver. Chlorine gas is soluble in water and toxic. A student suggests using the apparatus shown to break down silver chloride.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Apparatus diagram",
+    "description": "Apparatus diagram: a power supply box at the top connected by wires to two vertical electrodes passing through a bung into a test tube. The test tube holds silver chloride (labelled, shaded grey) at the bottom, with the electrodes dipping into it. A side arm near the top of the tube leads out to the right as a horizontal delivery tube, with a joint/connection in the tube and open at the right end."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "Draw an arrow on the diagram to show where heat must be applied so that the silver chloride can break down."
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "Complete the diagram to show how chlorine gas can be collected and the volume of the chlorine measured. Label any apparatus you have drawn."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "Give two observations that are made as the silver chloride breaks down.\n1\n2"
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "text": "The person doing the experiment followed all normal laboratory safety rules.\nState one additional safety precaution that should be taken when doing this experiment. Give a reason for your answer.\nsafety precaution\nreason"
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "text": "Suggest one reason why zinc is not a suitable material to use as the electrodes."
+   },
+   {
+    "label": "(f)",
+    "marks": 2,
+    "text": "The chlorine gas was bubbled into an aqueous solution of a sodium salt. The colour of the solution changed from colourless to orange.\nIdentify the sodium salt and explain what has happened to cause the colour change.\nsodium salt\nexplanation"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "an arrow pointing to the bottom of the test tube."
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "apparatus that looks like a gas syringe in approximately horizontal orientation connected to delivery tube",
+     "graduations shown OR labelled as (gas) syringe"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "any 2 from: yellow / green gas; bubbles / effervescence; shiny liquid / metal / solid / deposit / substance",
+     "max 2"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "points": [
+     "M1 Precaution: use a fume cupboard / well ventilated space",
+     "M2 Reason: chlorine is toxic / poisonous; M2 must link to M1 to score"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "points": [
+     "(zinc) reacts (with chlorine / silver chloride)"
+    ]
+   },
+   {
+    "label": "(f)",
+    "marks": 2,
+    "points": [
+     "sodium bromide",
+     "bromine is displaced by chlorine OR chlorine is more reactive than bromine OR chlorine oxidises bromide"
+    ]
+   }
+  ],
+  "concepts": [
+   "electrolysis of molten ionic compounds",
+   "collecting gas with a gas syringe",
+   "chlorine properties and toxicity",
+   "fume cupboard safety",
+   "reactive electrodes",
+   "halogen displacement reactions"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 5079,
+  "tokens_out": 1119,
+  "updated": "2026-12-10T00:06:00+00:00"
+ },
+ "p6-85": {
+  "context": "Calcium carbonate is an insoluble solid.\nCalcium carbonate can be made by adding excess aqueous calcium chloride to aqueous sodium carbonate.\n\nCaCl2(aq) + Na2CO3(aq) → CaCO3(s) + 2NaCl(aq)\n\nA student makes a sample of calcium carbonate.\nThe first two steps of the method are shown in Fig. 1.1.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Two-step diagram. Step 1: add excess aqueous calcium chloride to aqueous sodium carbonate - a bottle labelled 'aqueous calcium chloride' tilted to pour into a beaker containing a small amount of liquid labelled 'aqueous sodium carbonate'. Step 2: stir the mixture - a beaker containing liquid with a rod in it being stirred (curved arrow labelled 'stir'); the rod is labelled A."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "Name the item of apparatus labelled A in Fig. 1.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "Suggest why the mixture is stirred in step 2."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "After step 2 the student filters the mixture to remove the solid calcium carbonate formed and collect the filtrate.\n\nDraw a labelled diagram to show the apparatus used for this filtration."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "text": "The solid calcium carbonate obtained by filtration is not pure.\nIdentify one substance, other than water, which is mixed with the calcium carbonate and makes it impure."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "Describe how the substance you have identified in (d)(i) can be removed from the calcium carbonate."
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "text": "Describe a test the student can do on the filtrate obtained in (c) to show that the calcium chloride used is in excess. Give the result the student obtains if the calcium chloride is in excess.\ntest\nresult"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "glass rod / stirring rod"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "to mix (the substances together)"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "M1 funnel over a suitable container to collect the filtrate",
+     "M2 filter paper shown inside the funnel"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "points": [
+     "calcium chloride / CaCl2 OR sodium chloride / NaCl"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "pour water over the residue in the funnel"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "points": [
+     "Test for carbonate ions: M1 add dilute hydrochloric acid / nitric acid / sulfuric acid (1)",
+     "M2 does not effervesce / fizz / bubble (1)",
+     "OR Test for calcium ions: M1 add aqueous sodium hydroxide / aqueous sodium carbonate (1)",
+     "M2 (white) precipitate / filter and there is a solid residue (1)"
+    ]
+   }
+  ],
+  "concepts": [
+   "precipitation reaction",
+   "filtration apparatus",
+   "washing residue to remove soluble impurities",
+   "test for carbonate ions",
+   "test for calcium ions",
+   "excess reagent"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 4907,
+  "tokens_out": 1155,
+  "updated": "2026-12-10T00:06:00+00:00"
+ }
+}

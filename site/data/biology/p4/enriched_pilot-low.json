@@ -1,0 +1,603 @@
+{
+ "p4-385": {
+  "context": "",
+  "tables": [
+   {
+    "label": "Table (tick box, part (a)(iii))",
+    "rows": [
+     [
+      "Conclusion",
+      "Tick (✓)"
+     ],
+     [
+      "Washing powder B is active over a greater range of temperatures than washing powder A.",
+      ""
+     ],
+     [
+      "Washing powders A and B do not work at 50 °C.",
+      ""
+     ],
+     [
+      "Washing powders A and B have the same activity at 37 °C.",
+      ""
+     ],
+     [
+      "Washing powder A can remove the stain in 15 minutes.",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 6.1",
+    "description": "Graph of time taken to remove the stain / minutes (y-axis, 0 to 60) against temperature / °C (x-axis, 0 to 70), with a fine grid. Curve A (solid line) starts at about 60 min at 15 °C, falls through 40 min at 20 °C to a minimum of 20 min at about 33 °C, then rises, reaching about 50 min at 50 °C and 60 min at about 54 °C. Curve B (dashed line) starts at 60 min at about 24 °C, falls to a minimum of 20 min at 40 °C, then rises steeply, reaching about 60 min at about 49 °C. The curves cross at about 37 °C (about 25 min) and again at about 48 °C (about 50 min). The solid curve is labelled A and the dashed curve is labelled B."
+   },
+   {
+    "label": "Fig. 6.2",
+    "description": "Diagram of the action of an enzyme in four stages. Stage 1: a molecule V (two joined parts, a rounded part and a triangle) moves towards the active site of a large dark rounded enzyme shape. Stage 2: V fits into the enzyme, the whole is labelled W (enzyme-substrate complex). Stage 3: the substrate has changed shade, the enzyme is labelled Z. Stage 4: the two parts separate and leave as products X (rounded part) and Y (triangle), with arrows, while the enzyme is unchanged."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 0,
+    "text": "A researcher investigated the effect of temperature on two different biological washing powders, A and B. Two identical pieces of clothing were stained with the same type of food. The researcher timed how long each washing powder took to remove the stains, at different temperatures. Fig. 6.1 is a graph of the results."
+   },
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Determine the time taken for washing powder A to remove the stain at 20 °C. ... minutes"
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "State why 40 °C is the best temperature to use for washing powder B."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 2,
+    "text": "A student stated some conclusions for the results shown in Fig. 6.1. Tick (✓) two boxes that show two correct conclusions for the results shown in Fig. 6.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "State one factor, other than temperature, that affects enzyme activity."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "Enzymes are biological catalysts. Define the term catalyst."
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "text": "Fig. 6.2 is a diagram showing the action of an enzyme. State the letter or letters from Fig. 6.2 that represent the: substrate ... enzyme ..."
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "text": "Lipase is an enzyme commonly found in washing powder. Complete the word equation for the reaction that involves the enzyme lipase. ........ --lipase--> ........ + glycerol"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "40 (minutes)"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "idea that 40 °C gives the shortest time for stain removal"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 2,
+    "points": [
+     "Washing powders A and B have the same activity at 37 °C (tick)",
+     "Washing powder A is more effective at lower temperatures than washing powder B (tick)",
+     "R each additional tick"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "pH / AVP"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "(a substance that) increases the rate of a chemical reaction / AW",
+     "and is not changed permanently by the reaction / not used up in the reaction"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "points": [
+     "substrate - V",
+     "enzyme - Z"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "points": [
+     "fat / oil / lipid",
+     "(→) fatty acids"
+    ]
+   }
+  ],
+  "concepts": [
+   "effect of temperature on enzyme activity",
+   "optimum temperature",
+   "factors affecting enzymes: pH",
+   "definition of catalyst",
+   "enzyme-substrate lock and key",
+   "lipase digests fats to fatty acids and glycerol"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 4812,
+  "tokens_out": 1726,
+  "updated": "2026-12-10T00:06:00+00:00"
+ },
+ "p4-129": {
+  "context": "The liver is an important organ in many processes.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 5.1",
+    "description": "Line graph. x-axis: alcohol consumption / g per day, 0 to 160 in steps of 20. y-axis: risk of dying from liver disease / arbitrary units, 0 to 60 in steps of 10. Key: solid line = men, dashed line = women. Both lines start at 0 and rise to 140 g per day. Men (solid): low at first (about 1.5 at 40, about 3 at 50, about 10 at 80, 20 at 100), crossing the women's line at about 112 g per day at a risk of about 30, then rising steeply to 40 at 120 and 60 at 140. Women (dashed): rises more steadily, about 7 at 40, about 18 at 80, about 25 at 100, 30 at about 112, and about 46 at 140. Women's risk is higher than men's below about 112 g per day; men's is higher above it."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 3,
+    "text": "The liver responds to changes in insulin concentration. Insulin is a hormone. Define the term hormone."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "text": "Describe how the liver responds to an increase in insulin concentration."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "text": "The liver is also involved in the processing of amino acids. Describe how excess amino acids are broken down."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "State the name of the process that assembles amino acids to form proteins."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "text": "The liver is also involved in the processing of toxins. Lactic acid is an example of a toxin that is produced during vigorous exercise and processed in the liver. Describe how lactic acid is processed."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 4,
+    "text": "Alcohol is another toxin that is processed in the liver. The effect of alcohol consumption on the risk of dying from liver disease was investigated in men and women. The results are shown in Fig. 5.1. Describe the results shown in Fig. 5.1."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 3,
+    "points": [
+     "chemical substance produced by a (endocrine) gland ;",
+     "carried by the blood ;",
+     "alters the activity of specific target organs / AW ;"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "points": [
+     "(insulin) stimulates enzymes (production) ;",
+     "conversion of glucose to glycogen ;",
+     "glycogen is stored / insoluble ;",
+     "increased, uptake / absorption / respiration, of glucose by liver (cells) ;"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "points": [
+     "deamination / removal of nitrogen containing part (of amino acids) ;",
+     "to form urea ;",
+     "(part of) amino acid converted to ammonia ;",
+     "ammonia converted to urea ;"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "(protein) synthesis ;"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "points": [
+     "aerobic / using oxygen ;",
+     "respiration / (to produce) carbon dioxide and water;",
+     "ref. to enzymes ;",
+     "AVP ; converted back to, glucose"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 4,
+    "points": [
+     "as alcohol consumption increases risk of dying of liver disease increases ;",
+     "similar trend in males and females ;",
+     "comparative data quote with units for g per day ;",
+     "men exponential / women are not exponential / AW ;",
+     "at low consumption females have higher risk ; ora",
+     "same risk at 112 g per day ;"
+    ]
+   }
+  ],
+  "concepts": [
+   "hormone definition",
+   "insulin and glycogen storage",
+   "deamination and urea formation",
+   "protein synthesis",
+   "aerobic breakdown of lactic acid",
+   "describing graph trends and comparing data"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 4597,
+  "tokens_out": 1296,
+  "updated": "2026-12-10T00:06:00+00:00"
+ },
+ "p4-513": {
+  "context": "Fig. 4.1 is a diagram of part of the human male reproductive system.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 4.1",
+    "description": "Diagram of part of the human male reproductive system. Labels: P points to a coiled tube at the top right (sperm duct region); Q points to the grey gland near the base of the bladder; R points to the sac (scrotum) holding the right testis; S and T point by lines to the penis structures in the centre (S to the right side, T to the left side of the central organ); U points to the left testis. The bladder is at the top with tubes leading down to the central urethra."
+   },
+   {
+    "label": "Fig. 4.2",
+    "description": "Line graph. x-axis: testis size / arbitrary units, 0 to 10. y-axis: length of sperm / µm, from 60 to 120. Line starts at (1, 60), rises steeply to about 89 at 2, about 102 at 3, about 109 at 4, about 115 at 5, peaks at about 118 at 6, then falls gradually to about 117 at 7, 114 at 8, 112 at 9 and 108 at 10."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "text": "Identify the letter in Fig. 4.1 for the structure that: produces sperm; places sperm into the vagina; carries urine out of the body; holds the testes outside the body."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "Scientists investigated the link between testis size and length of sperm in bird species. Fig. 4.2 shows the results. Using the information shown in Fig. 4.2: Describe how the length of the sperm changes as the testis size increases."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "Calculate the difference in length between the longest sperm and the shortest sperm."
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 1,
+    "text": "State the testis size that has the longest sperm."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "points": [
+     "U;",
+     "S / T;",
+     "T;",
+     "R;"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "(it) increases and then decreases;"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "58 (µm);"
+    ]
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 1,
+    "points": [
+     "6 (arbitrary units);"
+    ]
+   }
+  ],
+  "concepts": [
+   "male reproductive system structures",
+   "testis produces sperm",
+   "penis, urethra, scrotum functions",
+   "reading line graphs",
+   "calculating a range"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 4683,
+  "tokens_out": 835,
+  "updated": "2026-12-10T00:06:00+00:00"
+ },
+ "p4-1": {
+  "context": "All living organisms are placed into groups according to their features.\nMyriapods are one of the main groups of arthropods.",
+  "tables": [
+   {
+    "label": "Table 1.1",
+    "rows": [
+     [
+      "class",
+      "letter(s) of species from Fig. 1.3 in each class"
+     ],
+     [
+      "1",
+      ""
+     ],
+     [
+      "2",
+      ""
+     ],
+     [
+      "3",
+      ""
+     ],
+     [
+      "4",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Classification diagram: box 'arthropods' at top with four arrows down to boxes 'group 1 myriapods', 'group 2', 'group 3', 'group 4'."
+   },
+   {
+    "label": "Fig. 1.2",
+    "description": "Dichotomous key for myriapods. Myriapods splits into 'no eyes' and 'eyes present'. No eyes splits into 'hairs on most body segments' -> class 1 and 'no hairs on body segments' -> class 2. Eyes present splits into 'one leg on each side of each body segment' -> class 3 and 'two legs on each side of each body segment' -> class 4."
+   },
+   {
+    "label": "Fig. 1.3",
+    "description": "Drawings of six myriapods, labelled species J, K, L, M, N, O, not to scale. J is a short broad segmented body with legs and long structures at the rear; K is a curved body with many segments and legs; L is a small segmented body with long antennae; M is a long body with many legs and antennae; N is a long cylindrical, curved body with many segments and many small legs; O is a small body with very long legs and antennae."
+   },
+   {
+    "label": "Fig. 1.4",
+    "description": "Photograph of the myriapod Apheloria virginiensis, a segmented millipede on soil and leaf litter, with a scale line marked 5 cm along its length."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "text": "State two features of myriapods that can be used to distinguish them from other arthropods."
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "State the names of two of the other groups of arthropods in Fig. 1.1."
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "text": "Myriapods can be classified into four classes, 1, 2, 3 and 4.\nFig. 1.2 is a dichotomous key that can be used to distinguish the four classes of myriapods.\nComplete Table 1.1 by using the key in Fig. 1.2 to classify the six myriapods in Fig. 1.3 into the four classes."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "text": "Fig. 1.4 is a photograph of the myriapod, Apheloria virginiensis.\nState the genus name and kingdom name for the myriapod shown in Fig. 1.4."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "A. virginiensis releases the poison cyanide when it is attacked by predators.\nCyanide stops enzymes in the mitochondria from functioning.\n\nSuggest why cells die if the mitochondria do not function."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "points": [
+     "many (body) segments",
+     "head and, body (segments) / AW",
+     "many legs / many pairs of legs",
+     "elongated bodies"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "crustaceans",
+     "arachnids",
+     "insects"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "points": [
+     "Class 1: J; Class 2: L; Class 3: M; Class 4: K, N, O",
+     "4 rows correct = 3",
+     "2 or 3 rows correct = 2",
+     "1 row correct = 1"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "points": [
+     "(genus) Apheloria",
+     "(kingdom) animal"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "no (aerobic) respiration ; ora",
+     "cannot release energy ; ora"
+    ]
+   }
+  ],
+  "concepts": [
+   "arthropod classification",
+   "myriapod features",
+   "dichotomous key",
+   "binomial naming: genus and kingdom",
+   "mitochondria and aerobic respiration",
+   "energy release"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 6922,
+  "tokens_out": 1311,
+  "updated": "2026-12-10T00:06:00+00:00"
+ },
+ "p4-257": {
+  "context": "Pollution is the harm done to the environment by the release of substances from human activities.\n\nTable 4.1 shows the names of some pollutants, their sources and their effects on the environment.",
+  "tables": [
+   {
+    "label": "Table 4.1",
+    "rows": [
+     [
+      "pollutant",
+      "source",
+      "effect on environment"
+     ],
+     [
+      "",
+      "",
+      "acid rain"
+     ],
+     [
+      "carbon dioxide",
+      "",
+      "enhanced greenhouse effect"
+     ],
+     [
+      "",
+      "cattle and rice farming",
+      "enhanced greenhouse effect"
+     ],
+     [
+      "fertilisers",
+      "crop farming",
+      "eutrophication"
+     ]
+    ]
+   }
+  ],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "text": "Complete Table 4.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "When fertiliser is applied to fields, it can lead to eutrophication in lakes and rivers."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 6,
+    "text": "Describe and explain what happens in lakes when eutrophication occurs."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "text": "Suggest ways in which a farmer could reduce the chances of eutrophication occurring when applying fertiliser to crops."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "points": [
+     "pollutant for acid rain row: sulfur dioxide ;",
+     "source for acid rain row: (burning) fossil fuels ;",
+     "source for carbon dioxide row: (burning fossil) fuels ;",
+     "pollutant for cattle and rice farming row: methane ;",
+     "(fertilisers row: source arable agriculture, already given)"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 6,
+    "points": [
+     "(named) fertiliser leached into, rivers / streams / lakes ;",
+     "producer growth / algal bloom / algae growth / plant growth ;",
+     "death of producers ;",
+     "increased decomposition / increased decomposers ;",
+     "increased respiration (aerobic) ;",
+     "decomposers use up the oxygen in the water ;",
+     "organisms / fish / creatures, die / suffocate / migrate, due to lack of oxygen ;",
+     "AVP ;"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "points": [
+     "use, less / correct amount, of fertiliser / calculate how much fertiliser is needed ;",
+     "use slow-release fertilisers ;",
+     "do not apply, during / after, rain / when rain is forecast / limit watering ;",
+     "do not use near water / make channels between land and water body ;",
+     "only apply when crops, will take-up fertiliser / are growing ; ora"
+    ]
+   }
+  ],
+  "concepts": [
+   "eutrophication",
+   "fertiliser leaching",
+   "sulfur dioxide and acid rain",
+   "methane and carbon dioxide greenhouse effect",
+   "decomposition and oxygen depletion",
+   "reducing fertiliser runoff"
+  ],
+  "status": "done",
+  "warnings": [],
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "tokens_in": 3978,
+  "tokens_out": 899,
+  "updated": "2026-12-10T00:06:00+00:00"
+ }
+}
