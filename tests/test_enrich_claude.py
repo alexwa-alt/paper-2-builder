@@ -31,6 +31,21 @@ def test_check_entry_warns_but_keeps_inconsistent_marks():
     assert any("tagged 5" in w for w in warnings) and any("only 1 mark points" in w for w in warnings)
 
 
+def test_check_entry_warns_about_a_blank_label():
+    bad = json.loads(json.dumps(GOOD))
+    bad["parts"][0]["label"] = ""
+    assert any("no label" in w for w in ec.check_entry(bad, "p6-1")[1])
+
+
+def test_check_entry_keeps_a_zero_mark_lead_in():
+    lead = json.loads(json.dumps(GOOD))
+    lead["parts"].insert(0, {"label": "(a)", "marks": 0, "text": "State the type of emission that causes"})
+    lead["parts"][1]["label"] = "(a)(i)"
+    lead["mark_scheme"][0]["label"] = "(a)(i)"
+    entry, warnings = ec.check_entry(lead, "p6-1", tag_marks=3)
+    assert warnings == [] and entry["parts"][0]["marks"] == 0
+
+
 def test_check_entry_refuses_unusable_answers():
     assert ec.check_entry("text", "p6-1")[0] is None
     assert ec.check_entry({"parts": []}, "p6-1")[0] is None
@@ -83,3 +98,19 @@ def test_compare_two_variants(tmp_path, monkeypatch, capsys):
     ec.compare(NS(a="pilot-low", b="pilot-medium", show=3, out=str(out)))
     report = out.read_text()
     assert "1 questions read at both settings" in report and "500" in report and "1,500" in report
+
+
+def test_apply_keeps_the_raw_reply_of_an_unparseable_answer(tmp_path, monkeypatch):
+    bank = {"id": "physics-p6", "paths": {"data": tmp_path}, "tags": {}, "questions": [{"id": "p6-1"}]}
+    usage = NS(input_tokens=2000, output_tokens=16000, cache_read_input_tokens=0, cache_creation_input_tokens=0)
+    cut = '{"context": "A student", "parts": [{"label": "(a)", "marks": 1, "text": "Read the'      # cut off mid-answer
+    msg = NS(model="claude-test", usage=usage, stop_reason="max_tokens", content=[NS(type="text", text=cut)])
+    item = NS(custom_id=ec.make_label("physics-p6", "p6-1"), result=NS(type="succeeded", message=msg))
+    monkeypatch.setattr(ec, "make_client", lambda: fake_client([item]))
+    monkeypatch.setattr(ec, "structured_banks", lambda cfg, only=None: [bank])
+    ec.apply(NS(batch="msgbatch_1", variant="", effort="low"))
+    saved = json.loads((tmp_path / "enriched.json").read_text())["p6-1"]
+    assert saved["status"] == "unusable" and saved["stop_reason"] == "max_tokens" and saved["raw"] == cut
+    # an unusable entry is not "done", so the question is sent again, and compare skips it
+    monkeypatch.setattr(ec, "load_json", lambda path, default=None: {"p6-1": saved})
+    assert ec.pending({"questions": [{"id": "p6-1", "pages": [1]}], "paths": {"data": tmp_path}}, "") != []

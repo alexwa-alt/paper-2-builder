@@ -48,6 +48,10 @@ Reply with one JSON object and nothing else, in exactly this shape:
 
 Rules:
 - Part labels exactly as printed: (a), (b)(i), (b)(ii) ... One entry per lettered or numbered part or sub-part that has its own mark total.
+- A lead-in sentence that sits under a label of its own and is continued by sub-parts (e.g. "(a) State the type of emission that causes" \
+followed by (i), (ii), (iii)) is its own entry with that label and "marks": 0. Never copy it into the sub-parts: each sub-part is only \
+the words printed beside its own label, even if it reads as an unfinished sentence. Never add, complete or reword anything.
+- Every part needs a label. If the question has no lettering at all, use "(a)".
 - "marks" is the number printed in square brackets at the end of the part. If a part shows none, use 0.
 - Tables: every cell as printed. An empty cell the student must fill in is "". Keep units in the headings.
 - Figures: describe only what you can see. Read values carefully; if you cannot read one, write "unclear" rather than guess. \
@@ -172,6 +176,8 @@ def check_entry(result, qid, tag_marks=None):
         if isinstance(m, dict):
             pts = [str(x).strip() for x in (m.get("points") or []) if str(x).strip()]
             entry["mark_scheme"].append({"label": str(m.get("label") or ""), "marks": _int(m.get("marks")), "points": pts})
+    if any(not p["label"] for p in entry["parts"]):
+        warnings.append("a part has no label")
     total = sum(p["marks"] for p in entry["parts"])
     if tag_marks and total != tag_marks:
         warnings.append(f"the parts add up to {total} marks but the question is tagged {tag_marks}")
@@ -276,14 +282,22 @@ def apply(args):
             usage["in"] += used_in
             usage["out"] += used_out
             text = "".join(blk.text for blk in msg.content if blk.type == "text")
+            parse_error = ""
             try:
                 result = parse_json_text(text)
-            except ValueError:
-                result = None
+            except ValueError as e:
+                result, parse_error = None, str(e)
             entry, warnings = check_entry(result, qid, (b["tags"].get(qid) or {}).get("marks"))
             if entry is None:
                 counts["invalid"] += 1
-                print(f"  {qid}: unusable ({warnings[0]}); the reply began {text.strip()[:160]!r}")
+                reason = parse_error or warnings[0]
+                stop = getattr(msg, "stop_reason", "") or ""
+                print(f"  {qid}: unusable ({reason}; stop reason: {stop or 'unknown'}, {used_out:,} tokens out); "
+                      f"the reply began {text.strip()[:160]!r} and ended {text.strip()[-120:]!r}")
+                if saved.get(qid, {}).get("status") != "done":   # kept so the cause can be found; it is sent again next run
+                    saved[qid] = {"status": "unusable", "reason": reason[:300], "stop_reason": stop, "model": msg.model,
+                                  "tokens_in": used_in, "tokens_out": used_out, "raw": text[:30000],
+                                  "updated": time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())}
                 continue
             entry.update({"status": "done", "warnings": warnings, "model": msg.model, "effort": effort_note,
                           "tokens_in": used_in, "tokens_out": used_out,
@@ -333,6 +347,8 @@ def compare(args):
         A, B = load_json(out_path(paths, args.a), {}), load_json(out_path(paths, args.b), {})
         for qid in sorted(set(A) & set(B)):
             a, bb = A[qid], B[qid]
+            if a.get("status") != "done" or bb.get("status") != "done":
+                continue          # an unusable answer has no text to compare
             for v, e in ((args.a, a), (args.b, bb)):
                 t = totals[v]
                 t[0] += e.get("tokens_in", 0)
