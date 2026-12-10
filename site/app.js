@@ -2149,6 +2149,9 @@
     const check = $("#ai-check");
     check.hidden = box.hidden || inMixed() || state.paper.length < 2;
     check.disabled = aiBusy;
+    const run = $("#ai-run");
+    run.hidden = box.hidden || !$("#ai-on").checked || inMixed() || state.paper.length < 2;
+    run.disabled = aiBusy;
   }
 
   function aiNotes(s) {
@@ -2183,12 +2186,23 @@
     setAutoMsg("Stopped waiting for the AI. Its result, if it finishes, is not used.", "", undoPaper?.ids.length > 0);
   }
 
-  function aiBuild(pool, result, requested, builtText) {
+  function aiBuild(pool, result, requested, builtText, fresh) {
     let plan;
     try { plan = AIBuild.plan({ pool, ids: result.ids, mcq: isMCQ(), requested }); }
     catch (err) { setAutoMsg(`${builtText} The AI could not be asked: ${err.message}`, "bad", true); return; }
-    aiUndo = undoPaper;
+    aiUndo = fresh ? snapshot() : undoPaper;
     aiSubmit("build", plan, builtText);
+  }
+
+  // The "Run AI on this paper" button: the AI improves the paper on screen (built by the usual builder or by hand).
+  function aiRun() {
+    if (state.paper.length < 2) { setAutoMsg("Build a paper or add at least two questions first.", "bad"); return; }
+    const mode = modeValue();
+    const base = mode === "unit" && unitTicked().length ? unitPoolFor(state.bank) : fullPool(state.bank);
+    const have = new Set(base.map((q) => q.id));
+    const pool = base.concat(paperQuestions().filter((q) => !have.has(q.id)));   // questions added by hand count too
+    const marks = paperQuestions().reduce((a, q) => a + (q.tag?.marks || 0), 0);
+    aiBuild(pool, { ids: state.paper.slice() }, isMCQ() ? state.paper.length : marks, "", true);
   }
 
   async function aiCheck() {
@@ -2299,6 +2313,7 @@
     $("#ai-on").checked = recall("qbank.ai.on") === "1";
     $("#ai-on").addEventListener("change", () => { remember("qbank.ai.on", $("#ai-on").checked ? "1" : "0"); refreshAI(); });
     $("#ai-check").addEventListener("click", () => aiCheck());
+    $("#ai-run").addEventListener("click", () => aiRun());
     refreshAI();
   }
 
