@@ -299,6 +299,21 @@
     }).join("");
   }
 
+  // The first screen: Students (no password) or Staff (password). A device that chose Students, or remembered the
+  // staff password, skips it. "Home" (students) and Log out (staff) bring it back.
+  function showLanding(show) {
+    $("#landing").hidden = !show;
+    document.body.classList.toggle("landing-open", show);
+    if (show) $("#land-students").focus();
+  }
+
+  function wireLanding() {
+    $("#land-students").addEventListener("click", () => { remember("qbank.role", "students"); showLanding(false); });
+    $("#land-staff").addEventListener("click", () => Staff.open());     // the password box; cancelling leaves this screen showing
+    $("#switch-role").addEventListener("click", () => { try { localStorage.removeItem("qbank.role"); } catch { /* ignore */ } showLanding(true); });
+    window.addEventListener("staffchange", () => { if (window.Vault?.unlocked) showLanding(false); });
+  }
+
   function showSplash(show) {
     $("#splash").hidden = !show;
     document.body.classList.toggle("splash-open", show);
@@ -1157,7 +1172,8 @@
     document.body.classList.toggle("staff-mode", st);
     document.body.classList.toggle("reviewing", r);
     $("#staff-controls").hidden = !st;
-    $("#open-staff").textContent = st ? "Staff tools" : "Staff";
+    $("#open-staff").hidden = !st;
+    $("#switch-role").hidden = st;
     $("#review-banner").hidden = !r;
     $("#review-toggle").setAttribute("aria-pressed", String(r));
     $("#review-toggle").firstChild.textContent = r ? "Leave Review mode " : "Review drafts ";
@@ -1202,12 +1218,13 @@
     return bits.join(" · ");
   }
 
-  // Staff mode switched on or off (password typed, remembered device, or Lock): reload so reserved questions
+  // Staff mode switched on or off (password typed, remembered device, or Log out): reload so reserved questions
   // appear or disappear.
   async function staffChanged() {
     const on = !!(window.Vault && Vault.unlocked);
     if (on === state.staff) return;
     state.staff = on;
+    if (!on) { try { localStorage.removeItem("qbank.role"); } catch { /* ignore */ } showLanding(true); }
     state.cache = {};
     let back = null;
     if (!on && state.review) {          // locked during Review mode: back to the question bank
@@ -1438,7 +1455,7 @@
     if (e.target.closest("textarea, select, [contenteditable], input:not([type=checkbox]):not([type=radio])")) return;
     if (e.target.closest("input") && e.key.startsWith("Arrow")) return;
     if (!$("#staff")?.hidden && $("#staff")) return;
-    if (!$("#preview").hidden || !$("#splash").hidden) return;
+    if (!$("#preview").hidden || !$("#splash").hidden || !$("#landing").hidden) return;
     const list = state.filtered;
     if (!list.length && e.key.toLowerCase() !== "u") return;
     const i = Math.max(0, list.findIndex((q) => q.id === state.sel));
@@ -1525,7 +1542,7 @@
     $("#review-toggle").addEventListener("click", () => (state.review ? exitReview() : enterReview()));
     $("#review-exit").addEventListener("click", () => exitReview());
     $("#staff-lock").addEventListener("click", () => {
-      if (Staff.pendingList().length && !confirm("Lock staff mode? Your decisions not yet sent stay saved in this browser for next time.")) return;
+      if (Staff.pendingList().length && !confirm("Log out of staff mode? Your decisions not yet sent stay saved in this browser for next time.")) return;
       Vault.logout();
     });
     window.addEventListener("staffchange", () => staffChanged());
@@ -2289,10 +2306,13 @@
 
   async function start() {
     wireDrawers();
+    wireLanding();
     // A device that remembered the staff password starts in staff mode (so reserved questions load with the rest).
     if (window.Vault?.remembered) {
       try { state.staff = await Vault.resume(); } catch { state.staff = false; }
     }
+    if (state.staff || recall("qbank.role") === "students") showLanding(false);
+    else showLanding(true);
     const manifest = (await fetchJSON("data/manifest.json", null)) || DEFAULT_MANIFEST;
     SKILL_LABEL = { ...DEFAULT_MANIFEST.skills, ...(manifest.skills || {}) };
     THEORY_LABEL = { ...DEFAULT_MANIFEST.theory_types, ...(manifest.theory_types || {}) };
