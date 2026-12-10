@@ -1,4 +1,334 @@
 {
+ "q7": {
+  "stem": "Very small values of which quantity are measured using a micrometer screw gauge?",
+  "options": [
+   "time",
+   "pressure",
+   "moment",
+   "distance"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:41+00:00"
+ },
+ "q8": {
+  "stem": "What is a micrometer screw gauge used to measure?",
+  "options": [
+   "very small currents",
+   "very small distances",
+   "very small forces",
+   "very small pressures"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:41+00:00"
+ },
+ "q9": {
+  "stem": "Which measuring instrument is used to measure the diameter of a thin metal wire?",
+  "options": [
+   "30 cm rule",
+   "measuring tape",
+   "metre rule",
+   "micrometre screw gauge"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:41+00:00"
+ },
+ "q14": {
+  "stem": "Which piece of apparatus is the most suitable for measuring the mass of a pencil sharpener?",
+  "options": [
+   "digital balance",
+   "measuring cylinder",
+   "newton meter",
+   "ruler"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:40+00:00"
+ },
+ "q16": {
+  "stem": "Which instrument is most suitable for measuring the thickness of a single sheet of paper?",
+  "options": [
+   "15 cm rule",
+   "balance",
+   "metre rule",
+   "micrometer screw gauge"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:41+00:00"
+ },
+ "q23": {
+  "stem": "For which one of the following measurements would a micrometer screw gauge be most suitable?",
+  "options": [
+   "length of this page",
+   "length of a pencil",
+   "diameter of a wire",
+   "diameter of an atom"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:41+00:00"
+ },
+ "q27": {
+  "stem": "Which quantity can be measured directly using a micrometer screw gauge?",
+  "options": [
+   "the area of a sheet of paper",
+   "the mass of a sheet of paper",
+   "the thickness of a sheet of paper",
+   "the volume of a sheet of paper"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:43+00:00"
+ },
+ "q30": {
+  "stem": "Which is the best apparatus to use to measure the thickness of a coin?",
+  "options": [
+   "balance",
+   "ruler with a millimetre scale",
+   "micrometer screw gauge",
+   "pressure gauge"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:42+00:00"
+ },
+ "q31": {
+  "stem": "Which instrument is used to measure accurately the diameter of a thin metal wire?",
+  "options": [
+   "30 cm ruler",
+   "measuring tape",
+   "metre rule",
+   "micrometer screw gauge"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:43+00:00"
+ },
+ "q35": {
+  "stem": "What is the most accurate and precise method to measure the thickness of a coin?",
+  "options": [
+   "Use a micrometer screw gauge.",
+   "Use a ruler and look at the scale perpendicularly.",
+   "Use a top pan balance.",
+   "Use the displacement method with water in a measuring cylinder."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:42+00:00"
+ },
+ "q45": {
+  "stem": "The drag force on a car increases with speed. At 20 m/s, the total drag force is 400 N. The mass of the car is 1200 kg and the driving force is constant at 700 N.\n\nWhich statement about the acceleration of the car at 20 m/s is correct?",
+  "options": [
+   "The acceleration is 0.25 m/s^{2} but will decrease as time passes.",
+   "The acceleration is 0.25 m/s^{2} but will increase as time passes.",
+   "The acceleration is 0.58 m/s^{2} but will decrease as time passes.",
+   "The acceleration is 0.58 m/s^{2} but will increase as time passes."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:44+00:00"
+ },
+ "q46": {
+  "stem": "An object falls towards the surface of the Earth.\n\nThe object is falling at its terminal velocity.\n\nWhich statement is correct?",
+  "options": [
+   "There is air resistance and the acceleration of the object is negative.",
+   "There is air resistance and the acceleration of the object is zero.",
+   "There is no air resistance and the acceleration of the object is negative.",
+   "There is no air resistance and the acceleration of the object is zero."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:43+00:00"
+ },
+ "q51": {
+  "stem": "Which statement about a falling object accelerating close to the Earth's surface is correct?",
+  "options": [
+   "The weight of the object is increasing and the force of air resistance on the object is decreasing.",
+   "The weight of the object and the force of air resistance on the object are of equal magnitude, but act in opposite directions.",
+   "The weight of the object is constant, but the force of air resistance on the object is increasing.",
+   "The weight of the object is less than the force of air resistance."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:43+00:00"
+ },
+ "q52": {
+  "stem": "An aircraft is moving at 60 m/s in a northerly direction when a cross-wind from the east starts to blow. The speed of the wind is 13 m/s.\n\nWhat is the magnitude of the aircraft's velocity when the wind is blowing?",
+  "options": [
+   "47 m/s",
+   "59 m/s",
+   "61 m/s",
+   "73 m/s"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:43+00:00"
+ },
+ "q53": {
+  "stem": "Two rectangular blocks consist of different materials.\n\nFour different methods are suggested to compare the two masses.\n\n1 Compare the accelerations with which they fall freely.\n2 Compare the values of their lengths × breadths × heights.\n3 Hang each in turn from the same spring. Compare the extensions.\n4 Place one in the right-hand pan of a beam balance and the other in the left-hand pan.\n\nWhich methods give a comparison of the two masses?",
+  "options": [
+   "1, 2 and 3",
+   "1 and 2 only",
+   "3 and 4 only",
+   "4 only"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:44+00:00"
+ },
+ "q58": {
+  "stem": "On the Moon, all objects fall with the same acceleration.\n\nWhich statement explains this?",
+  "options": [
+   "On the Moon, all objects have the same weight.",
+   "The Moon has a smaller gravitational field strength than the Earth.",
+   "The weight of an object is directly proportional to its mass.",
+   "The weight of an object is inversely proportional to its mass."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:44+00:00"
+ },
+ "q59": {
+  "stem": "Which quantity is equal to acceleration?",
+  "options": [
+   "area under a distance–time graph",
+   "area under a speed–time graph",
+   "gradient of a distance–time graph",
+   "gradient of a speed–time graph"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:45+00:00"
+ },
+ "q79": {
+  "stem": "Which statement about acceleration is correct?",
+  "options": [
+   "It is related to the changing speed of an object.",
+   "It is the distance an object travels in one second.",
+   "It is the force acting on an object divided by the distance it travels in one second.",
+   "It is the force acting on an object when it is near to the Earth."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:45+00:00"
+ },
+ "q80": {
+  "stem": "Which statement correctly describes the effects of placing a heavy load in a car?",
+  "options": [
+   "It is easier to accelerate the car and easier to bring the car to rest.",
+   "It is easier to accelerate the car but more difficult to bring the car to rest.",
+   "It is more difficult to accelerate the car and more difficult to bring the car to rest.",
+   "It is more difficult to accelerate the car but easier to bring the car to rest."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:44+00:00"
+ },
+ "q85": {
+  "stem": "Object P moves at a constant speed of 5 m/s repeatedly backwards and forwards in a straight line.\n\nObject Q moves at a constant speed of 5 m/s vertically downwards.\n\nObject R moves at a constant speed of 5 m/s in a circle.\n\nWhich objects are moving with uniform velocity?",
+  "options": [
+   "P only",
+   "Q only",
+   "R only",
+   "Q and R"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:46+00:00"
+ },
+ "q87": {
+  "stem": "An object is moving with uniform deceleration.\n\nWhich statement describes its motion?",
+  "options": [
+   "Its rate of change of speed is decreasing.",
+   "Its speed is constant.",
+   "Its speed is decreasing.",
+   "Its speed is increasing."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:45+00:00"
+ },
+ "q89": {
+  "stem": "The gravitational field strength on the Moon is less than on the Earth.\n\nWhich of these is different when done on the Moon compared with when done on the Earth?",
+  "options": [
+   "the gravitational potential energy gained by a stone lifted through the same vertical height",
+   "the kinetic energy gained by a ball when hit with the same force for the same period of time",
+   "the momentum gained by a bullet when fired from the same gun",
+   "the work done in accelerating a stone from rest to the same speed"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:46+00:00"
+ },
+ "q90": {
+  "stem": "The velocity of an object increases from 30 m/s to 50 m/s in 5.0 seconds.\n\nWhat is the average acceleration of the object?",
+  "options": [
+   "0.10 m/s^{2}",
+   "0.25 m/s^{2}",
+   "4.0 m/s^{2}",
+   "10 m/s^{2}"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:45+00:00"
+ },
+ "q101": {
+  "stem": "When does an object falling vertically through the air reach terminal velocity?",
+  "options": [
+   "when the acceleration of the object becomes negative",
+   "when the acceleration of the object is equal to g",
+   "when the air resistance equals the weight of the object",
+   "when the air resistance is greater than the weight of the object"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:45+00:00"
+ },
+ "q110": {
+  "stem": "An athlete runs at a speed of 8 m/s for 10 s, and then at a speed of 6 m/s for 12 s.\n\nWhich calculation gives the average speed of the athlete in m/s?",
+  "options": [
+   "(8 + 6) / 2",
+   "((8 × 10) + (6 × 12)) / 22",
+   "((8 ÷ 10) + (6 ÷ 12)) / 22",
+   "((10 ÷ 8) + (12 ÷ 6)) / 22"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:47+00:00"
+ },
+ "q119": {
+  "stem": "An ice crystal falls vertically from a cloud.\n\nWhat happens to the acceleration of the ice crystal as it falls?",
+  "options": [
+   "It decreases because of air resistance.",
+   "It decreases because of gravity.",
+   "It increases because of air resistance.",
+   "It increases because of gravity."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:46+00:00"
+ },
+ "q122": {
+  "stem": "On the Earth, a spring stretches by 5.0 cm when a mass of 3.0 kg is suspended from one end. The gravitational field strength on the Moon is 1/6 of that on the Earth. Which mass, on the Moon, would stretch the spring by the same extension?",
+  "options": [
+   "0.50 kg",
+   "3.0 kg",
+   "5.0 kg",
+   "18 kg"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:47+00:00"
+ },
+ "q123": {
+  "stem": "Which statement about mass or weight is not correct?",
+  "options": [
+   "Masses can be compared using a balance.",
+   "Mass is a force.",
+   "Weights can be compared using a balance.",
+   "Weight is a force."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:47+00:00"
+ },
+ "q128": {
+  "stem": "Which property of an object is a consequence of the effect of a gravitational field acting on it?",
+  "options": [
+   "density",
+   "mass",
+   "volume",
+   "weight"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:47+00:00"
+ },
+ "q129": {
+  "stem": "Which statement describes the relationship between mass and weight?",
+  "options": [
+   "Mass is the effect of a gravitational field on a weight.",
+   "Mass is the effect of a magnetic field on a weight.",
+   "Weight is the effect of a gravitational field on a mass.",
+   "Weight is the effect of a magnetic field on a mass."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:47+00:00"
+ },
  "q130": {
   "stem": "Which property of a body results from the effect of a gravitational field on its mass?",
   "options": [
@@ -9,6 +339,72 @@
   ],
   "model": "pilot",
   "updated": "2026-12-10T07:14:02+00:00"
+ },
+ "q131": {
+  "stem": "Which statement about mass is correct?",
+  "options": [
+   "A mass of 10 kg weighs 1 N near the Earth's surface.",
+   "Mass is a gravitational force.",
+   "Mass increases when the gravitational field strength increases.",
+   "The greater the mass of a body, the more it resists a change in its motion."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:47+00:00"
+ },
+ "q133": {
+  "stem": "What is the best description of the meaning of the 'mass' of an object?",
+  "options": [
+   "the space occupied by the object",
+   "the force that gravity exerts on the object",
+   "the resistance of the object to changes in motion",
+   "the closeness of packing of the molecules in the object"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:48+00:00"
+ },
+ "q134": {
+  "stem": "An object is on the surface of the Earth.\n\nWhich statement describes the weight of the object?",
+  "options": [
+   "the quantity of material that the object contains",
+   "the quantity of space that the object takes up",
+   "the gravitational force acting on the object",
+   "the object's resistance to a change in its motion"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:48+00:00"
+ },
+ "q136": {
+  "stem": "In which situation does object X have a greater mass than object Y?",
+  "options": [
+   "Object X is in a larger gravitational field than object Y and both have the same weight.",
+   "Object X shows a greater resistance to change in motion than object Y and both experience the same resultant force.",
+   "Object X has a lower density than object Y and both occupy the same volume.",
+   "Object X moves at a greater speed than object Y and both possess the same kinetic energy."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:48+00:00"
+ },
+ "q137": {
+  "stem": "Which statement about mass and weight is correct?",
+  "options": [
+   "Mass is a property that causes change in motion.",
+   "Mass is caused by a gravitational field acting on a weight.",
+   "Weight is a property that resists change in motion.",
+   "Weight is caused by a gravitational field acting on a mass."
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:48+00:00"
+ },
+ "q143": {
+  "stem": "Which quantity is weight an example of?",
+  "options": [
+   "acceleration",
+   "force",
+   "mass",
+   "pressure"
+  ],
+  "model": "claude-sonnet-5-5",
+  "updated": "2026-12-10T07:27:49+00:00"
  },
  "q669": {
   "stem": "In an experiment, an object is heated.\n\nThe data from the experiment is shown.\n\n- The energy transferred to the object is 3.0 kJ.\n- The mass of the object is 2.0 kg.\n- The rise in temperature of the object is 10 °C.\n- The specific heat capacity of the object is 150 J/(kg °C).\n\nWhat is the thermal capacity of the object?",
