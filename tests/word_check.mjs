@@ -57,6 +57,21 @@ summary.push(await inspect("mixed", [mcq(8), theory(3)], { mixed: true, cover: t
         "Section A answers", "The total mark for this test is", "Take the weight of 1.0 kg"],
   lacks: [],
 }));
+// Shuffled copy: everything twice (pictures, cover, answer key), mark schemes once.
+summary.push(await inspect("mcq-shuffled", [mcq(12)], { cover: true, key: true, shuffle: true }, {
+  drawings: 24, sections: 6,
+  has: ["Test mcq-shuffled (Version A)", "Test mcq-shuffled (Version B)", "Answer key: Version A", "Answer key: Version B"],
+}));
+summary.push(await inspect("mixed-shuffled", [mcq(8), theory(3)], { mixed: true, cover: true, key: true, shuffle: true, paperName: "Mixed test" }, {
+  drawings: (8 + 4) * 2 + 3, sections: 7,       // mark schemes (3 pictures) once
+  has: ["(Version A)", "(Version B)", "Answer key: Version A, Section A", "Answer key: Version B, Section A", "Mark schemes"],
+}));
+// A shuffled copy of a single question is refused, not silently skipped.
+{
+  let refused = false;
+  try { await window.PaperWord.build([mcq(1)], { ...base, title: "x", shuffle: true }); } catch { refused = true; }
+  check(refused, "a shuffled copy of one question should be refused");
+}
 // Biology has no gravity line.
 summary.push(await inspect("bio", [mcq(3)], { cover: true, key: false, subject: "biology", subjectName: "Biology", code: "0610" }, {
   drawings: 3, sections: 2, has: ["Cambridge IGCSE Biology 0610"], lacks: ["Take the weight of 1.0 kg"],

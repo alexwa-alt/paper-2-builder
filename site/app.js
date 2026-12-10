@@ -95,7 +95,7 @@
       try {
         localStorage.setItem(storeKey(), JSON.stringify({
           ids: state.paper, title: $("#p-title").value, cover: $("#p-cover").checked,
-          key: $("#p-key").checked, refs: $("#p-refs").checked,
+          key: $("#p-key").checked, refs: $("#p-refs").checked, shuffle: $("#p-shuffle").checked,
         }));
       } catch { /* storage unavailable: the paper just won't persist */ }
     },
@@ -124,7 +124,7 @@
   function syncMixed() {
     mixed.sections[state.bank.key] = state.paper.slice();
     Object.assign(mixed, { title: $("#p-title").value, cover: $("#p-cover").checked,
-                           key: $("#p-key").checked, refs: $("#p-refs").checked });
+                           key: $("#p-key").checked, refs: $("#p-refs").checked, shuffle: $("#p-shuffle").checked });
   }
   function bankQuestion(bankKey, id) {
     const data = state.cache[bankKey];
@@ -154,6 +154,7 @@
     $("#p-cover").checked = !!saved.cover;
     $("#p-key").checked = saved.key !== undefined ? saved.key : true;
     $("#p-refs").checked = !!saved.refs;
+    $("#p-shuffle").checked = !!saved.shuffle;
   }
   function bankDefaultTitle() {
     const subj = state.subject.name;
@@ -792,6 +793,7 @@
     $("#preview-paper").disabled = n === 0;
     $("#clear-paper").disabled = n === 0;
     updateKahoot();
+    updateShuffle(secs.some((sec) => bankKind(sec.bank) === "mcq"));
     let k = 0;
     $("#paper-list").innerHTML = secs.map((sec) => {
       const marks = PaperPDF.totalMarks(sec.questions, bankKind(sec.bank));
@@ -815,6 +817,9 @@
   const pdfSections = (secs) => secs.map((sec) => ({ kind: bankKind(sec.bank), name: sec.bank.long.replace(/ \(Extended\)$/, ""),
                                                      questions: sec.questions }));
 
+  // The shuffled-copy option only makes sense when the paper has Paper 2 (multiple-choice) questions.
+  function updateShuffle(hasMCQ) { $("#p-shuffle-row").hidden = !hasMCQ; }
+
   function renderPaper() {
     if (state.review) return;
     if (inMixed()) { renderMixedPaper(); return; }
@@ -827,6 +832,7 @@
     $("#preview-paper").disabled = ids.length === 0;
     $("#clear-paper").disabled = ids.length === 0;
     updateKahoot();
+    updateShuffle(isMCQ());
     $("#paper-list").innerHTML = ids.map((id, i) => paperItemHTML(state.byId.get(id), i, i + 1, ids.length)).join("");
     const mins = paperMinutes(qs);
     const marks = PaperPDF.totalMarks(qs, state.bank.kind);
@@ -939,7 +945,7 @@
       }
       paperChanged();
     });
-    ["#p-title", "#p-cover", "#p-key", "#p-refs"].forEach((s) =>
+    ["#p-title", "#p-cover", "#p-key", "#p-refs", "#p-shuffle"].forEach((s) =>
       $(s).addEventListener("input", () => { store.save(); renderPaper(); }));
     wireBuilder();
     $("#clear-paper").addEventListener("click", () => {
@@ -1139,6 +1145,7 @@
           paperName: "Mixed test", subject: state.subject.key, subjectName: state.subject.name, code: state.subject.code,
           title: $("#p-title").value.trim() || "Mixed test",
           cover: $("#p-cover").checked, key: $("#p-key").checked, refs: $("#p-refs").checked,
+          shuffle: $("#p-shuffle").checked && !$("#p-shuffle-row").hidden,
           minutes: mixedMinutes(secs),
         };
         if (word) await build(pdfSections(secs), { ...o, mixed: true });
@@ -1153,6 +1160,7 @@
         cover: $("#p-cover").checked,
         key: $("#p-key").checked,
         refs: $("#p-refs").checked,
+        shuffle: $("#p-shuffle").checked && !$("#p-shuffle-row").hidden,
         minutes: paperMinutes(qs),
       };
       if (word) await build([{ kind: bankKind(state.bank), name: state.bank.long, questions: qs }], o);
@@ -1700,6 +1708,7 @@
     if (inMixed()) syncMixed();
     return { ids: state.paper.slice(), title: $("#p-title").value,
              cover: $("#p-cover").checked, key: $("#p-key").checked, refs: $("#p-refs").checked,
+             shuffle: $("#p-shuffle").checked,
              run: unitRun && { ...unitRun, used: new Set(unitRun.used) },
              mixedOn: inMixed(), mixed: mixed && JSON.parse(JSON.stringify(mixed)) };
   }
