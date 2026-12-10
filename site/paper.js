@@ -37,8 +37,10 @@ window.PaperPDF = (() => {
   /* A copy of the multiple-choice questions in a different order, so a student who has memorised the answer string
      of one paper ("ABDCAAD") cannot use it on the other. It tries many random orders and keeps the best: first no
      question may stay in its own position, then as few positions as possible may keep the same answer letter as the
-     original. Questions without a recorded answer are ignored when comparing letters. rng is for tests. */
-  function shuffleOrder(questions, rng = Math.random, tries = 2000) {
+     original. Questions without a recorded answer are ignored when comparing letters. rng is for tests.
+     safe(q): true for a question whose options will be shuffled too (see mcqtext.js); its answer letter will be
+     changed to a different one, so it can't match and isn't counted. */
+  function shuffleOrder(questions, rng = Math.random, tries = 2000, safe = () => false) {
     const n = questions.length;
     if (n < 2) return questions.slice();
     let best = null, bestScore = Infinity;
@@ -51,7 +53,7 @@ window.PaperPDF = (() => {
       let score = 0;
       order.forEach((from, pos) => {
         if (from === pos) score += 1000;
-        else if (questions[from].answer && questions[from].answer === questions[pos].answer) score += 1;
+        else if (!safe(questions[from]) && questions[from].answer && questions[from].answer === questions[pos].answer) score += 1;
       });
       if (score < bestScore) { best = order; bestScore = score; }
     }
@@ -61,6 +63,20 @@ window.PaperPDF = (() => {
   // The test's sections with every multiple-choice section shuffled; other sections are copied as they are.
   const shuffleSections = (sections, rng) =>
     sections.map((s) => (s.kind === "mcq" ? { ...s, questions: shuffleOrder(s.questions, rng) } : s));
+
+  /* Version B's sections: each multiple-choice section in a new order and, if opts.retypeset is given (mcqtext.js),
+     with the options of every question that has a checked text version shuffled as well. */
+  async function makeVersionB(sections, opts) {
+    const rt = opts.retypeset;
+    const out = [];
+    for (const s of sections) {
+      if (s.kind !== "mcq") { out.push(s); continue; }
+      let qs = shuffleOrder(s.questions, opts.random, 2000, rt ? rt.safe : undefined);
+      if (rt) qs = await rt.apply(qs, s.questions.map((q) => q.answer));
+      out.push({ ...s, questions: qs });
+    }
+    return out;
+  }
 
   const canShuffle = (sections) => sections.some((s) => s.kind === "mcq" && s.questions.length > 1);
 
@@ -418,7 +434,8 @@ window.PaperPDF = (() => {
     if (shuffle && questions.length < 2) throw new Error("a shuffled copy needs at least two multiple-choice questions");
     // Version A is the paper as built; Version B (if asked for) has the same questions in another order.
     const versions = shuffle
-      ? [{ name: "Version A", qs: questions }, { name: "Version B", qs: shuffleOrder(questions, opts.random) }]
+      ? [{ name: "Version A", qs: questions },
+         { name: "Version B", qs: (await makeVersionB([{ kind: "mcq", questions }], opts))[0].questions }]
       : [{ name: "", qs: questions }];
     versions.forEach((v) => { v.pages = layout(v.qs, opts.kind, opts.refs); });
     const msPages = !mcq && opts.key ? msLayout(questions) : [];
@@ -426,10 +443,8 @@ window.PaperPDF = (() => {
     const total = versions.reduce((a, v) => a + (opts.cover ? 1 : 0) + v.pages.length, 0) + keyPages + msPages.length;
 
     const urls = new Set();
-    questions.forEach((q) => {
-      pagesOf(q).forEach((p) => urls.add(p.image));
-      if (msPages.length) (q.ms || []).forEach((p) => urls.add(p.image));
-    });
+    versions.forEach((v) => v.qs.forEach((q) => pagesOf(q).forEach((p) => urls.add(p.image))));
+    if (msPages.length) questions.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image)));
     const images = await loadImages(urls);
 
     const doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
@@ -660,14 +675,14 @@ window.PaperPDF = (() => {
     // Version A is the test as built; Version B (if asked for) shuffles each multiple-choice section.
     const versions = shuffle
       ? [{ name: "Version A", plan: mixedPlan(sections, opts) },
-         { name: "Version B", plan: mixedPlan(shuffleSections(sections, opts.random), opts) }]
+         { name: "Version B", plan: mixedPlan(await makeVersionB(sections, opts), opts) }]
       : [{ name: "", plan: mixedPlan(sections, opts) }];
     const plan = versions[0].plan;
     if (!plan.laid.length) throw new Error("the test has no questions");
     // Mark schemes are the same for both versions, so they are printed once.
     const total = versions.reduce((a, v) => a + (opts.cover ? 1 : 0) + v.plan.qPages + v.plan.keyPages, 0) + plan.msPages.length;
     const urls = new Set();
-    plan.laid.forEach((s) => s.questions.forEach((q) => pagesOf(q).forEach((p) => urls.add(p.image))));
+    versions.forEach((v) => v.plan.laid.forEach((s) => s.questions.forEach((q) => pagesOf(q).forEach((p) => urls.add(p.image)))));
     if (plan.msPages.length) plan.msQs.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image)));
     const images = await loadImages(urls);
 
@@ -711,6 +726,6 @@ window.PaperPDF = (() => {
 
   return { build, buildMixed, estimatePages, estimateMixedPages, timeAllowed, totalMarks,
            // also used by the Word export (site/word.js)
-           pagesOf, fit, refOf, loadImages, coverBlocks, sectionMarks, letters, shuffleOrder, shuffleSections, canShuffle,
+           pagesOf, fit, refOf, loadImages, coverBlocks, sectionMarks, letters, shuffleOrder, shuffleSections, makeVersionB, canShuffle,
            limits: { PW, PH, ML, MR, MT, MB, NUMW, MAX_W } };
 })();

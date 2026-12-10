@@ -818,7 +818,39 @@
                                                      questions: sec.questions }));
 
   // The shuffled-copy option only makes sense when the paper has Paper 2 (multiple-choice) questions.
-  function updateShuffle(hasMCQ) { $("#p-shuffle-row").hidden = !hasMCQ; }
+  function updateShuffle(hasMCQ) {
+    $("#p-shuffle-row").hidden = !hasMCQ;
+    refreshShuffleNote();
+  }
+  // Which of the paper's multiple-choice questions can have their A-D options shuffled too (a checked text version exists).
+  const mcqBank = () => state.subject.banks.find((b) => b.kind === "mcq");
+  const mcqQuestionsOfPaper = () => inMixed()
+    ? mixedSections().filter((s) => bankKind(s.bank) === "mcq").flatMap((s) => s.questions)
+    : isMCQ() ? paperQuestions() : [];
+  async function refreshShuffleNote() {
+    const note = $("#p-shuffle-note");
+    if (!$("#p-shuffle").checked || $("#p-shuffle-row").hidden) { note.hidden = true; return; }
+    const texts = await MCQText.load(mcqBank());
+    const qs = mcqQuestionsOfPaper();
+    const n = qs.filter((q) => MCQText.usable(q, texts)).length;
+    note.textContent = n
+      ? `Version B shuffles the question order, and the A–D options too in ${n} of ${qs.length} multiple-choice questions (those with a checked text version, re-typeset). The others keep their picture and option order.`
+      : "Version B shuffles the question order. None of these questions has a checked text version yet, so their A–D options stay as printed.";
+    note.hidden = false;
+  }
+  // After a download: say how many questions of Version B had their options shuffled (they should be skimmed).
+  function reportShuffle() {
+    const st = MCQText.lastStats(), note = $("#p-shuffle-note");
+    note.textContent = st.shuffled
+      ? `Version B: the A–D options were shuffled in ${st.shuffled} of ${st.total} multiple-choice questions. Those were re-typeset from checked text, so skim them before printing; the other ${st.total - st.shuffled} keep their picture and option order.`
+      : "Version B: the questions are in a new order. None had a checked text version, so their A–D options are as printed.";
+    note.hidden = false;
+  }
+  // The hook that makes Version B shuffle options too (site/mcqtext.js); its pictures are drawn in the browser.
+  async function optionShuffler() {
+    const bank = mcqBank();
+    return MCQText.hook({ [bank.key]: await MCQText.load(bank) }, () => bank.key);
+  }
 
   function renderPaper() {
     if (state.review) return;
@@ -1148,8 +1180,10 @@
           shuffle: $("#p-shuffle").checked && !$("#p-shuffle-row").hidden,
           minutes: mixedMinutes(secs),
         };
+        if (o.shuffle) o.retypeset = await optionShuffler();
         if (word) await build(pdfSections(secs), { ...o, mixed: true });
         else await PaperPDF.buildMixed(pdfSections(secs), o);
+        if (o.shuffle) reportShuffle();
         return;
       }
       const qs = paperQuestions();
@@ -1163,8 +1197,10 @@
         shuffle: $("#p-shuffle").checked && !$("#p-shuffle-row").hidden,
         minutes: paperMinutes(qs),
       };
+      if (o.shuffle) o.retypeset = await optionShuffler();
       if (word) await build([{ kind: bankKind(state.bank), name: state.bank.long, questions: qs }], o);
       else await PaperPDF.build(qs, o);
+      if (o.shuffle) reportShuffle();
     } catch (err) {
       console.error(err);
       alert(`The ${word ? "Word file" : "PDF"} couldn't be built: ` + err.message);

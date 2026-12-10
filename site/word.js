@@ -52,7 +52,7 @@ window.PaperWord = (() => {
     const shuffle = !!opts.shuffle;
     if (shuffle && !P.canShuffle(laid)) throw new Error("a shuffled copy needs a multiple-choice section with at least two questions");
     const versions = shuffle
-      ? [{ name: "Version A", laid }, { name: "Version B", laid: P.shuffleSections(laid, opts.random) }]
+      ? [{ name: "Version A", laid }, { name: "Version B", laid: await P.makeVersionB(laid, opts) }]
       : [{ name: "", laid }];
     versions.forEach((v) => {
       v.all = v.laid.flatMap((s) => s.questions);
@@ -62,7 +62,7 @@ window.PaperWord = (() => {
 
     // ---- pictures
     const urls = new Set();
-    all.forEach((q) => P.pagesOf(q).forEach((p) => urls.add(p.image)));
+    versions.forEach((v) => v.all.forEach((q) => P.pagesOf(q).forEach((p) => urls.add(p.image))));
     if (wantKey) msQs.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image)));
     const images = await P.loadImages(urls);
 
