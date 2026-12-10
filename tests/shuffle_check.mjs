@@ -52,8 +52,9 @@ const mixedPlain = await (async () => { const o = { ...base, cover: true, key: t
 const o2 = { ...base, cover: true, key: true, title: "T", shuffle: true };
 await P.buildMixed(mixedSecs(), o2);
 const nMixed = o2.doc.getNumberOfPages();
-// Mixed: the structured questions and mark schemes are not repeated, so the copy adds cover + MC page + MC key.
-check(nMixed > mixedPlain && nMixed < mixedPlain * 2, `mixed shuffled has ${nMixed} pages, plain ${mixedPlain}`);
+// Mixed: Version B repeats the whole test (cover, every section) but the mark schemes are printed once, so the file is
+// more than the plain one and at most twice as long (Version B's question pages can paginate a page differently).
+check(nMixed > mixedPlain && nMixed <= mixedPlain * 2 + 1, `mixed shuffled has ${nMixed} pages, plain ${mixedPlain}`);
 for (const [label, run] of [["single", () => P.build(sampleQuestions("mcq", 1), { ...base, ...single, shuffle: true })],
                             ["mixed", () => P.buildMixed([{ kind: "structured", name: "T", questions: sampleQuestions("structured", 2) }], { ...base, cover: true, shuffle: true, title: "T" })]]) {
   let refused = false;

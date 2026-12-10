@@ -21,3 +21,13 @@ def test_shuffled_copy():
     assert out.stdout, out.stderr
     result = json.loads(out.stdout)
     assert not result["problems"], "\n".join(result["problems"])
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node.js is not installed")
+@pytest.mark.skipif(not (TESTS / "node_modules" / "jspdf").exists(),
+                    reason="run `npm ci --prefix tests` to install the docx and jsPDF libraries")
+def test_option_shuffling():
+    """site/mcqtext.js: re-typeset questions get a new option order and answer letter, and the PDF and Word builders use them."""
+    out = subprocess.run(["node", str(TESTS / "mcqtext_check.mjs")], capture_output=True, text=True, timeout=300)
+    assert out.stdout, out.stderr
+    assert not json.loads(out.stdout)["problems"], out.stdout
