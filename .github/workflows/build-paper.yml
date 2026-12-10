@@ -4,6 +4,8 @@ run-name: "8. Build or check a paper with AI (staff) ${{ inputs.ticket }}"
 # Started from the website (staff mode: Build with AI or Check my paper with AI), which sends an encrypted request.
 # The AI chooses and orders questions from a shortlist and reviews the paper for give-aways and overlaps; the result is saved
 # ENCRYPTED in site/data/staff/builds/ and the website opens it with the staff password.
+# The same workflow also saves a teacher's clash decisions (request kind "clashes": Real clash / Fine buttons, no AI call) into
+# the encrypted clash list site/data/staff/clashes.enc.
 # The log shows counts and cost only, never question text, because this repository is public.
 # Needs the secrets CLAUDE_API_KEY (in the "claude" environment) and SITE_PASSWORD, as for workflow 4 with Claude.
 on:

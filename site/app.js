@@ -2178,8 +2178,62 @@
     $("#ai-build").disabled = aiBusy;
   }
 
+  // The clash list (aibuild.js, scripts/aibuild/clashes.py): next to each give-away or overlap the AI reports, "Real clash" and
+  // "Fine" teach the builder. Choices are queued here and sent together by "Save to the clash list" (one job, no AI call),
+  // because every job is a GitHub run. clashSent remembers what was sent this visit: the list file shows it a minute or
+  // two later.
+  let aiShown = null;                  // the AI notes on screen, so a click can redraw them
+  let clashBook = null;                // the clash list as last read from the site
+  let clashNote = "";
+  const clashQueue = new Map();        // pair key -> decision chosen but not sent yet
+  const clashSent = new Map();         // pair key -> status sent this visit ("" = forgotten)
+  const clashNow = (c) => {
+    const q = clashQueue.get(c.key);
+    if (q) return q.status === "forget" ? "" : q.status;
+    return clashSent.has(c.key) ? clashSent.get(c.key) : (AIBuild.clashStatus(clashBook, c.kind, c.cids) || c.status);
+  };
+
+  function clashControls(c) {
+    const box = document.createElement("span");
+    box.className = "clash-actions";
+    const now = clashNow(c), queued = clashQueue.has(c.key);
+    const say = document.createElement("small");
+    say.textContent = `${queued ? "Not sent yet: " : ""}${AIBuild.CLASH_STATUS[now] || "Not on the clash list yet"}`;
+    box.append(say);
+    const act = (label, status, title) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "link"; b.textContent = label; b.title = title;
+      b.addEventListener("click", () => {
+        if (status === null) clashQueue.delete(c.key);
+        else clashQueue.set(c.key, AIBuild.clashDecision(c, status));
+        clashNote = "";
+        aiNotes(aiShown);
+      });
+      box.append(b);
+    };
+    if (now !== "confirmed") act("Real clash", "confirmed", "Keep these two questions out of the same paper from now on");
+    if (now !== "dismissed") act("Fine", "dismissed", "These two can share a paper: the AI will stop reporting them");
+    if (now) act("Forget", "forget", "Remove this pair from the clash list");
+    if (queued) act("Undo", null, "Take back this choice before it is sent");
+    return box;
+  }
+
+  async function clashSave() {
+    const decisions = [...clashQueue.values()];
+    if (!decisions.length) return;
+    clashNote = "Sending…"; aiNotes(aiShown);
+    try {
+      await Staff.sendJob("build-paper.yml", { kind: "clashes", decisions });
+      decisions.forEach((d) => clashSent.set(AIBuild.pairKey(d.kind, d.ids[0], d.ids[1]), d.status === "forget" ? "" : d.status));
+      clashQueue.clear();
+      clashNote = `Sent ${plural(decisions.length, "decision")}. They reach the clash list in a minute or two; the next AI build or check uses them.`;
+    } catch (err) { clashNote = `Could not send: ${err.message}`; }
+    aiNotes(aiShown);
+  }
+
   function aiNotes(s) {
     const box = $("#ai-notes");
+    aiShown = s;
     box.replaceChildren();
     if (!s) { box.hidden = true; return; }
     const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; box.append(e); return e; };
@@ -2196,7 +2250,29 @@
     close.addEventListener("click", () => aiNotes(null));
     head.append(close);
     if (s.error || s.why.length) list("Why it didn't work", [s.error, ...s.why].filter(Boolean), "ai-bad");
-    list("Concerns it found", s.concerns, "ai-bad");
+    if (s.concernItems.length) {
+      add("h5", "Concerns it found");
+      const ul = document.createElement("ul");
+      s.concernItems.forEach((c) => {
+        const li = document.createElement("li");
+        li.className = "ai-bad";
+        li.append(c.text);
+        if (c.key) li.append(clashControls(c));
+        ul.append(li);
+      });
+      box.append(ul);
+    }
+    if (clashQueue.size || clashNote) {
+      const bar = add("p", clashNote || `${plural(clashQueue.size, "clash choice")} not sent yet.`, "clash-bar");
+      if (clashQueue.size) {
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = "Save to the clash list";
+        b.addEventListener("click", () => clashSave());
+        bar.append(" ", b);
+      }
+    }
+    const counts = AIBuild.clashCounts(clashBook);
+    if (counts) add("p", `The clash list holds: ${counts}.`, "ai-id");
     list("Questions swapped", s.swaps);
     list("Left unfixed", s.unfixed, "ai-bad");
     list("About the data", s.notes);
@@ -2336,6 +2412,8 @@
   async function aiFinish(p, res) {
     aiSave(null); aiBusy = false; aiProgress(null);
     const s = AIBuild.summarize(res);
+    clashNote = "";
+    try { clashBook = await Vault.clashes(); } catch { /* the notes still show what the result says */ }
     const word = p.mode === "check" ? "check" : "build";
     if (!s.ok) {
       refreshAI(); aiNotes(s);

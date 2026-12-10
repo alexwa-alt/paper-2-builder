@@ -90,15 +90,54 @@
     return out;
   }
 
+  // THE CLASH LIST (scripts/aibuild/clashes.py): pairs of questions that should not share a paper, remembered between
+  // builds in the encrypted file data/staff/clashes.enc. A teacher marks a pair a "real clash" (confirmed: the builder keeps
+  // the two apart) or "fine" (dismissed: the AI stops reporting it); the page queues those choices and sends them in one job.
+  const CLASH_KINDS = ["giveaway", "overlap"];
+  const CLASH_STATUS = {
+    suggested: "Reported by the AI", confirmed: "Marked as a real clash", dismissed: "Marked as fine",
+  };
+
+  // The record's key: the kind and the two canonical ids ("<bank>/<id>") sorted, the same as clashes.pair_key in Python.
+  function pairKey(kind, a, b) {
+    const [x, y] = [String(a), String(b)].sort();
+    return `${kind}|${x}|${y}`;
+  }
+
+  // The status of a pair in the loaded list ("" when it isn't there). book: the decrypted clashes.enc, or null.
+  function clashStatus(book, kind, cids) {
+    const rec = book && book.pairs && cids && cids.length === 2 ? book.pairs[pairKey(kind, cids[0], cids[1])] : null;
+    return rec ? rec.status : "";
+  }
+
+  // One decision to send: item is a summarized concern (see summarize), status "confirmed", "dismissed" or "forget".
+  function clashDecision(item, status) {
+    return { ids: item.cids.slice(), kind: item.kind, status, explanation: "" };
+  }
+
+  // The counts line for the list, e.g. "2 confirmed, 1 fine, 4 suggested", or "" for an empty or missing list.
+  function clashCounts(book) {
+    const n = { confirmed: 0, dismissed: 0, suggested: 0 };
+    Object.values((book && book.pairs) || {}).forEach((r) => { if (r.status in n) n[r.status]++; });
+    const parts = [[n.confirmed, "confirmed"], [n.dismissed, "marked fine"], [n.suggested, "suggested"]]
+      .filter(([k]) => k).map(([k, label]) => `${k} ${label}`);
+    return parts.join(", ");
+  }
+
   // What the page should show for a finished job: {ok, order, lines (short messages), reasons [{id, text}],
-  // concerns [text], swaps [text], unfixed [text], notes [text], cost}. ok is false when the conventional paper stays.
+  // concerns [text], concernItems [{text, kind, key, cids, status, known}], swaps [text], unfixed [text], notes [text],
+  // cost}. ok is false when the conventional paper stays. concernItems has key and cids only for a give-away or overlap
+  // between two questions (the ones the clash list can remember).
   function summarize(result) {
     const r = result || {};
-    const concerns = (r.concerns || []).map((c) => {
+    const concernItems = (r.concerns || []).map((c) => {
       const ids = (c.ids || []).join(", ");
       const kind = { giveaway: "Give-away", overlap: "Overlap", flow: "Order" }[c.kind] || "Concern";
-      return `${kind} (${ids}): ${c.explanation}`;
+      const pair = c.key && Array.isArray(c.cids) && c.cids.length === 2 && CLASH_KINDS.includes(c.kind);
+      return { text: `${kind} (${ids}): ${c.explanation}`, kind: c.kind, known: !!c.known,
+        key: pair ? c.key : "", cids: pair ? c.cids : [], status: pair ? c.status || "" : "" };
     });
+    const concerns = concernItems.map((c) => c.text);
     const swaps = (r.swaps || []).map((s) => `${s.out} replaced by ${s.in}: ${s.why}`);
     const order = r.order || [];
     const ok = !r.fallback && !r.error && order.length > 0;
@@ -107,7 +146,7 @@
       error: r.error || "",
       why: r.why || [],
       reasons: order.map((id) => ({ id, text: (r.reasons || {})[id] || "" })),
-      concerns, swaps,
+      concerns, concernItems, swaps,
       unfixed: r.unfixed || [],
       notes: r.data_notes || [],
       cost: r.usage && typeof r.usage.usd === "number" ? r.usage.usd : null,
@@ -123,7 +162,8 @@
     return Math.min(0.95, 1 - Math.exp(-elapsedMs / (typical * 0.6)));
   }
 
-  const api = { plan, summarize, progress, qualify, splitOrder, FACTOR, LIMIT, TICKET_WAIT_MS, TYPICAL_MS };
+  const api = { plan, summarize, progress, qualify, splitOrder, pairKey, clashStatus, clashDecision, clashCounts,
+    CLASH_STATUS, FACTOR, LIMIT, TICKET_WAIT_MS, TYPICAL_MS };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.AIBuild = api;
 })(typeof window !== "undefined" ? window : globalThis);

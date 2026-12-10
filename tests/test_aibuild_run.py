@@ -115,7 +115,7 @@ def test_main_refuses_a_request_of_the_wrong_kind(staff, monkeypatch):
     monkeypatch.setattr(store, "load_lock", lambda: vault.new_lock("a long staff password"))
     monkeypatch.setattr(run.vault, "key_from_lock", lambda lock: KEY)
     sealed = vault.seal_request(KEY, dict(request(), kind="generate", sent=datetime.datetime.now().timestamp() * 1000))
-    with pytest.raises(SystemExit, match="not a aibuild request"):
+    with pytest.raises(SystemExit, match="not a aibuild or clashes request"):
         run.main(["--request", sealed])
 
 

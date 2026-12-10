@@ -92,7 +92,9 @@ def key_from_lock(lock, password=None):
 
 
 def open_request(key, text, kind):
-    """Decrypt a request sent by the website and check its kind and age."""
+    """Decrypt a request sent by the website and check its kind and age. kind may be one name or a tuple of allowed names
+    (the request's own "kind" says which it was)."""
+    kinds = (kind,) if isinstance(kind, str) else tuple(kind)
     text = text.strip()
     try:
         if text.startswith("2."):
@@ -104,8 +106,8 @@ def open_request(key, text, kind):
             req = json.loads(maybe_gunzip(unseal(key, base64.b64decode(env["data"]))))
     except Exception as e:  # noqa: BLE001 - any failure means "not a request from the site"
         raise BadRequest("the request could not be opened (wrong password or damaged)") from e
-    if req.get("kind") != kind:
-        raise BadRequest(f"this is not a {kind} request")
+    if req.get("kind") not in kinds:
+        raise BadRequest(f"this is not a {' or '.join(kinds)} request")
     age = time.time() - float(req.get("sent", 0)) / 1000
     if not -600 < age < MAX_REQUEST_AGE_S:
         raise BadRequest("the request is too old; send it again from the site")

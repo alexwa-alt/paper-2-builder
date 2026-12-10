@@ -84,4 +84,28 @@ const ids = pool.filter((q, i) => i < 12).map((q) => q.id);
   assert.deepEqual(AIBuild.splitOrder(["q1", "q2"]), [{ bank: "", ids: ["q1", "q2"] }]);
   assert.deepEqual(AIBuild.splitOrder(null), []);
 }
+// The clash list: the key matches Python's (clashes.pair_key), concerns carry what the buttons need, and statuses are read from the book.
+{
+  assert.equal(AIBuild.pairKey("overlap", "b/q2", "b/q1"), "overlap|b/q1|b/q2");
+  assert.equal(AIBuild.pairKey("giveaway", "physics-p4/p4-12", "physics-p2/q7"), "giveaway|physics-p2/q7|physics-p4/p4-12");
+  const r = AIBuild.summarize({ order: ["a", "b"], concerns: [
+    { ids: ["a", "b"], kind: "overlap", explanation: "same", key: "overlap|p/a|p/b", cids: ["p/a", "p/b"], status: "suggested" },
+    { ids: ["a", "b"], kind: "giveaway", explanation: "b states a", known: true, key: "giveaway|p/a|p/b", cids: ["p/a", "p/b"], status: "confirmed" },
+    { ids: ["b"], kind: "flow", explanation: "too early" },
+    { ids: ["a", "b"], kind: "flow", explanation: "order", key: "x", cids: ["p/a", "p/b"] }] });
+  assert.deepEqual(r.concerns.length, 4);
+  assert.deepEqual(r.concernItems.map((c) => [c.key, c.status, c.known]), [
+    ["overlap|p/a|p/b", "suggested", false], ["giveaway|p/a|p/b", "confirmed", true], ["", "", false], ["", "", false]]);
+  assert.deepEqual(r.concernItems[2].cids, [], "an order problem is not a clash between two questions");
+  assert.deepEqual(AIBuild.clashDecision(r.concernItems[0], "confirmed"),
+    { ids: ["p/a", "p/b"], kind: "overlap", status: "confirmed", explanation: "" });
+  const book = { pairs: { "overlap|p/a|p/b": { status: "dismissed" }, "giveaway|p/a|p/c": { status: "confirmed" }, "overlap|p/c|p/d": { status: "suggested" } } };
+  assert.equal(AIBuild.clashStatus(book, "overlap", ["p/b", "p/a"]), "dismissed");
+  assert.equal(AIBuild.clashStatus(book, "giveaway", ["p/a", "p/b"]), "");
+  assert.equal(AIBuild.clashStatus(null, "overlap", ["p/a", "p/b"]), "");
+  assert.equal(AIBuild.clashStatus(book, "overlap", ["p/a"]), "");
+  assert.equal(AIBuild.clashCounts(book), "1 confirmed, 1 marked fine, 1 suggested");
+  assert.equal(AIBuild.clashCounts({ pairs: {} }), "");
+  assert.equal(AIBuild.clashCounts(null), "");
+}
 console.log("ok");

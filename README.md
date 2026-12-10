@@ -227,11 +227,17 @@ The conventional builder never reads the questions, so a paper can contain one q
 
 **Check my paper** runs only the review on a paper built by hand and changes nothing.
 
+- **The clash list** (`scripts/aibuild/clashes.py`): the AI used to find give-aways and overlaps afresh every time and forget them. Now every pair it reports is remembered in `site/data/staff/clashes.enc`, **encrypted** like the build results (this repository is public, and a record holds the ids of reserved questions). A record says which two questions, whether it is a give-away or an overlap, a short explanation, and a **status**:
+  - **suggested**: the AI reported it. It is shown, and changes nothing. If separate runs report the same pair `ai_build: clash_confirm_after` times (3; 0 means the AI never confirms alone) it becomes *confirmed*.
+  - **confirmed** (a teacher pressed **Real clash**): code keeps the two questions out of one paper. The AI is told in its instructions, a choice that contains both is refused (and, as for any broken rule, repaired once and then the usual paper is kept), and no swap may bring them together. **Check my paper** lists confirmed pairs found in the paper for free, marked "Known clash".
+  - **dismissed** (a teacher pressed **Fine**): the AI is told the pair is fine, and any report of it is dropped by code.
+
+  A pair is remembered by the kind and the two questions' ids, written `<paper>/<id>` so it also applies in a mixed test. If either question's text or answer is later edited, the record is **stale** and ignored until the AI reports the pair again (it then starts over as a suggestion). In the **AI notes** panel each give-away or overlap has **Real clash**, **Fine**, **Forget** and **Undo** links. They queue up, and **Save to the clash list** sends them all in one job (workflow 8 again, request kind `clashes`: no AI call, not counted in the daily limit). They reach the list in a minute or two. Only pairs of two questions are kept: ordering ("Order") problems depend on the whole paper. `ai_build: clash_max_pairs` caps the list (oldest suggestions go first).
 - **What the AI reads** (`scripts/aibuild/fulltext.py`): for each question its full text, and its answer (multiple choice) or mark scheme (Paper 4 and 6). Paper 4 and 6 past papers come from `enriched.json` in each bank's data folder (workflow **2c**); AI-written structured questions store the same shape as `text_version` when released; Paper 2 uses the transcription in `tags.json`. A question known only from a short summary is flagged in the result.
 - **Reserved (staff-only) questions are used** and their text is sent to the AI (`ai_build: allow_reserved` in `config.yaml`). They are still never used as writing examples.
 - **Cost:** roughly 4 to 10 US cents per build (the AI call is made at normal, not batch, prices because a teacher is waiting). Limits are under `ai_build:` in `config.yaml` (calls per run, builds per day).
 - **Running it by hand** (prints the result, which contains question wording, so use it only on your own computer): `python scripts/aibuild/run.py --bank physics-p4 --mode check --ids p4-1,p4-2,p4-3 --show`. Needs `CLAUDE_API_KEY` and `SITE_PASSWORD`.
-- Tests: `tests/test_aibuild.py`, `tests/test_aibuild_run.py`, `tests/test_aibuild_site.py`, `tests/test_textversion.py`.
+- Tests: `tests/test_aibuild.py`, `tests/test_aibuild_run.py`, `tests/test_aibuild_site.py`, `tests/test_clashes.py`, `tests/test_textversion.py`.
 
 ## Things to know
 
@@ -268,6 +274,7 @@ site/                           the website (published to GitHub Pages)
   data/staff/drafts/            ENCRYPTED draft bank of AI questions waiting for a teacher
   data/staff/private/           ENCRYPTED reserved (staff-only) and hidden questions and their images
   data/staff/builds/            ENCRYPTED results of AI paper builds and checks (kept for 3 days)
+  data/staff/clashes.enc        ENCRYPTED list of question pairs that clash, remembered between AI builds (clashes.py)
   .../generated.json            approved AI questions for a bank (images in <bank images>/gen/)
   staff.js, vault.js            the password-protected staff tools
 .github/workflows/
