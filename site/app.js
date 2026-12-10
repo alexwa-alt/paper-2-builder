@@ -1765,7 +1765,7 @@
   let unitRun = null;     // the versions built for one set of choices: {sig, used: Set of "bank|id", version}
 
   const modeValue = () => document.querySelector("input[name=p-mode]:checked")?.value || "full";
-  const aiScope = () => document.querySelector("input[name=ai-scope]:checked")?.value || "full";
+  const aiScope = () => document.querySelector("input[name=ai-scope]:checked")?.value || "unit";
   const inAI = () => modeValue() === "ai";
   // What is being built: the AI tab builds a full paper or a unit test, so it behaves like one of those.
   const buildKind = () => (inAI() ? aiScope() : modeValue());
