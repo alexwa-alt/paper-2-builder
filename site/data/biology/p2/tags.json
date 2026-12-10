@@ -19931,20 +19931,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1661": {
-  "status": "done",
-  "subpoints": [
-   "5.1.5",
-   "5.1.9"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Starch is digested by amylase in the mouth, but it is not digested in the stomach. What is the reason for this? A All starch digestion is completed in the mouth. B The pH in the stomach is not suitable for the amylase to work. C The starch does not stay in the stomach long enough to be digested. D The temperature in the stomach is not suitable for the amylase to work.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1662": {
   "status": "done",
   "subpoints": [
@@ -19985,49 +19971,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1718": {
-  "status": "done",
-  "subpoints": [
-   "5.1.5"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "An experiment was carried out to investigate the effect of pH on enzyme action. The graph shows the results. [Bell-shaped curve with unlabelled x-axis and y-axis] What are the labels for the x-axis and the y-axis? A x: pH, y: rate of reaction B x: pH, y: time C x: rate of reaction, y: pH D x: time, y: pH",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1678"
- },
- "q1719": {
-  "status": "done",
-  "subpoints": [
-   "5.1.5",
-   "5.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Four test-tubes were set up as shown in the diagram. In which test-tube is the starch digested most quickly? [Diagram: A: starch solution and amylase in water-bath at 15 °C; B: starch solution and boiled amylase at 15 °C; C: starch solution and amylase in water-bath at 35 °C; D: starch solution and boiled amylase at 35 °C] A, B, C, D",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1679"
- },
- "q1758": {
-  "status": "done",
-  "subpoints": [
-   "5.1.5"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "An experiment was carried out to investigate the effect of pH on enzyme action. The graph shows the results. [Bell-shaped curve with unlabelled x-axis and y-axis] What are the labels for the x-axis and the y-axis? A x: pH, y: rate of reaction B x: pH, y: time C x: rate of reaction, y: pH D x: time, y: pH",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1678"
  },
  "q2670": {
   "status": "done",
@@ -20690,19 +20633,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1656": {
-  "status": "done",
-  "subpoints": [
-   "1.3.2"
-  ],
-  "section_ok": false,
-  "suggested_section": "1.3",
-  "difficulty": 1,
-  "text": "Scientists discover a new species of animal. It has a segmented body with two pairs of legs on each segment. To which group of animals does this new species belong? A arachnids B crustaceans C insects D myriapods",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1669": {
   "status": "done",
   "subpoints": [
@@ -20767,20 +20697,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1711": {
-  "status": "done",
-  "subpoints": [
-   "1.2.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagram shows an animal [a mosquito-like insect with wings, distinct head, thorax and abdomen]. What is the animal? Dichotomous key: 1 animal with a vertebral column - vertebrate; animal with an exoskeleton - go to 2. 2 no distinct head, thorax and abdomen - A; distinct head, thorax and abdomen - go to 3. 3 eye occupies less than one third of the head - B; eye occupies more than one third of the head - go to 4. 4 wings are wider than they are long - C; wings are longer than they are wide - D. Options A, B, C, D.",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1671"
  },
  "q1749": {
   "status": "done",
@@ -20982,21 +20898,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00",
   "repeat_of": "q2329"
- },
- "q2489": {
-  "status": "done",
-  "subpoints": [
-   "13.1.2",
-   "13.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which row shows an organ and the substance it excretes? [Table: organ / substance excreted] A bladder - water B kidney - ions C lung - oxygen D urethra - urea",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2369"
  },
  "q2526": {
   "status": "done",
@@ -21639,21 +21540,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1575": {
-  "status": "done",
-  "subpoints": [
-   "6.1.7",
-   "6.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A plant with striped leaves (white stripe and green stripe) was kept in bright light for six hours. A leaf was taken from the plant and the chlorophyll was removed. The leaf was then tested for starch using iodine solution. Which diagram shows the result of the test? [Four leaf diagrams] A white-stripe areas yellow-brown, green stripe blue-black B white areas white, green stripe blue-black C white-stripe areas blue-black, green stripe green D white-stripe areas yellow-brown, green stripe green",
-  "type": "practical",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1535"
- },
  "q1576": {
   "status": "done",
   "subpoints": [
@@ -21666,21 +21552,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1615": {
-  "status": "done",
-  "subpoints": [
-   "6.1.7",
-   "6.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A plant with striped leaves (white stripe and green stripe) was kept in bright light for six hours. A leaf was taken from the plant and the chlorophyll was removed. The leaf was then tested for starch using iodine solution. Which diagram shows the result of the test? [Four leaf diagrams] A white-stripe areas yellow-brown, green stripe blue-black B white areas white, green stripe blue-black C white-stripe areas blue-black, green stripe green D white-stripe areas yellow-brown, green stripe green",
-  "type": "practical",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1535"
  },
  "q1616": {
   "status": "done",
@@ -22296,21 +22167,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1581": {
-  "status": "done",
-  "subpoints": [
-   "8.3.6",
-   "8.3.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A plant shoot is placed in a solution of dye. The dye moves up the stem. Under which conditions will the dye move most slowly? [Table of temperature and humidity] A high temperature, high humidity B high temperature, low humidity C low temperature, high humidity D low temperature, low humidity",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1541"
- },
  "q1620": {
   "status": "done",
   "subpoints": [
@@ -22323,21 +22179,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1621": {
-  "status": "done",
-  "subpoints": [
-   "8.3.6",
-   "8.3.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A plant shoot is placed in a solution of dye. The dye moves up the stem. Under which conditions will the dye move most slowly? [Table of temperature and humidity] A high temperature, high humidity B high temperature, low humidity C low temperature, high humidity D low temperature, low humidity",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1541"
  },
  "q3626": {
   "status": "done",
@@ -22569,34 +22410,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2049": {
-  "status": "done",
-  "subpoints": [
-   "4.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which chemical is used to test for the presence of protein in a food sample? A Benedict's solution B biuret solution C DCPIP D iodine solution",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2009"
- },
- "q2089": {
-  "status": "done",
-  "subpoints": [
-   "4.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which chemical is used to test for the presence of protein in a food sample? A Benedict's solution B biuret solution C DCPIP D iodine solution",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2009"
  },
  "q2153": {
   "status": "done",
@@ -22856,51 +22669,6 @@
   "updated": "2026-12-09T08:19:52+00:00",
   "repeat_of": "q1858"
  },
- "q1978": {
-  "status": "done",
-  "subpoints": [
-   "2.1.4",
-   "2.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagram shows a section through a mesophyll cell of a leaf. Which part is partially permeable? [Diagram: A cell wall, B cell membrane, C chloroplast, D vacuole] A A B B C C D D",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1862"
- },
- "q1989": {
-  "status": "done",
-  "subpoints": [
-   "2.1.1",
-   "2.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagram shows a cross-section through two guard cells of a leaf. [Diagram: W nucleus, X cell membrane, Y chloroplast, Z cell wall] Which labelled structures would also be found in an animal cell? A W and X B X and Y C Y and Z D Z and W",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1858"
- },
- "q1990": {
-  "status": "done",
-  "subpoints": [
-   "2.1.4",
-   "2.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagram shows a section through a mesophyll cell of a leaf. Which part is partially permeable? [Diagram: A cell wall, B cell membrane, C chloroplast, D vacuole] A A B B C C D D",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1862"
- },
  "q1503": {
   "status": "done",
   "subpoints": [
@@ -22942,20 +22710,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1666": {
-  "status": "done",
-  "subpoints": [
-   "10.1.11",
-   "10.1.10"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A child is vaccinated against measles. After a period of time the child is infected with the measles virus. The graph shows the concentration of measles antibodies in the child's bloodstream during this time. [Graph: antibody concentration vs time; small peak after vaccination, falls to low level, then a much larger peak later, then declines.] Which statement is consistent with the information in the graph? A After the vaccination, the child produced memory cells. B The child had passive immunity against measles. C The measles virus contains antibodies. D The vaccination failed to protect the child against measles.",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1689": {
   "status": "done",
   "subpoints": [
@@ -22968,48 +22722,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1729": {
-  "status": "done",
-  "subpoints": [
-   "10.1.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Some features that help to defend the body against pathogens are listed. 1 mucus 2 skin 3 stomach acid 4 phagocytosis. Which features can prevent pathogens entering body tissues? A 1, 2, 3 and 4 B 1, 2 and 3 only C 2 and 3 only D 4 only",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1689"
- },
- "q1769": {
-  "status": "done",
-  "subpoints": [
-   "10.1.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Some features that help to defend the body against pathogens are listed. 1 mucus 2 skin 3 stomach acid 4 phagocytosis. Which features can prevent pathogens entering body tissues? A 1, 2, 3 and 4 B 1, 2 and 3 only C 2 and 3 only D 4 only",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1689"
- },
- "q1789": {
-  "status": "done",
-  "subpoints": [
-   "10.1.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Some features that help to defend the body against pathogens are listed. 1 mucus 2 skin 3 stomach acid 4 phagocytosis. Which features can prevent pathogens entering body tissues? A 1, 2, 3 and 4 B 1, 2 and 3 only C 2 and 3 only D 4 only",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1689"
  },
  "q1723": {
   "status": "done",
@@ -23075,32 +22787,6 @@
   "difficulty": 2,
   "text": "Which part of the alimentary canal produces an enzyme that digests proteins? [Diagram of human torso: A gall bladder/liver, B mouth, C stomach, D large intestine] A A B B C C D D",
   "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1797": {
-  "status": "done",
-  "subpoints": [
-   "7.4.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows a large food molecule changing into smaller molecules. [Diagram: a long chain of units changes by process X into separate small units.] What is process X? A absorption B chewing C digestion D secretion",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1809": {
-  "status": "done",
-  "subpoints": [
-   "7.4.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows a large food molecule changing into smaller molecules. [Diagram: a long chain of units changes by process X into separate small units.] What is process X? A absorption B chewing C digestion D secretion",
-  "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
@@ -23332,34 +23018,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1994": {
-  "status": "done",
-  "subpoints": [
-   "18.3.1",
-   "18.1.10"
-  ],
-  "section_ok": false,
-  "suggested_section": "17.4",
-  "difficulty": 3,
-  "text": "Sickle cell anaemia is a genetic disorder which results in severe illness in homozygous individuals. In some human populations, being heterozygous can be beneficial. What could be the reason for this? A Heterozygous individuals are not affected by the disorder. B Heterozygous individuals are more resistant to malaria. C The disorder is caused by a dominant allele. D The disorder is sex-linked.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1981"
- },
- "q1995": {
-  "status": "done",
-  "subpoints": [
-   "18.3.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which statement about selective breeding is correct? A It does not involve humans. B It involves a struggle for survival. C It always involves only one parent. D It involves parents that possess desirable features.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2036": {
   "status": "done",
   "subpoints": [
@@ -23470,20 +23128,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1930": {
-  "status": "done",
-  "subpoints": [
-   "19.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process uses the principal source of energy input to biological systems? A ingestion B decomposition C photosynthesis D respiration",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1890"
- },
  "q1931": {
   "status": "done",
   "subpoints": [
@@ -23496,48 +23140,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1932": {
-  "status": "done",
-  "subpoints": [
-   "19.4.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "A herd of red deer live in a forest that contains snakes and a large variety of birds. Which group of organisms is an example of a population? A all the animals in the forest B all the red deer in the forest C all the organisms in the forest D all the plants in the forest",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1934": {
-  "status": "done",
-  "subpoints": [
-   "19.2.3",
-   "19.2.10"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "[Food web: trees -> grey squirrels, wood pigeons, caterpillars; caterpillars -> chaffinches; grey squirrels, wood pigeons, chaffinches -> sparrowhawks] If all the chaffinches in the food web die, which effect would this have? A The amount of damage to trees will increase. B The food supply for grey squirrels will increase. C The number of wood pigeons will increase. D The population of caterpillars will decrease.",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1894"
- },
- "q1970": {
-  "status": "done",
-  "subpoints": [
-   "19.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process uses the principal source of energy input to biological systems? A ingestion B decomposition C photosynthesis D respiration",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1890"
  },
  "q1971": {
   "status": "done",
@@ -23770,21 +23372,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2530": {
-  "status": "done",
-  "subpoints": [
-   "14.1.5",
-   "14.1.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows a reflex action when a person touches a hot object and pulls their hand away. [Flow diagram: hot object touched -> skin on hand E -> neurone F -> relay neurone -> neurone G -> arm muscle H -> hand pulled away] Which letter correctly identifies a structure? A E is called the effector. B F is called the motor neurone. C G is called the motor neurone. D H is called the receptor.",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2410"
- },
  "q2531": {
   "status": "done",
   "subpoints": [
@@ -24005,34 +23592,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1933": {
-  "status": "done",
-  "subpoints": [
-   "21.3.2",
-   "21.2.6"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process makes use of a genetically engineered organism? A using bacteria to produce insulin B using enzymes in biological washing powders C using pectinase in fruit juice production D using yeast to produce ethanol",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1973": {
-  "status": "done",
-  "subpoints": [
-   "21.3.2",
-   "21.2.6"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process makes use of a genetically engineered organism? A using bacteria to produce insulin B using enzymes in biological washing powders C using pectinase in fruit juice production D using yeast to produce ethanol",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1984": {
   "status": "done",
   "subpoints": [
@@ -24043,35 +23602,6 @@
   "suggested_section": null,
   "difficulty": 2,
   "text": "With which kingdoms do bacteria share the same genetic code? A animal, plant, fungus and protoctist B animal, plant and fungus only C animal and plant only D animal only",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1997": {
-  "status": "done",
-  "subpoints": [
-   "21.3.3",
-   "21.1.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "With which kingdoms do bacteria share the same genetic code? A animal, plant, fungus and protoctist B animal, plant and fungus only C animal and plant only D animal only",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1984"
- },
- "q1998": {
-  "status": "done",
-  "subpoints": [
-   "21.3.2",
-   "21.2.6"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process makes use of a genetically engineered organism? A using bacteria to produce insulin B using enzymes in biological washing powders C using pectinase in fruit juice production D using yeast to produce ethanol",
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
@@ -24126,34 +23656,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2505": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "What are characteristics of all living organisms? A breathing, growth and movement B egestion, nutrition and reproduction C digestion, excretion and respiration D reproduction, respiration and sensitivity",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2385"
- },
- "q2506": {
-  "status": "done",
-  "subpoints": [
-   "1.2.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Using the binomial system, the name of a lion is Panthera leo. Which statement is correct? A The lion belongs to the kingdom Panthera. B The lion belongs to the genus Panthera. C The lion belongs to the species Panthera. D The lion belongs to the genus leo.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2386"
  },
  "q2545": {
   "status": "done",
@@ -24298,19 +23800,6 @@
   "difficulty": 1,
   "text": "Which process involves the removal of material from the rectum? A egestion B ingestion C chemical digestion D mechanical digestion",
   "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1910": {
-  "status": "done",
-  "subpoints": [
-   "7.2.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagram shows the human alimentary canal, with a string marked in metres beside it. [Diagram: string from oesophagus (0 m) through stomach and intestines to anus (9 m)] How long is the small intestine? A 2 m B 6 m C 8 m D 9 m",
-  "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
@@ -24586,20 +24075,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1570": {
-  "status": "done",
-  "subpoints": [
-   "3.1.4",
-   "3.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "By which process do oxygen and carbon dioxide move between cells and capillaries? A breathing B diffusion C excretion D respiration",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1571": {
   "status": "done",
   "subpoints": [
@@ -24610,20 +24085,6 @@
   "suggested_section": null,
   "difficulty": 2,
   "text": "A cylinder of potato tissue was placed in a concentrated salt solution. After soaking for one hour the potato tissue was observed. How will the potato tissue have changed after soaking for one hour? A longer and firmer B no change C shorter and softer D shorter and firmer",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1610": {
-  "status": "done",
-  "subpoints": [
-   "3.1.4",
-   "3.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "By which process do oxygen and carbon dioxide move between cells and capillaries? A breathing B diffusion C excretion D respiration",
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
@@ -24643,20 +24104,6 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "q2123": {
-  "status": "done",
-  "subpoints": [
-   "2.1.1",
-   "2.1.6"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Root hair cells are found on plant roots. Which feature is present in a root hair cell but not in a sperm cell? A cell membrane B cell wall C chloroplasts D cytoplasm",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2134": {
   "status": "done",
   "subpoints": [
    "2.1.1",
@@ -24978,19 +24425,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2133": {
-  "status": "done",
-  "subpoints": [
-   "1.2.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which name is given to a group of individuals that can reproduce to produce fertile offspring? A a genus B a kingdom C a species D an organ system",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2146": {
   "status": "done",
   "subpoints": [
@@ -25229,20 +24663,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2969": {
-  "status": "done",
-  "subpoints": [
-   "14.3.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which hormone is secreted by the pancreas? A adrenaline B insulin C oestrogen D testosterone",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1591"
- },
  "q2970": {
   "status": "done",
   "subpoints": [
@@ -25300,49 +24720,7 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1649": {
-  "status": "done",
-  "subpoints": [
-   "3.1.4",
-   "3.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "By which process do oxygen and carbon dioxide move between cells and capillaries? A breathing B diffusion C excretion D respiration",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1650": {
-  "status": "done",
-  "subpoints": [
-   "3.3.2",
-   "3.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Which process is involved in the uptake of glucose by the epithelial cells of kidney tubules? A active transport B osmosis C translocation D transpiration",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1659": {
-  "status": "done",
-  "subpoints": [
-   "3.1.4",
-   "3.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "By which process do oxygen and carbon dioxide move between cells and capillaries? A breathing B diffusion C excretion D respiration",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1660": {
   "status": "done",
   "subpoints": [
    "3.3.2",
@@ -25576,62 +24954,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2052": {
-  "status": "done",
-  "subpoints": [
-   "8.2.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The substances listed are found in the leaf of a plant. Which substance is obtained from the soil? A carbon dioxide B chlorophyll C glucose D mineral ions",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2012"
- },
- "q2057": {
-  "status": "done",
-  "subpoints": [
-   "8.2.1",
-   "8.2.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows a bean seedling soon after it has germinated. Where is most water absorbed? [Diagram of seedling: A at the shoot tip, B at the cotyledon/seed, C at the root hair region, D at the root tip] A A B B C C D D",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2058": {
-  "status": "done",
-  "subpoints": [
-   "8.3.1",
-   "8.3.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Which process occurs during transpiration? A evaporation of water from the xylem B loss of water by osmosis from the guard cells C movement of water vapour through the spongy mesophyll by active transport D movement of water vapour through the stomata by diffusion",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2097": {
-  "status": "done",
-  "subpoints": [
-   "8.2.1",
-   "8.2.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows a bean seedling soon after it has germinated. Where is most water absorbed? [Diagram of seedling: A at the shoot tip, B at the cotyledon/seed, C at the root hair region, D at the root tip] A A B B C C D D",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q3047": {
   "status": "done",
   "subpoints": [
@@ -25769,19 +25091,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1895": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "All living organisms release energy from nutrient molecules within their cells. What is the name of this characteristic? A growth B nutrition C respiration D sensitivity",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1896": {
   "status": "done",
   "subpoints": [
@@ -25806,19 +25115,6 @@
   "difficulty": 1,
   "text": "The diagram shows an arthropod that lives on land. [Diagram of a spider with eight legs and two body parts.] To which group of arthropods does this animal belong? A arachnids B crustaceans C insects D myriapods",
   "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1935": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "All living organisms release energy from nutrient molecules within their cells. What is the name of this characteristic? A growth B nutrition C respiration D sensitivity",
-  "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
@@ -26272,19 +25568,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1568": {
-  "status": "done",
-  "subpoints": [
-   "2.1.7"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows some of the blood vessels and other structures in the human body. [Human torso showing heart, blood vessels, lungs and kidneys.] The blood vessels shown are all parts of the same A cell. B organ. C organ system. D tissue.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1813": {
   "status": "done",
   "subpoints": [
@@ -26337,32 +25620,6 @@
   "difficulty": 1,
   "text": "The graph shows the different heights of people in a human population. [Histogram of number of people against height, bell-shaped distribution] Which row describes the variation shown by the graph? A continuous, has intermediate phenotypes: no B continuous, yes C discontinuous, no D discontinuous, yes",
   "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1929": {
-  "status": "done",
-  "subpoints": [
-   "18.3.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which statement about selective breeding is correct? A It does not involve humans. B It involves a struggle for survival. C It always involves only one parent. D It involves parents that possess desirable features.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1969": {
-  "status": "done",
-  "subpoints": [
-   "18.3.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which statement about selective breeding is correct? A It does not involve humans. B It involves a struggle for survival. C It always involves only one parent. D It involves parents that possess desirable features.",
-  "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
@@ -27691,20 +26948,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1746": {
-  "status": "done",
-  "subpoints": [
-   "19.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process releases carbon dioxide into the atmosphere? A decomposition B fossilisation C photosynthesis D transpiration",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1706"
- },
  "q1784": {
   "status": "done",
   "subpoints": [
@@ -27730,20 +26973,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1786": {
-  "status": "done",
-  "subpoints": [
-   "19.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process releases carbon dioxide into the atmosphere? A decomposition B fossilisation C photosynthesis D transpiration",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1706"
  },
  "q1850": {
   "status": "done",
@@ -27907,33 +27136,7 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2101": {
-  "status": "done",
-  "subpoints": [
-   "10.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Campylobacter is a bacterium that can cause food poisoning. Which word describes Campylobacter? A antibody B disease C pathogen D symptom",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2129": {
-  "status": "done",
-  "subpoints": [
-   "10.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Campylobacter is a bacterium that can cause food poisoning. Which word describes Campylobacter? A antibody B disease C pathogen D symptom",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2142": {
   "status": "done",
   "subpoints": [
    "10.1.1"
@@ -28134,20 +27337,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2438": {
-  "status": "done",
-  "subpoints": [
-   "7.4.1",
-   "7.4.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is meant by chemical digestion? A Large insoluble molecules are broken down into small soluble molecules. B Large soluble molecules are broken down into small insoluble molecules. C Small insoluble molecules are built up into large soluble molecules. D Small soluble molecules are built up into large insoluble molecules.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2439": {
   "status": "done",
   "subpoints": [
@@ -28202,20 +27391,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2517": {
-  "status": "done",
-  "subpoints": [
-   "7.3.5"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which human teeth are used for biting and cutting food? A canines and molars B incisors and canines C molars and premolars D premolars and incisors",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2397"
  },
  "q2518": {
   "status": "done",
@@ -28407,36 +27582,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2492": {
-  "status": "done",
-  "subpoints": [
-   "15.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is defined as a substance that is taken into the body and modifies or affects chemical reactions in the body? A antibody B drug C hormone D pathogen",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2373"
- },
- "q2532": {
-  "status": "done",
-  "subpoints": [
-   "15.1.1",
-   "15.1.4",
-   "15.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Which statement about antibiotics is correct? A Antibiotics are drugs. B Antibiotics are produced by white blood cells. C Antibiotics can become resistant to bacteria. D Antibiotics kill viruses.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2413"
  },
  "q2577": {
   "status": "done",
@@ -28644,21 +27789,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2137": {
-  "status": "done",
-  "subpoints": [
-   "3.2.9",
-   "3.2.7"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 3,
-  "text": "The cholera bacterium produces toxins that cause chloride ions to be secreted into the small intestine. What is the immediate effect of this on the water potential of blood in the intestinal capillaries, and on the water potential of the contents of the small intestine? [Table: blood in capillaries / contents of small intestine] A lowered, lowered; B lowered, raised; C raised, lowered; D raised, raised",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2124"
  },
  "q2150": {
   "status": "done",
@@ -29186,76 +28316,7 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1903": {
-  "status": "done",
-  "subpoints": [
-   "4.1.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What are the smaller basic units of starch and glycogen molecules? [table: starch / glycogen] A amino acids / fatty acids and glycerol B amino acids / glucose C glucose / fatty acids and glycerol D glucose / glucose",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1905": {
-  "status": "done",
-  "subpoints": [
-   "4.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows two food tests being carried out on solution X. Test 1: biuret solution added to solution X gives a purple colour. Test 2: Benedict's solution added to solution X and heated in a water bath gives a red colour. Which nutrients are present in solution X? A protein and starch B protein and sugar C starch and fat D starch and sugar",
-  "type": "practical",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1865"
- },
- "q1943": {
-  "status": "done",
-  "subpoints": [
-   "4.1.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What are the smaller basic units of starch and glycogen molecules? [table: starch / glycogen] A amino acids / fatty acids and glycerol B amino acids / glucose C glucose / fatty acids and glycerol D glucose / glucose",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1903"
- },
- "q1945": {
-  "status": "done",
-  "subpoints": [
-   "4.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows two food tests being carried out on solution X. Test 1: biuret solution added to solution X gives a purple colour. Test 2: Benedict's solution added to solution X and heated in a water bath gives a red colour. Which nutrients are present in solution X? A protein and starch B protein and sugar C starch and fat D starch and sugar",
-  "type": "practical",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1865"
- },
  "q1979": {
-  "status": "done",
-  "subpoints": [
-   "4.1.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What are the smaller basic units of starch and glycogen molecules? [table: starch / glycogen] A amino acids / fatty acids and glycerol B amino acids / glucose C glucose / fatty acids and glycerol D glucose / glucose",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1903"
- },
- "q1991": {
   "status": "done",
   "subpoints": [
    "4.1.2"
@@ -29523,20 +28584,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2044": {
-  "status": "done",
-  "subpoints": [
-   "2.1.1",
-   "2.1.6"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Root hair cells are found on plant roots. Which feature is present in a root hair cell but not in a sperm cell? A cell membrane B cell wall C chloroplasts D cytoplasm",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2045": {
   "status": "done",
   "subpoints": [
@@ -29562,20 +28609,6 @@
   "difficulty": 2,
   "text": "A cell was viewed under a microscope. The actual length of the cell is 0.025 mm. The magnification of the image is x400. What is the length of the cell in the image? A 10 mm B 100 mm C 1600 mm D 16000 mm",
   "type": "calculation",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2084": {
-  "status": "done",
-  "subpoints": [
-   "2.1.1",
-   "2.1.6"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Root hair cells are found on plant roots. Which feature is present in a root hair cell but not in a sperm cell? A cell membrane B cell wall C chloroplasts D cytoplasm",
-  "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
@@ -30367,36 +29400,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1914": {
-  "status": "done",
-  "subpoints": [
-   "9.4.4",
-   "9.4.7"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process is slower than normal in a person with very few platelets? A antibody formation B blood clotting C oxygen transport D phagocytosis",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1874"
- },
- "q1954": {
-  "status": "done",
-  "subpoints": [
-   "9.4.4",
-   "9.4.7"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process is slower than normal in a person with very few platelets? A antibody formation B blood clotting C oxygen transport D phagocytosis",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1874"
- },
  "q2019": {
   "status": "done",
   "subpoints": [
@@ -30438,50 +29441,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2060": {
-  "status": "done",
-  "subpoints": [
-   "9.3.1",
-   "9.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagram shows a section of a human vein. [Diagram of a vein with a valve labelled X] What is the function of the part labelled X? A to make sure the blood flows to the heart B to make sure the blood flows to the kidneys C to make sure the blood flows to the brain D to make sure the blood flows to the lungs",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2020"
- },
- "q2099": {
-  "status": "done",
-  "subpoints": [
-   "9.2.5",
-   "9.3.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagram shows the outside of a human heart. Which structure is a coronary artery? [Diagram of heart exterior with labels A, B, C, D] A A B B C C D D",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2100": {
-  "status": "done",
-  "subpoints": [
-   "9.3.1",
-   "9.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagram shows a section of a human vein. [Diagram of a vein with a valve labelled X] What is the function of the part labelled X? A to make sure the blood flows to the heart B to make sure the blood flows to the kidneys C to make sure the blood flows to the brain D to make sure the blood flows to the lungs",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2020"
  },
  "q1755": {
   "status": "done",
@@ -31409,20 +30368,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1766": {
-  "status": "done",
-  "subpoints": [
-   "8.3.6"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Which graph shows the effect of increasing humidity on the rate of transpiration? [Four graphs of rate of transpiration against humidity: A curve rising increasingly steeply; B falls then rises; C falls steadily; D rises to a peak then falls.]",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1686"
- },
  "q1830": {
   "status": "done",
   "subpoints": [
@@ -31752,36 +30697,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1584": {
-  "status": "done",
-  "subpoints": [
-   "9.4.6",
-   "9.4.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is a function of some white blood cells? A to carry glucose B to carry oxygen C to produce antibiotics D to produce antibodies",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1544"
- },
- "q1759": {
-  "status": "done",
-  "subpoints": [
-   "5.1.5",
-   "5.1.8"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Four test-tubes were set up as shown in the diagram. In which test-tube is the starch digested most quickly? [Diagram: A: starch solution and amylase in water-bath at 15 °C; B: starch solution and boiled amylase at 15 °C; C: starch solution and amylase in water-bath at 35 °C; D: starch solution and boiled amylase at 35 °C.] A / B / C / D",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1679"
- },
  "q1795": {
   "status": "done",
   "subpoints": [
@@ -31797,36 +30712,6 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "q1796": {
-  "status": "done",
-  "subpoints": [
-   "5.1.5",
-   "5.1.8"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Four test-tubes were set up as shown in the diagram. In which test-tube is the starch digested most quickly? [Diagram: A: starch solution and amylase at 15 °C; B: starch solution and boiled amylase at 15 °C; C: starch solution and amylase at 35 °C; D: starch solution and boiled amylase at 35 °C.] A / B / C / D",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1679"
- },
- "q1806": {
-  "status": "done",
-  "subpoints": [
-   "5.1.5",
-   "5.1.9"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "An experiment was carried out to investigate the effect of pH on enzyme action. The graph shows the results. [Bell-shaped curve with y-axis and x-axis unlabelled.] What are the labels for the x-axis and the y-axis? A x: pH, y: rate of reaction. B x: pH, y: time. C x: rate of reaction, y: pH. D x: time, y: pH.",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1795"
- },
- "q1807": {
   "status": "done",
   "subpoints": [
    "5.1.5",
@@ -32129,20 +31014,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2452": {
-  "status": "done",
-  "subpoints": [
-   "10.1.1"
-  ],
-  "section_ok": false,
-  "suggested_section": "15.1",
-  "difficulty": 1,
-  "text": "Which diseases can be successfully treated with antibiotics? [Table with columns: diseases caused by bacteria, rickets, diseases caused by viruses. Key: tick = can be treated, cross = cannot be treated. A: tick, tick, tick. B: tick, cross, cross. C: cross, tick, cross. D: cross, cross, tick.]",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2333"
- },
  "q2484": {
   "status": "done",
   "subpoints": [
@@ -32375,21 +31246,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1757": {
-  "status": "done",
-  "subpoints": [
-   "6.1.7",
-   "6.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "In a photosynthesis experiment, a plant is left in bright sunlight for several hours. A leaf is then removed and tested for starch, using iodine solution. [Diagram of a variegated leaf with a white area in the centre and a green area around the edge]. Which diagram shows the result of the experiment? [A: all stays brown; B: the central white area blue-black; C: the green edge blue-black, the white centre brown; D: whole leaf blue-black]. Key: black = iodine turns blue-black; white = stays brown.",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1677"
  },
  "q1760": {
   "status": "done",
@@ -33344,20 +32200,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2138": {
-  "status": "done",
-  "subpoints": [
-   "7.4.6",
-   "7.4.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The graph shows the concentration of maltose in different parts of the alimentary canal. [Graph: maltose concentration rises in mouth, plateaus in stomach, rises to a peak in small intestine, then falls at X] What causes the change in concentration at X? A absorption of maltose B action of amylase C action of maltase D assimilation of maltose",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2158": {
   "status": "done",
   "subpoints": [
@@ -33506,19 +32348,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1999": {
-  "status": "done",
-  "subpoints": [
-   "20.4.7"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is a reason for conserving plant species? A to absorb oxygen from the air B to decrease rainfall C to obtain drugs for medicinal use D to release carbon dioxide into the air",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2080": {
   "status": "done",
   "subpoints": [
@@ -33585,19 +32414,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2042": {
-  "status": "done",
-  "subpoints": [
-   "1.2.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which name is given to a group of individuals that can reproduce to produce fertile offspring? A a genus B a kingdom C a species D an organ system",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2043": {
   "status": "done",
   "subpoints": [
@@ -33612,100 +32428,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00",
   "repeat_of": "q2003"
- },
- "q2081": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process provides an organism with the raw materials needed for tissue repair? A excretion B growth C nutrition D respiration",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2082": {
-  "status": "done",
-  "subpoints": [
-   "1.2.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which name is given to a group of individuals that can reproduce to produce fertile offspring? A a genus B a kingdom C a species D an organ system",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2083": {
-  "status": "done",
-  "subpoints": [
-   "1.3.2",
-   "1.3.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "An animal has four legs, hair and a tail. To which group of vertebrates does it belong? A amphibians B birds C mammals D reptiles",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2003"
- },
- "q2121": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process provides an organism with the raw materials needed for tissue repair? A excretion B growth C nutrition D respiration",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2122": {
-  "status": "done",
-  "subpoints": [
-   "1.2.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which name is given to a group of individuals that can reproduce to produce fertile offspring? A a genus B a kingdom C a species D an organ system",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2132": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process provides an organism with the raw materials needed for tissue repair? A excretion B growth C nutrition D respiration",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1811": {
-  "status": "done",
-  "subpoints": [
-   "10.1.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Some features that help to defend the body against pathogens are listed. 1 mucus 2 skin 3 stomach acid 4 phagocytosis. Which features can prevent pathogens entering body tissues? A 1, 2, 3 and 4 B 1, 2 and 3 only C 2 and 3 only D 4 only",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1689"
  },
  "q1834": {
   "status": "done",
@@ -33782,19 +32504,6 @@
   "suggested_section": "15.1",
   "difficulty": 2,
   "text": "A disease cannot be treated with antibiotics. What could be the reasons for this? 1 It is not a bacterial disease. 2 The pathogen is a virus. 3 The patient has become resistant to the antibiotic. A 1 and 2 only B 1 and 3 only C 2 and 3 only D 1, 2 and 3",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2061": {
-  "status": "done",
-  "subpoints": [
-   "10.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Campylobacter is a bacterium that can cause food poisoning. Which word describes Campylobacter? A antibody B disease C pathogen D symptom",
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
@@ -34068,20 +32777,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1573": {
-  "status": "done",
-  "subpoints": [
-   "5.1.5",
-   "5.1.9"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Starch is digested by amylase in the mouth, but it is not digested in the stomach. What is the reason for this? A All starch digestion is completed in the mouth. B The pH in the stomach is not suitable for the amylase to work. C The starch does not stay in the stomach long enough to be digested. D The temperature in the stomach is not suitable for the amylase to work.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1574": {
   "status": "done",
   "subpoints": [
@@ -34092,20 +32787,6 @@
   "suggested_section": null,
   "difficulty": 1,
   "text": "Which statement about an enzyme-controlled reaction is correct? A During the reaction, the substrate changes into products. B The enzyme is gradually used up during the reaction. C The enzyme is slowly broken down during the reaction. D The higher the temperature, the slower the reaction.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1613": {
-  "status": "done",
-  "subpoints": [
-   "5.1.5",
-   "5.1.9"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Starch is digested by amylase in the mouth, but it is not digested in the stomach. What is the reason for this? A All starch digestion is completed in the mouth. B The pH in the stomach is not suitable for the amylase to work. C The starch does not stay in the stomach long enough to be digested. D The temperature in the stomach is not suitable for the amylase to work.",
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
@@ -35062,20 +33743,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1624": {
-  "status": "done",
-  "subpoints": [
-   "9.4.6"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is a function of some white blood cells? A to carry glucose B to carry oxygen C to produce antibiotics D to produce antibodies",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1544"
- },
  "q1687": {
   "status": "done",
   "subpoints": [
@@ -35104,21 +33771,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1727": {
-  "status": "done",
-  "subpoints": [
-   "9.3.3",
-   "9.2.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagram shows a section through a mammalian heart. Which part carries blood directly from the lungs? [heart diagram with vessels labelled A (top left), B and C (top centre), D (top right)] A B C D",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1687"
- },
  "q1728": {
   "status": "done",
   "subpoints": [
@@ -35133,21 +33785,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1767": {
-  "status": "done",
-  "subpoints": [
-   "9.3.3",
-   "9.2.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagram shows a section through a mammalian heart. Which part carries blood directly from the lungs? [heart diagram with vessels labelled A (top left), B and C (top centre), D (top right)] A B C D",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1687"
  },
  "q2384": {
   "status": "done",
@@ -35550,61 +34187,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2425": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Some processes carried out by living organisms are listed. 1 egestion 2 excretion 3 reproduction 4 respiration. Which processes are carried out by all living organisms? A 1, 2, 3 and 4 B 1, 2 and 3 only C 2, 3 and 4 only D 3 and 4 only",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2426": {
-  "status": "done",
-  "subpoints": [
-   "1.2.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The scientific name for humans is Homo sapiens. What does Homo refer to? A mammal B genus C kingdom D species",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2306"
- },
- "q2465": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which processes are characteristics of all living organisms? 1 digestion 2 respiration 3 excretion. A 1, 2 and 3 B 1 only C 2 and 3 only D 2 only",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2345"
- },
- "q2098": {
-  "status": "done",
-  "subpoints": [
-   "8.3.2",
-   "8.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process occurs during transpiration? A evaporation of water from the xylem B loss of water by osmosis from the guard cells C movement of water vapour through the spongy mesophyll by active transport D movement of water vapour through the stomata by diffusion",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2126": {
   "status": "done",
   "subpoints": [
@@ -35632,50 +34214,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2136": {
-  "status": "done",
-  "subpoints": [
-   "8.2.2",
-   "8.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The substances listed are found in the leaf of a plant. Which substance is obtained from the soil? A carbon dioxide B chlorophyll C glucose D mineral ions",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2012"
- },
- "q2139": {
-  "status": "done",
-  "subpoints": [
-   "8.2.1",
-   "8.2.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows a bean seedling soon after it has germinated. Where is most water absorbed? [Diagram of seedling: A at the shoot tip/leaves, B at the cotyledon (seed), C at the root hair region, D at the root tip] A A B B C C D D",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2140": {
-  "status": "done",
-  "subpoints": [
-   "8.4.1",
-   "8.4.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 3,
-  "text": "Scientists cut a ring of tissue from the stem, removing some of the transport vessels around the edge of the stem. A few days later they notice swelling above the area where the tissue was removed. [Diagram of stem before and after, with swelling above the gap, leaves above and roots below] What causes the swelling? A Phloem vessels have been removed and sucrose cannot move to the sink. B Phloem vessels have been removed and sucrose cannot move to the source. C Xylem vessels have been removed and minerals cannot move to the sink. D Xylem vessels have been removed and minerals cannot move to the source.",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2127"
  },
  "q2161": {
   "status": "done",
@@ -35705,19 +34243,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1972": {
-  "status": "done",
-  "subpoints": [
-   "19.4.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "A herd of red deer live in a forest that contains snakes and a large variety of birds. Which group of organisms is an example of a population? A all the animals in the forest B all the red deer in the forest C all the organisms in the forest D all the plants in the forest",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1974": {
   "status": "done",
   "subpoints": [
@@ -35731,62 +34256,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1983": {
-  "status": "done",
-  "subpoints": [
-   "19.4.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "A herd of red deer live in a forest that contains snakes and a large variety of birds. Which group of organisms is an example of a population? A all the animals in the forest B all the red deer in the forest C all the organisms in the forest D all the plants in the forest",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1986": {
-  "status": "done",
-  "subpoints": [
-   "19.2.3",
-   "19.2.10"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The food web shows the feeding relationships in a woodland. [Food web: trees -> grey squirrels, wood pigeons, caterpillars; caterpillars -> chaffinches; grey squirrels, wood pigeons, chaffinches -> sparrowhawks] If all the chaffinches in the food web die, which effect would this have? A The amount of damage to trees will increase. B The food supply for grey squirrels will increase. C The number of wood pigeons will increase. D The population of caterpillars will decrease.",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1974"
- },
- "q1996": {
-  "status": "done",
-  "subpoints": [
-   "19.4.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "A herd of red deer live in a forest that contains snakes and a large variety of birds. Which group of organisms is an example of a population? A all the animals in the forest B all the red deer in the forest C all the organisms in the forest D all the plants in the forest",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2000": {
-  "status": "done",
-  "subpoints": [
-   "19.2.3",
-   "19.2.10"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The food web shows the feeding relationships in a woodland. [Food web: trees -> grey squirrels, wood pigeons, caterpillars; caterpillars -> chaffinches; grey squirrels, wood pigeons, chaffinches -> sparrowhawks] If all the chaffinches in the food web die, which effect would this have? A The amount of damage to trees will increase. B The food supply for grey squirrels will increase. C The number of wood pigeons will increase. D The population of caterpillars will decrease.",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1974"
  },
  "q2037": {
   "status": "done",
@@ -35844,20 +34313,6 @@
   "repeat_of": "q1671"
  },
  "q1791": {
-  "status": "done",
-  "subpoints": [
-   "1.2.7",
-   "1.2.5"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Two animals have an identical sequence of amino acids in one of the proteins found in their cells. What does this indicate about these animals? A They have been eating the same types of food. B They have not been exposed to substances that cause mutation. C They must be members of the same genus. D They share an ancestor.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1801": {
   "status": "done",
   "subpoints": [
    "1.2.7",
@@ -36537,51 +34992,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1776": {
-  "status": "done",
-  "subpoints": [
-   "14.5.1",
-   "14.5.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A seed is placed and grown on a rotating disc, as shown. [Diagram: seed pinned to a constantly rotating disc (clinostat)]. Which diagram shows the appearance of the seedling shoot after seven days? A [straight horizontal shoot] B [shoot curving upwards] C [shoot curving downwards] D [shoot curving down at the end]",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1736"
- },
- "q1799": {
-  "status": "done",
-  "subpoints": [
-   "14.5.1",
-   "14.5.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A seed is placed and grown on a rotating disc, as shown. [Diagram: seed pinned to a constantly rotating disc (clinostat)]. Which diagram shows the appearance of the seedling shoot after seven days? A [straight horizontal shoot] B [shoot curving upwards] C [shoot curving downwards] D [shoot curving down at the end]",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1736"
- },
- "q1812": {
-  "status": "done",
-  "subpoints": [
-   "14.5.1",
-   "14.5.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A seed is placed and grown on a rotating disc, as shown. [Diagram: seed pinned to a constantly rotating disc (clinostat)]. Which diagram shows the appearance of the seedling shoot after seven days? A [straight horizontal shoot] B [shoot curving upwards] C [shoot curving downwards] D [shoot curving down at the end]",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1736"
- },
  "q2800": {
   "status": "done",
   "subpoints": [
@@ -36902,21 +35312,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1569": {
-  "status": "done",
-  "subpoints": [
-   "2.2.1",
-   "2.2.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A photograph shows a plant cell nucleus measuring 2 mm across. If the magnification of the cell is x500, what is the actual size of the nucleus? A 0.00002 mm B 0.004 mm C 0.04 mm D 250 mm",
-  "type": "calculation",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1529"
- },
  "q1596": {
   "status": "done",
   "subpoints": [
@@ -36956,64 +35351,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1609": {
-  "status": "done",
-  "subpoints": [
-   "2.2.1",
-   "2.2.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A photograph shows a plant cell nucleus measuring 2 mm across. If the magnification of the cell is x500, what is the actual size of the nucleus? A 0.00002 mm B 0.004 mm C 0.04 mm D 250 mm",
-  "type": "calculation",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1529"
- },
- "q1648": {
-  "status": "done",
-  "subpoints": [
-   "2.2.1",
-   "2.2.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A photograph shows a plant cell nucleus measuring 2 mm across. If the magnification of the cell is x500, what is the actual size of the nucleus? A 0.00002 mm B 0.004 mm C 0.04 mm D 250 mm",
-  "type": "calculation",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1529"
- },
- "q1657": {
-  "status": "done",
-  "subpoints": [
-   "2.1.7"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagram shows some of the blood vessels and other structures in the human body. [diagram of the human torso showing the heart, blood vessels, lungs and kidneys] The blood vessels shown are all parts of the same A cell. B organ. C organ system. D tissue.",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1658": {
-  "status": "done",
-  "subpoints": [
-   "2.2.1",
-   "2.2.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A photograph shows a plant cell nucleus measuring 2 mm across. If the magnification of the cell is x500, what is the actual size of the nucleus? A 0.00002 mm B 0.004 mm C 0.04 mm D 250 mm",
-  "type": "calculation",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1529"
  },
  "q2268": {
   "status": "done",
@@ -37342,19 +35679,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1975": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "All living organisms release energy from nutrient molecules within their cells. What is the name of this characteristic? A growth B nutrition C respiration D sensitivity",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1976": {
   "status": "done",
   "subpoints": [
@@ -37367,33 +35691,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1987": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "All living organisms release energy from nutrient molecules within their cells. What is the name of this characteristic? A growth B nutrition C respiration D sensitivity",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1988": {
-  "status": "done",
-  "subpoints": [
-   "1.3.5"
-  ],
-  "section_ok": false,
-  "suggested_section": "1.3",
-  "difficulty": 2,
-  "text": "Which diagram shows a flower from a monocotyledon? [Four flower diagrams: A five rounded petals with many small circles at the centre; B five pointed petals with a small centre; C five notched petals with long stamens and a style; D six narrow petals with parts at the centre]",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1976"
  },
  "q2001": {
   "status": "done",
@@ -37430,19 +35727,6 @@
   "suggested_section": null,
   "difficulty": 1,
   "text": "An animal has four legs, hair and a tail. To which group of vertebrates does it belong? A amphibians B birds C mammals D reptiles",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2041": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process provides an organism with the raw materials needed for tissue repair? A excretion B growth C nutrition D respiration",
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
@@ -37716,19 +36000,6 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "q2022": {
-  "status": "done",
-  "subpoints": [
-   "11.1.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is the approximate percentage of oxygen in expired air? A 0.04% B 4% C 16% D 21%",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2062": {
   "status": "done",
   "subpoints": [
    "11.1.4"
@@ -38119,48 +36390,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2440": {
-  "status": "done",
-  "subpoints": [
-   "8.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is a description of transpiration? A exchange of gases between the leaf and the atmosphere B loss of water vapour from the leaves of a plant C movement of water from the roots to the leaves D movement of water through the cells of the leaf",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2320"
- },
- "q2441": {
-  "status": "done",
-  "subpoints": [
-   "8.2.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Parts of a plant are listed: 1 mesophyll cells 2 root cortex cells 3 root hair cells 4 xylem vessels. What is the pathway taken by water in the plant? A 1->4->2->3 B 1->2->3->4 C 3->1->4->2 D 3->2->4->1",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2321"
- },
- "q2480": {
-  "status": "done",
-  "subpoints": [
-   "8.3.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "From which part of a leaf does most water evaporate during transpiration? A the cuticle B the guard cells C the spongy mesophyll cells D the xylem vessels",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2360"
  },
  "q2481": {
   "status": "done",
@@ -38928,32 +37157,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1572": {
-  "status": "done",
-  "subpoints": [
-   "4.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which element is found in proteins but not carbohydrates? A carbon B hydrogen C nitrogen D oxygen",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1612": {
-  "status": "done",
-  "subpoints": [
-   "4.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which element is found in proteins but not carbohydrates? A carbon B hydrogen C nitrogen D oxygen",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1682": {
   "status": "done",
   "subpoints": [
@@ -39061,21 +37264,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1523": {
-  "status": "done",
-  "subpoints": [
-   "16.5.4",
-   "16.6.5"
-  ],
-  "section_ok": false,
-  "suggested_section": "16.4",
-  "difficulty": 1,
-  "text": "Which method of birth control works by preventing an egg from being released? A condom B contraceptive pill C monitoring body temperature D vasectomy",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1513"
  },
  "q1553": {
   "status": "done",
@@ -39193,19 +37381,6 @@
   "suggested_section": null,
   "difficulty": 1,
   "text": "Scientists discover a new species of animal. It has a segmented body with two pairs of legs on each segment. To which group of animals does this new species belong? A arachnids B crustaceans C insects D myriapods",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1564": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is a characteristic of all living organisms? A breathing B circulation C egestion D sensitivity",
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
@@ -39404,20 +37579,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1577": {
-  "status": "done",
-  "subpoints": [
-   "7.5.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "In humans, where does most of the absorption of digested food take place? A colon B kidney C liver D small intestine",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1537"
  },
  "q1578": {
   "status": "done",
@@ -40191,35 +38352,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1802": {
-  "status": "done",
-  "subpoints": [
-   "2.2.3",
-   "2.2.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The length of a mitochondrion in a photomicrograph is 15 mm. The actual length of the mitochondrion is 3 µm. What is the magnification of the photomicrograph? A x5 B x45 C x5000 D x45 000",
-  "type": "calculation",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1792"
- },
- "q1803": {
-  "status": "done",
-  "subpoints": [
-   "2.1.6",
-   "2.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows some cells. [Diagram: three column-shaped cells each with a nucleus and cytoplasm, with cilia on top, labelled cilia, cytoplasm, nucleus] Where are these cells found? A alimentary canal B blood C bronchus D plant roots",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1817": {
   "status": "done",
   "subpoints": [
@@ -40599,34 +38731,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2520": {
-  "status": "done",
-  "subpoints": [
-   "8.3.2",
-   "8.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "By which process is water vapour lost from a leaf? A active transport B diffusion C osmosis D photosynthesis",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2400"
- },
- "q2521": {
-  "status": "done",
-  "subpoints": [
-   "8.2.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The pathway taken by water through a plant is shown. root hair cells -> root cortex cells -> Z -> mesophyll cells. Which part of the pathway is Z? A palisade cells B phloem C stomata D xylem",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2564": {
   "status": "done",
   "subpoints": [
@@ -40817,19 +38921,6 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "q2131": {
-  "status": "done",
-  "subpoints": [
-   "14.4.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "What is a response to a low concentration of glucose in the blood? A Glucagon will cause the body to convert glucose into glycogen. B Glucagon will cause the body to convert glycogen into glucose. C Insulin will cause the body to convert glucose into glycogen. D Insulin will cause the body to convert glycogen into glucose.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2144": {
   "status": "done",
   "subpoints": [
    "14.4.4"
@@ -41178,20 +39269,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1804": {
-  "status": "done",
-  "subpoints": [
-   "17.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The bases on one of the strands of a DNA molecule have the sequence A-A-T-C-T-G. What is the corresponding sequence of bases on the other strand? A A-A-T-C-T-G B C-C-G-A-G-T C G-G-C-T-C-A D T-T-A-G-A-C",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1794"
- },
  "q1847": {
   "status": "done",
   "subpoints": [
@@ -41474,21 +39551,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2428": {
-  "status": "done",
-  "subpoints": [
-   "2.1.4",
-   "2.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "In a mesophyll cell, where are chloroplasts found? A between the cell wall and the cell membrane B in the cytoplasm C in the nucleus D in the vacuole",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2308"
  },
  "q2429": {
   "status": "done",
@@ -42105,20 +40167,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1992": {
-  "status": "done",
-  "subpoints": [
-   "5.1.8",
-   "5.1.5"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Which statement describes the effect of temperature on enzymes? A High temperatures denature enzymes making it difficult for substrate molecules to fit into the active site. B High temperatures denature enzymes making it easy for substrate molecules to fit into the active site. C Low temperatures denature enzymes making it difficult for substrate molecules to fit into the active site. D Low temperatures denature enzymes making it easy for substrate molecules to fit into the active site.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2010": {
   "status": "done",
   "subpoints": [
@@ -42160,20 +40208,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2051": {
-  "status": "done",
-  "subpoints": [
-   "5.1.5"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The graph shows the effect of temperature on the activity of an enzyme. [Graph: enzyme activity vs temperature 0-80 °C; rises to a peak at about 35 °C then falls to zero at 60 °C] At which temperature is the enzyme most active? A 15°C B 25°C C 35°C D 60°C",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2011"
  },
  "q1805": {
   "status": "done",
@@ -42255,36 +40289,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1906": {
-  "status": "done",
-  "subpoints": [
-   "6.1.2",
-   "6.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which chemical is a product of photosynthesis that moves out of a green leaf through its stomata? A: carbon dioxide. B: glucose. C: oxygen. D: water.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1866"
- },
- "q1946": {
-  "status": "done",
-  "subpoints": [
-   "6.1.2",
-   "6.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which chemical is a product of photosynthesis that moves out of a green leaf through its stomata? A: carbon dioxide. B: glucose. C: oxygen. D: water.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1866"
  },
  "q3428": {
   "status": "done",
@@ -43203,20 +41207,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1668": {
-  "status": "done",
-  "subpoints": [
-   "15.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Why are people advised not to drive a car after drinking an excessive quantity of alcohol? A Alcohol is a depressant. B Alcohol is a stimulant. C Alcohol decreases reaction time. D Alcohol is addictive.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1632"
- },
  "q3519": {
   "status": "done",
   "subpoints": [
@@ -43298,50 +41288,7 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1585": {
-  "status": "done",
-  "subpoints": [
-   "11.1.5",
-   "11.1.10"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagrams show the depth and rate of breathing in a person at 12:00 and 13:00. [Two volume-time traces over 70 s; at 13:00 the breaths are deeper and more frequent; scale bar 0.5 dm^3] What happens to the person's breathing between 12:00 and 13:00? Depth/rate: A decreases/decreases B decreases/increases C increases/decreases D increases/increases",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1545"
- },
- "q1625": {
-  "status": "done",
-  "subpoints": [
-   "11.1.5",
-   "11.1.10"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagrams show the depth and rate of breathing in a person at 12:00 and 13:00. [Two volume-time traces over 70 s; at 13:00 the breaths are deeper and more frequent; scale bar 0.5 dm^3] What happens to the person's breathing between 12:00 and 13:00? Depth/rate: A decreases/decreases B decreases/increases C increases/decreases D increases/increases",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1545"
- },
  "q1653": {
-  "status": "done",
-  "subpoints": [
-   "11.1.8"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Which sequence of changes takes place when we breathe in? A diaphragm contracts → volume of thorax increases → pressure in lungs decreases B diaphragm contracts → volume of thorax increases → pressure in lungs increases C diaphragm relaxes → volume of thorax increases → pressure in lungs decreases D diaphragm relaxes → volume of thorax increases → pressure in lungs increases",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1667": {
   "status": "done",
   "subpoints": [
    "11.1.8"
@@ -43476,21 +41423,6 @@
   "type": "calculation",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1902": {
-  "status": "done",
-  "subpoints": [
-   "2.1.4",
-   "2.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagram shows a section through a mesophyll cell of a leaf. Which part is partially permeable? [Diagram: A = cell wall, B = cell membrane, C = chloroplast, D = vacuole] A A B B C C D D",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1862"
  },
  "q3570": {
   "status": "done",
@@ -44908,33 +42840,7 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2102": {
-  "status": "done",
-  "subpoints": [
-   "11.1.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is the approximate percentage of oxygen in expired air? A 0.04% B 4% C 16% D 21%",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2130": {
-  "status": "done",
-  "subpoints": [
-   "11.1.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is the approximate percentage of oxygen in expired air? A 0.04% B 4% C 16% D 21%",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2143": {
   "status": "done",
   "subpoints": [
    "11.1.4"
@@ -45230,20 +43136,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2513": {
-  "status": "done",
-  "subpoints": [
-   "4.1.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Glycogen is a large molecule made from smaller molecules. Which smaller molecules is glycogen made from? A amino acids B fatty acids C glucose D glycerol",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2393"
  },
  "q2553": {
   "status": "done",
@@ -45823,61 +43715,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2432": {
-  "status": "done",
-  "subpoints": [
-   "4.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is the colour change shown by Benedict's solution when heated with a reducing sugar? A blue to purple B blue to red C brown to blue-black D red to yellow",
-  "type": "practical",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2472": {
-  "status": "done",
-  "subpoints": [
-   "4.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which row identifies the chemical elements in proteins? [Table of carbon, hydrogen, oxygen, nitrogen with ticks (present) and crosses (absent).] A all four present B C and O present, H and N absent C C absent, H, O, N present D C and H present, O and N absent",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2352"
- },
- "q2473": {
-  "status": "done",
-  "subpoints": [
-   "4.1.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The table shows some large biological molecules and some small biological molecules. 1 cellulose - glucose; 2 oil - amino acids; 3 glycogen - glucose; 4 protein - ethanol. Which rows correctly pair large molecules with the smaller molecules used to make them? A 1 and 2 B 1 and 3 C 2 and 3 D 3 and 4",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2353"
- },
- "q2512": {
-  "status": "done",
-  "subpoints": [
-   "4.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which row shows the chemical elements contained in fats? [Table of carbon, hydrogen, nitrogen, oxygen with ticks/crosses.] A C, H, O present, N absent B C and N present, H and O absent C H, N, O present, C absent D C and H present, N and O absent",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2392"
- },
  "q3107": {
   "status": "done",
   "subpoints": [
@@ -46104,20 +43941,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1617": {
-  "status": "done",
-  "subpoints": [
-   "7.5.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "In humans, where does most of the absorption of digested food take place? A colon B kidney C liver D small intestine",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1537"
  },
  "q1618": {
   "status": "done",
@@ -46486,51 +44309,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1743": {
-  "status": "done",
-  "subpoints": [
-   "18.3.1",
-   "18.3.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "A species of insect usually has pale-coloured wings. This helps to camouflage them on pale-coloured tree trunks. A few of the insects have darker coloured wings. After a number of years the tree trunks become darker in colour due to environmental changes. The insects with dark-coloured wings become more common than insects with pale-coloured wings. Which process causes this change in the proportion of insects with dark-coloured wings? A biotechnology B conservation C natural selection D selective breeding",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1703"
- },
- "q1783": {
-  "status": "done",
-  "subpoints": [
-   "18.3.1",
-   "18.3.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "A species of insect usually has pale-coloured wings. This helps to camouflage them on pale-coloured tree trunks. A few of the insects have darker coloured wings. After a number of years the tree trunks become darker in colour due to environmental changes. The insects with dark-coloured wings become more common than insects with pale-coloured wings. Which process causes this change in the proportion of insects with dark-coloured wings? A biotechnology B conservation C natural selection D selective breeding",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1703"
- },
- "q1800": {
-  "status": "done",
-  "subpoints": [
-   "18.3.1",
-   "18.3.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "A species of insect usually has pale-coloured wings. This helps to camouflage them on pale-coloured tree trunks. A few of the insects have darker coloured wings. After a number of years the tree trunks become darker in colour due to environmental changes. The insects with dark-coloured wings become more common than insects with pale-coloured wings. Which process causes this change in the proportion of insects with dark-coloured wings? A biotechnology B conservation C natural selection D selective breeding",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1703"
  },
  "q3370": {
   "status": "done",
@@ -47147,19 +44925,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1810": {
-  "status": "done",
-  "subpoints": [
-   "9.4.6"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which component of blood produces antibodies? A lymphocytes B phagocytes C plasma D red blood cells",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1832": {
   "status": "done",
   "subpoints": [
@@ -47559,32 +45324,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1566": {
-  "status": "done",
-  "subpoints": [
-   "1.3.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Scientists discover a new species of animal. It has a segmented body with two pairs of legs on each segment. To which group of animals does this new species belong? A arachnids B crustaceans C insects D myriapods",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1604": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is a characteristic of all living organisms? A breathing B circulation C egestion D sensitivity",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q1605": {
   "status": "done",
   "subpoints": [
@@ -47594,32 +45333,6 @@
   "suggested_section": null,
   "difficulty": 1,
   "text": "Which statement about the binomial naming system is correct? A It is used for naming animal species but not plant species. B It is an internationally agreed scientific naming system. C The name of a species is different in different countries. D The name consists of one or two words.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1606": {
-  "status": "done",
-  "subpoints": [
-   "1.3.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Scientists discover a new species of animal. It has a segmented body with two pairs of legs on each segment. To which group of animals does this new species belong? A arachnids B crustaceans C insects D myriapods",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1645": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is a characteristic of all living organisms? A breathing B circulation C egestion D sensitivity",
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
@@ -47645,19 +45358,6 @@
   "difficulty": 1,
   "text": "The diagram shows some of the blood vessels and other structures in the human body. [diagram of human body showing heart, blood vessels, lungs and kidneys] The blood vessels shown are all parts of the same A cell. B organ. C organ system. D tissue.",
   "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1655": {
-  "status": "done",
-  "subpoints": [
-   "1.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is a characteristic of all living organisms? A breathing B circulation C egestion D sensitivity",
-  "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
@@ -48158,20 +45858,6 @@
   "updated": "2026-12-09T08:19:52+00:00",
   "repeat_of": "q2356"
  },
- "q2516": {
-  "status": "done",
-  "subpoints": [
-   "6.1.8",
-   "6.1.11"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 3,
-  "text": "The diagram shows an experiment investigating the effect of light intensity on an aquatic plant. [Two test-tubes with pondweed: P is 20 cm from a light source, Q is 10 cm from the light source.] Photosynthesis occurred in both test-tube P and test-tube Q. Both test-tubes were kept at the same temperature. The number of bubbles produced in test-tube P was 12 bubbles per minute. What is the most likely number of bubbles produced in one minute in test-tube Q? A 0 B 3 C 12 D 48",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
  "q2556": {
   "status": "done",
   "subpoints": [
@@ -48255,20 +45941,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q3659": {
-  "status": "done",
-  "subpoints": [
-   "19.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which process removes carbon dioxide from the atmosphere? A combustion B decomposition C photosynthesis D respiration",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2980"
  },
  "q3660": {
   "status": "done",
@@ -48490,21 +46162,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q2487": {
-  "status": "done",
-  "subpoints": [
-   "12.3.3",
-   "12.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Yeast cells can convert glucose into alcohol and carbon dioxide. Which statement about this process is correct? A The alcohol produced can be used to make bread rise. B The carbon dioxide produced can be burnt as a biofuel. C The yeast cells are using oxygen for this process. D The yeast cells are carrying out anaerobic respiration.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2367"
- },
  "q2488": {
   "status": "done",
   "subpoints": [
@@ -48517,21 +46174,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2527": {
-  "status": "done",
-  "subpoints": [
-   "12.3.2",
-   "12.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which statement about anaerobic respiration is correct? A Anaerobic respiration requires oxygen and releases less energy per glucose molecule than aerobic respiration. B Anaerobic respiration requires oxygen and releases more energy per glucose molecule than aerobic respiration. C Anaerobic respiration does not require oxygen and releases less energy per glucose molecule than aerobic respiration. D Anaerobic respiration does not require oxygen and releases more energy per glucose molecule than aerobic respiration.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q2407"
  },
  "q2514": {
   "status": "done",
@@ -48939,34 +46581,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1733": {
-  "status": "done",
-  "subpoints": [
-   "13.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows part of the excretory system of a female mammal. What is tube X? [diagram: kidneys, tube from kidney to bladder labelled X] A ureter B urethra C uterus D vein",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1693"
- },
- "q1773": {
-  "status": "done",
-  "subpoints": [
-   "13.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows part of the excretory system of a female mammal. What is tube X? [diagram: kidneys, tube from kidney to bladder labelled X] A ureter B urethra C uterus D vein",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1693"
  },
  "q1879": {
   "status": "done",
