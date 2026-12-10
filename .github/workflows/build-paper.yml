@@ -1,0 +1,46 @@
+name: 8. Build or check a paper with AI (staff)
+run-name: "8. Build or check a paper with AI (staff) ${{ inputs.ticket }}"
+
+# Started from the website (staff mode: Build with AI or Check my paper with AI), which sends an encrypted request.
+# The AI chooses and orders questions from a shortlist and reviews the paper for give-aways and overlaps; the result is saved
+# ENCRYPTED in site/data/staff/builds/ and the website opens it with the staff password.
+# The log shows counts and cost only, never question text, because this repository is public.
+# Needs the secrets CLAUDE_API_KEY (in the "claude" environment) and SITE_PASSWORD, as for workflow 4 with Claude.
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "Encrypted request from the website"
+        required: true
+      ticket:
+        description: "Reference number, so the website can follow its own job (no question data)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+# No concurrency group: GitHub keeps only one waiting job per group and cancels the rest, which would lose a teacher's request
+# when several build at once. Jobs save on top of each other safely instead (scripts/generator/sync.py).
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: claude    # the Claude key is a secret of this environment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt "anthropic>=2.15,<3"
+      - name: Build or check the paper
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          REQUEST: ${{ inputs.request }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/aibuild/run.py --request "$REQUEST" --push
