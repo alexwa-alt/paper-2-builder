@@ -58,6 +58,21 @@ claude_enrich:
   output_tokens_per_question: 1500    # for the estimate only (thinking included); the log after a run shows the real figure
   max_image_edge: 1200      # shrink page images to this many pixels first (0 = as scanned)
 
+# The AI paper builder (staff only; scripts/aibuild/, workflow "8. Build or check a paper with AI"). The conventional builder
+# makes a shortlist, the AI chooses and orders from it and reviews the paper for give-aways and overlaps, code checks the
+# rules and makes any swap. Normal (not batch) prices because a teacher is waiting; the rules are cached between calls.
+ai_build:
+  model: claude-sonnet-5-5
+  effort: medium             # choosing the paper
+  review_effort: low         # reviewing it, and the one repair attempt
+  max_calls: 6               # per run: a hard cap on spending (a build is normally 2 or 3 calls)
+  max_rounds: 2              # review rounds (a swap is made between them)
+  max_per_day: 30            # builds and checks a day, across all banks
+  max_shortlist: 300         # most questions one request may carry
+  max_output_tokens: 16000
+  allow_reserved: true       # staff-only (reserved) questions may be used and are sent to the AI
+  prices: [{input: 2.0, output: 10.0, cached_input: 0.1, cache_write: 2.5}]
+
 # Writing new Paper 2 questions with AI (website: Generate questions; README "Generating questions").
 # Drafts wait in the encrypted draft bank until a teacher approves them.
 generator:

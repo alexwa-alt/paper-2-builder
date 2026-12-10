@@ -48,6 +48,7 @@ from common import bank_paths, get_bank, load_config  # noqa: E402
 import context  # noqa: E402
 import render  # noqa: E402
 import store  # noqa: E402
+import textversion  # noqa: E402
 import vault  # noqa: E402
 
 SCHOOL_TZ = "Asia/Bangkok"      # "today" for release dates is the school's date, not UTC's
@@ -119,6 +120,9 @@ def structured_entry(cfg, draft):
                 "difficulty": draft.get("difficulty", 2), "marks": marks,
                 ("types" if get_bank(cfg, draft["bank"]).get("focus") == "theory" else "skills"): draft.get("skills") or [],
                 "text": f"{text} {draft['context']}"[:900]},
+        # the whole question as text (not cut at 900 characters), in the same shape as enriched.json: read by the AI
+        # paper builder (scripts/aibuild/)
+        "text_version": textversion.text_version(draft),
     }
 
 
@@ -172,7 +176,10 @@ def draw_entry(cfg, draft):
     paths = bank_paths(cfg, bank_id)
     image = paths["images"] / "gen" / f"{draft['id']}.png"
     w, h = render.save(draft, image, dpi=cfg.get("render_dpi", 200))
-    text = draft["stem"] + "".join(f"\n{x} {o}" for x, o in zip("ABCD", draft["options"]))
+    text = draft["stem"]
+    if draft.get("table"):       # the table's values are part of the question: the AI paper builder reads this text
+        text += "\n" + "\n".join(" | ".join(str(c) for c in row) for row in draft["table"])
+    text += "".join(f"\n{x} {o}" for x, o in zip("ABCD", draft["options"]))
     level = draft.get("level") if draft.get("level") in ("core", "extended") else "extended"
     return {
         "id": draft["id"], "image": f"{paths['image_prefix']}/gen/{draft['id']}.png", "w_mm": w, "h_mm": h,

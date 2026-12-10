@@ -214,6 +214,25 @@ python scripts/generator/generate.py --bank physics-p2 --count 4 --dry-run --out
 
 This writes the questions and their images to `gen-test/`. It needs `GEMINI_API_KEY` set in your terminal.
 
+## Building or checking a paper with AI (teachers only)
+
+**Status: the backend and its workflow are built; the website buttons (**Build with AI**, **Check my paper with AI**) are the next step.** Until then it can be started by hand (see below). The existing auto-build buttons are unchanged and stay available to students.
+
+The conventional builder never reads the questions, so a paper can contain one question that gives away another's answer, or two that test the same idea. This feature has the AI read them. Staff only, like Generate and Review.
+
+1. The website builds a conventional paper as now and also sends a **shortlist** (about 2.5 times as many questions as the paper needs, still shared across the syllabus sections) as an encrypted request. This starts workflow **8. Build or check a paper with AI (staff)**.
+2. The AI chooses and orders the final questions from the shortlist (`scripts/aibuild/choose.py`). **Code, not the AI, guarantees the rules**: every id must be a shortlisted question, no repeats, the number of questions or marks must be right and every syllabus section must have its share (`check.py`). If the AI's choice breaks a rule twice, the conventional paper is kept and the teacher is told.
+3. A free scan (`check.py`) finds earlier answers that reappear in later questions, then the AI reviews the whole paper for give-aways, overlaps and flow (`build.py`). A flagged question is replaced by **code** from the unused shortlist (same section, rules still met, no new answer reappearing). It reviews again, at most twice in all.
+4. The result (the order, a short reason for each question, any problems left, any swaps made, what is known only from a summary) is saved **encrypted** in `site/data/staff/builds/<ticket>.enc`. The workflow log shows counts and cost only, never question text.
+
+**Check my paper** runs only the review on a paper built by hand and changes nothing.
+
+- **What the AI reads** (`scripts/aibuild/fulltext.py`): for each question its full text, and its answer (multiple choice) or mark scheme (Paper 4 and 6). Paper 4 and 6 past papers come from `enriched.json` in each bank's data folder (workflow **2c**); AI-written structured questions store the same shape as `text_version` when released; Paper 2 uses the transcription in `tags.json`. A question known only from a short summary is flagged in the result.
+- **Reserved (staff-only) questions are used** and their text is sent to the AI (`ai_build: allow_reserved` in `config.yaml`). They are still never used as writing examples.
+- **Cost:** roughly 4 to 10 US cents per build (the AI call is made at normal, not batch, prices because a teacher is waiting). Limits are under `ai_build:` in `config.yaml` (calls per run, builds per day).
+- **Running it by hand** (prints the result, which contains question wording, so use it only on your own computer): `python scripts/aibuild/run.py --bank physics-p4 --mode check --ids p4-1,p4-2,p4-3 --show`. Needs `CLAUDE_API_KEY` and `SITE_PASSWORD`.
+- Tests: `tests/test_aibuild.py`, `tests/test_aibuild_run.py`, `tests/test_textversion.py`.
+
 ## Things to know
 
 - **Re-running an extraction** rebuilds that bank's images and question list but keeps its tags.
@@ -234,6 +253,7 @@ input/                          syllabus PDFs (bank PDFs live on the release)
 scripts/common.py, extract.py, tag.py, tag_claude.py
 scripts/staff_setup.py          sets up the staff tools from the secrets (run by workflow 0)
 scripts/generator/              AI question writing (generate.py), checks, drawing, applying decisions
+scripts/aibuild/                AI paper builder: text records, checks, the AI calls, the workflow's entry point (run.py)
 tests/                          tests for the generator and the Word builder (run automatically on every push)
                                 (the Word test needs `npm ci --prefix tests` once; it installs docx and jsPDF)
 site/                           the website (published to GitHub Pages)
@@ -247,6 +267,7 @@ site/                           the website (published to GitHub Pages)
   data/staff/lock.json          password check and encrypted token for the staff tools
   data/staff/drafts/            ENCRYPTED draft bank of AI questions waiting for a teacher
   data/staff/private/           ENCRYPTED reserved (staff-only) and hidden questions and their images
+  data/staff/builds/            ENCRYPTED results of AI paper builds and checks (kept for 3 days)
   .../generated.json            approved AI questions for a bank (images in <bank images>/gen/)
   staff.js, vault.js            the password-protected staff tools
 .github/workflows/
@@ -258,5 +279,6 @@ site/                           the website (published to GitHub Pages)
   generate.yml                  4. Generate questions (staff; started from the website)
   review.yml                    5. Apply staff decisions (started from the website)
   release-due.yml               7. Release scheduled questions (every morning)
+  build-paper.yml               8. Build or check a paper with AI (staff; started from the website)
   tests.yml                     Tests
 ```
