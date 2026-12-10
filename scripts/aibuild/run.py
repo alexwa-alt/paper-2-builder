@@ -10,6 +10,12 @@ Started from the website, which sends an encrypted request (the same encryption 
    "quotas": {"1.1": {"min": 2, "max": 4}},      # optional, per syllabus section, in questions
    "note": "free text from the teacher"}          # optional
 
+A second kind of request records what teachers decided about clashing questions (clashes.py):
+  {"kind": "clashes", "sent": ms, "ticket": "abc123",
+   "decisions": [{"ids": ["physics-p4/p4-12", "physics-p4/p4-31"], "kind": "overlap" | "giveaway",
+                  "status": "confirmed" | "dismissed" | "suggested" | "forget", "explanation": "optional"}]}
+It calls no AI and does not count towards the daily limit.
+
 The result is saved ENCRYPTED as site/data/staff/builds/<ticket>.enc (the website polls the published site for it and opens
 it with the staff password). The repository is public and so are the Actions logs: this script prints counts and cost only,
 never question text or ids of reserved questions.
@@ -35,12 +41,13 @@ import sync  # noqa: E402
 import vault  # noqa: E402
 from common import get_bank, load_config  # noqa: E402
 
-from aibuild import build, fulltext  # noqa: E402
+from aibuild import build, clashes, fulltext  # noqa: E402
 
 TICKET_RE = re.compile(r"^[A-Za-z0-9_-]{6,64}$")
 KEEP_DAYS = 3
 KEEP_MAX = 300
 MODES = ("build", "check")
+MAX_DECISIONS = 50
 
 
 def builds_dir():
@@ -126,6 +133,21 @@ def validate(request, ab):
     return out
 
 
+def validate_decisions(request):
+    """The decisions of a "clashes" request as safe values; ValueError says what is wrong."""
+    ticket = str(request.get("ticket") or "")
+    if not TICKET_RE.match(ticket):
+        raise ValueError("the request has no valid ticket")
+    raw = request.get("decisions")
+    if not isinstance(raw, list) or not raw:
+        raise ValueError("there are no decisions")
+    if len(raw) > MAX_DECISIONS:
+        raise ValueError(f"more than {MAX_DECISIONS} decisions sent")
+    return {"ticket": ticket, "decisions": [
+        {"ids": d.get("ids"), "kind": d.get("kind"), "status": d.get("status"), "explanation": str(d.get("explanation") or "")}
+        for d in raw if isinstance(d, dict)]}
+
+
 # ---------------------------------------------------------------- the engine
 def make_engine(ab):
     from claude import Claude
@@ -142,6 +164,50 @@ def today_count(index, today=None):
     return sum(1 for b in index if str(b.get("date", ""))[:10] == day)
 
 
+def clash_settings(ab):
+    return {"confirm_after": int(ab.get("clash_confirm_after", clashes.CONFIRM_AFTER)),
+            "max_pairs": int(ab.get("clash_max_pairs", clashes.MAX_PAIRS))}
+
+
+def record_found(key, result, ab):
+    """Add the clashes a run found to the encrypted clash list (read again from disk first, so it is safe to call on top of
+    a freshly fetched repository). Returns how many pairs are new."""
+    found = result.get("clashes_found") or []
+    if not found:
+        return 0
+    book = clashes.load(key)
+    new = clashes.record(book, found, **clash_settings(ab))
+    clashes.save(key, book)
+    return new
+
+
+def hashes_finder(cfg, key, reserved=True):
+    """hashes_for(ids) -> {canonical id: fingerprint} read from the questions' current text, for a clash a teacher adds."""
+    pools = {}
+
+    def find(ids):
+        out = {}
+        for cid in ids:
+            bank, plain = fulltext.split_qualified(cid)
+            try:
+                if bank not in pools:
+                    pools[bank] = fulltext.load_pool(cfg, bank, key, include_reserved=reserved)
+                out[cid] = clashes.fingerprint(pools[bank][plain])
+            except (Exception, SystemExit):      # an unreadable question (or unknown bank) just has no fingerprint
+                continue
+        return out
+    return find
+
+
+def apply_decisions(key, request, ab, cfg=None):
+    """Apply a validated "clashes" request to the clash list on disk. Returns {"applied", "skipped"}."""
+    book = clashes.load(key)
+    out = clashes.decide(book, request["decisions"], hashes_finder(cfg or load_config(), key, bool(ab.get("allow_reserved", True))),
+                         max_pairs=clash_settings(ab)["max_pairs"])
+    clashes.save(key, book)
+    return out
+
+
 def save_result(key, result, now=None):
     """Write the encrypted result and update the index (rebuilt from the files on disk each call, as sync.publish needs)."""
     folder = builds_dir()
@@ -155,12 +221,12 @@ def save_result(key, result, now=None):
         path = folder / f"{old}.enc"
         if path.exists():
             path.unlink()
-    store.write_sealed(key, folder / f"{result['ticket']}.enc", result)
+    store.write_sealed(key, folder / f"{result['ticket']}.enc", {k: v for k, v in result.items() if k != "clashes_found"})
     store.write_sealed(key, folder / "index.enc", kept)
 
 
 # ---------------------------------------------------------------- the run
-def run(request, ab, key, engine_factory=None):
+def run(request, ab, key, engine_factory=None):   # noqa: C901
     """The result dict for a validated request (never raises for an AI or data problem: it is returned as an error)."""
     stamp = store.now()
     result = {"ticket": request["ticket"], "bank": request["bank"], "mode": request["mode"], "finished": stamp, "order": [],
@@ -185,10 +251,14 @@ def run(request, ab, key, engine_factory=None):
     try:
         engine, prices = (engine_factory or make_engine)(ab)
         from generate import usage
+        book = clashes.load(key)
         out = build.build(engine, pool, request["shortlist"], request["target"], request["quotas"], request["note"],
                           max_rounds=int(ab.get("max_rounds", 2)), mode=request["mode"], order=request["order"],
-                          usage_fn=lambda: usage([engine], prices), parts=parts)
+                          usage_fn=lambda: usage([engine], prices), parts=parts, clash_book=book)
+        found = out.pop("found_concerns", [])
         result.update(out)
+        result["concerns"] = clashes.annotate(result["concerns"], pool, book)
+        result["clashes_found"] = clashes.found_records(found, pool)
     except Exception as e:      # noqa: BLE001 - a quota or network problem must reach the teacher as a message
         from gemini import QuotaError
         kind = "The AI is out of quota or credit" if isinstance(e, QuotaError) else "The AI could not be reached"
@@ -199,7 +269,7 @@ def run(request, ab, key, engine_factory=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--request", help="encrypted request from the website")
+    ap.add_argument("--request", help="encrypted request from the website (an AI build or check, or clash decisions)")
     ap.add_argument("--bank")
     ap.add_argument("--mode", choices=MODES)
     ap.add_argument("--ids", help="check: comma-separated ids in order; build: the shortlist")
@@ -215,7 +285,9 @@ def main(argv=None):
     key = vault.key_from_lock(store.load_lock())
     try:
         if args.request:
-            raw = vault.open_request(key, args.request, "aibuild")
+            raw = vault.open_request(key, args.request, ("aibuild", "clashes"))
+            if raw.get("kind") == "clashes":
+                return decide_clashes(key, ab, validate_decisions(raw), args.push)
         else:
             if not (args.bank and args.mode and args.ids):
                 sys.exit("Give --request, or --bank, --mode and --ids")
@@ -237,11 +309,23 @@ def main(argv=None):
         f"({u.get('cached', 0):,} cached), {u.get('output', 0):,} output tokens, about ${u.get('usd', 0):.3f}.")
     if args.show:
         print(json.dumps(result, ensure_ascii=False, indent=1))
+    saved = lambda: (save_result(key, result), record_found(key, result, ab))[1]       # noqa: E731
     if args.push:
-        sync.publish(lambda: save_result(key, result), ["site/data/staff/builds"], f"AI paper {request['mode']} {request['ticket']}")
+        new = sync.publish(saved, ["site/data/staff"], f"AI paper {request['mode']} {request['ticket']}")
     else:
-        save_result(key, result)
+        new = saved()
+    if result.get("clashes_found"):
+        log(f"Clash list: {len(result['clashes_found'])} pair(s) reported, {new or 0} new.")
     set_output("ok", "false" if result.get("error") else "true")
+    return 0
+
+
+def decide_clashes(key, ab, request, push):
+    """The "clashes" request: save a teacher's decisions. Counts only in the log (the repository is public)."""
+    mine = lambda: apply_decisions(key, request, ab)       # noqa: E731
+    out = sync.publish(mine, ["site/data/staff"], f"Clash decisions {request['ticket']}") if push else mine()
+    log(f"Clash list: {out['applied']} decision(s) saved, {len(out['skipped'])} skipped.")
+    set_output("ok", "true")
     return 0
 
 

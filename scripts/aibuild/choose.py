@@ -88,9 +88,14 @@ def render_target(target, quotas):
     return "\n".join(lines)
 
 
-def select_prompt(items, target, quotas, note="", part=None, earlier=()):
+def clash_lines(pairs):
+    return "\n".join(f"- [{a}] and [{b}]" + (f": {why}" if why else "") for a, b, why in pairs)
+
+
+def select_prompt(items, target, quotas, note="", part=None, earlier=(), avoid=()):
     """part: (number, of, name) when this is one paper of a mixed paper; earlier: the items already chosen for the papers
-    before it, which nothing chosen now may give away or repeat."""
+    before it, which nothing chosen now may give away or repeat. avoid: [(id, id, why)] pairs a teacher has confirmed
+    clash (see clashes.py): never both in the paper."""
     task = ("TASK: choose questions from the list below and put them in paper order.\nRules the choice MUST meet:\n"
             + render_target(target, quotas) + "\n- Use each id at most once and only ids from the list.\n"
             "Within those rules choose the paper with the fewest give-aways and overlaps, in the best order. "
@@ -104,6 +109,9 @@ def select_prompt(items, target, quotas, note="", part=None, earlier=()):
                 "choose only for this part.\n") + task
     questions = "\n\n".join(render_item(i) for i in items)
     out = [Fixed(RULES), task]
+    if avoid:
+        out.append("KNOWN CLASHES. Teachers have confirmed that each of these pairs clashes, so NEVER choose both questions "
+                   "of a pair (choose at most one of them; a question may also be in none):\n" + clash_lines(avoid))
     if earlier:
         out.append("ALREADY CHOSEN for the earlier part(s), printed before this one, in order. Nothing you choose may "
                    "give away the answer to any of these or repeat what they test; and note which of them a student has "
@@ -111,7 +119,7 @@ def select_prompt(items, target, quotas, note="", part=None, earlier=()):
     return out + [f"QUESTIONS ({len(items)}):\n\n{questions}"]
 
 
-def review_prompt(items, leaks, overlaps):
+def review_prompt(items, leaks, overlaps, dismissed=()):
     task = ("TASK: review this finished paper, in the order shown. List every real give-away, overlap and flow problem "
             "(see the definitions). For each, say which ONE question should be replaced to fix it ('replace'), or '' if "
             "no single replacement would. If the paper is fine, return no concerns.")
@@ -124,5 +132,8 @@ def review_prompt(items, leaks, overlaps):
     if overlaps:
         hints.append("A program found these pairs sharing a syllabus point, a type and a difficulty (they may well be "
                      "fine):\n" + "\n".join(f"- [{a}] and [{b}] (syllabus point {s})" for a, b, s in overlaps))
+    if dismissed:
+        hints.append("Teachers have already judged these pairs to be FINE in a paper. Do not report them again, "
+                     "whatever their wording suggests:\n" + clash_lines(dismissed))
     paper = "\n\n".join(f"Q{n}. {render_item(i)}" for n, i in enumerate(items, 1))
     return [Fixed(RULES), task] + hints + [f"PAPER ({len(items)} questions, in order):\n\n{paper}"]

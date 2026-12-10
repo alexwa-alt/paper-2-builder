@@ -194,6 +194,12 @@ window.Vault = (() => {
       return fetchJSON(`data/staff/builds/${ticket}.enc`);
     },
 
+    // The clash list (scripts/aibuild/clashes.py): {version, pairs: {key: record}}, or null when nothing is saved yet.
+    async clashes() {
+      if (!key) return null;
+      return fetchJSON("data/staff/clashes.enc");
+    },
+
     // An encrypted image as a blob: URL that <img> and the PDF builder can use (kept until logout).
     imageURL(path) {
       if (!key) return Promise.reject(new Error("Locked"));
