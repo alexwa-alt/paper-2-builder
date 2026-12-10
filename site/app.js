@@ -2240,8 +2240,9 @@
     if (aiBusy) { setAutoMsg("An AI job is already running: wait for it, or stop waiting first.", "bad"); return; }
     const full = aiScope() === "full";
     if (full && kindValue() === "mix") { setAutoMsg("The AI builds one paper at a time: choose Paper 2, Paper 4 or Paper 6.", "bad"); return; }
-    if (!full && PAPER_KINDS.filter((k) => unitSizes()[k] > 0 && bankForKind(k)).length > 1) {
-      setAutoMsg("The AI builds one paper at a time: set marks for only one paper.", "bad"); return;
+    const set = PAPER_KINDS.filter((k) => unitSizes()[k] > 0 && bankForKind(k));
+    if (!full && set.length > 1) {
+      setAutoMsg(`Marks are set for ${set.map((k) => KIND_LABEL[k]).join(" and ")}. The AI builds one paper at a time: set the others to 0.`, "bad"); return;
     }
     await buildPaper(full, false);
   }

@@ -630,3 +630,4 @@ kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4p
 #p-mode-bar.four label:nth-child(n+3) span { border-bottom: 0; }
 .ai-box .mode { margin-top: .5rem; }
 #unit-box.ai-scope #u-build, #unit-box.ai-scope #u-again { display: none; }
+#unit-box.ai-scope .u-quick { display: none; }   /* Quick fill spreads marks over three papers; the AI builds one */
