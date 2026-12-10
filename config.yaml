@@ -65,7 +65,7 @@ ai_build:
   model: claude-sonnet-5-5
   effort: medium             # choosing the paper
   review_effort: low         # reviewing it, and the one repair attempt
-  max_calls: 6               # per run: a hard cap on spending (a build is normally 2 or 3 calls)
+  max_calls: 12              # per run: a hard cap on spending (a build is 2 or 3 calls; a mixed paper 1 per paper, plus reviews)
   max_rounds: 2              # review rounds (a swap is made between them)
   max_per_day: 30            # builds and checks a day, across all banks
   max_shortlist: 300         # most questions one request may carry

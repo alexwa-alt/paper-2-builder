@@ -54,6 +54,28 @@ def check_paper(order, pool, shortlist, target, quotas=None):
     return problems
 
 
+def check_parts(order, pool, parts):
+    """Problems with a proposed MIXED paper: parts is [{"bank", "shortlist", "target", "quotas"}] in paper order (ids and
+    sections qualified by bank, as fulltext.load_mixed_pool makes them). Each part is checked like a paper of its own, and
+    the parts must stay together in order (all of the first paper's questions, then the second's, ...)."""
+    problems = []
+    rank = {p["bank"]: n for n, p in enumerate(parts)}
+    last = -1
+    for qid in order:
+        bank = pool[qid]["bank"] if qid in pool else None
+        if bank not in rank:
+            problems.append(f"{qid} is not a question of this paper's parts")
+            continue
+        if rank[bank] < last:
+            problems.append(f"{qid} is out of place: each paper's questions must stay together, in the order given")
+            break
+        last = rank[bank]
+    for part in parts:
+        mine = [q for q in order if q in pool and pool[q]["bank"] == part["bank"]]
+        problems += [f"{part['bank']}: {x}" for x in check_paper(mine, pool, part["shortlist"], part["target"], part.get("quotas"))]
+    return problems
+
+
 # ---------------------------------------------------------------- give-away scan
 def tokens(text):
     """Distinctive things in some text: decimal or 3-digit-plus numbers, and long words, lower-cased."""
