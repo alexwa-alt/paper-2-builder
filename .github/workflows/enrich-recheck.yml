@@ -1,0 +1,45 @@
+name: 2d. Recheck the saved text versions (free)
+
+# Runs the current checks again over what workflow 2c saved, with no AI calls and no cost: an answer kept as "unusable" is
+# read again from its stored raw reply and saved if it now passes, and the old "N marks but only N mark points" warnings
+# become notes. Safe to run again (it does nothing when there is nothing left to do).
+on:
+  workflow_dispatch:
+    inputs:
+      bank:
+        description: "Only this bank, e.g. biology-p4 (blank = all six Paper 4 and Paper 6 banks)"
+        required: false
+      variant:
+        description: "Leave blank for the full run; pilot-low or pilot-medium for a pilot's file"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: data-writes   # waits its turn with the other workflows that change site/data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Recheck
+        env:
+          BANK: ${{ inputs.bank }}
+          VARIANT: ${{ inputs.variant }}
+        run: python scripts/enrich_claude.py recheck ${BANK:+--bank "$BANK"} ${VARIANT:+--variant "$VARIANT"}
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data
+          if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Recheck the saved text versions of Paper 4 and 6 questions"
+          bash scripts/push_retry.sh
