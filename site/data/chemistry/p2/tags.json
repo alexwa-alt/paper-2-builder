@@ -132,21 +132,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q532": {
-  "status": "done",
-  "subpoints": [
-   "5.1.8",
-   "5.1.7"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Chlorine reacts with ethane to produce chloroethane and hydrogen chloride. [Displayed structural formulae: CH3CH3 + Cl-Cl -> CH3CH2Cl + H-Cl]. The reaction is exothermic. Bond energies (kJ/mol): C-Cl +340, C-C +350, C-H +410, Cl-Cl +240, H-Cl +430. What is the energy change for the reaction? A -1420 kJ/mol B -120 kJ/mol C +120 kJ/mol D +1420 kJ/mol",
-  "type": "calculation",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q451"
- },
  "q561": {
   "status": "done",
   "subpoints": [
@@ -1204,21 +1189,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1085": {
-  "status": "done",
-  "subpoints": [
-   "2.3.1",
-   "2.3.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Which statements about isotopes of the same element are correct? 1 They are atoms which have the same chemical properties because they have the same number of electrons in their outer shell. 2 They are atoms which have the same number of electrons and neutrons but different numbers of protons. 3 They are atoms which have the same number of electrons and protons but different numbers of neutrons. A 1 and 2 B 1 and 3 C 2 only D 3 only",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1004"
  },
  "q1086": {
   "status": "done",
@@ -5948,20 +5918,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1648": {
-  "status": "done",
-  "subpoints": [
-   "2.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which substance is a mixture? A air B graphite C oxygen D water",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1522"
- },
  "q1682": {
   "status": "done",
   "subpoints": [
@@ -6755,19 +6711,6 @@
   "difficulty": 1,
   "text": "Calcium nitrate has the formula Ca(NO3)2. What is the relative formula mass, Mr, of calcium nitrate? A 102 B 150 C 164 D 204",
   "type": "calculation",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1566": {
-  "status": "done",
-  "subpoints": [
-   "3.1.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Which equations are balanced? 1 Fe2O3 + 3CO → 2Fe + 3CO2; 2 ZnCO3 + 2HCl → ZnCl2 + CO2 + 2H2O; 3 Mg(NO3)2 + NaOH → Mg(OH)2 + 2NaNO3; 4 CaCO3 + H2SO4 → CaSO4 + H2O + CO2. A 1 and 2 B 1 and 4 C 2 and 3 D 3 and 4",
-  "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
@@ -8058,21 +8001,6 @@
   "updated": "2026-12-09T08:19:52+00:00",
   "repeat_of": "q201"
  },
- "q282": {
-  "status": "done",
-  "subpoints": [
-   "1.1.2",
-   "1.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "A 1 cm^3 sample of substance X is taken. This is sample 1. X is then converted to a different physical state and a 1 cm^3 sample is taken. This is sample 2. Sample 2 contains more particles in the 1 cm^3 than sample 1. Which process caused this increase in the number of particles in 1 cm^3? A boiling of liquid X B condensation of gaseous X C evaporation of liquid X D sublimation of solid X",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q161"
- },
  "q321": {
   "status": "done",
   "subpoints": [
@@ -8545,21 +8473,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1164": {
-  "status": "done",
-  "subpoints": [
-   "2.4.1",
-   "2.4.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Which statement about ions and ionic bonds is correct? A Bromine atoms form negatively charged bromide ions. B Ionic bonds form between elements in Group VII of the Periodic Table. C Positive ions are formed when atoms lose protons. D Potassium iodide contains negatively charged potassium ions.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1125"
  },
  "q1165": {
   "status": "done",
@@ -9454,21 +9367,6 @@
   "type": "calculation",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1409": {
-  "status": "done",
-  "subpoints": [
-   "3.1.6",
-   "3.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is the formula of potassium oxide? A P2O B PO2 C KO D K2O",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1287"
  },
  "q1447": {
   "status": "done",
@@ -11600,22 +11498,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1659": {
-  "status": "done",
-  "subpoints": [
-   "6.4.5",
-   "6.4.3",
-   "6.4.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "When heated strongly, silicon(IV) oxide reacts with carbon. SiO2 + 2C → Si + 2CO. Which term describes what happens to silicon(IV) oxide? A thermal decomposition B neutralisation C oxidation D reduction",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1537"
- },
  "q1690": {
   "status": "done",
   "subpoints": [
@@ -12218,49 +12100,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1185": {
-  "status": "done",
-  "subpoints": [
-   "9.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which description of brass is correct? A a compound of copper and zinc B a compound of copper and tin C a mixture of copper and zinc D a mixture of copper and tin",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1142"
- },
- "q1186": {
-  "status": "done",
-  "subpoints": [
-   "9.2.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is the symbol of the metal used in the manufacture of aircraft because of its low density? A Al B Cu C Fe D Zn",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1143"
- },
- "q1187": {
-  "status": "done",
-  "subpoints": [
-   "9.4.2",
-   "9.1.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Which substances react to form hydrogen gas? 1 calcium and water 2 silver and dilute hydrochloric acid 3 magnesium and steam 4 zinc and dilute hydrochloric acid A 1, 3 and 4 B 1 and 3 only C 2 and 4 D 4 only",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1145"
- },
  "q1224": {
   "status": "done",
   "subpoints": [
@@ -12301,20 +12140,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q1627": {
-  "status": "done",
-  "subpoints": [
-   "9.5.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which gas in the air is needed for iron to rust? A argon B carbon dioxide C nitrogen D oxygen",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1508"
  },
  "q1628": {
   "status": "done",
@@ -12823,34 +12648,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1342": {
-  "status": "done",
-  "subpoints": [
-   "8.4.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which statement describes transition elements? A They have high densities and high melting points. B They have high densities and low melting points. C They have low densities and high melting points. D They have low densities and low melting points.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1221"
- },
- "q1381": {
-  "status": "done",
-  "subpoints": [
-   "8.2.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which statement about alkali metals is correct? A Lithium is more dense than sodium. B Sodium is more reactive than potassium. C Sodium has a higher melting point than potassium. D They are in Group II of the Periodic Table.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1259"
- },
  "q1382": {
   "status": "done",
   "subpoints": [
@@ -12864,34 +12661,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00",
   "repeat_of": "q1261"
- },
- "q1421": {
-  "status": "done",
-  "subpoints": [
-   "8.1.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which set of elements shows the change from metallic to non-metallic character across a period of the Periodic Table? A beryllium → magnesium → calcium B fluorine → bromine → iodine C oxygen → boron → lithium D sodium → silicon → chlorine",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1298"
- },
- "q1423": {
-  "status": "done",
-  "subpoints": [
-   "8.4.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "What is a typical property of transition elements? A can act as catalysts B poor electrical conductivity C low melting point D low density",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1301"
  },
  "q1460": {
   "status": "done",
@@ -13046,20 +12815,6 @@
   "updated": "2026-12-09T08:19:52+00:00"
  },
  "q1028": {
-  "status": "done",
-  "subpoints": [
-   "10.1.7"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows a stage in the purification of dirty water. [Diagram: pot with holes in bottom containing layers of dirty water, sand, fine gravel and coarse gravel] Which process does this apparatus show? A chlorination B condensation C distillation D filtration",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q908"
- },
- "q1068": {
   "status": "done",
   "subpoints": [
    "10.1.7"
@@ -13745,21 +13500,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q2225": {
-  "status": "done",
-  "subpoints": [
-   "8.1.1",
-   "8.1.5"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which statements describe the Periodic Table? 1 The elements are arranged in order of their nucleon number. 2 The elements are arranged in order of their proton number. 3 It is used to predict the properties of elements. A 1 and 3 B 1 only C 2 and 3 D 2 only",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q21"
  },
  "q2243": {
   "status": "done",
@@ -15350,22 +15090,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1096": {
-  "status": "done",
-  "subpoints": [
-   "6.4.5",
-   "6.4.3",
-   "6.4.13"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "When magnesium is heated with zinc oxide a reaction occurs. Mg + ZnO -> MgO + Zn. Which substance is oxidised? A magnesium B magnesium oxide C zinc D zinc oxide",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1057"
- },
  "q1100": {
   "status": "done",
   "subpoints": [
@@ -15490,21 +15214,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
  },
- "q1374": {
-  "status": "done",
-  "subpoints": [
-   "6.3.2",
-   "6.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which reaction is reversible? A an iron nail rusting when left in moist air B limestone reacting with an acid to form carbon dioxide gas C magnesium burning in air to produce a white ash D white anhydrous copper(II) sulfate turning blue when water is added",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q1253"
- },
  "q1375": {
   "status": "done",
   "subpoints": [
@@ -15613,21 +15322,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:52+00:00"
- },
- "q307": {
-  "status": "done",
-  "subpoints": [
-   "10.3.3",
-   "10.3.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which gas is an air pollutant that causes acid rain? A argon B carbon monoxide C methane D nitrogen dioxide",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:52+00:00",
-  "repeat_of": "q188"
  },
  "q348": {
   "status": "done",
@@ -16562,20 +16256,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
  },
- "q1665": {
-  "status": "done",
-  "subpoints": [
-   "8.4.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Cobalt is a transition element. What is a property of cobalt? A It can form coloured compounds. B It is a poor electrical conductor. C It has a low density. D It has a low melting point.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1544"
- },
  "q1666": {
   "status": "done",
   "subpoints": [
@@ -16773,21 +16453,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00",
   "repeat_of": "q1233"
- },
- "q1355": {
-  "status": "done",
-  "subpoints": [
-   "11.5.2",
-   "11.4.1"
-  ],
-  "section_ok": false,
-  "suggested_section": "11.5",
-  "difficulty": 2,
-  "text": "Which equation represents the cracking of an alkane? A 3C2H4 → C6H12 B C6H12 + H2 → C6H14 C C6H14 → 6C + 7H2 D C6H14 → C2H4 + C4H10",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1234"
  },
  "q2516": {
   "status": "done",
@@ -17973,20 +17638,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
  },
- "q1671": {
-  "status": "done",
-  "subpoints": [
-   "10.1.7"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Some uses of water are listed. 1 for drinking 2 in chemical reactions 3 in swimming pools 4 in washing. For which uses is it necessary to chlorinate the water? A 1 and 2 B 1 and 3 C 2 and 4 D 3 and 4",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1550"
- },
  "q1672": {
   "status": "done",
   "subpoints": [
@@ -18484,20 +18135,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
  },
- "q1620": {
-  "status": "done",
-  "subpoints": [
-   "7.2.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which element forms an oxide that reacts with an aqueous solution of a base? A argon B sulfur C magnesium D copper",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1499"
- },
  "q1621": {
   "status": "done",
   "subpoints": [
@@ -18539,20 +18176,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
- },
- "q1661": {
-  "status": "done",
-  "subpoints": [
-   "7.2.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which oxides are basic? 1 calcium oxide 2 sodium oxide 3 iron(II) oxide A 1, 2 and 3 B 1 and 2 only C 2 and 3 only D 3 only",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1539"
  },
  "q1662": {
   "status": "done",
@@ -18788,21 +18411,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
- },
- "q428": {
-  "status": "done",
-  "subpoints": [
-   "10.1.7",
-   "10.1.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The diagrams show some uses of water in the home. [1: cooking potatoes in a pan; 2: washing a car; 3: watering plants with a watering can] For which uses is it important for the water to have been treated? A 1 only B 2 only C 3 only D 1, 2 and 3",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q348"
  },
  "q2430": {
   "status": "done",
@@ -20086,21 +19694,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
- },
- "q309": {
-  "status": "done",
-  "subpoints": [
-   "9.6.4",
-   "9.6.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Which reaction does not occur during the extraction of iron from hematite in a blast furnace? A C + O2 → CO2 B CaO + SiO2 → CaSiO3 C CO2 + C → 2CO D 4Fe + 3O2 → 2Fe2O3",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q190"
  },
  "q311": {
   "status": "done",
@@ -22598,20 +22191,6 @@
   "suggested_section": "7.3",
   "difficulty": 2,
   "text": "Ammonium sulfate is used as a fertiliser. It is made from ammonia and sulfuric acid. The ......1...... is made by the ......2...... process in which ......3...... is used as a catalyst. Which words complete gaps 1, 2 and 3? A 1 ammonia, 2 Contact, 3 iron B 1 ammonia, 2 Haber, 3 vanadium(V) oxide C 1 sulfuric acid, 2 Contact, 3 vanadium(V) oxide D 1 sulfuric acid, 2 Haber, 3 iron",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00"
- },
- "q1189": {
-  "status": "done",
-  "subpoints": [
-   "10.3.2",
-   "10.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Some combustion reactions produce pollutant gases. Which reactions produce a pollutant gas that is not present in clean air? 1 2CH4 + 3O2 → 2CO + 4H2O 2 2H2 + O2 → 2H2O 3 C + O2 → CO2 4 N2 + O2 → 2NO A 1 and 3 B 1 and 4 C 2 and 3 D 3 and 4",
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
@@ -26366,20 +25945,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
  },
- "q988": {
-  "status": "done",
-  "subpoints": [
-   "10.1.7"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The diagram shows a stage in the purification of dirty water. [Diagram: pot with holes in bottom containing, from top to bottom, dirty water, sand, fine gravel, coarse gravel] Which process does this apparatus show? A chlorination B condensation C distillation D filtration",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q908"
- },
  "q990": {
   "status": "done",
   "subpoints": [
@@ -27054,20 +26619,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00",
   "repeat_of": "q1031"
- },
- "q1093": {
-  "status": "done",
-  "subpoints": [
-   "6.3.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Dinitrogen tetroxide, N2O4, is converted into nitrogen dioxide, NO2, in a reversible reaction. N2O4(g) ⇌ 2NO2(g). The forward reaction is endothermic. Which conditions give the highest equilibrium yield of nitrogen dioxide? A 2 atmospheres, high temperature B 2 atmospheres, low temperature C 50 atmospheres, high temperature D 50 atmospheres, low temperature",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1056"
  },
  "q1094": {
   "status": "done",
@@ -28337,22 +27888,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
  },
- "q1664": {
-  "status": "done",
-  "subpoints": [
-   "8.3.1",
-   "8.3.3",
-   "8.3.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "The elements in Group VII include chlorine, bromine and iodine. Which statements are correct? 1 Iodine is more dense than chlorine. 2 Iodine displaces chlorine from a solution containing chloride ions. 3 Bromine is a diatomic non-metal. 4 Chlorine gas is darker in colour than bromine vapour. A 1 and 2 B 1 and 3 C 2 and 4 D 3 and 4",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1543"
- },
  "q1436": {
   "status": "done",
   "subpoints": [
@@ -28645,20 +28180,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
- },
- "q1416": {
-  "status": "done",
-  "subpoints": [
-   "6.3.2"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "A student heats hydrated copper(II) sulfate. The blue crystals change to a white powder. How can the student reverse this reaction? A Add anhydrous copper(II) sulfate to the white powder. B Add water to the white powder. C Cool the white powder. D Reheat the white powder.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1293"
  },
  "q1417": {
   "status": "done",
@@ -29384,20 +28905,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
- },
- "q1181": {
-  "status": "done",
-  "subpoints": [
-   "7.3.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "Copper(II) sulfate is prepared by adding excess copper(II) carbonate to sulfuric acid. Why is an excess of copper(II) carbonate added? A to ensure all the copper(II) carbonate has reacted B to ensure all the sulfuric acid has reacted C to increase the rate of reaction D to increase the amount of copper(II) sulfate produced",
-  "type": "practical",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1138"
  },
  "q1207": {
   "status": "done",
@@ -32174,21 +31681,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
  },
- "q1359": {
-  "status": "done",
-  "subpoints": [
-   "12.2.1",
-   "12.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 1,
-  "text": "The concentration of acids and alkalis can be determined by titration. Which pieces of equipment are needed to perform a titration? [Diagrams: 1 thermometer, 2 volumetric pipette, 3 gas syringe, 4 burette] A 1 and 2 B 1 and 3 C 2 and 3 D 2 and 4",
-  "type": "graph_or_diagram",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1238"
- },
  "q1360": {
   "status": "done",
   "subpoints": [
@@ -32201,22 +31693,6 @@
   "type": "graph_or_diagram",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
- },
- "q1058": {
-  "status": "done",
-  "subpoints": [
-   "7.2.1",
-   "7.1.5",
-   "7.1.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "X and Y are oxides of two different elements. X reacts with water to produce aqueous solution Z. Z turns universal indicator paper blue. An aqueous solution of Y reacts with sodium carbonate to produce carbon dioxide gas. Which statement is correct? A X and Y are both the oxides of metals. B X and Y are both the oxides of non-metals. C X is the oxide of a metal and Y is the oxide of a non-metal. D X is the oxide of a non-metal and Y is the oxide of a metal.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q937"
  },
  "q1059": {
   "status": "done",
@@ -32834,21 +32310,6 @@
   "updated": "2026-12-09T08:19:53+00:00",
   "repeat_of": "q1269"
  },
- "q1398": {
-  "status": "done",
-  "subpoints": [
-   "12.4.1",
-   "12.1.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Rock salt is a mixture of salt and sand. The method used to separate the sand from the salt: step 1 Crush the rock salt, add to warm water and stir. step 2 Pour the mixture through a filter paper held in a funnel. step 3 Evaporate the water to crystallise the salt. Which statement about the method is correct? A The filtrate in step 2 is pure water. B The residue in step 2 is pure crystals of salt. C The solute is salt. D The solvent is a mixture of salt and water.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1277"
- },
  "q1399": {
   "status": "done",
   "subpoints": [
@@ -32888,21 +32349,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
- },
- "q1173": {
-  "status": "done",
-  "subpoints": [
-   "6.2.1",
-   "6.2.4"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Magnesium powder reacts with an excess of dilute hydrochloric acid to produce hydrogen gas. Which statements about this reaction are correct? 1 The smaller the particles of magnesium powder, the more slowly the hydrogen is produced. 2 The higher the temperature, the faster the magnesium powder disappears. 3 The lower the concentration of dilute hydrochloric acid, the faster the rate of reaction. 4 The faster the magnesium powder disappears, the faster the rate of reaction. A 1 and 2 B 2 and 3 C 2 and 4 D 3 and 4",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1134"
  },
  "q1174": {
   "status": "done",
@@ -33268,21 +32714,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
- },
- "q1062": {
-  "status": "done",
-  "subpoints": [
-   "8.1.2",
-   "8.1.5"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Elements J and K are in the same period in the Periodic Table. J reacts with acids to produce a salt and hydrogen. K reacts with sodium to form an ionic compound. Which statement about J and K is correct? A An atom of J has more electrons than an atom of K. B J and K are both metals. C J and K are both non-metals. D J is to the left of K in the Periodic Table.",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q941"
  },
  "q1063": {
   "status": "done",
@@ -33897,21 +33328,6 @@
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
  },
- "q1597": {
-  "status": "done",
-  "subpoints": [
-   "11.4.2",
-   "11.3.3"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Ethane is used as a fuel. Which equation shows the complete combustion of ethane? A 2C2H6 + 7O2 -> 4CO2 + 6H2O B 2C2H6 + 5O2 -> 4CO + 6H2O C C2H4 + 3O2 -> 2CO2 + 2H2O D C2H4 + 2O2 -> 2CO + 2H2O",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1478"
- },
  "q1633": {
   "status": "done",
   "subpoints": [
@@ -34355,20 +33771,6 @@
   "type": "conceptual",
   "model": "claude-sonnet-5-5",
   "updated": "2026-12-09T08:19:53+00:00"
- },
- "q1584": {
-  "status": "done",
-  "subpoints": [
-   "9.6.1"
-  ],
-  "section_ok": true,
-  "suggested_section": null,
-  "difficulty": 2,
-  "text": "Zinc oxide reacts with carbon to produce zinc. Which equation represents this reaction? A 2ZnO + C → 2Zn + CO B 2ZnO + 2C → 2Zn + 2CO2 C ZnO + C → Zn + CO D ZnO + 2C → Zn + 2CO2",
-  "type": "conceptual",
-  "model": "claude-sonnet-5-5",
-  "updated": "2026-12-09T08:19:53+00:00",
-  "repeat_of": "q1465"
  },
  "q1585": {
   "status": "done",
