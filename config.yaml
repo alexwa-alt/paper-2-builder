@@ -47,6 +47,17 @@ claude_tagging:
   max_image_edge: {mcq: 0, structured: 1200}   # shrink page images to this many pixels first (0 = as scanned).
                             # Claude charges by image area: Paper 4/6 pages at 1200 px cost about 40% less and stay readable.
 
+# Reading every Paper 4 / Paper 6 question (and its mark scheme) into full text, so an AI paper builder can spot one
+# question giving away another's answer or two testing the same idea (workflow "2c. Read structured questions into text
+# with Claude", scripts/enrich_claude.py). Message Batches API, half price. One request per question.
+claude_enrich:
+  model: claude-sonnet-5-5
+  effort: medium            # low, medium or high
+  max_usd: 40               # the workflow stops before sending if the estimate is higher
+  prices: {input: 1.0, output: 5.0}   # US$ per million tokens at batch (half) price, for the estimate and log
+  output_tokens_per_question: 1500    # for the estimate only (thinking included); the log after a run shows the real figure
+  max_image_edge: 1200      # shrink page images to this many pixels first (0 = as scanned)
+
 # Writing new Paper 2 questions with AI (website: Generate questions; README "Generating questions").
 # Drafts wait in the encrypted draft bank until a teacher approves them.
 generator:
