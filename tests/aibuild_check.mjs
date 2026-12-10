@@ -40,6 +40,14 @@ const ids = pool.filter((q, i) => i < 12).map((q) => q.id);
   assert.equal(p.shortlist.length, 12);
 }
 
+// Structured: extras worth the same marks as the paper's questions come first, so exact-marks targets stay possible.
+{
+  const sec = Array.from({ length: 30 }, (_, i) => ({ id: `s${i}`, effSection: "2.1", tag: { marks: [7, 20, 21].includes(i) ? 6 : 1 + (i % 4) } }));
+  const p = AIBuild.plan({ pool: sec, ids: ["s7"], mcq: false, requested: 6, rand });
+  assert.equal(p.shortlist.length, 3);                       // the question plus ceil(1 * 2.5) - 1 = 2 extras
+  assert.deepEqual(p.shortlist.slice(1).sort(), ["s20", "s21"], "the extras are the other 6-mark questions");
+}
+
 // The shortlist never passes the limit.
 {
   const p = AIBuild.plan({ pool, ids, mcq: true, requested: 12, rand, limit: 20 });
@@ -67,5 +75,13 @@ const ids = pool.filter((q, i) => i < 12).map((q) => q.id);
   for (const s of [5, 30, 90, 180, 400, 3600]) { const f = AIBuild.progress(s * 1000); assert.ok(f > last && f <= 0.95 || f === 0.95); last = f; }
   assert.equal(AIBuild.progress(3600 * 1000), 0.95);
   assert.ok(AIBuild.progress(180 * 1000) > 0.7 && AIBuild.progress(180 * 1000) < 0.9);
+}
+// Mixed papers: qualified ids and splitting them back into one part per paper, in order of first appearance.
+{
+  assert.equal(AIBuild.qualify("physics-p4", "p4-12"), "physics-p4/p4-12");
+  assert.deepEqual(AIBuild.splitOrder(["a/q1", "a/q2", "b/x-1", "b/x-2", "c/y"]),
+    [{ bank: "a", ids: ["q1", "q2"] }, { bank: "b", ids: ["x-1", "x-2"] }, { bank: "c", ids: ["y"] }]);
+  assert.deepEqual(AIBuild.splitOrder(["q1", "q2"]), [{ bank: "", ids: ["q1", "q2"] }]);
+  assert.deepEqual(AIBuild.splitOrder(null), []);
 }
 console.log("ok");

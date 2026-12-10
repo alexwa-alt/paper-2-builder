@@ -117,3 +117,54 @@ def test_main_refuses_a_request_of_the_wrong_kind(staff, monkeypatch):
     sealed = vault.seal_request(KEY, dict(request(), kind="generate", sent=datetime.datetime.now().timestamp() * 1000))
     with pytest.raises(SystemExit, match="not a aibuild request"):
         run.main(["--request", sealed])
+
+
+# ---------------------------------------------------------------- mixed papers
+def mixed_request(**changes):
+    base = {"ticket": "abc123", "mode": "build", "parts": [
+        {"bank": "physics-p2", "shortlist": ["q1", "q2", "q3"], "target": {"count": 2}},
+        {"bank": "physics-p4", "shortlist": ["q1", "q2"], "target": {"marks": 4}, "quotas": {"2.1": {"min": 1}}}]}
+    base.update(changes)
+    return base
+
+
+def test_validate_a_mixed_build_and_a_mixed_check():
+    out = run.validate(mixed_request(), AB)
+    assert out["banks"] == ["physics-p2", "physics-p4"] and out["bank"] == "mixed:physics-p2+physics-p4"
+    assert out["parts"][1]["quotas"] == {"2.1": {"min": 1, "max": None}}
+    chk = run.validate({"ticket": "abc123", "mode": "check", "order": ["physics-p2/q1", "physics-p4/q1"]}, AB)
+    assert chk["banks"] == ["physics-p2", "physics-p4"]
+
+
+@pytest.mark.parametrize("changes, message", [
+    ({"parts": [{"bank": "physics-p2", "shortlist": ["q1"], "target": {"count": 1}}]}, "2 to 4"),
+    ({"mode": "check"}, "2 to 4"),
+    ({"parts": [{"bank": "physics-p2", "shortlist": ["q1"], "target": {"count": 1}}] * 2}, "only one part"),
+    ({"parts": [{"bank": "physics-p2", "shortlist": [], "target": {"count": 1}},
+                {"bank": "physics-p4", "shortlist": ["q1"], "target": {"marks": 1}}]}, "shortlist and a target"),
+    ({"parts": [{"bank": "physics-p2", "shortlist": list("abcd"), "target": {"count": 1}},
+                {"bank": "physics-p4", "shortlist": list("abcd"), "target": {"marks": 1}}]}, "more than 5")])
+def test_validate_refuses_a_bad_mixed_request(changes, message):
+    with pytest.raises(ValueError, match=message):
+        run.validate(mixed_request(**changes), AB)
+
+
+def test_run_builds_a_mixed_paper_from_a_combined_pool(staff, monkeypatch):
+    def pool_for(cfg, banks, key, include_reserved):
+        out = {}
+        for b in banks:
+            for q in ("q1", "q2", "q3"):
+                it = dict(item(q), id=f"{b}/{q}", bank=b, section=f"{b}:1.1")
+                if b == "physics-p4":
+                    it.update(kind="structured", marks=2, scheme="(a): ok")
+                out[it["id"]] = it
+        return out
+    monkeypatch.setattr(fulltext, "load_mixed_pool", pool_for)
+    sel = lambda ids: {"order": ids, "reasons": [{"id": i, "reason": "r"} for i in ids], "concerns": [], "unfixed": []}   # noqa: E731
+    engine = FakeEngine([sel(["physics-p2/q1", "physics-p2/q2"]), sel(["physics-p4/q2", "physics-p4/q1"]), {"concerns": []}])
+    req = mixed_request(parts=[
+        {"bank": "physics-p2", "shortlist": ["q1", "q2", "q3"], "target": {"count": 2}, "quotas": {"1.1": {"min": 1, "max": 3}}},
+        {"bank": "physics-p4", "shortlist": ["q1", "q2"], "target": {"marks": 4}}])
+    result = run.run(run.validate(req, AB), AB, KEY, engine_factory=lambda ab: (engine, AB["prices"]))
+    assert result["order"] == ["physics-p2/q1", "physics-p2/q2", "physics-p4/q2", "physics-p4/q1"]
+    assert not result["fallback"] and result["banks"] == ["physics-p2", "physics-p4"] and result["bank"] == "mixed:physics-p2+physics-p4"

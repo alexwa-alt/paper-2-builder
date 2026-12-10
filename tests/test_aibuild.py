@@ -232,3 +232,85 @@ def test_prompts_show_the_answer_and_flag_summary_only_questions():
     scheme = item("c", kind="structured", scheme="(a): 4 N | newton")
     assert "MARK SCHEME (not printed): (a): 4 N | newton" in choose.render_item(scheme)
     assert "ANSWER" not in choose.render_item(mcq, with_answer=False)
+
+
+# ---------------------------------------------------------------- mixed papers (several banks)
+def mixed_pool():
+    """Paper 2 questions a1..a4 (section A:1.1) and Paper 4 questions b1..b4 (B:2.1, 2 marks each); ids and sections are
+    qualified by bank, as fulltext.load_mixed_pool makes them."""
+    items = []
+    for i in range(1, 5):
+        it = item(f"A/a{i}", section="A:1.1", text=mcq_text(f"Paper two question {i}?", ["w", "x", "y", "z"]), answer="B")
+        it["bank"] = "A"
+        items.append(it)
+    for i in range(1, 5):
+        it = item(f"B/b{i}", section="B:2.1", marks=2, kind="structured", text=f"Paper four question {i} about waves.",
+                  scheme="(a): ok", typ="graphs")
+        it["bank"] = "B"
+        items.append(it)
+    return pool_of(*items)
+
+
+def mixed_parts():
+    return [{"bank": "A", "shortlist": [f"A/a{i}" for i in range(1, 5)], "target": {"count": 2}, "quotas": {}},
+            {"bank": "B", "shortlist": [f"B/b{i}" for i in range(1, 5)], "target": {"marks": 4}, "quotas": {}}]
+
+
+def test_load_mixed_pool_qualifies_ids_and_sections(monkeypatch):
+    monkeypatch.setattr(fulltext, "load_pool", lambda cfg, b, key=None, include_reserved=True: {"q1": item("q1", section="1.1")})
+    pool = fulltext.load_mixed_pool({}, ["b1", "b2"])
+    assert sorted(pool) == ["b1/q1", "b2/q1"] and pool["b2/q1"]["section"] == "b2:1.1" and pool["b2/q1"]["id"] == "b2/q1"
+    assert fulltext.split_qualified("physics-p4/p4-12") == ("physics-p4", "p4-12") and fulltext.split_qualified("q5") == ("", "q5")
+
+
+def test_check_parts_checks_each_part_and_keeps_the_papers_together():
+    pool, parts = mixed_pool(), mixed_parts()
+    assert check.check_parts(["A/a1", "A/a2", "B/b1", "B/b2"], pool, parts) == []
+    assert any("fewer than the 2" in p for p in check.check_parts(["A/a1", "B/b1", "B/b2"], pool, parts))
+    assert any("out of place" in p for p in check.check_parts(["B/b1", "B/b2", "A/a1", "A/a2"], pool, parts))
+    assert any("is not a question" in p for p in check.check_parts(["A/a1", "A/a9", "B/b1", "B/b2"], pool, parts))
+    parts[0]["shortlist"] = ["A/a1", "A/a2"]                            # a3 is known but was not shortlisted
+    assert any("not in the shortlist" in p for p in check.check_parts(["A/a1", "A/a3", "B/b1", "B/b2"], pool, parts))
+
+
+def test_mixed_build_chooses_part_by_part_and_tells_later_parts_what_came_before():
+    pool, parts = mixed_pool(), mixed_parts()
+    engine = FakeEngine([selection(["A/a2", "A/a1"]), selection(["B/b3", "B/b1"]), {"concerns": []}])
+    result = build.build(engine, pool, [], {}, parts=parts, usage_fn=lambda: {"calls": engine.calls})
+    assert result["order"] == ["A/a2", "A/a1", "B/b3", "B/b1"] and not result["fallback"] and engine.calls == 3
+    first, second = engine.sent[0]["contents"], engine.sent[1]["contents"]
+    assert "part 1 of 2" in first[1] and not any("ALREADY CHOSEN" in str(c) for c in first)
+    assert "part 2 of 2" in second[1]
+    earlier = next(c for c in second if "ALREADY CHOSEN" in str(c))
+    assert "A/a2" in earlier and "A/a1" in earlier and "B/b1" not in earlier.split("QUESTIONS")[0]
+    review = engine.sent[2]["contents"][-1]
+    assert "[A/a2]" in review and "[B/b3]" in review                    # one review over the whole paper
+
+
+def test_mixed_build_repairs_one_part_then_falls_back_if_it_still_fails():
+    pool, parts = mixed_pool(), mixed_parts()
+    engine = FakeEngine([selection(["A/a1", "A/a2"]), selection(["B/b1"]), selection(["B/b1", "B/b2"]), {"concerns": []}])
+    result = build.build(engine, pool, [], {}, parts=parts)
+    assert result["order"] == ["A/a1", "A/a2", "B/b1", "B/b2"] and "fewer than the 4" in engine.sent[2]["contents"][-1]
+    engine = FakeEngine([selection(["A/a1", "A/a2"]), selection(["B/b1"]), selection(["B/b1"])])
+    failed = build.build(engine, pool, [], {}, parts=parts)
+    assert failed["fallback"] and failed["order"] == [] and all(w.startswith("B: ") for w in failed["why"])
+
+
+def test_mixed_swap_stays_inside_its_own_paper():
+    pool, parts = mixed_pool(), mixed_parts()
+    flagged = concern(["A/a1", "B/b1"], replace="B/b1")
+    engine = FakeEngine([selection(["A/a1", "A/a2"]), selection(["B/b1", "B/b2"]), {"concerns": [flagged]}, {"concerns": []}])
+    result = build.build(engine, pool, [], {}, parts=parts)
+    assert result["swaps"][0]["out"] == "B/b1" and result["swaps"][0]["in"] in ("B/b3", "B/b4")
+    assert result["order"][:2] == ["A/a1", "A/a2"]
+    assert check.check_parts(result["order"], pool, parts) == []
+
+
+def test_mixed_leak_scan_sees_answers_across_papers():
+    pool = mixed_pool()
+    pool["A/a1"]["text"] = mcq_text("Which is a vector?", ["mass", "velocity", "time", "energy"])
+    pool["A/a1"]["answer"] = "B"
+    pool["B/b1"]["text"] = "A car moves with a constant velocity of 12 m/s. Describe its motion."
+    hits = check.leak_candidates(["A/a1", "B/b1"], pool, common=set())
+    assert hits and hits[0]["from"] == "A/a1" and hits[0]["to"] == "B/b1" and hits[0]["token"] == "velocity"

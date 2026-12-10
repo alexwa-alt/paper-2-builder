@@ -108,6 +108,29 @@ def load_pool(cfg, bank_id, key=None, include_reserved=True):
     return pool
 
 
+def qualified(bank_id, qid):
+    """The id a question has in a mixed (several-bank) pool: ids repeat between banks, so the bank goes in front."""
+    return f"{bank_id}/{qid}"
+
+
+def split_qualified(qid):
+    """(bank id, plain id) of a qualified id; ('', qid) if it has no bank in front."""
+    bank, sep, plain = str(qid).partition("/")
+    return (bank, plain) if sep else ("", str(qid))
+
+
+def load_mixed_pool(cfg, bank_ids, key=None, include_reserved=True):
+    """{qualified id: Item} for several banks at once, for a paper that mixes papers. Each Item's id is qualified
+    ("physics-p4/p4-12") and its section is too ("physics-p4:2.1"), so ids and sections of different banks never clash
+    and the code checks (counts, section limits, swaps) keep working part by part."""
+    pool = {}
+    for bank_id in bank_ids:
+        for item in load_pool(cfg, bank_id, key, include_reserved).values():
+            q = dict(item, id=qualified(bank_id, item["id"]), section=f"{bank_id}:{item['section']}")
+            pool[q["id"]] = q
+    return pool
+
+
 # ---------------------------------------------------------------- multiple-choice helpers
 OPTION_RE = re.compile(r"^\s*([ABCD])[\s.)]+(.+)$")
 

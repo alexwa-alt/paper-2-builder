@@ -1944,9 +1944,8 @@
     $("#p-kinds-wrap").hidden = buildKind() !== "full";
     document.querySelectorAll("input[name=p-kind]").forEach((r) => {
       const k = r.value, ok = k === "mix" ? canMix() : !!bankForKind(k);
-      const shown = ok && !(inAI() && k === "mix");       // the AI builds one paper at a time
-      r.closest("label").hidden = !shown;
-      r.disabled = !shown;
+      r.closest("label").hidden = !ok;
+      r.disabled = !ok;
       if (!ok) return;   // this subject has no such paper yet (e.g. Chemistry has only Paper 2): nothing to describe
       r.closest("label").querySelector("small").textContent = k === "mix"
         ? `(about ${MIX_TOTAL} marks: ${MIX_MCQ} multiple choice, Paper 4, one long Paper 6 question)` : `(${officialText(k)})`;
@@ -2149,6 +2148,19 @@
   const aiLoad = () => { try { return JSON.parse(localStorage.getItem(AI_PENDING)); } catch { return null; } };
   const aiSave = (p) => { try { p ? localStorage.setItem(AI_PENDING, JSON.stringify(p)) : localStorage.removeItem(AI_PENDING); } catch { /* ignore */ } };
 
+  // The paper on screen as parts: one per section of an open mixed test, or the one paper being browsed.
+  const aiParts = () => (inMixed() ? mixedSections().map((s) => ({ bank: s.bank, ids: s.ids.slice() }))
+    : [{ bank: state.bank, ids: state.paper.slice() }]);
+  const aiKey = (parts = aiParts()) => parts.map((p) => `${p.bank.key}:${p.ids.join(",")}`).join("|");   // to tell whether the paper changed
+  // "12 questions, 30 marks" for a list of parts (marks counted the way the printed paper counts them).
+  function aiSize(parts) {
+    const n = parts.reduce((a, p) => a + p.ids.length, 0);
+    const marks = parts.reduce((a, p) => a + PaperPDF.totalMarks(p.ids.map((id) => bankQuestion(p.bank.key, id)).filter(Boolean), bankKind(p.bank)), 0);
+    return parts.length === 1 && parts[0].bank.kind === "mcq" ? plural(n, "question") : `${plural(n, "question")}, ${marks} marks`;
+  }
+  const aiPoolFor = (bank) => (buildKind() === "unit" && unitTicked().length ? unitPoolFor(bank)
+    : fullPool(bank, inMixed() || bank.key !== state.bank.key));
+
   function refreshAI() {
     if (!$("#ai-bottom")) return;
     const staff = state.staff && !state.review;
@@ -2158,7 +2170,7 @@
       document.querySelector("input[name=p-mode][value=full]").checked = true;
       setMode();
     }
-    const some = staff && !inMixed() && state.paper.length >= 2;
+    const some = staff && aiParts().reduce((a, p) => a + p.ids.length, 0) >= 2;
     $("#ai-check").hidden = !some;
     $("#ai-check").disabled = aiBusy;
     $("#ai-run").hidden = !some;
@@ -2225,8 +2237,31 @@
     aiSubmit("build", plan, builtText);
   }
 
-  // The "Run AI on this paper" button: the AI improves the paper on screen (built by the usual builder or by hand).
+  // A mixed test: one part per paper, each with its own shortlist, target and quotas (AIBuild.plan), so the AI chooses
+  // every paper's questions and checks the whole test for give-aways and overlap across papers.
+  function aiBuildMixed(builtText, fresh) {
+    const parts = aiParts();
+    if (parts.length < 2) {
+      setAutoMsg(`${builtText ? builtText + " " : ""}Only one paper has questions here, so there is nothing mixed for the AI to do.`, "", true);
+      return;
+    }
+    let sent;
+    try {
+      sent = parts.map(({ bank, ids }) => {
+        const base = aiPoolFor(bank), have = new Set(base.map((q) => q.id));
+        const qs = ids.map((id) => bankQuestion(bank.key, id)).filter(Boolean);
+        const pool = base.concat(qs.filter((q) => !have.has(q.id)));       // questions added by hand count too
+        const mcq = bank.kind === "mcq", marks = qs.reduce((a, q) => a + (q.tag?.marks || 0), 0);
+        return { bank: bank.key, ...AIBuild.plan({ pool, ids, mcq, requested: mcq ? ids.length : marks }) };
+      });
+    } catch (err) { setAutoMsg(`${builtText} The AI could not be asked: ${err.message}`, "bad", true); return; }
+    aiUndo = fresh ? snapshot() : undoPaper;
+    aiSubmit("build", { parts: sent }, builtText, true);
+  }
+
+  // The "Improve my current paper with AI" button: the AI improves the paper on screen (built by the usual builder or by hand).
   function aiRun() {
+    if (inMixed()) { aiBuildMixed("", true); return; }
     if (state.paper.length < 2) { setAutoMsg("Build a paper or add at least two questions first.", "bad"); return; }
     const base = buildKind() === "unit" && unitTicked().length ? unitPoolFor(state.bank) : fullPool(state.bank);
     const have = new Set(base.map((q) => q.id));
@@ -2235,32 +2270,33 @@
     aiBuild(pool, { ids: state.paper.slice() }, isMCQ() ? state.paper.length : marks, "", true);
   }
 
-  // The "Build with AI" button: the usual builder first (full paper or the chosen topics), then the AI (buildSingle).
+  // The "Build with AI" button: the usual builder first (full paper, chosen topics or a mix of papers), then the AI
+  // (buildSingle for one paper, buildMix / buildCustomMixed for several).
   async function aiBuildClick() {
     if (aiBusy) { setAutoMsg("An AI job is already running: wait for it, or stop waiting first.", "bad"); return; }
-    const full = aiScope() === "full";
-    if (full && kindValue() === "mix") { setAutoMsg("The AI builds one paper at a time: choose Paper 2, Paper 4 or Paper 6.", "bad"); return; }
-    if (!full && PAPER_KINDS.filter((k) => unitSizes()[k] > 0 && bankForKind(k)).length > 1) {
-      setAutoMsg("The AI builds one paper at a time: set marks for only one paper.", "bad"); return;
-    }
-    await buildPaper(full, false);
+    await buildPaper(aiScope() === "full", false);
   }
 
   async function aiCheck() {
-    if (state.paper.length < 2) { setAutoMsg("Add at least two questions first.", "bad"); return; }
+    const parts = aiParts(), total = parts.reduce((a, p) => a + p.ids.length, 0);
+    if (total < 2) { setAutoMsg("Add at least two questions first.", "bad"); return; }
     aiUndo = null;
-    await aiSubmit("check", { shortlist: state.paper.slice(), order: state.paper.slice() }, "");
+    if (inMixed()) {
+      const order = parts.flatMap((p) => p.ids.map((id) => AIBuild.qualify(p.bank.key, id)));
+      await aiSubmit("check", { order, shortlist: [] }, "", true);
+    } else await aiSubmit("check", { shortlist: state.paper.slice(), order: state.paper.slice() }, "");
   }
 
-  async function aiSubmit(mode, payload, builtText) {
+  async function aiSubmit(mode, payload, builtText, isMixed = false) {
     if (aiBusy) { setAutoMsg("An AI job is already running: wait for it, or stop waiting first.", "bad"); return; }
     aiBusy = true; refreshAI();
     const undoable = () => !!aiUndo && (aiUndo.ids.length > 0 || aiUndo.mixedOn);
     try {
       setAutoMsg(`${builtText ? builtText + " " : ""}Sending ${mode === "check" ? "your paper" : "it"} to the AI…`, "", undoable());
       const note = ($("#ai-note").value || "").trim().slice(0, 400);
-      const ticket = await Staff.sendJob("build-paper.yml", { kind: "aibuild", bank: state.bank.key, mode, note, ...payload });
-      const p = { ticket, bank: state.bank.key, mode, since: Date.now(), base: state.paper.join(","), built: builtText };
+      const bank = isMixed ? `mixed:${state.subject.key}` : state.bank.key;
+      const ticket = await Staff.sendJob("build-paper.yml", { kind: "aibuild", bank, mode, note, ...payload });
+      const p = { ticket, bank, mixed: isMixed, mode, since: Date.now(), base: aiKey(), built: builtText };
       aiSave(p);
       aiWait(p);
     } catch (err) {
@@ -2307,27 +2343,43 @@
         "bad", !!aiUndo && (aiUndo.ids.length > 0 || aiUndo.mixedOn));
       return;
     }
-    if (state.bank.key !== p.bank) {
+    if ((p.mixed ? `mixed:${state.subject.key}` : state.bank.key) !== p.bank) {
       refreshAI();
       setAutoMsg("The AI has finished a paper for another paper type than the one you are on now. Go back to it and run the AI again.", "bad");
       return;
     }
-    const order = s.order.filter((id) => state.byId.has(id));
-    if (order.length !== s.order.length) {
+    // The AI's paper as parts [{bank, ids}]: a mixed result has qualified ids ("<bank>/<id>"), in paper order.
+    const parts = [];
+    if (p.mixed) {
+      for (const sp of AIBuild.splitOrder(s.order)) {
+        const bank = state.subject.banks.find((b) => b.key === sp.bank);
+        if (bank) parts.push({ bank, ids: sp.ids.filter((id) => bankQuestion(bank.key, id)) });
+        if (!bank || parts[parts.length - 1].ids.length !== sp.ids.length) parts.length = 0;
+        if (!parts.length) break;
+      }
+    } else {
+      const ids = s.order.filter((id) => state.byId.has(id));
+      if (ids.length === s.order.length) parts.push({ bank: state.bank, ids });
+    }
+    if (!parts.length || (p.mixed && !mixed)) {
       refreshAI(); aiNotes(s);
       setAutoMsg("The AI's paper includes questions this page can't show (the list may have changed). Try again.", "bad");
       return;
     }
-    const sameAsNow = order.join(",") === state.paper.join(",");
+    const sameAsNow = aiKey(parts) === aiKey();
     const apply = () => {
+      if (inMixed()) syncMixed();
       const before = aiUndo || snapshot();
       aiUndo = null;
-      state.paper = order;
+      if (p.mixed) {
+        parts.forEach((x) => { mixed.sections[x.bank.key] = x.ids; });
+        saveMixed();
+        showMixed(true);                                      // opens (or refreshes) the mixed test with the AI's sections
+      } else state.paper = parts[0].ids;
       paperChanged();
       undoPaper = before;
       refreshAI(); aiNotes(s);
-      const qs = paperQuestions(), marks = qs.reduce((a, q) => a + (q.tag?.marks || 0), 0);
-      const size = isMCQ() ? plural(qs.length, "question") : `${plural(qs.length, "question")}, ${marks} marks`;
+      const size = aiSize(parts);
       const n = s.concerns.length;
       setAutoMsg(p.mode === "check"
         ? `The AI checked your paper (${size}): ${n ? `${plural(n, "concern")} found${s.swaps.length ? `, ${plural(s.swaps.length, "question")} swapped` : ""}` : "no problems found"}. See the notes below.`
@@ -2335,7 +2387,7 @@
         "good", before.ids.length > 0 || before.mixedOn);
     };
     if (p.mode === "check" && sameAsNow) { apply(); return; }
-    if (state.paper.join(",") !== p.base) {         // the teacher changed the paper while waiting: ask first
+    if (aiKey() !== p.base) {                        // the teacher changed the paper while waiting: ask first
       refreshAI(); aiNotes(s);
       setAutoMsg("The AI has finished, but you changed the paper meanwhile, so it was not replaced.", "", false,
         { label: "Use the AI's paper instead", run: apply });
@@ -2348,7 +2400,7 @@
     const p = aiLoad();
     if (!p || aiBusy || !state.staff) return;
     if (Date.now() - p.since > AIBuild.TICKET_WAIT_MS) { aiSave(null); return; }
-    if (state.bank?.key === p.bank) aiWait(p);
+    if ((p.mixed ? `mixed:${state.subject.key}` : state.bank?.key) === p.bank) aiWait(p);
   }
 
   function wireAI() {
@@ -2400,6 +2452,7 @@
     if (total !== target) text += ` The questions can't make exactly ${target} marks, so this is the closest.`;
     setAutoMsg(text + " Questions you add now go into the test.", "good", true);
     refreshUnitBox();
+    if (aiWanted()) aiBuildMixed(text);
   }
 
   // End-of-unit test with marks from two or three papers: one section per paper, each chosen like a single-paper
@@ -2458,6 +2511,7 @@
     if (unitRun.version > 1) msg += " Undo goes back to the previous version.";
     setAutoMsg(msg, "good", true, notes.length ? extra : null);
     refreshUnitBox();
+    if (aiWanted()) aiBuildMixed(msg);
   }
 
   // Staff: open the question writer on the thinnest ticked section of the topics.

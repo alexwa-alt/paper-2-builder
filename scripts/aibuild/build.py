@@ -8,7 +8,7 @@ The AI only ever picks ids from the shortlist, and every swap is made by code fr
 marks, count and section limits cannot be broken by the AI.
 """
 from aibuild import choose
-from aibuild.check import check_paper, common_tokens, leak_candidates, overlap_hints
+from aibuild.check import check_paper, check_parts, common_tokens, leak_candidates, overlap_hints
 
 
 def _concern_dicts(concerns, valid):
@@ -22,9 +22,11 @@ def _concern_dicts(concerns, valid):
     return out
 
 
-def find_replacement(out_id, order, pool, shortlist, target, quotas, banned, common):
+def find_replacement(out_id, order, pool, shortlist, target, quotas, banned, common, checker=None):
     """An unused shortlist question to put where out_id is: same section, the paper's rules still met, no new answer
-    reappearing in another question. Closest in difficulty and marks first. None if there is none."""
+    reappearing in another question. Closest in difficulty and marks first. None if there is none.
+    checker(trial order) -> problems; by default the single-paper rules (a mixed paper passes its own)."""
+    checker = checker or (lambda trial: check_paper(trial, pool, shortlist, target, quotas))
     spot = order.index(out_id)
     gone = pool[out_id]
     options = sorted((i for i in shortlist if i in pool and i not in order and i not in banned
@@ -34,7 +36,7 @@ def find_replacement(out_id, order, pool, shortlist, target, quotas, banned, com
     fallback = None
     for cand in options:
         trial = order[:spot] + [cand] + order[spot + 1:]
-        if check_paper(trial, pool, shortlist, target, quotas):
+        if checker(trial):
             continue
         if not any(cand in (h["from"], h["to"]) for h in leak_candidates(trial, pool, common)):
             return cand
@@ -62,8 +64,40 @@ def _data_notes(order, pool):
     return notes
 
 
-def build(engine, pool, shortlist, target, quotas=None, note="", max_rounds=2, usage_fn=None, mode="build", order=None):
-    """Returns the result dict that is saved for the website (see run.py). mode 'check' reviews `order` unchanged."""
+def choose_parts(engine, pool, parts, note):
+    """Choose a mixed paper one part (one paper) at a time, each part told what the earlier parts already contain.
+    Returns (order, reasons, unfixed, problems); problems is non-empty when a part broke its rules twice."""
+    order, reasons, unfixed = [], {}, []
+    for n, part in enumerate(parts, 1):
+        short = [i for i in part["shortlist"] if i in pool]
+        items = [pool[i] for i in short]
+        if not items:
+            return order, reasons, unfixed, [f"{part['bank']}: none of the shortlisted questions could be read"]
+        earlier = [pool[i] for i in order]
+        prompt = choose.select_prompt(items, part["target"], part.get("quotas"), note, part=(n, len(parts), part["bank"]),
+                                      earlier=earlier)
+        chosen = engine.ask(prompt, choose.Selection)
+        mine = list(chosen.order)
+        problems = check_paper(mine, pool, short, part["target"], part.get("quotas"))
+        if problems:
+            again = prompt + ["Your previous choice broke these rules, so choose again and meet every rule:\n"
+                              + "\n".join(f"- {p}" for p in problems)]
+            chosen = engine.ask(again, choose.Selection, light=True)
+            mine = list(chosen.order)
+            problems = check_paper(mine, pool, short, part["target"], part.get("quotas"))
+        if problems:
+            return order, reasons, unfixed, [f"{part['bank']}: {p}" for p in problems]
+        order += mine
+        reasons.update({r.id: r.reason for r in chosen.reasons if r.id in mine})
+        unfixed += list(chosen.unfixed)
+    return order, reasons, unfixed, []
+
+
+def build(engine, pool, shortlist, target, quotas=None, note="", max_rounds=2, usage_fn=None, mode="build", order=None,
+          parts=None):
+    """Returns the result dict that is saved for the website (see run.py). mode 'check' reviews `order` unchanged.
+    parts: for a MIXED paper, [{"bank", "shortlist", "target", "quotas"}] in paper order over a pool made by
+    fulltext.load_mixed_pool; then shortlist, target and quotas are ignored."""
     result = {"mode": mode, "fallback": False, "why": [], "order": [], "reasons": {}, "concerns": [], "unfixed": [],
               "swaps": [], "rounds": 0, "data_notes": []}
     common = common_tokens(pool)
@@ -83,28 +117,37 @@ def build(engine, pool, shortlist, target, quotas=None, note="", max_rounds=2, u
         result["usage"] = usage_fn() if usage_fn else {}
         return result
 
-    shortlist = [i for i in shortlist if i in pool]
-    items = [pool[i] for i in shortlist]
-    if not items:
-        result.update(fallback=True, why=["none of the shortlisted questions could be read"])
-        return result
+    if parts:
+        shortlist = [i for p in parts for i in p["shortlist"] if i in pool]
+        order, reasons, unfixed, problems = choose_parts(engine, pool, parts, note)
+        checker = lambda trial: check_parts(trial, pool, parts)           # noqa: E731
+        if problems:
+            result.update(fallback=True, why=problems, usage=usage_fn() if usage_fn else {})
+            return result
+    else:
+        checker = None
+        shortlist = [i for i in shortlist if i in pool]
+        items = [pool[i] for i in shortlist]
+        if not items:
+            result.update(fallback=True, why=["none of the shortlisted questions could be read"])
+            return result
 
-    prompt = choose.select_prompt(items, target, quotas, note)
-    chosen = engine.ask(prompt, choose.Selection)
-    order = list(chosen.order)
-    problems = check_paper(order, pool, shortlist, target, quotas)
-    if problems:       # one repair attempt, with the problems spelled out
-        again = prompt + ["Your previous choice broke these rules, so choose again and meet every rule:\n"
-                          + "\n".join(f"- {p}" for p in problems)]
-        chosen = engine.ask(again, choose.Selection, light=True)
+        prompt = choose.select_prompt(items, target, quotas, note)
+        chosen = engine.ask(prompt, choose.Selection)
         order = list(chosen.order)
         problems = check_paper(order, pool, shortlist, target, quotas)
-    if problems:
-        result.update(fallback=True, why=problems, usage=usage_fn() if usage_fn else {})
-        return result
+        if problems:       # one repair attempt, with the problems spelled out
+            again = prompt + ["Your previous choice broke these rules, so choose again and meet every rule:\n"
+                              + "\n".join(f"- {p}" for p in problems)]
+            chosen = engine.ask(again, choose.Selection, light=True)
+            order = list(chosen.order)
+            problems = check_paper(order, pool, shortlist, target, quotas)
+        if problems:
+            result.update(fallback=True, why=problems, usage=usage_fn() if usage_fn else {})
+            return result
 
-    reasons = {r.id: r.reason for r in chosen.reasons if r.id in order}
-    unfixed = list(chosen.unfixed)
+        reasons = {r.id: r.reason for r in chosen.reasons if r.id in order}
+        unfixed = list(chosen.unfixed)
     banned = set()
     concerns = []
     for round_no in range(1, max_rounds + 1):
@@ -119,7 +162,7 @@ def build(engine, pool, shortlist, target, quotas=None, note="", max_rounds=2, u
             if out in swapped:
                 continue
             banned.add(out)
-            new = find_replacement(out, order, pool, shortlist, target, quotas, banned, common)
+            new = find_replacement(out, order, pool, shortlist, target, quotas, banned, common, checker)
             if new is None:
                 unfixed.append(f"Could not replace {out}: no unused question in its section fits the paper's rules.")
                 continue

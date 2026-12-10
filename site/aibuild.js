@@ -52,7 +52,12 @@
     const more = [];
     perSection.forEach((n, s) => {
       const want = Math.max(0, Math.ceil(n * factor) - n);
-      more.push(...(extras.get(s) || []).slice(0, want));
+      let list = extras.get(s) || [];
+      if (!mcq) {       // marks must still add up: prefer extras worth the same as a question of the paper in this section
+        const worth = new Set(chosen.filter((q) => q.effSection === s).map(marksOf));
+        list = list.filter((q) => worth.has(marksOf(q))).concat(list.filter((q) => !worth.has(marksOf(q))));
+      }
+      more.push(...list.slice(0, want));
     });
     for (const q of shuffled(more, rand)) {
       if (shortlist.length >= limit) break;
@@ -67,6 +72,22 @@
       target = total >= requested ? { marks: total } : { min_marks: total, max_marks: requested };
     }
     return { shortlist, target, quotas };
+  }
+
+  // MIXED papers (sections from several papers): the request has one part per paper, and a mixed check or result writes
+  // each question as "<bank>/<id>" because ids repeat between banks.
+  const qualify = (bank, id) => `${bank}/${id}`;
+  // [{bank, ids}] in order of first appearance, from qualified ids ("physics-p4/p4-12"); a plain id has no bank ("").
+  function splitOrder(order) {
+    const out = [];
+    for (const q of order || []) {
+      const at = String(q).indexOf("/");
+      const bank = at < 0 ? "" : String(q).slice(0, at), id = at < 0 ? String(q) : String(q).slice(at + 1);
+      let part = out.find((p) => p.bank === bank);
+      if (!part) out.push(part = { bank, ids: [] });
+      part.ids.push(id);
+    }
+    return out;
   }
 
   // What the page should show for a finished job: {ok, order, lines (short messages), reasons [{id, text}],
@@ -102,7 +123,7 @@
     return Math.min(0.95, 1 - Math.exp(-elapsedMs / (typical * 0.6)));
   }
 
-  const api = { plan, summarize, progress, FACTOR, LIMIT, TICKET_WAIT_MS, TYPICAL_MS };
+  const api = { plan, summarize, progress, qualify, splitOrder, FACTOR, LIMIT, TICKET_WAIT_MS, TYPICAL_MS };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.AIBuild = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -4,6 +4,8 @@ Started from the website, which sends an encrypted request (the same encryption 
   {"kind": "aibuild", "sent": ms, "ticket": "abc123", "bank": "physics-p4", "mode": "build" | "check",
    "shortlist": [ids]      # build: the questions the conventional builder shortlisted
    "order": [ids]          # check: the paper to check, in order
+   "parts": [{"bank", "shortlist", "target", "quotas"}, ...]   # a MIXED build: one part per paper, in paper order
+                           # (a mixed check sends "order" as "<bank>/<id>" instead; results then use qualified ids too)
    "target": {"count": 40} or {"marks": 80, "min_marks": 78, "max_marks": 80},
    "quotas": {"1.1": {"min": 2, "max": 4}},      # optional, per syllabus section, in questions
    "note": "free text from the teacher"}          # optional
@@ -57,24 +59,64 @@ def set_output(name, value):
 
 
 # ---------------------------------------------------------------- the request
+def _ids(v):
+    return [str(i) for i in (v or []) if isinstance(i, (str, int))]
+
+
+def _target(raw):
+    return {k: int(v) for k, v in (raw or {}).items()
+            if k in ("count", "marks", "min_count", "max_count", "min_marks", "max_marks")}
+
+
+def _quotas(raw):
+    return {str(s): {"min": int(q.get("min", 0)), "max": None if q.get("max") is None else int(q["max"])}
+            for s, q in (raw or {}).items() if isinstance(q, dict)}
+
+
 def validate(request, ab):
-    """The request as safe values; ValueError says what is wrong."""
+    """The request as safe values; ValueError says what is wrong.
+    A MIXED paper (several papers' questions in sections) has "parts": [{"bank", "shortlist", "target", "quotas"}] in paper
+    order, and a mixed check has "order" ids written "<bank>/<id>"; then the result lists qualified ids the same way."""
     ticket = str(request.get("ticket") or "")
     if not TICKET_RE.match(ticket):
         raise ValueError("the request has no valid ticket")
     mode = request.get("mode", "build")
     if mode not in MODES:
         raise ValueError(f"unknown mode {mode!r}")
-    ids = lambda v: [str(i) for i in (v or []) if isinstance(i, (str, int))]       # noqa: E731
-    out = {"ticket": ticket, "mode": mode, "bank": str(request.get("bank") or ""),
-           "shortlist": ids(request.get("shortlist")), "order": ids(request.get("order")),
-           "target": {k: int(v) for k, v in (request.get("target") or {}).items()
-                      if k in ("count", "marks", "min_count", "max_count", "min_marks", "max_marks")},
-           "quotas": {str(s): {"min": int(q.get("min", 0)), "max": None if q.get("max") is None else int(q["max"])}
-                      for s, q in (request.get("quotas") or {}).items() if isinstance(q, dict)},
-           "note": str(request.get("note") or "")[:1000]}
-    get_bank(load_config(), out["bank"])                        # exits with a list of banks if unknown
+    cfg = load_config()
     limit = int(ab.get("max_shortlist", 300))
+    out = {"ticket": ticket, "mode": mode, "bank": str(request.get("bank") or ""),
+           "shortlist": _ids(request.get("shortlist")), "order": _ids(request.get("order")),
+           "target": _target(request.get("target")), "quotas": _quotas(request.get("quotas")),
+           "note": str(request.get("note") or "")[:1000]}
+    parts_in = request.get("parts")
+    if parts_in:
+        if mode != "build" or not isinstance(parts_in, list) or not 2 <= len(parts_in) <= 4:
+            raise ValueError("a mixed build needs 2 to 4 parts")
+        parts = []
+        for p in parts_in:
+            part = {"bank": str((p or {}).get("bank") or ""), "shortlist": _ids((p or {}).get("shortlist")),
+                    "target": _target((p or {}).get("target")), "quotas": _quotas((p or {}).get("quotas"))}
+            get_bank(cfg, part["bank"])
+            if not (part["shortlist"] and part["target"]):
+                raise ValueError("every part of a mixed build needs a shortlist and a target")
+            parts.append(part)
+        banks = [p["bank"] for p in parts]
+        if len(set(banks)) != len(banks):
+            raise ValueError("each paper can be only one part of a mixed build")
+        if sum(len(p["shortlist"]) for p in parts) > limit:
+            raise ValueError(f"more than {limit} questions sent")
+        out.update(parts=parts, banks=banks, bank="mixed:" + "+".join(banks))
+        return out
+    if mode == "check" and any("/" in i for i in out["order"]):
+        banks = list(dict.fromkeys(i.split("/", 1)[0] for i in out["order"] if "/" in i))
+        if any("/" not in i for i in out["order"]):
+            raise ValueError("a mixed check needs every question written <bank>/<id>")
+        for b in banks:
+            get_bank(cfg, b)
+        out.update(banks=banks, bank="mixed:" + "+".join(banks))
+    else:
+        get_bank(cfg, out["bank"])                              # exits with a list of banks if unknown
     if len(out["shortlist"]) > limit or len(out["order"]) > limit:
         raise ValueError(f"more than {limit} questions sent")
     if mode == "build" and not (out["shortlist"] and out["target"]):
@@ -129,13 +171,23 @@ def run(request, ab, key, engine_factory=None):
     if today_count(index) >= int(ab.get("max_per_day", 30)):
         result.update(error="The daily limit of AI paper builds has been reached; try again tomorrow.", fallback=True)
         return result
-    pool = fulltext.load_pool(cfg, request["bank"], key, include_reserved=bool(ab.get("allow_reserved", True)))
+    reserved = bool(ab.get("allow_reserved", True))
+    parts = None
+    if request.get("banks"):          # a mixed paper: one pool over every bank, ids and sections qualified by bank
+        pool = fulltext.load_mixed_pool(cfg, request["banks"], key, include_reserved=reserved)
+        if request.get("parts"):
+            parts = [{"bank": p["bank"], "shortlist": [fulltext.qualified(p["bank"], i) for i in p["shortlist"]],
+                      "target": p["target"],
+                      "quotas": {f"{p['bank']}:{sec}": q for sec, q in p["quotas"].items()}} for p in request["parts"]]
+        result["banks"] = request["banks"]
+    else:
+        pool = fulltext.load_pool(cfg, request["bank"], key, include_reserved=reserved)
     try:
         engine, prices = (engine_factory or make_engine)(ab)
         from generate import usage
         out = build.build(engine, pool, request["shortlist"], request["target"], request["quotas"], request["note"],
                           max_rounds=int(ab.get("max_rounds", 2)), mode=request["mode"], order=request["order"],
-                          usage_fn=lambda: usage([engine], prices))
+                          usage_fn=lambda: usage([engine], prices), parts=parts)
         result.update(out)
     except Exception as e:      # noqa: BLE001 - a quota or network problem must reach the teacher as a message
         from gemini import QuotaError
