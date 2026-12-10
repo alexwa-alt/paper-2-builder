@@ -59,4 +59,13 @@ const ids = pool.filter((q, i) => i < 12).map((q) => q.id);
   assert.equal(AIBuild.summarize({ error: "quota", order: ["a"] }).ok, false);
   assert.equal(AIBuild.summarize(null).ok, false);
 }
+// The progress estimate: starts at 0, only rises, never reaches 100%.
+{
+  assert.equal(AIBuild.progress(0), 0);
+  assert.equal(AIBuild.progress(-5), 0);
+  let last = 0;
+  for (const s of [5, 30, 90, 180, 400, 3600]) { const f = AIBuild.progress(s * 1000); assert.ok(f > last && f <= 0.95 || f === 0.95); last = f; }
+  assert.equal(AIBuild.progress(3600 * 1000), 0.95);
+  assert.ok(AIBuild.progress(180 * 1000) > 0.7 && AIBuild.progress(180 * 1000) < 0.9);
+}
 console.log("ok");

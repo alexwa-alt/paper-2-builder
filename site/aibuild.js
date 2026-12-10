@@ -93,7 +93,16 @@
     };
   }
 
-  const api = { plan, summarize, FACTOR, LIMIT, TICKET_WAIT_MS };
+  // How far along a job probably is, 0 to 0.95, from the time since it was sent. The site can't see inside the job, so
+  // this is an estimate (a real build took about two minutes, plus a minute or so for the site to republish): it rises
+  // quickly at first and slows down, and never reaches 100% until the result has really arrived.
+  const TYPICAL_MS = 3 * 60 * 1000;
+  function progress(elapsedMs, typical = TYPICAL_MS) {
+    if (!(elapsedMs > 0)) return 0;
+    return Math.min(0.95, 1 - Math.exp(-elapsedMs / (typical * 0.6)));
+  }
+
+  const api = { plan, summarize, progress, FACTOR, LIMIT, TICKET_WAIT_MS, TYPICAL_MS };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.AIBuild = api;
 })(typeof window !== "undefined" ? window : globalThis);
