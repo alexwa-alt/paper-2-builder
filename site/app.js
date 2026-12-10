@@ -300,7 +300,7 @@
   }
 
   // The first screen: Students (no password) or Staff (password). A device that chose Students, or remembered the
-  // staff password, skips it. "Home" (students) and Lock (staff) bring it back.
+  // staff password, skips it. "Home" (students) and Log out (staff) bring it back.
   function showLanding(show) {
     $("#landing").hidden = !show;
     document.body.classList.toggle("landing-open", show);
@@ -1218,7 +1218,7 @@
     return bits.join(" · ");
   }
 
-  // Staff mode switched on or off (password typed, remembered device, or Lock): reload so reserved questions
+  // Staff mode switched on or off (password typed, remembered device, or Log out): reload so reserved questions
   // appear or disappear.
   async function staffChanged() {
     const on = !!(window.Vault && Vault.unlocked);
@@ -1542,7 +1542,7 @@
     $("#review-toggle").addEventListener("click", () => (state.review ? exitReview() : enterReview()));
     $("#review-exit").addEventListener("click", () => exitReview());
     $("#staff-lock").addEventListener("click", () => {
-      if (Staff.pendingList().length && !confirm("Lock staff mode? Your decisions not yet sent stay saved in this browser for next time.")) return;
+      if (Staff.pendingList().length && !confirm("Log out of staff mode? Your decisions not yet sent stay saved in this browser for next time.")) return;
       Vault.logout();
     });
     window.addEventListener("staffchange", () => staffChanged());

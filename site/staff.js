@@ -440,7 +440,7 @@
           <button data-view="released">Approved questions</button>
         </nav>
         <div class="staff-actions">
-          <button class="ghost" id="staff-logout" hidden>Lock</button>
+          <button class="ghost" id="staff-logout" hidden>Log out</button>
           <button id="staff-close">Close</button>
         </div>
       </div>
@@ -521,7 +521,7 @@
         <input type="password" id="staff-password" autocomplete="current-password" required></label>
       <label class="check"><input type="checkbox" id="staff-remember"> Remember on this device</label>
       <p class="muted small">Only tick this on your own computer, never on a shared or student one: anyone using it
-        would see reserved questions. Use <b>Lock</b> to switch staff mode off.</p>
+        would see reserved questions. Use <b>Log out</b> to switch staff mode off.</p>
       <button class="primary" type="submit">Unlock</button>
     </form>`;
   }
@@ -672,10 +672,12 @@
     if (form.dataset.form === "login") {
       const btn = form.querySelector("button");
       btn.disabled = true;
+      const fromLanding = !document.getElementById("landing")?.hidden;   // opened from the Students / Staff screen
       try {
         const ok = await Vault.unlock($("#staff-password").value, $("#staff-remember").checked);
         if (!ok) { setStatus("That password is not right.", "bad"); btn.disabled = false; return; }
         setStatus("");
+        if (fromLanding) { close(); refresh().then(render).catch(() => {}); return; }   // straight to the question bank
         await refresh();
         render();
       } catch (err) { setStatus(err.message, "bad"); btn.disabled = false; }
