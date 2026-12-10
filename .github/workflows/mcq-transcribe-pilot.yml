@@ -1,0 +1,59 @@
+name: 2e. Paper 2 transcription pilot (paid, about $0.40)
+
+# A small, paid test. Start it by hand: Actions -> "2e. Paper 2 transcription pilot" -> Run workflow.
+#
+# Re-reads 50 Paper 2 questions (an even spread over physics, biology and chemistry) from their pictures into text:
+# the stem and the four options A to D, plus whether a picture is needed. It measures whether the options of a paper
+# could be shuffled by rebuilding each question from text, and what transcribing the whole bank (about 7,900
+# questions) would cost. Nothing on the site changes: it only saves a report, pilot-reports/mcq-transcribe-pilot.md
+# (and the full answers in mcq-transcribe-pilot.json).
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "How many questions (spread over the three subjects)"
+        default: "50"
+      effort:
+        description: "How hard Claude thinks"
+        type: choice
+        options: [low, medium, high]
+        default: low
+      max_usd:
+        description: "Spending cap in US dollars (it stops before sending if the estimate is higher)"
+        default: "2"
+
+permissions:
+  contents: write
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: claude    # where the Claude key may live (as for workflows 2b and 2c)
+    concurrency:
+      group: data-writes
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt "anthropic>=2.15,<3"
+      - name: Transcribe the sample
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          N: ${{ inputs.n }}
+          EFFORT: ${{ inputs.effort }}
+          MAX_USD: ${{ inputs.max_usd }}
+        run: python scripts/mcq_transcribe_pilot.py --n "$N" --effort "$EFFORT" --max-usd "$MAX_USD" | tee pilot.log
+      - name: Show the report
+        run: cat pilot-reports/mcq-transcribe-pilot.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pilot-reports
+          if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Paper 2 transcription pilot report"
+          bash scripts/push_retry.sh

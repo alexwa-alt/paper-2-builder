@@ -77,6 +77,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--n", type=int, default=50)
     ap.add_argument("--effort", default="low", choices=["low", "medium", "high"])
+    ap.add_argument("--max-usd", type=float, default=2.0, help="stop before sending if the estimate is higher")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     cfg = load_config()
@@ -91,6 +92,8 @@ def main():
     est = (est_in * PRICES["input"] + est_out * PRICES["output"]) / 1e6
     print(f"{len(items)} questions, model {model}, effort {args.effort}: estimated US${est:.2f} "
           f"({est_in:,} tokens in, about {est_out:,} out) at normal prices.")
+    if est > args.max_usd:
+        sys.exit(f"The estimate is above the cap of US${args.max_usd:.2f}; nothing was sent.")
     if args.dry_run:
         for it in items:
             print(f"  {it['subject']:9} {it['id']}")
