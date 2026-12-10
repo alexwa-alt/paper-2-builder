@@ -23,7 +23,8 @@
     <button id="review-toggle" aria-pressed="false" title="Show the AI-written drafts waiting for a decision instead of the question bank">Review drafts <span class="count" id="review-count">0</span><span class="unsent" id="review-unsent" hidden></span></button>
     <button class="ghost" id="staff-lock" title="Switch staff mode off on this device">Lock</button>
   </div>
-  <button class="ghost staff-open" id="open-staff" title="For teachers: AI questions, reviewing and reserved questions (password needed)">Staff</button>
+  <button class="ghost staff-open" id="open-staff" title="Open the staff tools: AI questions, reviewing and reserved questions" hidden>Staff tools</button>
+  <button class="ghost staff-open" id="switch-role" title="Go back to the Students / Staff screen">Home</button>
   <button class="paper-toggle only-narrow" id="open-paper" aria-controls="paper" aria-expanded="false">
     <span id="open-paper-label">Your paper</span> <span class="count" id="paper-count-top">0</span>
   </button>
@@ -324,6 +325,18 @@ The time on the cover follows from the marks, at the official pace.">Marks from 
     <button id="use-cancel">Cancel</button>
   </div>
 </dialog>
+
+<div class="splash landing" id="landing" role="dialog" aria-modal="true" aria-labelledby="landing-title">
+  <div class="splash-inner">
+    <p class="splash-kicker">Cambridge IGCSE past papers</p>
+    <h2 id="landing-title">Welcome. Who are you?</h2>
+    <p class="muted">Choose one to continue.</p>
+    <div class="landing-buttons">
+      <button class="landing-btn" id="land-students" type="button">Students<span>Browse questions and build practice papers</span></button>
+      <button class="landing-btn" id="land-staff" type="button">Staff<span>Teacher tools (password needed)</span></button>
+    </div>
+  </div>
+</div>
 
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" hidden>
   <div class="splash-inner">

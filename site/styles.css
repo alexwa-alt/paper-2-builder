@@ -327,7 +327,17 @@ legend { font-weight: 700; padding: 0; margin-bottom: .4rem; }
   padding: calc(env(safe-area-inset-top, 0px) + 1.5rem) 1.25rem calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
   overflow-y: auto;
 }
-body.splash-open { overflow: hidden; }
+body.splash-open, body.landing-open { overflow: hidden; }
+.landing { z-index: 42; }
+.landing[hidden] { display: none; }
+.landing-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin: 2rem 0 1rem; }
+.landing-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 11rem; padding: 1.5rem 1.25rem; font: inherit; font-size: clamp(1.6rem, 4.5vw, 2.2rem); font-weight: 700;
+  background: var(--panel); border: 1px solid var(--rule); border-top: 6px solid var(--accent); border-radius: 10px;
+}
+.landing-btn span { font-size: .95rem; font-weight: 400; color: var(--muted); }
+.landing-btn:hover, .landing-btn:focus-visible { border-color: var(--accent); }
 .splash-inner { width: min(860px, 100%); text-align: center; }
 .splash-kicker { margin: 0 0 .4rem; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
 .splash h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin-bottom: .5rem; }
