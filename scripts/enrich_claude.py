@@ -10,6 +10,7 @@ question, so its pages and mark scheme pages are read together and the real toke
   python scripts/enrich_claude.py submit  [--bank B] [--effort low|medium|high] [--limit N] [--variant V]
   python scripts/enrich_claude.py wait    --batch ID
   python scripts/enrich_claude.py apply   --batch ID [--variant V]
+  python scripts/enrich_claude.py recheck [--bank B] [--variant V]   # run the checks again over saved results (no API calls)
   python scripts/enrich_claude.py compare --a V1 --b V2         # two pilot runs side by side (no API calls)
 
 Results go in each bank's data folder:  enriched.json  (a full run)  or  enriched_<variant>.json  (a pilot).
@@ -21,6 +22,7 @@ The key is read from the environment variable CLAUDE_API_KEY (the repository sec
 import argparse
 import difflib
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -156,6 +158,7 @@ def check_entry(result, qid, tag_marks=None):
     parts, ms = result.get("parts"), result.get("mark_scheme")
     if not isinstance(parts, list) or not parts:
         return None, ["no parts"]
+    notes = []
     entry = {"context": str(result.get("context") or "").strip(),
              "tables": [], "figures": [], "parts": [], "mark_scheme": [],
              "concepts": [str(c).strip() for c in (result.get("concepts") or []) if str(c).strip()][:6]}
@@ -168,6 +171,9 @@ def check_entry(result, qid, tag_marks=None):
         if isinstance(f, dict) and str(f.get("description") or "").strip():
             entry["figures"].append({"label": str(f.get("label") or ""), "description": str(f["description"]).strip()})
     for p in parts:
+        # a bare heading label ("(d)" before "(d)(i)") has no wording and no marks: it carries nothing, so leave it out
+        if isinstance(p, dict) and not str(p.get("text") or "").strip() and not _int(p.get("marks")):
+            continue
         if not isinstance(p, dict) or not str(p.get("text") or "").strip():
             return None, ["a part has no text"]
         entry["parts"].append({"label": str(p.get("label") or ""), "marks": _int(p.get("marks")),
@@ -187,14 +193,20 @@ def check_entry(result, qid, tag_marks=None):
             warnings.append(f"the mark scheme adds up to {ms_total} marks but the parts to {total}")
         for m in entry["mark_scheme"]:
             if m["marks"] and len(m["points"]) < m["marks"]:
-                warnings.append(f"{m['label']}: {m['marks']} marks but only {len(m['points'])} mark points")
+                notes.append(f"{m['label']}: {m['marks']} marks but only {len(m['points'])} mark points")
         labels = {p["label"] for p in entry["parts"]}
         gone = [m["label"] for m in entry["mark_scheme"] if m["label"] not in labels]
         if gone:
             warnings.append("mark scheme labels with no matching part: " + ", ".join(gone))
     else:
         warnings.append("no mark scheme text")
+    entry["notes"] = notes
     return entry, warnings
+
+
+# A mark scheme line often covers several marks ("M2 and M3 all points plotted (2 marks)", or one answer line worth 2), so
+# "N marks but fewer mark points" is a note about the scheme's layout, not a sign that the copy is wrong.
+NOTE_RE = re.compile(r"^\S+: \d+ marks but only \d+ mark points$")
 
 
 def _int(v):
@@ -321,6 +333,49 @@ def apply(args):
               f"(set output_tokens_per_question in config.yaml to this for better estimates).")
 
 
+def recheck(args):
+    """No API calls. Run the current checks again over what is already saved: an answer kept as 'unusable' is read again
+    from its stored raw reply (and saved if it now passes), and the old 'N marks but only N mark points' warnings on saved
+    questions become notes."""
+    cfg = load_config()
+    rescued = migrated = still = 0
+    for b in structured_banks(cfg, args.bank):
+        path = out_path(b["paths"], args.variant)
+        saved = load_json(path, {})
+        changed = False
+        for qid, e in saved.items():
+            if e.get("status") == "unusable" and e.get("raw"):
+                try:
+                    result = parse_json_text(e["raw"])
+                except ValueError:
+                    still += 1
+                    continue
+                entry, warnings = check_entry(result, qid, (b["tags"].get(qid) or {}).get("marks"))
+                if entry is None:
+                    still += 1
+                    continue
+                entry.update({"status": "done", "warnings": warnings, "model": e.get("model", ""), "effort": args.effort,
+                              "tokens_in": e.get("tokens_in", 0), "tokens_out": e.get("tokens_out", 0),
+                              "updated": time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())})
+                saved[qid] = entry
+                rescued += 1
+                changed = True
+            elif e.get("status") == "done":
+                old = e.get("warnings") or []
+                moved = [w for w in old if NOTE_RE.match(w)]
+                if moved:
+                    e["warnings"] = [w for w in old if not NOTE_RE.match(w)]
+                    e["notes"] = sorted(set(e.get("notes") or []) | set(moved))
+                    migrated += 1
+                    changed = True
+        if changed:
+            save_json(path, saved)
+        done = sum(1 for e in saved.values() if e.get("status") == "done")
+        print(f"{b['id']}: {done} of {len(b['questions'])} questions now have a text version.")
+    print(f"\nRescued {rescued} unusable answers; {still} still unusable; moved the mark-points message to notes on "
+          f"{migrated} questions.")
+
+
 # ---------------------------------------------------------------- comparing two pilot runs
 def flat_text(e):
     parts = [e.get("context", "")] + [f"{p['label']} {p['text']}" for p in e.get("parts", [])]
@@ -406,13 +461,17 @@ def main():
     a.add_argument("--batch", required=True)
     a.add_argument("--variant", default="")
     a.add_argument("--effort", default="", help="recorded with each result")
+    r = sub.add_parser("recheck", help="re-run the checks over saved results (free: no API calls)")
+    r.add_argument("--bank")
+    r.add_argument("--variant", default="")
+    r.add_argument("--effort", default="low", help="recorded with each rescued result")
     c = sub.add_parser("compare")
     c.add_argument("--a", required=True)
     c.add_argument("--b", required=True)
     c.add_argument("--show", type=int, default=6, help="how many of the most different questions to print in full")
     c.add_argument("--out", help="write the report to this Markdown file")
     args = ap.parse_args()
-    {"submit": submit, "wait": wait, "apply": apply, "compare": compare}[args.step](args)
+    {"submit": submit, "wait": wait, "apply": apply, "recheck": recheck, "compare": compare}[args.step](args)
 
 
 if __name__ == "__main__":

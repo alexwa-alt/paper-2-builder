@@ -28,7 +28,8 @@ def test_check_entry_warns_but_keeps_inconsistent_marks():
     bad["mark_scheme"][0]["points"] = ["heat loss"]            # 2 marks, 1 point
     entry, warnings = ec.check_entry(bad, "p6-1", tag_marks=5)
     assert entry is not None
-    assert any("tagged 5" in w for w in warnings) and any("only 1 mark points" in w for w in warnings)
+    assert any("tagged 5" in w for w in warnings)
+    assert any("only 1 mark points" in n for n in entry["notes"]) and not any("mark points" in w for w in warnings)
 
 
 def test_check_entry_warns_about_a_blank_label():
@@ -114,3 +115,32 @@ def test_apply_keeps_the_raw_reply_of_an_unparseable_answer(tmp_path, monkeypatc
     # an unusable entry is not "done", so the question is sent again, and compare skips it
     monkeypatch.setattr(ec, "load_json", lambda path, default=None: {"p6-1": saved})
     assert ec.pending({"questions": [{"id": "p6-1", "pages": [1]}], "paths": {"data": tmp_path}}, "") != []
+
+
+def test_check_entry_drops_a_bare_heading_part_but_not_a_marked_empty_one():
+    heading = json.loads(json.dumps(GOOD))
+    heading["parts"].insert(1, {"label": "(a)(i)", "marks": 0, "text": ""})
+    entry, _ = ec.check_entry(heading, "p6-1")
+    assert [p["label"] for p in entry["parts"]] == ["(a)", "(b)"]
+    marked = json.loads(json.dumps(GOOD))
+    marked["parts"][0]["text"] = ""                       # 2 marks but no wording: still refused
+    assert ec.check_entry(marked, "p6-1")[0] is None
+
+
+def test_recheck_rescues_unusable_answers_and_moves_old_warnings(tmp_path, monkeypatch, capsys):
+    raw = json.loads(json.dumps(GOOD))
+    raw["parts"].insert(1, {"label": "(a)(i)", "marks": 0, "text": ""})
+    bank = {"id": "physics-p6", "paths": {"data": tmp_path}, "tags": {"p6-1": {"marks": 3}}, "questions": [{"id": "p6-1"}, {"id": "p6-2"}]}
+    old = {"p6-1": {"status": "unusable", "reason": "a part has no text", "model": "claude-test", "tokens_in": 10,
+                    "tokens_out": 20, "raw": "```json\n" + json.dumps(raw) + "\n```"},
+           "p6-2": {"status": "done", "parts": [], "warnings": ["(a): 2 marks but only 1 mark points", "no mark scheme text"]}}
+    (tmp_path / "enriched.json").write_text(json.dumps(old))
+    monkeypatch.setattr(ec, "structured_banks", lambda cfg, only=None: [bank])
+    ec.recheck(NS(bank=None, variant="", effort="low"))
+    saved = json.loads((tmp_path / "enriched.json").read_text())
+    assert saved["p6-1"]["status"] == "done" and "raw" not in saved["p6-1"] and saved["p6-1"]["effort"] == "low"
+    assert saved["p6-1"]["tokens_out"] == 20
+    assert saved["p6-2"]["warnings"] == ["no mark scheme text"] and saved["p6-2"]["notes"] == ["(a): 2 marks but only 1 mark points"]
+    assert "Rescued 1 unusable answers; 0 still unusable" in capsys.readouterr().out
+    ec.recheck(NS(bank=None, variant="", effort="low"))      # safe to run again: nothing more to do
+    assert "Rescued 0" in capsys.readouterr().out
