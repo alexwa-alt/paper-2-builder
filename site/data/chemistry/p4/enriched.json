@@ -1710,14 +1710,150 @@
   "updated": "2026-12-10T00:27:15+00:00"
  },
  "p4-18": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "The structure of malic acid is shown.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Structure of malic acid",
+    "description": "Displayed structural formula of malic acid: HO-C(=O) at top, attached to a CH carbon bearing an O-H group (H-C-O-H), then a CH2 carbon (H-C-H), then C(=O)-O-H at the bottom. All bonds shown."
+   },
+   {
+    "label": "Structure of compound F",
+    "description": "Displayed structural formula of compound F: HO-C(=O) at top bonded to a carbon with H (H-C), which is double bonded (C=C) to a second carbon with H (C-H), which is bonded to C(=O)-O-H at the bottom."
+   },
+   {
+    "label": "Graph in (e)",
+    "description": "Graph of pH (y-axis, 2 to 14) against volume of dilute ethanoic acid added / cm3 (x-axis, 0 to 40). The curve starts flat at pH 13 from 0 to about 10 cm3, then falls steeply, with an almost vertical drop at about 18 cm3 from about pH 11 to about pH 5.7. It then levels off, reaching a flat line at about pH 4.2 from about 28 cm3 to 40 cm3."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "On the structure draw a circle around the alcohol functional group."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Deduce the formula of malic acid to show the number of carbon, hydrogen and oxygen atoms."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "When malic acid is heated it forms compound F.\n\nThe structure of compound F is shown.\n\nExplain why compound F is described as unsaturated."
+   },
+   {
+    "label": "(c)",
+    "marks": 0,
+    "text": "Compound F can form polymers."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "text": "State the meaning of the term polymer."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "text": "State the name of the polymer formed when ethene is polymerised."
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "text": "Ethanoic acid is a carboxylic acid.\n\nDescribe the observations made when dilute ethanoic acid reacts with:\n\nmagnesium\nlitmus solution."
+   },
+   {
+    "label": "(e)",
+    "marks": 0,
+    "text": "The graph shows how the pH changes when dilute ethanoic acid is added slowly to aqueous sodium hydroxide."
+   },
+   {
+    "label": "(e)(i)",
+    "marks": 1,
+    "text": "Deduce the pH of the aqueous sodium hydroxide before the addition of dilute ethanoic acid."
+   },
+   {
+    "label": "(e)(ii)",
+    "marks": 1,
+    "text": "Deduce the volume of dilute ethanoic acid added when the pH is neutral."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "OH alcohol group circled"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "C4H6O5"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "it has a C=C double bond"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "points": [
+     "large molecules / long chain molecules / macromolecules (1)",
+     "built up from (many) small units / made from monomers (1)"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "points": [
+     "poly(ethene)"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "points": [
+     "with Mg: fizzes / bubbles / effervescence (1)",
+     "litmus: turns red / turns pink (1)"
+    ]
+   },
+   {
+    "label": "(e)(i)",
+    "marks": 1,
+    "points": [
+     "pH 13"
+    ]
+   },
+   {
+    "label": "(e)(ii)",
+    "marks": 1,
+    "points": [
+     "18 (cm3)"
+    ]
+   }
+  ],
+  "concepts": [
+   "alcohol functional group",
+   "molecular formula from structure",
+   "unsaturated compounds contain C=C",
+   "polymers and monomers",
+   "reactions of carboxylic acids with Mg and litmus",
+   "pH change in neutralisation graph"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4592,
   "tokens_out": 1366,
-  "raw": "{\"context\":\"The structure of malic acid is shown.\",\"tables\":[],\"figures\":[{\"description\":\"Displayed structural formula of malic acid: HO-C(=O) at top, attached to a CH carbon bearing an O-H group (H-C-O-H), then a CH2 carbon (H-C-H), then C(=O)-O-H at the bottom. All bonds shown.\",\"label\":\"Structure of malic acid\"},{\"description\":\"Displayed structural formula of compound F: HO-C(=O) at top bonded to a carbon with H (H-C), which is double bonded (C=C) to a second carbon with H (C-H), which is bonded to C(=O)-O-H at the bottom.\",\"label\":\"Structure of compound F\"},{\"description\":\"Graph of pH (y-axis, 2 to 14) against volume of dilute ethanoic acid added / cm3 (x-axis, 0 to 40). The curve starts flat at pH 13 from 0 to about 10 cm3, then falls steeply, with an almost vertical drop at about 18 cm3 from about pH 11 to about pH 5.7. It then levels off, reaching a flat line at about pH 4.2 from about 28 cm3 to 40 cm3.\",\"label\":\"Graph in (e)\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(a)(i)\",\"marks\":1,\"text\":\"On the structure draw a circle around the alcohol functional group.\"},{\"label\":\"(a)(ii)\",\"marks\":1,\"text\":\"Deduce the formula of malic acid to show the number of carbon, hydrogen and oxygen atoms.\"},{\"label\":\"(b)\",\"marks\":1,\"text\":\"When malic acid is heated it forms compound F.\\n\\nThe structure of compound F is shown.\\n\\nExplain why compound F is described as unsaturated.\"},{\"label\":\"(c)\",\"marks\":0,\"text\":\"Compound F can form polymers.\"},{\"label\":\"(c)(i)\",\"marks\":2,\"text\":\"State the meaning of the term polymer.\"},{\"label\":\"(c)(ii)\",\"marks\":1,\"text\":\"State the name of the polymer formed when ethene is polymerised.\"},{\"label\":\"(d)\",\"marks\":2,\"text\":\"Ethanoic acid is a carboxylic acid.\\n\\nDescribe the observations made when dilute ethanoic acid reacts with:\\n\\nmagnesium\\nlitmus solution.\"},{\"label\":\"(e)\",\"marks\":0,\"text\":\"The graph shows how the pH changes when dilute ethanoic acid is added slowly to aqueous sodium hydroxide.\"},{\"label\":\"(e)(i)\",\"marks\":1,\"text\":\"Deduce the pH of the aqueous sodium hydroxide before the addition of dilute ethanoic acid.\"},{\"label\":\"(e)(ii)\",\"marks\":1,\"text\":\"Deduce the volume of dilute ethanoic acid added when the pH is neutral.\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":1,\"points\":[\"OH alcohol group circled\"]},{\"label\":\"(a)(ii)\",\"marks\":1,\"points\":[\"C4H6O5\"]},{\"label\":\"(b)\",\"marks\":1,\"points\":[\"it has a C=C double bond\"]},{\"label\":\"(c)(i)\",\"marks\":2,\"points\":[\"large molecules / long chain molecules / macromolecules (1)\",\"built up from (many) small units / made from monomers (1)\"]},{\"label\":\"(c)(ii)\",\"marks\":1,\"points\":[\"poly(ethene)\"]},{\"label\":\"(d)\",\"marks\":2,\"points\":[\"with Mg: fizzes / bubbles / effervescence (1)\",\"litmus: turns red / turns pink (1)\"]},{\"label\":\"(e)(i)\",\"marks\":1,\"points\":[\"pH 13\"]},{\"label\":\"(e)(ii)\",\"marks\":1,\"points\":[\"18 (cm3)\"]}],\"concepts\":[\"alcohol functional group\",\"molecular formula from structure\",\"unsaturated compounds contain C=C\",\"polymers and monomers\",\"reactions of carboxylic acids with Mg and litmus\",\"pH change in neutralisation graph\"]}",
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-160": {
   "context": "This question is about fuels and energy production.",
@@ -2404,14 +2540,15 @@
    "petroleum fractions and uses"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4036,
   "tokens_out": 1054,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p4-2": {
   "context": "The table shows the mass of some of the ions in a 1000 cm3 sample of sea water.",
@@ -8998,14 +9135,15 @@
    "percentage composition by mass"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(iv): 4 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5627,
   "tokens_out": 1545,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(iv): 4 marks but only 1 mark points"
+  ]
  },
  "p4-197": {
   "context": "This question is about compounds of phosphorus.",
@@ -13058,16 +13196,17 @@
    "esters formed from alcohol and carboxylic acid"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points",
-   "(d)(ii): 2 marks but only 1 mark points",
-   "(g)(ii): 4 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5670,
   "tokens_out": 1690,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points",
+   "(d)(ii): 2 marks but only 1 mark points",
+   "(g)(ii): 4 marks but only 2 mark points"
+  ]
  },
  "p4-209": {
   "context": "Lithium, sodium and potassium are Group I elements.",
@@ -13266,14 +13405,161 @@
   "updated": "2026-12-10T00:27:15+00:00"
  },
  "p4-25": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "The table shows some properties of four halogens.",
+  "tables": [
+   {
+    "label": "Table",
+    "rows": [
+     [
+      "element",
+      "melting point /°C",
+      "boiling point /°C",
+      "density of liquid at boiling point in g/cm3",
+      "colour"
+     ],
+     [
+      "chlorine",
+      "–101",
+      "–35",
+      "1.56",
+      "light green"
+     ],
+     [
+      "bromine",
+      "–7",
+      "",
+      "3.12",
+      "red-brown"
+     ],
+     [
+      "iodine",
+      "114",
+      "184",
+      "",
+      "dark grey"
+     ],
+     [
+      "astatine",
+      "302",
+      "337",
+      "6.35",
+      "black"
+     ]
+    ]
+   }
+  ],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "text": "Complete the table by predicting: the boiling point of bromine; the density of liquid iodine at its boiling point."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Describe the trend in the depth of colour of the halogens down the group."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 2,
+    "text": "Deduce the state of chlorine at –50 °C. Explain your answer."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "The halogens have molecules that are diatomic.\n\nExplain the meaning of the term diatomic."
+   },
+   {
+    "label": "(c)",
+    "marks": 0,
+    "text": "Astatine is a radioactive element. One isotope of astatine has a nucleon number of 209."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "Define nucleon number."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "text": "State one medical use of radioactive isotopes."
+   },
+   {
+    "label": "(c)(iii)",
+    "marks": 1,
+    "text": "The isotope 235U is also radioactive.\n\nState the major use of this isotope of uranium."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "points": [
+     "boiling point of Br any values between –5 and 180 (°C) (inclusive of these values) (1)",
+     "density of I: any values between 3.5 and 6.0 (nm) (inclusive of these values) (1)"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "increases (1)"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 2,
+    "points": [
+     "liquid (1)",
+     "–50 (°C) is between the melting point and boiling point / the melting point is lower than –50 (°C) AND the boiling point is above –50 (°C) (1)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "(molecule) made up of two atoms"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "number of protons plus neutrons (in the nucleus of an atom)"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "points": [
+     "cancer treatment / tracer (e.g. for thyoid function)"
+    ]
+   },
+   {
+    "label": "(c)(iii)",
+    "marks": 1,
+    "points": [
+     "source of energy / energy production"
+    ]
+   }
+  ],
+  "concepts": [
+   "halogen trends in physical properties",
+   "state from melting and boiling points",
+   "diatomic molecules",
+   "nucleon number",
+   "uses of radioactive isotopes",
+   "uranium-235 as energy source"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 3173,
   "tokens_out": 1150,
-  "raw": "{\n \"context\": \"The table shows some properties of four halogens.\",\n \"tables\": [\n  {\n   \"label\": \"Table\",\n   \"rows\": [\n    [\"element\", \"melting point /°C\", \"boiling point /°C\", \"density of liquid at boiling point in g/cm3\", \"colour\"],\n    [\"chlorine\", \"–101\", \"–35\", \"1.56\", \"light green\"],\n    [\"bromine\", \"–7\", \"\", \"3.12\", \"red-brown\"],\n    [\"iodine\", \"114\", \"184\", \"\", \"dark grey\"],\n    [\"astatine\", \"302\", \"337\", \"6.35\", \"black\"]\n   ]\n  }\n ],\n \"figures\": [],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 2, \"text\": \"Complete the table by predicting: the boiling point of bromine; the density of liquid iodine at its boiling point.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"text\": \"Describe the trend in the depth of colour of the halogens down the group.\"},\n  {\"label\": \"(a)(iii)\", \"marks\": 2, \"text\": \"Deduce the state of chlorine at –50 °C. Explain your answer.\"},\n  {\"label\": \"(b)\", \"marks\": 1, \"text\": \"The halogens have molecules that are diatomic.\\n\\nExplain the meaning of the term diatomic.\"},\n  {\"label\": \"(c)\", \"marks\": 0, \"text\": \"Astatine is a radioactive element. One isotope of astatine has a nucleon number of 209.\"},\n  {\"label\": \"(c)(i)\", \"marks\": 1, \"text\": \"Define nucleon number.\"},\n  {\"label\": \"(c)(ii)\", \"marks\": 1, \"text\": \"State one medical use of radioactive isotopes.\"},\n  {\"label\": \"(c)(iii)\", \"marks\": 1, \"text\": \"The isotope 235U is also radioactive.\\n\\nState the major use of this isotope of uranium.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 2, \"points\": [\"boiling point of Br any values between –5 and 180 (°C) (inclusive of these values) (1)\", \"density of I: any values between 3.5 and 6.0 (nm) (inclusive of these values) (1)\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"points\": [\"increases (1)\"]},\n  {\"label\": \"(a)(iii)\", \"marks\": 2, \"points\": [\"liquid (1)\", \"–50 (°C) is between the melting point and boiling point / the melting point is lower than –50 (°C) AND the boiling point is above –50 (°C) (1)\"]},\n  {\"label\": \"(b)\", \"marks\": 1, \"points\": [\"(molecule) made up of two atoms\"]},\n  {\"label\": \"(c)(i)\", \"marks\": 1, \"points\": [\"number of protons plus neutrons (in the nucleus of an atom)\"]},\n  {\"label\": \"(c)(ii)\", \"marks\": 1, \"points\": [\"cancer treatment / tracer (e.g. for thyoid function)\"]},\n  {\"label\": \"(c)(iii)\", \"marks\": 1, \"points\": [\"source of energy / energy production\"]}\n ],\n \"concepts\": [\"halogen trends in physical properties\", \"state from melting and boiling points\", \"diatomic molecules\", \"nucleon number\", \"uses of radioactive isotopes\", \"uranium-235 as energy source\"]\n}",
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-190": {
   "context": "Sulfuric acid is manufactured by an industrial process. Sulfur is obtained from sulfur-containing metal ores.\nThe sulfur in the metal ore is converted to sulfur dioxide which is then oxidised to sulfur trioxide as shown.\n\n2SO2(g) + O2(g) ⇌ 2SO3(g)",
@@ -14308,14 +14594,15 @@
    "comparison with Group I metals"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(iii): 3 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3950,
   "tokens_out": 1009,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(iii): 3 marks but only 1 mark points"
+  ]
  },
  "p4-205": {
   "context": "",
@@ -16956,14 +17243,150 @@
   "updated": "2026-12-10T00:27:15+00:00"
  },
  "p4-62": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "The table shows some properties of the Group I elements.",
+  "tables": [
+   {
+    "label": "Table",
+    "rows": [
+     [
+      "element",
+      "melting point /°C",
+      "density in g/cm3",
+      "observations during reaction with water"
+     ],
+     [
+      "lithium",
+      "181",
+      "",
+      "slow bubbling, no flame"
+     ],
+     [
+      "sodium",
+      "98",
+      "",
+      "rapid bubbling, no flame"
+     ],
+     [
+      "potassium",
+      "63",
+      "0.86",
+      "rapid bubbling, lilac flame"
+     ],
+     [
+      "rubidium",
+      "",
+      "1.53",
+      ""
+     ],
+     [
+      "caesium",
+      "29",
+      "1.88",
+      "explodes"
+     ]
+    ]
+   }
+  ],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "text": "Complete the table by predicting: the melting point of rubidium; the density of lithium."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Predict the observations when rubidium reacts with water."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "Deduce the electronic structure of potassium. Use the Periodic Table to help you."
+   },
+   {
+    "label": "(c)",
+    "marks": 0,
+    "text": "Lithium reacts with water to produce aqueous lithium hydroxide and a gas which 'pops' with a lighted splint."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "Name the gas which 'pops' with a lighted splint."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "text": "Choose one pH value from the list that best describes the pH of aqueous lithium hydroxide. Draw a circle around the correct answer. pH 2   pH 5   pH 7   pH 13"
+   },
+   {
+    "label": "(c)(iii)",
+    "marks": 2,
+    "text": "Lithium reacts with nitrogen. Complete the chemical equation for this reaction. ......Li + N2 → ......Li3N"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "points": [
+     "melting point of Rb: values from 31 to 61 °C (inclusive of these values) (1)",
+     "density of Li: values from 0.2 to 0.84 (inclusive of these values) (1)"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "very rapid bubbling and flame / more rapid bubbling"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "2.8.8.1"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "hydrogen"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "points": [
+     "pH 13"
+    ]
+   },
+   {
+    "label": "(c)(iii)",
+    "marks": 2,
+    "points": [
+     "6 (Li) (1)",
+     "2 (Li3N) (1)"
+    ]
+   }
+  ],
+  "concepts": [
+   "Group I trends",
+   "melting point and density trends",
+   "electronic structure",
+   "alkali metal reaction with water",
+   "pH of alkalis",
+   "balancing equations"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 3216,
   "tokens_out": 1058,
-  "raw": "{\n \"context\": \"The table shows some properties of the Group I elements.\",\n \"tables\": [\n  {\n   \"label\": \"Table\",\n   \"rows\": [\n    [\"element\", \"melting point /°C\", \"density in g/cm3\", \"observations during reaction with water\"],\n    [\"lithium\", \"181\", \"\", \"slow bubbling, no flame\"],\n    [\"sodium\", \"98\", \"\", \"rapid bubbling, no flame\"],\n    [\"potassium\", \"63\", \"0.86\", \"rapid bubbling, lilac flame\"],\n    [\"rubidium\", \"\", \"1.53\", \"\"],\n    [\"caesium\", \"29\", \"1.88\", \"explodes\"]\n   ]\n  }\n ],\n \"figures\": [],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 2, \"text\": \"Complete the table by predicting: the melting point of rubidium; the density of lithium.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"text\": \"Predict the observations when rubidium reacts with water.\"},\n  {\"label\": \"(b)\", \"marks\": 1, \"text\": \"Deduce the electronic structure of potassium. Use the Periodic Table to help you.\"},\n  {\"label\": \"(c)\", \"marks\": 0, \"text\": \"Lithium reacts with water to produce aqueous lithium hydroxide and a gas which 'pops' with a lighted splint.\"},\n  {\"label\": \"(c)(i)\", \"marks\": 1, \"text\": \"Name the gas which 'pops' with a lighted splint.\"},\n  {\"label\": \"(c)(ii)\", \"marks\": 1, \"text\": \"Choose one pH value from the list that best describes the pH of aqueous lithium hydroxide. Draw a circle around the correct answer. pH 2   pH 5   pH 7   pH 13\"},\n  {\"label\": \"(c)(iii)\", \"marks\": 2, \"text\": \"Lithium reacts with nitrogen. Complete the chemical equation for this reaction. ......Li + N2 → ......Li3N\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 2, \"points\": [\"melting point of Rb: values from 31 to 61 °C (inclusive of these values) (1)\", \"density of Li: values from 0.2 to 0.84 (inclusive of these values) (1)\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"points\": [\"very rapid bubbling and flame / more rapid bubbling\"]},\n  {\"label\": \"(b)\", \"marks\": 1, \"points\": [\"2.8.8.1\"]},\n  {\"label\": \"(c)(i)\", \"marks\": 1, \"points\": [\"hydrogen\"]},\n  {\"label\": \"(c)(ii)\", \"marks\": 1, \"points\": [\"pH 13\"]},\n  {\"label\": \"(c)(iii)\", \"marks\": 2, \"points\": [\"6 (Li) (1)\", \"2 (Li3N) (1)\"]}\n ],\n \"concepts\": [\"Group I trends\", \"melting point and density trends\", \"electronic structure\", \"alkali metal reaction with water\", \"pH of alkalis\", \"balancing equations\"]\n}",
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-96": {
   "context": "Lead is a metallic element in Group IV. One of the ores of lead is galena, which is an impure form of lead(II) sulfide, PbS.\n\nLead also occurs in the ore cerussite, which contains lead(II) carbonate, PbCO3.",
@@ -17144,14 +17567,15 @@
    "balanced equations for carbonate with acid"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7178,
   "tokens_out": 1961,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p4-28": {
   "context": "This question is about air and gases.",
@@ -18840,15 +19264,16 @@
    "transition metals vs Group I properties"
   ],
   "status": "done",
-  "warnings": [
-   "(d)(i): 2 marks but only 1 mark points",
-   "(d)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5111,
   "tokens_out": 1358,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(d)(i): 2 marks but only 1 mark points",
+   "(d)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p4-105": {
   "context": "This question is about air.",
@@ -19391,14 +19816,15 @@
    "molecular formula from empirical formula and Mr"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 4 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6450,
   "tokens_out": 1710,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b): 4 marks but only 2 mark points"
+  ]
  },
  "p4-41": {
   "context": "Potassium reacts with chlorine to form potassium chloride, KCl.",
@@ -21238,14 +21664,15 @@
    "relative molecular mass"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4337,
   "tokens_out": 1094,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p4-223": {
   "context": "",
@@ -21442,14 +21869,15 @@
    "calcium reacting with water"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4420,
   "tokens_out": 1225,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p4-195": {
   "context": "The table shows the melting points, boiling points and electrical conductivities of six substances, D, E, F, G, H and I.",
@@ -24022,14 +24450,15 @@
    "metallic conduction by electrons"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3560,
   "tokens_out": 837,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p4-156": {
   "context": "This question is about copper and its compounds.",
@@ -24504,14 +24933,15 @@
    "iron with steam equation"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4377,
   "tokens_out": 1249,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p4-40": {
   "context": "Complete the table to:\n• deduce the number of protons, electrons and neutrons in the magnesium atom and copper ion shown\n• identify the atom or ion represented by the final row.",
@@ -26771,14 +27201,15 @@
    "atomic structure of isotopes"
   ],
   "status": "done",
-  "warnings": [
-   "(d)(i): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5280,
   "tokens_out": 1484,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(d)(i): 3 marks but only 2 mark points"
+  ]
  },
  "p4-30": {
   "context": "This question is about elements in the Periodic Table.",
@@ -26963,14 +27394,150 @@
   "updated": "2026-12-10T00:27:15+00:00"
  },
  "p4-69": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Iron is extracted from iron ore in a blast furnace.",
+  "tables": [],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "Name an ore of iron."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "text": "Complete the chemical equation for the reduction of iron(III) oxide in the blast furnace.\n\nFe2O3 + .....CO → .....Fe + 3CO2"
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "State the meaning of the term reduction."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "Calcium carbonate (limestone) is added to the blast furnace.\nThe calcium carbonate undergoes thermal decomposition.\n\nState the meaning of the term thermal decomposition."
+   },
+   {
+    "label": "(d)",
+    "marks": 0,
+    "text": "Iron can be made into stainless steel."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "text": "Give one use of stainless steel."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "Describe one advantage of stainless steel compared with pure iron."
+   },
+   {
+    "label": "(e)",
+    "marks": 3,
+    "text": "The symbol for an isotope of iron is shown.\n\n57Fe (mass number 57, atomic number 26)\n\nDeduce the number of electrons, neutrons and protons in one atom of this isotope of iron.\nnumber of electrons\nnumber of neutrons\nnumber of protons"
+   },
+   {
+    "label": "(f)",
+    "marks": 2,
+    "text": "Iron is a good conductor of heat and electricity.\n\nGive two other physical properties of iron that are characteristic of all metals.\n1\n2"
+   },
+   {
+    "label": "(g)",
+    "marks": 2,
+    "text": "Iron rusts.\n\nName the two substances needed for iron to rust.\n1\n2"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "hematite"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "points": [
+     "3 (CO) (1)",
+     "2 (Fe) (1)"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "loss of oxygen (from a compound)"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "breaking down of a compound (1)",
+     "by heat / by heating (1)"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "points": [
+     "cutlery / chemical plant"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "reduced corrosion / harder / stronger"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 3,
+    "points": [
+     "electrons: 26 (1)",
+     "neutrons: 31 (1)",
+     "protons: 26 (1)"
+    ]
+   },
+   {
+    "label": "(f)",
+    "marks": 2,
+    "points": [
+     "1 mark each for any 2 of:",
+     "lustrous / shiny",
+     "malleable",
+     "ductile"
+    ]
+   },
+   {
+    "label": "(g)",
+    "marks": 2,
+    "points": [
+     "oxygen (1)",
+     "water (1)"
+    ]
+   }
+  ],
+  "concepts": [
+   "blast furnace extraction of iron",
+   "reduction as loss of oxygen",
+   "thermal decomposition",
+   "stainless steel alloy properties",
+   "protons, neutrons, electrons in isotopes",
+   "rusting conditions"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4592,
   "tokens_out": 1085,
-  "raw": "{\"context\":\"Iron is extracted from iron ore in a blast furnace.\",\"tables\":[],\"figures\":[],\"parts\":[{\"label\":\"(a)\",\"marks\":1,\"text\":\"Name an ore of iron.\"},{\"label\":\"(b)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(b)(i)\",\"marks\":2,\"text\":\"Complete the chemical equation for the reduction of iron(III) oxide in the blast furnace.\\n\\nFe2O3 + .....CO → .....Fe + 3CO2\"},{\"label\":\"(b)(ii)\",\"marks\":1,\"text\":\"State the meaning of the term reduction.\"},{\"label\":\"(c)\",\"marks\":2,\"text\":\"Calcium carbonate (limestone) is added to the blast furnace.\\nThe calcium carbonate undergoes thermal decomposition.\\n\\nState the meaning of the term thermal decomposition.\"},{\"label\":\"(d)\",\"marks\":0,\"text\":\"Iron can be made into stainless steel.\"},{\"label\":\"(d)(i)\",\"marks\":1,\"text\":\"Give one use of stainless steel.\"},{\"label\":\"(d)(ii)\",\"marks\":1,\"text\":\"Describe one advantage of stainless steel compared with pure iron.\"},{\"label\":\"(e)\",\"marks\":3,\"text\":\"The symbol for an isotope of iron is shown.\\n\\n57Fe (mass number 57, atomic number 26)\\n\\nDeduce the number of electrons, neutrons and protons in one atom of this isotope of iron.\\nnumber of electrons\\nnumber of neutrons\\nnumber of protons\"},{\"label\":\"(f)\",\"marks\":2,\"text\":\"Iron is a good conductor of heat and electricity.\\n\\nGive two other physical properties of iron that are characteristic of all metals.\\n1\\n2\"},{\"label\":\"(g)\",\"marks\":2,\"text\":\"Iron rusts.\\n\\nName the two substances needed for iron to rust.\\n1\\n2\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":1,\"points\":[\"hematite\"]},{\"label\":\"(b)(i)\",\"marks\":2,\"points\":[\"3 (CO) (1)\",\"2 (Fe) (1)\"]},{\"label\":\"(b)(ii)\",\"marks\":1,\"points\":[\"loss of oxygen (from a compound)\"]},{\"label\":\"(c)\",\"marks\":2,\"points\":[\"breaking down of a compound (1)\",\"by heat / by heating (1)\"]},{\"label\":\"(d)(i)\",\"marks\":1,\"points\":[\"cutlery / chemical plant\"]},{\"label\":\"(d)(ii)\",\"marks\":1,\"points\":[\"reduced corrosion / harder / stronger\"]},{\"label\":\"(e)\",\"marks\":3,\"points\":[\"electrons: 26 (1)\",\"neutrons: 31 (1)\",\"protons: 26 (1)\"]},{\"label\":\"(f)\",\"marks\":2,\"points\":[\"1 mark each for any 2 of:\",\"lustrous / shiny\",\"malleable\",\"ductile\"]},{\"label\":\"(g)\",\"marks\":2,\"points\":[\"oxygen (1)\",\"water (1)\"]}],\"concepts\":[\"blast furnace extraction of iron\",\"reduction as loss of oxygen\",\"thermal decomposition\",\"stainless steel alloy properties\",\"protons, neutrons, electrons in isotopes\",\"rusting conditions\"]}",
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-37": {
   "context": "Concentrated hydrochloric acid is electrolysed using carbon electrodes.",
@@ -27258,15 +27825,16 @@
    "ores: bauxite, zinc blende"
   ],
   "status": "done",
-  "warnings": [
-   "(d): 2 marks but only 1 mark points",
-   "(e)(iv): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5713,
   "tokens_out": 1424,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(d): 2 marks but only 1 mark points",
+   "(e)(iv): 2 marks but only 1 mark points"
+  ]
  },
  "p4-103": {
   "context": "This question is about metals.",
@@ -28431,15 +28999,16 @@
    "polyamide monomer"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(ii): 2 marks but only 1 mark points",
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8901,
   "tokens_out": 1875,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(ii): 2 marks but only 1 mark points",
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p4-1": {
   "context": "The diagram shows part of the Periodic Table. Answer the following questions using only the symbols of the elements in the diagram. Each symbol may be used once, more than once or not at all. Give the symbol of the element that:",
@@ -28878,14 +29447,178 @@
   "updated": "2026-12-10T00:27:15+00:00"
  },
  "p4-71": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "The table shows the structures of some organic compounds.",
+  "tables": [
+   {
+    "label": "Table",
+    "rows": [
+     [
+      "compound",
+      "structure of compound",
+      "homologous series"
+     ],
+     [
+      "G",
+      "propane structure (displayed formula)",
+      "alkane"
+     ],
+     [
+      "H",
+      "propanol structure (displayed formula)",
+      ""
+     ],
+     [
+      "J",
+      "propene structure (displayed formula)",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Structures in table",
+    "description": "G: displayed formula of three carbons in a chain, C-C-C, each with H atoms, H at both ends, all single bonds (CH3CH2CH3). H: three carbons in a chain, the end carbon bonded to O-H (CH3CH2CH2OH), all single bonds. J: displayed formula of CH3-CH=CH2, with a C=C double bond between the second and third carbons, H atoms shown on every carbon."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "text": "Complete the table by naming the homologous series.\nThe first one has been done for you."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "Draw the structure of a compound containing two carbon atoms which belongs to the same homologous series as compound H.\nShow all of the atoms and all of the bonds."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "Describe the colour change when an excess of compound J is added to aqueous bromine.\nfrom ... to ..."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "text": "Compound J can be obtained by cracking petroleum fractions.\nState the conditions needed for cracking."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "Complete this sentence about cracking using a word from the list.\nbitumen hydrogen oxygen petroleum\nThe chemicals manufactured by cracking include alkanes, alkenes and ..........................."
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "text": "Compound G is propane.\nComplete the word equation for the complete combustion of propane.\npropane + oxygen → [box] + [box]"
+   },
+   {
+    "label": "(f)",
+    "marks": 0,
+    "text": "Compound J can form polymers."
+   },
+   {
+    "label": "(f)(i)",
+    "marks": 2,
+    "text": "State the meaning of the term polymer."
+   },
+   {
+    "label": "(f)(ii)",
+    "marks": 1,
+    "text": "Nylon is also a polymer.\nGive one use of nylon."
+   },
+   {
+    "label": "(f)(iii)",
+    "marks": 1,
+    "text": "Describe one pollution problem caused by non-biodegradable plastics."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "points": [
+     "H is an alcohol (1)",
+     "J is an alkene (1)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "displayed ethanol: H-C(H)(H)-C(H)(H)-O-H"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "orange (1)",
+     "to colourless (1)"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "points": [
+     "high temperature (1)",
+     "catalyst (1)"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "hydrogen"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "points": [
+     "carbon dioxide (1)",
+     "water (1)"
+    ]
+   },
+   {
+    "label": "(f)(i)",
+    "marks": 2,
+    "points": [
+     "large molecules / long molecules (1)",
+     "made from small units / made from monomers (1)"
+    ]
+   },
+   {
+    "label": "(f)(ii)",
+    "marks": 1,
+    "points": [
+     "clothing, ropes"
+    ]
+   },
+   {
+    "label": "(f)(iii)",
+    "marks": 1,
+    "points": [
+     "filling landfill sites / gets stuck in animals digestive system / animals get stuck in the plastic / blocks drains / stops light getting to plants under water"
+    ]
+   }
+  ],
+  "concepts": [
+   "homologous series: alkane, alcohol, alkene",
+   "bromine water test for unsaturation",
+   "cracking conditions and products",
+   "complete combustion of hydrocarbons",
+   "polymers and nylon uses",
+   "pollution from non-biodegradable plastics"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 5240,
   "tokens_out": 1324,
-  "raw": "{\"context\":\"The table shows the structures of some organic compounds.\",\"tables\":[{\"label\":\"Table\",\"rows\":[[\"compound\",\"structure of compound\",\"homologous series\"],[\"G\",\"propane structure (displayed formula)\",\"alkane\"],[\"H\",\"propanol structure (displayed formula)\",\"\"],[\"J\",\"propene structure (displayed formula)\",\"\"]]}],\"figures\":[{\"label\":\"Structures in table\",\"description\":\"G: displayed formula of three carbons in a chain, C-C-C, each with H atoms, H at both ends, all single bonds (CH3CH2CH3). H: three carbons in a chain, the end carbon bonded to O-H (CH3CH2CH2OH), all single bonds. J: displayed formula of CH3-CH=CH2, with a C=C double bond between the second and third carbons, H atoms shown on every carbon.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":2,\"text\":\"Complete the table by naming the homologous series.\\nThe first one has been done for you.\"},{\"label\":\"(b)\",\"marks\":1,\"text\":\"Draw the structure of a compound containing two carbon atoms which belongs to the same homologous series as compound H.\\nShow all of the atoms and all of the bonds.\"},{\"label\":\"(c)\",\"marks\":2,\"text\":\"Describe the colour change when an excess of compound J is added to aqueous bromine.\\nfrom ... to ...\"},{\"label\":\"(d)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(d)(i)\",\"marks\":2,\"text\":\"Compound J can be obtained by cracking petroleum fractions.\\nState the conditions needed for cracking.\"},{\"label\":\"(d)(ii)\",\"marks\":1,\"text\":\"Complete this sentence about cracking using a word from the list.\\nbitumen hydrogen oxygen petroleum\\nThe chemicals manufactured by cracking include alkanes, alkenes and ...........................\"},{\"label\":\"(e)\",\"marks\":2,\"text\":\"Compound G is propane.\\nComplete the word equation for the complete combustion of propane.\\npropane + oxygen → [box] + [box]\"},{\"label\":\"(f)\",\"marks\":0,\"text\":\"Compound J can form polymers.\"},{\"label\":\"(f)(i)\",\"marks\":2,\"text\":\"State the meaning of the term polymer.\"},{\"label\":\"(f)(ii)\",\"marks\":1,\"text\":\"Nylon is also a polymer.\\nGive one use of nylon.\"},{\"label\":\"(f)(iii)\",\"marks\":1,\"text\":\"Describe one pollution problem caused by non-biodegradable plastics.\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":2,\"points\":[\"H is an alcohol (1)\",\"J is an alkene (1)\"]},{\"label\":\"(b)\",\"marks\":1,\"points\":[\"displayed ethanol: H-C(H)(H)-C(H)(H)-O-H\"]},{\"label\":\"(c)\",\"marks\":2,\"points\":[\"orange (1)\",\"to colourless (1)\"]},{\"label\":\"(d)(i)\",\"marks\":2,\"points\":[\"high temperature (1)\",\"catalyst (1)\"]},{\"label\":\"(d)(ii)\",\"marks\":1,\"points\":[\"hydrogen\"]},{\"label\":\"(e)\",\"marks\":2,\"points\":[\"carbon dioxide (1)\",\"water (1)\"]},{\"label\":\"(f)(i)\",\"marks\":2,\"points\":[\"large molecules / long molecules (1)\",\"made from small units / made from monomers (1)\"]},{\"label\":\"(f)(ii)\",\"marks\":1,\"points\":[\"clothing, ropes\"]},{\"label\":\"(f)(iii)\",\"marks\":1,\"points\":[\"filling landfill sites / gets stuck in animals digestive system / animals get stuck in the plastic / blocks drains / stops light getting to plants under water\"]}],\"concepts\":[\"homologous series: alkane, alcohol, alkene\",\"bromine water test for unsaturation\",\"cracking conditions and products\",\"complete combustion of hydrocarbons\",\"polymers and nylon uses\",\"pollution from non-biodegradable plastics\"]}",
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-198": {
   "context": "This question is about sulfuric acid, H2SO4, and salts that can be made from sulfuric acid.",
@@ -29909,14 +30642,15 @@
    "incomplete combustion products"
   ],
   "status": "done",
-  "warnings": [
-   "(d)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5025,
   "tokens_out": 1427,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(d)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p4-42": {
   "context": "Dinitrogen tetroxide, N2O4, decomposes into nitrogen dioxide, NO2. The reaction is reversible.\n\nN2O4(g) ⇌ 2NO2(g)\ncolourless gas   brown gas\n\nA gas syringe containing a mixture of dinitrogen tetroxide and nitrogen dioxide gases was sealed and heated. After reaching equilibrium the mixture was a pale brown colour.",
@@ -30677,14 +31411,15 @@
    "structural isomers"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6318,
   "tokens_out": 1497,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b): 2 marks but only 1 mark points"
+  ]
  },
  "p4-86": {
   "context": "Chalcopyrite, FeCuS2, is used in the manufacture of sulfuric acid in the Contact process.",
@@ -35181,15 +35916,16 @@
    "ionic bonding dot-and-cross diagram"
   ],
   "status": "done",
-  "warnings": [
-   "(d)(i): 3 marks but only 1 mark points",
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5498,
   "tokens_out": 1870,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(d)(i): 3 marks but only 1 mark points",
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p4-481": {
   "context": "Compound E shown in Fig. 6.1 is an ester.",
@@ -36650,14 +37386,129 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p4-444": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "This question is about compounds of sulfur.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 4.1",
+    "description": "Incomplete dot-and-cross diagram: two overlapping circles, each with the symbol O at its centre (left O and right O), overlapping in the middle. No electrons are drawn; the student must add the outer-shell electrons."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 0,
+    "text": "Sulfuric acid is manufactured in a four-stage process.\nstage 1 Sulfur dioxide is produced from ores containing sulfur.\nstage 2 Sulfur dioxide reacts with oxygen to form sulfur trioxide.\nstage 3 Sulfur trioxide reacts with concentrated sulfuric acid to form oleum, H2S2O7.\nstage 4 Oleum reacts with water to form concentrated sulfuric acid."
+   },
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Iron pyrite is an ore containing sulfur. The ore contains a compound with the formula FeS2.\nFeS2 reacts with oxygen in the air to produce sulfur dioxide.\nBalance the symbol equation for this reaction.\n4FeS2 + .....O2 → .....SO2 + .....Fe2O3"
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "text": "Complete the dot-and-cross diagram in Fig. 4.1 to show the electronic configuration in an oxygen molecule, O2. Show outer-shell electrons only."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 3,
+    "text": "State three typical conditions for the reaction between sulfur dioxide and oxygen in stage 2.\n1\n2\n3"
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "Write a symbol equation for the reaction that occurs in stage 2."
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 1,
+    "text": "Write the symbol equation for the reaction in stage 3."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "Sulfuric acid reacts with carbon. The equation for the reaction is shown.\n2H2SO4 + C → CO2 + 2H2O + 2SO2\nGive the oxidation number of carbon in:\n• C\n• CO2."
+   },
+   {
+    "label": "(d)",
+    "marks": 3,
+    "text": "Dilute sulfuric acid reacts with sodium hydrogencarbonate, NaHCO3, to produce carbon dioxide gas, CO2.\nH2SO4(aq) + 2NaHCO3(s) → Na2SO4(aq) + 2CO2(g) + 2H2O(l)\n4.20 g of NaHCO3 is added to excess dilute sulfuric acid.\nCalculate the volume of CO2(g), measured at r.t.p., produced using the following steps.\n• Calculate the number of moles of NaHCO3 in 4.20 g.\nThe Mr of NaHCO3 is 84.\n... mol\n• Deduce the number of moles of CO2(g) that are produced.\n... mol\n• Calculate the volume of CO2(g) produced in cm3.\nOne mole of any gas occupies 24 000 cm3 at r.t.p.\n... cm3"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "4FeS2 + 11O2 → 8SO2 + 2Fe2O3"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "points": [
+     "M1 double bond of 2 dots and 2 crosses",
+     "M2 2 non-bonding pairs of dots on one oxygen atom and 2 non-bonding pairs of crosses on the other oxygen atom"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 3,
+    "points": [
+     "M1 (temperature) 450 and °C",
+     "M2 (pressure) 2 and atm OR 200 and kPa",
+     "M3 vanadium(V) oxide catalyst"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "2SO2 + O2 ⇌ 2SO3"
+    ]
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 1,
+    "points": [
+     "SO3 + H2SO4 → H2S2O7"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "M1 zero",
+     "M2 + 4"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 3,
+    "points": [
+     "M1 mol NaHCO3 = 4.20 / 84 = 0.05(00)",
+     "M2 mol CO2 = 0.05(00)",
+     "M3 vol CO2 = 0.05 x 24 000 = 1200"
+    ]
+   }
+  ],
+  "concepts": [
+   "balancing equations",
+   "dot-and-cross diagram of O2 double bond",
+   "Contact process conditions",
+   "oxidation numbers",
+   "mole calculation",
+   "molar gas volume at r.t.p."
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4982,
   "tokens_out": 1643,
-  "raw": "{\"context\":\"This question is about compounds of sulfur.\",\"tables\":[],\"figures\":[{\"label\":\"Fig. 4.1\",\"description\":\"Incomplete dot-and-cross diagram: two overlapping circles, each with the symbol O at its centre (left O and right O), overlapping in the middle. No electrons are drawn; the student must add the outer-shell electrons.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"Sulfuric acid is manufactured in a four-stage process.\\nstage 1 Sulfur dioxide is produced from ores containing sulfur.\\nstage 2 Sulfur dioxide reacts with oxygen to form sulfur trioxide.\\nstage 3 Sulfur trioxide reacts with concentrated sulfuric acid to form oleum, H2S2O7.\\nstage 4 Oleum reacts with water to form concentrated sulfuric acid.\"},{\"label\":\"(a)(i)\",\"marks\":1,\"text\":\"Iron pyrite is an ore containing sulfur. The ore contains a compound with the formula FeS2.\\nFeS2 reacts with oxygen in the air to produce sulfur dioxide.\\nBalance the symbol equation for this reaction.\\n4FeS2 + .....O2 → .....SO2 + .....Fe2O3\"},{\"label\":\"(a)(ii)\",\"marks\":2,\"text\":\"Complete the dot-and-cross diagram in Fig. 4.1 to show the electronic configuration in an oxygen molecule, O2. Show outer-shell electrons only.\"},{\"label\":\"(b)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(b)(i)\",\"marks\":3,\"text\":\"State three typical conditions for the reaction between sulfur dioxide and oxygen in stage 2.\\n1\\n2\\n3\"},{\"label\":\"(b)(ii)\",\"marks\":1,\"text\":\"Write a symbol equation for the reaction that occurs in stage 2.\"},{\"label\":\"(b)(iii)\",\"marks\":1,\"text\":\"Write the symbol equation for the reaction in stage 3.\"},{\"label\":\"(c)\",\"marks\":2,\"text\":\"Sulfuric acid reacts with carbon. The equation for the reaction is shown.\\n2H2SO4 + C → CO2 + 2H2O + 2SO2\\nGive the oxidation number of carbon in:\\n• C\\n• CO2.\"},{\"label\":\"(d)\",\"marks\":3,\"text\":\"Dilute sulfuric acid reacts with sodium hydrogencarbonate, NaHCO3, to produce carbon dioxide gas, CO2.\\nH2SO4(aq) + 2NaHCO3(s) → Na2SO4(aq) + 2CO2(g) + 2H2O(l)\\n4.20 g of NaHCO3 is added to excess dilute sulfuric acid.\\nCalculate the volume of CO2(g), measured at r.t.p., produced using the following steps.\\n• Calculate the number of moles of NaHCO3 in 4.20 g.\\nThe Mr of NaHCO3 is 84.\\n... mol\\n• Deduce the number of moles of CO2(g) that are produced.\\n... mol\\n• Calculate the volume of CO2(g) produced in cm3.\\nOne mole of any gas occupies 24 000 cm3 at r.t.p.\\n... cm3\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":1,\"points\":[\"4FeS2 + 11O2 → 8SO2 + 2Fe2O3\"]},{\"label\":\"(a)(ii)\",\"marks\":2,\"points\":[\"M1 double bond of 2 dots and 2 crosses\",\"M2 2 non-bonding pairs of dots on one oxygen atom and 2 non-bonding pairs of crosses on the other oxygen atom\"]},{\"label\":\"(b)(i)\",\"marks\":3,\"points\":[\"M1 (temperature) 450 and °C\",\"M2 (pressure) 2 and atm OR 200 and kPa\",\"M3 vanadium(V) oxide catalyst\"]},{\"label\":\"(b)(ii)\",\"marks\":1,\"points\":[\"2SO2 + O2 ⇌ 2SO3\"]},{\"label\":\"(b)(iii)\",\"marks\":1,\"points\":[\"SO3 + H2SO4 → H2S2O7\"]},{\"label\":\"(c)\",\"marks\":2,\"points\":[\"M1 zero\",\"M2 + 4\"]},{\"label\":\"(d)\",\"marks\":3,\"points\":[\"M1 mol NaHCO3 = 4.20 / 84 = 0.05(00)\",\"M2 mol CO2 = 0.05(00)\",\"M3 vol CO2 = 0.05 x 24 000 = 1200\"]}],\"concepts\":[\"balancing equations\",\"dot-and-cross diagram of O2 double bond\",\"Contact process conditions\",\"oxidation numbers\",\"mole calculation\",\"molar gas volume at r.t.p.\"]}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-312": {
   "context": "",
@@ -37103,15 +37954,16 @@
    "characteristics of a mixture"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(ii): 2 marks but only 1 mark points",
-   "(b)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3213,
   "tokens_out": 829,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a)(ii): 2 marks but only 1 mark points",
+   "(b)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p4-367": {
   "context": "",
@@ -38085,14 +38937,15 @@
    "electroplating"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5326,
   "tokens_out": 1297,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p4-328": {
   "context": "",
@@ -38432,14 +39285,15 @@
    "oxidation numbers"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(iv): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5366,
   "tokens_out": 1390,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(b)(iv): 4 marks but only 3 mark points"
+  ]
  },
  "p4-371": {
   "context": "Fig. 1.1 shows part of the Periodic Table.",
@@ -39630,14 +40484,15 @@
    "inert graphite electrodes"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4853,
   "tokens_out": 1417,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(b)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p4-321": {
   "context": "",
@@ -40130,14 +40985,133 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p4-356": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Nitrogen molecules are diatomic.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 2.1",
+    "description": "Fig. 2.1: incomplete dot-and-cross diagram of ammonia. A large central circle labelled N overlaps three smaller circles, each labelled H: one on the left, one on the right and one below. No electrons are drawn."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "State the meaning of the term diatomic."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "State the percentage of nitrogen in clean, dry air."
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "Ammonia has a simple molecular structure.\n\nComplete Fig. 2.1 to show the dot-and-cross diagram for a molecule of ammonia.\nShow outer shell electrons only."
+   },
+   {
+    "label": "(c)",
+    "marks": 0,
+    "text": "Sodium chloride has a giant ionic structure of positive and negative ions."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "State the general name given to any positive ion."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "text": "State one physical property of an ionic compound."
+   },
+   {
+    "label": "(d)",
+    "marks": 0,
+    "text": "Graphite is used as an electrode."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "text": "State one other use of graphite."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "Choose the correct statement that describes the structure and bonding in graphite.\n\nTick (✓) one box.\n\nsimple covalent molecule\ngiant ionic\nsimple ionic\ngiant covalent"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "has two atoms (in a molecule)"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "78 (%)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "3 bonding pairs between each H and N AND no extra electrons on H atoms (1)",
+     "two non-bonding electrons on N atom (1)"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "cation"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "points": [
+     "high melting point / high boiling point",
+     "OR",
+     "(good) electrical conductivity when molten",
+     "OR",
+     "(good) electrical conductivity in aqueous solution"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "points": [
+     "lubricant"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "4th box down ticked (giant covalent)"
+    ]
+   }
+  ],
+  "concepts": [
+   "diatomic molecules",
+   "composition of air",
+   "dot-and-cross diagram of ammonia",
+   "ionic compound properties",
+   "cation",
+   "graphite structure and uses"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4896,
   "tokens_out": 958,
-  "raw": "{\"context\":\"Nitrogen molecules are diatomic.\",\"tables\":[],\"figures\":[{\"description\":\"Fig. 2.1: incomplete dot-and-cross diagram of ammonia. A large central circle labelled N overlaps three smaller circles, each labelled H: one on the left, one on the right and one below. No electrons are drawn.\",\"label\":\"Fig. 2.1\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(a)(i)\",\"marks\":1,\"text\":\"State the meaning of the term diatomic.\"},{\"label\":\"(a)(ii)\",\"marks\":1,\"text\":\"State the percentage of nitrogen in clean, dry air.\"},{\"label\":\"(b)\",\"marks\":2,\"text\":\"Ammonia has a simple molecular structure.\\n\\nComplete Fig. 2.1 to show the dot-and-cross diagram for a molecule of ammonia.\\nShow outer shell electrons only.\"},{\"label\":\"(c)\",\"marks\":0,\"text\":\"Sodium chloride has a giant ionic structure of positive and negative ions.\"},{\"label\":\"(c)(i)\",\"marks\":1,\"text\":\"State the general name given to any positive ion.\"},{\"label\":\"(c)(ii)\",\"marks\":1,\"text\":\"State one physical property of an ionic compound.\"},{\"label\":\"(d)\",\"marks\":0,\"text\":\"Graphite is used as an electrode.\"},{\"label\":\"(d)(i)\",\"marks\":1,\"text\":\"State one other use of graphite.\"},{\"label\":\"(d)(ii)\",\"marks\":1,\"text\":\"Choose the correct statement that describes the structure and bonding in graphite.\\n\\nTick (✓) one box.\\n\\nsimple covalent molecule\\ngiant ionic\\nsimple ionic\\ngiant covalent\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":1,\"points\":[\"has two atoms (in a molecule)\"]},{\"label\":\"(a)(ii)\",\"marks\":1,\"points\":[\"78 (%)\"]},{\"label\":\"(b)\",\"marks\":2,\"points\":[\"3 bonding pairs between each H and N AND no extra electrons on H atoms (1)\",\"two non-bonding electrons on N atom (1)\"]},{\"label\":\"(c)(i)\",\"marks\":1,\"points\":[\"cation\"]},{\"label\":\"(c)(ii)\",\"marks\":1,\"points\":[\"high melting point / high boiling point\",\"OR\",\"(good) electrical conductivity when molten\",\"OR\",\"(good) electrical conductivity in aqueous solution\"]},{\"label\":\"(d)(i)\",\"marks\":1,\"points\":[\"lubricant\"]},{\"label\":\"(d)(ii)\",\"marks\":1,\"points\":[\"4th box down ticked (giant covalent)\"]}],\"concepts\":[\"diatomic molecules\",\"composition of air\",\"dot-and-cross diagram of ammonia\",\"ionic compound properties\",\"cation\",\"graphite structure and uses\"]}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-456": {
   "context": "The symbol for an atom of krypton is shown.\n84/36 Kr",
@@ -41195,14 +42169,15 @@
    "reduction as loss of oxygen"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 3 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5366,
   "tokens_out": 1145,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 3 marks but only 1 mark points"
+  ]
  },
  "p4-470": {
   "context": "Excess dilute citric acid, C6H8O7, is added to aqueous sodium hydrogencarbonate to form aqueous sodium citrate, Na3C6H5O7, carbon dioxide and water.\n\nC6H8O7(aq) + 3NaHCO3(aq) → Na3C6H5O7(aq) + 3CO2(g) + 3H2O(l)",
@@ -41501,14 +42476,15 @@
    "reactivity series from reaction with steam"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 3 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4936,
   "tokens_out": 1249,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 3 marks but only 1 mark points"
+  ]
  },
  "p4-412": {
   "context": "This question is about water and air.",
@@ -41700,24 +42676,148 @@
    "reactivity series"
   ],
   "status": "done",
-  "warnings": [
-   "(f): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5065,
   "tokens_out": 1144,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(f): 2 marks but only 1 mark points"
+  ]
  },
  "p4-482": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Atoms and ions are made from particles called electrons, neutrons and protons.",
+  "tables": [
+   {
+    "label": "Table 1.1",
+    "rows": [
+     [
+      "particle",
+      "relative charge",
+      "relative mass"
+     ],
+     [
+      "electron",
+      "-1",
+      "1/1840"
+     ],
+     [
+      "neutron",
+      "",
+      ""
+     ],
+     [
+      "proton",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "label": "Table 1.2",
+    "rows": [
+     [
+      "atom or ion",
+      "number of electrons",
+      "number of neutrons",
+      "number of protons"
+     ],
+     [
+      "40/20 Ca2+",
+      "",
+      "20",
+      "20"
+     ],
+     [
+      "19/9 F",
+      "9",
+      "",
+      "9"
+     ],
+     [
+      "",
+      "10",
+      "9",
+      "8"
+     ]
+    ]
+   }
+  ],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "text": "Complete Table 1.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 5,
+    "text": "Table 1.2 shows information about some atoms or ions.\n\nComplete Table 1.2."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "The relative atomic mass, Ar, of an element is the average mass of its isotopes compared to one atom of isotope X.\n\nIdentify isotope X."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "text": "A sample of magnesium consists of two isotopes with mass numbers 24 and 26.\n[Ar: Mg, 24.3]\n\nCalculate the percentage abundance of the isotope of magnesium with mass number 24."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "points": [
+     "neutron: relative charge 0, relative mass 1",
+     "proton: relative charge +1, relative mass 1"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 5,
+    "points": [
+     "M1 18",
+     "M2 10",
+     "M3 17 above 8 to the left of the symbol",
+     "M4 O",
+     "M5 2- / -2 / – –"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "12C / carbon-12"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "points": [
+     "85 (%)"
+    ]
+   }
+  ],
+  "concepts": [
+   "relative charge and mass of subatomic particles",
+   "protons, neutrons and electrons in atoms and ions",
+   "nuclide notation",
+   "relative atomic mass",
+   "carbon-12 standard",
+   "isotope percentage abundance"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 3170,
   "tokens_out": 844,
-  "raw": "{\n \"context\": \"Atoms and ions are made from particles called electrons, neutrons and protons.\",\n \"tables\": [\n  {\"label\": \"Table 1.1\", \"rows\": [[\"particle\", \"relative charge\", \"relative mass\"], [\"electron\", \"-1\", \"1/1840\"], [\"neutron\", \"\", \"\"], [\"proton\", \"\", \"\"]]},\n  {\"label\": \"Table 1.2\", \"rows\": [[\"atom or ion\", \"number of electrons\", \"number of neutrons\", \"number of protons\"], [\"40/20 Ca2+\", \"\", \"20\", \"20\"], [\"19/9 F\", \"9\", \"\", \"9\"], [\"\", \"10\", \"9\", \"8\"]]}\n ],\n \"figures\": [],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 2, \"text\": \"Complete Table 1.1.\"},\n  {\"label\": \"(b)\", \"marks\": 5, \"text\": \"Table 1.2 shows information about some atoms or ions.\\n\\nComplete Table 1.2.\"},\n  {\"label\": \"(c)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(c)(i)\", \"marks\": 1, \"text\": \"The relative atomic mass, Ar, of an element is the average mass of its isotopes compared to one atom of isotope X.\\n\\nIdentify isotope X.\"},\n  {\"label\": \"(c)(ii)\", \"marks\": 1, \"text\": \"A sample of magnesium consists of two isotopes with mass numbers 24 and 26.\\n[Ar: Mg, 24.3]\\n\\nCalculate the percentage abundance of the isotope of magnesium with mass number 24.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)\", \"marks\": 2, \"points\": [\"neutron: relative charge 0, relative mass 1\", \"proton: relative charge +1, relative mass 1\"]},\n  {\"label\": \"(b)\", \"marks\": 5, \"points\": [\"M1 18\", \"M2 10\", \"M3 17 above 8 to the left of the symbol\", \"M4 O\", \"M5 2- / -2 / – –\"]},\n  {\"label\": \"(c)(i)\", \"marks\": 1, \"points\": [\"12C / carbon-12\"]},\n  {\"label\": \"(c)(ii)\", \"marks\": 1, \"points\": [\"85 (%)\"]}\n ],\n \"concepts\": [\"relative charge and mass of subatomic particles\", \"protons, neutrons and electrons in atoms and ions\", \"nuclide notation\", \"relative atomic mass\", \"carbon-12 standard\", \"isotope percentage abundance\"]\n}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-306": {
   "context": "Iron ore contains iron(III) oxide, Fe2O3. A blast furnace is used to extract iron from Fe2O3.\nEquations for some of the reactions in the blast furnace are shown.\nequation 1 C + O2 → CO2\nequation 2 CaCO3 → CaO + CO2\nequation 3 CaO + SiO2 → CaSiO3",
@@ -43901,14 +45001,16 @@
   ],
   "status": "done",
   "warnings": [
-   "the mark scheme adds up to 8 marks but the parts to 17",
-   "(c): 2 marks but only 1 mark points"
+   "the mark scheme adds up to 8 marks but the parts to 17"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7651,
   "tokens_out": 1691,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p4-317": {
   "context": "Iron is a metal. Iron has a high density, a high melting point and a high boiling point.",
@@ -44010,15 +45112,16 @@
    "acid plus carbonate reaction"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 3 marks but only 1 mark points",
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4033,
   "tokens_out": 944,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 3 marks but only 1 mark points",
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p4-414": {
   "context": "This question is about sea water and the substances found in sea water.",
@@ -45895,14 +46998,15 @@
    "reduction as loss of oxygen"
   ],
   "status": "done",
-  "warnings": [
-   "(d): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4896,
   "tokens_out": 1016,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(d): 2 marks but only 1 mark points"
+  ]
  },
  "p4-448": {
   "context": "The symbol for an atom of argon is shown.\n40/18 Ar (mass number 40, atomic number 18)",
@@ -50159,14 +51263,15 @@
    "hydration of ethene to ethanol (steam, 300 °C, 60 atm)"
   ],
   "status": "done",
-  "warnings": [
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6877,
   "tokens_out": 1998,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p4-303": {
   "context": "Samarium is a metal.",
@@ -50573,14 +51678,15 @@
    "oxidation number and potassium manganate(VII) colour change"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5280,
   "tokens_out": 1775,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p4-453": {
   "context": "Fig. 7.1 shows the apparatus used to electrolyse dilute sulfuric acid using inert electrodes.",
@@ -50887,14 +51993,15 @@
    "metal + acid word equation"
   ],
   "status": "done",
-  "warnings": [
-   "(c)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5495,
   "tokens_out": 1403,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(c)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p4-457": {
   "context": "",
@@ -51340,15 +52447,16 @@
    "reduction as loss of oxygen"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 3 marks but only 1 mark points",
-   "(d): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5366,
   "tokens_out": 1032,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 3 marks but only 1 mark points",
+   "(d): 2 marks but only 1 mark points"
+  ]
  },
  "p4-432": {
   "context": "This question is about nitrogen and its compounds.\n\nNitrogen contains molecules with the formula N2.",
@@ -52851,14 +53959,15 @@
    "proteins and amino acids"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7092,
   "tokens_out": 1493,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points"
+  ]
  },
  "p4-390": {
   "context": "Polyamides and polyesters are polymers.\n\nPolyamides can occur naturally or can be manufactured.",
@@ -54246,14 +55355,15 @@
    "mole calculation to find x"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(iv): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5673,
   "tokens_out": 1682,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a)(iv): 2 marks but only 1 mark points"
+  ]
  },
  "p4-369": {
   "context": "This question is about acids, bases and salts.",
@@ -58850,14 +59960,165 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p4-408": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "This question is about organic chemistry.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 4.1",
+    "description": "Displayed formula of an organic molecule. Chain from left: H-O-C(=O)-C(H)(H)-C(H)(H... as drawn: H-O-C(=O) carboxylic acid group; next carbon has one H below it (and one H above); next carbon has one H above, double bond C=C to the following carbon, which has one H above; next carbon carries an O-H group above (O with H above it) and one H below; last carbon has H above, H below and H to the right. Layout: O above first C; H above second C; H above third C; H above fourth C; O above fifth C with H above that O; H above sixth C; H below second C; H below fifth C; H below sixth C."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Name the process that separates petroleum into its useful components."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Fuel oil is obtained from petroleum.\n\nState one use of fuel oil."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "Natural gas is a fossil fuel.\n\nDraw a circle around one compound that is the main constituent of natural gas.\n\ncarbon dioxide    ethane    ethanol    methane"
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 4,
+    "text": "Describe how long chain hydrocarbon molecules can be made into short chain molecules.\n\nInclude in your answer:\n• the name of this process\n• the conditions needed for this process to take place\n• the products of this process."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "State one reason why long chain hydrocarbon molecules are made into short chain hydrocarbon molecules."
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "text": "Draw the displayed formula of a molecule of ethane."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "text": "Ethanol is manufactured by fermentation of aqueous glucose.\n\nState two conditions for fermentation.\n1\n2"
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "State one use of ethanol."
+   },
+   {
+    "label": "(e)",
+    "marks": 0,
+    "text": "Fig. 4.1 shows the displayed formula of an organic molecule."
+   },
+   {
+    "label": "(e)(i)",
+    "marks": 1,
+    "text": "Deduce the molecular formula of this molecule."
+   },
+   {
+    "label": "(e)(ii)",
+    "marks": 1,
+    "text": "Explain why the molecule in Fig. 4.1 is unsaturated."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "fractional distillation"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "fuel used in ships / fuel used in home heating systems (1)"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "points": [
+     "methane"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 4,
+    "points": [
+     "cracking",
+     "catalyst",
+     "high temperature",
+     "alkene / hydrogen"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "products have more uses / products are more in demand (1)"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "points": [
+     "displayed formula of ethane: H-C-C-H with two H above and below each carbon (each C has three H), all bonds shown"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "points": [
+     "any two of:",
+     "25-35 °C (inclusive)",
+     "anaerobic / absence of oxygen",
+     "yeast"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "solvent / fuel"
+    ]
+   },
+   {
+    "label": "(e)(i)",
+    "marks": 1,
+    "points": [
+     "C6H10O3"
+    ]
+   },
+   {
+    "label": "(e)(ii)",
+    "marks": 1,
+    "points": [
+     "has a C=C bond / has a carbon-carbon double bond"
+    ]
+   }
+  ],
+  "concepts": [
+   "fractional distillation of petroleum",
+   "cracking of hydrocarbons",
+   "alkanes and displayed formulae",
+   "fermentation conditions",
+   "unsaturated compounds and C=C",
+   "molecular formula"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 5280,
   "tokens_out": 1530,
-  "raw": "{\n \"context\": \"This question is about organic chemistry.\",\n \"tables\": [],\n \"figures\": [\n  {\n   \"label\": \"Fig. 4.1\",\n   \"description\": \"Displayed formula of an organic molecule. Chain from left: H-O-C(=O)-C(H)(H)-C(H)(H... as drawn: H-O-C(=O) carboxylic acid group; next carbon has one H below it (and one H above); next carbon has one H above, double bond C=C to the following carbon, which has one H above; next carbon carries an O-H group above (O with H above it) and one H below; last carbon has H above, H below and H to the right. Layout: O above first C; H above second C; H above third C; H above fourth C; O above fifth C with H above that O; H above sixth C; H below second C; H below fifth C; H below sixth C.\"\n  }\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"text\": \"Name the process that separates petroleum into its useful components.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"text\": \"Fuel oil is obtained from petroleum.\\n\\nState one use of fuel oil.\"},\n  {\"label\": \"(a)(iii)\", \"marks\": 1, \"text\": \"Natural gas is a fossil fuel.\\n\\nDraw a circle around one compound that is the main constituent of natural gas.\\n\\ncarbon dioxide    ethane    ethanol    methane\"},\n  {\"label\": \"(b)(i)\", \"marks\": 4, \"text\": \"Describe how long chain hydrocarbon molecules can be made into short chain molecules.\\n\\nInclude in your answer:\\n• the name of this process\\n• the conditions needed for this process to take place\\n• the products of this process.\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 1, \"text\": \"State one reason why long chain hydrocarbon molecules are made into short chain hydrocarbon molecules.\"},\n  {\"label\": \"(c)\", \"marks\": 1, \"text\": \"Draw the displayed formula of a molecule of ethane.\"},\n  {\"label\": \"(d)(i)\", \"marks\": 2, \"text\": \"Ethanol is manufactured by fermentation of aqueous glucose.\\n\\nState two conditions for fermentation.\\n1\\n2\"},\n  {\"label\": \"(d)(ii)\", \"marks\": 1, \"text\": \"State one use of ethanol.\"},\n  {\"label\": \"(e)\", \"marks\": 0, \"text\": \"Fig. 4.1 shows the displayed formula of an organic molecule.\"},\n  {\"label\": \"(e)(i)\", \"marks\": 1, \"text\": \"Deduce the molecular formula of this molecule.\"},\n  {\"label\": \"(e)(ii)\", \"marks\": 1, \"text\": \"Explain why the molecule in Fig. 4.1 is unsaturated.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"points\": [\"fractional distillation\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"points\": [\"fuel used in ships / fuel used in home heating systems (1)\"]},\n  {\"label\": \"(a)(iii)\", \"marks\": 1, \"points\": [\"methane\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 4, \"points\": [\"cracking\", \"catalyst\", \"high temperature\", \"alkene / hydrogen\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 1, \"points\": [\"products have more uses / products are more in demand (1)\"]},\n  {\"label\": \"(c)\", \"marks\": 1, \"points\": [\"displayed formula of ethane: H-C-C-H with two H above and below each carbon (each C has three H), all bonds shown\"]},\n  {\"label\": \"(d)(i)\", \"marks\": 2, \"points\": [\"any two of:\", \"25-35 °C (inclusive)\", \"anaerobic / absence of oxygen\", \"yeast\"]},\n  {\"label\": \"(d)(ii)\", \"marks\": 1, \"points\": [\"solvent / fuel\"]},\n  {\"label\": \"(e)(i)\", \"marks\": 1, \"points\": [\"C6H10O3\"]},\n  {\"label\": \"(e)(ii)\", \"marks\": 1, \"points\": [\"has a C=C bond / has a carbon-carbon double bond\"]}\n ],\n \"concepts\": [\"fractional distillation of petroleum\", \"cracking of hydrocarbons\", \"alkanes and displayed formulae\", \"fermentation conditions\", \"unsaturated compounds and C=C\", \"molecular formula\"]\n}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-340": {
   "context": "This question is about metals.",
@@ -59046,14 +60307,15 @@
    "formula of ionic compounds"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(v): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5455,
   "tokens_out": 1635,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a)(v): 2 marks but only 1 mark points"
+  ]
  },
  "p4-380": {
   "context": "This question is about atomic structure and the Periodic Table.",
@@ -62160,14 +63422,15 @@
    "addition polymerisation and plastic disposal"
   ],
   "status": "done",
-  "warnings": [
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8127,
   "tokens_out": 1969,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p4-261": {
   "context": "This question is about metals and metal compounds.",
@@ -64787,14 +66050,15 @@
    "metal with acid word equation"
   ],
   "status": "done",
-  "warnings": [
-   "(c)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5498,
   "tokens_out": 1429,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(c)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p4-393": {
   "context": "This question is about compounds of tin.",
@@ -65469,14 +66733,15 @@
    "indicator colour in alkaline solution"
   ],
   "status": "done",
-  "warnings": [
-   "(e)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6966,
   "tokens_out": 1190,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(e)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p4-438": {
   "context": "Chromium is the element with atomic number 24 in the Periodic Table.",
@@ -66070,15 +67335,17 @@
   ],
   "status": "done",
   "warnings": [
-   "the mark scheme adds up to 12 marks but the parts to 11",
-   "(b)(i): 2 marks but only 1 mark points",
-   "(c)(i): 2 marks but only 1 mark points"
+   "the mark scheme adds up to 12 marks but the parts to 11"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5108,
   "tokens_out": 1571,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(b)(i): 2 marks but only 1 mark points",
+   "(c)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p4-465": {
   "context": "",
@@ -67718,14 +68985,15 @@
    "uses of petroleum fractions"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 2998,
   "tokens_out": 842,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points"
+  ]
  },
  "p4-365": {
   "context": "",
@@ -68581,14 +69849,15 @@
    "concentration scaling of mass"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5455,
   "tokens_out": 1565,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points"
+  ]
  },
  "p4-290": {
   "context": "This question is about lead(II) chloride, PbCl2.",
@@ -68835,15 +70104,16 @@
    "comparison of transition metals with Group I metals"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(i): 2 marks but only 1 mark points",
-   "(b)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5108,
   "tokens_out": 1114,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(b)(i): 2 marks but only 1 mark points",
+   "(b)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p4-410": {
   "context": "This question is about ionic and covalent compounds.",
@@ -69243,13 +70513,14 @@
    "Ionic bonding dot-and-cross diagram"
   ],
   "status": "done",
-  "warnings": [
-   "(f): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7138,
   "tokens_out": 1712,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(f): 2 marks but only 1 mark points"
+  ]
  }
 }

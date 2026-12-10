@@ -207,15 +207,16 @@
    "burettes versus measuring cylinders and pipettes"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 4 marks but only 3 mark points",
-   "(b): 5 marks but only 4 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8605,
   "tokens_out": 2718,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 4 marks but only 3 mark points",
+   "(b): 5 marks but only 4 mark points"
+  ]
  },
  "p6-94": {
   "context": "A student investigates the reaction between aqueous aluminium chloride and two aqueous solutions of sodium hydroxide, solution F and solution G. Solution F and solution G have different concentrations.\n\nThe student does three experiments.\n\nExperiment 1\n- Rinse a burette with distilled water and then with aqueous aluminium chloride.\n- Rinse a conical flask with distilled water.\n- Fill the burette with aqueous aluminium chloride. Run some of the aqueous aluminium chloride out of the burette so that the level of the aqueous aluminium chloride is on the burette scale.\n- Record the initial burette reading.\n- Use a measuring cylinder to pour 25 cm3 of solution F into the conical flask.\n- Stand the conical flask on a black or dark-coloured sheet of paper.\n- Slowly add aqueous aluminium chloride from the burette to the conical flask, while swirling the flask, until the mixture in the conical flask just starts to become cloudy.\n- Record the final burette reading.\n\nExperiment 2\n- Refill the burette with aqueous aluminium chloride. Run some of the aqueous aluminium chloride out of the burette so that the level of the aqueous aluminium chloride is on the burette scale.\n- Record the initial burette reading.\n- Rinse the conical flask with distilled water.\n- Rinse the measuring cylinder with distilled water and then with solution G.\n- Use the measuring cylinder to pour 25 cm3 of solution G into the conical flask.\n- Stand the conical flask on a black or dark-coloured sheet of paper.\n- Slowly add aqueous aluminium chloride from the burette to the conical flask, while swirling the flask, until the mixture in the conical flask just starts to become cloudy.\n- Record the final burette reading.\n\nExperiment 3\n- Refill the burette with aqueous aluminium chloride. Run some of the aqueous aluminium chloride out of the burette so that the level of the aqueous aluminium chloride is on the burette scale.\n- Record the initial burette reading.\n- Rinse the conical flask with distilled water.\n- Use the measuring cylinder to pour 25 cm3 of solution G into the conical flask.\n- Add 5 drops of thymolphthalein indicator to the conical flask.\n- Stand the conical flask on a white tile.\n- Slowly add aqueous aluminium chloride from the burette to the conical flask, while swirling the flask, until the thymolphthalein indicator changes colour.\n- Record the final burette reading.",
@@ -399,14 +400,132 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p6-47": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Two substances, solid W and solid X, were analysed. Solid W was zinc bromide.\n\ntests on solid W\n\nComplete the expected observations.\n\nSolid W was dissolved in water to form solution W. Solution W was divided into three equal portions.",
+  "tables": [
+   {
+    "label": "tests on solid X",
+    "rows": [
+     [
+      "tests",
+      "observations"
+     ],
+     [
+      "test 1\n\nAbout 1 g of solid X was placed in a boiling tube and heated strongly. A strip of filter paper soaked in acidified aqueous potassium manganate(VII) solution was held at the mouth of the boiling tube.",
+      "the acidified aqueous potassium manganate(VII) turned from purple to colourless"
+     ],
+     [
+      "The remaining solid X was dissolved in water to form solution X. Solution X was divided into three equal portions.\n\ntest 2\n\n1 cm3 of dilute nitric acid and a few drops of aqueous silver nitrate were added to the first portion of solution X.",
+      "no change"
+     ],
+     [
+      "test 3\n\n1 cm3 of dilute nitric acid and a few drops of aqueous barium nitrate were added to the second portion of solution X.",
+      "a white precipitate formed"
+     ],
+     [
+      "test 4\n\nAqueous sodium hydroxide was added dropwise and then in excess to the third portion of solution X.",
+      "a green precipitate formed and remained in excess"
+     ]
+    ]
+   }
+  ],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "text": "To the first portion of solution W, aqueous ammonia was added dropwise and then in excess."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "To the second portion of solution W, 1 cm3 of dilute nitric acid followed by a few drops of aqueous barium nitrate were added."
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "text": "To the third portion of solution W, 1 cm3 of dilute nitric acid followed by a few drops of aqueous silver nitrate were added."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "text": "Name the gas given off in test 1."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 2,
+    "text": "Water vapour is also given off in test 1.\n\nGive a chemical test for water and the expected observation if water is present.\n\nsubstance used\nobservation"
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "text": "Identify solid X."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "points": [
+     "M1 white precipitate",
+     "M2 dissolves"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "no change / (remains) colourless"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "points": [
+     "cream precipitate"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "points": [
+     "sulfur dioxide"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 2,
+    "points": [
+     "M1 anhydrous cobalt(II) chloride (1)",
+     "M2 (changes from blue to) pink (1)",
+     "OR",
+     "M1 anhydrous copper(II) sulfate (1)",
+     "M2 (changes from white to) blue (1)"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "points": [
+     "iron(II) / Fe2+",
+     "sulfate / SO4 2-"
+    ]
+   }
+  ],
+  "concepts": [
+   "tests for cations using aqueous ammonia and sodium hydroxide",
+   "tests for sulfate and halide anions",
+   "test for sulfur dioxide with acidified potassium manganate(VII)",
+   "test for water with anhydrous copper(II) sulfate or cobalt(II) chloride",
+   "identifying an unknown salt from observations"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4600,
   "tokens_out": 1324,
-  "raw": "{\n \"context\": \"Two substances, solid W and solid X, were analysed. Solid W was zinc bromide.\\n\\ntests on solid W\\n\\nComplete the expected observations.\\n\\nSolid W was dissolved in water to form solution W. Solution W was divided into three equal portions.\",\n \"tables\": [\n  {\n   \"label\": \"tests on solid X\",\n   \"rows\": [\n    [\"tests\", \"observations\"],\n    [\"test 1\\n\\nAbout 1 g of solid X was placed in a boiling tube and heated strongly. A strip of filter paper soaked in acidified aqueous potassium manganate(VII) solution was held at the mouth of the boiling tube.\", \"the acidified aqueous potassium manganate(VII) turned from purple to colourless\"],\n    [\"The remaining solid X was dissolved in water to form solution X. Solution X was divided into three equal portions.\\n\\ntest 2\\n\\n1 cm3 of dilute nitric acid and a few drops of aqueous silver nitrate were added to the first portion of solution X.\", \"no change\"],\n    [\"test 3\\n\\n1 cm3 of dilute nitric acid and a few drops of aqueous barium nitrate were added to the second portion of solution X.\", \"a white precipitate formed\"],\n    [\"test 4\\n\\nAqueous sodium hydroxide was added dropwise and then in excess to the third portion of solution X.\", \"a green precipitate formed and remained in excess\"]\n   ]\n  }\n ],\n \"figures\": [],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 2, \"text\": \"To the first portion of solution W, aqueous ammonia was added dropwise and then in excess.\"},\n  {\"label\": \"(b)\", \"marks\": 1, \"text\": \"To the second portion of solution W, 1 cm3 of dilute nitric acid followed by a few drops of aqueous barium nitrate were added.\"},\n  {\"label\": \"(c)\", \"marks\": 1, \"text\": \"To the third portion of solution W, 1 cm3 of dilute nitric acid followed by a few drops of aqueous silver nitrate were added.\"},\n  {\"label\": \"(d)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(d)(i)\", \"marks\": 1, \"text\": \"Name the gas given off in test 1.\"},\n  {\"label\": \"(d)(ii)\", \"marks\": 2, \"text\": \"Water vapour is also given off in test 1.\\n\\nGive a chemical test for water and the expected observation if water is present.\\n\\nsubstance used\\nobservation\"},\n  {\"label\": \"(e)\", \"marks\": 2, \"text\": \"Identify solid X.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)\", \"marks\": 2, \"points\": [\"M1 white precipitate\", \"M2 dissolves\"]},\n  {\"label\": \"(b)\", \"marks\": 1, \"points\": [\"no change / (remains) colourless\"]},\n  {\"label\": \"(c)\", \"marks\": 1, \"points\": [\"cream precipitate\"]},\n  {\"label\": \"(d)(i)\", \"marks\": 1, \"points\": [\"sulfur dioxide\"]},\n  {\"label\": \"(d)(ii)\", \"marks\": 2, \"points\": [\"M1 anhydrous cobalt(II) chloride (1)\", \"M2 (changes from blue to) pink (1)\", \"OR\", \"M1 anhydrous copper(II) sulfate (1)\", \"M2 (changes from white to) blue (1)\"]},\n  {\"label\": \"(e)\", \"marks\": 2, \"points\": [\"iron(II) / Fe2+\", \"sulfate / SO4 2-\"]}\n ],\n \"concepts\": [\"tests for cations using aqueous ammonia and sodium hydroxide\", \"tests for sulfate and halide anions\", \"test for sulfur dioxide with acidified potassium manganate(VII)\", \"test for water with anhydrous copper(II) sulfate or cobalt(II) chloride\", \"identifying an unknown salt from observations\"]\n}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-100": {
   "context": "Iron rusts slowly when exposed to water and air. There is an increase in mass when iron rusts as the insoluble solid hydrated iron(III) oxide forms.\n\nCast iron, mild steel and stainless steel are all alloys that contain iron.",
@@ -703,16 +822,17 @@
    "reading graph by construction"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points",
-   "(c): 5 marks but only 4 mark points",
-   "(h): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 10113,
   "tokens_out": 2322,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points",
+   "(c): 5 marks but only 4 mark points",
+   "(h): 2 marks but only 1 mark points"
+  ]
  },
  "p6-124": {
   "context": "Magnesium sulfate is a salt. Magnesium sulfate is soluble in water.\n\nThe solubility of a salt is the mass of the salt, in g, that dissolves in 100 cm3 of water at a specified temperature.",
@@ -758,14 +878,237 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p6-126": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigates how the rate of reaction between dilute hydrochloric acid and aqueous sodium thiosulfate changes as the concentration of the aqueous sodium thiosulfate decreases. During the reaction, the solution slowly becomes cloudy. As the solution becomes cloudy, it becomes more difficult to see through the solution.\n\nThe student does five experiments.\n\nExperiment 1\n- Use a 50 cm3 measuring cylinder to pour 50 cm3 of aqueous sodium thiosulfate into a 100 cm3 beaker.\n- Use a 10 cm3 measuring cylinder to pour 5 cm3 of dilute hydrochloric acid into the beaker containing the aqueous sodium thiosulfate.\n- Immediately start a stop-watch and stir the contents of the beaker.\n- Stand the beaker on a printed sheet and look down from above the beaker as shown in Fig. 2.1.\n- When the text on the printed sheet is not visible, stop the stop-watch and record the time to the nearest whole number of seconds.\n- Empty the contents of the beaker and rinse the beaker with distilled water.\n\nExperiment 2\n- Repeat Experiment 1 using 40 cm3 of aqueous sodium thiosulfate instead of 50 cm3. Use the 50 cm3 measuring cylinder to add 10 cm3 of distilled water to the beaker before adding the dilute hydrochloric acid.\n\nExperiment 3\n- Repeat Experiment 2 using 30 cm3 of aqueous sodium thiosulfate and 20 cm3 of distilled water.\n\nExperiment 4\n- Repeat Experiment 2 using 25 cm3 of aqueous sodium thiosulfate and 25 cm3 of distilled water.\n\nExperiment 5\n- Repeat Experiment 2 using 20 cm3 of aqueous sodium thiosulfate and 30 cm3 of distilled water.",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "experiment",
+      "volume of aqueous sodium thiosulfate / cm3",
+      "volume of distilled water / cm3",
+      "volume of dilute hydrochloric acid / cm3",
+      "stop-watch diagram",
+      "time taken for text to not be visible / s"
+     ],
+     [
+      "1",
+      "50",
+      "0",
+      "5",
+      "(stop-watch diagram)",
+      ""
+     ],
+     [
+      "2",
+      "",
+      "",
+      "",
+      "(stop-watch diagram)",
+      ""
+     ],
+     [
+      "3",
+      "",
+      "",
+      "",
+      "(stop-watch diagram)",
+      ""
+     ],
+     [
+      "4",
+      "",
+      "",
+      "",
+      "(stop-watch diagram)",
+      ""
+     ],
+     [
+      "5",
+      "",
+      "",
+      "",
+      "(stop-watch diagram)",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 2.1",
+    "description": "A 100 cm3 beaker containing aqueous sodium thiosulfate and dilute hydrochloric acid mixture stands on a printed sheet with printed text. An eye above looks down into the beaker."
+   },
+   {
+    "label": "Stop-watch diagrams",
+    "description": "Five stop-watch dials in Table 2.1 with a seconds hand and a minutes dial; readings not transcribed here."
+   },
+   {
+    "label": "Fig. 2.2",
+    "description": "Blank graph grid. x-axis: volume of aqueous sodium thiosulfate / cm3 from 20 to 50 labelled at 20, 25, 30, 35, 40, 45, 50. y-axis: time taken for text to not be visible / s, with no scale given (student to add)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 3,
+    "text": "Use the information in the description of the experiments and the stop-watch diagrams to complete Table 2.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 4,
+    "text": "Write a suitable scale on the y-axis and plot the results from Experiments 1 to 5 on Fig. 2.2.\n\nDraw a curve of best fit."
+   },
+   {
+    "label": "(c)",
+    "marks": 0,
+    "text": "The relative rate of reaction in each experiment is calculated using the equation shown.\n\nrelative rate of reaction = 1 / time taken"
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "Calculate the relative rate of reaction in Experiment 1.\nDo not give units for your answer."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "text": "State in which Experiment, 1, 2, 3, 4 or 5, the relative rate of reaction was greatest."
+   },
+   {
+    "label": "(d)",
+    "marks": 0,
+    "text": "In each experiment the total volume of aqueous sodium thiosulfate and distilled water is constant."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "text": "Calculate the volume of distilled water needed when the volume of aqueous sodium thiosulfate is 37 cm3."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 2,
+    "text": "From your graph in Fig. 2.2, deduce the time for the text to not be visible when the volume of aqueous sodium thiosulfate is 37 cm3.\n\nShow clearly on Fig. 2.2 how you worked out your answer."
+   },
+   {
+    "label": "(d)(iii)",
+    "marks": 1,
+    "text": "Explain why the total volume of aqueous sodium thiosulfate and distilled water is kept constant."
+   },
+   {
+    "label": "(e)(i)",
+    "marks": 1,
+    "text": "State why measuring the volume of the dilute hydrochloric acid with a burette instead of a measuring cylinder would be an improvement."
+   },
+   {
+    "label": "(e)(ii)",
+    "marks": 1,
+    "text": "Explain why it is not possible to use a volumetric pipette to measure the volume of aqueous sodium thiosulfate in each experiment."
+   },
+   {
+    "label": "(f)",
+    "marks": 2,
+    "text": "Explain why it is important not to change the size of the beaker to a larger beaker during the investigation."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 3,
+    "points": [
+     "M1 volume of aqueous sodium thiosulfate and volume of water correctly recorded for all five experiments and volume of dilute hydrochloric acid shown as 5 cm3 for all experiments: (50, 0, 5), (40, 10, 5), (30, 20, 5), (25, 25, 5), (20, 30, 5)",
+     "M2 all five stop clock reading correct: 30, 37, 49, 59, 73",
+     "M3 all times in whole number of seconds only"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 4,
+    "points": [
+     "M1 y-axis linear scale linear and points extend over more than half of the y-axis",
+     "M2 and M3 all points plotted correctly",
+     "M4 line of best fit"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "correct evaluation of 1 ÷ time for experiment one. expected answer is 1 / 30 = 0.033"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "points": [
+     "1"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "points": [
+     "M1 13",
+     "M2 cm3"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 2,
+    "points": [
+     "M1 correct working shown at 37 cm3 on graph to show where value read",
+     "M2 correct reading from their working shown on graph."
+    ]
+   },
+   {
+    "label": "(d)(iii)",
+    "marks": 1,
+    "points": [
+     "so depth of liquid in beaker is the same in all experiments / so concentration of dilute hydrochloric acid in mixture is the same for all experiments"
+    ]
+   },
+   {
+    "label": "(e)(i)",
+    "marks": 1,
+    "points": [
+     "a burette is more accurate than a measuring cylinder"
+    ]
+   },
+   {
+    "label": "(e)(ii)",
+    "marks": 1,
+    "points": [
+     "Any one from: volume of aqueous sodium thiosulfate is not 25 cm3",
+     "volume of aqueous sodium thiosulfate is not constant / fixed",
+     "volumetric pipettes not available in those sizes"
+    ]
+   },
+   {
+    "label": "(f)",
+    "marks": 2,
+    "points": [
+     "M1 (different size beaker would) change depth",
+     "M2 so changes time measured"
+    ]
+   }
+  ],
+  "concepts": [
+   "rate of reaction and concentration",
+   "sodium thiosulfate and hydrochloric acid disappearing cross",
+   "relative rate = 1/time",
+   "graph plotting and interpolation",
+   "control of variables (constant total volume, beaker size)",
+   "measuring apparatus accuracy"
+  ],
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 9293,
   "tokens_out": 2741,
-  "raw": "{\"context\":\"A student investigates how the rate of reaction between dilute hydrochloric acid and aqueous sodium thiosulfate changes as the concentration of the aqueous sodium thiosulfate decreases. During the reaction, the solution slowly becomes cloudy. As the solution becomes cloudy, it becomes more difficult to see through the solution.\\n\\nThe student does five experiments.\\n\\nExperiment 1\\n- Use a 50 cm3 measuring cylinder to pour 50 cm3 of aqueous sodium thiosulfate into a 100 cm3 beaker.\\n- Use a 10 cm3 measuring cylinder to pour 5 cm3 of dilute hydrochloric acid into the beaker containing the aqueous sodium thiosulfate.\\n- Immediately start a stop-watch and stir the contents of the beaker.\\n- Stand the beaker on a printed sheet and look down from above the beaker as shown in Fig. 2.1.\\n- When the text on the printed sheet is not visible, stop the stop-watch and record the time to the nearest whole number of seconds.\\n- Empty the contents of the beaker and rinse the beaker with distilled water.\\n\\nExperiment 2\\n- Repeat Experiment 1 using 40 cm3 of aqueous sodium thiosulfate instead of 50 cm3. Use the 50 cm3 measuring cylinder to add 10 cm3 of distilled water to the beaker before adding the dilute hydrochloric acid.\\n\\nExperiment 3\\n- Repeat Experiment 2 using 30 cm3 of aqueous sodium thiosulfate and 20 cm3 of distilled water.\\n\\nExperiment 4\\n- Repeat Experiment 2 using 25 cm3 of aqueous sodium thiosulfate and 25 cm3 of distilled water.\\n\\nExperiment 5\\n- Repeat Experiment 2 using 20 cm3 of aqueous sodium thiosulfate and 30 cm3 of distilled water.\",\"tables\":[{\"label\":\"Table 2.1\",\"rows\":[[\"experiment\",\"volume of aqueous sodium thiosulfate / cm3\",\"volume of distilled water / cm3\",\"volume of dilute hydrochloric acid / cm3\",\"stop-watch diagram\",\"time taken for text to not be visible / s\"],[\"1\",\"50\",\"0\",\"5\",\"(stop-watch diagram)\",\"\"],[\"2\",\"\",\"\",\"\",\"(stop-watch diagram)\",\"\"],[\"3\",\"\",\"\",\"\",\"(stop-watch diagram)\",\"\"],[\"4\",\"\",\"\",\"\",\"(stop-watch diagram)\",\"\"],[\"5\",\"\",\"\",\"\",\"(stop-watch diagram)\",\"\"]]}],\"figures\":[{\"label\":\"Fig. 2.1\",\"description\":\"A 100 cm3 beaker containing aqueous sodium thiosulfate and dilute hydrochloric acid mixture stands on a printed sheet with printed text. An eye above looks down into the beaker.\"},{\"label\":\"Stop-watch diagrams\",\"description\":\"Five stop-watch dials in Table 2.1 with a seconds hand and a minutes dial; readings not transcribed here.\"},{\"label\":\"Fig. 2.2\",\"description\":\"Blank graph grid. x-axis: volume of aqueous sodium thiosulfate / cm3 from 20 to 50 labelled at 20, 25, 30, 35, 40, 45, 50. y-axis: time taken for text to not be visible / s, with no scale given (student to add).\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":3,\"text\":\"Use the information in the description of the experiments and the stop-watch diagrams to complete Table 2.1.\"},{\"label\":\"(b)\",\"marks\":4,\"text\":\"Write a suitable scale on the y-axis and plot the results from Experiments 1 to 5 on Fig. 2.2.\\n\\nDraw a curve of best fit.\"},{\"label\":\"(c)\",\"marks\":0,\"text\":\"The relative rate of reaction in each experiment is calculated using the equation shown.\\n\\nrelative rate of reaction = 1 / time taken\"},{\"label\":\"(c)(i)\",\"marks\":1,\"text\":\"Calculate the relative rate of reaction in Experiment 1.\\nDo not give units for your answer.\"},{\"label\":\"(c)(ii)\",\"marks\":1,\"text\":\"State in which Experiment, 1, 2, 3, 4 or 5, the relative rate of reaction was greatest.\"},{\"label\":\"(d)\",\"marks\":0,\"text\":\"In each experiment the total volume of aqueous sodium thiosulfate and distilled water is constant.\"},{\"label\":\"(d)(i)\",\"marks\":2,\"text\":\"Calculate the volume of distilled water needed when the volume of aqueous sodium thiosulfate is 37 cm3.\"},{\"label\":\"(d)(ii)\",\"marks\":2,\"text\":\"From your graph in Fig. 2.2, deduce the time for the text to not be visible when the volume of aqueous sodium thiosulfate is 37 cm3.\\n\\nShow clearly on Fig. 2.2 how you worked out your answer.\"},{\"label\":\"(d)(iii)\",\"marks\":1,\"text\":\"Explain why the total volume of aqueous sodium thiosulfate and distilled water is kept constant.\"},{\"label\":\"(e)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(e)(i)\",\"marks\":1,\"text\":\"State why measuring the volume of the dilute hydrochloric acid with a burette instead of a measuring cylinder would be an improvement.\"},{\"label\":\"(e)(ii)\",\"marks\":1,\"text\":\"Explain why it is not possible to use a volumetric pipette to measure the volume of aqueous sodium thiosulfate in each experiment.\"},{\"label\":\"(f)\",\"marks\":2,\"text\":\"Explain why it is important not to change the size of the beaker to a larger beaker during the investigation.\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":3,\"points\":[\"M1 volume of aqueous sodium thiosulfate and volume of water correctly recorded for all five experiments and volume of dilute hydrochloric acid shown as 5 cm3 for all experiments: (50, 0, 5), (40, 10, 5), (30, 20, 5), (25, 25, 5), (20, 30, 5)\",\"M2 all five stop clock reading correct: 30, 37, 49, 59, 73\",\"M3 all times in whole number of seconds only\"]},{\"label\":\"(b)\",\"marks\":4,\"points\":[\"M1 y-axis linear scale linear and points extend over more than half of the y-axis\",\"M2 and M3 all points plotted correctly\",\"M4 line of best fit\"]},{\"label\":\"(c)(i)\",\"marks\":1,\"points\":[\"correct evaluation of 1 ÷ time for experiment one. expected answer is 1 / 30 = 0.033\"]},{\"label\":\"(c)(ii)\",\"marks\":1,\"points\":[\"1\"]},{\"label\":\"(d)(i)\",\"marks\":2,\"points\":[\"M1 13\",\"M2 cm3\"]},{\"label\":\"(d)(ii)\",\"marks\":2,\"points\":[\"M1 correct working shown at 37 cm3 on graph to show where value read\",\"M2 correct reading from their working shown on graph.\"]},{\"label\":\"(d)(iii)\",\"marks\":1,\"points\":[\"so depth of liquid in beaker is the same in all experiments / so concentration of dilute hydrochloric acid in mixture is the same for all experiments\"]},{\"label\":\"(e)(i)\",\"marks\":1,\"points\":[\"a burette is more accurate than a measuring cylinder\"]},{\"label\":\"(e)(ii)\",\"marks\":1,\"points\":[\"Any one from: volume of aqueous sodium thiosulfate is not 25 cm3\",\"volume of aqueous sodium thiosulfate is not constant / fixed\",\"volumetric pipettes not available in those sizes\"]},{\"label\":\"(f)\",\"marks\":2,\"points\":[\"M1 (different size beaker would) change depth\",\"M2 so changes time measured\"]}],\"concepts\":[\"rate of reaction and concentration\",\"sodium thiosulfate and hydrochloric acid disappearing cross\",\"relative rate = 1/time\",\"graph plotting and interpolation\",\"control of variables (constant total volume, beaker size)\",\"measuring apparatus accuracy\"]}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-76": {
   "context": "Greaseaway and Kitchenclean are two solutions used as household cleaners that contain aqueous ammonia.",
@@ -1863,15 +2206,16 @@
    "improving accuracy: pipette/burette, lid"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 3 marks but only 2 mark points",
-   "(c): 5 marks but only 4 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7226,
   "tokens_out": 2206,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 3 marks but only 2 mark points",
+   "(c): 5 marks but only 4 mark points"
+  ]
  },
  "p6-48": {
   "context": "The leaves of some trees contain coloured substances which can be used as pH indicators. These coloured substances are soluble in ethanol but insoluble in water.\n\nYou should assume that nothing else in the leaves is soluble in ethanol.",
@@ -1917,14 +2261,242 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p6-38": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigated the reaction between two different solutions of aqueous sodium carbonate, solution K and solution L, and dilute hydrochloric acid using two different indicators.\n\nTwo experiments were done.\n\nExperiment 1\n- A burette was rinsed with water and then with the dilute hydrochloric acid.\n- The burette was filled with dilute hydrochloric acid. Some of the dilute hydrochloric acid was run out of the burette so that the level of the dilute hydrochloric acid was on the burette scale.\n- Using a measuring cylinder, 25 cm3 of solution K was poured into a conical flask.\n- Five drops of methyl orange indicator and five drops of thymolphthalein indicator were added to the conical flask.\n- The conical flask was placed on a white tile.\n- Dilute hydrochloric acid was added slowly from the burette to the conical flask, while the flask was swirled, until the solution turned yellow. This is the first colour change.\n- More dilute hydrochloric acid from the burette was added to the conical flask, while swirling the flask, until the solution changed colour again. This is the second colour change.",
+  "tables": [
+   {
+    "label": "Table (a) Experiment 1",
+    "rows": [
+     [
+      "",
+      "Experiment 1"
+     ],
+     [
+      "burette reading at first colour change / cm3",
+      ""
+     ],
+     [
+      "final burette reading at second colour change / cm3",
+      ""
+     ],
+     [
+      "initial burette reading / cm3",
+      ""
+     ],
+     [
+      "volume of dilute hydrochloric acid added for first colour change / cm3",
+      ""
+     ],
+     [
+      "total volume of dilute hydrochloric acid added for second colour change / cm3",
+      ""
+     ]
+    ]
+   },
+   {
+    "label": "Table (b) Experiment 2",
+    "rows": [
+     [
+      "",
+      "Experiment 2"
+     ],
+     [
+      "burette reading at first colour change / cm3",
+      ""
+     ],
+     [
+      "final burette reading at second colour change / cm3",
+      ""
+     ],
+     [
+      "initial burette reading / cm3",
+      ""
+     ],
+     [
+      "volume of dilute hydrochloric acid added for first colour change / cm3",
+      ""
+     ],
+     [
+      "total volume of dilute hydrochloric acid added for second colour change / cm3",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Burette diagrams (a)",
+    "description": "Three burette diagrams for Experiment 1. Initial burette reading: scale marks 1, 2, 3; liquid level just below 1.5 (between 1 and 2). Burette reading at first colour change: marks 11, 12, 13; level at 12. Burette reading at second colour change: marks 22, 23, 24; level between 22 and 23. Each scale has 0.1 cm3 subdivisions."
+   },
+   {
+    "label": "Burette diagrams (b)",
+    "description": "Three burette diagrams for Experiment 2. Initial burette reading: marks 3, 4, 5; level just below 4. Burette reading at first colour change: marks 19, 20, 21; level just below 20 (between 19 and 20). Burette reading at second colour change: marks 35, 36, 37; level just below 35 (between 35 and 36)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 3,
+    "text": "Use the burette diagrams to complete the table for Experiment 1."
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "text": "Experiment 2\n- The conical flask was emptied and rinsed with distilled water.\n- Experiment 1 was repeated using solution L instead of solution K.\n\nUse the burette diagrams to complete the table for Experiment 2."
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "text": "State the colour change observed at the end-point when dilute hydrochloric acid is added to methyl orange in an alkaline solution.\n\nfrom ... to ..."
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "text": "For Experiment 1, compare the volume of dilute hydrochloric acid needed for the first colour change with the volume of dilute hydrochloric acid for the second colour change."
+   },
+   {
+    "label": "(e)",
+    "marks": 3,
+    "text": "Compare the concentration of solution K used in Experiment 1 to the concentration of solution L used in Experiment 2.\nExplain your answer."
+   },
+   {
+    "label": "(f)(i)",
+    "marks": 2,
+    "text": "Deduce the volume of dilute hydrochloric acid needed for the second colour change when Experiment 2 is repeated using 50 cm3 of solution L."
+   },
+   {
+    "label": "(f)(ii)",
+    "marks": 1,
+    "text": "State why using 50 cm3 of solution L would cause a problem."
+   },
+   {
+    "label": "(g)",
+    "marks": 1,
+    "text": "State the advantage of using a pipette instead of the measuring cylinder in these experiments."
+   },
+   {
+    "label": "(h)",
+    "marks": 1,
+    "text": "Explain why the conical flask was swirled as the dilute hydrochloric acid was added from the burette."
+   },
+   {
+    "label": "(i)",
+    "marks": 0,
+    "text": "At the start of Experiment 1, the burette was rinsed with water and then with dilute hydrochloric acid.\nAt the start of Experiment 2, the conical flask was rinsed with water but not with solution L."
+   },
+   {
+    "label": "(i)(i)",
+    "marks": 1,
+    "text": "Explain why the conical flask was rinsed with water."
+   },
+   {
+    "label": "(i)(ii)",
+    "marks": 1,
+    "text": "Explain why the conical flask was not rinsed with solution L in Experiment 2."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 3,
+    "points": [
+     "all values in (a) to 1 dp or better and to a consistent number of dp",
+     "all burette reading correct (12.0/12, 22.4, 1.6)",
+     "both titres correct (10.4, 20.8)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "points": [
+     "all burette readings correct (19.7 35.3, 4.1)",
+     "all readings in the correct cells (initial reading is the smallest and second colour change is the largest)",
+     "both titres correct (15.6, 31.2)"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "points": [
+     "(from) yellow (to) orange"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "points": [
+     "a greater volume is required to reach the second end point",
+     "double"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 3,
+    "points": [
+     "smaller volume (of acid) is required for K (experiment 1) OR larger volume (of acid) is required for L (Experiment 2)",
+     "(so) L (Experiment 2) is more concentrated than K (Experiment 1) OR (so) K (Experiment 1) is less concentrated than L (Experiment 2)",
+     "answer is quantitative. Either L is 1.5 x concentration of K OR the volume of acid for L is 1.5 x the volume of acid for K"
+    ]
+   },
+   {
+    "label": "(f)(i)",
+    "marks": 2,
+    "points": [
+     "numerical answer which is 2 x answer for second colour change in results table for Experiment 2",
+     "cm3"
+    ]
+   },
+   {
+    "label": "(f)(ii)",
+    "marks": 1,
+    "points": [
+     "more than can fit into burette"
+    ]
+   },
+   {
+    "label": "(g)",
+    "marks": 1,
+    "points": [
+     "(more) accurate"
+    ]
+   },
+   {
+    "label": "(h)",
+    "marks": 1,
+    "points": [
+     "to mix the solutions"
+    ]
+   },
+   {
+    "label": "(i)(i)",
+    "marks": 1,
+    "points": [
+     "to clean / remove residues (of Experiment 1 from the flask)"
+    ]
+   },
+   {
+    "label": "(i)(ii)",
+    "marks": 1,
+    "points": [
+     "it would add an unknown volume of solution L"
+    ]
+   }
+  ],
+  "concepts": [
+   "titration with two indicators",
+   "methyl orange colour change yellow to orange",
+   "burette reading and titre calculation",
+   "comparing concentration from volumes of acid",
+   "apparatus choice: pipette vs measuring cylinder",
+   "rinsing apparatus"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 7183,
   "tokens_out": 2481,
-  "raw": "{\"context\":\"A student investigated the reaction between two different solutions of aqueous sodium carbonate, solution K and solution L, and dilute hydrochloric acid using two different indicators.\\n\\nTwo experiments were done.\\n\\nExperiment 1\\n- A burette was rinsed with water and then with the dilute hydrochloric acid.\\n- The burette was filled with dilute hydrochloric acid. Some of the dilute hydrochloric acid was run out of the burette so that the level of the dilute hydrochloric acid was on the burette scale.\\n- Using a measuring cylinder, 25 cm3 of solution K was poured into a conical flask.\\n- Five drops of methyl orange indicator and five drops of thymolphthalein indicator were added to the conical flask.\\n- The conical flask was placed on a white tile.\\n- Dilute hydrochloric acid was added slowly from the burette to the conical flask, while the flask was swirled, until the solution turned yellow. This is the first colour change.\\n- More dilute hydrochloric acid from the burette was added to the conical flask, while swirling the flask, until the solution changed colour again. This is the second colour change.\",\"tables\":[{\"label\":\"Table (a) Experiment 1\",\"rows\":[[\"\",\"Experiment 1\"],[\"burette reading at first colour change / cm3\",\"\"],[\"final burette reading at second colour change / cm3\",\"\"],[\"initial burette reading / cm3\",\"\"],[\"volume of dilute hydrochloric acid added for first colour change / cm3\",\"\"],[\"total volume of dilute hydrochloric acid added for second colour change / cm3\",\"\"]]},{\"label\":\"Table (b) Experiment 2\",\"rows\":[[\"\",\"Experiment 2\"],[\"burette reading at first colour change / cm3\",\"\"],[\"final burette reading at second colour change / cm3\",\"\"],[\"initial burette reading / cm3\",\"\"],[\"volume of dilute hydrochloric acid added for first colour change / cm3\",\"\"],[\"total volume of dilute hydrochloric acid added for second colour change / cm3\",\"\"]]}],\"figures\":[{\"description\":\"Three burette diagrams for Experiment 1. Initial burette reading: scale marks 1, 2, 3; liquid level just below 1.5 (between 1 and 2). Burette reading at first colour change: marks 11, 12, 13; level at 12. Burette reading at second colour change: marks 22, 23, 24; level between 22 and 23. Each scale has 0.1 cm3 subdivisions.\",\"label\":\"Burette diagrams (a)\"},{\"label\":\"Burette diagrams (b)\",\"description\":\"Three burette diagrams for Experiment 2. Initial burette reading: marks 3, 4, 5; level just below 4. Burette reading at first colour change: marks 19, 20, 21; level just below 20 (between 19 and 20). Burette reading at second colour change: marks 35, 36, 37; level just below 35 (between 35 and 36).\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":3,\"text\":\"Use the burette diagrams to complete the table for Experiment 1.\"},{\"label\":\"(b)\",\"marks\":3,\"text\":\"Experiment 2\\n- The conical flask was emptied and rinsed with distilled water.\\n- Experiment 1 was repeated using solution L instead of solution K.\\n\\nUse the burette diagrams to complete the table for Experiment 2.\"},{\"label\":\"(c)\",\"marks\":1,\"text\":\"State the colour change observed at the end-point when dilute hydrochloric acid is added to methyl orange in an alkaline solution.\\n\\nfrom ... to ...\"},{\"label\":\"(d)\",\"marks\":2,\"text\":\"For Experiment 1, compare the volume of dilute hydrochloric acid needed for the first colour change with the volume of dilute hydrochloric acid for the second colour change.\"},{\"label\":\"(e)\",\"marks\":3,\"text\":\"Compare the concentration of solution K used in Experiment 1 to the concentration of solution L used in Experiment 2.\\nExplain your answer.\"},{\"label\":\"(f)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(f)(i)\",\"marks\":2,\"text\":\"Deduce the volume of dilute hydrochloric acid needed for the second colour change when Experiment 2 is repeated using 50 cm3 of solution L.\"},{\"label\":\"(f)(ii)\",\"marks\":1,\"text\":\"State why using 50 cm3 of solution L would cause a problem.\"},{\"label\":\"(g)\",\"marks\":1,\"text\":\"State the advantage of using a pipette instead of the measuring cylinder in these experiments.\"},{\"label\":\"(h)\",\"marks\":1,\"text\":\"Explain why the conical flask was swirled as the dilute hydrochloric acid was added from the burette.\"},{\"label\":\"(i)\",\"marks\":0,\"text\":\"At the start of Experiment 1, the burette was rinsed with water and then with dilute hydrochloric acid.\\nAt the start of Experiment 2, the conical flask was rinsed with water but not with solution L.\"},{\"label\":\"(i)(i)\",\"marks\":1,\"text\":\"Explain why the conical flask was rinsed with water.\"},{\"label\":\"(i)(ii)\",\"marks\":1,\"text\":\"Explain why the conical flask was not rinsed with solution L in Experiment 2.\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":3,\"points\":[\"all values in (a) to 1 dp or better and to a consistent number of dp\",\"all burette reading correct (12.0/12, 22.4, 1.6)\",\"both titres correct (10.4, 20.8)\"]},{\"label\":\"(b)\",\"marks\":3,\"points\":[\"all burette readings correct (19.7 35.3, 4.1)\",\"all readings in the correct cells (initial reading is the smallest and second colour change is the largest)\",\"both titres correct (15.6, 31.2)\"]},{\"label\":\"(c)\",\"marks\":1,\"points\":[\"(from) yellow (to) orange\"]},{\"label\":\"(d)\",\"marks\":2,\"points\":[\"a greater volume is required to reach the second end point\",\"double\"]},{\"label\":\"(e)\",\"marks\":3,\"points\":[\"smaller volume (of acid) is required for K (experiment 1) OR larger volume (of acid) is required for L (Experiment 2)\",\"(so) L (Experiment 2) is more concentrated than K (Experiment 1) OR (so) K (Experiment 1) is less concentrated than L (Experiment 2)\",\"answer is quantitative. Either L is 1.5 x concentration of K OR the volume of acid for L is 1.5 x the volume of acid for K\"]},{\"label\":\"(f)(i)\",\"marks\":2,\"points\":[\"numerical answer which is 2 x answer for second colour change in results table for Experiment 2\",\"cm3\"]},{\"label\":\"(f)(ii)\",\"marks\":1,\"points\":[\"more than can fit into burette\"]},{\"label\":\"(g)\",\"marks\":1,\"points\":[\"(more) accurate\"]},{\"label\":\"(h)\",\"marks\":1,\"points\":[\"to mix the solutions\"]},{\"label\":\"(i)(i)\",\"marks\":1,\"points\":[\"to clean / remove residues (of Experiment 1 from the flask)\"]},{\"label\":\"(i)(ii)\",\"marks\":1,\"points\":[\"it would add an unknown volume of solution L\"]}],\"concepts\":[\"titration with two indicators\",\"methyl orange colour change yellow to orange\",\"burette reading and titre calculation\",\"comparing concentration from volumes of acid\",\"apparatus choice: pipette vs measuring cylinder\",\"rinsing apparatus\"]}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-50": {
   "context": "A student investigated the temperature change when two different aqueous solutions of sodium hydroxide, solution G and solution H, reacted with dilute hydrochloric acid.\n\nTwo experiments were done.",
@@ -2415,15 +2987,16 @@
    "insulation reduces heat exchange"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 4 marks but only 3 mark points",
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7920,
   "tokens_out": 2048,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 4 marks but only 3 mark points",
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p6-64": {
   "context": "Solid cobalt(II) oxide is a base which is insoluble in water. It reacts very slowly with cold dilute sulfuric acid to form a solution of cobalt(II) sulfate.",
@@ -3130,14 +3703,205 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p6-122": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigates the temperature change when anhydrous lithium chloride dissolves in water.\n\nThe student does five experiments.\n\nExperiment 1\n- Use a 50 cm3 measuring cylinder to pour 40 cm3 of distilled water into a 100 cm3 beaker.\n- Use a thermometer to measure the initial temperature of the water.\n- Add a 2.0 g sample of anhydrous lithium chloride to the water in the beaker.\n- Continually stir the mixture in the beaker using the thermometer.\n- Measure the highest temperature reached by the mixture in the beaker.\n- Empty the beaker and rinse the beaker with distilled water.\n\nExperiment 2\n- Repeat Experiment 1 using 30 cm3 of distilled water instead of 40 cm3.\n\nExperiment 3\n- Repeat Experiment 1 using 25 cm3 of distilled water instead of 40 cm3.\n\nExperiment 4\n- Repeat Experiment 1 using 20 cm3 of distilled water instead of 40 cm3.\n\nExperiment 5\n- Repeat Experiment 1 using 15 cm3 of distilled water instead of 40 cm3.",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "experiment",
+      "mass of anhydrous lithium chloride / g",
+      "volume of distilled water / cm3",
+      "initial temperature / °C",
+      "thermometer diagram for highest temperature reached / °C",
+      "highest temperature reached / °C",
+      "temperature change / °C"
+     ],
+     [
+      "1",
+      "2.0",
+      "40",
+      "22.5",
+      "see figure",
+      "",
+      ""
+     ],
+     [
+      "2",
+      "",
+      "30",
+      "22.5",
+      "see figure",
+      "",
+      ""
+     ],
+     [
+      "3",
+      "",
+      "25",
+      "22.5",
+      "see figure",
+      "",
+      ""
+     ],
+     [
+      "4",
+      "",
+      "20",
+      "22.0",
+      "see figure",
+      "",
+      ""
+     ],
+     [
+      "5",
+      "",
+      "15",
+      "22.0",
+      "see figure",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Table 2.1 thermometer diagrams",
+    "description": "Thermometer scale diagrams with mercury columns. Exp 1: scale 20-30, top of column just above 25 (about 27). Exp 2: scale 20-30, top about 29. Exp 3: scale 25-35, top about 30.5. Exp 4: scale 25-35, top about 32.5. Exp 5: scale 30-40, top about 35.5."
+   },
+   {
+    "label": "Fig. 2.1",
+    "description": "Blank graph grid. x-axis: volume of water / cm3 from 10 to 45 with labels every 5. y-axis: temperature change / °C, scale not given, only 0 marked at the bottom (student must complete the scale). Grid has small squares with heavier lines at 5 cm3 intervals."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "text": "Use the information in the description of the experiments and the thermometer diagrams to complete Table 2.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 4,
+    "text": "Complete a suitable scale on the y-axis and plot your results from Experiments 1 to 5 on Fig. 2.1.\n\nDraw a line of best fit."
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "text": "Extrapolate the line on your graph in Fig. 2.1 to deduce the temperature change when Experiment 1 is repeated with 45 cm3 of water instead of 40 cm3 of water.\n\nShow clearly on Fig. 2.1 how you worked out your answer.\n\ntemperature change ="
+   },
+   {
+    "label": "(d)",
+    "marks": 1,
+    "text": "The energy, in J, given out when 2.0 g of anhydrous lithium chloride dissolves is calculated using the equation shown.\n\nenergy given out = temperature change × 4.2 × volume of water\n\nCalculate the energy given out when 2.0 g of anhydrous lithium chloride dissolves in Experiment 5.\n\nenergy given out = ... J"
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "text": "Estimate the temperature change when Experiment 1 is repeated using 4.0 g of anhydrous lithium chloride instead of 2.0 g.\n\nGive a reason for your answer.\n\ntemperature change\nreason"
+   },
+   {
+    "label": "(f)",
+    "marks": 2,
+    "text": "Explain why the results obtained would be more accurate if the beaker used in each experiment was replaced by a polystyrene cup."
+   },
+   {
+    "label": "(g)(i)",
+    "marks": 1,
+    "text": "Explain why using a burette instead of a measuring cylinder is an improvement."
+   },
+   {
+    "label": "(g)(ii)",
+    "marks": 1,
+    "text": "Explain why standing the beaker in a water-bath is not an improvement."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "points": [
+     "all experiments have a mass of 2.0 g of lithium chloride",
+     "all temperatures and temperature changes recorded to 1 dp",
+     "all five highest temperatures recorded correctly (27.0, 29.0, 30.5, 32.5, 35.5)",
+     "all temperature changes calculated correctly (4.5, 6.5, 8.0, 10.5, 13.5)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 4,
+    "points": [
+     "y-axis scale is linear and points extend over halfway up scale",
+     "all points plotted correctly (2 marks)",
+     "best fit line"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "points": [
+     "extrapolation shown on graph, this must be a smooth continuation of line to at least a volume of 45",
+     "correct reading from their extrapolation at 45",
+     "°C"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 1,
+    "points": [
+     "850.5 OR 851"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "points": [
+     "(temperature change approximately) doubled / 9 °C",
+     "twice as much lithium chloride dissolved / used (so twice as much energy given out)"
+    ]
+   },
+   {
+    "label": "(f)",
+    "marks": 2,
+    "points": [
+     "polystyrene is a better insulator than glass / it is an insulator",
+     "less heat loss (to the surroundings)"
+    ]
+   },
+   {
+    "label": "(g)(i)",
+    "marks": 1,
+    "points": [
+     "(burette more) accurate (than measuring cylinder)"
+    ]
+   },
+   {
+    "label": "(g)(ii)",
+    "marks": 1,
+    "points": [
+     "water-bath would keep temperature constant"
+    ]
+   }
+  ],
+  "concepts": [
+   "temperature change of dissolving",
+   "reading thermometer diagrams",
+   "plotting graph and line of best fit",
+   "extrapolation",
+   "energy = temperature change × 4.2 × volume",
+   "insulation and heat loss"
+  ],
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 8172,
   "tokens_out": 2332,
-  "raw": "{\n \"context\": \"A student investigates the temperature change when anhydrous lithium chloride dissolves in water.\\n\\nThe student does five experiments.\\n\\nExperiment 1\\n- Use a 50 cm3 measuring cylinder to pour 40 cm3 of distilled water into a 100 cm3 beaker.\\n- Use a thermometer to measure the initial temperature of the water.\\n- Add a 2.0 g sample of anhydrous lithium chloride to the water in the beaker.\\n- Continually stir the mixture in the beaker using the thermometer.\\n- Measure the highest temperature reached by the mixture in the beaker.\\n- Empty the beaker and rinse the beaker with distilled water.\\n\\nExperiment 2\\n- Repeat Experiment 1 using 30 cm3 of distilled water instead of 40 cm3.\\n\\nExperiment 3\\n- Repeat Experiment 1 using 25 cm3 of distilled water instead of 40 cm3.\\n\\nExperiment 4\\n- Repeat Experiment 1 using 20 cm3 of distilled water instead of 40 cm3.\\n\\nExperiment 5\\n- Repeat Experiment 1 using 15 cm3 of distilled water instead of 40 cm3.\",\n \"tables\": [\n  {\"label\": \"Table 2.1\", \"rows\": [\n   [\"experiment\", \"mass of anhydrous lithium chloride / g\", \"volume of distilled water / cm3\", \"initial temperature / °C\", \"thermometer diagram for highest temperature reached / °C\", \"highest temperature reached / °C\", \"temperature change / °C\"],\n   [\"1\", \"2.0\", \"40\", \"22.5\", \"see figure\", \"\", \"\"],\n   [\"2\", \"\", \"30\", \"22.5\", \"see figure\", \"\", \"\"],\n   [\"3\", \"\", \"25\", \"22.5\", \"see figure\", \"\", \"\"],\n   [\"4\", \"\", \"20\", \"22.0\", \"see figure\", \"\", \"\"],\n   [\"5\", \"\", \"15\", \"22.0\", \"see figure\", \"\", \"\"]\n  ]}\n ],\n \"figures\": [\n  {\"label\": \"Table 2.1 thermometer diagrams\", \"description\": \"Thermometer scale diagrams with mercury columns. Exp 1: scale 20-30, top of column just above 25 (about 27). Exp 2: scale 20-30, top about 29. Exp 3: scale 25-35, top about 30.5. Exp 4: scale 25-35, top about 32.5. Exp 5: scale 30-40, top about 35.5.\"},\n  {\"label\": \"Fig. 2.1\", \"description\": \"Blank graph grid. x-axis: volume of water / cm3 from 10 to 45 with labels every 5. y-axis: temperature change / °C, scale not given, only 0 marked at the bottom (student must complete the scale). Grid has small squares with heavier lines at 5 cm3 intervals.\"}\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 4, \"text\": \"Use the information in the description of the experiments and the thermometer diagrams to complete Table 2.1.\"},\n  {\"label\": \"(b)\", \"marks\": 4, \"text\": \"Complete a suitable scale on the y-axis and plot your results from Experiments 1 to 5 on Fig. 2.1.\\n\\nDraw a line of best fit.\"},\n  {\"label\": \"(c)\", \"marks\": 3, \"text\": \"Extrapolate the line on your graph in Fig. 2.1 to deduce the temperature change when Experiment 1 is repeated with 45 cm3 of water instead of 40 cm3 of water.\\n\\nShow clearly on Fig. 2.1 how you worked out your answer.\\n\\ntemperature change =\"},\n  {\"label\": \"(d)\", \"marks\": 1, \"text\": \"The energy, in J, given out when 2.0 g of anhydrous lithium chloride dissolves is calculated using the equation shown.\\n\\nenergy given out = temperature change × 4.2 × volume of water\\n\\nCalculate the energy given out when 2.0 g of anhydrous lithium chloride dissolves in Experiment 5.\\n\\nenergy given out = ... J\"},\n  {\"label\": \"(e)\", \"marks\": 2, \"text\": \"Estimate the temperature change when Experiment 1 is repeated using 4.0 g of anhydrous lithium chloride instead of 2.0 g.\\n\\nGive a reason for your answer.\\n\\ntemperature change\\nreason\"},\n  {\"label\": \"(f)\", \"marks\": 2, \"text\": \"Explain why the results obtained would be more accurate if the beaker used in each experiment was replaced by a polystyrene cup.\"},\n  {\"label\": \"(g)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(g)(i)\", \"marks\": 1, \"text\": \"Explain why using a burette instead of a measuring cylinder is an improvement.\"},\n  {\"label\": \"(g)(ii)\", \"marks\": 1, \"text\": \"Explain why standing the beaker in a water-bath is not an improvement.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)\", \"marks\": 4, \"points\": [\"all experiments have a mass of 2.0 g of lithium chloride\", \"all temperatures and temperature changes recorded to 1 dp\", \"all five highest temperatures recorded correctly (27.0, 29.0, 30.5, 32.5, 35.5)\", \"all temperature changes calculated correctly (4.5, 6.5, 8.0, 10.5, 13.5)\"]},\n  {\"label\": \"(b)\", \"marks\": 4, \"points\": [\"y-axis scale is linear and points extend over halfway up scale\", \"all points plotted correctly (2 marks)\", \"best fit line\"]},\n  {\"label\": \"(c)\", \"marks\": 3, \"points\": [\"extrapolation shown on graph, this must be a smooth continuation of line to at least a volume of 45\", \"correct reading from their extrapolation at 45\", \"°C\"]},\n  {\"label\": \"(d)\", \"marks\": 1, \"points\": [\"850.5 OR 851\"]},\n  {\"label\": \"(e)\", \"marks\": 2, \"points\": [\"(temperature change approximately) doubled / 9 °C\", \"twice as much lithium chloride dissolved / used (so twice as much energy given out)\"]},\n  {\"label\": \"(f)\", \"marks\": 2, \"points\": [\"polystyrene is a better insulator than glass / it is an insulator\", \"less heat loss (to the surroundings)\"]},\n  {\"label\": \"(g)(i)\", \"marks\": 1, \"points\": [\"(burette more) accurate (than measuring cylinder)\"]},\n  {\"label\": \"(g)(ii)\", \"marks\": 1, \"points\": [\"water-bath would keep temperature constant\"]}\n ],\n \"concepts\": [\"temperature change of dissolving\", \"reading thermometer diagrams\", \"plotting graph and line of best fit\", \"extrapolation\", \"energy = temperature change × 4.2 × volume\", \"insulation and heat loss\"]\n}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-119": {
   "context": "A student tests two solids: solid F and solid G.\n\nTests on solid F\n\nSolid F is calcium carbonate.",
@@ -3259,14 +4023,119 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p6-133": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Eggshells are made from a mixture of calcium carbonate and other insoluble substances.\n\nCalcium carbonate reacts with dilute hydrochloric acid. The equation for the reaction is shown.\n\nCaCO3(s) + 2HCl(aq) → CaCl2(aq) + H2O(l) + CO2(g)\n\nThe other substances in eggshells do not react with dilute hydrochloric acid.\n\nA student finds the percentage by mass of calcium carbonate in an eggshell.\n\nFig. 1.1 shows the first three steps of the method the student uses.",
+  "tables": [
+   {
+    "label": "Table 1.1",
+    "rows": [
+     [
+      "mass of small pieces of eggshell / g",
+      "2.00"
+     ],
+     [
+      "mass of dry residue after filtration / g",
+      "0.11"
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Three steps. Step 1: Grind the eggshell into small pieces; a mortar and pestle with eggshell pieces in the mortar (labelled mortar, pestle, eggshell). Step 2: Find the mass of the small pieces of eggshell; a balance with small pieces of eggshell on the pan (labelled small pieces of eggshell, balance). Step 3: Add the small pieces of eggshell to excess dilute hydrochloric acid and warm the mixture while stirring it with a glass rod; a conical flask on a gauze on a tripod, heated by a Bunsen burner, containing dilute hydrochloric acid and small pieces of eggshell, with a glass rod in the flask (labelled glass rod, conical flask, small pieces of eggshell, dilute hydrochloric acid)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Describe what is seen when the calcium carbonate in the eggshell reacts with dilute hydrochloric acid."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "text": "Describe what the student should do to make sure the acid is in excess and all of the calcium carbonate has reacted."
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "After step 3, the student filters the mixture to obtain the unreacted solid left from the eggshell."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "text": "Draw a labelled diagram of the apparatus the student should use to filter the mixture."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "text": "After the filtration, the student washes the residue.\n\nIdentify the two substances removed from the residue by washing.\n\nsubstance 1\nsubstance 2"
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 2,
+    "text": "After washing the residue, the student dries the residue in an oven. The student then measures the mass of the dry residue.\n\nThe masses the student records are shown in Table 1.1.\n\nUse the data in Table 1.1 to calculate the percentage by mass of calcium carbonate in the eggshell.\n\npercentage of calcium carbonate ="
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "effervescence/fizzing/bubbles"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "points": [
+     "M1 test with universal indicator",
+     "M2 turns red/orange",
+     "OR",
+     "M1 add (more) acid",
+     "M2 no fizzing/bubbles/effervescence"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "points": [
+     "M1 diagram showing filter paper in a funnel (both funnel and paper must be visible)",
+     "M2 labels"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "points": [
+     "M1 (dilute) hydrochloric acid",
+     "M2 calcium chloride"
+    ]
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 2,
+    "points": [
+     "M1 2.00 – 0.11 = 1.89",
+     "M2 (1.89 ÷ 2.00) × 100 = 94.5"
+    ]
+   }
+  ],
+  "concepts": [
+   "reaction of carbonate with acid gives effervescence",
+   "excess acid test with universal indicator",
+   "filtration with funnel and filter paper",
+   "washing residue removes soluble substances",
+   "percentage by mass calculation"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4941,
   "tokens_out": 1505,
-  "raw": "{\n \"context\": \"Eggshells are made from a mixture of calcium carbonate and other insoluble substances.\\n\\nCalcium carbonate reacts with dilute hydrochloric acid. The equation for the reaction is shown.\\n\\nCaCO3(s) + 2HCl(aq) → CaCl2(aq) + H2O(l) + CO2(g)\\n\\nThe other substances in eggshells do not react with dilute hydrochloric acid.\\n\\nA student finds the percentage by mass of calcium carbonate in an eggshell.\\n\\nFig. 1.1 shows the first three steps of the method the student uses.\",\n \"tables\": [\n  {\"label\": \"Table 1.1\", \"rows\": [[\"mass of small pieces of eggshell / g\", \"2.00\"], [\"mass of dry residue after filtration / g\", \"0.11\"]]}\n ],\n \"figures\": [\n  {\"label\": \"Fig. 1.1\", \"description\": \"Three steps. Step 1: Grind the eggshell into small pieces; a mortar and pestle with eggshell pieces in the mortar (labelled mortar, pestle, eggshell). Step 2: Find the mass of the small pieces of eggshell; a balance with small pieces of eggshell on the pan (labelled small pieces of eggshell, balance). Step 3: Add the small pieces of eggshell to excess dilute hydrochloric acid and warm the mixture while stirring it with a glass rod; a conical flask on a gauze on a tripod, heated by a Bunsen burner, containing dilute hydrochloric acid and small pieces of eggshell, with a glass rod in the flask (labelled glass rod, conical flask, small pieces of eggshell, dilute hydrochloric acid).\"}\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"text\": \"Describe what is seen when the calcium carbonate in the eggshell reacts with dilute hydrochloric acid.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 2, \"text\": \"Describe what the student should do to make sure the acid is in excess and all of the calcium carbonate has reacted.\"},\n  {\"label\": \"(b)\", \"marks\": 0, \"text\": \"After step 3, the student filters the mixture to obtain the unreacted solid left from the eggshell.\"},\n  {\"label\": \"(b)(i)\", \"marks\": 2, \"text\": \"Draw a labelled diagram of the apparatus the student should use to filter the mixture.\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"text\": \"After the filtration, the student washes the residue.\\n\\nIdentify the two substances removed from the residue by washing.\\n\\nsubstance 1\\nsubstance 2\"},\n  {\"label\": \"(b)(iii)\", \"marks\": 2, \"text\": \"After washing the residue, the student dries the residue in an oven. The student then measures the mass of the dry residue.\\n\\nThe masses the student records are shown in Table 1.1.\\n\\nUse the data in Table 1.1 to calculate the percentage by mass of calcium carbonate in the eggshell.\\n\\npercentage of calcium carbonate =\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"points\": [\"effervescence/fizzing/bubbles\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 2, \"points\": [\"M1 test with universal indicator\", \"M2 turns red/orange\", \"OR\", \"M1 add (more) acid\", \"M2 no fizzing/bubbles/effervescence\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 2, \"points\": [\"M1 diagram showing filter paper in a funnel (both funnel and paper must be visible)\", \"M2 labels\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"points\": [\"M1 (dilute) hydrochloric acid\", \"M2 calcium chloride\"]},\n  {\"label\": \"(b)(iii)\", \"marks\": 2, \"points\": [\"M1 2.00 – 0.11 = 1.89\", \"M2 (1.89 ÷ 2.00) × 100 = 94.5\"]}\n ],\n \"concepts\": [\"reaction of carbonate with acid gives effervescence\", \"excess acid test with universal indicator\", \"filtration with funnel and filter paper\", \"washing residue removes soluble substances\", \"percentage by mass calculation\"]\n}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-127": {
   "context": "A student tests two solids: solid L and solid M.\n\nTests on solid L\n\nSolid L is hydrated aluminium chloride.\n\nThe student dissolves solid L in distilled water to form solution L. Solution L is divided into four approximately equal portions.",
@@ -4149,14 +5018,15 @@
    "effect of portion size on number of data points"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8519,
   "tokens_out": 2487,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p6-8": {
   "context": "Dilute hydrochloric acid reacts with calcium carbonate to make carbon dioxide gas. The apparatus shown in the diagram can be used to follow the progress of the reaction. The carbon dioxide gas leaves the flask causing the mass shown on the balance to decrease.",
@@ -4220,14 +5090,284 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p6-34": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigated the rate at which hydrogen gas is made when magnesium reacts with two different solutions of dilute hydrochloric acid, C and D, with different concentrations. The dilute hydrochloric acid was in excess in both experiments.\n\nTwo experiments were done using the apparatus shown.\n\nExperiment 1\n- A measuring cylinder was used to pour 50 cm3 of dilute hydrochloric acid C into a conical flask.\n- The initial temperature of the dilute hydrochloric acid was measured using a thermometer.\n- The apparatus was set up as shown in the diagram.\n- The bung was removed from the conical flask and a coiled 5 cm length of magnesium ribbon was added to the flask. The bung was replaced immediately and a timer started.\n- The volume of gas collected in the inverted measuring cylinder was recorded every 20 seconds for 160 seconds.\n- The final temperature of the dilute hydrochloric acid in the flask was measured using a thermometer.",
+  "tables": [
+   {
+    "label": "Table (a) temperatures",
+    "rows": [
+     [
+      "initial thermometer diagram",
+      "initial temperature / °C",
+      "final thermometer diagram",
+      "final temperature / °C"
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "label": "Table (a) gas volumes",
+    "rows": [
+     [
+      "time / s",
+      "20",
+      "40",
+      "60",
+      "80",
+      "100",
+      "120",
+      "140",
+      "160"
+     ],
+     [
+      "diagrams of inverted measuring cylinder",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "volume of gas collected / cm3",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "label": "Table (b) temperatures",
+    "rows": [
+     [
+      "initial thermometer diagram",
+      "initial temperature / °C",
+      "final thermometer diagram",
+      "final temperature / °C"
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "label": "Table (b) gas volumes",
+    "rows": [
+     [
+      "time / s",
+      "20",
+      "40",
+      "60",
+      "80",
+      "100",
+      "120",
+      "140",
+      "160"
+     ],
+     [
+      "diagrams of inverted measuring cylinder",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "volume of gas collected / cm3",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Apparatus",
+    "description": "Conical flask containing dilute hydrochloric acid, closed with a bung, rubber delivery tube leading into a trough of water and up into an inverted 100 cm3 measuring cylinder held by a clamp."
+   },
+   {
+    "label": "Thermometer and measuring cylinder diagrams",
+    "description": "Part (a): initial thermometer scale 20-30, final scale 30-40. Part (b): initial thermometer scale 20-30, final scale 25-35. Inverted measuring cylinder scale diagrams at 20 s to 160 s for each experiment; exact readings are shown only as images."
+   },
+   {
+    "label": "Graph grid",
+    "description": "Blank grid for plotting volume of gas collected / cm3 (y-axis, scale to be completed, origin 0) against time / s (x-axis 0 to 160 in steps of 20)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "text": "Use the thermometer diagrams and the diagrams of inverted measuring cylinders to complete the tables."
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "text": "Experiment 2\nExperiment 1 was repeated using 50 cm3 of dilute hydrochloric acid D instead of dilute hydrochloric acid C.\n\nUse the thermometer diagrams and the diagrams of inverted measuring cylinders to complete the tables."
+   },
+   {
+    "label": "(c)",
+    "marks": 5,
+    "text": "Complete a suitable scale on the y-axis and plot your results from Experiments 1 and 2 on the grid.\n\nDraw two smooth line graphs. The lines must pass through (0,0). Clearly label your lines."
+   },
+   {
+    "label": "(d)",
+    "marks": 3,
+    "text": "From your graph, deduce the volume of gas that was collected after 50 seconds in Experiment 2.\n\nShow clearly on the grid how you worked out your answer.\n\nvolume of gas ="
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "text": "Explain what can be deduced about the concentrations of dilute hydrochloric acid C and dilute hydrochloric acid D."
+   },
+   {
+    "label": "(f)(i)",
+    "marks": 1,
+    "text": "State what happens to the temperature of the dilute hydrochloric acid during Experiment 1."
+   },
+   {
+    "label": "(f)(ii)",
+    "marks": 1,
+    "text": "State what effect this temperature change has on the total volume of gas made when the reaction has finished."
+   },
+   {
+    "label": "(f)(iii)",
+    "marks": 1,
+    "text": "Describe a change that can be made to the apparatus or reagents to reduce the temperature change of the acid in Experiment 1."
+   },
+   {
+    "label": "(g)",
+    "marks": 1,
+    "text": "Suggest why it is important to replace the bung in the conical flask immediately after adding the magnesium ribbon."
+   },
+   {
+    "label": "(h)",
+    "marks": 1,
+    "text": "State the advantage of measuring the volume of gas collected every 10 seconds rather than every 20 seconds."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "points": [
+     "both temperatures recorded correctly (25.0, 34.0)",
+     "all eight measuring cylinder volumes correct (27, 48, 65, 78, 86, 89, 90, 90)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "points": [
+     "both temperatures recorded correctly (25.5, 31.0)",
+     "both temperatures recorded 1 dp in (b)",
+     "all eight measuring cylinder volumes correct (12, 23, 33, 42, 50, 57, 62, 65)"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 5,
+    "points": [
+     "y-axis scale in linear and points extend over halfway up scale",
+     "all points for Experiment 1 and 2 plotted correctly (2 marks)",
+     "two best fit curves",
+     "lines both extended to (0,0) and are labelled"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 3,
+    "points": [
+     "correct working shown on graph",
+     "correct reading from their working shown on graph.",
+     "cm3"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "points": [
+     "solution C is more concentrated than solution D",
+     "as reaction is faster"
+    ]
+   },
+   {
+    "label": "(f)(i)",
+    "marks": 1,
+    "points": [
+     "increases"
+    ]
+   },
+   {
+    "label": "(f)(ii)",
+    "marks": 1,
+    "points": [
+     "none / stays the same"
+    ]
+   },
+   {
+    "label": "(f)(iii)",
+    "marks": 1,
+    "points": [
+     "use a water bath"
+    ]
+   },
+   {
+    "label": "(g)",
+    "marks": 1,
+    "points": [
+     "minimise gas loss / escape"
+    ]
+   },
+   {
+    "label": "(h)",
+    "marks": 1,
+    "points": [
+     "(more points / data so) better / smoother graph / curve / line"
+    ]
+   }
+  ],
+  "concepts": [
+   "rate of reaction",
+   "concentration effect on rate",
+   "gas collection over water",
+   "reading thermometer and measuring cylinder scales",
+   "plotting and reading graphs",
+   "exothermic reaction"
+  ],
+  "notes": [
+   "(c): 5 marks but only 4 mark points"
+  ],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 8218,
   "tokens_out": 2264,
-  "raw": "{\"context\":\"A student investigated the rate at which hydrogen gas is made when magnesium reacts with two different solutions of dilute hydrochloric acid, C and D, with different concentrations. The dilute hydrochloric acid was in excess in both experiments.\\n\\nTwo experiments were done using the apparatus shown.\\n\\nExperiment 1\\n- A measuring cylinder was used to pour 50 cm3 of dilute hydrochloric acid C into a conical flask.\\n- The initial temperature of the dilute hydrochloric acid was measured using a thermometer.\\n- The apparatus was set up as shown in the diagram.\\n- The bung was removed from the conical flask and a coiled 5 cm length of magnesium ribbon was added to the flask. The bung was replaced immediately and a timer started.\\n- The volume of gas collected in the inverted measuring cylinder was recorded every 20 seconds for 160 seconds.\\n- The final temperature of the dilute hydrochloric acid in the flask was measured using a thermometer.\",\"tables\":[{\"label\":\"Table (a) temperatures\",\"rows\":[[\"initial thermometer diagram\",\"initial temperature / °C\",\"final thermometer diagram\",\"final temperature / °C\"],[\"\",\"\",\"\",\"\"]]},{\"label\":\"Table (a) gas volumes\",\"rows\":[[\"time / s\",\"20\",\"40\",\"60\",\"80\",\"100\",\"120\",\"140\",\"160\"],[\"diagrams of inverted measuring cylinder\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"],[\"volume of gas collected / cm3\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]]},{\"label\":\"Table (b) temperatures\",\"rows\":[[\"initial thermometer diagram\",\"initial temperature / °C\",\"final thermometer diagram\",\"final temperature / °C\"],[\"\",\"\",\"\",\"\"]]},{\"label\":\"Table (b) gas volumes\",\"rows\":[[\"time / s\",\"20\",\"40\",\"60\",\"80\",\"100\",\"120\",\"140\",\"160\"],[\"diagrams of inverted measuring cylinder\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"],[\"volume of gas collected / cm3\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]]}],\"figures\":[{\"label\":\"Apparatus\",\"description\":\"Conical flask containing dilute hydrochloric acid, closed with a bung, rubber delivery tube leading into a trough of water and up into an inverted 100 cm3 measuring cylinder held by a clamp.\"},{\"label\":\"Thermometer and measuring cylinder diagrams\",\"description\":\"Part (a): initial thermometer scale 20-30, final scale 30-40. Part (b): initial thermometer scale 20-30, final scale 25-35. Inverted measuring cylinder scale diagrams at 20 s to 160 s for each experiment; exact readings are shown only as images.\"},{\"label\":\"Graph grid\",\"description\":\"Blank grid for plotting volume of gas collected / cm3 (y-axis, scale to be completed, origin 0) against time / s (x-axis 0 to 160 in steps of 20).\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":2,\"text\":\"Use the thermometer diagrams and the diagrams of inverted measuring cylinders to complete the tables.\"},{\"label\":\"(b)\",\"marks\":3,\"text\":\"Experiment 2\\nExperiment 1 was repeated using 50 cm3 of dilute hydrochloric acid D instead of dilute hydrochloric acid C.\\n\\nUse the thermometer diagrams and the diagrams of inverted measuring cylinders to complete the tables.\"},{\"label\":\"(c)\",\"marks\":5,\"text\":\"Complete a suitable scale on the y-axis and plot your results from Experiments 1 and 2 on the grid.\\n\\nDraw two smooth line graphs. The lines must pass through (0,0). Clearly label your lines.\"},{\"label\":\"(d)\",\"marks\":3,\"text\":\"From your graph, deduce the volume of gas that was collected after 50 seconds in Experiment 2.\\n\\nShow clearly on the grid how you worked out your answer.\\n\\nvolume of gas =\"},{\"label\":\"(e)\",\"marks\":2,\"text\":\"Explain what can be deduced about the concentrations of dilute hydrochloric acid C and dilute hydrochloric acid D.\"},{\"label\":\"(f)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(f)(i)\",\"marks\":1,\"text\":\"State what happens to the temperature of the dilute hydrochloric acid during Experiment 1.\"},{\"label\":\"(f)(ii)\",\"marks\":1,\"text\":\"State what effect this temperature change has on the total volume of gas made when the reaction has finished.\"},{\"label\":\"(f)(iii)\",\"marks\":1,\"text\":\"Describe a change that can be made to the apparatus or reagents to reduce the temperature change of the acid in Experiment 1.\"},{\"label\":\"(g)\",\"marks\":1,\"text\":\"Suggest why it is important to replace the bung in the conical flask immediately after adding the magnesium ribbon.\"},{\"label\":\"(h)\",\"marks\":1,\"text\":\"State the advantage of measuring the volume of gas collected every 10 seconds rather than every 20 seconds.\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":2,\"points\":[\"both temperatures recorded correctly (25.0, 34.0)\",\"all eight measuring cylinder volumes correct (27, 48, 65, 78, 86, 89, 90, 90)\"]},{\"label\":\"(b)\",\"marks\":3,\"points\":[\"both temperatures recorded correctly (25.5, 31.0)\",\"both temperatures recorded 1 dp in (b)\",\"all eight measuring cylinder volumes correct (12, 23, 33, 42, 50, 57, 62, 65)\"]},{\"label\":\"(c)\",\"marks\":5,\"points\":[\"y-axis scale in linear and points extend over halfway up scale\",\"all points for Experiment 1 and 2 plotted correctly (2 marks)\",\"two best fit curves\",\"lines both extended to (0,0) and are labelled\"]},{\"label\":\"(d)\",\"marks\":3,\"points\":[\"correct working shown on graph\",\"correct reading from their working shown on graph.\",\"cm3\"]},{\"label\":\"(e)\",\"marks\":2,\"points\":[\"solution C is more concentrated than solution D\",\"as reaction is faster\"]},{\"label\":\"(f)(i)\",\"marks\":1,\"points\":[\"increases\"]},{\"label\":\"(f)(ii)\",\"marks\":1,\"points\":[\"none / stays the same\"]},{\"label\":\"(f)(iii)\",\"marks\":1,\"points\":[\"use a water bath\"]},{\"label\":\"(g)\",\"marks\":1,\"points\":[\"minimise gas loss / escape\"]},{\"label\":\"(h)\",\"marks\":1,\"points\":[\"(more points / data so) better / smoother graph / curve / line\"]}],\"concepts\":[\"rate of reaction\",\"concentration effect on rate\",\"gas collection over water\",\"reading thermometer and measuring cylinder scales\",\"plotting and reading graphs\",\"exothermic reaction\"]}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-13": {
   "context": "Cobalt(II) sulfate is a soluble salt. It can be made by reacting insoluble cobalt(II) oxide with dilute sulfuric acid.\n\nA student made a sample of hydrated cobalt(II) sulfate using the following steps.",
@@ -4338,14 +5478,205 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p6-138": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigates the temperature change when a 5 cm length of coiled magnesium ribbon reacts with excess dilute sulfuric acid.\n\nThe student does five experiments.\n\nExperiment 1\n- Rinse a burette with distilled water and then with dilute sulfuric acid.\n- Fill the burette with dilute sulfuric acid. Run some of the dilute sulfuric acid out of the burette so that the level of the dilute sulfuric acid is on the 0.0 cm3 mark.\n- Use the burette to add 30.0 cm3 of dilute sulfuric acid to a boiling tube.\n- Use a thermometer to measure the initial temperature of the acid.\n- Record the initial temperature.\n- Add a coil of magnesium ribbon to the boiling tube. At the same time start a stop-watch.\n- Continually stir the contents of the boiling tube using the thermometer.\n- After 1 minute, measure the temperature of the mixture in the boiling tube.\n- Record this temperature.\n\nExperiment 2\n- Refill the burette with dilute sulfuric acid. Run some of the dilute sulfuric acid out of the burette so that the level of the dilute sulfuric acid is on the 0.0 cm3 mark.\n- Use the burette to add 25.0 cm3 of dilute sulfuric acid to a new boiling tube.\n- Use the thermometer to measure the initial temperature of the acid.\n- Record the initial temperature.\n- Add a coil of magnesium ribbon to the boiling tube. At the same time start the stop-watch.\n- Continually stir the contents of the boiling tube using the thermometer.\n- After 1 minute, measure the temperature of the mixture in the boiling tube.\n- Record this temperature.\n\nExperiment 3\n- Repeat Experiment 2, using 20.0 cm3 of dilute sulfuric acid instead of 25.0 cm3.\n\nExperiment 4\n- Repeat Experiment 2, using 15.0 cm3 of dilute sulfuric acid instead of 25.0 cm3.\n\nExperiment 5\n- Repeat Experiment 2, using 10.0 cm3 of dilute sulfuric acid instead of 25.0 cm3.",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "experiment",
+      "volume of dilute sulfuric acid / cm3",
+      "thermometer diagram for initial temperature / °C",
+      "initial temperature / °C",
+      "thermometer diagram for temperature after 1 minute / °C",
+      "temperature after 1 minute / °C",
+      "temperature increase / °C"
+     ],
+     [
+      "1",
+      "30.0",
+      "diagram",
+      "",
+      "diagram",
+      "",
+      ""
+     ],
+     [
+      "2",
+      "25.0",
+      "diagram",
+      "",
+      "diagram",
+      "",
+      ""
+     ],
+     [
+      "3",
+      "20.0",
+      "diagram",
+      "",
+      "diagram",
+      "",
+      ""
+     ],
+     [
+      "4",
+      "15.0",
+      "diagram",
+      "",
+      "diagram",
+      "",
+      ""
+     ],
+     [
+      "5",
+      "10.0",
+      "diagram",
+      "",
+      "diagram",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Table 2.1 thermometer diagrams",
+    "description": "Thermometer scale diagrams with mercury columns. Initial temperature diagrams show scale 20, 25, 30 for each experiment. After 1 minute scales: Exp 1: 20, 25, 30; Exp 2: 30, 35, 40; Exp 3: 30, 35, 40; Exp 4: 30, 35, 40; Exp 5: 40, 45, 50. Exact mercury levels not readable precisely."
+   },
+   {
+    "label": "Fig. 2.1",
+    "description": "Blank graph grid. x-axis: volume of dilute sulfuric acid / cm3 from 10.0 to 35.0 labelled at 10.0, 15.0, 20.0, 25.0, 30.0, 35.0. y-axis: temperature increase / °C, only 0.0 labelled at the bottom; the student must complete the scale."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "text": "Use the thermometer diagrams to complete Table 2.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 4,
+    "text": "On Fig. 2.1, complete a suitable scale on the y-axis and plot the results from Experiments 1 to 5. Draw a line of best fit."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "Explain why the temperature increase changes as the volume of dilute sulfuric acid changes."
+   },
+   {
+    "label": "(d)",
+    "marks": 3,
+    "text": "Extrapolate the line of best fit on your graph in Fig. 2.1 to deduce the temperature increase if 33.0 cm3 of dilute sulfuric acid is used.\n\nShow clearly on Fig. 2.1 how you worked out your answer.\n\ntemperature increase ="
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "text": "The investigation is repeated using 2.5 cm lengths of coiled magnesium ribbon instead of 5 cm lengths.\n\nOn Fig. 2.1, sketch a line to show the results you would expect. Label this line E."
+   },
+   {
+    "label": "(f)(i)",
+    "marks": 1,
+    "text": "Give one reason why a burette, rather than a measuring cylinder, is used to measure the volume of the dilute sulfuric acid."
+   },
+   {
+    "label": "(f)(ii)",
+    "marks": 1,
+    "text": "Explain why the contents of the boiling tube are stirred during each experiment."
+   },
+   {
+    "label": "(g)",
+    "marks": 2,
+    "text": "Describe one change to the apparatus that will give more accurate results.\n\nExplain your answer.\n\nchange to apparatus\nexplanation"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "points": [
+     "M1 all initial temperatures correct (21.0, 21.5, 21.5, 22.0, 22.0)",
+     "M2 all readings for temperature after one minute correct (29.0, 36.5, 33.5, 38.5, 46.0)",
+     "M3 temperature changes correct (8.0, 15.0, 12.0, 16.5, 24.0)",
+     "M4 all temperatures and temperature changes recorded to 1 decimal place"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 4,
+    "points": [
+     "M1 y-axis scale is linear, and points extend above halfway up the scale",
+     "M2 and M3 all points plotted correctly",
+     "M4 best fit curve correctly drawn"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "M1 the larger the volume of acid, the lower the temperature (increase/change)",
+     "M2 same amount of heat energy given out (as same length of magnesium and acid is in excess)"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 3,
+    "points": [
+     "M1 extrapolation shown on graph, this must be a smooth continuation of line",
+     "M2 correct reading from their working shown on graph",
+     "M3 oC"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "points": [
+     "sketched line is below plotted line for all volumes of acid and does not drop to or below zero"
+    ]
+   },
+   {
+    "label": "(f)(i)",
+    "marks": 1,
+    "points": [
+     "(burette is more) accurate (than a measuring cylinder)"
+    ]
+   },
+   {
+    "label": "(f)(ii)",
+    "marks": 1,
+    "points": [
+     "to mix them / to evenly distribute acid/heat energy"
+    ]
+   },
+   {
+    "label": "(g)",
+    "marks": 2,
+    "points": [
+     "M1 change: insulate the boiling tube",
+     "M2 explanation: reduce/no heat loss"
+    ]
+   }
+  ],
+  "concepts": [
+   "exothermic reaction of magnesium with sulfuric acid",
+   "temperature change against volume of acid",
+   "limiting reagent and excess acid",
+   "extrapolating a graph",
+   "burette accuracy and stirring",
+   "heat loss and insulation"
+  ],
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 8602,
   "tokens_out": 2549,
-  "raw": "{\"context\":\"A student investigates the temperature change when a 5 cm length of coiled magnesium ribbon reacts with excess dilute sulfuric acid.\\n\\nThe student does five experiments.\\n\\nExperiment 1\\n- Rinse a burette with distilled water and then with dilute sulfuric acid.\\n- Fill the burette with dilute sulfuric acid. Run some of the dilute sulfuric acid out of the burette so that the level of the dilute sulfuric acid is on the 0.0 cm3 mark.\\n- Use the burette to add 30.0 cm3 of dilute sulfuric acid to a boiling tube.\\n- Use a thermometer to measure the initial temperature of the acid.\\n- Record the initial temperature.\\n- Add a coil of magnesium ribbon to the boiling tube. At the same time start a stop-watch.\\n- Continually stir the contents of the boiling tube using the thermometer.\\n- After 1 minute, measure the temperature of the mixture in the boiling tube.\\n- Record this temperature.\\n\\nExperiment 2\\n- Refill the burette with dilute sulfuric acid. Run some of the dilute sulfuric acid out of the burette so that the level of the dilute sulfuric acid is on the 0.0 cm3 mark.\\n- Use the burette to add 25.0 cm3 of dilute sulfuric acid to a new boiling tube.\\n- Use the thermometer to measure the initial temperature of the acid.\\n- Record the initial temperature.\\n- Add a coil of magnesium ribbon to the boiling tube. At the same time start the stop-watch.\\n- Continually stir the contents of the boiling tube using the thermometer.\\n- After 1 minute, measure the temperature of the mixture in the boiling tube.\\n- Record this temperature.\\n\\nExperiment 3\\n- Repeat Experiment 2, using 20.0 cm3 of dilute sulfuric acid instead of 25.0 cm3.\\n\\nExperiment 4\\n- Repeat Experiment 2, using 15.0 cm3 of dilute sulfuric acid instead of 25.0 cm3.\\n\\nExperiment 5\\n- Repeat Experiment 2, using 10.0 cm3 of dilute sulfuric acid instead of 25.0 cm3.\",\"tables\":[{\"label\":\"Table 2.1\",\"rows\":[[\"experiment\",\"volume of dilute sulfuric acid / cm3\",\"thermometer diagram for initial temperature / °C\",\"initial temperature / °C\",\"thermometer diagram for temperature after 1 minute / °C\",\"temperature after 1 minute / °C\",\"temperature increase / °C\"],[\"1\",\"30.0\",\"diagram\",\"\",\"diagram\",\"\",\"\"],[\"2\",\"25.0\",\"diagram\",\"\",\"diagram\",\"\",\"\"],[\"3\",\"20.0\",\"diagram\",\"\",\"diagram\",\"\",\"\"],[\"4\",\"15.0\",\"diagram\",\"\",\"diagram\",\"\",\"\"],[\"5\",\"10.0\",\"diagram\",\"\",\"diagram\",\"\",\"\"]]}],\"figures\":[{\"label\":\"Table 2.1 thermometer diagrams\",\"description\":\"Thermometer scale diagrams with mercury columns. Initial temperature diagrams show scale 20, 25, 30 for each experiment. After 1 minute scales: Exp 1: 20, 25, 30; Exp 2: 30, 35, 40; Exp 3: 30, 35, 40; Exp 4: 30, 35, 40; Exp 5: 40, 45, 50. Exact mercury levels not readable precisely.\"},{\"label\":\"Fig. 2.1\",\"description\":\"Blank graph grid. x-axis: volume of dilute sulfuric acid / cm3 from 10.0 to 35.0 labelled at 10.0, 15.0, 20.0, 25.0, 30.0, 35.0. y-axis: temperature increase / °C, only 0.0 labelled at the bottom; the student must complete the scale.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":4,\"text\":\"Use the thermometer diagrams to complete Table 2.1.\"},{\"label\":\"(b)\",\"marks\":4,\"text\":\"On Fig. 2.1, complete a suitable scale on the y-axis and plot the results from Experiments 1 to 5. Draw a line of best fit.\"},{\"label\":\"(c)\",\"marks\":2,\"text\":\"Explain why the temperature increase changes as the volume of dilute sulfuric acid changes.\"},{\"label\":\"(d)\",\"marks\":3,\"text\":\"Extrapolate the line of best fit on your graph in Fig. 2.1 to deduce the temperature increase if 33.0 cm3 of dilute sulfuric acid is used.\\n\\nShow clearly on Fig. 2.1 how you worked out your answer.\\n\\ntemperature increase =\"},{\"label\":\"(e)\",\"marks\":1,\"text\":\"The investigation is repeated using 2.5 cm lengths of coiled magnesium ribbon instead of 5 cm lengths.\\n\\nOn Fig. 2.1, sketch a line to show the results you would expect. Label this line E.\"},{\"label\":\"(f)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(f)(i)\",\"marks\":1,\"text\":\"Give one reason why a burette, rather than a measuring cylinder, is used to measure the volume of the dilute sulfuric acid.\"},{\"label\":\"(f)(ii)\",\"marks\":1,\"text\":\"Explain why the contents of the boiling tube are stirred during each experiment.\"},{\"label\":\"(g)\",\"marks\":2,\"text\":\"Describe one change to the apparatus that will give more accurate results.\\n\\nExplain your answer.\\n\\nchange to apparatus\\nexplanation\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":4,\"points\":[\"M1 all initial temperatures correct (21.0, 21.5, 21.5, 22.0, 22.0)\",\"M2 all readings for temperature after one minute correct (29.0, 36.5, 33.5, 38.5, 46.0)\",\"M3 temperature changes correct (8.0, 15.0, 12.0, 16.5, 24.0)\",\"M4 all temperatures and temperature changes recorded to 1 decimal place\"]},{\"label\":\"(b)\",\"marks\":4,\"points\":[\"M1 y-axis scale is linear, and points extend above halfway up the scale\",\"M2 and M3 all points plotted correctly\",\"M4 best fit curve correctly drawn\"]},{\"label\":\"(c)\",\"marks\":2,\"points\":[\"M1 the larger the volume of acid, the lower the temperature (increase/change)\",\"M2 same amount of heat energy given out (as same length of magnesium and acid is in excess)\"]},{\"label\":\"(d)\",\"marks\":3,\"points\":[\"M1 extrapolation shown on graph, this must be a smooth continuation of line\",\"M2 correct reading from their working shown on graph\",\"M3 oC\"]},{\"label\":\"(e)\",\"marks\":1,\"points\":[\"sketched line is below plotted line for all volumes of acid and does not drop to or below zero\"]},{\"label\":\"(f)(i)\",\"marks\":1,\"points\":[\"(burette is more) accurate (than a measuring cylinder)\"]},{\"label\":\"(f)(ii)\",\"marks\":1,\"points\":[\"to mix them / to evenly distribute acid/heat energy\"]},{\"label\":\"(g)\",\"marks\":2,\"points\":[\"M1 change: insulate the boiling tube\",\"M2 explanation: reduce/no heat loss\"]}],\"concepts\":[\"exothermic reaction of magnesium with sulfuric acid\",\"temperature change against volume of acid\",\"limiting reagent and excess acid\",\"extrapolating a graph\",\"burette accuracy and stirring\",\"heat loss and insulation\"]}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-69": {
   "context": "This question is about separating mixtures.",
@@ -4661,14 +5992,15 @@
    "exothermic and endothermic temperature change"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8565,
   "tokens_out": 2370,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p6-118": {
   "context": "A student investigates how the rate of reaction of magnesium ribbon with dilute acid changes as the concentration of the acid is changed. The student uses five solutions of the same acid, A, B, C, D, and E. Each solution has a different concentration. The acid is in excess in all experiments.\n\nThe student does five experiments.\n\nExperiment 1\n- Use a 50 cm3 measuring cylinder to pour 30 cm3 of acid A into a 100 cm3 conical flask.\n- Add a coil of magnesium ribbon to the acid in the conical flask and immediately start a stop-watch.\n- Continually swirl the mixture in the conical flask until the magnesium ribbon disappears completely. Immediately stop the stop-watch and record the time in seconds to the nearest second.\n- Empty and rinse the conical flask with distilled water.\n\nExperiment 2\n- Repeat Experiment 1 using 30 cm3 of acid B instead of acid A.\n\nExperiment 3\n- Repeat Experiment 1 using 30 cm3 of acid C instead of acid A.\n\nExperiment 4\n- Repeat Experiment 1 using 30 cm3 of acid D instead of acid A.\n\nExperiment 5\n- Repeat Experiment 1 using 30 cm3 of acid E instead of acid A.",
@@ -4903,14 +6235,15 @@
    "temperature control with water bath"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7917,
   "tokens_out": 2522,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p6-23": {
   "context": "Solid O and liquid P were analysed. Solid O was ammonium bromide.\nTests were done on each substance.\n\ntests on solid O\n\nComplete the expected observations.\n\nSolid O was dissolved in water to form solution O. Solution O was divided into four approximately equal portions in four test-tubes.",
@@ -5437,14 +6770,15 @@
    "reading thermometer scales"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8003,
   "tokens_out": 2239,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 4 marks but only 3 mark points"
+  ]
  },
  "p6-98": {
   "context": "A student investigates the rate at which hydrogen gas is made when magnesium ribbon reacts with dilute ethanoic acid at two different temperatures.\n\nInstructions\nThe student does two experiments using the apparatus shown in Fig. 2.1.\n\nExperiment 1\n- Use a measuring cylinder to pour 50 cm3 of dilute ethanoic acid into a conical flask.\n- Use a thermometer to measure the initial temperature of the dilute ethanoic acid and record the initial temperature.\n- Set the apparatus up as shown in Fig. 2.1, ensuring the inverted measuring cylinder is full of water.\n- Remove the bung from the conical flask, ensuring the delivery tube remains in the measuring cylinder.\n- Add a coil of magnesium ribbon to the conical flask, immediately put the bung back into the conical flask and start the timer. If the magnesium sticks to the side of the flask, gently shake the flask so that it is washed off the side.\n- Measure the volume of gas collected in the inverted measuring cylinder every 15 seconds for 150 seconds. Record the volume of gas collected.\n- Use the thermometer to measure the final temperature of the mixture in the conical flask and record the final temperature.\n- Rinse out the conical flask with distilled water.\n\nExperiment 2\n- Repeat Experiment 1 but warm the acid by about 15 °C after it has been poured into the conical flask and before the initial temperature is measured and recorded.",
@@ -6466,15 +7800,16 @@
    "effect of halving acid concentration"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 3 marks but only 2 mark points",
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8820,
   "tokens_out": 2132,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 3 marks but only 2 mark points",
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p6-40": {
   "context": "The diagram shows some coffee beans.\n\nCaffeine occurs naturally in coffee beans. Caffeine is a white crystalline solid. It is very soluble in hot water but much less soluble in cold water.",
@@ -6830,14 +8165,203 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p6-86": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigates the reaction between aqueous sodium carbonate and two different solutions of dilute hydrochloric acid, labelled A and B.\n\nThe student does three experiments.\n\nExperiment 1\n- Rinse a burette with distilled water and then with dilute hydrochloric acid A.\n- Rinse a conical flask with distilled water.\n- Fill the burette with dilute hydrochloric acid A. Run some of the dilute hydrochloric acid out of the burette so that the level of the dilute hydrochloric acid is on the burette scale.\n- Record the initial burette reading.\n- Use a measuring cylinder to pour 25 cm3 of aqueous sodium carbonate into the conical flask.\n- Add five drops of methyl orange indicator to the conical flask.\n- Stand the conical flask on a white tile.\n- Slowly add dilute hydrochloric acid A from the burette to the conical flask, while swirling the flask, until the solution becomes orange.\n- Record the final burette reading.\n\nExperiment 2\n- Refill the burette with dilute hydrochloric acid A. Run some of the dilute hydrochloric acid out of the burette so that the level of the dilute hydrochloric acid is on the burette scale.\n- Record the initial burette reading.\n- Empty the conical flask and rinse it with distilled water.\n- Use the measuring cylinder to pour 25 cm3 of aqueous sodium carbonate into the conical flask.\n- Add five drops of thymolphthalein indicator to the conical flask.\n- Stand the conical flask on a white tile.\n- Slowly add dilute hydrochloric acid A from the burette to the conical flask, while swirling the flask, until the solution becomes colourless.\n- Record the final burette reading.\n\nExperiment 3\n- Repeat Experiment 1, using dilute hydrochloric acid B instead of dilute hydrochloric acid A.",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "",
+      "Experiment 1",
+      "Experiment 2",
+      "Experiment 3"
+     ],
+     [
+      "final burette reading / cm3",
+      "",
+      "",
+      ""
+     ],
+     [
+      "initial burette reading / cm3",
+      "",
+      "",
+      ""
+     ],
+     [
+      "volume of dilute hydrochloric acid added / cm3",
+      "",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 2.1",
+    "description": "Experiment 1 burette diagrams. Initial reading: scale marked 0, 1, 2, liquid level just below the 0.5 region, shown at about 0.8 (between 0 and 1, close to 1). Final reading: scale marked 25, 26, 27, level just below 26, about 26.2."
+   },
+   {
+    "label": "Fig. 2.2",
+    "description": "Experiment 2 burette diagrams. Initial reading: scale marked 0, 1, 2, liquid level just below 0 (about 0.2). Final reading: scale marked 12, 13, 14, level just above 13 (about 12.9)."
+   },
+   {
+    "label": "Fig. 2.3",
+    "description": "Experiment 3 burette diagrams. Initial reading: scale marked 0, 1, 2, level at about 1.0 (at the 1 mark). Final reading: scale marked 38, 39, 40, level at about 39.1 (just below 39)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "text": "Use the burette diagrams in Fig. 2.1, Fig. 2.2 and Fig. 2.3 to record the readings for Experiments 1, 2 and 3 in Table 2.1 and complete Table 2.1."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "State which solution of dilute hydrochloric acid, A or B, is the more concentrated. Explain your answer.\nmore concentrated solution of dilute hydrochloric acid\nexplanation"
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "Deduce how many times more concentrated this solution of dilute hydrochloric acid is than the other solution of dilute hydrochloric acid."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "text": "Compare the volume of dilute hydrochloric acid A used in Experiment 1 to the volume of dilute hydrochloric acid A used in Experiment 2."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 2,
+    "text": "Deduce the volume of dilute hydrochloric acid B required to reach the end-point if Experiment 3 is repeated using thymolphthalein indicator instead of methyl orange indicator. Use your answer to (c)(i) to help you.\nvolume of dilute hydrochloric acid B ="
+   },
+   {
+    "label": "(d)",
+    "marks": 0,
+    "text": "At the start of Experiment 3 the burette is rinsed with distilled water and then with dilute hydrochloric acid B."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "text": "Identify the substance removed from the burette when it is rinsed with distilled water at the start of Experiment 3."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "Describe how the result of the titration would change if the burette was not rinsed with dilute hydrochloric acid B after it had been rinsed with water."
+   },
+   {
+    "label": "(d)(iii)",
+    "marks": 1,
+    "text": "Explain why the conical flask is not rinsed with aqueous sodium carbonate after it is rinsed with water."
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "text": "Explain why a white tile is used during the titration."
+   },
+   {
+    "label": "(f)",
+    "marks": 2,
+    "text": "Describe the effect on the result of warming the aqueous sodium carbonate used in Experiment 1 before carrying out the titration. Explain your answer.\neffect\nexplanation"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "points": [
+     "M1 All three final readings recorded correctly (26.2, 12.9, 39.1)",
+     "M2 All three initial readings recorded correctly (0.8, 0.2, 1.0)",
+     "M3 all three titres correct (25.4, 12.7, 38.1)",
+     "M4 all nine volumes recorded to 1 dp or better"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "A AND as volume (of A in Experiment 1 needed was) lower (than volume of B in Experiment 3)"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "1.5"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "points": [
+     "M1 a greater volume is used in Experiment 1",
+     "M2 by a factor of two / twice as much"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 2,
+    "points": [
+     "M1 19.05 / 19.1",
+     "M2 cm3"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "points": [
+     "(dilute) hydrochloric acid / A"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "larger volume (of acid) / more acid needed / larger titre"
+    ]
+   },
+   {
+    "label": "(d)(iii)",
+    "marks": 1,
+    "points": [
+     "increases volume of aqueous sodium carbonate"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "points": [
+     "so colour (change) is easy to see / colour (change) clear(er) / colour (change) more obvious"
+    ]
+   },
+   {
+    "label": "(f)",
+    "marks": 2,
+    "points": [
+     "M1 none",
+     "M2 amount / moles (of sodium carbonate) does not change / volume of sodium carbonate does not change / concentration (of sodium carbonate) does not change"
+    ]
+   }
+  ],
+  "concepts": [
+   "titration technique and burette readings",
+   "indicators: methyl orange vs thymolphthalein",
+   "concentration from titre volumes",
+   "rinsing apparatus and sources of error",
+   "white tile for end-point colour",
+   "moles unchanged by warming"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 8774,
   "tokens_out": 2608,
-  "raw": "{\"context\":\"A student investigates the reaction between aqueous sodium carbonate and two different solutions of dilute hydrochloric acid, labelled A and B.\\n\\nThe student does three experiments.\\n\\nExperiment 1\\n- Rinse a burette with distilled water and then with dilute hydrochloric acid A.\\n- Rinse a conical flask with distilled water.\\n- Fill the burette with dilute hydrochloric acid A. Run some of the dilute hydrochloric acid out of the burette so that the level of the dilute hydrochloric acid is on the burette scale.\\n- Record the initial burette reading.\\n- Use a measuring cylinder to pour 25 cm3 of aqueous sodium carbonate into the conical flask.\\n- Add five drops of methyl orange indicator to the conical flask.\\n- Stand the conical flask on a white tile.\\n- Slowly add dilute hydrochloric acid A from the burette to the conical flask, while swirling the flask, until the solution becomes orange.\\n- Record the final burette reading.\\n\\nExperiment 2\\n- Refill the burette with dilute hydrochloric acid A. Run some of the dilute hydrochloric acid out of the burette so that the level of the dilute hydrochloric acid is on the burette scale.\\n- Record the initial burette reading.\\n- Empty the conical flask and rinse it with distilled water.\\n- Use the measuring cylinder to pour 25 cm3 of aqueous sodium carbonate into the conical flask.\\n- Add five drops of thymolphthalein indicator to the conical flask.\\n- Stand the conical flask on a white tile.\\n- Slowly add dilute hydrochloric acid A from the burette to the conical flask, while swirling the flask, until the solution becomes colourless.\\n- Record the final burette reading.\\n\\nExperiment 3\\n- Repeat Experiment 1, using dilute hydrochloric acid B instead of dilute hydrochloric acid A.\",\"tables\":[{\"label\":\"Table 2.1\",\"rows\":[[\"\",\"Experiment 1\",\"Experiment 2\",\"Experiment 3\"],[\"final burette reading / cm3\",\"\",\"\",\"\"],[\"initial burette reading / cm3\",\"\",\"\",\"\"],[\"volume of dilute hydrochloric acid added / cm3\",\"\",\"\",\"\"]]}],\"figures\":[{\"label\":\"Fig. 2.1\",\"description\":\"Experiment 1 burette diagrams. Initial reading: scale marked 0, 1, 2, liquid level just below the 0.5 region, shown at about 0.8 (between 0 and 1, close to 1). Final reading: scale marked 25, 26, 27, level just below 26, about 26.2.\"},{\"label\":\"Fig. 2.2\",\"description\":\"Experiment 2 burette diagrams. Initial reading: scale marked 0, 1, 2, liquid level just below 0 (about 0.2). Final reading: scale marked 12, 13, 14, level just above 13 (about 12.9).\"},{\"label\":\"Fig. 2.3\",\"description\":\"Experiment 3 burette diagrams. Initial reading: scale marked 0, 1, 2, level at about 1.0 (at the 1 mark). Final reading: scale marked 38, 39, 40, level at about 39.1 (just below 39).\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":4,\"text\":\"Use the burette diagrams in Fig. 2.1, Fig. 2.2 and Fig. 2.3 to record the readings for Experiments 1, 2 and 3 in Table 2.1 and complete Table 2.1.\"},{\"label\":\"(b)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(b)(i)\",\"marks\":1,\"text\":\"State which solution of dilute hydrochloric acid, A or B, is the more concentrated. Explain your answer.\\nmore concentrated solution of dilute hydrochloric acid\\nexplanation\"},{\"label\":\"(b)(ii)\",\"marks\":1,\"text\":\"Deduce how many times more concentrated this solution of dilute hydrochloric acid is than the other solution of dilute hydrochloric acid.\"},{\"label\":\"(c)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(c)(i)\",\"marks\":2,\"text\":\"Compare the volume of dilute hydrochloric acid A used in Experiment 1 to the volume of dilute hydrochloric acid A used in Experiment 2.\"},{\"label\":\"(c)(ii)\",\"marks\":2,\"text\":\"Deduce the volume of dilute hydrochloric acid B required to reach the end-point if Experiment 3 is repeated using thymolphthalein indicator instead of methyl orange indicator. Use your answer to (c)(i) to help you.\\nvolume of dilute hydrochloric acid B =\"},{\"label\":\"(d)\",\"marks\":0,\"text\":\"At the start of Experiment 3 the burette is rinsed with distilled water and then with dilute hydrochloric acid B.\"},{\"label\":\"(d)(i)\",\"marks\":1,\"text\":\"Identify the substance removed from the burette when it is rinsed with distilled water at the start of Experiment 3.\"},{\"label\":\"(d)(ii)\",\"marks\":1,\"text\":\"Describe how the result of the titration would change if the burette was not rinsed with dilute hydrochloric acid B after it had been rinsed with water.\"},{\"label\":\"(d)(iii)\",\"marks\":1,\"text\":\"Explain why the conical flask is not rinsed with aqueous sodium carbonate after it is rinsed with water.\"},{\"label\":\"(e)\",\"marks\":1,\"text\":\"Explain why a white tile is used during the titration.\"},{\"label\":\"(f)\",\"marks\":2,\"text\":\"Describe the effect on the result of warming the aqueous sodium carbonate used in Experiment 1 before carrying out the titration. Explain your answer.\\neffect\\nexplanation\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":4,\"points\":[\"M1 All three final readings recorded correctly (26.2, 12.9, 39.1)\",\"M2 All three initial readings recorded correctly (0.8, 0.2, 1.0)\",\"M3 all three titres correct (25.4, 12.7, 38.1)\",\"M4 all nine volumes recorded to 1 dp or better\"]},{\"label\":\"(b)(i)\",\"marks\":1,\"points\":[\"A AND as volume (of A in Experiment 1 needed was) lower (than volume of B in Experiment 3)\"]},{\"label\":\"(b)(ii)\",\"marks\":1,\"points\":[\"1.5\"]},{\"label\":\"(c)(i)\",\"marks\":2,\"points\":[\"M1 a greater volume is used in Experiment 1\",\"M2 by a factor of two / twice as much\"]},{\"label\":\"(c)(ii)\",\"marks\":2,\"points\":[\"M1 19.05 / 19.1\",\"M2 cm3\"]},{\"label\":\"(d)(i)\",\"marks\":1,\"points\":[\"(dilute) hydrochloric acid / A\"]},{\"label\":\"(d)(ii)\",\"marks\":1,\"points\":[\"larger volume (of acid) / more acid needed / larger titre\"]},{\"label\":\"(d)(iii)\",\"marks\":1,\"points\":[\"increases volume of aqueous sodium carbonate\"]},{\"label\":\"(e)\",\"marks\":1,\"points\":[\"so colour (change) is easy to see / colour (change) clear(er) / colour (change) more obvious\"]},{\"label\":\"(f)\",\"marks\":2,\"points\":[\"M1 none\",\"M2 amount / moles (of sodium carbonate) does not change / volume of sodium carbonate does not change / concentration (of sodium carbonate) does not change\"]}],\"concepts\":[\"titration technique and burette readings\",\"indicators: methyl orange vs thymolphthalein\",\"concentration from titre volumes\",\"rinsing apparatus and sources of error\",\"white tile for end-point colour\",\"moles unchanged by warming\"]}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-33": {
   "context": "The apparatus in the diagram was used to show that when a candle is burned both water and carbon dioxide are formed. The gases produced when the candle burns are passed through the apparatus using a suction pump.",
@@ -7337,14 +8861,15 @@
    "measuring apparatus accuracy"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8175,
   "tokens_out": 2532,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p6-77": {
   "context": "Some seashells contain a mixture of the insoluble compounds calcium carbonate and silicon(IV) oxide only.\n\nCalcium carbonate reacts with dilute hydrochloric acid to form the soluble salt calcium chloride. Silicon(IV) oxide does not react with or dissolve in dilute hydrochloric acid.\n\nA student wants to find the percentage of silicon(IV) oxide in a seashell. The first four steps of the method the student uses are shown.\n\nstep 1 The student grinds the seashell to form a powder.\n\nstep 2 The student finds the mass of the powdered seashell.\n\nstep 3 The student adds the powdered seashell to an excess of dilute hydrochloric acid and heats while stirring with a glass rod as shown in Fig. 1.1.\n\nstep 4 The student filters the mixture as shown in Fig. 1.2.",
@@ -7446,14 +8971,141 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p6-103": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student tests two solids: solid T and solid U.\n\nTests on solid T\n\nSolid T is lithium sulfite.\n\nComplete the expected observations.",
+  "tables": [
+   {
+    "label": "Table 3.1",
+    "rows": [
+     [
+      "tests",
+      "observations"
+     ],
+     [
+      "test 1\n\nTo the first portion of solution U, add a few drops of aqueous ammonia.",
+      "green precipitate"
+     ],
+     [
+      "test 2\n\nTo the second portion of solution U, add 1 cm3 of dilute nitric acid followed by a few drops of aqueous silver nitrate.",
+      "yellow precipitate"
+     ],
+     [
+      "test 3\n\nTo the third portion of solution U, add 1 cm3 of aqueous chlorine.",
+      "the solution turns brown"
+     ]
+    ]
+   }
+  ],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "The student carries out a flame test on solid T.\nobservations"
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "The student dissolves the remaining solid T in water to form solution T.\n\nThe student divides solution T into two portions.\n\nThe student adds the first portion of solution T to a test-tube containing acidified aqueous potassium manganate(VII).\n\nState the colour change.\nfrom ... to ..."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "To the second portion of solution T, the student adds excess dilute nitric acid.\nThe gas produced turns filter paper soaked in acidified aqueous potassium manganate(VII) white.\n\nIdentify the gas produced."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "text": "To the solution produced in (c)(i), the student adds aqueous barium nitrate.\n\nobservations"
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "text": "Tests on solid U\n\nSolid U contains one cation and one anion.\nTable 3.1 shows the tests and the student's observations for solid U.\n\nThe student dissolves solid U in distilled water to form solution U. The student then divides solution U into three portions.\n\nIdentify two cations that the tests and observations in Table 3.1 show could be in solid U."
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "text": "Describe an additional test that the student could do to confirm which one of the two cations identified in (d) is in solid U.\nGive the expected result for one of the cations.\n\ntest\ncation\nresult"
+   },
+   {
+    "label": "(f)",
+    "marks": 1,
+    "text": "Identify the anion in solid U."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "red (flame colour)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "M1 (from) purple",
+     "M2 (to) colourless"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "sulfur dioxide / SO2"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "points": [
+     "no change"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "points": [
+     "M1 iron(II) / Fe2+",
+     "M2 chromium(III) / Cr3+"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "points": [
+     "M1 add (excess / more) aqueous sodium hydroxide",
+     "M2 chromium(III) AND forms a solution / precipitate dissolves OR M2 iron(II) AND forms a green precipitate / precipitate does not dissolve / (precipitate) becomes brown",
+     "OR",
+     "M1 leave to stand / add more (aqueous ammonia)",
+     "M2 chromium(III) AND remains green / does not turn brown OR M2 iron(II) AND turns brown"
+    ]
+   },
+   {
+    "label": "(f)",
+    "marks": 1,
+    "points": [
+     "iodide / I-"
+    ]
+   }
+  ],
+  "concepts": [
+   "flame test for lithium",
+   "test for sulfite with acidified potassium manganate(VII)",
+   "sulfur dioxide",
+   "identifying Fe2+ and Cr3+ with ammonia/sodium hydroxide",
+   "silver nitrate test for iodide",
+   "halogen displacement by chlorine"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 5374,
   "tokens_out": 1345,
-  "raw": "{\"context\":\"A student tests two solids: solid T and solid U.\\n\\nTests on solid T\\n\\nSolid T is lithium sulfite.\\n\\nComplete the expected observations.\",\"tables\":[{\"label\":\"Table 3.1\",\"rows\":[[\"tests\",\"observations\"],[\"test 1\\n\\nTo the first portion of solution U, add a few drops of aqueous ammonia.\",\"green precipitate\"],[\"test 2\\n\\nTo the second portion of solution U, add 1 cm3 of dilute nitric acid followed by a few drops of aqueous silver nitrate.\",\"yellow precipitate\"],[\"test 3\\n\\nTo the third portion of solution U, add 1 cm3 of aqueous chlorine.\",\"the solution turns brown\"]]}],\"figures\":[],\"parts\":[{\"label\":\"(a)\",\"marks\":1,\"text\":\"The student carries out a flame test on solid T.\\nobservations\"},{\"label\":\"(b)\",\"marks\":2,\"text\":\"The student dissolves the remaining solid T in water to form solution T.\\n\\nThe student divides solution T into two portions.\\n\\nThe student adds the first portion of solution T to a test-tube containing acidified aqueous potassium manganate(VII).\\n\\nState the colour change.\\nfrom ... to ...\"},{\"label\":\"(c)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(c)(i)\",\"marks\":1,\"text\":\"To the second portion of solution T, the student adds excess dilute nitric acid.\\nThe gas produced turns filter paper soaked in acidified aqueous potassium manganate(VII) white.\\n\\nIdentify the gas produced.\"},{\"label\":\"(c)(ii)\",\"marks\":1,\"text\":\"To the solution produced in (c)(i), the student adds aqueous barium nitrate.\\n\\nobservations\"},{\"label\":\"(d)\",\"marks\":2,\"text\":\"Tests on solid U\\n\\nSolid U contains one cation and one anion.\\nTable 3.1 shows the tests and the student's observations for solid U.\\n\\nThe student dissolves solid U in distilled water to form solution U. The student then divides solution U into three portions.\\n\\nIdentify two cations that the tests and observations in Table 3.1 show could be in solid U.\"},{\"label\":\"(e)\",\"marks\":2,\"text\":\"Describe an additional test that the student could do to confirm which one of the two cations identified in (d) is in solid U.\\nGive the expected result for one of the cations.\\n\\ntest\\ncation\\nresult\"},{\"label\":\"(f)\",\"marks\":1,\"text\":\"Identify the anion in solid U.\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":1,\"points\":[\"red (flame colour)\"]},{\"label\":\"(b)\",\"marks\":2,\"points\":[\"M1 (from) purple\",\"M2 (to) colourless\"]},{\"label\":\"(c)(i)\",\"marks\":1,\"points\":[\"sulfur dioxide / SO2\"]},{\"label\":\"(c)(ii)\",\"marks\":1,\"points\":[\"no change\"]},{\"label\":\"(d)\",\"marks\":2,\"points\":[\"M1 iron(II) / Fe2+\",\"M2 chromium(III) / Cr3+\"]},{\"label\":\"(e)\",\"marks\":2,\"points\":[\"M1 add (excess / more) aqueous sodium hydroxide\",\"M2 chromium(III) AND forms a solution / precipitate dissolves OR M2 iron(II) AND forms a green precipitate / precipitate does not dissolve / (precipitate) becomes brown\",\"OR\",\"M1 leave to stand / add more (aqueous ammonia)\",\"M2 chromium(III) AND remains green / does not turn brown OR M2 iron(II) AND turns brown\"]},{\"label\":\"(f)\",\"marks\":1,\"points\":[\"iodide / I-\"]}],\"concepts\":[\"flame test for lithium\",\"test for sulfite with acidified potassium manganate(VII)\",\"sulfur dioxide\",\"identifying Fe2+ and Cr3+ with ammonia/sodium hydroxide\",\"silver nitrate test for iodide\",\"halogen displacement by chlorine\"]}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-123": {
   "context": "A student tests two solids: solid J and solid K.\n\nTests on solid J\n\nSolid J is iron(II) iodide.\n\nThe student dissolves solid J in water to form solution J. Solution J is divided into four portions.",
@@ -7790,14 +9442,15 @@
    "toxic gases and fume cupboard"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4812,
   "tokens_out": 1248,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(b): 2 marks but only 1 mark points"
+  ]
  },
  "p6-56": {
   "context": "Many fizzy drinks contain phosphoric acid. Phosphoric acid reacts with sodium hydrogencarbonate to make carbon dioxide gas.\n\nValue Coke and Kola Koola are two fizzy drinks which contain phosphoric acid as the only acid.",
@@ -8380,15 +10033,16 @@
    "choice of measuring cylinder"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 5 marks but only 4 mark points",
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8261,
   "tokens_out": 2602,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 5 marks but only 4 mark points",
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p6-107": {
   "context": "A student tests two substances: solid M and solid N.\n\nTests on solid M\n\nTable 3.1 shows the tests and the student's observations for solid M.",
@@ -9298,25 +10952,257 @@
    "reading thermometer scales"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 4 marks but only 2 mark points",
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8433,
   "tokens_out": 2686,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 4 marks but only 2 mark points",
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p6-22": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigated the reaction between two different solutions of aqueous sodium carbonate, solution K and solution L, and two different solutions of dilute hydrochloric acid, acid M and acid N.\n\nThree experiments were done.",
+  "tables": [
+   {
+    "label": "Table for Experiment 1",
+    "rows": [
+     [
+      "",
+      "Experiment 1"
+     ],
+     [
+      "final burette reading / cm3",
+      ""
+     ],
+     [
+      "initial burette reading / cm3",
+      ""
+     ],
+     [
+      "volume of solution K added / cm3",
+      ""
+     ]
+    ]
+   },
+   {
+    "label": "Table for Experiment 2",
+    "rows": [
+     [
+      "",
+      "Experiment 2"
+     ],
+     [
+      "final burette reading / cm3",
+      ""
+     ],
+     [
+      "initial burette reading / cm3",
+      ""
+     ],
+     [
+      "volume of solution K added / cm3",
+      ""
+     ]
+    ]
+   },
+   {
+    "label": "Table for Experiment 3",
+    "rows": [
+     [
+      "",
+      "Experiment 3"
+     ],
+     [
+      "final burette reading / cm3",
+      ""
+     ],
+     [
+      "initial burette reading / cm3",
+      ""
+     ],
+     [
+      "volume of solution L added / cm3",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Experiment 1 burette diagrams",
+    "description": "Two partial burette diagrams. Initial reading: scale marks 7, 8, 9; liquid level (meniscus) just below the 8 mark. Final reading: scale marks 31, 32, 33; meniscus just above the 32 mark, between 31 and 32."
+   },
+   {
+    "label": "Experiment 2 burette diagrams",
+    "description": "Two partial burette diagrams. Initial reading: marks 3, 4, 5; meniscus just below the 4 mark. Final reading: marks 15, 16, 17; meniscus just above the 16 mark."
+   },
+   {
+    "label": "Experiment 3 burette diagrams",
+    "description": "Two partial burette diagrams. Initial reading: marks 2, 3, 4; meniscus just below the 2 mark... between 2 and 3, close to 3. Final reading: marks 26, 27, 28; meniscus between 26 and 27, nearer 26.4."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 5,
+    "text": "Experiment 1\n- A burette was filled with solution K. Some of solution K was run out of the burette so that the level of solution K was on the burette scale.\n- Using a measuring cylinder 25 cm3 of acid M was poured into a conical flask.\n- Five drops of methyl orange indicator were added to the conical flask.\n- The conical flask was placed on a white tile.\n- Solution K was added slowly from the burette to the conical flask, while the flask was swirled, until the solution just changed colour.\nUse the burette diagrams to complete the table for Experiment 1.\n\nExperiment 2\n- The conical flask was emptied and rinsed with distilled water.\n- The burette was refilled with solution K. Some of solution K was run out of the burette so that the level of solution K was on the burette scale.\n- Using a measuring cylinder 25 cm3 of acid N was poured into the conical flask.\n- Five drops of methyl orange indicator were added to the conical flask.\n- The conical flask was placed on a white tile.\n- Solution K was added slowly from the burette to the conical flask, while the flask was swirled, until the solution just changed colour.\nUse the burette diagrams to complete the table for Experiment 2.\n\nExperiment 3\n- The burette was emptied and rinsed with distilled water.\n- The conical flask was emptied and rinsed with distilled water.\n- The burette was filled with solution L. Some of solution L was run out of the burette so that the level of solution L was on the burette scale.\n- Using a measuring cylinder 25 cm3 of acid N was poured into the conical flask.\n- Five drops of methyl orange indicator were added to the conical flask.\n- The conical flask was placed on a white tile.\n- Solution L was added slowly from the burette to the conical flask, while the flask was swirled, until the solution just changed colour.\nUse the burette diagrams to complete the table for Experiment 3."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "State the colour change observed at the end-point in the conical flask in Experiment 1.\nfrom ........ to ........"
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "text": "Describe one other observation made when solution K was added to acid M in Experiment 1."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "text": "Compare the volumes of solution K used in Experiment 1 and Experiment 2."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "Suggest why different volumes of solution K were needed in Experiment 1 and Experiment 2."
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "text": "Deduce the volume of solution L required to reach the end-point if Experiment 3 is repeated using acid M in place of acid N.\nvolume of solution L = ........ cm3"
+   },
+   {
+    "label": "(f)",
+    "marks": 1,
+    "text": "Explain why the conical flask was rinsed with water at the start of Experiment 2 and Experiment 3."
+   },
+   {
+    "label": "(g)",
+    "marks": 2,
+    "text": "At the start of Experiment 3 the burette was rinsed with water.\nDescribe an additional step that should have been done after rinsing the burette with water but before filling the burette with solution L. Explain your answer."
+   },
+   {
+    "label": "(h)",
+    "marks": 1,
+    "text": "Explain why the conical flask is placed on a white tile."
+   },
+   {
+    "label": "(i)",
+    "marks": 1,
+    "text": "Describe how the reliability of the results can be confirmed."
+   },
+   {
+    "label": "(j)",
+    "marks": 2,
+    "text": "State one source of error in Experiment 1. Suggest an improvement to reduce this error.\nsource of error ........\nimprovement ........"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 5,
+    "points": [
+     "M1 Experiment 1 burette readings completed correctly (31.6 and 8.0)",
+     "M2 Experiment 2 burette readings completed correctly (15.9 and 4.1)",
+     "M3 Experiment 3 burette readings completed correctly (26.4 and 2.7)",
+     "M4 All subtractions to give volume added correct (23.6, 11.8, 23.7)",
+     "M5 All readings / volumes are given to 1 dp or better"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "(from) red (to) orange"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "points": [
+     "effervescence / fizzing / bubbles"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "points": [
+     "M1 greater volume used in experiment 1 / smaller volume used in experiment 2",
+     "M2 twice as much in experiment 1 / half as much in experiment 2"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "solution M is more concentrated than solution N"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "points": [
+     "47.4"
+    ]
+   },
+   {
+    "label": "(f)",
+    "marks": 1,
+    "points": [
+     "to clean / to remove residue from previous experiment"
+    ]
+   },
+   {
+    "label": "(g)",
+    "marks": 2,
+    "points": [
+     "M1 rinse with solution L",
+     "M2 to remove water / avoid diluting solution L / avoid changing concentration (of L)"
+    ]
+   },
+   {
+    "label": "(h)",
+    "marks": 1,
+    "points": [
+     "to see colour change clearly / easily / accurately / better"
+    ]
+   },
+   {
+    "label": "(i)",
+    "marks": 1,
+    "points": [
+     "repeat the experiments and compare the results"
+    ]
+   },
+   {
+    "label": "(j)",
+    "marks": 2,
+    "points": [
+     "M1 source of error: measuring cylinder / error in volume of solution M",
+     "M2 improvement: use a pipette"
+    ]
+   }
+  ],
+  "concepts": [
+   "titration with burette readings",
+   "methyl orange end-point colour change",
+   "concentration and volume needed",
+   "rinsing apparatus to avoid dilution/contamination",
+   "reliability by repeating",
+   "sources of error and improvement"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 7100,
   "tokens_out": 2746,
-  "raw": "{\n \"context\": \"A student investigated the reaction between two different solutions of aqueous sodium carbonate, solution K and solution L, and two different solutions of dilute hydrochloric acid, acid M and acid N.\\n\\nThree experiments were done.\",\n \"tables\": [\n  {\"label\": \"Table for Experiment 1\", \"rows\": [[\"\", \"Experiment 1\"], [\"final burette reading / cm3\", \"\"], [\"initial burette reading / cm3\", \"\"], [\"volume of solution K added / cm3\", \"\"]]},\n  {\"label\": \"Table for Experiment 2\", \"rows\": [[\"\", \"Experiment 2\"], [\"final burette reading / cm3\", \"\"], [\"initial burette reading / cm3\", \"\"], [\"volume of solution K added / cm3\", \"\"]]},\n  {\"label\": \"Table for Experiment 3\", \"rows\": [[\"\", \"Experiment 3\"], [\"final burette reading / cm3\", \"\"], [\"initial burette reading / cm3\", \"\"], [\"volume of solution L added / cm3\", \"\"]]}\n ],\n \"figures\": [\n  {\"label\": \"Experiment 1 burette diagrams\", \"description\": \"Two partial burette diagrams. Initial reading: scale marks 7, 8, 9; liquid level (meniscus) just below the 8 mark. Final reading: scale marks 31, 32, 33; meniscus just above the 32 mark, between 31 and 32.\"},\n  {\"label\": \"Experiment 2 burette diagrams\", \"description\": \"Two partial burette diagrams. Initial reading: marks 3, 4, 5; meniscus just below the 4 mark. Final reading: marks 15, 16, 17; meniscus just above the 16 mark.\"},\n  {\"label\": \"Experiment 3 burette diagrams\", \"description\": \"Two partial burette diagrams. Initial reading: marks 2, 3, 4; meniscus just below the 2 mark... between 2 and 3, close to 3. Final reading: marks 26, 27, 28; meniscus between 26 and 27, nearer 26.4.\"}\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 5, \"text\": \"Experiment 1\\n- A burette was filled with solution K. Some of solution K was run out of the burette so that the level of solution K was on the burette scale.\\n- Using a measuring cylinder 25 cm3 of acid M was poured into a conical flask.\\n- Five drops of methyl orange indicator were added to the conical flask.\\n- The conical flask was placed on a white tile.\\n- Solution K was added slowly from the burette to the conical flask, while the flask was swirled, until the solution just changed colour.\\nUse the burette diagrams to complete the table for Experiment 1.\\n\\nExperiment 2\\n- The conical flask was emptied and rinsed with distilled water.\\n- The burette was refilled with solution K. Some of solution K was run out of the burette so that the level of solution K was on the burette scale.\\n- Using a measuring cylinder 25 cm3 of acid N was poured into the conical flask.\\n- Five drops of methyl orange indicator were added to the conical flask.\\n- The conical flask was placed on a white tile.\\n- Solution K was added slowly from the burette to the conical flask, while the flask was swirled, until the solution just changed colour.\\nUse the burette diagrams to complete the table for Experiment 2.\\n\\nExperiment 3\\n- The burette was emptied and rinsed with distilled water.\\n- The conical flask was emptied and rinsed with distilled water.\\n- The burette was filled with solution L. Some of solution L was run out of the burette so that the level of solution L was on the burette scale.\\n- Using a measuring cylinder 25 cm3 of acid N was poured into the conical flask.\\n- Five drops of methyl orange indicator were added to the conical flask.\\n- The conical flask was placed on a white tile.\\n- Solution L was added slowly from the burette to the conical flask, while the flask was swirled, until the solution just changed colour.\\nUse the burette diagrams to complete the table for Experiment 3.\"},\n  {\"label\": \"(b)\", \"marks\": 1, \"text\": \"State the colour change observed at the end-point in the conical flask in Experiment 1.\\nfrom ........ to ........\"},\n  {\"label\": \"(c)\", \"marks\": 1, \"text\": \"Describe one other observation made when solution K was added to acid M in Experiment 1.\"},\n  {\"label\": \"(d)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(d)(i)\", \"marks\": 2, \"text\": \"Compare the volumes of solution K used in Experiment 1 and Experiment 2.\"},\n  {\"label\": \"(d)(ii)\", \"marks\": 1, \"text\": \"Suggest why different volumes of solution K were needed in Experiment 1 and Experiment 2.\"},\n  {\"label\": \"(e)\", \"marks\": 1, \"text\": \"Deduce the volume of solution L required to reach the end-point if Experiment 3 is repeated using acid M in place of acid N.\\nvolume of solution L = ........ cm3\"},\n  {\"label\": \"(f)\", \"marks\": 1, \"text\": \"Explain why the conical flask was rinsed with water at the start of Experiment 2 and Experiment 3.\"},\n  {\"label\": \"(g)\", \"marks\": 2, \"text\": \"At the start of Experiment 3 the burette was rinsed with water.\\nDescribe an additional step that should have been done after rinsing the burette with water but before filling the burette with solution L. Explain your answer.\"},\n  {\"label\": \"(h)\", \"marks\": 1, \"text\": \"Explain why the conical flask is placed on a white tile.\"},\n  {\"label\": \"(i)\", \"marks\": 1, \"text\": \"Describe how the reliability of the results can be confirmed.\"},\n  {\"label\": \"(j)\", \"marks\": 2, \"text\": \"State one source of error in Experiment 1. Suggest an improvement to reduce this error.\\nsource of error ........\\nimprovement ........\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)\", \"marks\": 5, \"points\": [\"M1 Experiment 1 burette readings completed correctly (31.6 and 8.0)\", \"M2 Experiment 2 burette readings completed correctly (15.9 and 4.1)\", \"M3 Experiment 3 burette readings completed correctly (26.4 and 2.7)\", \"M4 All subtractions to give volume added correct (23.6, 11.8, 23.7)\", \"M5 All readings / volumes are given to 1 dp or better\"]},\n  {\"label\": \"(b)\", \"marks\": 1, \"points\": [\"(from) red (to) orange\"]},\n  {\"label\": \"(c)\", \"marks\": 1, \"points\": [\"effervescence / fizzing / bubbles\"]},\n  {\"label\": \"(d)(i)\", \"marks\": 2, \"points\": [\"M1 greater volume used in experiment 1 / smaller volume used in experiment 2\", \"M2 twice as much in experiment 1 / half as much in experiment 2\"]},\n  {\"label\": \"(d)(ii)\", \"marks\": 1, \"points\": [\"solution M is more concentrated than solution N\"]},\n  {\"label\": \"(e)\", \"marks\": 1, \"points\": [\"47.4\"]},\n  {\"label\": \"(f)\", \"marks\": 1, \"points\": [\"to clean / to remove residue from previous experiment\"]},\n  {\"label\": \"(g)\", \"marks\": 2, \"points\": [\"M1 rinse with solution L\", \"M2 to remove water / avoid diluting solution L / avoid changing concentration (of L)\"]},\n  {\"label\": \"(h)\", \"marks\": 1, \"points\": [\"to see colour change clearly / easily / accurately / better\"]},\n  {\"label\": \"(i)\", \"marks\": 1, \"points\": [\"repeat the experiments and compare the results\"]},\n  {\"label\": \"(j)\", \"marks\": 2, \"points\": [\"M1 source of error: measuring cylinder / error in volume of solution M\", \"M2 improvement: use a pipette\"]}\n ],\n \"concepts\": [\"titration with burette readings\", \"methyl orange end-point colour change\", \"concentration and volume needed\", \"rinsing apparatus to avoid dilution/contamination\", \"reliability by repeating\", \"sources of error and improvement\"]\n}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-14": {
   "context": "A student investigated the rate at which hydrogen gas was made when magnesium reacted with dilute sulfuric acid.\n\nFive experiments were carried out using the apparatus shown.\n\nExperiment 1\n- Using a measuring cylinder, 25 cm3 of dilute sulfuric acid was poured into a conical flask.\n- Using a different measuring cylinder, 30 cm3 of distilled water was poured into the conical flask.\n- The apparatus was set up as shown in the diagram.\n- The bung was removed from the conical flask.\n- A coiled length of magnesium ribbon was added to the conical flask, the bung was replaced immediately and a timer started.\n- The volume of gas collected in the inverted measuring cylinder after 30 seconds was measured.\n\nExperiment 2\n- Experiment 1 was repeated using 20 cm3 of distilled water instead of 30 cm3.\n\nExperiment 3\n- Experiment 1 was repeated using 10 cm3 of distilled water instead of 30 cm3.\n\nExperiment 4\n- Experiment 1 was repeated using 5 cm3 of distilled water instead of 30 cm3.\n\nExperiment 5\n- Experiment 1 was repeated without adding any distilled water to the dilute sulfuric acid.",
@@ -9526,15 +11412,16 @@
    "gas syringe"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 4 marks but only 3 mark points",
-   "(b): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 10242,
   "tokens_out": 2594,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 4 marks but only 3 mark points",
+   "(b): 3 marks but only 2 mark points"
+  ]
  },
  "p6-15": {
   "context": "Solid I and solid J were analysed. Solid I was chromium(III) chloride.\n\ntests on solid I\n\nComplete the expected observations.\n\nSolid I was placed in a boiling tube and about 10 cm3 of distilled water was added to the boiling tube. The mixture was shaken to dissolve solid I and form solution I. Solution I was divided into four portions in four test-tubes.",
@@ -10636,14 +12523,15 @@
    "white tile to see colour change"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 5 marks but only 4 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8777,
   "tokens_out": 2745,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 5 marks but only 4 mark points"
+  ]
  },
  "p6-24": {
   "context": "Cobalt is a metal. Cobalt is between copper and iron in the reactivity series. The mineral spherocobaltite contains the compound cobalt(II) carbonate and no other metal ions. Cobalt(II) carbonate is insoluble in water and reacts with dilute acids to form an aqueous solution of a salt.",
@@ -11850,14 +13738,15 @@
    "Lithium flame test is red"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5116,
   "tokens_out": 1169,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-29": {
   "context": "Calcium carbonate reacts with dilute hydrochloric acid. The products of the reaction are aqueous calcium chloride, water and carbon dioxide gas.\n\nA student investigated the rate of the reaction between calcium carbonate and dilute hydrochloric acid using the apparatus shown.\n\nThe mass of the flask and contents was recorded every 30 seconds.\nWhen the reaction stopped there were still small pieces of calcium carbonate in the flask.",
@@ -11957,14 +13846,117 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p6-135": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student tests two solids: solid E and solid F.\n\nTests on solid E\n\nSolid E is ammonium sulfate.\n\nRecord the expected observations.\n\nThe student dissolves solid E in distilled water to form solution E. The student divides solution E into three approximately equal portions.",
+  "tables": [
+   {
+    "label": "Table 3.1",
+    "rows": [
+     [
+      "tests",
+      "observations"
+     ],
+     [
+      "test 1\n\nCarry out a flame test on solid F.",
+      "yellow flame"
+     ],
+     [
+      "test 2\n\nDissolve the remaining solid F in distilled water to form solution F. Divide solution F into three portions.\n\nTo the first portion of solution F, add about 1 cm3 of dilute nitric acid followed by a few drops of aqueous silver nitrate.",
+      "yellow precipitate forms"
+     ],
+     [
+      "test 3\n\nTo the second portion of solution F, add aqueous sodium hydroxide dropwise until in excess.",
+      "white precipitate forms\n\nthe precipitate dissolves in excess aqueous sodium hydroxide to form a colourless solution"
+     ],
+     [
+      "test 4\n\nTo the third portion of solution F, add aqueous ammonia dropwise until in excess.",
+      "white precipitate forms\n\nthe precipitate dissolves in excess aqueous ammonia to form a colourless solution"
+     ]
+    ]
+   }
+  ],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "To the first portion of solution E, the student adds about 2 cm3 of aqueous sodium hydroxide. The student warms the mixture gently and tests any gas produced."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Identify the gas given off in (a)(i)."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "To the second portion of solution E, the student adds about 1 cm3 of dilute nitric acid followed by a few drops of aqueous barium nitrate."
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "text": "To the third portion of solution E, the student adds a few drops of acidified aqueous potassium manganate(VII)."
+   },
+   {
+    "label": "(d)",
+    "marks": 3,
+    "text": "Tests on solid F\n\nTable 3.1 shows the tests and the student's observations for solid F.\n\nIdentify the three ions in solid F."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "(damp red) litmus (paper) turns blue"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "ammonia / NH3"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "white precipitate"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "points": [
+     "(solution) becomes pink"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 3,
+    "points": [
+     "M1 sodium / Na+",
+     "M2 zinc / Zn2+",
+     "M3 iodide / I-"
+    ]
+   }
+  ],
+  "concepts": [
+   "test for ammonium ions",
+   "test for sulfate ions",
+   "flame test for sodium",
+   "zinc hydroxide amphoteric in NaOH and NH3",
+   "test for iodide with silver nitrate",
+   "acidified potassium manganate(VII) test"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4726,
   "tokens_out": 1173,
-  "raw": "{\n \"context\": \"A student tests two solids: solid E and solid F.\\n\\nTests on solid E\\n\\nSolid E is ammonium sulfate.\\n\\nRecord the expected observations.\\n\\nThe student dissolves solid E in distilled water to form solution E. The student divides solution E into three approximately equal portions.\",\n \"tables\": [\n  {\n   \"label\": \"Table 3.1\",\n   \"rows\": [\n    [\"tests\", \"observations\"],\n    [\"test 1\\n\\nCarry out a flame test on solid F.\", \"yellow flame\"],\n    [\"test 2\\n\\nDissolve the remaining solid F in distilled water to form solution F. Divide solution F into three portions.\\n\\nTo the first portion of solution F, add about 1 cm3 of dilute nitric acid followed by a few drops of aqueous silver nitrate.\", \"yellow precipitate forms\"],\n    [\"test 3\\n\\nTo the second portion of solution F, add aqueous sodium hydroxide dropwise until in excess.\", \"white precipitate forms\\n\\nthe precipitate dissolves in excess aqueous sodium hydroxide to form a colourless solution\"],\n    [\"test 4\\n\\nTo the third portion of solution F, add aqueous ammonia dropwise until in excess.\", \"white precipitate forms\\n\\nthe precipitate dissolves in excess aqueous ammonia to form a colourless solution\"]\n   ]\n  }\n ],\n \"figures\": [],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"text\": \"To the first portion of solution E, the student adds about 2 cm3 of aqueous sodium hydroxide. The student warms the mixture gently and tests any gas produced.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"text\": \"Identify the gas given off in (a)(i).\"},\n  {\"label\": \"(b)\", \"marks\": 1, \"text\": \"To the second portion of solution E, the student adds about 1 cm3 of dilute nitric acid followed by a few drops of aqueous barium nitrate.\"},\n  {\"label\": \"(c)\", \"marks\": 1, \"text\": \"To the third portion of solution E, the student adds a few drops of acidified aqueous potassium manganate(VII).\"},\n  {\"label\": \"(d)\", \"marks\": 3, \"text\": \"Tests on solid F\\n\\nTable 3.1 shows the tests and the student's observations for solid F.\\n\\nIdentify the three ions in solid F.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"points\": [\"(damp red) litmus (paper) turns blue\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"points\": [\"ammonia / NH3\"]},\n  {\"label\": \"(b)\", \"marks\": 1, \"points\": [\"white precipitate\"]},\n  {\"label\": \"(c)\", \"marks\": 1, \"points\": [\"(solution) becomes pink\"]},\n  {\"label\": \"(d)\", \"marks\": 3, \"points\": [\"M1 sodium / Na+\", \"M2 zinc / Zn2+\", \"M3 iodide / I-\"]}\n ],\n \"concepts\": [\"test for ammonium ions\", \"test for sulfate ions\", \"flame test for sodium\", \"zinc hydroxide amphoteric in NaOH and NH3\", \"test for iodide with silver nitrate\", \"acidified potassium manganate(VII) test\"]\n}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-121": {
   "context": "When heated, magnesium reacts with steam to make magnesium oxide and hydrogen gas.\n\nFig. 1.1 shows the apparatus a teacher uses to react clean magnesium ribbon with steam and collect the hydrogen gas produced.",
@@ -12267,14 +14259,15 @@
    "sources of error and improvements"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8135,
   "tokens_out": 2271,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p6-43": {
   "context": "Solid S and solution Y were analysed. Solid S was anhydrous copper(II) sulfate.\nTests were done on each substance.\n\ntests on solid S\n\nComplete the expected observations.",
@@ -12699,14 +14692,15 @@
    "thermometer reading"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 5 marks but only 4 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7573,
   "tokens_out": 2193,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(b): 5 marks but only 4 mark points"
+  ]
  },
  "p6-79": {
   "context": "A student tests two substances: solid K and solid L.\n\nTests on solid K\n\nThe student dissolves solid K in water to form solution K. The student divides solution K into four portions.\nTable 3.1 shows the tests and the student's observations for solution K.",
@@ -13531,14 +15525,230 @@
   "updated": "2026-12-10T00:27:16+00:00"
  },
  "p6-90": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigates the temperature change when magnesium reacts with dilute sulfuric acid.\n\nThe student does five experiments.\n\nExperiment 1\n- Use a 25 cm3 measuring cylinder to pour 20 cm3 of dilute sulfuric acid into a boiling tube.\n- Use a thermometer to measure the initial temperature of the acid in the boiling tube. Record the initial temperature.\n- Add a coiled 5 cm length of magnesium ribbon to the acid in the boiling tube. At the same time start a timer.\n- Continually stir the contents of the boiling tube using the thermometer.\n- After 45 seconds, measure the temperature of the mixture in the boiling tube. Record this temperature.\n- Rinse the boiling tube with distilled water.\n\nExperiment 2\n- Use the 25 cm3 measuring cylinder to pour 20 cm3 of dilute sulfuric acid into the boiling tube.\n- Use a 10 cm3 measuring cylinder to add 2.0 cm3 of distilled water to the acid in the boiling tube.\n- Place a bung in the boiling tube and invert the tube to mix the acid and water.\n- Use the thermometer to measure the initial temperature of the contents of the boiling tube. Record the initial temperature.\n- Add a coiled 5 cm length of magnesium ribbon to the contents of the boiling tube. At the same time start a timer.\n- Continually stir the contents of the boiling tube using the thermometer.\n- After 45 seconds, measure the temperature of the mixture. Record this temperature.\n- Rinse the boiling tube with distilled water.\n\nExperiment 3\n- Repeat Experiment 2, adding 4.0 cm3 of distilled water instead of 2.0 cm3.\n\nExperiment 4\n- Repeat Experiment 2, adding 6.0 cm3 of distilled water instead of 2.0 cm3.\n\nExperiment 5\n- Repeat Experiment 2, adding 10.0 cm3 of distilled water instead of 2.0 cm3.",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "experiment",
+      "volume of dilute sulfuric acid /cm3",
+      "volume of distilled water /cm3",
+      "initial temperature /°C",
+      "thermometer diagram after 45 s /°C",
+      "temperature after 45 s /°C",
+      "temperature increase /°C"
+     ],
+     [
+      "1",
+      "",
+      "",
+      "25.0",
+      "diagram",
+      "",
+      ""
+     ],
+     [
+      "2",
+      "",
+      "",
+      "25.5",
+      "diagram",
+      "",
+      ""
+     ],
+     [
+      "3",
+      "",
+      "",
+      "25.5",
+      "diagram",
+      "",
+      ""
+     ],
+     [
+      "4",
+      "",
+      "",
+      "26.0",
+      "diagram",
+      "",
+      ""
+     ],
+     [
+      "5",
+      "",
+      "",
+      "26.0",
+      "diagram",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Thermometer diagrams (Table 2.1)",
+    "description": "Thermometer diagrams in table. Exp 1, 2, 3 scales 30 to 40 (mercury tops about 37, 34, 31.5). Exp 4 and 5 scales 25 to 35 (mercury tops about 30, 27.5)."
+   },
+   {
+    "label": "Fig. 2.1",
+    "description": "Blank graph grid. x-axis: volume of distilled water / cm3 from 0.0 to 12.0 labelled every 2.0. y-axis: temperature increase / °C, only 0.0 at the origin labelled; student must complete the scale. Grid has 8 large squares vertically."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 5,
+    "text": "Use the information in the description of the experiments and the thermometer diagrams to complete Table 2.1."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "State which Experiment, 1, 2, 3, 4 or 5, had the smallest temperature change."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "Explain why the temperature change was smallest in the experiment you have given in (b)(i)."
+   },
+   {
+    "label": "(c)",
+    "marks": 4,
+    "text": "Complete a suitable scale on the y-axis and plot your results from Experiments 1 to 5 on Fig. 2.1. Draw a line of best fit."
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "text": "Use your graph in Fig. 2.1 to deduce the temperature increase when Experiment 2 is repeated with 7.5 cm3 of distilled water instead of 2.0 cm3.\n\nShow clearly on Fig. 2.1 how you worked out your answer."
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "text": "The average rate of temperature increase in each experiment is calculated using the equation shown.\n\naverage rate of temperature increase = temperature increase / 45 seconds\n\nCalculate the average rate of temperature increase in Experiment 1. Give units for the rate you have calculated.\n\naverage rate of temperature increase =\nunits ="
+   },
+   {
+    "label": "(f)(i)",
+    "marks": 2,
+    "text": "Explain why the results of the experiment are more accurate if the boiling tube is wrapped in cotton wool."
+   },
+   {
+    "label": "(f)(ii)",
+    "marks": 1,
+    "text": "Explain why a 25.0 cm3 volumetric pipette cannot be used to accurately measure the volume of the distilled water added."
+   },
+   {
+    "label": "(f)(iii)",
+    "marks": 1,
+    "text": "State one other way in which the apparatus can be changed to give more accurate results."
+   },
+   {
+    "label": "(g)",
+    "marks": 1,
+    "text": "Sketch on Fig. 2.1 the graph you would expect if all of the experiments were repeated using a 2 cm length of magnesium ribbon instead of the 5 cm length.\n\nLabel your line g."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 5,
+    "points": [
+     "M1 all five volumes of dilute sulfuric acid are 20",
+     "M2 all five volumes of water are correct (0, 2, 4, 6, 10)",
+     "M3 all temperatures and temperature changes are recorded to nearest 0.5 °C",
+     "M4 all five temperatures after 45 seconds are recorded correctly (37.0, 34.0, 31.5, 30.0, 27.5)",
+     "M5 all temperature increases correct (12.0, 8.5, 6.0, 4.0, 1.5)"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "5"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "larger / largest volume (being heated)"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 4,
+    "points": [
+     "M1 suitable sensible scale on y-axis",
+     "M2 and M3 all five points plotted correctly (2 marks)",
+     "M4 best fit line"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "points": [
+     "M1 correct working shown on graph",
+     "M2 correct value from their working to a point on the line"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "points": [
+     "M1 (12 ÷ 45 =) 0.27 or 0.267 or 0.3",
+     "M2 °C / s"
+    ]
+   },
+   {
+    "label": "(f)(i)",
+    "marks": 2,
+    "points": [
+     "any two from: insulator",
+     "so reduces / prevents heat loss / traps heat",
+     "temperature (more) accurate / does not cool down / prevents temperature decreasing"
+    ]
+   },
+   {
+    "label": "(f)(ii)",
+    "marks": 1,
+    "points": [
+     "volume used is not fixed / volume needed is not the same in each experiment / volume used is not 25 cm3"
+    ]
+   },
+   {
+    "label": "(f)(iii)",
+    "marks": 1,
+    "points": [
+     "use a burette instead of a measuring cylinder"
+    ]
+   },
+   {
+    "label": "(g)",
+    "marks": 1,
+    "points": [
+     "sketch line is below results line for all volumes of water"
+    ]
+   }
+  ],
+  "concepts": [
+   "exothermic reaction of magnesium with acid",
+   "temperature change and dilution",
+   "plotting graph and line of best fit",
+   "interpolation from graph",
+   "rate = change / time",
+   "improving accuracy: insulation, burette"
+  ],
+  "notes": [
+   "(c): 4 marks but only 3 mark points"
+  ],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 8820,
   "tokens_out": 2850,
-  "raw": "{\n \"context\": \"A student investigates the temperature change when magnesium reacts with dilute sulfuric acid.\\n\\nThe student does five experiments.\\n\\nExperiment 1\\n- Use a 25 cm3 measuring cylinder to pour 20 cm3 of dilute sulfuric acid into a boiling tube.\\n- Use a thermometer to measure the initial temperature of the acid in the boiling tube. Record the initial temperature.\\n- Add a coiled 5 cm length of magnesium ribbon to the acid in the boiling tube. At the same time start a timer.\\n- Continually stir the contents of the boiling tube using the thermometer.\\n- After 45 seconds, measure the temperature of the mixture in the boiling tube. Record this temperature.\\n- Rinse the boiling tube with distilled water.\\n\\nExperiment 2\\n- Use the 25 cm3 measuring cylinder to pour 20 cm3 of dilute sulfuric acid into the boiling tube.\\n- Use a 10 cm3 measuring cylinder to add 2.0 cm3 of distilled water to the acid in the boiling tube.\\n- Place a bung in the boiling tube and invert the tube to mix the acid and water.\\n- Use the thermometer to measure the initial temperature of the contents of the boiling tube. Record the initial temperature.\\n- Add a coiled 5 cm length of magnesium ribbon to the contents of the boiling tube. At the same time start a timer.\\n- Continually stir the contents of the boiling tube using the thermometer.\\n- After 45 seconds, measure the temperature of the mixture. Record this temperature.\\n- Rinse the boiling tube with distilled water.\\n\\nExperiment 3\\n- Repeat Experiment 2, adding 4.0 cm3 of distilled water instead of 2.0 cm3.\\n\\nExperiment 4\\n- Repeat Experiment 2, adding 6.0 cm3 of distilled water instead of 2.0 cm3.\\n\\nExperiment 5\\n- Repeat Experiment 2, adding 10.0 cm3 of distilled water instead of 2.0 cm3.\",\n \"tables\": [\n  {\"label\": \"Table 2.1\", \"rows\": [\n   [\"experiment\", \"volume of dilute sulfuric acid /cm3\", \"volume of distilled water /cm3\", \"initial temperature /°C\", \"thermometer diagram after 45 s /°C\", \"temperature after 45 s /°C\", \"temperature increase /°C\"],\n   [\"1\", \"\", \"\", \"25.0\", \"diagram\", \"\", \"\"],\n   [\"2\", \"\", \"\", \"25.5\", \"diagram\", \"\", \"\"],\n   [\"3\", \"\", \"\", \"25.5\", \"diagram\", \"\", \"\"],\n   [\"4\", \"\", \"\", \"26.0\", \"diagram\", \"\", \"\"],\n   [\"5\", \"\", \"\", \"26.0\", \"diagram\", \"\", \"\"]\n  ]}\n ],\n \"figures\": [\n  {\"label\": \"Thermometer diagrams (Table 2.1)\", \"description\": \"Thermometer diagrams in table. Exp 1, 2, 3 scales 30 to 40 (mercury tops about 37, 34, 31.5). Exp 4 and 5 scales 25 to 35 (mercury tops about 30, 27.5).\"},\n  {\"label\": \"Fig. 2.1\", \"description\": \"Blank graph grid. x-axis: volume of distilled water / cm3 from 0.0 to 12.0 labelled every 2.0. y-axis: temperature increase / °C, only 0.0 at the origin labelled; student must complete the scale. Grid has 8 large squares vertically.\"}\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 5, \"text\": \"Use the information in the description of the experiments and the thermometer diagrams to complete Table 2.1.\"},\n  {\"label\": \"(b)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"text\": \"State which Experiment, 1, 2, 3, 4 or 5, had the smallest temperature change.\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 1, \"text\": \"Explain why the temperature change was smallest in the experiment you have given in (b)(i).\"},\n  {\"label\": \"(c)\", \"marks\": 4, \"text\": \"Complete a suitable scale on the y-axis and plot your results from Experiments 1 to 5 on Fig. 2.1. Draw a line of best fit.\"},\n  {\"label\": \"(d)\", \"marks\": 2, \"text\": \"Use your graph in Fig. 2.1 to deduce the temperature increase when Experiment 2 is repeated with 7.5 cm3 of distilled water instead of 2.0 cm3.\\n\\nShow clearly on Fig. 2.1 how you worked out your answer.\"},\n  {\"label\": \"(e)\", \"marks\": 2, \"text\": \"The average rate of temperature increase in each experiment is calculated using the equation shown.\\n\\naverage rate of temperature increase = temperature increase / 45 seconds\\n\\nCalculate the average rate of temperature increase in Experiment 1. Give units for the rate you have calculated.\\n\\naverage rate of temperature increase =\\nunits =\"},\n  {\"label\": \"(f)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(f)(i)\", \"marks\": 2, \"text\": \"Explain why the results of the experiment are more accurate if the boiling tube is wrapped in cotton wool.\"},\n  {\"label\": \"(f)(ii)\", \"marks\": 1, \"text\": \"Explain why a 25.0 cm3 volumetric pipette cannot be used to accurately measure the volume of the distilled water added.\"},\n  {\"label\": \"(f)(iii)\", \"marks\": 1, \"text\": \"State one other way in which the apparatus can be changed to give more accurate results.\"},\n  {\"label\": \"(g)\", \"marks\": 1, \"text\": \"Sketch on Fig. 2.1 the graph you would expect if all of the experiments were repeated using a 2 cm length of magnesium ribbon instead of the 5 cm length.\\n\\nLabel your line g.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)\", \"marks\": 5, \"points\": [\"M1 all five volumes of dilute sulfuric acid are 20\", \"M2 all five volumes of water are correct (0, 2, 4, 6, 10)\", \"M3 all temperatures and temperature changes are recorded to nearest 0.5 °C\", \"M4 all five temperatures after 45 seconds are recorded correctly (37.0, 34.0, 31.5, 30.0, 27.5)\", \"M5 all temperature increases correct (12.0, 8.5, 6.0, 4.0, 1.5)\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"points\": [\"5\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 1, \"points\": [\"larger / largest volume (being heated)\"]},\n  {\"label\": \"(c)\", \"marks\": 4, \"points\": [\"M1 suitable sensible scale on y-axis\", \"M2 and M3 all five points plotted correctly (2 marks)\", \"M4 best fit line\"]},\n  {\"label\": \"(d)\", \"marks\": 2, \"points\": [\"M1 correct working shown on graph\", \"M2 correct value from their working to a point on the line\"]},\n  {\"label\": \"(e)\", \"marks\": 2, \"points\": [\"M1 (12 ÷ 45 =) 0.27 or 0.267 or 0.3\", \"M2 °C / s\"]},\n  {\"label\": \"(f)(i)\", \"marks\": 2, \"points\": [\"any two from: insulator\", \"so reduces / prevents heat loss / traps heat\", \"temperature (more) accurate / does not cool down / prevents temperature decreasing\"]},\n  {\"label\": \"(f)(ii)\", \"marks\": 1, \"points\": [\"volume used is not fixed / volume needed is not the same in each experiment / volume used is not 25 cm3\"]},\n  {\"label\": \"(f)(iii)\", \"marks\": 1, \"points\": [\"use a burette instead of a measuring cylinder\"]},\n  {\"label\": \"(g)\", \"marks\": 1, \"points\": [\"sketch line is below results line for all volumes of water\"]}\n ],\n \"concepts\": [\"exothermic reaction of magnesium with acid\", \"temperature change and dilution\", \"plotting graph and line of best fit\", \"interpolation from graph\", \"rate = change / time\", \"improving accuracy: insulation, burette\"]\n}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-65": {
   "context": "Hot powdered lead(II) oxide is reduced by methane, a flammable gas. The products are lead, steam and carbon dioxide gas.\nFig. 1.1 shows the apparatus used to reduce lead(II) oxide using excess methane.",
@@ -13885,15 +16095,16 @@
    "improving accuracy: insulation, burette"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 5 marks but only 4 mark points",
-   "(b): 5 marks but only 4 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7530,
   "tokens_out": 2208,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 5 marks but only 4 mark points",
+   "(b): 5 marks but only 4 mark points"
+  ]
  },
  "p6-62": {
   "context": "A student investigates the reaction between aqueous ammonia and two different aqueous solutions of copper(II) sulfate labelled A and B. Solutions A and B have different concentrations.\n\nThe student does two experiments.\n\nExperiment 1\n- Fill a burette with solution A.\n- Run some of solution A out of the burette so that the level of solution A is on the burette scale and record the initial burette reading.\n- Use a measuring cylinder to pour 25 cm3 of aqueous ammonia into a conical flask.\n- Stand the conical flask on a white tile.\n- Slowly add solution A from the burette to the conical flask, while swirling the flask, until the mixture in the conical flask just starts to become cloudy.\n- Record the final burette reading.\n\nExperiment 2\n- Empty the conical flask and rinse it with distilled water.\n- Empty the burette and rinse it with distilled water.\n- Rinse the burette with solution B.\n- Repeat Experiment 1 using solution B instead of solution A.",
@@ -14734,14 +16945,15 @@
    "insulation with polystyrene cup"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8218,
   "tokens_out": 2212,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p6-80": {
   "context": "The solubility of solid sodium sulfate in water changes as the temperature of the water changes.",
@@ -15043,25 +17255,204 @@
    "burette vs volumetric pipette"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 4 marks but only 3 mark points",
-   "(b): 5 marks but only 4 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8218,
   "tokens_out": 2839,
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:27:16+00:00",
+  "notes": [
+   "(a): 4 marks but only 3 mark points",
+   "(b): 5 marks but only 4 mark points"
+  ]
  },
  "p6-130": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigates the reaction between dilute hydrochloric acid and aqueous sodium hydroxide.\n\nThe student does five experiments.\n\nExperiment 1\n- Fill a burette with aqueous sodium hydroxide.\n- Run some of the aqueous sodium hydroxide out of the burette so that the level of the aqueous sodium hydroxide is on the burette scale.\n- Record the initial burette reading.\n- Use a volumetric pipette to add 25.0 cm3 of dilute hydrochloric acid to a conical flask.\n- Stand the conical flask on a white tile.\n- Add five drops of thymolphthalein indicator to the conical flask.\n- Slowly add aqueous sodium hydroxide from the burette to the conical flask, while swirling the flask, until the solution just changes colour. This is the end-point.\n- Record the final burette reading.\n\nExperiment 2\n- Empty the conical flask and rinse it with distilled water.\n- Refill the burette with aqueous sodium hydroxide.\n- Run some of the aqueous sodium hydroxide out of the burette so that the level of the aqueous sodium hydroxide is on the burette scale.\n- Record the initial burette reading.\n- Use the volumetric pipette to add 25.0 cm3 of dilute hydrochloric acid to the conical flask.\n- Add 0.25 g of sodium hydrogencarbonate to the conical flask and swirl the flask.\n- Stand the conical flask on the white tile.\n- Add five drops of thymolphthalein indicator to the conical flask.\n- Slowly add aqueous sodium hydroxide from the burette to the conical flask, while swirling the flask, until the solution just changes colour. This is the end-point.\n- Record the final burette reading.\n\nExperiment 3\n- Repeat Experiment 2 using 0.50 g of sodium hydrogencarbonate instead of 0.25 g.\n\nExperiment 4\n- Repeat Experiment 2 using 1.00 g of sodium hydrogencarbonate instead of 0.25 g.\n\nExperiment 5\n- Repeat Experiment 2 using 1.50 g of sodium hydrogencarbonate instead of 0.25 g.",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "",
+      "Experiment 1",
+      "Experiment 2",
+      "Experiment 3",
+      "Experiment 4",
+      "Experiment 5"
+     ],
+     [
+      "volume of dilute hydrochloric acid / cm3",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "mass of sodium hydrogencarbonate / g",
+      "0.00",
+      "0.25",
+      "0.50",
+      "1.00",
+      "1.50"
+     ],
+     [
+      "final burette reading / cm3",
+      "",
+      "",
+      "36.0",
+      "24.1",
+      "13.5"
+     ],
+     [
+      "initial burette reading / cm3",
+      "",
+      "",
+      "1.4",
+      "0.3",
+      "0.5"
+     ],
+     [
+      "volume of aqueous sodium hydroxide added to reach the end-point / cm3",
+      "",
+      "",
+      "",
+      "",
+      "13.0"
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 2.1",
+    "description": "Two burette diagrams for Experiment 1. Initial burette reading: scale marks 0, 1, 2 with meniscus just below the 0 mark... meniscus between 0 and 1, close to 1 (about 0.6). Final burette reading: scale 45, 46, 47 with meniscus just below 46 (about 46.1)."
+   },
+   {
+    "label": "Fig. 2.2",
+    "description": "Two burette diagrams for Experiment 2. Initial reading: scale 0, 1, 2, meniscus just below 1 (about 1.3). Final reading: scale 40, 41, 42, meniscus just below 41 (about 41.3)."
+   },
+   {
+    "label": "Fig. 2.3",
+    "description": "Blank graph grid. x-axis: mass of sodium hydrogencarbonate / g, labelled 0.00, 0.50, 1.00, 1.50, 2.00, 2.50. y-axis: volume of aqueous sodium hydroxide added to reach the end-point / cm3, starting at 0 at the origin, with no scale given (student completes it)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 5,
+    "text": "Use the information in the descriptions of Experiments 1 to 5 and the burette diagrams in Fig. 2.1 and Fig. 2.2 to complete Table 2.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 4,
+    "text": "Complete a suitable scale on the y-axis and plot the results from Experiments 1 to 5 in Table 2.1 on Fig. 2.3. Draw a straight line of best fit."
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "text": "The sodium hydrogencarbonate added in Experiments 2 to 5 neutralises some of the dilute hydrochloric acid in the conical flask. The sodium hydroxide used in the titration neutralises the remaining dilute hydrochloric acid.\n\nExtrapolate the line on your graph in Fig. 2.3 and deduce the mass of sodium hydrogencarbonate needed to neutralise all of the dilute hydrochloric acid in the conical flask.\n\nShow clearly on Fig. 2.3 how you worked out your answer.\n\nmass of sodium hydrogencarbonate ="
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "text": "Explain why a volumetric pipette is used rather than a measuring cylinder to measure the volume of dilute hydrochloric acid used in each experiment."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "Explain why it is not possible to use a volumetric pipette instead of the burette to measure the volume of aqueous sodium hydroxide added in each experiment."
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "text": "The conical flask is placed on a white tile to make the colour change of the indicator at the end-point more visible.\n\nExplain why universal indicator is not a suitable indicator for this titration."
+   },
+   {
+    "label": "(f)",
+    "marks": 2,
+    "text": "Draw a line on Fig. 2.3 to show the results you would expect if the investigation was repeated using aqueous sodium hydroxide with twice the concentration.\n\nLabel your line F."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 5,
+    "points": [
+     "M1 all five experiments have volume of hydrochloric acid recorded as 25.0 (cm3)",
+     "M2 final and initial burette readings for experiment 1 correct and recorded the correct way round (46.1, 0.6)",
+     "M3 final and initial burette readings for experiment 2 correct and recorded the correct way round (41.3, 1.3)",
+     "M4 all titres calculated correctly (45.5, 40.0, 34.6, 23.8)",
+     "M5 all readings recorded to 1 decimal place"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 4,
+    "points": [
+     "M1 y-axis scale is linear, and the points extend over halfway up the scale",
+     "M2 AND M3 all points plotted correctly (2 marks)",
+     "M4 best-fit line correctly drawn"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "points": [
+     "M1 line is extrapolated to reach x-axis (to the right)",
+     "M2 correct reading from graph at volume of sodium hydroxide = 0.0 cm3",
+     "M3 units of g"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "points": [
+     "(volumetric pipette is) more accurate (than a measuring cylinder)"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "volumetric pipettes measure a fixed volume"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "points": [
+     "M1 no sharp colour change / keeps changing colour / many colours / more than two colours / gradual colour change / sharp colour change is needed",
+     "M2 so cannot determine end-point / end-point not clear / difficult to tell when to stop adding /"
+    ]
+   },
+   {
+    "label": "(f)",
+    "marks": 2,
+    "points": [
+     "M1 sketch line is below plotted line at all volumes",
+     "M2 line is straight, starts on y-axis between 20 and 25 and ends on x-axis between 2.0 and 2.2"
+    ]
+   }
+  ],
+  "concepts": [
+   "titration technique and burette readings",
+   "plotting and extrapolating a straight-line graph",
+   "neutralisation of HCl by NaOH and NaHCO3",
+   "volumetric pipette vs measuring cylinder accuracy",
+   "choice of indicator and sharp end-point",
+   "effect of doubling concentration"
+  ],
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 8820,
   "tokens_out": 2828,
-  "raw": "{\"context\":\"A student investigates the reaction between dilute hydrochloric acid and aqueous sodium hydroxide.\\n\\nThe student does five experiments.\\n\\nExperiment 1\\n- Fill a burette with aqueous sodium hydroxide.\\n- Run some of the aqueous sodium hydroxide out of the burette so that the level of the aqueous sodium hydroxide is on the burette scale.\\n- Record the initial burette reading.\\n- Use a volumetric pipette to add 25.0 cm3 of dilute hydrochloric acid to a conical flask.\\n- Stand the conical flask on a white tile.\\n- Add five drops of thymolphthalein indicator to the conical flask.\\n- Slowly add aqueous sodium hydroxide from the burette to the conical flask, while swirling the flask, until the solution just changes colour. This is the end-point.\\n- Record the final burette reading.\\n\\nExperiment 2\\n- Empty the conical flask and rinse it with distilled water.\\n- Refill the burette with aqueous sodium hydroxide.\\n- Run some of the aqueous sodium hydroxide out of the burette so that the level of the aqueous sodium hydroxide is on the burette scale.\\n- Record the initial burette reading.\\n- Use the volumetric pipette to add 25.0 cm3 of dilute hydrochloric acid to the conical flask.\\n- Add 0.25 g of sodium hydrogencarbonate to the conical flask and swirl the flask.\\n- Stand the conical flask on the white tile.\\n- Add five drops of thymolphthalein indicator to the conical flask.\\n- Slowly add aqueous sodium hydroxide from the burette to the conical flask, while swirling the flask, until the solution just changes colour. This is the end-point.\\n- Record the final burette reading.\\n\\nExperiment 3\\n- Repeat Experiment 2 using 0.50 g of sodium hydrogencarbonate instead of 0.25 g.\\n\\nExperiment 4\\n- Repeat Experiment 2 using 1.00 g of sodium hydrogencarbonate instead of 0.25 g.\\n\\nExperiment 5\\n- Repeat Experiment 2 using 1.50 g of sodium hydrogencarbonate instead of 0.25 g.\",\"tables\":[{\"label\":\"Table 2.1\",\"rows\":[[\"\",\"Experiment 1\",\"Experiment 2\",\"Experiment 3\",\"Experiment 4\",\"Experiment 5\"],[\"volume of dilute hydrochloric acid / cm3\",\"\",\"\",\"\",\"\",\"\"],[\"mass of sodium hydrogencarbonate / g\",\"0.00\",\"0.25\",\"0.50\",\"1.00\",\"1.50\"],[\"final burette reading / cm3\",\"\",\"\",\"36.0\",\"24.1\",\"13.5\"],[\"initial burette reading / cm3\",\"\",\"\",\"1.4\",\"0.3\",\"0.5\"],[\"volume of aqueous sodium hydroxide added to reach the end-point / cm3\",\"\",\"\",\"\",\"\",\"13.0\"]]}],\"figures\":[{\"label\":\"Fig. 2.1\",\"description\":\"Two burette diagrams for Experiment 1. Initial burette reading: scale marks 0, 1, 2 with meniscus just below the 0 mark... meniscus between 0 and 1, close to 1 (about 0.6). Final burette reading: scale 45, 46, 47 with meniscus just below 46 (about 46.1).\"},{\"label\":\"Fig. 2.2\",\"description\":\"Two burette diagrams for Experiment 2. Initial reading: scale 0, 1, 2, meniscus just below 1 (about 1.3). Final reading: scale 40, 41, 42, meniscus just below 41 (about 41.3).\"},{\"label\":\"Fig. 2.3\",\"description\":\"Blank graph grid. x-axis: mass of sodium hydrogencarbonate / g, labelled 0.00, 0.50, 1.00, 1.50, 2.00, 2.50. y-axis: volume of aqueous sodium hydroxide added to reach the end-point / cm3, starting at 0 at the origin, with no scale given (student completes it).\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":5,\"text\":\"Use the information in the descriptions of Experiments 1 to 5 and the burette diagrams in Fig. 2.1 and Fig. 2.2 to complete Table 2.1.\"},{\"label\":\"(b)\",\"marks\":4,\"text\":\"Complete a suitable scale on the y-axis and plot the results from Experiments 1 to 5 in Table 2.1 on Fig. 2.3. Draw a straight line of best fit.\"},{\"label\":\"(c)\",\"marks\":3,\"text\":\"The sodium hydrogencarbonate added in Experiments 2 to 5 neutralises some of the dilute hydrochloric acid in the conical flask. The sodium hydroxide used in the titration neutralises the remaining dilute hydrochloric acid.\\n\\nExtrapolate the line on your graph in Fig. 2.3 and deduce the mass of sodium hydrogencarbonate needed to neutralise all of the dilute hydrochloric acid in the conical flask.\\n\\nShow clearly on Fig. 2.3 how you worked out your answer.\\n\\nmass of sodium hydrogencarbonate =\"},{\"label\":\"(d)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(d)(i)\",\"marks\":1,\"text\":\"Explain why a volumetric pipette is used rather than a measuring cylinder to measure the volume of dilute hydrochloric acid used in each experiment.\"},{\"label\":\"(d)(ii)\",\"marks\":1,\"text\":\"Explain why it is not possible to use a volumetric pipette instead of the burette to measure the volume of aqueous sodium hydroxide added in each experiment.\"},{\"label\":\"(e)\",\"marks\":2,\"text\":\"The conical flask is placed on a white tile to make the colour change of the indicator at the end-point more visible.\\n\\nExplain why universal indicator is not a suitable indicator for this titration.\"},{\"label\":\"(f)\",\"marks\":2,\"text\":\"Draw a line on Fig. 2.3 to show the results you would expect if the investigation was repeated using aqueous sodium hydroxide with twice the concentration.\\n\\nLabel your line F.\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":5,\"points\":[\"M1 all five experiments have volume of hydrochloric acid recorded as 25.0 (cm3)\",\"M2 final and initial burette readings for experiment 1 correct and recorded the correct way round (46.1, 0.6)\",\"M3 final and initial burette readings for experiment 2 correct and recorded the correct way round (41.3, 1.3)\",\"M4 all titres calculated correctly (45.5, 40.0, 34.6, 23.8)\",\"M5 all readings recorded to 1 decimal place\"]},{\"label\":\"(b)\",\"marks\":4,\"points\":[\"M1 y-axis scale is linear, and the points extend over halfway up the scale\",\"M2 AND M3 all points plotted correctly (2 marks)\",\"M4 best-fit line correctly drawn\"]},{\"label\":\"(c)\",\"marks\":3,\"points\":[\"M1 line is extrapolated to reach x-axis (to the right)\",\"M2 correct reading from graph at volume of sodium hydroxide = 0.0 cm3\",\"M3 units of g\"]},{\"label\":\"(d)(i)\",\"marks\":1,\"points\":[\"(volumetric pipette is) more accurate (than a measuring cylinder)\"]},{\"label\":\"(d)(ii)\",\"marks\":1,\"points\":[\"volumetric pipettes measure a fixed volume\"]},{\"label\":\"(e)\",\"marks\":2,\"points\":[\"M1 no sharp colour change / keeps changing colour / many colours / more than two colours / gradual colour change / sharp colour change is needed\",\"M2 so cannot determine end-point / end-point not clear / difficult to tell when to stop adding /\"]},{\"label\":\"(f)\",\"marks\":2,\"points\":[\"M1 sketch line is below plotted line at all volumes\",\"M2 line is straight, starts on y-axis between 20 and 25 and ends on x-axis between 2.0 and 2.2\"]}],\"concepts\":[\"titration technique and burette readings\",\"plotting and extrapolating a straight-line graph\",\"neutralisation of HCl by NaOH and NaHCO3\",\"volumetric pipette vs measuring cylinder accuracy\",\"choice of indicator and sharp end-point\",\"effect of doubling concentration\"]}",
-  "updated": "2026-12-10T00:27:16+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-111": {
   "context": "A student tests two substances: solid R and solid S.\n\nTests on R\n\nTable 3.1 shows the tests and the student's observations for solid R.",

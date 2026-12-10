@@ -1039,14 +1039,99 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-416": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Fig. 10.1 shows an incomplete electrical circuit.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 10.1",
+    "description": "Incomplete circuit diagram. A cell/battery symbol is in the top wire. The left end of the top wire goes down to gap A, and the right end goes down to a 6.0 ohm resistor. After gap B there is a junction, then two parallel branches. The upper branch has a 2.0 ohm resistor followed by gap C. The lower branch has a 4.0 ohm resistor followed by gap E. Gaps D and F lie on the right-hand side of the gaps C and E. D and F join at a junction on the right, which connects to the 6.0 ohm resistor. The gaps are labelled A-B, C-D and E-F."
+   },
+   {
+    "label": "Fig. 10.2",
+    "description": "The same circuit with an a.c. supply (~ symbol between two open terminals) in the top wire. A wire fills the gap AB, shown with dots at A and B. The 2.0 ohm resistor with gap C-D is in the upper branch, the 4.0 ohm resistor with gap E-F is in the lower branch, and the 6.0 ohm resistor is on the right. Gaps CD and EF are open."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "A student completes the circuit and measures the current in the 6.0 Ω resistor.\n\nOn Fig. 10.1, draw an ammeter symbol in one gap and straight lines to indicate wires in the other gaps to show how the student should do this."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "text": "A voltmeter is connected to measure the potential difference (p.d.) across the 4.0 Ω resistor.\n\nOn Fig. 10.1, draw a voltmeter symbol connected in the correct position."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 4,
+    "text": "With the circuit completed, the current in the 2.0 Ω resistor is 2.5 A.\n\nCalculate the current in the 6.0 Ω resistor."
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "Fig. 10.2 shows the same electrical circuit with an alternating current (a.c.) power supply and a wire in the gap AB.\n\nOn Fig. 10.2, draw a diode symbol in one gap and a straight line to indicate a wire in the other gap so that there is a current from right to left in the 4.0 Ω resistor and an alternating current in the 2.0 Ω resistor."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "B1 recognisable ammeter in gap AB AND straight lines in CD AND EF"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "points": [
+     "B1 recognisable voltmeter across 4 Ω",
+     "B1 correct voltmeter symbol used"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 4,
+    "points": [
+     "C1 V = IR in any form or (V =) IR words, symbols or numbers",
+     "C1 (V2Ω = 2 × 2.5 =) 5 V",
+     "C1 (I4Ω = 5 ÷ 4 =) 1.3 A; must be clear that I refers to 4 Ω OR calculates Rp = 1.33 Ω OR 4 ÷ 3 Ω",
+     "A1 (I6Ω = 2.5 + 1.3 =) 3.8 A OR (I6Ω = 5 ÷ 1.33 =) 3.8 A",
+     "Alternative route for first 3 mps:",
+     "C1 I proportional to 1 ÷ R OR I2Ω × R2Ω = I4Ω × R4Ω",
+     "C1 I4Ω = I2Ω ÷ 2",
+     "C1 (I4Ω = I2Ω ÷ 2 = 2.5 ÷ 2 =) 1.3 A",
+     "Alternative route by potential divider:",
+     "C1 V = IR in any form or (V =) IR words, symbols or numbers",
+     "C1 (V2Ω = 2 × 2.5 =) 5 V",
+     "C1 VT = 7.33 × 5 ÷ 1.33 (= 27.51 V)",
+     "A1 (I6Ω = 27.51 ÷ 7.33 =) 3.8 A"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "B1 any sort of triangle symbol pointing to left in EF",
+     "B1 a wire in CD"
+    ]
+   }
+  ],
+  "concepts": [
+   "ammeter in series, voltmeter in parallel",
+   "V = IR",
+   "parallel resistors share current",
+   "current in 6.0 Ω is the sum of branch currents",
+   "diode allows current in one direction only"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 5364,
   "tokens_out": 1582,
-  "raw": "{\"context\":\"Fig. 10.1 shows an incomplete electrical circuit.\",\"tables\":[],\"figures\":[{\"label\":\"Fig. 10.1\",\"description\":\"Incomplete circuit diagram. A cell/battery symbol is in the top wire. The left end of the top wire goes down to gap A, and the right end goes down to a 6.0 ohm resistor. After gap B there is a junction, then two parallel branches. The upper branch has a 2.0 ohm resistor followed by gap C. The lower branch has a 4.0 ohm resistor followed by gap E. Gaps D and F lie on the right-hand side of the gaps C and E. D and F join at a junction on the right, which connects to the 6.0 ohm resistor. The gaps are labelled A-B, C-D and E-F.\"},{\"label\":\"Fig. 10.2\",\"description\":\"The same circuit with an a.c. supply (~ symbol between two open terminals) in the top wire. A wire fills the gap AB, shown with dots at A and B. The 2.0 ohm resistor with gap C-D is in the upper branch, the 4.0 ohm resistor with gap E-F is in the lower branch, and the 6.0 ohm resistor is on the right. Gaps CD and EF are open.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(a)(i)\",\"marks\":1,\"text\":\"A student completes the circuit and measures the current in the 6.0 Ω resistor.\\n\\nOn Fig. 10.1, draw an ammeter symbol in one gap and straight lines to indicate wires in the other gaps to show how the student should do this.\"},{\"label\":\"(a)(ii)\",\"marks\":2,\"text\":\"A voltmeter is connected to measure the potential difference (p.d.) across the 4.0 Ω resistor.\\n\\nOn Fig. 10.1, draw a voltmeter symbol connected in the correct position.\"},{\"label\":\"(a)(iii)\",\"marks\":4,\"text\":\"With the circuit completed, the current in the 2.0 Ω resistor is 2.5 A.\\n\\nCalculate the current in the 6.0 Ω resistor.\"},{\"label\":\"(b)\",\"marks\":2,\"text\":\"Fig. 10.2 shows the same electrical circuit with an alternating current (a.c.) power supply and a wire in the gap AB.\\n\\nOn Fig. 10.2, draw a diode symbol in one gap and a straight line to indicate a wire in the other gap so that there is a current from right to left in the 4.0 Ω resistor and an alternating current in the 2.0 Ω resistor.\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":1,\"points\":[\"B1 recognisable ammeter in gap AB AND straight lines in CD AND EF\"]},{\"label\":\"(a)(ii)\",\"marks\":2,\"points\":[\"B1 recognisable voltmeter across 4 Ω\",\"B1 correct voltmeter symbol used\"]},{\"label\":\"(a)(iii)\",\"marks\":4,\"points\":[\"C1 V = IR in any form or (V =) IR words, symbols or numbers\",\"C1 (V2Ω = 2 × 2.5 =) 5 V\",\"C1 (I4Ω = 5 ÷ 4 =) 1.3 A; must be clear that I refers to 4 Ω OR calculates Rp = 1.33 Ω OR 4 ÷ 3 Ω\",\"A1 (I6Ω = 2.5 + 1.3 =) 3.8 A OR (I6Ω = 5 ÷ 1.33 =) 3.8 A\",\"Alternative route for first 3 mps:\",\"C1 I proportional to 1 ÷ R OR I2Ω × R2Ω = I4Ω × R4Ω\",\"C1 I4Ω = I2Ω ÷ 2\",\"C1 (I4Ω = I2Ω ÷ 2 = 2.5 ÷ 2 =) 1.3 A\",\"Alternative route by potential divider:\",\"C1 V = IR in any form or (V =) IR words, symbols or numbers\",\"C1 (V2Ω = 2 × 2.5 =) 5 V\",\"C1 VT = 7.33 × 5 ÷ 1.33 (= 27.51 V)\",\"A1 (I6Ω = 27.51 ÷ 7.33 =) 3.8 A\"]},{\"label\":\"(b)\",\"marks\":2,\"points\":[\"B1 any sort of triangle symbol pointing to left in EF\",\"B1 a wire in CD\"]}],\"concepts\":[\"ammeter in series, voltmeter in parallel\",\"V = IR\",\"parallel resistors share current\",\"current in 6.0 Ω is the sum of branch currents\",\"diode allows current in one direction only\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-516": {
   "context": "",
@@ -2151,14 +2236,95 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-624": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 6.1",
+    "description": "Diagram of a water wave approaching a boundary. A horizontal line labelled 'boundary' separates region A (above) from region B (below). An arrow labelled 'direction of travel of wave' points down and to the right toward the boundary. Four parallel straight crest lines in region A slope up and to the right, each meeting the boundary at equal spacing. Region B is blank, for the student to draw the crests."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 0,
+    "text": "Fig. 6.1 shows successive crests of a water wave approaching a boundary."
+   },
+   {
+    "label": "(a)(i)",
+    "marks": 3,
+    "text": "The speed of the waves in region B is lower than the speed of the waves in region A.\n\nOn Fig. 6.1, draw the crests of the waves in region B."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "State the wave effect that occurs as the wave crosses the boundary between region A and region B."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "text": "Light can be totally internally reflected when striking the boundary between two different regions.\n\nState two conditions that are necessary for total internal reflection to occur.\n1\n2"
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "text": "State two advantages of using optical fibres for transmitting high speed broadband.\n1\n2"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 3,
+    "points": [
+     "wavefronts joined at the boundary",
+     "angle with the surface in region B smaller than angle with surface in region A AND slanting in correct direction",
+     "refracted wavefronts all parallel slanting in the correct direction AND wavelength less than incident waves"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "refraction"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "points": [
+     "speed of light in first region is less than speed of light in second region owtte",
+     "angle of incidence must be greater than the critical angle"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "points": [
+     "any two from:",
+     "high rates of data (transmission)",
+     "carry large amounts of data / information",
+     "secure",
+     "little data / signal loss",
+     "glass is transparent to visible light and (some) infrared"
+    ]
+   }
+  ],
+  "concepts": [
+   "refraction of water waves",
+   "wavefronts and wavelength change with speed",
+   "total internal reflection",
+   "critical angle",
+   "optical fibres",
+   "speed of light in different media"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 3168,
   "tokens_out": 926,
-  "raw": "{\n \"context\": \"\",\n \"tables\": [],\n \"figures\": [\n  {\n   \"label\": \"Fig. 6.1\",\n   \"description\": \"Diagram of a water wave approaching a boundary. A horizontal line labelled 'boundary' separates region A (above) from region B (below). An arrow labelled 'direction of travel of wave' points down and to the right toward the boundary. Four parallel straight crest lines in region A slope up and to the right, each meeting the boundary at equal spacing. Region B is blank, for the student to draw the crests.\"\n  }\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"Fig. 6.1 shows successive crests of a water wave approaching a boundary.\"},\n  {\"label\": \"(a)(i)\", \"marks\": 3, \"text\": \"The speed of the waves in region B is lower than the speed of the waves in region A.\\n\\nOn Fig. 6.1, draw the crests of the waves in region B.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"text\": \"State the wave effect that occurs as the wave crosses the boundary between region A and region B.\"},\n  {\"label\": \"(b)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(b)(i)\", \"marks\": 2, \"text\": \"Light can be totally internally reflected when striking the boundary between two different regions.\\n\\nState two conditions that are necessary for total internal reflection to occur.\\n1\\n2\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"text\": \"State two advantages of using optical fibres for transmitting high speed broadband.\\n1\\n2\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 3, \"points\": [\"wavefronts joined at the boundary\", \"angle with the surface in region B smaller than angle with surface in region A AND slanting in correct direction\", \"refracted wavefronts all parallel slanting in the correct direction AND wavelength less than incident waves\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"points\": [\"refraction\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 2, \"points\": [\"speed of light in first region is less than speed of light in second region owtte\", \"angle of incidence must be greater than the critical angle\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"points\": [\"any two from:\", \"high rates of data (transmission)\", \"carry large amounts of data / information\", \"secure\", \"little data / signal loss\", \"glass is transparent to visible light and (some) infrared\"]}\n ],\n \"concepts\": [\"refraction of water waves\", \"wavefronts and wavelength change with speed\", \"total internal reflection\", \"critical angle\", \"optical fibres\", \"speed of light in different media\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-69": {
   "context": "Fig. 3.1 shows two children balanced on a seesaw. A seesaw is a length of wood which rotates about a central pivot.",
@@ -4647,14 +4813,104 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-329": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "X-rays are electromagnetic waves. Fig. 6.1 shows the position of X-rays in the electromagnetic spectrum arranged according to increasing wavelength.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 6.1",
+    "description": "Diagram of a strip representing the electromagnetic spectrum divided into boxes, left to right: gamma-rays, X-rays, J, a narrow box labelled by a line as 'visible light', K, microwaves, L. Wavy broken edges at both ends. An arrow below points right, labelled 'increasing wavelength'."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 0,
+    "text": "Three components of the spectrum are unnamed but labelled J, K and L."
+   },
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "text": "State the names of these three components."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "State which of these three components has the lowest frequency."
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "text": "Calculate the frequency of X-rays that have a wavelength of 1.2 × 10^-9 m in a vacuum."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 3,
+    "text": "Describe one medical use of X-rays."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "text": "State one reason why it is necessary to take safety precautions when X-rays are used."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "points": [
+     "(J) ultraviolet (radiation); (K) infrared (radiation); (L) radio (waves)",
+     "two correct C1",
+     "all three correct A1"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "L or radio (waves)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "points": [
+     "(c =) 3.0 × 10^8 (m/s) seen C1",
+     "(f =) v / λ in any form or 3.0 × 10^8 / 1.2 × 10^-9 C1",
+     "2.5 × 10^17 Hz A1"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 3,
+    "points": [
+     "stated medical use (e.g. treating cancer / X-ray shadowgraph / sterilising equipment)",
+     "statement of what happens to the X-rays (e.g. absorbed by tumour / bones / bacteria)",
+     "stated consequence (e.g. tumour killed or image / picture / shadow / photograph produced)"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 1,
+    "points": [
+     "can cause burns / (cell) mutation / cell damage / tumours / cancer / damages DNA etc."
+    ]
+   }
+  ],
+  "concepts": [
+   "electromagnetic spectrum order",
+   "wave speed v = f λ",
+   "speed of light 3.0 × 10^8 m/s",
+   "medical uses of X-rays",
+   "dangers of ionising radiation"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 3687,
   "tokens_out": 951,
-  "raw": "{\"context\":\"X-rays are electromagnetic waves. Fig. 6.1 shows the position of X-rays in the electromagnetic spectrum arranged according to increasing wavelength.\",\"tables\":[],\"figures\":[{\"description\":\"Diagram of a strip representing the electromagnetic spectrum divided into boxes, left to right: gamma-rays, X-rays, J, a narrow box labelled by a line as 'visible light', K, microwaves, L. Wavy broken edges at both ends. An arrow below points right, labelled 'increasing wavelength'.\",\"label\":\"Fig. 6.1\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"Three components of the spectrum are unnamed but labelled J, K and L.\"},{\"label\":\"(a)(i)\",\"marks\":2,\"text\":\"State the names of these three components.\"},{\"label\":\"(a)(ii)\",\"marks\":1,\"text\":\"State which of these three components has the lowest frequency.\"},{\"label\":\"(b)\",\"marks\":3,\"text\":\"Calculate the frequency of X-rays that have a wavelength of 1.2 × 10^-9 m in a vacuum.\"},{\"label\":\"(c)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(c)(i)\",\"marks\":3,\"text\":\"Describe one medical use of X-rays.\"},{\"label\":\"(c)(ii)\",\"marks\":1,\"text\":\"State one reason why it is necessary to take safety precautions when X-rays are used.\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":2,\"points\":[\"(J) ultraviolet (radiation); (K) infrared (radiation); (L) radio (waves)\",\"two correct C1\",\"all three correct A1\"]},{\"label\":\"(a)(ii)\",\"marks\":1,\"points\":[\"L or radio (waves)\"]},{\"label\":\"(b)\",\"marks\":3,\"points\":[\"(c =) 3.0 × 10^8 (m/s) seen C1\",\"(f =) v / λ in any form or 3.0 × 10^8 / 1.2 × 10^-9 C1\",\"2.5 × 10^17 Hz A1\"]},{\"label\":\"(c)(i)\",\"marks\":3,\"points\":[\"stated medical use (e.g. treating cancer / X-ray shadowgraph / sterilising equipment)\",\"statement of what happens to the X-rays (e.g. absorbed by tumour / bones / bacteria)\",\"stated consequence (e.g. tumour killed or image / picture / shadow / photograph produced)\"]},{\"label\":\"(c)(ii)\",\"marks\":1,\"points\":[\"can cause burns / (cell) mutation / cell damage / tumours / cancer / damages DNA etc.\"]}],\"concepts\":[\"electromagnetic spectrum order\",\"wave speed v = f λ\",\"speed of light 3.0 × 10^8 m/s\",\"medical uses of X-rays\",\"dangers of ionising radiation\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-388": {
   "context": "",
@@ -4894,14 +5150,15 @@
    "non-solar energy resources"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 2867,
   "tokens_out": 750,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 2 marks but only 1 mark points"
+  ]
  },
  "p4-167": {
   "context": "",
@@ -5473,14 +5730,15 @@
    "correcting short sight with a diverging lens"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(ii): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4547,
   "tokens_out": 1344,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b)(ii): 3 marks but only 2 mark points"
+  ]
  },
  "p4-367": {
   "context": "An electric heater uses a resistance wire of resistance 26 Ω. The power dissipated in the resistance wire is 2500 W.",
@@ -6950,14 +7208,15 @@
    "gap width compared with wavelength"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(i): 3 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4977,
   "tokens_out": 1039,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a)(i): 3 marks but only 1 mark points"
+  ]
  },
  "p4-589": {
   "context": "Fig. 2.1 shows a balanced, uniform metre ruler made of wood.",
@@ -7463,14 +7722,15 @@
    "object distance"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(ii)2: 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3039,
   "tokens_out": 1143,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b)(ii)2: 3 marks but only 2 mark points"
+  ]
  },
  "p4-478": {
   "context": "",
@@ -8538,14 +8798,15 @@
    "principal focus"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4891,
   "tokens_out": 1029,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 3 marks but only 2 mark points"
+  ]
  },
  "p4-85": {
   "context": "",
@@ -9550,14 +9811,15 @@
    "solar energy is intermittent"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5235,
   "tokens_out": 1003,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 2 marks but only 1 mark points"
+  ]
  },
  "p4-231": {
   "context": "Fig. 4.1 shows a metal pan on an electric hotplate. The pan contains 200 cm^3 of water.\n\nThe pan is heated. The temperature of the water in the pan increases.",
@@ -11023,14 +11285,15 @@
    "efficiency = power output / power input"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3386,
   "tokens_out": 583,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 3 marks but only 2 mark points"
+  ]
  },
  "p4-197": {
   "context": "A quantity of gas is trapped by a piston in a cylinder with thin metal walls. The piston is free to move without friction within the cylinder.\n\nFig. 4.1 shows the cylinder and piston.\n\nThe cylinder is placed inside a freezer.",
@@ -11351,14 +11614,15 @@
    "effects of forces on motion"
   ],
   "status": "done",
-  "warnings": [
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3687,
   "tokens_out": 786,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p4-135": {
   "context": "",
@@ -11445,14 +11709,15 @@
    "wave power"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3254,
   "tokens_out": 629,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 2 marks but only 1 mark points"
+  ]
  },
  "p4-666": {
   "context": "",
@@ -11745,14 +12010,15 @@
    "dispersion of red and blue light"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4221,
   "tokens_out": 913,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points"
+  ]
  },
  "p4-129": {
   "context": "",
@@ -12098,14 +12364,15 @@
    "blue light is refracted more than green"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(i): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5837,
   "tokens_out": 1036,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a)(i): 4 marks but only 3 mark points"
+  ]
  },
  "p4-598": {
   "context": "A car travels at a speed of 20 m/s. The driver applies the brakes when he sees a red traffic light.\nFig. 1.1 shows the speed–time graph for the car.",
@@ -12247,14 +12514,15 @@
    "dispersion: blue light refracts more than yellow"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(i): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4134,
   "tokens_out": 1075,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a)(i): 3 marks but only 2 mark points"
+  ]
  },
  "p4-585": {
   "context": "Fig. 8.1 shows a diagram of part of a simple a.c. generator.",
@@ -14878,14 +15146,15 @@
    "reflection and round-trip time"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 2953,
   "tokens_out": 903,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points"
+  ]
  },
  "p4-645": {
   "context": "Figure 7.1 shows two identical cells in series with a thermistor and a fixed resistor.\n\nThe switch is closed. The reading on the voltmeter is 9.0 V. The reading on the ammeter is 4.6 mA.",
@@ -15850,14 +16119,15 @@
    "gravitational potential energy of water behind dams"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 2953,
   "tokens_out": 428,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 2 marks but only 1 mark points"
+  ]
  },
  "p4-352": {
   "context": "Fig. 4.1 shows a loudspeaker that is producing a sound wave in air of frequency 15 000 Hz.",
@@ -16410,14 +16680,16 @@
   ],
   "status": "done",
   "warnings": [
-   "the parts add up to 7 marks but the question is tagged 5",
-   "(c): 2 marks but only 1 mark points"
+   "the parts add up to 7 marks but the question is tagged 5"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3340,
   "tokens_out": 637,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p4-628": {
   "context": "",
@@ -17021,14 +17293,15 @@
    "electrical safety"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3816,
   "tokens_out": 928,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 2 marks but only 1 mark points"
+  ]
  },
  "p4-302": {
   "context": "",
@@ -17201,14 +17474,15 @@
    "wavelength comparison"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 2996,
   "tokens_out": 748,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 2 marks but only 1 mark points"
+  ]
  },
  "p4-280": {
   "context": "Fig. 6.1 is a full-size ray diagram showing the formation of an image by a thin glass lens.",
@@ -19276,14 +19550,90 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-489": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 10.1",
+    "description": "Fig. 10.1: Diagram of an electric toothbrush handle above a charger base. The handle contains a battery at the top with + and - terminals; arrows show the charging current direction, up into the + terminal and down out of the - terminal. Lower in the handle is coil X, with terminal B at its top left and terminal A at its bottom right. Coil Y, on an iron core, sits inside coil X and extends down into the base of the charger. Coil Y is connected to a 230 V a.c. supply at the left of the base. Labels: battery, handle of toothbrush, coil X, coil Y, base of charger, 230 V a.c., A, B."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Draw the circuit symbol for a diode."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "State the function of a diode."
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "Fig. 10.1 shows the proposed system for charging the battery of an electric toothbrush. The handle of the brush contains the battery and a coil X. The circuit from coil X to the battery is not shown. The base of the charger contains a coil Y, wound on an iron core, connected to the a.c. mains supply. To charge the battery, the handle is lowered so that coil Y is inside coil X. Fig. 10.1 shows the direction needed for the charging current at the battery."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "text": "On Fig. 10.1, complete the circuit from terminals A and B of coil X to the battery. Include a diode."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 3,
+    "text": "Explain how an alternating voltage is produced in coil X."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "Diode symbol: triangle pointing at a vertical bar, with lines at each side"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "To allow flow (of current) in one direction"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "points": [
+     "Wire from B to + or - terminal of battery and wire from A to other terminal of battery",
+     "Diode to allow current in at + terminal or out at - terminal"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 3,
+    "points": [
+     "Alternating current in coil Y sets up alternating magnetic field OR causes change in magnetic flux",
+     "Alternating field / change in flux cuts coil X OR Alternating field links with coil X",
+     "(Alternating) voltage / current is induced in coil X OR (Alternating) voltage / current is produced in coil X by electromagnetic induction"
+    ]
+   }
+  ],
+  "concepts": [
+   "diode circuit symbol and function (one-way current)",
+   "rectification of a.c. to charge a battery",
+   "electromagnetic induction",
+   "mutual induction between two coils",
+   "alternating current produces changing magnetic flux",
+   "transformer principle"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4031,
   "tokens_out": 1004,
-  "raw": "{\"context\":\"\",\"tables\":[],\"figures\":[{\"description\":\"Fig. 10.1: Diagram of an electric toothbrush handle above a charger base. The handle contains a battery at the top with + and - terminals; arrows show the charging current direction, up into the + terminal and down out of the - terminal. Lower in the handle is coil X, with terminal B at its top left and terminal A at its bottom right. Coil Y, on an iron core, sits inside coil X and extends down into the base of the charger. Coil Y is connected to a 230 V a.c. supply at the left of the base. Labels: battery, handle of toothbrush, coil X, coil Y, base of charger, 230 V a.c., A, B.\",\"label\":\"Fig. 10.1\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(a)(i)\",\"marks\":1,\"text\":\"Draw the circuit symbol for a diode.\"},{\"label\":\"(a)(ii)\",\"marks\":1,\"text\":\"State the function of a diode.\"},{\"label\":\"(b)\",\"marks\":0,\"text\":\"Fig. 10.1 shows the proposed system for charging the battery of an electric toothbrush. The handle of the brush contains the battery and a coil X. The circuit from coil X to the battery is not shown. The base of the charger contains a coil Y, wound on an iron core, connected to the a.c. mains supply. To charge the battery, the handle is lowered so that coil Y is inside coil X. Fig. 10.1 shows the direction needed for the charging current at the battery.\"},{\"label\":\"(b)(i)\",\"marks\":2,\"text\":\"On Fig. 10.1, complete the circuit from terminals A and B of coil X to the battery. Include a diode.\"},{\"label\":\"(b)(ii)\",\"marks\":3,\"text\":\"Explain how an alternating voltage is produced in coil X.\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":1,\"points\":[\"Diode symbol: triangle pointing at a vertical bar, with lines at each side\"]},{\"label\":\"(a)(ii)\",\"marks\":1,\"points\":[\"To allow flow (of current) in one direction\"]},{\"label\":\"(b)(i)\",\"marks\":2,\"points\":[\"Wire from B to + or - terminal of battery and wire from A to other terminal of battery\",\"Diode to allow current in at + terminal or out at - terminal\"]},{\"label\":\"(b)(ii)\",\"marks\":3,\"points\":[\"Alternating current in coil Y sets up alternating magnetic field OR causes change in magnetic flux\",\"Alternating field / change in flux cuts coil X OR Alternating field links with coil X\",\"(Alternating) voltage / current is induced in coil X OR (Alternating) voltage / current is produced in coil X by electromagnetic induction\"]}],\"concepts\":[\"diode circuit symbol and function (one-way current)\",\"rectification of a.c. to charge a battery\",\"electromagnetic induction\",\"mutual induction between two coils\",\"alternating current produces changing magnetic flux\",\"transformer principle\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-493": {
   "context": "The isotope uranium-235 is represented by 235 92 U (235 as the upper number, 92 as the lower number).",
@@ -19481,14 +19831,15 @@
    "safe disposal of radioactive sources"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(i): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3211,
   "tokens_out": 1082,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b)(i): 3 marks but only 2 mark points"
+  ]
  },
  "p4-421": {
   "context": "Fig. 9.1 shows current-potential difference graphs for a resistor and for a lamp.",
@@ -22884,14 +23235,88 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-201": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "",
+  "tables": [],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 0,
+    "text": "Pollen particles are mixed into a liquid. They are seen to move when observed through a microscope."
+   },
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Describe this movement."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 3,
+    "text": "Explain this movement in terms of the molecules of the liquid and the pollen particles."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 3,
+    "text": "Medical professionals sometimes rub ethanol over the skin of a patient. Ethanol evaporates readily at room temperature and has a high specific latent heat of vaporisation.\n\nState whether the patient experiences heating, cooling or neither at the site where the ethanol is applied. Explain your answer.\nstatement\nexplanation"
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "State any effect on the rate of evaporation of ethanol when a fan blows air over the patient's skin."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "random / haphazard / zig-zag / irregular"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 3,
+    "points": [
+     "(liquid / water) molecules move fast OR (pollen) particles massive",
+     "collide / bombard",
+     "uneven collisions / collisions from different directions (cause random movement) OR (liquid / water) molecules move randomly"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 3,
+    "points": [
+     "cooling",
+     "(thermal) energy used / needed to evaporate (ethanol) / overcome attractive forces (between molecules / particles)",
+     "thermal energy taken from skin / patient / person",
+     "alternative route for last two m.p.s",
+     "more / most energetic (liquid) molecules / particles escape OR less / least energetic (liquid) remain (B1)",
+     "less / least energetic molecules / particles linked to lower temp (of skin) (B1)"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "greater / increases / faster / higher"
+    ]
+   }
+  ],
+  "concepts": [
+   "Brownian motion",
+   "molecular collisions",
+   "evaporation causes cooling",
+   "latent heat of vaporisation",
+   "factors affecting rate of evaporation"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 3598,
   "tokens_out": 841,
-  "raw": "{\n \"context\": \"\",\n \"tables\": [],\n \"figures\": [],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"Pollen particles are mixed into a liquid. They are seen to move when observed through a microscope.\"},\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"text\": \"Describe this movement.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 3, \"text\": \"Explain this movement in terms of the molecules of the liquid and the pollen particles.\"},\n  {\"label\": \"(b)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(b)(i)\", \"marks\": 3, \"text\": \"Medical professionals sometimes rub ethanol over the skin of a patient. Ethanol evaporates readily at room temperature and has a high specific latent heat of vaporisation.\\n\\nState whether the patient experiences heating, cooling or neither at the site where the ethanol is applied. Explain your answer.\\nstatement\\nexplanation\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 1, \"text\": \"State any effect on the rate of evaporation of ethanol when a fan blows air over the patient's skin.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"points\": [\"random / haphazard / zig-zag / irregular\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 3, \"points\": [\"(liquid / water) molecules move fast OR (pollen) particles massive\", \"collide / bombard\", \"uneven collisions / collisions from different directions (cause random movement) OR (liquid / water) molecules move randomly\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 3, \"points\": [\"cooling\", \"(thermal) energy used / needed to evaporate (ethanol) / overcome attractive forces (between molecules / particles)\", \"thermal energy taken from skin / patient / person\", \"alternative route for last two m.p.s\", \"more / most energetic (liquid) molecules / particles escape OR less / least energetic (liquid) remain (B1)\", \"less / least energetic molecules / particles linked to lower temp (of skin) (B1)\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 1, \"points\": [\"greater / increases / faster / higher\"]}\n ],\n \"concepts\": [\"Brownian motion\", \"molecular collisions\", \"evaporation causes cooling\", \"latent heat of vaporisation\", \"factors affecting rate of evaporation\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-46": {
   "context": "A ship sails in a straight line between two ports.\nFig. 1.1 shows the speed–time graph of the ship for the first 100 minutes of its journey between the two ports.",
@@ -23597,14 +24022,16 @@
   ],
   "status": "done",
   "warnings": [
-   "the mark scheme adds up to 11 marks but the parts to 10",
-   "(b)(ii)2.: 3 marks but only 2 mark points"
+   "the mark scheme adds up to 11 marks but the parts to 10"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4762,
   "tokens_out": 1222,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b)(ii)2.: 3 marks but only 2 mark points"
+  ]
  },
  "p4-198": {
   "context": "",
@@ -28085,14 +28512,91 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-275": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 4.1",
+    "description": "Incomplete ray diagram with a horizontal principal axis. A converging (biconvex) lens is drawn as a vertical lens centred on the axis. Focal points labelled F are on each side of the lens (left F and right F). Object O is an upright arrow on the axis, between the left F and the lens, with its base labelled O. Two rays leave the top of the object. Ray 1 runs horizontally to the lens, then refracts down through the right F and continues beyond it with an arrow. Ray 2 goes from the top of the object straight through the centre of the lens and continues undeviated downwards to the right with an arrow. The rays diverge after the lens and the image is not drawn."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 0,
+    "text": "Fig. 4.1 is an incomplete ray diagram showing an object O, a converging lens and the principal axis. The focal points of the lens are each labelled F."
+   },
+   {
+    "label": "(a)(i)",
+    "marks": 3,
+    "text": "Complete the ray diagram to draw the image formed by the lens. Label your image I."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 3,
+    "text": "Circle three descriptions in the list which describe the image formed in (i).\n\ndiminished   enlarged   inverted   same size\nreal   upright   virtual"
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "State the name for the defect of vision that can be corrected by a converging lens."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "text": "Describe how a converging lens corrects the defect in (i).\nYou may find it helpful to sketch a ray diagram."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 3,
+    "points": [
+     "M1: two correct rays extended back (towards the intersection)",
+     "A1: extended rays intersect",
+     "B1: image drawn from intersection to principal axis AND base of image lies in correct range"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 3,
+    "points": [
+     "B3: circles around: enlarged, virtual, upright"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "long-sightedness / long sight / far-sighted"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "points": [
+     "B1: converging lens reduces focal length of eye OR converging lens brings focal point forward OR without lens, rays converge behind back of eye",
+     "B1: (so that) rays converge / focus on back of eye / retina"
+    ]
+   }
+  ],
+  "concepts": [
+   "converging lens ray diagram",
+   "virtual image formed when object inside focal length",
+   "image description: enlarged, upright, virtual",
+   "long-sightedness",
+   "correction of defects of vision with lenses"
+  ],
+  "notes": [
+   "(a)(ii): 3 marks but only 1 mark points"
+  ],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 3168,
   "tokens_out": 1006,
-  "raw": "{\n \"context\": \"\",\n \"tables\": [],\n \"figures\": [\n  {\n   \"label\": \"Fig. 4.1\",\n   \"description\": \"Incomplete ray diagram with a horizontal principal axis. A converging (biconvex) lens is drawn as a vertical lens centred on the axis. Focal points labelled F are on each side of the lens (left F and right F). Object O is an upright arrow on the axis, between the left F and the lens, with its base labelled O. Two rays leave the top of the object. Ray 1 runs horizontally to the lens, then refracts down through the right F and continues beyond it with an arrow. Ray 2 goes from the top of the object straight through the centre of the lens and continues undeviated downwards to the right with an arrow. The rays diverge after the lens and the image is not drawn.\"\n  }\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"Fig. 4.1 is an incomplete ray diagram showing an object O, a converging lens and the principal axis. The focal points of the lens are each labelled F.\"},\n  {\"label\": \"(a)(i)\", \"marks\": 3, \"text\": \"Complete the ray diagram to draw the image formed by the lens. Label your image I.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 3, \"text\": \"Circle three descriptions in the list which describe the image formed in (i).\\n\\ndiminished   enlarged   inverted   same size\\nreal   upright   virtual\"},\n  {\"label\": \"(b)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"text\": \"State the name for the defect of vision that can be corrected by a converging lens.\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"text\": \"Describe how a converging lens corrects the defect in (i).\\nYou may find it helpful to sketch a ray diagram.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 3, \"points\": [\"M1: two correct rays extended back (towards the intersection)\", \"A1: extended rays intersect\", \"B1: image drawn from intersection to principal axis AND base of image lies in correct range\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 3, \"points\": [\"B3: circles around: enlarged, virtual, upright\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"points\": [\"long-sightedness / long sight / far-sighted\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"points\": [\"B1: converging lens reduces focal length of eye OR converging lens brings focal point forward OR without lens, rays converge behind back of eye\", \"B1: (so that) rays converge / focus on back of eye / retina\"]}\n ],\n \"concepts\": [\"converging lens ray diagram\", \"virtual image formed when object inside focal length\", \"image description: enlarged, upright, virtual\", \"long-sightedness\", \"correction of defects of vision with lenses\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-55": {
   "context": "",
@@ -28255,14 +28759,15 @@
    "Boyle's law pV = constant"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3211,
   "tokens_out": 731,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p4-494": {
   "context": "Two of the isotopes of hydrogen are hydrogen-2 (2/1 H) and hydrogen-3 (3/1 H).",
@@ -31081,14 +31586,109 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-38": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A force is a vector quantity.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 2.1",
+    "description": "Apparatus (not to scale): a clamp stand with a horizontal arm at the top holding a spring that hangs vertically beside a vertical metre rule. The length of the spring is marked l0 with a double-headed arrow. On the bench to the right are a slotted mass hanger with a stack of slotted masses and a few separate masses."
+   },
+   {
+    "label": "Fig. 2.2",
+    "description": "Graph of length/m (y-axis, 0 to 0.80, labelled 0.20, 0.40, 0.60, 0.80) against weight/N (x-axis, 0 to 12.0, labelled 2.0, 4.0, 6.0, 8.0, 10.0, 12.0). The line starts at about 0.12 m at 0 N and rises as a straight line to about 0.57 m at about 10.8 N (passing about 0.54 m at 10.0 N), then curves steeply upwards to about 0.74 m at 12.0 N."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "text": "State two features of a vector quantity."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "text": "State the names of two other quantities that are vectors."
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "A student suspends a spring from a clamp stand and measures the length l0 of the spring. Fig. 2.1 shows the apparatus. The student then suspends loads of different weights from the spring and measures the length of the spring for each load. He then plots a graph of the length of the spring against weight. Fig. 2.2 is the graph that the student plots."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "Using Fig. 2.2, determine the initial length l0 of the spring."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "text": "State what is meant by the limit of proportionality and, using Fig. 2.2, determine the weight of the load that causes this spring just to reach the limit of proportionality."
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 3,
+    "text": "Using Fig. 2.2, determine the spring constant of this spring."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "points": [
+     "magnitude or size",
+     "direction"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "points": [
+     "any two from: acceleration / deceleration, gravitational field strength, impulse, momentum, velocity, weight"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "0.12 m"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "points": [
+     "beyond where the extension is not directly proportional to the load or (point) where extension stops being directly proportional to the load or point up to which extension is directly proportional to the load",
+     "10.4 N <= weight <= 10.9 N"
+    ]
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 3,
+    "points": [
+     "22 N/m <= k <= 25 N/m",
+     "clear subtraction of 0.12 from a length that is in Hooke's law region e.g. 0.54 - 0.12",
+     "k = F/x in any form or k = W/x in any form or k = 1/gradient"
+    ]
+   }
+  ],
+  "concepts": [
+   "vector quantities: magnitude and direction",
+   "examples of vectors",
+   "extension = length - initial length",
+   "limit of proportionality",
+   "Hooke's law",
+   "spring constant k = F/x"
+  ],
+  "notes": [
+   "(a)(ii): 2 marks but only 1 mark points"
+  ],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4977,
   "tokens_out": 1241,
-  "raw": "{\n \"context\": \"A force is a vector quantity.\",\n \"tables\": [],\n \"figures\": [\n  {\"label\": \"Fig. 2.1\", \"description\": \"Apparatus (not to scale): a clamp stand with a horizontal arm at the top holding a spring that hangs vertically beside a vertical metre rule. The length of the spring is marked l0 with a double-headed arrow. On the bench to the right are a slotted mass hanger with a stack of slotted masses and a few separate masses.\"},\n  {\"label\": \"Fig. 2.2\", \"description\": \"Graph of length/m (y-axis, 0 to 0.80, labelled 0.20, 0.40, 0.60, 0.80) against weight/N (x-axis, 0 to 12.0, labelled 2.0, 4.0, 6.0, 8.0, 10.0, 12.0). The line starts at about 0.12 m at 0 N and rises as a straight line to about 0.57 m at about 10.8 N (passing about 0.54 m at 10.0 N), then curves steeply upwards to about 0.74 m at 12.0 N.\"}\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 2, \"text\": \"State two features of a vector quantity.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 2, \"text\": \"State the names of two other quantities that are vectors.\"},\n  {\"label\": \"(b)\", \"marks\": 0, \"text\": \"A student suspends a spring from a clamp stand and measures the length l0 of the spring. Fig. 2.1 shows the apparatus. The student then suspends loads of different weights from the spring and measures the length of the spring for each load. He then plots a graph of the length of the spring against weight. Fig. 2.2 is the graph that the student plots.\"},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"text\": \"Using Fig. 2.2, determine the initial length l0 of the spring.\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"text\": \"State what is meant by the limit of proportionality and, using Fig. 2.2, determine the weight of the load that causes this spring just to reach the limit of proportionality.\"},\n  {\"label\": \"(b)(iii)\", \"marks\": 3, \"text\": \"Using Fig. 2.2, determine the spring constant of this spring.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 2, \"points\": [\"magnitude or size\", \"direction\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 2, \"points\": [\"any two from: acceleration / deceleration, gravitational field strength, impulse, momentum, velocity, weight\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"points\": [\"0.12 m\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"points\": [\"beyond where the extension is not directly proportional to the load or (point) where extension stops being directly proportional to the load or point up to which extension is directly proportional to the load\", \"10.4 N <= weight <= 10.9 N\"]},\n  {\"label\": \"(b)(iii)\", \"marks\": 3, \"points\": [\"22 N/m <= k <= 25 N/m\", \"clear subtraction of 0.12 from a length that is in Hooke's law region e.g. 0.54 - 0.12\", \"k = F/x in any form or k = W/x in any form or k = 1/gradient\"]}\n ],\n \"concepts\": [\"vector quantities: magnitude and direction\", \"examples of vectors\", \"extension = length - initial length\", \"limit of proportionality\", \"Hooke's law\", \"spring constant k = F/x\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-130": {
   "context": "",
@@ -32319,14 +32919,161 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-665": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Waves can be transverse or longitudinal.",
+  "tables": [
+   {
+    "label": "Table 5.1",
+    "rows": [
+     [
+      "",
+      "from shallow water to deep water",
+      "",
+      ""
+     ],
+     [
+      "wave property",
+      "decreases",
+      "stays the same",
+      "increases"
+     ],
+     [
+      "wavelength",
+      "",
+      "",
+      "✓"
+     ],
+     [
+      "frequency",
+      "",
+      "",
+      ""
+     ],
+     [
+      "speed",
+      "",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 5.1",
+    "description": "Plan view of a ripple tank. A vibrating rod (vertical dark bar) on the left produces straight, parallel vertical wavefronts moving right (arrow shows direction of propagation). A barrier with a small gap, with two light grey blocks above and below the gap, is on the right. Beyond the gap the wavefronts are curved arcs spreading outwards, with a second arrow marking direction of propagation. Labels: vibrating rod, gap, barrier, direction of propagation (pointing to both arrows)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Complete the sentence to describe a longitudinal wave.\nIn a longitudinal wave, the direction of vibration is ......... to the direction of propagation."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Give one example of a longitudinal wave."
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "A vibrating rod produces a water wave in a ripple tank."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "text": "The wavelength of the wave is 0.016 m.\nThe wave is travelling at a speed of 0.12 m/s.\nCalculate the frequency of the wave. Give the unit.\nfrequency = ......... unit ........."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "text": "The water wave travels from shallow water to deep water.\nComplete Table 5.1 to show what happens to the properties of the water wave.\nIndicate your answers by placing ticks (✓) in the appropriate boxes. One has been done for you."
+   },
+   {
+    "label": "(c)",
+    "marks": 0,
+    "text": "Figure 5.1 shows a ripple tank demonstrating a wave effect.\nThe wave passes through a small gap in a barrier."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "State the name of the wave effect shown in Figure 5.1."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 2,
+    "text": "State two changes that each increase the curvature of the wavefronts as the wave passes through the gap.\n1 ...\n2 ..."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "parallel"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "sound (waves) OR (seismic) P-waves OR (seismic) primary waves",
+     "A ultrasound",
+     "TV waves in a spring",
+     "TV seismic",
+     "TV water waves",
+     "CON S / secondary (waves)"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "points": [
+     "7.5 Hz (A2)",
+     "(f =) v / λ OR 0.12 / 0.016 OR Hz (C1)",
+     "A s for v"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "points": [
+     "wavelength: increases; frequency: stays the same; speed: increases",
+     "1 mark for each correct row (B2)",
+     "CON more than 1 tick per row"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "diffraction"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 2,
+    "points": [
+     "decrease size of gap; A gap size similar to wavelength",
+     "increase wavelength; A decrease frequency; A use deeper water"
+    ]
+   }
+  ],
+  "concepts": [
+   "longitudinal and transverse waves",
+   "wave speed = frequency x wavelength",
+   "change of wave properties from shallow to deep water",
+   "diffraction at a gap",
+   "effect of gap size and wavelength on diffraction"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4719,
   "tokens_out": 1294,
-  "raw": "{\"context\":\"Waves can be transverse or longitudinal.\",\"tables\":[{\"label\":\"Table 5.1\",\"rows\":[[\"\",\"from shallow water to deep water\",\"\",\"\"],[\"wave property\",\"decreases\",\"stays the same\",\"increases\"],[\"wavelength\",\"\",\"\",\"✓\"],[\"frequency\",\"\",\"\",\"\"],[\"speed\",\"\",\"\",\"\"]]}],\"figures\":[{\"label\":\"Fig. 5.1\",\"description\":\"Plan view of a ripple tank. A vibrating rod (vertical dark bar) on the left produces straight, parallel vertical wavefronts moving right (arrow shows direction of propagation). A barrier with a small gap, with two light grey blocks above and below the gap, is on the right. Beyond the gap the wavefronts are curved arcs spreading outwards, with a second arrow marking direction of propagation. Labels: vibrating rod, gap, barrier, direction of propagation (pointing to both arrows).\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(a)(i)\",\"marks\":1,\"text\":\"Complete the sentence to describe a longitudinal wave.\\nIn a longitudinal wave, the direction of vibration is ......... to the direction of propagation.\"},{\"label\":\"(a)(ii)\",\"marks\":1,\"text\":\"Give one example of a longitudinal wave.\"},{\"label\":\"(b)\",\"marks\":0,\"text\":\"A vibrating rod produces a water wave in a ripple tank.\"},{\"label\":\"(b)(i)\",\"marks\":2,\"text\":\"The wavelength of the wave is 0.016 m.\\nThe wave is travelling at a speed of 0.12 m/s.\\nCalculate the frequency of the wave. Give the unit.\\nfrequency = ......... unit .........\"},{\"label\":\"(b)(ii)\",\"marks\":2,\"text\":\"The water wave travels from shallow water to deep water.\\nComplete Table 5.1 to show what happens to the properties of the water wave.\\nIndicate your answers by placing ticks (✓) in the appropriate boxes. One has been done for you.\"},{\"label\":\"(c)\",\"marks\":0,\"text\":\"Figure 5.1 shows a ripple tank demonstrating a wave effect.\\nThe wave passes through a small gap in a barrier.\"},{\"label\":\"(c)(i)\",\"marks\":1,\"text\":\"State the name of the wave effect shown in Figure 5.1.\"},{\"label\":\"(c)(ii)\",\"marks\":2,\"text\":\"State two changes that each increase the curvature of the wavefronts as the wave passes through the gap.\\n1 ...\\n2 ...\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":1,\"points\":[\"parallel\"]},{\"label\":\"(a)(ii)\",\"marks\":1,\"points\":[\"sound (waves) OR (seismic) P-waves OR (seismic) primary waves\",\"A ultrasound\",\"TV waves in a spring\",\"TV seismic\",\"TV water waves\",\"CON S / secondary (waves)\"]},{\"label\":\"(b)(i)\",\"marks\":2,\"points\":[\"7.5 Hz (A2)\",\"(f =) v / λ OR 0.12 / 0.016 OR Hz (C1)\",\"A s for v\"]},{\"label\":\"(b)(ii)\",\"marks\":2,\"points\":[\"wavelength: increases; frequency: stays the same; speed: increases\",\"1 mark for each correct row (B2)\",\"CON more than 1 tick per row\"]},{\"label\":\"(c)(i)\",\"marks\":1,\"points\":[\"diffraction\"]},{\"label\":\"(c)(ii)\",\"marks\":2,\"points\":[\"decrease size of gap; A gap size similar to wavelength\",\"increase wavelength; A decrease frequency; A use deeper water\"]}],\"concepts\":[\"longitudinal and transverse waves\",\"wave speed = frequency x wavelength\",\"change of wave properties from shallow to deep water\",\"diffraction at a gap\",\"effect of gap size and wavelength on diffraction\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-522": {
   "context": "",
@@ -32509,14 +33256,88 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-267": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Fig. 6.1 represents wavefronts of a water wave on the surface of water approaching a gap in a barrier.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 6.1",
+    "description": "Plan view of water wavefronts. Five equally spaced vertical straight lines on the left, with a horizontal arrow pointing right labelled 'direction of travel of wavefronts'. On the right is a vertical barrier (grey) labelled 'barrier with gap', with a small gap near the middle. Two dashed lines spread out from the edges of the gap to the right, one going up and one going down, showing how far the wavefronts spread."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 0,
+    "text": "The wavefronts to the right of the barrier spread out as far as the dashed lines in Fig. 6.1."
+   },
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "State the name of the process of spreading out."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "text": "Draw four wavefronts to the right of the barrier."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "State the effect of increasing the width of the gap in the barrier."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "text": "State and explain the effect of decreasing the frequency of the water wave."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "diffraction"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "points": [
+     "4 arcs between dashed lines centred vertically at centre of gap",
+     "any 3 wavelengths same as incident wavelengths including wavelength from wavefront in gap"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "wavefronts have smaller angular width OR do not extend as far as dashed lines OR less (angular) spread"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "points": [
+     "increased wavelength OR more spreading",
+     "use of v=f λ OR increased wavelength"
+    ]
+   }
+  ],
+  "concepts": [
+   "diffraction of water waves at a gap",
+   "effect of gap width on diffraction",
+   "effect of wavelength on diffraction",
+   "wave equation v = f λ",
+   "wavefronts and constant wavelength"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 2867,
   "tokens_out": 841,
-  "raw": "{\n \"context\": \"Fig. 6.1 represents wavefronts of a water wave on the surface of water approaching a gap in a barrier.\",\n \"tables\": [],\n \"figures\": [\n  {\n   \"label\": \"Fig. 6.1\",\n   \"description\": \"Plan view of water wavefronts. Five equally spaced vertical straight lines on the left, with a horizontal arrow pointing right labelled 'direction of travel of wavefronts'. On the right is a vertical barrier (grey) labelled 'barrier with gap', with a small gap near the middle. Two dashed lines spread out from the edges of the gap to the right, one going up and one going down, showing how far the wavefronts spread.\"\n  }\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"The wavefronts to the right of the barrier spread out as far as the dashed lines in Fig. 6.1.\"},\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"text\": \"State the name of the process of spreading out.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 2, \"text\": \"Draw four wavefronts to the right of the barrier.\"},\n  {\"label\": \"(b)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"text\": \"State the effect of increasing the width of the gap in the barrier.\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"text\": \"State and explain the effect of decreasing the frequency of the water wave.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"points\": [\"diffraction\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 2, \"points\": [\"4 arcs between dashed lines centred vertically at centre of gap\", \"any 3 wavelengths same as incident wavelengths including wavelength from wavefront in gap\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"points\": [\"wavefronts have smaller angular width OR do not extend as far as dashed lines OR less (angular) spread\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"points\": [\"increased wavelength OR more spreading\", \"use of v=f λ OR increased wavelength\"]}\n ],\n \"concepts\": [\"diffraction of water waves at a gap\", \"effect of gap width on diffraction\", \"effect of wavelength on diffraction\", \"wave equation v = f λ\", \"wavefronts and constant wavelength\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-294": {
   "context": "Fig. 6.1 shows a shallow tank viewed from above. The depth of the water is different in the two parts of the tank. Fig. 6.1 shows the crests and the troughs of a wave that pass from left to right.",
@@ -33021,14 +33842,15 @@
    "reversing induced current"
   ],
   "status": "done",
-  "warnings": [
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 2996,
   "tokens_out": 846,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p4-77": {
   "context": "A rocket is stationary on the launchpad. At time t = 0, the rocket engines are switched on and exhaust gases are ejected from the nozzles of the engines. The rocket accelerates upwards.\n\nFig. 1.1 shows how the acceleration of the rocket varies between time t = 0 and time t = t_f.",
@@ -33168,14 +33990,15 @@
    "factors affecting evaporation rate"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3340,
   "tokens_out": 534,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 2 marks but only 1 mark points"
+  ]
  },
  "p4-399": {
   "context": "A cylinder is made of modelling clay. The modelling clay is an electrical conductor.\n\nFig. 8.1 shows the cylinder.\n\nThe cylinder is connected into a circuit.\n\nFig. 8.2 shows that the circuit also includes a battery of electromotive force (e.m.f.) 9.0 V and a resistor P.\n\nThe resistance of P is 4.0 Ω. The current in P is 1.5 A.",
@@ -33745,14 +34568,15 @@
    "background radiation sources"
   ],
   "status": "done",
-  "warnings": [
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3512,
   "tokens_out": 678,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p4-595": {
   "context": "",
@@ -34217,14 +35041,15 @@
    "alpha particle is helium nucleus 4/2 He"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 2996,
   "tokens_out": 582,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 3 marks but only 2 mark points"
+  ]
  },
  "p4-519": {
   "context": "",
@@ -34413,14 +35238,15 @@
    "work done and energy transfer"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4223,
   "tokens_out": 822,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 3 marks but only 2 mark points"
+  ]
  },
  "p4-339": {
   "context": "",
@@ -35117,14 +35943,15 @@
    "construction of rays at the centre line of the lens"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3082,
   "tokens_out": 949,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points"
+  ]
  },
  "p4-600": {
   "context": "Fig. 3.1 shows an archer aiming an arrow at a target.",
@@ -36307,14 +37134,101 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-94": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Fig. 2.1 shows a spring balance used to measure the weight of a baby. The spring inside the balance extends when a mass is suspended from it. The dial shows the extension of spring as a value of mass in kg.\n\nThe spring obeys Hooke's law up to a weight of 175 N.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 2.1",
+    "description": "A hand holds a spring balance by a hook at the top. The circular dial is labelled 'dial' and 'kg', with a scale from 0 to 15 and a pointer pointing downward toward about 8. Below the balance a baby in a cradle with negligible mass (labelled 'cradle with negligible mass') hangs from the bottom hook."
+   },
+   {
+    "label": "Graph for (b)",
+    "description": "Empty axes. The vertical axis is labelled extension and the horizontal axis is labelled load / N. The origin is marked 0. A vertical dashed line is drawn at 175 on the load axis."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "State Hooke's law."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "State the relationship between the mass of the baby and the force exerted on the spring due to the baby."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "The reading on the spring balance is 8.0 kg.\n\nDetermine the force exerted on the spring due to the baby."
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "The limit of proportionality for the spring is at a force of 175 N.\n\nSketch the extension–load graph for the spring. The sketch must continue beyond a force of 175 N."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "The baby is carried from the ground floor to the bedroom. The vertical height of the bedroom above the ground floor is 3.5 m.\n\nCalculate the change in gravitational potential energy of the baby when it is carried from the ground floor to the bedroom."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "extension (of the spring) is (directly) proportional to the force / load (applied to the spring, up to the limit of proportionality)"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "W=mg in any form OR force is (directly) proportional to mass"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "points": [
+     "80 N"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "straight line through / from origin with positive gradient up to 175 N",
+     "smooth curve after 175 N with increasing positive gradient"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "(80 N × 3.5 m =) 280 J",
+     "ΔE = Fxd in any form OR GPE = mgh in any form (C1)"
+    ]
+   }
+  ],
+  "concepts": [
+   "Hooke's law",
+   "weight W = mg",
+   "limit of proportionality",
+   "extension-load graph",
+   "gravitational potential energy change = mgh"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [
+   "the parts add up to 7 marks but the question is tagged 6"
+  ],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 5020,
   "tokens_out": 1009,
-  "raw": "{\"context\":\"Fig. 2.1 shows a spring balance used to measure the weight of a baby. The spring inside the balance extends when a mass is suspended from it. The dial shows the extension of spring as a value of mass in kg.\\n\\nThe spring obeys Hooke's law up to a weight of 175 N.\",\"tables\":[],\"figures\":[{\"label\":\"Fig. 2.1\",\"description\":\"A hand holds a spring balance by a hook at the top. The circular dial is labelled 'dial' and 'kg', with a scale from 0 to 15 and a pointer pointing downward toward about 8. Below the balance a baby in a cradle with negligible mass (labelled 'cradle with negligible mass') hangs from the bottom hook.\"},{\"label\":\"Graph for (b)\",\"description\":\"Empty axes. The vertical axis is labelled extension and the horizontal axis is labelled load / N. The origin is marked 0. A vertical dashed line is drawn at 175 on the load axis.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(a)(i)\",\"marks\":1,\"text\":\"State Hooke's law.\"},{\"label\":\"(a)(ii)\",\"marks\":1,\"text\":\"State the relationship between the mass of the baby and the force exerted on the spring due to the baby.\"},{\"label\":\"(a)(iii)\",\"marks\":1,\"text\":\"The reading on the spring balance is 8.0 kg.\\n\\nDetermine the force exerted on the spring due to the baby.\"},{\"label\":\"(b)\",\"marks\":2,\"text\":\"The limit of proportionality for the spring is at a force of 175 N.\\n\\nSketch the extension–load graph for the spring. The sketch must continue beyond a force of 175 N.\"},{\"label\":\"(c)\",\"marks\":2,\"text\":\"The baby is carried from the ground floor to the bedroom. The vertical height of the bedroom above the ground floor is 3.5 m.\\n\\nCalculate the change in gravitational potential energy of the baby when it is carried from the ground floor to the bedroom.\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":1,\"points\":[\"extension (of the spring) is (directly) proportional to the force / load (applied to the spring, up to the limit of proportionality)\"]},{\"label\":\"(a)(ii)\",\"marks\":1,\"points\":[\"W=mg in any form OR force is (directly) proportional to mass\"]},{\"label\":\"(a)(iii)\",\"marks\":1,\"points\":[\"80 N\"]},{\"label\":\"(b)\",\"marks\":2,\"points\":[\"straight line through / from origin with positive gradient up to 175 N\",\"smooth curve after 175 N with increasing positive gradient\"]},{\"label\":\"(c)\",\"marks\":2,\"points\":[\"(80 N × 3.5 m =) 280 J\",\"ΔE = Fxd in any form OR GPE = mgh in any form (C1)\"]}],\"concepts\":[\"Hooke's law\",\"weight W = mg\",\"limit of proportionality\",\"extension-load graph\",\"gravitational potential energy change = mgh\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-270": {
   "context": "Fig. 5.1 shows a ray of yellow light incident on a glass prism ABC.",
@@ -36629,14 +37543,15 @@
    "uses of optical fibres"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(iii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5149,
   "tokens_out": 1205,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b)(iii): 2 marks but only 1 mark points"
+  ]
  },
  "p4-265": {
   "context": "",
@@ -38190,14 +39105,15 @@
    "speed of sound in water"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 3 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 2910,
   "tokens_out": 792,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 3 marks but only 1 mark points"
+  ]
  },
  "p4-607": {
   "context": "",
@@ -38490,14 +39406,15 @@
    "current reversal every half turn"
   ],
   "status": "done",
-  "warnings": [
-   "(d): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3383,
   "tokens_out": 945,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(d): 3 marks but only 2 mark points"
+  ]
  },
  "p4-235": {
   "context": "During a picnic on a warm, dry day, a metal can of lemonade is wrapped in a damp cloth.\n\nEvaporation cools the water in the cloth.",
@@ -38688,14 +39605,15 @@
    "ionisation depends on mass, charge and speed"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3039,
   "tokens_out": 797,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 3 marks but only 2 mark points"
+  ]
  },
  "p4-655": {
   "context": "",
@@ -40222,14 +41140,15 @@
    "coil cutting magnetic field"
   ],
   "status": "done",
-  "warnings": [
-   "(d): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3902,
   "tokens_out": 842,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(d): 2 marks but only 1 mark points"
+  ]
  },
  "p4-45": {
   "context": "",
@@ -40938,14 +41857,15 @@
    "amplitude, wavelength, crest and trough"
   ],
   "status": "done",
-  "warnings": [
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3254,
   "tokens_out": 1001,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p4-139": {
   "context": "",
@@ -42535,14 +43455,15 @@
    "real versus virtual image"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(ii): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3168,
   "tokens_out": 1048,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b)(ii): 3 marks but only 2 mark points"
+  ]
  },
  "p4-477": {
   "context": "",
@@ -42958,14 +43879,15 @@
    "speed of light"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 2953,
   "tokens_out": 732,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points"
+  ]
  },
  "p4-569": {
   "context": "Trolley A and trolley B are on a horizontal, frictionless bench. Trolley A moves to the right with a constant velocity u = 0.44 m/s. Trolley B is stationary.\n\nFig. 2.1 shows trolley A before it collides with trolley B.",
@@ -43182,14 +44104,15 @@
    "object between focus and lens"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3469,
   "tokens_out": 657,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 4 marks but only 3 mark points"
+  ]
  },
  "p4-259": {
   "context": "",
@@ -44107,15 +45030,17 @@
   ],
   "status": "done",
   "warnings": [
-   "the mark scheme adds up to 10 marks but the parts to 8",
-   "(b): 3 marks but only 2 mark points",
-   "(c)(i): 3 marks but only 2 mark points"
+   "the mark scheme adds up to 10 marks but the parts to 8"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3641,
   "tokens_out": 777,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 3 marks but only 2 mark points",
+   "(c)(i): 3 marks but only 2 mark points"
+  ]
  },
  "p4-435": {
   "context": "",
@@ -44523,14 +45448,15 @@
    "equilibrium of forces"
   ],
   "status": "done",
-  "warnings": [
-   "(c)(iii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5192,
   "tokens_out": 1031,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c)(iii): 2 marks but only 1 mark points"
+  ]
  },
  "p4-112": {
   "context": "A vertical tube contains a liquid. A metal ball is held at rest by a thread just below the surface of the liquid, as shown in Fig. 2.1.",
@@ -45397,14 +46323,15 @@
    "object closer than focal length gives virtual image"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(iv): 3 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5711,
   "tokens_out": 1060,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a)(iv): 3 marks but only 1 mark points"
+  ]
  },
  "p4-638": {
   "context": "",
@@ -48008,14 +48935,86 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-132": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Fig. 3.1 shows solar cells that use radiation from the Sun to generate electricity.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 3.1",
+    "description": "Illustration of a row of solar panels (solar cells) mounted on frames, tilted and arranged in a line, getting smaller towards the back. No labels or values."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "State the name of the process which releases energy in the Sun."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "text": "A reaction takes place in the Sun as energy is released.\n\nDescribe what happens in this reaction."
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "Apart from solar cells, there are other energy resources used on Earth for which the radiation from the Sun is the source.\n\nState the name of one of these energy resources and explain whether it is renewable."
+   },
+   {
+    "label": "(c)",
+    "marks": 4,
+    "text": "State two advantages and two disadvantages of using solar cells to generate electricity.\n\nadvantage 1\nadvantage 2\ndisadvantage 1\ndisadvantage 2"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "nuclear fusion (fusion underlined)"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "points": [
+     "nuclei combine / join together",
+     "small nuclei to larger nuclei or hydrogen to helium (in some way) or loss of mass"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "M1: any suitable resource e.g. fossil fuels; hydroelectric; wave; wind",
+     "A1: renewable or not (according answer) and matching explanation"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 4,
+    "points": [
+     "B2: two advantages from: no polluting gases / quiet / low maintenance / can be placed on roofs / clean / cheap to run",
+     "B2: two disadvantages from: intermittent supply / unattractive / takes up space / uses land / d.c. output"
+    ]
+   }
+  ],
+  "concepts": [
+   "nuclear fusion in the Sun",
+   "hydrogen nuclei joining to form helium",
+   "renewable and non-renewable energy resources",
+   "Sun as source of fossil fuels, wind, wave and hydroelectric energy",
+   "advantages and disadvantages of solar cells"
+  ],
+  "notes": [
+   "(c): 4 marks but only 2 mark points"
+  ],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 2781,
   "tokens_out": 793,
-  "raw": "{\"context\":\"Fig. 3.1 shows solar cells that use radiation from the Sun to generate electricity.\",\"tables\":[],\"figures\":[{\"description\":\"Illustration of a row of solar panels (solar cells) mounted on frames, tilted and arranged in a line, getting smaller towards the back. No labels or values.\",\"label\":\"Fig. 3.1\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(a)(i)\",\"marks\":1,\"text\":\"State the name of the process which releases energy in the Sun.\"},{\"label\":\"(a)(ii)\",\"marks\":2,\"text\":\"A reaction takes place in the Sun as energy is released.\\n\\nDescribe what happens in this reaction.\"},{\"label\":\"(b)\",\"marks\":2,\"text\":\"Apart from solar cells, there are other energy resources used on Earth for which the radiation from the Sun is the source.\\n\\nState the name of one of these energy resources and explain whether it is renewable.\"},{\"label\":\"(c)\",\"marks\":4,\"text\":\"State two advantages and two disadvantages of using solar cells to generate electricity.\\n\\nadvantage 1\\nadvantage 2\\ndisadvantage 1\\ndisadvantage 2\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":1,\"points\":[\"nuclear fusion (fusion underlined)\"]},{\"label\":\"(a)(ii)\",\"marks\":2,\"points\":[\"nuclei combine / join together\",\"small nuclei to larger nuclei or hydrogen to helium (in some way) or loss of mass\"]},{\"label\":\"(b)\",\"marks\":2,\"points\":[\"M1: any suitable resource e.g. fossil fuels; hydroelectric; wave; wind\",\"A1: renewable or not (according answer) and matching explanation\"]},{\"label\":\"(c)\",\"marks\":4,\"points\":[\"B2: two advantages from: no polluting gases / quiet / low maintenance / can be placed on roofs / clean / cheap to run\",\"B2: two disadvantages from: intermittent supply / unattractive / takes up space / uses land / d.c. output\"]}],\"concepts\":[\"nuclear fusion in the Sun\",\"hydrogen nuclei joining to form helium\",\"renewable and non-renewable energy resources\",\"Sun as source of fossil fuels, wind, wave and hydroelectric energy\",\"advantages and disadvantages of solar cells\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-650": {
   "context": "",
@@ -48726,15 +49725,16 @@
    "disadvantages of renewables"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 3 marks but only 2 mark points",
-   "(d)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4977,
   "tokens_out": 1198,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 3 marks but only 2 mark points",
+   "(d)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p4-436": {
   "context": "",
@@ -50238,14 +51238,87 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-212": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 5.1",
+    "description": "Apparatus diagram: a container holding liquid with bubbles (boiling) and an electrical heater element immersed in it, with connecting wires leading out of the top. The container stands on a balance whose display reads 3800 g. Labels: connecting wires, liquid, heater element, container, balance."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "text": "Define specific latent heat."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "text": "Explain the melting of a solid in terms of molecules and energy."
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "text": "An electrical heater is used to heat a liquid to its boiling point. Fig. 5.1 shows the apparatus. When the liquid is boiling, the heater supplies 1.26 MJ of thermal energy. The mass reading shown on the balance decreases from 3800 g to 2300 g. Calculate the specific latent heat of vaporisation of the liquid."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "State and explain a precaution to improve the accuracy of the value of specific latent heat calculated in (b)."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "points": [
+     "M1: (thermal) energy (needed) to change state",
+     "A1: of unit mass / 1 kg (of material) NOT per °C"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "points": [
+     "B1: molecules must be separated OR (intermolecular) bonds must be broken / overcome",
+     "B1: work done (against bonds) OR energy is required / needed. NOT increase of KE / speed"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "points": [
+     "C1: E = ml in any form or (l =) E ÷ m; words, symbols or numbers",
+     "C1: (m =) 1.5 OR 1500 OR 3.8 – 2.3 OR 3800 – 2300",
+     "A1: (l = 1.26 × 10^6 ÷ 1.5 =) 8.4 × 10^5 J / kg"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "B1: insulate OR apply lagging / insulation (to container)",
+     "B1: reduction of thermal energy / heat losses"
+    ]
+   }
+  ],
+  "concepts": [
+   "specific latent heat definition",
+   "melting and intermolecular bonds",
+   "E = ml",
+   "specific latent heat of vaporisation",
+   "heat loss and insulation",
+   "mass change on balance"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 3125,
   "tokens_out": 933,
-  "raw": "{\n \"context\": \"\",\n \"tables\": [],\n \"figures\": [\n  {\n   \"label\": \"Fig. 5.1\",\n   \"description\": \"Apparatus diagram: a container holding liquid with bubbles (boiling) and an electrical heater element immersed in it, with connecting wires leading out of the top. The container stands on a balance whose display reads 3800 g. Labels: connecting wires, liquid, heater element, container, balance.\"\n  }\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 2, \"text\": \"Define specific latent heat.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 2, \"text\": \"Explain the melting of a solid in terms of molecules and energy.\"},\n  {\"label\": \"(b)\", \"marks\": 3, \"text\": \"An electrical heater is used to heat a liquid to its boiling point. Fig. 5.1 shows the apparatus. When the liquid is boiling, the heater supplies 1.26 MJ of thermal energy. The mass reading shown on the balance decreases from 3800 g to 2300 g. Calculate the specific latent heat of vaporisation of the liquid.\"},\n  {\"label\": \"(c)\", \"marks\": 2, \"text\": \"State and explain a precaution to improve the accuracy of the value of specific latent heat calculated in (b).\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 2, \"points\": [\"M1: (thermal) energy (needed) to change state\", \"A1: of unit mass / 1 kg (of material) NOT per °C\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 2, \"points\": [\"B1: molecules must be separated OR (intermolecular) bonds must be broken / overcome\", \"B1: work done (against bonds) OR energy is required / needed. NOT increase of KE / speed\"]},\n  {\"label\": \"(b)\", \"marks\": 3, \"points\": [\"C1: E = ml in any form or (l =) E ÷ m; words, symbols or numbers\", \"C1: (m =) 1.5 OR 1500 OR 3.8 – 2.3 OR 3800 – 2300\", \"A1: (l = 1.26 × 10^6 ÷ 1.5 =) 8.4 × 10^5 J / kg\"]},\n  {\"label\": \"(c)\", \"marks\": 2, \"points\": [\"B1: insulate OR apply lagging / insulation (to container)\", \"B1: reduction of thermal energy / heat losses\"]}\n ],\n \"concepts\": [\"specific latent heat definition\", \"melting and intermolecular bonds\", \"E = ml\", \"specific latent heat of vaporisation\", \"heat loss and insulation\", \"mass change on balance\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-76": {
   "context": "Fig. 1.1 shows an ice-hockey player moving on ice. He is preparing to hit the solid disc called a puck.\n\nThe disc of mass 0.16 kg is moving horizontally across the surface of the ice at a speed of 15 m / s.",
@@ -51553,15 +52626,16 @@
    "range and response time of thermometers"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 2 marks but only 1 mark points",
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3770,
   "tokens_out": 809,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 2 marks but only 1 mark points",
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p4-63": {
   "context": "Fig. 1.1 shows the speed-time graph for the motion of a car.",
@@ -52708,14 +53782,15 @@
    "radiation safety precautions"
   ],
   "status": "done",
-  "warnings": [
-   "(d): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3211,
   "tokens_out": 781,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(d): 2 marks but only 1 mark points"
+  ]
  },
  "p4-60": {
   "context": "A lorry is travelling along a straight, horizontal road.\n\nFig. 1.1 is the distance-time graph for the lorry.",
@@ -52970,14 +54045,15 @@
    "half-life calculation"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(ii): 4 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3297,
   "tokens_out": 884,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a)(ii): 4 marks but only 2 mark points"
+  ]
  },
  "p4-356": {
   "context": "Sound is a longitudinal wave.",
@@ -53202,14 +54278,81 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-210": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A large test-tube contains a liquid at room temperature. An electric heater is immersed in the liquid and is switched on. Thermal energy is supplied to the liquid by the heater. The temperature of the liquid increases until it reaches its boiling point. The liquid then starts to change into gas.",
+  "tables": [],
+  "figures": [],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 3,
+    "text": "Describe, in terms of molecules and their motion, how a liquid differs from a gas."
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "Describe what happens to molecules of the liquid as its temperature begins to increase."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "Explain, in terms of molecules, why a supply of thermal energy is needed to change the liquid into a gas."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 3,
+    "text": "The density of the liquid in the test-tube is 0.86 g/cm3. The volume of liquid in the test-tube is 50 cm3.\n\nThe liquid reaches its boiling point. It now absorbs 18 000 J of thermal energy and all of the liquid changes into a gas.\n\nCalculate the specific latent heat of vaporisation of this liquid."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 3,
+    "points": [
+     "molecules close(r)",
+     "molecules move only small distances (between collisions) or do not move freely",
+     "molecules move in clusters or slide past each other"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "molecules (in liquid) move faster or gain energy",
+     "molecules move apart (on average)"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "molecules overcome forces / gain potential energy as the liquid boils"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 3,
+    "points": [
+     "(m =) pV (in any form) or 0.86 × 50 or 43 (g)",
+     "(l_v =) Q ÷ m (in any form) or 18 000 / 43 or 18 000 / (0.86 × 50)",
+     "420 J / g or 4.2 × 10^5 J / kg"
+    ]
+   }
+  ],
+  "concepts": [
+   "molecular model of liquids and gases",
+   "kinetic energy of molecules and temperature",
+   "potential energy and intermolecular forces in boiling",
+   "density = mass / volume",
+   "specific latent heat of vaporisation = Q / m"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 3168,
   "tokens_out": 871,
-  "raw": "{\n \"context\": \"A large test-tube contains a liquid at room temperature. An electric heater is immersed in the liquid and is switched on. Thermal energy is supplied to the liquid by the heater. The temperature of the liquid increases until it reaches its boiling point. The liquid then starts to change into gas.\",\n \"tables\": [],\n \"figures\": [],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 3, \"text\": \"Describe, in terms of molecules and their motion, how a liquid differs from a gas.\"},\n  {\"label\": \"(b)\", \"marks\": 2, \"text\": \"Describe what happens to molecules of the liquid as its temperature begins to increase.\"},\n  {\"label\": \"(c)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(c)(i)\", \"marks\": 1, \"text\": \"Explain, in terms of molecules, why a supply of thermal energy is needed to change the liquid into a gas.\"},\n  {\"label\": \"(c)(ii)\", \"marks\": 3, \"text\": \"The density of the liquid in the test-tube is 0.86 g/cm3. The volume of liquid in the test-tube is 50 cm3.\\n\\nThe liquid reaches its boiling point. It now absorbs 18 000 J of thermal energy and all of the liquid changes into a gas.\\n\\nCalculate the specific latent heat of vaporisation of this liquid.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)\", \"marks\": 3, \"points\": [\"molecules close(r)\", \"molecules move only small distances (between collisions) or do not move freely\", \"molecules move in clusters or slide past each other\"]},\n  {\"label\": \"(b)\", \"marks\": 2, \"points\": [\"molecules (in liquid) move faster or gain energy\", \"molecules move apart (on average)\"]},\n  {\"label\": \"(c)(i)\", \"marks\": 1, \"points\": [\"molecules overcome forces / gain potential energy as the liquid boils\"]},\n  {\"label\": \"(c)(ii)\", \"marks\": 3, \"points\": [\"(m =) pV (in any form) or 0.86 × 50 or 43 (g)\", \"(l_v =) Q ÷ m (in any form) or 18 000 / 43 or 18 000 / (0.86 × 50)\", \"420 J / g or 4.2 × 10^5 J / kg\"]}\n ],\n \"concepts\": [\"molecular model of liquids and gases\", \"kinetic energy of molecules and temperature\", \"potential energy and intermolecular forces in boiling\", \"density = mass / volume\", \"specific latent heat of vaporisation = Q / m\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-299": {
   "context": "",
@@ -54122,14 +55265,15 @@
    "properties and uses of radiations"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5325,
   "tokens_out": 986,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p4-582": {
   "context": "A ray of light is incident on a soap film. Fig. 5.1 shows a magnified image of a small part of the soap film. The ray of light is refracted as it enters the soap film.\n\nThe refractive index of the soap film is 1.28.",
@@ -55703,14 +56847,15 @@
    "energy resources not originating from the Sun"
   ],
   "status": "done",
-  "warnings": [
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3340,
   "tokens_out": 782,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p4-35": {
   "context": "A car of mass m is travelling along a straight, horizontal road at a constant speed v.\n\nAt time t = 0, the driver of the car sees an obstruction in the road ahead of the car and applies the brakes.\n\nThe car does not begin to decelerate at t = 0.",
@@ -55826,14 +56971,93 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-364": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Fig. 7.1 shows two charged metal plates. X marks the position of the centre of the space between the plates.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 7.1",
+    "description": "Two horizontal rectangular metal plates one above the other. Top plate has + signs and is labelled 'positively charged plate'. Bottom plate has - signs and is labelled 'negatively charged plate'. X is marked at the centre of the space between the plates."
+   },
+   {
+    "label": "Fig. 7.2",
+    "description": "A cloud with negative charges (- signs) on its base. Ground drawn as a horizontal line with + signs on it. A zigzag line labelled 'path of lightning' goes from the cloud to the ground. Labels: cloud, path of lightning, ground."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "text": "On Fig. 7.1, draw at least four field lines to show the pattern and the direction of the electric field between the two charged plates."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Describe the effect on a negatively charged particle placed at X."
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "During a thunderstorm, an electric field is set up between a cloud and the ground. Charges on the cloud and on the ground are shown in Fig. 7.2.\n\nThe lightning shown in Fig. 7.2 discharges a current of 28 000 A for 0.0012 s."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "text": "Calculate the charge that flows from the cloud to the ground."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "text": "The lightning transfers 1.2 × 10^8 J of energy.\n\nCalculate the potential difference between the base of the cloud and the ground."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "points": [
+     "evenly spaced straight vertical lines from one plate to the other",
+     "arrows on lines pointing towards negatively charged plate"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "(negatively charged particle has) force / attraction towards positively charged / positive (plate)"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "points": [
+     "34 C",
+     "I = Q / t OR (Q =) It OR 28 000 × 0.0012"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "points": [
+     "(p.d. =) 3.6 MV OR 3.6 × 10^6 V",
+     "E = ItV OR (V =) E/It OR (V =) E/Q OR (V =) 1.2 × 10^8 / 34"
+    ]
+   }
+  ],
+  "concepts": [
+   "electric field lines between parallel plates",
+   "force on a negative charge in a field",
+   "charge = current × time",
+   "potential difference = energy / charge",
+   "lightning"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 3773,
   "tokens_out": 1031,
-  "raw": "{\n \"context\": \"Fig. 7.1 shows two charged metal plates. X marks the position of the centre of the space between the plates.\",\n \"tables\": [],\n \"figures\": [\n  {\"label\": \"Fig. 7.1\", \"description\": \"Two horizontal rectangular metal plates one above the other. Top plate has + signs and is labelled 'positively charged plate'. Bottom plate has - signs and is labelled 'negatively charged plate'. X is marked at the centre of the space between the plates.\"},\n  {\"label\": \"Fig. 7.2\", \"description\": \"A cloud with negative charges (- signs) on its base. Ground drawn as a horizontal line with + signs on it. A zigzag line labelled 'path of lightning' goes from the cloud to the ground. Labels: cloud, path of lightning, ground.\"}\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 2, \"text\": \"On Fig. 7.1, draw at least four field lines to show the pattern and the direction of the electric field between the two charged plates.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"text\": \"Describe the effect on a negatively charged particle placed at X.\"},\n  {\"label\": \"(b)\", \"marks\": 0, \"text\": \"During a thunderstorm, an electric field is set up between a cloud and the ground. Charges on the cloud and on the ground are shown in Fig. 7.2.\\n\\nThe lightning shown in Fig. 7.2 discharges a current of 28 000 A for 0.0012 s.\"},\n  {\"label\": \"(b)(i)\", \"marks\": 2, \"text\": \"Calculate the charge that flows from the cloud to the ground.\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"text\": \"The lightning transfers 1.2 × 10^8 J of energy.\\n\\nCalculate the potential difference between the base of the cloud and the ground.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 2, \"points\": [\"evenly spaced straight vertical lines from one plate to the other\", \"arrows on lines pointing towards negatively charged plate\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"points\": [\"(negatively charged particle has) force / attraction towards positively charged / positive (plate)\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 2, \"points\": [\"34 C\", \"I = Q / t OR (Q =) It OR 28 000 × 0.0012\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"points\": [\"(p.d. =) 3.6 MV OR 3.6 × 10^6 V\", \"E = ItV OR (V =) E/It OR (V =) E/Q OR (V =) 1.2 × 10^8 / 34\"]}\n ],\n \"concepts\": [\"electric field lines between parallel plates\", \"force on a negative charge in a field\", \"charge = current × time\", \"potential difference = energy / charge\", \"lightning\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-279": {
   "context": "Fig. 7.1 is a full-scale diagram of a small nail N in front of a thin converging lens. The line L represents the lens.\n\nThe focal length of the lens is 3.0 cm.",
@@ -55924,14 +57148,15 @@
    "magnifying glass"
   ],
   "status": "done",
-  "warnings": [
-   "(c)(i): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 3512,
   "tokens_out": 1050,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c)(i): 3 marks but only 2 mark points"
+  ]
  },
  "p4-349": {
   "context": "",
@@ -56127,14 +57352,54 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p4-642": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "An outdoor heater warms people sitting outside. Figure 4.1 shows the heater.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Figure 4.1",
+    "description": "Drawing of a woman and a man sitting at a round outdoor table with drinks. A tall outdoor heater with a domed top stands next to the table and is labelled 'outdoor heater'. Bushes and a fence are in the background."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "State the method of thermal energy transfer that warms the people."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "text": "Complete the sentences about energy transfers that warm the table. The heater transfers energy to the ............ store of the table. The temperature of the table increases. The rate of energy ............ by the table is greater than the rate of energy ............ by the table."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "text": "One of the people puts a white cloth over the table. Explain why the white cloth causes the temperature of the table to decrease."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "The heater has a power of 2.5 kW. The heater is switched on for 3 hours.\n\nCalculate the energy, in kWh, transferred electrically by the heater."
+   }
+  ],
+  "mark_scheme": [],
+  "concepts": [
+   "thermal energy transfer by radiation",
+   "thermal energy store",
+   "rate of absorption and emission of radiation",
+   "white surfaces are poor absorbers and good reflectors",
+   "energy = power x time in kWh"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [
+   "no mark scheme text"
+  ],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 2334,
   "tokens_out": 628,
-  "raw": "{\n \"context\": \"An outdoor heater warms people sitting outside. Figure 4.1 shows the heater.\",\n \"tables\": [],\n \"figures\": [\n  {\n   \"label\": \"Figure 4.1\",\n   \"description\": \"Drawing of a woman and a man sitting at a round outdoor table with drinks. A tall outdoor heater with a domed top stands next to the table and is labelled 'outdoor heater'. Bushes and a fence are in the background.\"\n  }\n ],\n \"parts\": [\n  {\n   \"label\": \"(a)\",\n   \"marks\": 1,\n   \"text\": \"State the method of thermal energy transfer that warms the people.\"\n  },\n  {\n   \"label\": \"(b)\",\n   \"marks\": 0,\n   \"text\": \"\"\n  },\n  {\n   \"label\": \"(b)(i)\",\n   \"marks\": 2,\n   \"text\": \"Complete the sentences about energy transfers that warm the table. The heater transfers energy to the ............ store of the table. The temperature of the table increases. The rate of energy ............ by the table is greater than the rate of energy ............ by the table.\"\n  },\n  {\n   \"label\": \"(b)(ii)\",\n   \"marks\": 2,\n   \"text\": \"One of the people puts a white cloth over the table. Explain why the white cloth causes the temperature of the table to decrease.\"\n  },\n  {\n   \"label\": \"(c)\",\n   \"marks\": 2,\n   \"text\": \"The heater has a power of 2.5 kW. The heater is switched on for 3 hours.\\n\\nCalculate the energy, in kWh, transferred electrically by the heater.\"\n  }\n ],\n \"mark_scheme\": [],\n \"concepts\": [\n  \"thermal energy transfer by radiation\",\n  \"thermal energy store\",\n  \"rate of absorption and emission of radiation\",\n  \"white surfaces are poor absorbers and good reflectors\",\n  \"energy = power x time in kWh\"\n ]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p4-426": {
   "context": "Fig. 7.1 shows three identical lamps and an ammeter connected to a power supply.\n\nThe switches are closed. Each lamp is rated at 60 W and operates at its normal working voltage of 110 V.",

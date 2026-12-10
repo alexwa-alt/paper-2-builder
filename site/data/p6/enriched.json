@@ -1018,14 +1018,16 @@
   ],
   "status": "done",
   "warnings": [
-   "the mark scheme adds up to 9 marks but the parts to 10",
-   "(e): 2 marks but only 1 mark points"
+   "the mark scheme adds up to 9 marks but the parts to 10"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6361,
   "tokens_out": 1853,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-111": {
   "context": "A student is investigating the cooling of water.\n\nFig. 2.1 shows the apparatus used.",
@@ -1875,14 +1877,135 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p6-80": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "An IGCSE class is carrying out this experiment to determine the mass of a metal block.\n\nFig. 1.1 shows a spring drawn full size.\n\nFig. 1.2, also full size, shows the spring with a load of 100 g suspended from it.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Full-size drawing of an unloaded spring hanging from a clamp (black bar at top). Dashed lines mark the top and bottom of the coiled part, with a double-headed arrow labelled l0 between them."
+   },
+   {
+    "label": "Fig. 1.2",
+    "description": "Full-size drawing of the spring hanging from a clamp with a 100 g mass (labelled '100 g mass') hung from its bottom loop by a hook. The spring is stretched. A double-headed arrow labelled l1 between dashed lines marks the length of the coiled part."
+   },
+   {
+    "label": "Fig. 1.3",
+    "description": "A metre rule rests at a small angle to the bench. Its zero mark end is on the bench at the left. Its other end is raised and attached to the hook at the bottom of a spring that hangs from a clamp. The spring length is labelled l2 (double-headed arrow between dashed lines). Labels: metre rule, zero mark, bench, hook."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 0,
+    "text": "On Fig. 1.1, measure the length l0, in cm, of the spring without any load. l0 = ........ cm"
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "On Fig. 1.2 measure the stretched length l1, in cm. l1 = ........ cm"
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "Calculate the extension e1 of the spring using the equation e1 = (l1 − l0). e1 = ........"
+   },
+   {
+    "label": "(a)(iv)",
+    "marks": 2,
+    "text": "Determine a value for k using the equation k = m/e1, where m = 100 g. k = ........ unit ........"
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "The apparatus is then set up as shown in Fig. 1.3. The rule is at a small angle to the bench. A student measures the length of the stretched spring and obtains the result l2 = 4.4 cm"
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "He then places a metal block X with its centre at the 40.0 cm mark on the rule. Explain briefly how the student can make sure that the block is in the correct position. You may wish to use a diagram."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 0,
+    "text": "The student measures the new length l3 of the spring and records it as l3 = 7.5 cm. Determine the change in the extension e2 due to block X, using the equation e2 = (l3 − l2). e2 = ........"
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 2,
+    "text": "Calculate the mass M of block X using your answers to (a)(iv) and (b)(ii) and the equation M = k(e2/0.40). M = ........"
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "Suggest two practical causes of inaccuracy in this experiment.\n1. ........\n2. ........"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i) and (ii)",
+    "marks": 1,
+    "points": [
+     "l0 = 2.0 and l1 = 6.1"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "points": [
+     "e1 = 4.1 cm unit required ecf from 1(a)(i) and 1(a)(ii)"
+    ]
+   },
+   {
+    "label": "(a)(iv)",
+    "marks": 2,
+    "points": [
+     "Correct calculation for k = 24/24.4 ecf from 1(a)(iii)",
+     "Unit g/cm"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "Appropriate method (can be written and/or in diagram) e.g. measure half width of mass either side of 40 cm/mark centre of mass"
+    ]
+   },
+   {
+    "label": "(b)(ii) and (iii)",
+    "marks": 2,
+    "points": [
+     "e2 seen and M = 190 g (no ecf) unit required for M",
+     "2 or 3 significant figures"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "Any two from: rule bends; mass not exactly at 40 cm; mass may slip; end of rule may slip; hook not directly above 0 cm; spring extension not uniform/owtte; proportional limit exceeded; mass irregular/C of G not at centre"
+    ]
+   }
+  ],
+  "concepts": [
+   "Hooke's law and spring constant k = m/e",
+   "extension = stretched length − original length",
+   "moments/lever with rule pivoted at zero mark",
+   "measuring length from a diagram",
+   "significant figures and units (g/cm)",
+   "sources of experimental error"
+  ],
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ],
+  "status": "done",
+  "warnings": [
+   "mark scheme labels with no matching part: (a)(i) and (ii), (b)(ii) and (iii)"
+  ],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 6117,
   "tokens_out": 1588,
-  "raw": "{\"context\":\"An IGCSE class is carrying out this experiment to determine the mass of a metal block.\\n\\nFig. 1.1 shows a spring drawn full size.\\n\\nFig. 1.2, also full size, shows the spring with a load of 100 g suspended from it.\",\"tables\":[],\"figures\":[{\"label\":\"Fig. 1.1\",\"description\":\"Full-size drawing of an unloaded spring hanging from a clamp (black bar at top). Dashed lines mark the top and bottom of the coiled part, with a double-headed arrow labelled l0 between them.\"},{\"label\":\"Fig. 1.2\",\"description\":\"Full-size drawing of the spring hanging from a clamp with a 100 g mass (labelled '100 g mass') hung from its bottom loop by a hook. The spring is stretched. A double-headed arrow labelled l1 between dashed lines marks the length of the coiled part.\"},{\"label\":\"Fig. 1.3\",\"description\":\"A metre rule rests at a small angle to the bench. Its zero mark end is on the bench at the left. Its other end is raised and attached to the hook at the bottom of a spring that hangs from a clamp. The spring length is labelled l2 (double-headed arrow between dashed lines). Labels: metre rule, zero mark, bench, hook.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(a)(i)\",\"marks\":0,\"text\":\"On Fig. 1.1, measure the length l0, in cm, of the spring without any load. l0 = ........ cm\"},{\"label\":\"(a)(ii)\",\"marks\":1,\"text\":\"On Fig. 1.2 measure the stretched length l1, in cm. l1 = ........ cm\"},{\"label\":\"(a)(iii)\",\"marks\":1,\"text\":\"Calculate the extension e1 of the spring using the equation e1 = (l1 − l0). e1 = ........\"},{\"label\":\"(a)(iv)\",\"marks\":2,\"text\":\"Determine a value for k using the equation k = m/e1, where m = 100 g. k = ........ unit ........\"},{\"label\":\"(b)\",\"marks\":0,\"text\":\"The apparatus is then set up as shown in Fig. 1.3. The rule is at a small angle to the bench. A student measures the length of the stretched spring and obtains the result l2 = 4.4 cm\"},{\"label\":\"(b)(i)\",\"marks\":1,\"text\":\"He then places a metal block X with its centre at the 40.0 cm mark on the rule. Explain briefly how the student can make sure that the block is in the correct position. You may wish to use a diagram.\"},{\"label\":\"(b)(ii)\",\"marks\":0,\"text\":\"The student measures the new length l3 of the spring and records it as l3 = 7.5 cm. Determine the change in the extension e2 due to block X, using the equation e2 = (l3 − l2). e2 = ........\"},{\"label\":\"(b)(iii)\",\"marks\":2,\"text\":\"Calculate the mass M of block X using your answers to (a)(iv) and (b)(ii) and the equation M = k(e2/0.40). M = ........\"},{\"label\":\"(c)\",\"marks\":2,\"text\":\"Suggest two practical causes of inaccuracy in this experiment.\\n1. ........\\n2. ........\"}],\"mark_scheme\":[{\"label\":\"(a)(i) and (ii)\",\"marks\":1,\"points\":[\"l0 = 2.0 and l1 = 6.1\"]},{\"label\":\"(a)(iii)\",\"marks\":1,\"points\":[\"e1 = 4.1 cm unit required ecf from 1(a)(i) and 1(a)(ii)\"]},{\"label\":\"(a)(iv)\",\"marks\":2,\"points\":[\"Correct calculation for k = 24/24.4 ecf from 1(a)(iii)\",\"Unit g/cm\"]},{\"label\":\"(b)(i)\",\"marks\":1,\"points\":[\"Appropriate method (can be written and/or in diagram) e.g. measure half width of mass either side of 40 cm/mark centre of mass\"]},{\"label\":\"(b)(ii) and (iii)\",\"marks\":2,\"points\":[\"e2 seen and M = 190 g (no ecf) unit required for M\",\"2 or 3 significant figures\"]},{\"label\":\"(c)\",\"marks\":2,\"points\":[\"Any two from: rule bends; mass not exactly at 40 cm; mass may slip; end of rule may slip; hook not directly above 0 cm; spring extension not uniform/owtte; proportional limit exceeded; mass irregular/C of G not at centre\"]}],\"concepts\":[\"Hooke's law and spring constant k = m/e\",\"extension = stretched length − original length\",\"moments/lever with rule pivoted at zero mark\",\"measuring length from a diagram\",\"significant figures and units (g/cm)\",\"sources of experimental error\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-36": {
   "context": "A student investigates the bending of 1 m length strips of different materials. She compares how far they bend when loaded at one end.\n\nPlan an experiment to investigate how the material from which the strips are made affects the bending of the strips when loaded at one end.\n\nThe following apparatus is available to the student:\n\nstrips of wood, plastic, steel and aluminium, each of length 1 m\na set of slotted masses\na metre rule\na G-clamp (used to hold the strips to the laboratory bench).\n\nOther apparatus normally available in a school laboratory can also be used.",
@@ -2761,14 +2884,16 @@
   ],
   "status": "done",
   "warnings": [
-   "(e): 2 marks but only 1 mark points",
    "mark scheme labels with no matching part: (c)(i),(ii)"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6318,
   "tokens_out": 1358,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-10": {
   "context": "An IGCSE student is taking measurements of a pencil.\n\nFig. 1.1 shows the pencil, drawn full size.",
@@ -3309,14 +3434,15 @@
    "cooling curve data"
   ],
   "status": "done",
-  "warnings": [
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7006,
   "tokens_out": 1516,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p6-48": {
   "context": "A student is determining the spring constant k of a spring by two methods.\n\nFig. 1.2 shows how the apparatus is used.",
@@ -4781,14 +4907,15 @@
    "Time and temperature units"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4681,
   "tokens_out": 1259,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-33": {
   "context": "A student is determining the mass of a load using a balancing method.\n\nFig. 1.1 shows the apparatus.\n\nThe load X has been taped to the metre rule so that its centre is exactly over the 90.0 cm mark. It is not moved during the experiment.\n\nA mass m of 40 g is placed on the rule and its position adjusted so that the rule is as near as possible to being balanced with the 50.0 cm mark exactly over the pivot. Fig. 1.2(a) shows part of the rule when it is balanced.\n\nThe procedure is repeated for a range of masses. Fig. 1.2(b)–(e) shows the rule when balanced for values of m of 50 g, 60 g, 70 g and 80 g.",
@@ -4969,14 +5096,15 @@
    "presenting results in a table or graph"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 7 marks but only 6 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5210,
   "tokens_out": 788,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 7 marks but only 6 mark points"
+  ]
  },
  "p6-52": {
   "context": "The class is investigating the principle of moments.\n\nFig. 4.1 shows the apparatus used.",
@@ -5278,14 +5406,15 @@
    "temperature against time"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 7 marks but only 6 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4767,
   "tokens_out": 806,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 7 marks but only 6 mark points"
+  ]
  },
  "p6-85": {
   "context": "A student wants to investigate the factors that affect the height to which a ball bounces when it is dropped.",
@@ -5613,14 +5742,15 @@
    "safety precautions"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 7 marks but only 6 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5287,
   "tokens_out": 752,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 7 marks but only 6 mark points"
+  ]
  },
  "p6-26": {
   "context": "A student is determining the density of wood by two methods.\n\nHe is using the wooden rod shown in Fig. 1.1.",
@@ -5773,14 +5903,93 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p6-72": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "The IGCSE class is investigating the stability of a block of wood.\n\nFigs. 1.1 and 1.2 show the dimensions of the block.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Rectangle (front face of block) with horizontal double-headed arrow above labelled w (width) and vertical double-headed arrow at right labelled h (height). The rectangle is tall, taller than it is wide."
+   },
+   {
+    "label": "Fig. 1.2",
+    "description": "Narrow tall rectangle with corners labelled A (top left), B (top right), C (bottom right), D (bottom left). Double-headed arrow above AB labelled d (depth). Line AC is not drawn."
+   },
+   {
+    "label": "Fig. 1.3",
+    "description": "Block with face ABCD (A top left, B top right, D bottom left, C bottom right) placed on the edge of a bench, tipping over about the bottom corner. A hand pushes the top of the block at A/B. A protractor (scale 0 to 180) is held against face ABCD with its centre at the bottom corner on the bench edge. Labelled: protractor, bench, A, B, C, D. The protractor's vertical line is at the 0/180 position, and side BC lies at a small angle from this vertical line."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "text": "On Figs. 1.1 and 1.2, measure the height h, width w and depth d of the block.\nh =\nw =\nd ="
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "On Fig. 1.2, draw the line AC."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "Measure and record the angle α between lines AD and AC.\nα ="
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "A student places the block on the edge of the bench, as shown in Fig. 1.3.\n\nHe holds the protractor next to face ABCD of the block, as shown in Fig. 1.3. He gently pushes the top of the block (as indicated in Fig. 1.3) so that the block tips over.\n\nHe records the angle θ between side BC of the block and the vertical line on the protractor. The angle θ is when the block just tips over. He repeats this procedure a suitable number of times.\n\nSuggest the number of measurements of θ that you think would be suitable for this experiment.\nnumber ="
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "The student calculates the average value θav of all his values for θ.\nθav = 20°\n\nHe suggests that θav should be equal to α. State whether the results support this suggestion. Justify your statement by reference to the results.\nstatement\njustification"
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 4,
+    "points": [
+     "9.7, 5.7, 2.0 (accept 2) or 97, 57, 20",
+     "all given to correct unit",
+     "line AC drawn correctly, corner to corner",
+     "α = 18 – 20°"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "number from 3 to 20 with no unit"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "correct statement for results (expect Yes)",
+     "idea of within (or beyond) experimental accuracy"
+    ]
+   }
+  ],
+  "concepts": [
+   "stability and tipping of a block",
+   "centre of mass over the pivot edge",
+   "measuring lengths and angles",
+   "repeat measurements and averaging",
+   "experimental accuracy"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [
+   "mark scheme labels with no matching part: (a)"
+  ],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4595,
   "tokens_out": 1160,
-  "raw": "{\"context\":\"The IGCSE class is investigating the stability of a block of wood.\\n\\nFigs. 1.1 and 1.2 show the dimensions of the block.\",\"tables\":[],\"figures\":[{\"description\":\"Rectangle (front face of block) with horizontal double-headed arrow above labelled w (width) and vertical double-headed arrow at right labelled h (height). The rectangle is tall, taller than it is wide.\",\"label\":\"Fig. 1.1\"},{\"description\":\"Narrow tall rectangle with corners labelled A (top left), B (top right), C (bottom right), D (bottom left). Double-headed arrow above AB labelled d (depth). Line AC is not drawn.\",\"label\":\"Fig. 1.2\"},{\"description\":\"Block with face ABCD (A top left, B top right, D bottom left, C bottom right) placed on the edge of a bench, tipping over about the bottom corner. A hand pushes the top of the block at A/B. A protractor (scale 0 to 180) is held against face ABCD with its centre at the bottom corner on the bench edge. Labelled: protractor, bench, A, B, C, D. The protractor's vertical line is at the 0/180 position, and side BC lies at a small angle from this vertical line.\",\"label\":\"Fig. 1.3\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(a)(i)\",\"marks\":2,\"text\":\"On Figs. 1.1 and 1.2, measure the height h, width w and depth d of the block.\\nh =\\nw =\\nd =\"},{\"label\":\"(a)(ii)\",\"marks\":1,\"text\":\"On Fig. 1.2, draw the line AC.\"},{\"label\":\"(a)(iii)\",\"marks\":1,\"text\":\"Measure and record the angle α between lines AD and AC.\\nα =\"},{\"label\":\"(b)\",\"marks\":1,\"text\":\"A student places the block on the edge of the bench, as shown in Fig. 1.3.\\n\\nHe holds the protractor next to face ABCD of the block, as shown in Fig. 1.3. He gently pushes the top of the block (as indicated in Fig. 1.3) so that the block tips over.\\n\\nHe records the angle θ between side BC of the block and the vertical line on the protractor. The angle θ is when the block just tips over. He repeats this procedure a suitable number of times.\\n\\nSuggest the number of measurements of θ that you think would be suitable for this experiment.\\nnumber =\"},{\"label\":\"(c)\",\"marks\":2,\"text\":\"The student calculates the average value θav of all his values for θ.\\nθav = 20°\\n\\nHe suggests that θav should be equal to α. State whether the results support this suggestion. Justify your statement by reference to the results.\\nstatement\\njustification\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":4,\"points\":[\"9.7, 5.7, 2.0 (accept 2) or 97, 57, 20\",\"all given to correct unit\",\"line AC drawn correctly, corner to corner\",\"α = 18 – 20°\"]},{\"label\":\"(b)\",\"marks\":1,\"points\":[\"number from 3 to 20 with no unit\"]},{\"label\":\"(c)\",\"marks\":2,\"points\":[\"correct statement for results (expect Yes)\",\"idea of within (or beyond) experimental accuracy\"]}],\"concepts\":[\"stability and tipping of a block\",\"centre of mass over the pivot edge\",\"measuring lengths and angles\",\"repeat measurements and averaging\",\"experimental accuracy\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-69": {
   "context": "The class is investigating the behaviour of a spring, and then using the spring to determine the weight of an object.\n\nThe apparatus is shown in Fig. 2.1.",
@@ -6022,14 +6231,86 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p6-32": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "The IGCSE class has been asked to determine the density of an object.\n\nOne student is finding the volume of the object using a measuring cylinder containing water in which the object is to be placed.\n\nThe measuring cylinder containing only water is shown in Fig. 4.1.\n\nThe measuring cylinder after the object has been placed in the water is shown in Fig. 4.2.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 4.1",
+    "description": "Measuring cylinder with scale in cm^3 labelled 10 to 100 in steps of 10, with small divisions between. Water (shaded) fills it to a level between 60 and 70, just below 70. Label 'measuring cylinder' points to it."
+   },
+   {
+    "label": "Fig. 4.2",
+    "description": "Same type of measuring cylinder (cm^3 scale 10 to 100) after the object has been placed in the water. The object (dark grey, irregular) sits at the bottom, labelled 'object'. Water level is between 80 and 90, just above 80. Label 'measuring cylinder' points to it."
+   },
+   {
+    "label": "Fig. 4.3",
+    "description": "Digital balance with the object on the pan. Display reads 114, unit g."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Read and record the volume V1 of the water in the measuring cylinder shown in Fig. 4.1. V1 ="
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Read and record the volume V2 of the water in the measuring cylinder shown in Fig. 4.2. V2 ="
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "text": "The student then uses a balance to measure the mass m of the object, as shown in Fig. 4.3.\n\nCalculate the density of the object using the equation density = m / (V2 - V1). density ="
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "text": "Suggest a possible practical cause of inaccuracy in this method."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "points": [
+     "V1 = 66 (cm^3)",
+     "V2 = 83 (cm^3)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "density = 6.7 or 6.71 / allow e.c.f.",
+     "unit g/cm^3"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "points": [
+     "suitable cause: e.g. object not dried before measuring mass; mass measured after immersion; measuring cylinder not read at eye-level / parallax explained; measuring cylinder not read at meniscus (o.w.t.t.e.); zero reading on balance not allowed for"
+    ]
+   }
+  ],
+  "concepts": [
+   "measuring volume by displacement",
+   "reading a measuring cylinder",
+   "density = mass / volume",
+   "units g/cm^3",
+   "parallax and meniscus errors"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [
+   "mark scheme labels with no matching part: (a)"
+  ],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4638,
   "tokens_out": 1025,
-  "raw": "{\n \"context\": \"The IGCSE class has been asked to determine the density of an object.\\n\\nOne student is finding the volume of the object using a measuring cylinder containing water in which the object is to be placed.\\n\\nThe measuring cylinder containing only water is shown in Fig. 4.1.\\n\\nThe measuring cylinder after the object has been placed in the water is shown in Fig. 4.2.\",\n \"tables\": [],\n \"figures\": [\n  {\"label\": \"Fig. 4.1\", \"description\": \"Measuring cylinder with scale in cm^3 labelled 10 to 100 in steps of 10, with small divisions between. Water (shaded) fills it to a level between 60 and 70, just below 70. Label 'measuring cylinder' points to it.\"},\n  {\"label\": \"Fig. 4.2\", \"description\": \"Same type of measuring cylinder (cm^3 scale 10 to 100) after the object has been placed in the water. The object (dark grey, irregular) sits at the bottom, labelled 'object'. Water level is between 80 and 90, just above 80. Label 'measuring cylinder' points to it.\"},\n  {\"label\": \"Fig. 4.3\", \"description\": \"Digital balance with the object on the pan. Display reads 114, unit g.\"}\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"text\": \"Read and record the volume V1 of the water in the measuring cylinder shown in Fig. 4.1. V1 =\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"text\": \"Read and record the volume V2 of the water in the measuring cylinder shown in Fig. 4.2. V2 =\"},\n  {\"label\": \"(b)\", \"marks\": 2, \"text\": \"The student then uses a balance to measure the mass m of the object, as shown in Fig. 4.3.\\n\\nCalculate the density of the object using the equation density = m / (V2 - V1). density =\"},\n  {\"label\": \"(c)\", \"marks\": 1, \"text\": \"Suggest a possible practical cause of inaccuracy in this method.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)\", \"marks\": 2, \"points\": [\"V1 = 66 (cm^3)\", \"V2 = 83 (cm^3)\"]},\n  {\"label\": \"(b)\", \"marks\": 2, \"points\": [\"density = 6.7 or 6.71 / allow e.c.f.\", \"unit g/cm^3\"]},\n  {\"label\": \"(c)\", \"marks\": 1, \"points\": [\"suitable cause: e.g. object not dried before measuring mass; mass measured after immersion; measuring cylinder not read at eye-level / parallax explained; measuring cylinder not read at meniscus (o.w.t.t.e.); zero reading on balance not allowed for\"]}\n ],\n \"concepts\": [\"measuring volume by displacement\", \"reading a measuring cylinder\", \"density = mass / volume\", \"units g/cm^3\", \"parallax and meniscus errors\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-55": {
   "context": "Some students are determining the weight of a metre rule.\nThey use the apparatus shown in Fig. 3.1.",
@@ -6325,14 +6606,15 @@
    "table headings with units"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 7 marks but only 6 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4810,
   "tokens_out": 707,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 7 marks but only 6 mark points"
+  ]
  },
  "p6-28": {
   "context": "A student is determining the density of modelling clay.\n\nHe is using the block shown in Fig. 1.1 and Fig. 1.2.",
@@ -7752,14 +8034,77 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p6-23": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "An IGCSE student is investigating the average speed of a toy car travelling down a slope.\n\nShe releases the toy car on the slope. She uses a stopwatch to measure the time taken for the car to travel down part of the slope. Fig. 5.1 shows the slope.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 5.1",
+    "description": "Side-view diagram of a slope resting on a bench. The left end of the slope rests on a grey vertical support of height h (marked with a double-headed vertical arrow at the left). The right end touches the bench. A double-headed arrow along the slope is labelled l (the length of the slope). Labels: support, slope, bench (hatched line at the bottom)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Suggest a suitable length l for the slope used in this school laboratory experiment."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Suggest a suitable height h, above the laboratory bench, for one end of the slope."
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "text": "The student tries to determine the time that the toy car takes to travel a distance down the slope.\n\nMake three suggestions about what she could do to ensure that the distance travelled and the time taken by the toy car are measured as reliably as possible."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "1 m-2.5 m"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "10 cm-1 m but h must be less than l/2"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "points": [
+     "any three from:",
+     "making marks/lines on track for start and finish",
+     "repeats/find average time",
+     "constant starting positions",
+     "not pushing car",
+     "time from same point on car",
+     "use light gates/data logger/automatic timer for timing",
+     "method for avoiding parallax error when judging finishing point/stand level with finish"
+    ]
+   }
+  ],
+  "concepts": [
+   "average speed = distance/time",
+   "reasonable laboratory measurements",
+   "reliability of measurements",
+   "repeat readings and averaging",
+   "parallax error",
+   "automatic timing"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 3474,
   "tokens_out": 788,
-  "raw": "{\n \"context\": \"An IGCSE student is investigating the average speed of a toy car travelling down a slope.\\n\\nShe releases the toy car on the slope. She uses a stopwatch to measure the time taken for the car to travel down part of the slope. Fig. 5.1 shows the slope.\",\n \"tables\": [],\n \"figures\": [\n  {\n   \"label\": \"Fig. 5.1\",\n   \"description\": \"Side-view diagram of a slope resting on a bench. The left end of the slope rests on a grey vertical support of height h (marked with a double-headed vertical arrow at the left). The right end touches the bench. A double-headed arrow along the slope is labelled l (the length of the slope). Labels: support, slope, bench (hatched line at the bottom).\"\n  }\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"text\": \"Suggest a suitable length l for the slope used in this school laboratory experiment.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"text\": \"Suggest a suitable height h, above the laboratory bench, for one end of the slope.\"},\n  {\"label\": \"(b)\", \"marks\": 3, \"text\": \"The student tries to determine the time that the toy car takes to travel a distance down the slope.\\n\\nMake three suggestions about what she could do to ensure that the distance travelled and the time taken by the toy car are measured as reliably as possible.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"points\": [\"1 m-2.5 m\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"points\": [\"10 cm-1 m but h must be less than l/2\"]},\n  {\"label\": \"(b)\", \"marks\": 3, \"points\": [\"any three from:\", \"making marks/lines on track for start and finish\", \"repeats/find average time\", \"constant starting positions\", \"not pushing car\", \"time from same point on car\", \"use light gates/data logger/automatic timer for timing\", \"method for avoiding parallax error when judging finishing point/stand level with finish\"]}\n ],\n \"concepts\": [\"average speed = distance/time\", \"reasonable laboratory measurements\", \"reliability of measurements\", \"repeat readings and averaging\", \"parallax error\", \"automatic timing\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-107": {
   "context": "A student investigates the time taken for ice cubes in a container to melt using different insulating materials on the container.\n\nThe following apparatus is available:\n\na copper container\na variety of insulating materials that can be wrapped round the copper container\na thermometer\na stopwatch\na supply of ice cubes\n\nThe student can also use other apparatus and materials that are usually available in a school laboratory.",
@@ -8390,15 +8735,16 @@
    "estimating volume"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 3 marks but only 2 mark points",
-   "(f): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6494,
   "tokens_out": 1409,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 3 marks but only 2 mark points",
+   "(f): 2 marks but only 1 mark points"
+  ]
  },
  "p6-90": {
   "context": "Some IGCSE students are carrying out an experiment to investigate how a tennis ball bounces on various surfaces.\n\nFig. 5.1 shows how they are doing this. The ball is dropped from a known height and the height of the bounce is measured.",
@@ -8790,14 +9136,15 @@
    "graph of direct proportion is a straight line through origin"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7880,
   "tokens_out": 1419,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points"
+  ]
  },
  "p6-78": {
   "context": "The IGCSE class is investigating the effect of a load on a metre rule attached to a forcemeter.\n\nThe apparatus is shown in Fig. 1.1.\n\nThe rule is pivoted near one end at the 10.0 cm mark. Near the other end, at the 90.0 cm mark, the rule is attached to a forcemeter. A mass is hanging from the rule at a distance d from the pivot.",
@@ -9118,14 +9465,15 @@
    "improving heating rate"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7092,
   "tokens_out": 1548,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-79": {
   "context": "The IGCSE class is investigating the stretching of a spring.\n\nFig. 1.1 shows the experimental set up.",
@@ -10533,14 +10881,15 @@
    "comparing temperature changes"
   ],
   "status": "done",
-  "warnings": [
-   "(c)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6619,
   "tokens_out": 1758,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p6-83": {
   "context": "A student investigates the factors affecting the electrical output of a solar cell. A solar cell is a device which transforms light energy into electrical energy.",
@@ -11594,14 +11943,113 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p6-3": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "The class is investigating the motion of a pendulum.\n\nFig. 4.1 shows the apparatus.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 4.1",
+    "description": "Apparatus: a clamp (grey rectangle) at the top with a vertical string hanging from it to a circular bob at the bottom. To the right are a metre rule and a set square (triangle), both labelled."
+   },
+   {
+    "label": "Fig. 4.2",
+    "description": "Same pendulum diagram: a clamp (grey rectangle) at the top, a vertical string hanging from it to a circular bob at the bottom. Labels: clamp, bob."
+   },
+   {
+    "label": "Fig. 4.3",
+    "description": "Digital stopwatch whose display reads 00:20:22 (the time t for 20 oscillations)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "On Fig. 4.1, show clearly the length l of the pendulum."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "text": "Use Fig. 4.2 to explain how you would measure the length l accurately. You may draw on the diagram."
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "A student determines the period T of the pendulum. The period is the time taken for one complete oscillation. The student measures the time t for 20 oscillations.\n\nFig. 4.3 shows the time t."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "Calculate the period T of the pendulum."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "text": "Explain how measuring the time for 20 oscillations rather than one oscillation helps the student to obtain a more reliable value for the period."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "The student wants to determine a value for the acceleration of free fall from his results. He needs the value of T^2 to do this.\n\nCalculate T^2.\n\nGive your answer to a suitable number of significant figures and include the unit."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "l shown clearly from bottom of clamp to centre of bob"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 2,
+    "points": [
+     "Any 2 from:",
+     "Metre rule close to pendulum",
+     "Measurement from bottom of clamp",
+     "Set-square used as a horizontal reference"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "1.01(1)"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 2,
+    "points": [
+     "Any 2 from:",
+     "Idea of averaging",
+     "Reaction time / judgement of when to stop / start (owtte)",
+     "Reduces effect of error / spreads error over 20 swings (owtte)"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "1.02(212) with 2, 3 or 4 significant figures",
+     "unit s^2"
+    ]
+   }
+  ],
+  "concepts": [
+   "pendulum length measured from bottom of clamp to centre of bob",
+   "period = time for 20 oscillations / 20",
+   "averaging reduces timing error and reaction time effect",
+   "T^2 and significant figures",
+   "unit s^2"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4595,
   "tokens_out": 1144,
-  "raw": "{\n \"context\": \"The class is investigating the motion of a pendulum.\\n\\nFig. 4.1 shows the apparatus.\",\n \"tables\": [],\n \"figures\": [\n  {\"label\": \"Fig. 4.1\", \"description\": \"Apparatus: a clamp (grey rectangle) at the top with a vertical string hanging from it to a circular bob at the bottom. To the right are a metre rule and a set square (triangle), both labelled.\"},\n  {\"label\": \"Fig. 4.2\", \"description\": \"Same pendulum diagram: a clamp (grey rectangle) at the top, a vertical string hanging from it to a circular bob at the bottom. Labels: clamp, bob.\"},\n  {\"label\": \"Fig. 4.3\", \"description\": \"Digital stopwatch whose display reads 00:20:22 (the time t for 20 oscillations).\"}\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"text\": \"On Fig. 4.1, show clearly the length l of the pendulum.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 2, \"text\": \"Use Fig. 4.2 to explain how you would measure the length l accurately. You may draw on the diagram.\"},\n  {\"label\": \"(b)\", \"marks\": 0, \"text\": \"A student determines the period T of the pendulum. The period is the time taken for one complete oscillation. The student measures the time t for 20 oscillations.\\n\\nFig. 4.3 shows the time t.\"},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"text\": \"Calculate the period T of the pendulum.\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"text\": \"Explain how measuring the time for 20 oscillations rather than one oscillation helps the student to obtain a more reliable value for the period.\"},\n  {\"label\": \"(c)\", \"marks\": 2, \"text\": \"The student wants to determine a value for the acceleration of free fall from his results. He needs the value of T^2 to do this.\\n\\nCalculate T^2.\\n\\nGive your answer to a suitable number of significant figures and include the unit.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 1, \"points\": [\"l shown clearly from bottom of clamp to centre of bob\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 2, \"points\": [\"Any 2 from:\", \"Metre rule close to pendulum\", \"Measurement from bottom of clamp\", \"Set-square used as a horizontal reference\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"points\": [\"1.01(1)\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 2, \"points\": [\"Any 2 from:\", \"Idea of averaging\", \"Reaction time / judgement of when to stop / start (owtte)\", \"Reduces effect of error / spreads error over 20 swings (owtte)\"]},\n  {\"label\": \"(c)\", \"marks\": 2, \"points\": [\"1.02(212) with 2, 3 or 4 significant figures\", \"unit s^2\"]}\n ],\n \"concepts\": [\"pendulum length measured from bottom of clamp to centre of bob\", \"period = time for 20 oscillations / 20\", \"averaging reduces timing error and reaction time effect\", \"T^2 and significant figures\", \"unit s^2\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-9": {
   "context": "The class is investigating two different types of pendulum.\n\nFigs. 1.1 and 1.2 show the apparatus used.",
@@ -11860,14 +12308,15 @@
    "graph of angle against volume of water"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 7 marks but only 6 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4822,
   "tokens_out": 869,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 7 marks but only 6 mark points"
+  ]
  },
  "p6-71": {
   "context": "The IGCSE class is investigating the downward deflection of a metre rule clamped at one end.\n\nThe apparatus has been set up as shown in Fig. 1.1. The 0.0 cm mark is at the free end of the rule.",
@@ -12096,14 +12545,15 @@
    "accuracy and repeats"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 7 marks but only 6 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5004,
   "tokens_out": 849,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 7 marks but only 6 mark points"
+  ]
  },
  "p6-89": {
   "context": "Some students are carrying out experiments on a model wind turbine.\n\nSome of their apparatus is shown in Fig. 3.1.\n\nThe turbine blades have been cut from cardboard. An electric fan is used to make the blades rotate. When they rotate, they turn a small generator.",
@@ -12871,14 +13321,15 @@
    "control variables"
   ],
   "status": "done",
-  "warnings": [
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5039,
   "tokens_out": 1034,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p6-357": {
   "context": "A student investigates the evaporation of water in an open dish.\n\nPlan an experiment which will enable the student to compare the effect on evaporation of using different diameters of dish.\n\nThe mass m_e of water evaporated can be determined by using the equation:\n\nm_e = m_b – m_a\n\nwhere m_b = the mass of water in the dish before experiment and\nm_a = the mass of water in the dish after experiment.\n\nThe apparatus available includes:\n• a range of shallow dishes with different diameters\n• an adjustable laboratory lamp to heat the water\n• a variable power supply for the lamp\n• a stop-watch\n• a supply of cold water.\n\nYou do not need to write about any safety precautions.\n\nIn your plan:\n• list any additional apparatus needed\n• explain briefly how to do the experiment, including what measurements need to be taken\n• state the key variables to keep constant\n• draw a table, or tables, with column headings, to show how to display the readings (you are not required to enter any readings in the table)\n• explain how to use the readings to reach a conclusion.\n\nYou may draw a diagram or add to Fig. 4.1 if it helps to explain your plan.",
@@ -13678,14 +14129,15 @@
    "heat loss from sides of beaker"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7264,
   "tokens_out": 1496,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 2 marks but only 1 mark points"
+  ]
  },
  "p6-286": {
   "context": "A student investigates the period of a pendulum. Fig. 1.1 and Fig. 1.2 show the set-up.",
@@ -15126,14 +15578,15 @@
    "experiment planning"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 7 marks but only 6 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4990,
   "tokens_out": 796,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 7 marks but only 6 mark points"
+  ]
  },
  "p6-367": {
   "context": "A student compares the rates of temperature increase of two different coloured surfaces.\n\nThe student uses two thermometers, one of which has a piece of white card attached to its bulb, and one of which has a piece of black card attached to its bulb. Both pieces of card are identical, except for the colour of their surfaces.\n\nThe student clamps the thermometers so that the bulb of each thermometer is level with the filament of a lamp.\n\nThe lamp is switched off.\n\nFigure 2.1 shows the apparatus.",
@@ -15455,14 +15908,15 @@
    "stirring for uniform temperature"
   ],
   "status": "done",
-  "warnings": [
-   "(d): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6622,
   "tokens_out": 1601,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(d): 2 marks but only 1 mark points"
+  ]
  },
  "p6-321": {
   "context": "A student investigates the effect of changing the colour of light on the focal length of a lens.\n\nThe focal length f of a lens is given by the equation f = uv / (u + v).\n\nThe distance u is the distance between an object and the lens. The distance v is the distance between the lens and the image that is formed on a screen.\n\nPlan an experiment to investigate the effect of changing the colour of light on the focal length of a lens.\n\nThe following apparatus is available to the student:\n\n• illuminated object\n• a selection of coloured filters to change the colour of the light\n• converging lens\n• screen\n• metre ruler.\n\nOther apparatus normally available in a school laboratory can also be used.",
@@ -16391,14 +16845,15 @@
    "control of variables"
   ],
   "status": "done",
-  "warnings": [
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4747,
   "tokens_out": 1086,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p6-344": {
   "context": "A student investigates the refraction of light by a transparent block.\nThe student's ray-trace sheet is shown full-size in Fig. 3.1.",
@@ -16963,14 +17418,15 @@
    "choosing a range of angles"
   ],
   "status": "done",
-  "warnings": [
-   "(d)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4638,
   "tokens_out": 1405,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(d)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p6-231": {
   "context": "A student is investigating the effect of the length of resistance wire in a circuit on the potential difference across a lamp.",
@@ -17622,14 +18078,15 @@
    "graph axes"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 7 marks but only 6 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5120,
   "tokens_out": 740,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 7 marks but only 6 mark points"
+  ]
  },
  "p6-162": {
   "context": "A student is determining the focal length f of a lens.\n\nFig. 3.1 shows the apparatus.",
@@ -17760,14 +18217,15 @@
    "experimental difficulties"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4810,
   "tokens_out": 1305,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-129": {
   "context": "The class is investigating whether the insulation around a container affects the rate at which water cools.\n\nTwo test-tubes are set up as shown in Fig. 2.1.\n\nTest-tube A has one layer of insulation. Test-tube B has three layers of insulation. This is indicated by the cross-sections of the test-tubes shown in Fig. 2.2.",
@@ -18084,14 +18542,15 @@
    "drawing a conclusion from times"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 7 marks but only 6 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4767,
   "tokens_out": 1138,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 7 marks but only 6 mark points"
+  ]
  },
  "p6-337": {
   "context": "A student sets up a flexible track at the edge of a bench. The student investigates a metal ball as it rolls from rest down the track and travels through the air. The metal ball travels a horizontal distance d through the air and lands in a tray of sand placed on the floor.",
@@ -18141,14 +18600,135 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p6-201": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "IGCSE students are investigating the magnification produced by a converging lens.\n\nThe apparatus is set up as shown below.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 5.1",
+    "description": "Apparatus on a bench: a lamp with an illuminated triangle on the left, a lens on a holder, and a screen on the right. u is the distance from the illuminated triangle to the lens (marked by an arrow with a dotted line at the lens). d is the distance from the illuminated triangle to the screen (long arrow across the top). Labels: illuminated triangle, lens, screen."
+   },
+   {
+    "label": "Fig. 5.2",
+    "description": "A rectangle containing the illuminated triangle, point up, with a vertical arrow showing its height h_o from the apex to the base. Labelled 'illuminated triangle'."
+   },
+   {
+    "label": "Fig. 5.3",
+    "description": "A rectangle labelled 'screen' containing a large inverted triangle (point down) with a vertical double-headed arrow labelled h_i from the top edge to the lower apex."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 0,
+    "text": "The screen is moved until a sharp image of the object is seen on the screen."
+   },
+   {
+    "label": "(a)(i)",
+    "marks": 0,
+    "text": "On Fig. 5.1, carefully measure u and record the value."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 0,
+    "text": "On Fig. 5.1, carefully measure d, the distance between the illuminated triangle and the screen when the image is sharp, and record the value."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 2,
+    "text": "Calculate a value m for the magnification, using your answers to (a)(i) and (a)(ii), and the equation m = (d – u)/u."
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "The illuminated triangle is shown in Fig. 5.2. The image of the triangle seen on the screen is shown in Fig. 5.3."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 0,
+    "text": "Measure h_o, the height of the illuminated triangle, as shown in Fig. 5.2, and record the value."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 0,
+    "text": "Measure h_i, the height of the image on the screen, as shown in Fig. 5.3, and record the value."
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 2,
+    "text": "Calculate M, another value for the magnification, using your answers to (b)(i) and (b)(ii), and the equation M = h_i/h_o."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "A student says that the values of m and M should be the same.\n\nState whether your findings support this. Justify your answer by reference to your results for m and M."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "text": "Describe one difficulty the students might have found when measuring the height of the image on the screen.\n\nSuggest a solution for the problem."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "Suggest one further precaution which should be taken to make the experiment reliable."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 2,
+    "points": [
+     "u = 3.9 (cm) and d = 16.2 (cm)",
+     "m = 3.15/3.2 and no unit allow e.c.f."
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 2,
+    "points": [
+     "h_o = 2.0 (cm) and h_i = 6.5 (cm)",
+     "M = 3.25 (2 or 3 sig. figs.) and no unit allow e.c.f."
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "statement matching results (expect 'Yes' but allow e.c.f.)",
+     "justification matching statement (expect 'within the range of experimental accuracy' o.w.t.t.e.)"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "points": [
+     "blurred edge / hand in way of light",
+     "ensure focused properly / screen etc. vertical / attach scale/rule to screen / use translucent screen, measure at back"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "one suitable precaution (not used in (d)(i)) e.g. darkened room / mark position of lens on holder / object and lens same height / ruler fixed to bench / all apparatus vertical/right angle to bench / move screen back and forth (to obtain sharp image)"
+    ]
+   }
+  ],
+  "concepts": [
+   "magnification of a converging lens",
+   "m = (d – u)/u",
+   "M = image height / object height",
+   "sharp image on screen",
+   "experimental accuracy and precautions"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 6318,
   "tokens_out": 1512,
-  "raw": "{\"context\":\"IGCSE students are investigating the magnification produced by a converging lens.\\n\\nThe apparatus is set up as shown below.\",\"tables\":[],\"figures\":[{\"label\":\"Fig. 5.1\",\"description\":\"Apparatus on a bench: a lamp with an illuminated triangle on the left, a lens on a holder, and a screen on the right. u is the distance from the illuminated triangle to the lens (marked by an arrow with a dotted line at the lens). d is the distance from the illuminated triangle to the screen (long arrow across the top). Labels: illuminated triangle, lens, screen.\"},{\"label\":\"Fig. 5.2\",\"description\":\"A rectangle containing the illuminated triangle, point up, with a vertical arrow showing its height h_o from the apex to the base. Labelled 'illuminated triangle'.\"},{\"label\":\"Fig. 5.3\",\"description\":\"A rectangle labelled 'screen' containing a large inverted triangle (point down) with a vertical double-headed arrow labelled h_i from the top edge to the lower apex.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"The screen is moved until a sharp image of the object is seen on the screen.\"},{\"label\":\"(a)(i)\",\"marks\":0,\"text\":\"On Fig. 5.1, carefully measure u and record the value.\"},{\"label\":\"(a)(ii)\",\"marks\":0,\"text\":\"On Fig. 5.1, carefully measure d, the distance between the illuminated triangle and the screen when the image is sharp, and record the value.\"},{\"label\":\"(a)(iii)\",\"marks\":2,\"text\":\"Calculate a value m for the magnification, using your answers to (a)(i) and (a)(ii), and the equation m = (d – u)/u.\"},{\"label\":\"(b)\",\"marks\":0,\"text\":\"The illuminated triangle is shown in Fig. 5.2. The image of the triangle seen on the screen is shown in Fig. 5.3.\"},{\"label\":\"(b)(i)\",\"marks\":0,\"text\":\"Measure h_o, the height of the illuminated triangle, as shown in Fig. 5.2, and record the value.\"},{\"label\":\"(b)(ii)\",\"marks\":0,\"text\":\"Measure h_i, the height of the image on the screen, as shown in Fig. 5.3, and record the value.\"},{\"label\":\"(b)(iii)\",\"marks\":2,\"text\":\"Calculate M, another value for the magnification, using your answers to (b)(i) and (b)(ii), and the equation M = h_i/h_o.\"},{\"label\":\"(c)\",\"marks\":2,\"text\":\"A student says that the values of m and M should be the same.\\n\\nState whether your findings support this. Justify your answer by reference to your results for m and M.\"},{\"label\":\"(d)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(d)(i)\",\"marks\":2,\"text\":\"Describe one difficulty the students might have found when measuring the height of the image on the screen.\\n\\nSuggest a solution for the problem.\"},{\"label\":\"(d)(ii)\",\"marks\":1,\"text\":\"Suggest one further precaution which should be taken to make the experiment reliable.\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":2,\"points\":[\"u = 3.9 (cm) and d = 16.2 (cm)\",\"m = 3.15/3.2 and no unit allow e.c.f.\"]},{\"label\":\"(b)\",\"marks\":2,\"points\":[\"h_o = 2.0 (cm) and h_i = 6.5 (cm)\",\"M = 3.25 (2 or 3 sig. figs.) and no unit allow e.c.f.\"]},{\"label\":\"(c)\",\"marks\":2,\"points\":[\"statement matching results (expect 'Yes' but allow e.c.f.)\",\"justification matching statement (expect 'within the range of experimental accuracy' o.w.t.t.e.)\"]},{\"label\":\"(d)(i)\",\"marks\":2,\"points\":[\"blurred edge / hand in way of light\",\"ensure focused properly / screen etc. vertical / attach scale/rule to screen / use translucent screen, measure at back\"]},{\"label\":\"(d)(ii)\",\"marks\":1,\"points\":[\"one suitable precaution (not used in (d)(i)) e.g. darkened room / mark position of lens on holder / object and lens same height / ruler fixed to bench / all apparatus vertical/right angle to bench / move screen back and forth (to obtain sharp image)\"]}],\"concepts\":[\"magnification of a converging lens\",\"m = (d – u)/u\",\"M = image height / object height\",\"sharp image on screen\",\"experimental accuracy and precautions\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-222": {
   "context": "A student investigates how the resistance of a filament lamp changes with the potential difference (p.d.) across it.\nHe uses the circuit shown in Fig. 1.1.",
@@ -19525,14 +20105,15 @@
    "temperature measurement over time"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 7 marks but only 6 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4552,
   "tokens_out": 792,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 7 marks but only 6 mark points"
+  ]
  },
  "p6-340": {
   "context": "A student determines the focal length of a converging lens.",
@@ -19919,14 +20500,15 @@
    "reading a measuring cylinder at the meniscus"
   ],
   "status": "done",
-  "warnings": [
-   "(d): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5165,
   "tokens_out": 1213,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(d): 2 marks but only 1 mark points"
+  ]
  },
  "p6-249": {
   "context": "The IGCSE class is determining the resistance of a fixed resistor in a circuit.\n\nThe circuit is shown in Fig. 3.1.",
@@ -21214,14 +21796,15 @@
    "measuring cylinder"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5458,
   "tokens_out": 1439,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-133": {
   "context": "A student is studying the cooling of water.\n\nShe is using the apparatus shown in Fig. 2.1.",
@@ -21820,14 +22403,15 @@
    "control of variables"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6189,
   "tokens_out": 1244,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-125": {
   "context": "Some students are comparing the rates of cooling of two thermometer bulbs under wet and dry conditions.\n\nThey are using the apparatus shown in Fig. 1.1.\n\nThermometer A has a layer of cotton wool insulation fixed around the bulb.",
@@ -21997,14 +22581,15 @@
    "evaporation from wet insulation"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6195,
   "tokens_out": 1382,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-233": {
   "context": "A student is investigating the resistance of a lamp filament.\n\nThe circuit is shown in Fig. 3.1.",
@@ -22481,14 +23066,15 @@
    "unit of cooling rate °C/s"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6705,
   "tokens_out": 1571,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-370": {
   "context": "A student has five identical coins.\n\nThe student measures the density of one of these coins by two different methods.",
@@ -22947,14 +23533,16 @@
   "warnings": [
    "the parts add up to 9 marks but the question is tagged 8",
    "the mark scheme adds up to 8 marks but the parts to 9",
-   "(e): 2 marks but only 1 mark points",
    "mark scheme labels with no matching part: (a)"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6089,
   "tokens_out": 1636,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-173": {
   "context": "A student is determining the focal length f of a lens.\nFig. 2.1 shows the apparatus used.",
@@ -23131,14 +23719,16 @@
   ],
   "status": "done",
   "warnings": [
-   "(e): 2 marks but only 1 mark points",
    "mark scheme labels with no matching part: (a)(i),(ii), (b)(i),(ii),(iii), (d)(i),(ii),(iii)"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4810,
   "tokens_out": 1753,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-345": {
   "context": "A student investigates the resistance of a wire.",
@@ -23397,14 +23987,136 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p6-246": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "The IGCSE class is investigating the resistance of a wire.\n\nThe circuit used is shown in Fig. 3.1.\n\nA student moves contact C to give a range of values of the length x. For each length x, the current I and potential difference V are measured and recorded in Table 3.1.",
+  "tables": [
+   {
+    "label": "Table 3.1",
+    "rows": [
+     [
+      "x/",
+      "V/",
+      "I/",
+      "R/"
+     ],
+     [
+      "10.0",
+      "0.20",
+      "0.33",
+      ""
+     ],
+     [
+      "30.0",
+      "0.60",
+      "0.33",
+      ""
+     ],
+     [
+      "50.0",
+      "1.01",
+      "0.32",
+      ""
+     ],
+     [
+      "70.0",
+      "1.41",
+      "0.33",
+      ""
+     ],
+     [
+      "90.0",
+      "1.81",
+      "0.33",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 3.1",
+    "description": "Circuit diagram. A resistance wire runs horizontally from end A (left) to end B (right). A power supply and a switch are in series with an ammeter (A) connected at B, and the circuit returns to A. A voltmeter (V) is connected from A to a sliding contact C on the wire. The length x is the distance from A to C, marked by a double-headed arrow."
+   },
+   {
+    "label": "Graph grid for (b)",
+    "description": "Blank graph grid with a fine grid for plotting V/V (y-axis) against R/ohm (x-axis); no axes labelled or scaled."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 0,
+    "text": "Calculate the resistance R of 10.0 cm of the resistance wire using the equation R = V/I. Record this value of R in the table."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 0,
+    "text": "Repeat step (i) for each of the other values of x."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 3,
+    "text": "Complete the column headings in the table."
+   },
+   {
+    "label": "(b)",
+    "marks": 5,
+    "text": "Plot a graph of V/V (y-axis) against R/Ω (x-axis)."
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "text": "Determine the gradient G of the graph. Show clearly on the graph how you obtained the necessary information.\nG ="
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 3,
+    "points": [
+     "R values correct 0.61, 1.82, 3.16, 4.27, 5.48",
+     "all R values to 2 or 3 significant figures",
+     "cm, V, A, Ω"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 5,
+    "points": [
+     "axes correctly labelled",
+     "suitable scales",
+     "all plots correct to 1/2 small square",
+     "good line judgement",
+     "single, thin, continuous line"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 3,
+    "points": [
+     "triangle method shown on graph",
+     "using at least half of line",
+     "G = 0.31 to 0.35, 2 or 3 significant figures"
+    ]
+   }
+  ],
+  "concepts": [
+   "R = V/I",
+   "resistance of a wire",
+   "graph plotting",
+   "gradient by triangle method",
+   "significant figures",
+   "units in column headings"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [
+   "mark scheme labels with no matching part: (a)"
+  ],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 4896,
   "tokens_out": 1101,
-  "raw": "{\n \"context\": \"The IGCSE class is investigating the resistance of a wire.\\n\\nThe circuit used is shown in Fig. 3.1.\\n\\nA student moves contact C to give a range of values of the length x. For each length x, the current I and potential difference V are measured and recorded in Table 3.1.\",\n \"tables\": [\n  {\n   \"label\": \"Table 3.1\",\n   \"rows\": [\n    [\"x/\", \"V/\", \"I/\", \"R/\"],\n    [\"10.0\", \"0.20\", \"0.33\", \"\"],\n    [\"30.0\", \"0.60\", \"0.33\", \"\"],\n    [\"50.0\", \"1.01\", \"0.32\", \"\"],\n    [\"70.0\", \"1.41\", \"0.33\", \"\"],\n    [\"90.0\", \"1.81\", \"0.33\", \"\"]\n   ]\n  }\n ],\n \"figures\": [\n  {\n   \"label\": \"Fig. 3.1\",\n   \"description\": \"Circuit diagram. A resistance wire runs horizontally from end A (left) to end B (right). A power supply and a switch are in series with an ammeter (A) connected at B, and the circuit returns to A. A voltmeter (V) is connected from A to a sliding contact C on the wire. The length x is the distance from A to C, marked by a double-headed arrow.\"\n  },\n  {\n   \"label\": \"Graph grid for (b)\",\n   \"description\": \"Blank graph grid with a fine grid for plotting V/V (y-axis) against R/ohm (x-axis); no axes labelled or scaled.\"\n  }\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 0, \"text\": \"Calculate the resistance R of 10.0 cm of the resistance wire using the equation R = V/I. Record this value of R in the table.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 0, \"text\": \"Repeat step (i) for each of the other values of x.\"},\n  {\"label\": \"(a)(iii)\", \"marks\": 3, \"text\": \"Complete the column headings in the table.\"},\n  {\"label\": \"(b)\", \"marks\": 5, \"text\": \"Plot a graph of V/V (y-axis) against R/Ω (x-axis).\"},\n  {\"label\": \"(c)\", \"marks\": 3, \"text\": \"Determine the gradient G of the graph. Show clearly on the graph how you obtained the necessary information.\\nG =\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)\", \"marks\": 3, \"points\": [\"R values correct 0.61, 1.82, 3.16, 4.27, 5.48\", \"all R values to 2 or 3 significant figures\", \"cm, V, A, Ω\"]},\n  {\"label\": \"(b)\", \"marks\": 5, \"points\": [\"axes correctly labelled\", \"suitable scales\", \"all plots correct to 1/2 small square\", \"good line judgement\", \"single, thin, continuous line\"]},\n  {\"label\": \"(c)\", \"marks\": 3, \"points\": [\"triangle method shown on graph\", \"using at least half of line\", \"G = 0.31 to 0.35, 2 or 3 significant figures\"]}\n ],\n \"concepts\": [\"R = V/I\", \"resistance of a wire\", \"graph plotting\", \"gradient by triangle method\", \"significant figures\", \"units in column headings\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-245": {
   "context": "The IGCSE class is investigating the current in copper wires.\n\nEach student has a selection of wires and a range of apparatus that could be used, listed below.\n\n30 cm ruler\nammeter\nelectrical leads\nelectromagnet\nelectronic balance\nlamp\nmetre rule\n12 V fixed-voltage power supply\nswitch\ntape measure\nvariable resistor (rheostat)\nvoltmeter",
@@ -23488,24 +24200,379 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p6-339": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigates how the volume of water affects the rate at which water in a beaker cools.\n\nShe uses the apparatus shown in Fig. 2.1.",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "",
+      "beaker with 200 cm3 of hot water",
+      "beaker with 75 cm3 of hot water"
+     ],
+     [
+      "t/",
+      "θ/",
+      "θ/"
+     ],
+     [
+      "0",
+      "87.5",
+      "85.5"
+     ],
+     [
+      "30",
+      "85.5",
+      "82.0"
+     ],
+     [
+      "60",
+      "84.0",
+      "78.5"
+     ],
+     [
+      "90",
+      "82.5",
+      "75.0"
+     ],
+     [
+      "120",
+      "81.0",
+      "72.0"
+     ],
+     [
+      "150",
+      "80.0",
+      "69.5"
+     ],
+     [
+      "180",
+      "79.0",
+      "67.0"
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 2.1",
+    "description": "A beaker stands on a bench. A thermometer is clamped in a stand (clamp and boss on a retort stand with a base on the bench) beside the beaker. An enlarged view of the thermometer scale is shown, labelled 10, 20, 30 upwards, with the mercury column ending just below the 20 mark. Labels: thermometer, beaker, bench."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "Record the room temperature θR shown on the thermometer in Fig. 2.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "The student pours a volume of 200 cm3 of hot water into the beaker and records the temperature θ of the water at time t = 0.\n\nShe records the temperature of the water in the beaker every 30 s.\n\nShe pours the water out and pours a volume of 75 cm3 of hot water into the beaker.\n\nThe student repeats the temperature measurements for this volume of water."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "text": "Describe two precautions that can be taken to ensure that temperature readings in the experiment are as accurate as possible."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "Her readings are shown in Table 2.1.\n\nAdd units to the column headings in Table 2.1."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "Write a conclusion stating how the volume of water affects the rate of cooling of the water.\n\nJustify your answer by reference to the results."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "text": "Using the values for 75 cm3 of water, calculate the average cooling rate x1 for the first 90 s of the experiment. Use the readings from Table 2.1 and the equation\n\nx1 = (θ0 − θ90) / T\n\nwhere T = 90 s and θ0 and θ90 are the temperatures at t = 0 and t = 90 s.\nInclude the unit for the cooling rate.\n\nUsing the values for 75 cm3 of water, calculate the average cooling rate x2 for the last 90 s of the experiment. Use the readings from Table 2.1 and the equation\n\nx2 = (θ90 − θ180) / T\n\nwhere T = 90 s and θ90 and θ180 are the temperatures at t = 90 s and t = 180 s."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "A student states that it is important to start the two experiments in (b) with water at the same initial temperature.\n\nExplain whether your values for x1 and x2 support this statement."
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "text": "Another student repeats the experiment.\n\nState two variables, other than initial water temperature, that he should control to obtain readings that are as close as possible to those in Table 2.1."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "θR = 18 (°C)"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "points": [
+     "any two suitable precautions e.g:",
+     "view scale reading perpendicularly",
+     "wait until readings stops rising",
+     "avoid thermometer touching beaker"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "s, °C both correct"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "statement matching readings in table",
+     "comparison of temperature changes over 180 s, matching statement"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "points": [
+     "x1 = 0.12 and x2 = 0.089",
+     "unit °C / s"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "explanation matching values of x1 and x2"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 2,
+    "points": [
+     "any two from:",
+     "volume(s) of water",
+     "same / size / material / surface area of beaker",
+     "room temperature"
+    ]
+   }
+  ],
+  "concepts": [
+   "cooling rate",
+   "thermometer reading precautions",
+   "average rate = temperature change / time",
+   "controlling variables",
+   "effect of volume on cooling"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 6662,
   "tokens_out": 1575,
-  "raw": "{\"context\":\"A student investigates how the volume of water affects the rate at which water in a beaker cools.\\n\\nShe uses the apparatus shown in Fig. 2.1.\",\"tables\":[{\"label\":\"Table 2.1\",\"rows\":[[\"\",\"beaker with 200 cm3 of hot water\",\"beaker with 75 cm3 of hot water\"],[\"t/\",\"θ/\",\"θ/\"],[\"0\",\"87.5\",\"85.5\"],[\"30\",\"85.5\",\"82.0\"],[\"60\",\"84.0\",\"78.5\"],[\"90\",\"82.5\",\"75.0\"],[\"120\",\"81.0\",\"72.0\"],[\"150\",\"80.0\",\"69.5\"],[\"180\",\"79.0\",\"67.0\"]]}],\"figures\":[{\"label\":\"Fig. 2.1\",\"description\":\"A beaker stands on a bench. A thermometer is clamped in a stand (clamp and boss on a retort stand with a base on the bench) beside the beaker. An enlarged view of the thermometer scale is shown, labelled 10, 20, 30 upwards, with the mercury column ending just below the 20 mark. Labels: thermometer, beaker, bench.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":1,\"text\":\"Record the room temperature θR shown on the thermometer in Fig. 2.1.\"},{\"label\":\"(b)\",\"marks\":0,\"text\":\"The student pours a volume of 200 cm3 of hot water into the beaker and records the temperature θ of the water at time t = 0.\\n\\nShe records the temperature of the water in the beaker every 30 s.\\n\\nShe pours the water out and pours a volume of 75 cm3 of hot water into the beaker.\\n\\nThe student repeats the temperature measurements for this volume of water.\"},{\"label\":\"(b)(i)\",\"marks\":2,\"text\":\"Describe two precautions that can be taken to ensure that temperature readings in the experiment are as accurate as possible.\"},{\"label\":\"(b)(ii)\",\"marks\":1,\"text\":\"Her readings are shown in Table 2.1.\\n\\nAdd units to the column headings in Table 2.1.\"},{\"label\":\"(c)\",\"marks\":2,\"text\":\"Write a conclusion stating how the volume of water affects the rate of cooling of the water.\\n\\nJustify your answer by reference to the results.\"},{\"label\":\"(d)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(d)(i)\",\"marks\":2,\"text\":\"Using the values for 75 cm3 of water, calculate the average cooling rate x1 for the first 90 s of the experiment. Use the readings from Table 2.1 and the equation\\n\\nx1 = (θ0 − θ90) / T\\n\\nwhere T = 90 s and θ0 and θ90 are the temperatures at t = 0 and t = 90 s.\\nInclude the unit for the cooling rate.\\n\\nUsing the values for 75 cm3 of water, calculate the average cooling rate x2 for the last 90 s of the experiment. Use the readings from Table 2.1 and the equation\\n\\nx2 = (θ90 − θ180) / T\\n\\nwhere T = 90 s and θ90 and θ180 are the temperatures at t = 90 s and t = 180 s.\"},{\"label\":\"(d)(ii)\",\"marks\":1,\"text\":\"A student states that it is important to start the two experiments in (b) with water at the same initial temperature.\\n\\nExplain whether your values for x1 and x2 support this statement.\"},{\"label\":\"(e)\",\"marks\":2,\"text\":\"Another student repeats the experiment.\\n\\nState two variables, other than initial water temperature, that he should control to obtain readings that are as close as possible to those in Table 2.1.\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":1,\"points\":[\"θR = 18 (°C)\"]},{\"label\":\"(b)(i)\",\"marks\":2,\"points\":[\"any two suitable precautions e.g:\",\"view scale reading perpendicularly\",\"wait until readings stops rising\",\"avoid thermometer touching beaker\"]},{\"label\":\"(b)(ii)\",\"marks\":1,\"points\":[\"s, °C both correct\"]},{\"label\":\"(c)\",\"marks\":2,\"points\":[\"statement matching readings in table\",\"comparison of temperature changes over 180 s, matching statement\"]},{\"label\":\"(d)(i)\",\"marks\":2,\"points\":[\"x1 = 0.12 and x2 = 0.089\",\"unit °C / s\"]},{\"label\":\"(d)(ii)\",\"marks\":1,\"points\":[\"explanation matching values of x1 and x2\"]},{\"label\":\"(e)\",\"marks\":2,\"points\":[\"any two from:\",\"volume(s) of water\",\"same / size / material / surface area of beaker\",\"room temperature\"]}],\"concepts\":[\"cooling rate\",\"thermometer reading precautions\",\"average rate = temperature change / time\",\"controlling variables\",\"effect of volume on cooling\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-295": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student performs an experiment on the cooling of water contained in a beaker. He investigates the effect of the colour of the outside surface of the beaker on the rate of cooling.\nHe uses the apparatus shown in Fig. 2.1.\n\nBeaker A is covered with black card.\nBeaker B is covered with shiny metal foil.",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "",
+      "beaker A with black card",
+      "beaker B with shiny metal foil"
+     ],
+     [
+      "t/",
+      "θ/",
+      "θ/"
+     ],
+     [
+      "0",
+      "86.0",
+      "85.5"
+     ],
+     [
+      "30",
+      "80.5",
+      "83.5"
+     ],
+     [
+      "60",
+      "76.0",
+      "82.0"
+     ],
+     [
+      "90",
+      "73.0",
+      "80.5"
+     ],
+     [
+      "120",
+      "71.0",
+      "79.5"
+     ],
+     [
+      "150",
+      "69.5",
+      "79.0"
+     ],
+     [
+      "180",
+      "68.5",
+      "78.5"
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 2.1",
+    "description": "Apparatus on a bench: beaker A (black card) and beaker B (shiny metal foil), each with a lid; a thermometer held by a clamp on a stand. A magnified circle shows the thermometer scale with marks at 10, 20, 30; the liquid column top is at about 22 (just above 20)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "Record room temperature θR shown on the thermometer in Fig. 2.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "The student pours a volume of 150 cm3 of hot water into beaker A and records the temperature θ at time t = 0."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "Describe one precaution that can be taken to ensure that the temperature reading is as accurate as possible.\n\nHe records, in Table 2.1, the temperature of the water in the beaker every 30 s.\n\nThe student repeats the process for beaker B."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "Add units to the column headings in Table 2.1."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "Write a conclusion stating if the colour of the outside surface of the beaker affects the rate of cooling of the water in the beaker.\nJustify your answer by reference to values from the results."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "text": "Calculate the average cooling rate xA for the water in beaker A during the experiment.\nUse the readings for beaker A from Table 2.1 and the equation\nxA = (θ0 − θ180)/T\nwhere T = 180 s and θ0 and θ180 are the temperatures of the water in beaker A at times t = 0 and t = 180 s.\nInclude the unit for the cooling rate."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "Calculate the average cooling rate xB for the water in beaker B during the experiment.\nUse the readings for beaker B from Table 2.1 and the equation\nxB = (θ0 − θ180)/T\nwhere T = 180 s and θ0 and θ180 are the temperatures of the water in beaker B at times t = 0 and t = 180 s.\nInclude the unit."
+   },
+   {
+    "label": "(e)(i)",
+    "marks": 1,
+    "text": "A student states that the black card is a thermal insulator. He thinks this will affect the result.\n\nSuggest an additional experiment to test this theory."
+   },
+   {
+    "label": "(e)(ii)",
+    "marks": 2,
+    "text": "Suggest two variables which should be kept the same for the additional experiment so that the comparison with this experiment is fair. Assume that the same type of beaker is used."
+   },
+   {
+    "label": "(e)(iii)",
+    "marks": 1,
+    "text": "State how the cooling rate of beaker A from the additional experiment is likely to compare with xA from (d)(i) if the student's theory is correct. Explain your answer."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "θR = 22 (°C)"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "suitable precaution e.g.: view scale reading perpendicularly / wait until reading stops rising / avoid thermometer touching beaker"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "s, °C, °C all correct"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "statement matching readings in table – 'beaker B cools more slowly' / owtte",
+     "comparison of temperature changes over 180 s, matching statement (need to see values used in justification)"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "points": [
+     "unit °C / s"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "xA = 0.097 and xB = 0.039"
+    ]
+   },
+   {
+    "label": "(e)(i)",
+    "marks": 1,
+    "points": [
+     "paint surfaces black OR other appropriate suggestion"
+    ]
+   },
+   {
+    "label": "(e)(ii)",
+    "marks": 2,
+    "points": [
+     "any two suitable control variables e.g.: starting / initial temperature; same volume of water; same room temperature"
+    ]
+   },
+   {
+    "label": "(e)(iii)",
+    "marks": 1,
+    "points": [
+     "beaker A cooling rate > xA and suitable explanation",
+     "cooling rate of A greater than xA"
+    ]
+   }
+  ],
+  "concepts": [
+   "cooling rate of water",
+   "effect of surface colour on cooling",
+   "average rate = temperature change / time",
+   "thermal insulator",
+   "control variables",
+   "thermometer reading precautions"
+  ],
+  "notes": [
+   "(e)(ii): 2 marks but only 1 mark points"
+  ],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 6662,
   "tokens_out": 1988,
-  "raw": "{\n \"context\": \"A student performs an experiment on the cooling of water contained in a beaker. He investigates the effect of the colour of the outside surface of the beaker on the rate of cooling.\\nHe uses the apparatus shown in Fig. 2.1.\\n\\nBeaker A is covered with black card.\\nBeaker B is covered with shiny metal foil.\",\n \"tables\": [\n  {\n   \"label\": \"Table 2.1\",\n   \"rows\": [\n    [\"\", \"beaker A with black card\", \"beaker B with shiny metal foil\"],\n    [\"t/\", \"θ/\", \"θ/\"],\n    [\"0\", \"86.0\", \"85.5\"],\n    [\"30\", \"80.5\", \"83.5\"],\n    [\"60\", \"76.0\", \"82.0\"],\n    [\"90\", \"73.0\", \"80.5\"],\n    [\"120\", \"71.0\", \"79.5\"],\n    [\"150\", \"69.5\", \"79.0\"],\n    [\"180\", \"68.5\", \"78.5\"]\n   ]\n  }\n ],\n \"figures\": [\n  {\n   \"label\": \"Fig. 2.1\",\n   \"description\": \"Apparatus on a bench: beaker A (black card) and beaker B (shiny metal foil), each with a lid; a thermometer held by a clamp on a stand. A magnified circle shows the thermometer scale with marks at 10, 20, 30; the liquid column top is at about 22 (just above 20).\"\n  }\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 1, \"text\": \"Record room temperature θR shown on the thermometer in Fig. 2.1.\"},\n  {\"label\": \"(b)\", \"marks\": 0, \"text\": \"The student pours a volume of 150 cm3 of hot water into beaker A and records the temperature θ at time t = 0.\"},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"text\": \"Describe one precaution that can be taken to ensure that the temperature reading is as accurate as possible.\\n\\nHe records, in Table 2.1, the temperature of the water in the beaker every 30 s.\\n\\nThe student repeats the process for beaker B.\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 1, \"text\": \"Add units to the column headings in Table 2.1.\"},\n  {\"label\": \"(c)\", \"marks\": 2, \"text\": \"Write a conclusion stating if the colour of the outside surface of the beaker affects the rate of cooling of the water in the beaker.\\nJustify your answer by reference to values from the results.\"},\n  {\"label\": \"(d)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(d)(i)\", \"marks\": 1, \"text\": \"Calculate the average cooling rate xA for the water in beaker A during the experiment.\\nUse the readings for beaker A from Table 2.1 and the equation\\nxA = (θ0 − θ180)/T\\nwhere T = 180 s and θ0 and θ180 are the temperatures of the water in beaker A at times t = 0 and t = 180 s.\\nInclude the unit for the cooling rate.\"},\n  {\"label\": \"(d)(ii)\", \"marks\": 1, \"text\": \"Calculate the average cooling rate xB for the water in beaker B during the experiment.\\nUse the readings for beaker B from Table 2.1 and the equation\\nxB = (θ0 − θ180)/T\\nwhere T = 180 s and θ0 and θ180 are the temperatures of the water in beaker B at times t = 0 and t = 180 s.\\nInclude the unit.\"},\n  {\"label\": \"(e)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(e)(i)\", \"marks\": 1, \"text\": \"A student states that the black card is a thermal insulator. He thinks this will affect the result.\\n\\nSuggest an additional experiment to test this theory.\"},\n  {\"label\": \"(e)(ii)\", \"marks\": 2, \"text\": \"Suggest two variables which should be kept the same for the additional experiment so that the comparison with this experiment is fair. Assume that the same type of beaker is used.\"},\n  {\"label\": \"(e)(iii)\", \"marks\": 1, \"text\": \"State how the cooling rate of beaker A from the additional experiment is likely to compare with xA from (d)(i) if the student's theory is correct. Explain your answer.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)\", \"marks\": 1, \"points\": [\"θR = 22 (°C)\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"points\": [\"suitable precaution e.g.: view scale reading perpendicularly / wait until reading stops rising / avoid thermometer touching beaker\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 1, \"points\": [\"s, °C, °C all correct\"]},\n  {\"label\": \"(c)\", \"marks\": 2, \"points\": [\"statement matching readings in table – 'beaker B cools more slowly' / owtte\", \"comparison of temperature changes over 180 s, matching statement (need to see values used in justification)\"]},\n  {\"label\": \"(d)(i)\", \"marks\": 1, \"points\": [\"unit °C / s\"]},\n  {\"label\": \"(d)(ii)\", \"marks\": 1, \"points\": [\"xA = 0.097 and xB = 0.039\"]},\n  {\"label\": \"(e)(i)\", \"marks\": 1, \"points\": [\"paint surfaces black OR other appropriate suggestion\"]},\n  {\"label\": \"(e)(ii)\", \"marks\": 2, \"points\": [\"any two suitable control variables e.g.: starting / initial temperature; same volume of water; same room temperature\"]},\n  {\"label\": \"(e)(iii)\", \"marks\": 1, \"points\": [\"beaker A cooling rate > xA and suitable explanation\", \"cooling rate of A greater than xA\"]}\n ],\n \"concepts\": [\"cooling rate of water\", \"effect of surface colour on cooling\", \"average rate = temperature change / time\", \"thermal insulator\", \"control variables\", \"thermometer reading precautions\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-208": {
   "context": "The IGCSE class is investigating the refraction of light passing through a transparent block.\n\nThe apparatus and ray-trace sheet are shown in Fig. 4.1.",
@@ -24262,14 +25329,15 @@
    "average rate = temperature change / time"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6705,
   "tokens_out": 1709,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-319": {
   "context": "A student investigates the resistance of a wire.\n\nFig. 2.1 shows the circuit used.",
@@ -24688,14 +25756,182 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p6-356": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigates the image produced by a converging lens.\n\nHe uses the equipment shown in Fig. 3.1.",
+  "tables": [
+   {
+    "label": "Table 3.1",
+    "rows": [
+     [
+      "u/cm",
+      "h_I/cm",
+      "D/(1/cm)"
+     ],
+     [
+      "20.0",
+      "",
+      ""
+     ],
+     [
+      "25.0",
+      "2.8",
+      "0.36"
+     ],
+     [
+      "30.0",
+      "2.0",
+      "0.50"
+     ],
+     [
+      "35.0",
+      "1.6",
+      "0.63"
+     ],
+     [
+      "40.0",
+      "1.2",
+      "0.83"
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 3.1",
+    "description": "Not to scale. Side view of a bench with an illuminated triangular object (lamp with a vertical object slit/card) on the left, a converging lens in the middle and a screen on the right. The distance u is marked between the object and the lens. The object height h_O is marked on the object."
+   },
+   {
+    "label": "Fig. 3.2",
+    "description": "Full-size screen (grey rectangle) with a white inverted triangle image, apex pointing down. The image height h_I is marked with a double-headed vertical arrow from the top edge to the apex."
+   },
+   {
+    "label": "Fig. 3.3",
+    "description": "Full-size grey square with a white inverted triangle, the illuminated object. The object height h_O is marked with a double-headed arrow between dashed lines at the top edge and at the apex."
+   },
+   {
+    "label": "Graph grid",
+    "description": "Blank graph grid for plotting u/cm (y-axis) against D/(1/cm) (x-axis), starting at the origin (0,0)."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "The student sets the distance u between the illuminated triangular object and the lens to 20.0 cm. He moves the screen until a sharp image of the illuminated triangular object is seen on the screen.\n\nBriefly describe one technique to obtain an image on the screen which is as sharp as possible in this experiment."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "The screen is shown full size in Fig. 3.2.\nMeasure, and record in the first line of Table 3.1, the height h_I of the image on the screen, as shown in Fig. 3.2."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "For distance u = 20.0 cm, calculate, and record in Table 3.1, a value D.\nUse your value of h_I from Table 3.1 and the equation:\nD = 1/h_I."
+   },
+   {
+    "label": "(c)",
+    "marks": 4,
+    "text": "The student repeats the procedure for u = 25.0 cm, u = 30.0 cm, u = 35.0 cm and u = 40.0 cm. His results are shown in Table 3.1.\n\nPlot a graph of u/cm (y-axis) against D/(1/cm) (x-axis). Start the axes at the origin (0,0).\n\nDraw a best-fit straight line."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "text": "From your graph, determine u_0, the value of u when D is zero."
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "text": "Determine the gradient G of the graph.\n\nShow clearly on the graph how you obtained the necessary information."
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "text": "The illuminated object is shown full size in Fig. 3.3.\n\nMeasure and record the height h_O of the illuminated triangular object shown in Fig. 3.3.\n\nCalculate the focal length f of the lens. Use your value of h_O, your value of G from (d)(ii) and the equation:\n\nf = (G/h_O) × k, where k = 1.0 cm^2."
+   },
+   {
+    "label": "(f)",
+    "marks": 1,
+    "text": "Describe one difficulty that can be experienced when measuring the height of the image in this experiment.\n\nSuggest an improvement to overcome this difficulty."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "move screen backwards and forwards / move screen slowly"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "hI = 6.0 (cm)"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "D = 0.17 (cm^-1)"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 4,
+    "points": [
+     "axes labelled with quantity and unit",
+     "appropriate scales (occupying at least 1/2 grid)",
+     "plots all correct to 1/2 small square, precise plots",
+     "well judged line and thin line"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 1,
+    "points": [
+     "intercept read correctly from graph"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 1,
+    "points": [
+     "G recorded and triangle method shown on graph"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "points": [
+     "hO present and f in range 13.5 to 16.5 (cm)"
+    ]
+   },
+   {
+    "label": "(f)",
+    "marks": 1,
+    "points": [
+     "any appropriate difficulty: e.g. hand/ruler in way of image / person creating a shadow",
+     "and matching improvement: e.g. use translucent screen and view from behind / fix ruler or grid to screen / mark image on screen before measuring / take a photo with ruler in view"
+    ]
+   }
+  ],
+  "concepts": [
+   "converging lens image formation",
+   "sharp image by moving the screen",
+   "graph of u against 1/h_I with gradient and intercept",
+   "focal length from gradient",
+   "magnification and object/image height",
+   "experimental difficulty and improvement"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 7353,
   "tokens_out": 1977,
-  "raw": "{\n \"context\": \"A student investigates the image produced by a converging lens.\\n\\nHe uses the equipment shown in Fig. 3.1.\",\n \"tables\": [\n  {\n   \"label\": \"Table 3.1\",\n   \"rows\": [\n    [\"u/cm\", \"h_I/cm\", \"D/(1/cm)\"],\n    [\"20.0\", \"\", \"\"],\n    [\"25.0\", \"2.8\", \"0.36\"],\n    [\"30.0\", \"2.0\", \"0.50\"],\n    [\"35.0\", \"1.6\", \"0.63\"],\n    [\"40.0\", \"1.2\", \"0.83\"]\n   ]\n  }\n ],\n \"figures\": [\n  {\n   \"label\": \"Fig. 3.1\",\n   \"description\": \"Not to scale. Side view of a bench with an illuminated triangular object (lamp with a vertical object slit/card) on the left, a converging lens in the middle and a screen on the right. The distance u is marked between the object and the lens. The object height h_O is marked on the object.\"\n  },\n  {\n   \"label\": \"Fig. 3.2\",\n   \"description\": \"Full-size screen (grey rectangle) with a white inverted triangle image, apex pointing down. The image height h_I is marked with a double-headed vertical arrow from the top edge to the apex.\"\n  },\n  {\n   \"label\": \"Fig. 3.3\",\n   \"description\": \"Full-size grey square with a white inverted triangle, the illuminated object. The object height h_O is marked with a double-headed arrow between dashed lines at the top edge and at the apex.\"\n  },\n  {\n   \"label\": \"Graph grid\",\n   \"description\": \"Blank graph grid for plotting u/cm (y-axis) against D/(1/cm) (x-axis), starting at the origin (0,0).\"\n  }\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 1, \"text\": \"The student sets the distance u between the illuminated triangular object and the lens to 20.0 cm. He moves the screen until a sharp image of the illuminated triangular object is seen on the screen.\\n\\nBriefly describe one technique to obtain an image on the screen which is as sharp as possible in this experiment.\"},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"text\": \"The screen is shown full size in Fig. 3.2.\\nMeasure, and record in the first line of Table 3.1, the height h_I of the image on the screen, as shown in Fig. 3.2.\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 1, \"text\": \"For distance u = 20.0 cm, calculate, and record in Table 3.1, a value D.\\nUse your value of h_I from Table 3.1 and the equation:\\nD = 1/h_I.\"},\n  {\"label\": \"(c)\", \"marks\": 4, \"text\": \"The student repeats the procedure for u = 25.0 cm, u = 30.0 cm, u = 35.0 cm and u = 40.0 cm. His results are shown in Table 3.1.\\n\\nPlot a graph of u/cm (y-axis) against D/(1/cm) (x-axis). Start the axes at the origin (0,0).\\n\\nDraw a best-fit straight line.\"},\n  {\"label\": \"(d)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(d)(i)\", \"marks\": 1, \"text\": \"From your graph, determine u_0, the value of u when D is zero.\"},\n  {\"label\": \"(d)(ii)\", \"marks\": 1, \"text\": \"Determine the gradient G of the graph.\\n\\nShow clearly on the graph how you obtained the necessary information.\"},\n  {\"label\": \"(e)\", \"marks\": 1, \"text\": \"The illuminated object is shown full size in Fig. 3.3.\\n\\nMeasure and record the height h_O of the illuminated triangular object shown in Fig. 3.3.\\n\\nCalculate the focal length f of the lens. Use your value of h_O, your value of G from (d)(ii) and the equation:\\n\\nf = (G/h_O) × k, where k = 1.0 cm^2.\"},\n  {\"label\": \"(f)\", \"marks\": 1, \"text\": \"Describe one difficulty that can be experienced when measuring the height of the image in this experiment.\\n\\nSuggest an improvement to overcome this difficulty.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)\", \"marks\": 1, \"points\": [\"move screen backwards and forwards / move screen slowly\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 1, \"points\": [\"hI = 6.0 (cm)\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 1, \"points\": [\"D = 0.17 (cm^-1)\"]},\n  {\"label\": \"(c)\", \"marks\": 4, \"points\": [\"axes labelled with quantity and unit\", \"appropriate scales (occupying at least 1/2 grid)\", \"plots all correct to 1/2 small square, precise plots\", \"well judged line and thin line\"]},\n  {\"label\": \"(d)(i)\", \"marks\": 1, \"points\": [\"intercept read correctly from graph\"]},\n  {\"label\": \"(d)(ii)\", \"marks\": 1, \"points\": [\"G recorded and triangle method shown on graph\"]},\n  {\"label\": \"(e)\", \"marks\": 1, \"points\": [\"hO present and f in range 13.5 to 16.5 (cm)\"]},\n  {\"label\": \"(f)\", \"marks\": 1, \"points\": [\"any appropriate difficulty: e.g. hand/ruler in way of image / person creating a shadow\", \"and matching improvement: e.g. use translucent screen and view from behind / fix ruler or grid to screen / mark image on screen before measuring / take a photo with ruler in view\"]}\n ],\n \"concepts\": [\"converging lens image formation\", \"sharp image by moving the screen\", \"graph of u against 1/h_I with gradient and intercept\", \"focal length from gradient\", \"magnification and object/image height\", \"experimental difficulty and improvement\"]\n}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-343": {
   "context": "A student investigates the effect of insulation on the cooling of water.\n\nHe uses the apparatus shown in Fig. 2.1.\n\nBeaker A is covered with material that is a thermal insulator.\n\nBeaker B is identical to beaker A but has no insulation.",
@@ -25476,14 +26712,15 @@
    "significant figures and units"
   ],
   "status": "done",
-  "warnings": [
-   "(d): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6662,
   "tokens_out": 1746,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(d): 2 marks but only 1 mark points"
+  ]
  },
  "p6-207": {
   "context": "The IGCSE class is determining the refractive index of the material of a transparent block.\n\nFig. 5.1 shows a student's ray-trace sheet.",
@@ -25841,14 +27078,15 @@
    "control variables"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4767,
   "tokens_out": 1152,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-171": {
   "context": "The class is investigating images formed on a screen using a lens.\n\nFig. 3.1 shows the apparatus.",
@@ -25932,14 +27170,15 @@
    "experimental technique and reliability"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 3 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4036,
   "tokens_out": 1031,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 3 marks but only 1 mark points"
+  ]
  },
  "p6-241": {
   "context": "The IGCSE class is investigating the resistance of a resistor.\n\nFig. 3.1 shows the circuit.",
@@ -27295,14 +28534,128 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p6-273": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "The IGCSE class is investigating current and potential difference using identical lamps in a circuit.\n\nThe circuit is shown in Fig. 3.1.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 3.1",
+    "description": "Circuit diagram. A power source and a switch are in series in the top wire. An ammeter (A), labelled 1, is in the left-hand wire. Two branches in parallel connect between the left and right junctions (dots). The upper branch, labelled 2, contains one lamp. The lower branch, labelled 3, contains two lamps in series."
+   },
+   {
+    "label": "Fig. 3.2",
+    "description": "Voltmeter scale (arc) labelled V, with a pivot dot below the arc. Scale marks: 0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0. No pointer is drawn."
+   },
+   {
+    "label": "Fig. 3.3",
+    "description": "Three ammeter dials, each scaled 0 to 1.0 with marks at 0, 0.2, 0.4, 0.6, 0.8, 1.0. Position 1: pointer is between 0.8 and 1.0, near 0.84. Position 2: pointer is just left of the 0.4 mark, slightly above 0.3. Position 3: pointer is vertical, at 0.5."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "text": "On Fig. 3.1, draw the symbol for a voltmeter connected to measure the potential difference V across the combination of lamps."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "On Fig. 3.2, draw a pointer showing the voltmeter reading V = 1.9V."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "text": "A student measures the current at positions 1, 2 and 3 in the circuit. Record the current at each position as shown on the ammeters in Fig. 3.3.\nI1 = ............ I2 = ............ I3 = ............"
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 0,
+    "text": "Calculate the total current IC in the combination of lamps using the equation IC = I2 + I3.\nIC = ............"
+   },
+   {
+    "label": "(c)(iii)",
+    "marks": 1,
+    "text": "Theory indicates that I1 = IC. Suggest why a student may find the two values to be different in this experiment."
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "text": "The student decides to investigate the effect of changing the current I1, using a variable resistor (rheostat).\n\nIn the space below, copy the diagram shown in Fig. 3.1, but with the addition of a variable resistor connected at a suitable position for the investigation."
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "text": "A student sets up the circuit as shown in Fig. 3.1. Neither of the two lamps in series glows. He suspects that one of the lamps is faulty.\n\nSuggest how the apparatus may be used to find out which lamp is faulty."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)",
+    "marks": 1,
+    "points": [
+     "Voltmeter symbol and position correct"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "Pointer in correct position"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 1,
+    "points": [
+     "I1 = 0.84 A, I2 = 0.33 A, I3 = 0.50 A, all correct no significant figures penalty",
+     "Unit at least once and not contradicted"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 0,
+    "points": [
+     "No mark awarded"
+    ]
+   },
+   {
+    "label": "(c)(iii)",
+    "marks": 1,
+    "points": [
+     "Sensible comment about experimental inaccuracy e.g. difficulty in reading meter/scale or meter has a zero error"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "points": [
+     "Circuit: correct symbol for variable resistor (not potential divider)",
+     "Variable resistor in a correct position"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "points": [
+     "Workable solution, e.g. short circuit each in turn/exchange of lamp from other circuit branch/put lamps in parallel and check/use voltmeter to check pd across bulbs plus what is observed"
+    ]
+   }
+  ],
+  "concepts": [
+   "parallel and series circuits",
+   "voltmeter connected in parallel",
+   "reading analogue meter scales",
+   "current in parallel branches adds",
+   "variable resistor (rheostat) in series",
+   "fault finding in circuits"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 6072,
   "tokens_out": 1487,
-  "raw": "{\"context\":\"The IGCSE class is investigating current and potential difference using identical lamps in a circuit.\\n\\nThe circuit is shown in Fig. 3.1.\",\"tables\":[],\"figures\":[{\"label\":\"Fig. 3.1\",\"description\":\"Circuit diagram. A power source and a switch are in series in the top wire. An ammeter (A), labelled 1, is in the left-hand wire. Two branches in parallel connect between the left and right junctions (dots). The upper branch, labelled 2, contains one lamp. The lower branch, labelled 3, contains two lamps in series.\"},{\"label\":\"Fig. 3.2\",\"description\":\"Voltmeter scale (arc) labelled V, with a pivot dot below the arc. Scale marks: 0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0. No pointer is drawn.\"},{\"label\":\"Fig. 3.3\",\"description\":\"Three ammeter dials, each scaled 0 to 1.0 with marks at 0, 0.2, 0.4, 0.6, 0.8, 1.0. Position 1: pointer is between 0.8 and 1.0, near 0.84. Position 2: pointer is just left of the 0.4 mark, slightly above 0.3. Position 3: pointer is vertical, at 0.5.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":1,\"text\":\"On Fig. 3.1, draw the symbol for a voltmeter connected to measure the potential difference V across the combination of lamps.\"},{\"label\":\"(b)\",\"marks\":1,\"text\":\"On Fig. 3.2, draw a pointer showing the voltmeter reading V = 1.9V.\"},{\"label\":\"(c)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(c)(i)\",\"marks\":1,\"text\":\"A student measures the current at positions 1, 2 and 3 in the circuit. Record the current at each position as shown on the ammeters in Fig. 3.3.\\nI1 = ............ I2 = ............ I3 = ............\"},{\"label\":\"(c)(ii)\",\"marks\":0,\"text\":\"Calculate the total current IC in the combination of lamps using the equation IC = I2 + I3.\\nIC = ............\"},{\"label\":\"(c)(iii)\",\"marks\":1,\"text\":\"Theory indicates that I1 = IC. Suggest why a student may find the two values to be different in this experiment.\"},{\"label\":\"(d)\",\"marks\":2,\"text\":\"The student decides to investigate the effect of changing the current I1, using a variable resistor (rheostat).\\n\\nIn the space below, copy the diagram shown in Fig. 3.1, but with the addition of a variable resistor connected at a suitable position for the investigation.\"},{\"label\":\"(e)\",\"marks\":1,\"text\":\"A student sets up the circuit as shown in Fig. 3.1. Neither of the two lamps in series glows. He suspects that one of the lamps is faulty.\\n\\nSuggest how the apparatus may be used to find out which lamp is faulty.\"}],\"mark_scheme\":[{\"label\":\"(a)\",\"marks\":1,\"points\":[\"Voltmeter symbol and position correct\"]},{\"label\":\"(b)\",\"marks\":1,\"points\":[\"Pointer in correct position\"]},{\"label\":\"(c)(i)\",\"marks\":1,\"points\":[\"I1 = 0.84 A, I2 = 0.33 A, I3 = 0.50 A, all correct no significant figures penalty\",\"Unit at least once and not contradicted\"]},{\"label\":\"(c)(ii)\",\"marks\":0,\"points\":[\"No mark awarded\"]},{\"label\":\"(c)(iii)\",\"marks\":1,\"points\":[\"Sensible comment about experimental inaccuracy e.g. difficulty in reading meter/scale or meter has a zero error\"]},{\"label\":\"(d)\",\"marks\":2,\"points\":[\"Circuit: correct symbol for variable resistor (not potential divider)\",\"Variable resistor in a correct position\"]},{\"label\":\"(e)\",\"marks\":1,\"points\":[\"Workable solution, e.g. short circuit each in turn/exchange of lamp from other circuit branch/put lamps in parallel and check/use voltmeter to check pd across bulbs plus what is observed\"]}],\"concepts\":[\"parallel and series circuits\",\"voltmeter connected in parallel\",\"reading analogue meter scales\",\"current in parallel branches adds\",\"variable resistor (rheostat) in series\",\"fault finding in circuits\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-209": {
   "context": "The IGCSE class is carrying out refraction experiments using a rectangular glass block and optical pins.",
@@ -27808,14 +29161,16 @@
   ],
   "status": "done",
   "warnings": [
-   "the parts add up to 11 marks but the question is tagged 10",
-   "(a)(iii): 2 marks but only 1 mark points"
+   "the parts add up to 11 marks but the question is tagged 10"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5888,
   "tokens_out": 1421,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a)(iii): 2 marks but only 1 mark points"
+  ]
  },
  "p6-218": {
   "context": "A student is investigating a resistance wire. She uses the circuit shown in Fig. 3.1.",
@@ -29338,14 +30693,15 @@
    "reading a thermometer scale"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6630,
   "tokens_out": 1486,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(b): 2 marks but only 1 mark points"
+  ]
  },
  "p6-270": {
   "context": "The IGCSE class is investigating the power of lamps in a circuit.\n\nFig. 3.1 shows the circuit used.",
@@ -32840,14 +34196,15 @@
    "significant figures"
   ],
   "status": "done",
-  "warnings": [
-   "(d): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4953,
   "tokens_out": 1274,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(d): 2 marks but only 1 mark points"
+  ]
  },
  "p6-287": {
   "context": "A student investigates the resistance of a lamp. She uses the circuit shown in Fig. 2.1.",
@@ -33419,14 +34776,15 @@
    "drawing a conclusion from results"
   ],
   "status": "done",
-  "warnings": [
-   "(g): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5372,
   "tokens_out": 1593,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(g): 2 marks but only 1 mark points"
+  ]
  },
  "p6-205": {
   "context": "The IGCSE class is determining the focal length of a lens.\n\nThe apparatus is shown in Fig. 4.1.",
@@ -35052,14 +36410,194 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p6-278": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student determines the internal diameter d of a test-tube.\n\nThe apparatus is assembled as shown in Fig. 1.1.",
+  "tables": [
+   {
+    "label": "Table 1.1",
+    "rows": [
+     [
+      "h/cm",
+      "R/cm^3",
+      "V/cm^3"
+     ],
+     [
+      "",
+      "",
+      ""
+     ],
+     [
+      "5.0",
+      "84",
+      "16"
+     ],
+     [
+      "7.6",
+      "75",
+      "25"
+     ],
+     [
+      "10.3",
+      "64",
+      "36"
+     ],
+     [
+      "13.6",
+      "53",
+      "47"
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Test-tube clamped vertically to a stand with a boss and clamp. A small amount of water at the bottom of the test-tube. h is marked as the height of the water from the base surface (bench) to the water surface. Labels: stand, test-tube, water, h."
+   },
+   {
+    "label": "Fig. 1.2",
+    "description": "Full-size diagram of the bottom part of the test-tube with water (shaded) on a flat base. h is marked with a double-headed arrow from the base surface up to the water surface. Labels: test-tube, h."
+   },
+   {
+    "label": "Fig. 1.3",
+    "description": "Part of a measuring cylinder in cm^3 with scale marks labelled 100, 90 and 80. The water (shaded) surface is level with the 90 mark. Labels: cm^3, measuring cylinder, water. The scale reads to 1 cm^3 between the labelled marks with unlabelled intermediate marks."
+   },
+   {
+    "label": "Graph grid (part (c))",
+    "description": "Blank grid for plotting V/cm^3 (y-axis) against h/cm (x-axis), with the origin (0,0) marked at the bottom left."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 0,
+    "text": "The student:\n\n• fills a measuring cylinder with water up to the 100 cm^3 mark\n• pours some water from the measuring cylinder into the test-tube."
+   },
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "A full-size diagram of the bottom part of the test-tube is shown in Fig. 1.2.\n\nOn Fig. 1.2, measure the height h in centimetres to the nearest millimetre.\n\nRecord your result in the top row of Table 1.1 on page 4."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Fig. 1.3 shows the volume of water remaining in the measuring cylinder.\n\nTake the reading R of the volume of water remaining in the measuring cylinder.\n\nRecord your result in the top row of Table 1.1."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "Calculate the volume V of water poured into the test-tube.\n\nUse the equation:\n\nV = (100 cm^3 – R).\n\nRecord your result in Table 1.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "The student:\n\n• adds more water from the measuring cylinder into the test-tube\n• measures the new height h of the water in the test-tube\n• measures the new reading R of the water remaining in the measuring cylinder\n• calculates the volume of water V in the test-tube\n• repeats the procedure for three more values of h, R and V.\n\nThe student's results are shown in Table 1.1.\n\nIt is important to avoid line-of-sight (parallax) errors when reading the scale of the measuring cylinder.\n\nDescribe how such errors are avoided. You may draw a diagram."
+   },
+   {
+    "label": "(c)",
+    "marks": 4,
+    "text": "Plot a graph of V/cm^3 (y-axis) against h/cm (x-axis). Start your axes at the origin (0,0).\n\nDraw the best-fit straight line."
+   },
+   {
+    "label": "(d)",
+    "marks": 1,
+    "text": "Determine the gradient G of your line. Show all working and indicate on the graph the values you use.\n\nG = ........"
+   },
+   {
+    "label": "(e)(i)",
+    "marks": 1,
+    "text": "The internal diameter d of a cylinder is given by the equation d = k√G, where k = 1.13 cm.\n\nCalculate d for the test-tube.\n\nd = ........ cm"
+   },
+   {
+    "label": "(e)(ii)",
+    "marks": 1,
+    "text": "Suggest one reason why your calculated value for d is only approximate."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "3.4 (cm)"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "89 (cm^3)"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "points": [
+     "V = 11 (cm^3)"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "read (the scale) at right angles / at eye level / perpendicularly"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 4,
+    "points": [
+     "axes labelled with quantity and unit",
+     "suitable scales (occupying at least 1/2 the grid)",
+     "plots correct to ± 1/2 small square AND precise plots",
+     "good best-fit line judgement, thin, continuous line"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 1,
+    "points": [
+     "some indication on the graph as to how gradient found AND correct method of calculation of gradient i.e. Δy / Δx"
+    ]
+   },
+   {
+    "label": "(e)(i)",
+    "marks": 1,
+    "points": [
+     "d = 2.1 ± 0.2 (cm)"
+    ]
+   },
+   {
+    "label": "(e)(ii)",
+    "marks": 1,
+    "points": [
+     "any one from:",
+     "the line of best fit is approximate",
+     "the gradient is approximate / not accurate / can vary",
+     "test-tube not a perfect cylinder / diameter of test-tube not uniform / test-tube curved at the bottom",
+     "h includes the thickness of the glass",
+     "difficult to get ruler close to the test-tube",
+     "measuring cylinder only reads to 1 cm^3",
+     "water sticks to the sides of the measuring cylinder",
+     "difficult to judge the position of the water level in the test-tube"
+    ]
+   }
+  ],
+  "concepts": [
+   "measuring height with a ruler",
+   "reading a measuring cylinder",
+   "avoiding parallax error",
+   "graph plotting and best-fit line",
+   "gradient calculation",
+   "volume of a cylinder and diameter"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 8041,
   "tokens_out": 2015,
-  "raw": "{\"context\":\"A student determines the internal diameter d of a test-tube.\\n\\nThe apparatus is assembled as shown in Fig. 1.1.\",\"tables\":[{\"label\":\"Table 1.1\",\"rows\":[[\"h/cm\",\"R/cm^3\",\"V/cm^3\"],[\"\",\"\",\"\"],[\"5.0\",\"84\",\"16\"],[\"7.6\",\"75\",\"25\"],[\"10.3\",\"64\",\"36\"],[\"13.6\",\"53\",\"47\"]]}],\"figures\":[{\"label\":\"Fig. 1.1\",\"description\":\"Test-tube clamped vertically to a stand with a boss and clamp. A small amount of water at the bottom of the test-tube. h is marked as the height of the water from the base surface (bench) to the water surface. Labels: stand, test-tube, water, h.\"},{\"label\":\"Fig. 1.2\",\"description\":\"Full-size diagram of the bottom part of the test-tube with water (shaded) on a flat base. h is marked with a double-headed arrow from the base surface up to the water surface. Labels: test-tube, h.\"},{\"label\":\"Fig. 1.3\",\"description\":\"Part of a measuring cylinder in cm^3 with scale marks labelled 100, 90 and 80. The water (shaded) surface is level with the 90 mark. Labels: cm^3, measuring cylinder, water. The scale reads to 1 cm^3 between the labelled marks with unlabelled intermediate marks.\"},{\"label\":\"Graph grid (part (c))\",\"description\":\"Blank grid for plotting V/cm^3 (y-axis) against h/cm (x-axis), with the origin (0,0) marked at the bottom left.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"The student:\\n\\n• fills a measuring cylinder with water up to the 100 cm^3 mark\\n• pours some water from the measuring cylinder into the test-tube.\"},{\"label\":\"(a)(i)\",\"marks\":1,\"text\":\"A full-size diagram of the bottom part of the test-tube is shown in Fig. 1.2.\\n\\nOn Fig. 1.2, measure the height h in centimetres to the nearest millimetre.\\n\\nRecord your result in the top row of Table 1.1 on page 4.\"},{\"label\":\"(a)(ii)\",\"marks\":1,\"text\":\"Fig. 1.3 shows the volume of water remaining in the measuring cylinder.\\n\\nTake the reading R of the volume of water remaining in the measuring cylinder.\\n\\nRecord your result in the top row of Table 1.1.\"},{\"label\":\"(a)(iii)\",\"marks\":1,\"text\":\"Calculate the volume V of water poured into the test-tube.\\n\\nUse the equation:\\n\\nV = (100 cm^3 – R).\\n\\nRecord your result in Table 1.1.\"},{\"label\":\"(b)\",\"marks\":1,\"text\":\"The student:\\n\\n• adds more water from the measuring cylinder into the test-tube\\n• measures the new height h of the water in the test-tube\\n• measures the new reading R of the water remaining in the measuring cylinder\\n• calculates the volume of water V in the test-tube\\n• repeats the procedure for three more values of h, R and V.\\n\\nThe student's results are shown in Table 1.1.\\n\\nIt is important to avoid line-of-sight (parallax) errors when reading the scale of the measuring cylinder.\\n\\nDescribe how such errors are avoided. You may draw a diagram.\"},{\"label\":\"(c)\",\"marks\":4,\"text\":\"Plot a graph of V/cm^3 (y-axis) against h/cm (x-axis). Start your axes at the origin (0,0).\\n\\nDraw the best-fit straight line.\"},{\"label\":\"(d)\",\"marks\":1,\"text\":\"Determine the gradient G of your line. Show all working and indicate on the graph the values you use.\\n\\nG = ........\"},{\"label\":\"(e)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(e)(i)\",\"marks\":1,\"text\":\"The internal diameter d of a cylinder is given by the equation d = k√G, where k = 1.13 cm.\\n\\nCalculate d for the test-tube.\\n\\nd = ........ cm\"},{\"label\":\"(e)(ii)\",\"marks\":1,\"text\":\"Suggest one reason why your calculated value for d is only approximate.\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":1,\"points\":[\"3.4 (cm)\"]},{\"label\":\"(a)(ii)\",\"marks\":1,\"points\":[\"89 (cm^3)\"]},{\"label\":\"(a)(iii)\",\"marks\":1,\"points\":[\"V = 11 (cm^3)\"]},{\"label\":\"(b)\",\"marks\":1,\"points\":[\"read (the scale) at right angles / at eye level / perpendicularly\"]},{\"label\":\"(c)\",\"marks\":4,\"points\":[\"axes labelled with quantity and unit\",\"suitable scales (occupying at least 1/2 the grid)\",\"plots correct to ± 1/2 small square AND precise plots\",\"good best-fit line judgement, thin, continuous line\"]},{\"label\":\"(d)\",\"marks\":1,\"points\":[\"some indication on the graph as to how gradient found AND correct method of calculation of gradient i.e. Δy / Δx\"]},{\"label\":\"(e)(i)\",\"marks\":1,\"points\":[\"d = 2.1 ± 0.2 (cm)\"]},{\"label\":\"(e)(ii)\",\"marks\":1,\"points\":[\"any one from:\",\"the line of best fit is approximate\",\"the gradient is approximate / not accurate / can vary\",\"test-tube not a perfect cylinder / diameter of test-tube not uniform / test-tube curved at the bottom\",\"h includes the thickness of the glass\",\"difficult to get ruler close to the test-tube\",\"measuring cylinder only reads to 1 cm^3\",\"water sticks to the sides of the measuring cylinder\",\"difficult to judge the position of the water level in the test-tube\"]}],\"concepts\":[\"measuring height with a ruler\",\"reading a measuring cylinder\",\"avoiding parallax error\",\"graph plotting and best-fit line\",\"gradient calculation\",\"volume of a cylinder and diameter\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-225": {
   "context": "Some students are determining the resistance per unit length of wire X.\n\nThey are using the circuit shown in Fig. 2.1.",
@@ -35531,14 +37069,15 @@
    "improving an investigation"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4767,
   "tokens_out": 1456,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-342": {
   "context": "A student investigates the behaviour of a spring, and then uses the spring to determine the mass of an object.\n\nThe apparatus is shown in Fig. 1.1.",
@@ -35681,14 +37220,15 @@
    "significant figures and apparatus precision"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7138,
   "tokens_out": 1636,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points"
+  ]
  },
  "p6-346": {
   "context": "A student investigates the balancing of a metre ruler.\n\nFig. 1.1 shows the apparatus.",
@@ -36978,14 +38518,163 @@
   "updated": "2026-12-10T00:27:14+00:00"
  },
  "p6-165": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student is determining the refractive index n of the material of a transparent block.\n\nFig. 3.1 shows the outline ABCD of the transparent block.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 3.1",
+    "description": "Large rectangular frame containing a rectangle ABCD (A top left, B top right, C bottom right, D bottom left). Below and to the right of the rectangle are two dots: P3 (below and slightly left of C) and P4 (lower right, further down). An eye is drawn outside the frame at the bottom right, with a line pointing toward the frame."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "On Fig. 3.1:\n• draw a normal NL at the centre of side AB\n• continue the normal so that it passes through side CD of the block\n• label the point F where NL crosses AB\n• label the point G where NL crosses CD."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Draw a line EF at an angle i = 30° to the left of the normal and above side AB."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "Mark the positions of two pins P1 and P2 on line EF placed at a suitable distance apart for this type of ray-tracing experiment."
+   },
+   {
+    "label": "(b)",
+    "marks": 0,
+    "text": "The student observes the images of P1 and P2 through side CD of the block so that the images of P1 and P2 appear one behind the other.\n\nHe places two pins P3 and P4 between his eye and the block so that P3, P4 and the images of P1 and P2 seen through the block, appear one behind the other.\n\nThe positions of P3 and P4 are marked on Fig. 3.1."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "• Draw a line joining the positions of P3 and P4. Continue the line until it meets the normal NL.\n• Label the point H where the line meets side CD. Draw the line FH."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "Measure and record the length a of the line GH.\n\na = ..."
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 1,
+    "text": "Measure and record the length b of the line FH.\n\nb = ..."
+   },
+   {
+    "label": "(b)(iv)",
+    "marks": 1,
+    "text": "Calculate the refractive index n using the equation n = 0.5b / a.\n\nn = ..."
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "text": "The student repeats the procedure using the angle of incidence i = 45°.\n\na = 3.2 cm\nb = 6.9 cm\n\nCalculate the refractive index n, using the equation n = 0.71b / a.\n\nn = ..."
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "text": "The student expected the two values of refractive index n obtained in this experiment to be equal.\n\nState two difficulties with this type of experiment that could explain any difference in the two values of n.\n\n1. ...\n2. ..."
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "text": "A student suggests precautions to take in this experiment to obtain reliable results.\nTick one box to indicate the most sensible suggestion.\n\n[ ] Carry out the experiment in a darkened room.\n[ ] Use pins that are taller than the height of the block.\n[ ] View the bases of the pins.\n[ ] View the pins with one eye closed."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "Normal through block and at centre of AB"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "i = 30° on correct side of normal"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "points": [
+     "P1 and P2 at minimum distance apart of 5.0 cm"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "Line through P3 and P4 straight and continued to NL"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "a in range 17 mm to 21 mm"
+    ]
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 1,
+    "points": [
+     "b in range 55 mm to 56 mm and both a and b with correct unit"
+    ]
+   },
+   {
+    "label": "(b)(iv)",
+    "marks": 1,
+    "points": [
+     "n in range 1.31–1.65, 2 or 3 significant figures"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 1,
+    "points": [
+     "n = 1.5 or 1.53, both n with no unit"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 2,
+    "points": [
+     "Any two from:",
+     "Getting pins vertical / pins are bent",
+     "Lining up the pins exactly / seeing pins clearly",
+     "Drawing accurate / thin lines",
+     "Replacing block accurately on outline / outline larger than block / owtte"
+    ]
+   },
+   {
+    "label": "(e)",
+    "marks": 1,
+    "points": [
+     "3rd box (view bases of pins)"
+    ]
+   }
+  ],
+  "concepts": [
+   "refractive index",
+   "ray tracing with pins and a rectangular block",
+   "normal and angle of incidence",
+   "n = 0.5b/a and n = 0.71b/a",
+   "sources of error in ray-tracing",
+   "precautions: view bases of pins"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 6275,
   "tokens_out": 1714,
-  "raw": "{\"context\":\"A student is determining the refractive index n of the material of a transparent block.\\n\\nFig. 3.1 shows the outline ABCD of the transparent block.\",\"tables\":[],\"figures\":[{\"label\":\"Fig. 3.1\",\"description\":\"Large rectangular frame containing a rectangle ABCD (A top left, B top right, C bottom right, D bottom left). Below and to the right of the rectangle are two dots: P3 (below and slightly left of C) and P4 (lower right, further down). An eye is drawn outside the frame at the bottom right, with a line pointing toward the frame.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(a)(i)\",\"marks\":1,\"text\":\"On Fig. 3.1:\\n• draw a normal NL at the centre of side AB\\n• continue the normal so that it passes through side CD of the block\\n• label the point F where NL crosses AB\\n• label the point G where NL crosses CD.\"},{\"label\":\"(a)(ii)\",\"marks\":1,\"text\":\"Draw a line EF at an angle i = 30° to the left of the normal and above side AB.\"},{\"label\":\"(a)(iii)\",\"marks\":1,\"text\":\"Mark the positions of two pins P1 and P2 on line EF placed at a suitable distance apart for this type of ray-tracing experiment.\"},{\"label\":\"(b)\",\"marks\":0,\"text\":\"The student observes the images of P1 and P2 through side CD of the block so that the images of P1 and P2 appear one behind the other.\\n\\nHe places two pins P3 and P4 between his eye and the block so that P3, P4 and the images of P1 and P2 seen through the block, appear one behind the other.\\n\\nThe positions of P3 and P4 are marked on Fig. 3.1.\"},{\"label\":\"(b)(i)\",\"marks\":1,\"text\":\"• Draw a line joining the positions of P3 and P4. Continue the line until it meets the normal NL.\\n• Label the point H where the line meets side CD. Draw the line FH.\"},{\"label\":\"(b)(ii)\",\"marks\":1,\"text\":\"Measure and record the length a of the line GH.\\n\\na = ...\"},{\"label\":\"(b)(iii)\",\"marks\":1,\"text\":\"Measure and record the length b of the line FH.\\n\\nb = ...\"},{\"label\":\"(b)(iv)\",\"marks\":1,\"text\":\"Calculate the refractive index n using the equation n = 0.5b / a.\\n\\nn = ...\"},{\"label\":\"(c)\",\"marks\":1,\"text\":\"The student repeats the procedure using the angle of incidence i = 45°.\\n\\na = 3.2 cm\\nb = 6.9 cm\\n\\nCalculate the refractive index n, using the equation n = 0.71b / a.\\n\\nn = ...\"},{\"label\":\"(d)\",\"marks\":2,\"text\":\"The student expected the two values of refractive index n obtained in this experiment to be equal.\\n\\nState two difficulties with this type of experiment that could explain any difference in the two values of n.\\n\\n1. ...\\n2. ...\"},{\"label\":\"(e)\",\"marks\":1,\"text\":\"A student suggests precautions to take in this experiment to obtain reliable results.\\nTick one box to indicate the most sensible suggestion.\\n\\n[ ] Carry out the experiment in a darkened room.\\n[ ] Use pins that are taller than the height of the block.\\n[ ] View the bases of the pins.\\n[ ] View the pins with one eye closed.\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":1,\"points\":[\"Normal through block and at centre of AB\"]},{\"label\":\"(a)(ii)\",\"marks\":1,\"points\":[\"i = 30° on correct side of normal\"]},{\"label\":\"(a)(iii)\",\"marks\":1,\"points\":[\"P1 and P2 at minimum distance apart of 5.0 cm\"]},{\"label\":\"(b)(i)\",\"marks\":1,\"points\":[\"Line through P3 and P4 straight and continued to NL\"]},{\"label\":\"(b)(ii)\",\"marks\":1,\"points\":[\"a in range 17 mm to 21 mm\"]},{\"label\":\"(b)(iii)\",\"marks\":1,\"points\":[\"b in range 55 mm to 56 mm and both a and b with correct unit\"]},{\"label\":\"(b)(iv)\",\"marks\":1,\"points\":[\"n in range 1.31–1.65, 2 or 3 significant figures\"]},{\"label\":\"(c)\",\"marks\":1,\"points\":[\"n = 1.5 or 1.53, both n with no unit\"]},{\"label\":\"(d)\",\"marks\":2,\"points\":[\"Any two from:\",\"Getting pins vertical / pins are bent\",\"Lining up the pins exactly / seeing pins clearly\",\"Drawing accurate / thin lines\",\"Replacing block accurately on outline / outline larger than block / owtte\"]},{\"label\":\"(e)\",\"marks\":1,\"points\":[\"3rd box (view bases of pins)\"]}],\"concepts\":[\"refractive index\",\"ray tracing with pins and a rectangular block\",\"normal and angle of incidence\",\"n = 0.5b/a and n = 0.71b/a\",\"sources of error in ray-tracing\",\"precautions: view bases of pins\"]}",
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-186": {
   "context": "The class is investigating the image formed by a converging lens.\n\nFig. 5.1 shows the experimental set up.\n\nA student positions the illuminated object and the lens and then moves the screen away from the lens until a sharply focused image of the object is formed on the screen.\n\nThe student measures the distances u and v, as shown in Fig. 5.1.\n\nu = 25.8 cm\n\nv = 36.2 cm",
@@ -39631,15 +41320,16 @@
    "estimating volume"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 3 marks but only 2 mark points",
-   "(f): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6322,
   "tokens_out": 1531,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 3 marks but only 2 mark points",
+   "(f): 2 marks but only 1 mark points"
+  ]
  },
  "p6-281": {
   "context": "Hot water is poured into a glass beaker and allowed to cool down for 5 minutes.\n\nPlan an experiment to investigate whether the rate of cooling of the hot water depends upon the initial temperature of the hot water.\n\nThe rate of cooling of the water can be calculated using the equation:\n\nrate of cooling = decrease in temperature / time taken.\n\nYou are provided with:\n- a supply of cold water\n- an electric kettle\n- a 250 cm^3 glass beaker\n- a measuring cylinder.\n\nYou may use any other common laboratory apparatus.",
@@ -40112,14 +41802,15 @@
    "experimental precautions"
   ],
   "status": "done",
-  "warnings": [
-   "(e): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4638,
   "tokens_out": 1538,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-276": {
   "context": "A student investigates reflections in a plane mirror.\nA ray-trace sheet is shown in Fig. 3.1.",
@@ -40233,14 +41924,16 @@
   "warnings": [
    "the parts add up to 9 marks but the question is tagged 11",
    "the mark scheme adds up to 11 marks but the parts to 9",
-   "(f): 2 marks but only 1 mark points",
    "mark scheme labels with no matching part: (a)"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4810,
   "tokens_out": 1354,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(f): 2 marks but only 1 mark points"
+  ]
  },
  "p6-204": {
   "context": "An IGCSE class is investigating the reflection of light by a plane mirror.\n\nOne student's ray-trace sheet is shown in Fig. 4.1.",
@@ -40364,14 +42057,16 @@
   "warnings": [
    "the parts add up to 7 marks but the question is tagged 8",
    "the mark scheme adds up to 8 marks but the parts to 7",
-   "(e): 2 marks but only 1 mark points",
    "mark scheme labels with no matching part: (b)(c)"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4638,
   "tokens_out": 1334,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(e): 2 marks but only 1 mark points"
+  ]
  },
  "p6-154": {
   "context": "Some IGCSE students have been asked to investigate how different surfaces absorb thermal radiation.\n\nThe apparatus is set up as shown in Fig. 2.1, with a piece of white card in close contact with the thermometer bulb.\nThe distance between the card and the lamp is 1.0 cm.\n\nFig. 2.1 shows the reading on the thermometer before the lamp is switched on.",
@@ -41970,15 +43665,16 @@
    "heat exchanger"
   ],
   "status": "done",
-  "warnings": [
-   "(d): 2 marks but only 1 mark points",
-   "(e): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6386,
   "tokens_out": 1441,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(d): 2 marks but only 1 mark points",
+   "(e): 3 marks but only 2 mark points"
+  ]
  },
  "p6-253": {
   "context": "Some students investigate a circuit containing different combinations of resistors.\nPart of the circuit they are using is shown in Fig. 2.1.",
@@ -42527,14 +44223,15 @@
    "draughts and initial temperature affect cooling rate"
   ],
   "status": "done",
-  "warnings": [
-   "(c): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4534,
   "tokens_out": 983,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points"
+  ]
  },
  "p6-267": {
   "context": "Some IGCSE students are finding the resistance of a lamp in two different electrical circuits.",
@@ -42803,15 +44500,16 @@
    "experimental precautions"
   ],
   "status": "done",
-  "warnings": [
-   "(c): 2 marks but only 1 mark points",
-   "(d): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6039,
   "tokens_out": 1409,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(c): 2 marks but only 1 mark points",
+   "(d): 2 marks but only 1 mark points"
+  ]
  },
  "p6-229": {
   "context": "Some students are investigating the resistance of a power supply.\n\nThey are using the circuit shown in Fig. 2.1.",
@@ -43177,14 +44875,15 @@
    "table design with units"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 7 marks but only 6 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 4692,
   "tokens_out": 796,
-  "updated": "2026-12-10T00:27:14+00:00"
+  "updated": "2026-12-10T00:27:14+00:00",
+  "notes": [
+   "(a): 7 marks but only 6 mark points"
+  ]
  },
  "p6-296": {
   "context": "Some students investigate circuits containing resistors in parallel.\nThey use the circuit shown in Fig. 3.1.\n\nAll numeric answers must have appropriate units.",

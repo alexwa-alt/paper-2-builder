@@ -1,13 +1,223 @@
 {
  "p6-12": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigated the effect of the concentration of sugar solutions on osmosis in potato cells.\n\nStep 1 The student labelled four test-tubes A, B, C and D.\n\nStep 2 The volumes of 1 mol per dm3 sugar solution and distilled water shown in Table 1.1 were used to make solutions containing different concentrations of sugar in each test-tube.",
+  "tables": [
+   {
+    "label": "Table 1.1",
+    "rows": [
+     [
+      "test-tube",
+      "volume of 1 mol per dm3 sugar solution / cm3",
+      "volume of distilled water / cm3",
+      "concentration of sugar solution / mol per dm3"
+     ],
+     [
+      "A",
+      "20",
+      "0",
+      "1.0"
+     ],
+     [
+      "B",
+      "12",
+      "8",
+      "0.6"
+     ],
+     [
+      "C",
+      "8",
+      "12",
+      ""
+     ],
+     [
+      "D",
+      "0",
+      "20",
+      "0.0"
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Diagram of four vertical rounded-rectangle potato cylinders, actual size, labelled A, B, C and D left to right, of slightly different lengths (D longest)."
+   },
+   {
+    "label": "Fig. 1.2",
+    "description": "Photomicrograph (electron micrograph style) of plant cells containing starch grains. Labels: starch grain (pointing to a grain in an upper cell), cell X (large central cell). Inside cell X is a line AB drawn across one rounded starch grain, with A at the left end and B at the right end. Several other starch grains lie around the perimeter of cell X. Magnification x800."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Complete Table 1.1 by writing in the concentration of the sugar solution in test-tube C."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 3,
+    "text": "Prepare a table to record the results in the space provided. Measure the length of each of the potato cylinders in Fig. 1.1 and record these measurements in your table."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "Explain why it was important that the potato cylinders were all cut to the same length in step 4."
+   },
+   {
+    "label": "(a)(iv)",
+    "marks": 1,
+    "text": "Identify the variable that the student changed in this investigation (independent variable)."
+   },
+   {
+    "label": "(a)(v)",
+    "marks": 2,
+    "text": "Suggest two improvements that you could make to the method used in this investigation."
+   },
+   {
+    "label": "(a)(vi)",
+    "marks": 1,
+    "text": "Describe one safety precaution that should be taken while preparing the potato cylinders in step 4."
+   },
+   {
+    "label": "(b)",
+    "marks": 6,
+    "text": "Plan an investigation to find out the effect of temperature on osmosis in plant tissue."
+   },
+   {
+    "label": "(c)",
+    "marks": 0,
+    "text": "Potato cells contain starch grains."
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "text": "State the solution that would be used to test for the presence of starch and give the result of a positive test."
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 5,
+    "text": "Draw a large diagram of cell X in Fig. 1.2. Label one starch grain on your drawing."
+   },
+   {
+    "label": "(c)(iii)",
+    "marks": 3,
+    "text": "Line AB represents the diameter of the starch grain. Measure the length of line AB on Fig. 1.2. Calculate the actual diameter of the starch grain using your measurement for line AB, the information in Fig. 1.2 and the formula: magnification = length of line AB on Fig. 1.2 / actual diameter of the starch grain. Give your answer to two significant figures."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "0.4"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 3,
+    "points": [
+     "table drawn with a minimum of two columns / rows, and a header line",
+     "headers with units (MP2: concentration (of sugar) / mol per dm3 or test tube / AW and length (of potato after 20 minutes) / mm)",
+     "four correct lengths ±1 mm recorded (MP3: A=35 B=37 C=39 D=42)"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "points": [
+     "so that the results were comparable / so sugar concentration is the only variable that is changed / to ensure the surface area was the same / so surface area does not affect the rate of osmosis / AW"
+    ]
+   },
+   {
+    "label": "(a)(iv)",
+    "marks": 1,
+    "points": [
+     "concentration of the sugar solution"
+    ]
+   },
+   {
+    "label": "(a)(v)",
+    "marks": 2,
+    "points": [
+     "any two from:",
+     "measure mass of cylinders (instead of length)",
+     "more intermediate concentrations of sugar solution",
+     "extend the range of concentrations used",
+     "repeat at each concentration / replicate the investigation",
+     "soak for longer than 20 minutes",
+     "use warmer sugar solutions (to speed up diffusion)",
+     "keep all at the same temperature",
+     "dry cylinders before measuring"
+    ]
+   },
+   {
+    "label": "(a)(vi)",
+    "marks": 1,
+    "points": [
+     "cut away from body / use wooden board or tile / cut on flat surface / keep blade away from body parts / dry before cutting"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 6,
+    "points": [
+     "independent variable: 1 ref. to using at least 2 different temperatures",
+     "method: 2 method of maintaining a temperature described",
+     "3 use of a tissue e.g. potato / leaves / root / stem, immersed in water / sugar / salt solution",
+     "4 method measuring dependent variable described, i.e. length / mass / volume / surface area of (cylinders / tissue / leaves) before and after (immersion) or measuring volume of immersion liquid before and after",
+     "5 + 6 variables kept constant (max two from): same concentration (of solution) / same volume (of solution / water); same (initial) length / volume / mass / surface area, of potato or tissue; same type / age / variety / AW, of (potato, tissue) / same potato / same plant; same pH / use a buffer; same immersion time",
+     "7 equilibration of temperature for tissue / solution",
+     "8 drying before reweighing (if mass measured)",
+     "9 at least two repeats (of each temperature) / total of three trials",
+     "10 AVP"
+    ]
+   },
+   {
+    "label": "(c)(i)",
+    "marks": 2,
+    "points": [
+     "iodine solution",
+     "blue-black"
+    ]
+   },
+   {
+    "label": "(c)(ii)",
+    "marks": 5,
+    "points": [
+     "lines: clear, single, unbroken with no shading",
+     "size: central cell has a minimum diameter of 56 mm",
+     "detail one: double line (minimum) for entire cell wall",
+     "detail two: minimum of five starch grains around perimeter of cell",
+     "label: one starch grain labelled"
+    ]
+   },
+   {
+    "label": "(c)(iii)",
+    "marks": 3,
+    "points": [
+     "(length of line AB) 10 ±1 (mm) (MP1 for correct measurement)",
+     "0.013 (0.011–0.014) mm (MP2 for correct calculation)",
+     "MP3 for correct rounding to two significant figures; ecf MP2 & MP3 from previous step"
+    ]
+   }
+  ],
+  "concepts": [
+   "osmosis in potato cylinders",
+   "dilution of sugar solutions",
+   "independent, dependent and control variables",
+   "planning an investigation with temperature",
+   "iodine test for starch",
+   "magnification calculation and significant figures"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 9702,
   "tokens_out": 2335,
-  "raw": "{\"context\":\"A student investigated the effect of the concentration of sugar solutions on osmosis in potato cells.\\n\\nStep 1 The student labelled four test-tubes A, B, C and D.\\n\\nStep 2 The volumes of 1 mol per dm3 sugar solution and distilled water shown in Table 1.1 were used to make solutions containing different concentrations of sugar in each test-tube.\",\"tables\":[{\"label\":\"Table 1.1\",\"rows\":[[\"test-tube\",\"volume of 1 mol per dm3 sugar solution / cm3\",\"volume of distilled water / cm3\",\"concentration of sugar solution / mol per dm3\"],[\"A\",\"20\",\"0\",\"1.0\"],[\"B\",\"12\",\"8\",\"0.6\"],[\"C\",\"8\",\"12\",\"\"],[\"D\",\"0\",\"20\",\"0.0\"]]}],\"figures\":[{\"label\":\"Fig. 1.1\",\"description\":\"Diagram of four vertical rounded-rectangle potato cylinders, actual size, labelled A, B, C and D left to right, of slightly different lengths (D longest).\"},{\"label\":\"Fig. 1.2\",\"description\":\"Photomicrograph (electron micrograph style) of plant cells containing starch grains. Labels: starch grain (pointing to a grain in an upper cell), cell X (large central cell). Inside cell X is a line AB drawn across one rounded starch grain, with A at the left end and B at the right end. Several other starch grains lie around the perimeter of cell X. Magnification x800.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(a)(i)\",\"marks\":1,\"text\":\"Complete Table 1.1 by writing in the concentration of the sugar solution in test-tube C.\"},{\"label\":\"(a)(ii)\",\"marks\":3,\"text\":\"Prepare a table to record the results in the space provided. Measure the length of each of the potato cylinders in Fig. 1.1 and record these measurements in your table.\"},{\"label\":\"(a)(iii)\",\"marks\":1,\"text\":\"Explain why it was important that the potato cylinders were all cut to the same length in step 4.\"},{\"label\":\"(a)(iv)\",\"marks\":1,\"text\":\"Identify the variable that the student changed in this investigation (independent variable).\"},{\"label\":\"(a)(v)\",\"marks\":2,\"text\":\"Suggest two improvements that you could make to the method used in this investigation.\"},{\"label\":\"(a)(vi)\",\"marks\":1,\"text\":\"Describe one safety precaution that should be taken while preparing the potato cylinders in step 4.\"},{\"label\":\"(b)\",\"marks\":6,\"text\":\"Plan an investigation to find out the effect of temperature on osmosis in plant tissue.\"},{\"label\":\"(c)\",\"marks\":0,\"text\":\"Potato cells contain starch grains.\"},{\"label\":\"(c)(i)\",\"marks\":2,\"text\":\"State the solution that would be used to test for the presence of starch and give the result of a positive test.\"},{\"label\":\"(c)(ii)\",\"marks\":5,\"text\":\"Draw a large diagram of cell X in Fig. 1.2. Label one starch grain on your drawing.\"},{\"label\":\"(c)(iii)\",\"marks\":3,\"text\":\"Line AB represents the diameter of the starch grain. Measure the length of line AB on Fig. 1.2. Calculate the actual diameter of the starch grain using your measurement for line AB, the information in Fig. 1.2 and the formula: magnification = length of line AB on Fig. 1.2 / actual diameter of the starch grain. Give your answer to two significant figures.\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":1,\"points\":[\"0.4\"]},{\"label\":\"(a)(ii)\",\"marks\":3,\"points\":[\"table drawn with a minimum of two columns / rows, and a header line\",\"headers with units (MP2: concentration (of sugar) / mol per dm3 or test tube / AW and length (of potato after 20 minutes) / mm)\",\"four correct lengths ±1 mm recorded (MP3: A=35 B=37 C=39 D=42)\"]},{\"label\":\"(a)(iii)\",\"marks\":1,\"points\":[\"so that the results were comparable / so sugar concentration is the only variable that is changed / to ensure the surface area was the same / so surface area does not affect the rate of osmosis / AW\"]},{\"label\":\"(a)(iv)\",\"marks\":1,\"points\":[\"concentration of the sugar solution\"]},{\"label\":\"(a)(v)\",\"marks\":2,\"points\":[\"any two from:\",\"measure mass of cylinders (instead of length)\",\"more intermediate concentrations of sugar solution\",\"extend the range of concentrations used\",\"repeat at each concentration / replicate the investigation\",\"soak for longer than 20 minutes\",\"use warmer sugar solutions (to speed up diffusion)\",\"keep all at the same temperature\",\"dry cylinders before measuring\"]},{\"label\":\"(a)(vi)\",\"marks\":1,\"points\":[\"cut away from body / use wooden board or tile / cut on flat surface / keep blade away from body parts / dry before cutting\"]},{\"label\":\"(b)\",\"marks\":6,\"points\":[\"independent variable: 1 ref. to using at least 2 different temperatures\",\"method: 2 method of maintaining a temperature described\",\"3 use of a tissue e.g. potato / leaves / root / stem, immersed in water / sugar / salt solution\",\"4 method measuring dependent variable described, i.e. length / mass / volume / surface area of (cylinders / tissue / leaves) before and after (immersion) or measuring volume of immersion liquid before and after\",\"5 + 6 variables kept constant (max two from): same concentration (of solution) / same volume (of solution / water); same (initial) length / volume / mass / surface area, of potato or tissue; same type / age / variety / AW, of (potato, tissue) / same potato / same plant; same pH / use a buffer; same immersion time\",\"7 equilibration of temperature for tissue / solution\",\"8 drying before reweighing (if mass measured)\",\"9 at least two repeats (of each temperature) / total of three trials\",\"10 AVP\"]},{\"label\":\"(c)(i)\",\"marks\":2,\"points\":[\"iodine solution\",\"blue-black\"]},{\"label\":\"(c)(ii)\",\"marks\":5,\"points\":[\"lines: clear, single, unbroken with no shading\",\"size: central cell has a minimum diameter of 56 mm\",\"detail one: double line (minimum) for entire cell wall\",\"detail two: minimum of five starch grains around perimeter of cell\",\"label: one starch grain labelled\"]},{\"label\":\"(c)(iii)\",\"marks\":3,\"points\":[\"(length of line AB) 10 ±1 (mm) (MP1 for correct measurement)\",\"0.013 (0.011–0.014) mm (MP2 for correct calculation)\",\"MP3 for correct rounding to two significant figures; ecf MP2 & MP3 from previous step\"]}],\"concepts\":[\"osmosis in potato cylinders\",\"dilution of sugar solutions\",\"independent, dependent and control variables\",\"planning an investigation with temperature\",\"iodine test for starch\",\"magnification calculation and significant figures\"]}",
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-70": {
   "context": "Fig. 2.1 is a photograph of a leaf from a beet plant.",
@@ -143,14 +353,16 @@
   "status": "done",
   "warnings": [
    "the parts add up to 16 marks but the question is tagged 20",
-   "the mark scheme adds up to 20 marks but the parts to 16",
-   "(a)(i): 4 marks but only 3 mark points"
+   "the mark scheme adds up to 20 marks but the parts to 16"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 9022,
   "tokens_out": 1622,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(i): 4 marks but only 3 mark points"
+  ]
  },
  "p6-97": {
   "context": "A student wanted to investigate a garden ecosystem.\n\nShe counted the number of insects caught in spider webs in one small section of the garden.\n\nShe found six spider webs in the small section of garden sampled.\n\nDiagrams of the spider webs are shown in Fig. 2.1. Each black dot represents one insect caught in a spider web.",
@@ -369,14 +581,15 @@
    "ratio of animals to plants"
   ],
   "status": "done",
-  "warnings": [
-   "(c)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 10332,
   "tokens_out": 2062,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(c)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p6-105": {
   "context": "",
@@ -603,14 +816,15 @@
    "planning an investigation of light intensity"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(i): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 9662,
   "tokens_out": 2106,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(i): 4 marks but only 3 mark points"
+  ]
  },
  "p6-22": {
   "context": "",
@@ -1367,14 +1581,182 @@
   "updated": "2026-12-10T00:27:15+00:00"
  },
  "p6-74": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigated the effect of temperature on the rate of rising of bread dough.\n\nStep 1 The student made bread dough by mixing water, sugar, yeast and flour in a beaker.\nStep 2 The student used their hands to divide the dough into two pieces of similar size.\nStep 3 The student placed one piece of dough into a transparent plastic cup labelled C and one piece into a transparent plastic cup labelled W. They pushed each piece of dough to the bottom of the cup.\nStep 4 The student measured the height of the dough in each cup. They took their measurement from the base of the cup to the highest point of the dough.\nStep 5 The student put cup C into a cool water-bath and cup W into a warm water-bath. The cups were left in the water-baths for 10 minutes.\nStep 6 After 10 minutes the cups were removed from the water-baths. The maximum height of the dough in cup C and in cup W was measured.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Four drawings of tapering transparent plastic cups containing grey bread dough. Top row is step 4: cup C and cup W, dough at similar low height in each. Bottom row is step 6: cup C has dough at about the same height as in step 4 (slightly higher); cup W has dough much higher, near the upper part of the cup. Labels: plastic cup and bread dough (pointing to cup wall and dough in step 4 cup C). Cups labelled C and W beneath each."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 4,
+    "text": "Fig. 1.1 shows the height of the dough in each cup in step 4 and step 6.\n\nPrepare a table to record the results of this investigation in the space provided.\n\nMeasure the maximum height of the dough in each cup in Fig. 1.1.\n\nDraw lines on Fig. 1.1 to show where you took each of these measurements.\n\nRecord these measurements in your table."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Calculate the change in the height of the dough in cup C and in cup W between step 4 and step 6.\n\nC\nW"
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "State a conclusion for these results."
+   },
+   {
+    "label": "(a)(iv)",
+    "marks": 1,
+    "text": "Identify the independent variable (the variable that was changed) in this investigation."
+   },
+   {
+    "label": "(a)(v)",
+    "marks": 1,
+    "text": "Identify the dependent variable (the variable that was measured) in this investigation."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "text": "Identify one possible source of error in step 2 and describe how the method could be improved to avoid this error.\n\nerror\nimprovement"
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "Explain why a more valid conclusion can be made by comparing the change in heights rather than the final heights of the dough."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "State the test that could be used to show that starch was present in a sample of bread dough.\n\nGive a positive test result.\n\ntest\npositive result"
+   },
+   {
+    "label": "(d)",
+    "marks": 0,
+    "text": "The dough mixture in step 1 contained 50 g of flour, 3 g of sugar and 2 g of yeast. Carbon dioxide gas is produced when yeast respires. The gas causes the dough to rise."
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "text": "State the name of an indicator which could be used to show that the gas is carbon dioxide and give the positive test result for this indicator.\n\nindicator\npositive test result"
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 6,
+    "text": "Plan an investigation to determine the effect of the mass of sugar on the volume of carbon dioxide produced by a yeast suspension."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 4,
+    "points": [
+     "table with a line between headings and data and a minimum of two columns or rows;",
+     "correct headings for column / rows given;",
+     "record of four correct heights ± 1 mm;",
+     "a horizontal or vertical line draw on at least two cups on Fig. 1.1 indicating where measurements were taken;",
+     "Example table: cup | start height / mm | end height / mm; cool 36 (35 – 37), 45 (44 – 46); warm 39 (38 – 40), 67 (66 – 68)"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "C = 9 mm / 0.9 cm",
+     "W = 28 mm / 2.8 cm",
+     "ecf for incorrect initial measurements"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "points": [
+     "at high(er) temperatures, the dough rises more / more carbon dioxide is produced / AW / ora",
+     "ecf from candidate's data"
+    ]
+   },
+   {
+    "label": "(a)(iv)",
+    "marks": 1,
+    "points": [
+     "temperature;"
+    ]
+   },
+   {
+    "label": "(a)(v)",
+    "marks": 1,
+    "points": [
+     "(maximum) height (of dough) / distance from bottom of cup to top of dough;"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 2,
+    "points": [
+     "error: the dough was not accurately divided into two / AW;",
+     "improvement: measure the mass / use the same mass / use a balance / AW (to ensure both dough sections have equal mass);"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "idea of the height of the dough at the beginning was not identical in both cups;"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "add iodine (solution / reagent);",
+     "blue-black (colour);"
+    ]
+   },
+   {
+    "label": "(d)(i)",
+    "marks": 2,
+    "points": [
+     "hydrogencarbonate (indicator);",
+     "yellow / orange (colour);",
+     "or",
+     "limewater;",
+     "cloudy / white / milky / chalky;"
+    ]
+   },
+   {
+    "label": "(d)(ii)",
+    "marks": 6,
+    "points": [
+     "independent variable: 1 at least two different masses or amounts of sugar used / masses stated;",
+     "given method: 2 putting dough, into same sized cups / containers;",
+     "3 measuring height / volume of dough;",
+     "new method: 4 described method of maintaining temperature;",
+     "5 a detail of using the yeast suspension;",
+     "6 measurement method; e.g. gas syringe / delivery tube and water displacement / delivery tube and counting bubbles / measuring height of foam formed / bubbling gas through (named) indicator",
+     "dependent variable: 7 measure volume of gas (carbon dioxide) produced in set time / measure time to produce set volume of gas / measure time for positive indicator result;",
+     "variables kept constant: 8 and 9 any two from: ;; temperature for all samples; species / age / source, of yeast; type of sugar / sugar from same sample; mass of yeast / concentration of yeast (suspension) / volume of yeast (suspension); pH / use of buffer",
+     "other: 10 two or more repeats / replicates;",
+     "11 wear goggles / eye protection;",
+     "12 AVP; e.g. control experiments described"
+    ]
+   }
+  ],
+  "concepts": [
+   "effect of temperature on yeast respiration and dough rising",
+   "independent and dependent variables",
+   "controlling variables and sources of error",
+   "starch test with iodine",
+   "carbon dioxide tests: hydrogencarbonate indicator, limewater",
+   "planning an investigation of sugar mass on CO2 volume"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 10653,
   "tokens_out": 2616,
-  "raw": "{\n \"context\": \"A student investigated the effect of temperature on the rate of rising of bread dough.\\n\\nStep 1 The student made bread dough by mixing water, sugar, yeast and flour in a beaker.\\nStep 2 The student used their hands to divide the dough into two pieces of similar size.\\nStep 3 The student placed one piece of dough into a transparent plastic cup labelled C and one piece into a transparent plastic cup labelled W. They pushed each piece of dough to the bottom of the cup.\\nStep 4 The student measured the height of the dough in each cup. They took their measurement from the base of the cup to the highest point of the dough.\\nStep 5 The student put cup C into a cool water-bath and cup W into a warm water-bath. The cups were left in the water-baths for 10 minutes.\\nStep 6 After 10 minutes the cups were removed from the water-baths. The maximum height of the dough in cup C and in cup W was measured.\",\n \"tables\": [],\n \"figures\": [\n  {\n   \"label\": \"Fig. 1.1\",\n   \"description\": \"Four drawings of tapering transparent plastic cups containing grey bread dough. Top row is step 4: cup C and cup W, dough at similar low height in each. Bottom row is step 6: cup C has dough at about the same height as in step 4 (slightly higher); cup W has dough much higher, near the upper part of the cup. Labels: plastic cup and bread dough (pointing to cup wall and dough in step 4 cup C). Cups labelled C and W beneath each.\"\n  }\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 4, \"text\": \"Fig. 1.1 shows the height of the dough in each cup in step 4 and step 6.\\n\\nPrepare a table to record the results of this investigation in the space provided.\\n\\nMeasure the maximum height of the dough in each cup in Fig. 1.1.\\n\\nDraw lines on Fig. 1.1 to show where you took each of these measurements.\\n\\nRecord these measurements in your table.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"text\": \"Calculate the change in the height of the dough in cup C and in cup W between step 4 and step 6.\\n\\nC\\nW\"},\n  {\"label\": \"(a)(iii)\", \"marks\": 1, \"text\": \"State a conclusion for these results.\"},\n  {\"label\": \"(a)(iv)\", \"marks\": 1, \"text\": \"Identify the independent variable (the variable that was changed) in this investigation.\"},\n  {\"label\": \"(a)(v)\", \"marks\": 1, \"text\": \"Identify the dependent variable (the variable that was measured) in this investigation.\"},\n  {\"label\": \"(b)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(b)(i)\", \"marks\": 2, \"text\": \"Identify one possible source of error in step 2 and describe how the method could be improved to avoid this error.\\n\\nerror\\nimprovement\"},\n  {\"label\": \"(b)(ii)\", \"marks\": 1, \"text\": \"Explain why a more valid conclusion can be made by comparing the change in heights rather than the final heights of the dough.\"},\n  {\"label\": \"(c)\", \"marks\": 2, \"text\": \"State the test that could be used to show that starch was present in a sample of bread dough.\\n\\nGive a positive test result.\\n\\ntest\\npositive result\"},\n  {\"label\": \"(d)\", \"marks\": 0, \"text\": \"The dough mixture in step 1 contained 50 g of flour, 3 g of sugar and 2 g of yeast. Carbon dioxide gas is produced when yeast respires. The gas causes the dough to rise.\"},\n  {\"label\": \"(d)(i)\", \"marks\": 2, \"text\": \"State the name of an indicator which could be used to show that the gas is carbon dioxide and give the positive test result for this indicator.\\n\\nindicator\\npositive test result\"},\n  {\"label\": \"(d)(ii)\", \"marks\": 6, \"text\": \"Plan an investigation to determine the effect of the mass of sugar on the volume of carbon dioxide produced by a yeast suspension.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 4, \"points\": [\"table with a line between headings and data and a minimum of two columns or rows;\", \"correct headings for column / rows given;\", \"record of four correct heights ± 1 mm;\", \"a horizontal or vertical line draw on at least two cups on Fig. 1.1 indicating where measurements were taken;\", \"Example table: cup | start height / mm | end height / mm; cool 36 (35 – 37), 45 (44 – 46); warm 39 (38 – 40), 67 (66 – 68)\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 1, \"points\": [\"C = 9 mm / 0.9 cm\", \"W = 28 mm / 2.8 cm\", \"ecf for incorrect initial measurements\"]},\n  {\"label\": \"(a)(iii)\", \"marks\": 1, \"points\": [\"at high(er) temperatures, the dough rises more / more carbon dioxide is produced / AW / ora\", \"ecf from candidate's data\"]},\n  {\"label\": \"(a)(iv)\", \"marks\": 1, \"points\": [\"temperature;\"]},\n  {\"label\": \"(a)(v)\", \"marks\": 1, \"points\": [\"(maximum) height (of dough) / distance from bottom of cup to top of dough;\"]},\n  {\"label\": \"(b)(i)\", \"marks\": 2, \"points\": [\"error: the dough was not accurately divided into two / AW;\", \"improvement: measure the mass / use the same mass / use a balance / AW (to ensure both dough sections have equal mass);\"]},\n  {\"label\": \"(b)(ii)\", \"marks\": 1, \"points\": [\"idea of the height of the dough at the beginning was not identical in both cups;\"]},\n  {\"label\": \"(c)\", \"marks\": 2, \"points\": [\"add iodine (solution / reagent);\", \"blue-black (colour);\"]},\n  {\"label\": \"(d)(i)\", \"marks\": 2, \"points\": [\"hydrogencarbonate (indicator);\", \"yellow / orange (colour);\", \"or\", \"limewater;\", \"cloudy / white / milky / chalky;\"]},\n  {\"label\": \"(d)(ii)\", \"marks\": 6, \"points\": [\"independent variable: 1 at least two different masses or amounts of sugar used / masses stated;\", \"given method: 2 putting dough, into same sized cups / containers;\", \"3 measuring height / volume of dough;\", \"new method: 4 described method of maintaining temperature;\", \"5 a detail of using the yeast suspension;\", \"6 measurement method; e.g. gas syringe / delivery tube and water displacement / delivery tube and counting bubbles / measuring height of foam formed / bubbling gas through (named) indicator\", \"dependent variable: 7 measure volume of gas (carbon dioxide) produced in set time / measure time to produce set volume of gas / measure time for positive indicator result;\", \"variables kept constant: 8 and 9 any two from: ;; temperature for all samples; species / age / source, of yeast; type of sugar / sugar from same sample; mass of yeast / concentration of yeast (suspension) / volume of yeast (suspension); pH / use of buffer\", \"other: 10 two or more repeats / replicates;\", \"11 wear goggles / eye protection;\", \"12 AVP; e.g. control experiments described\"]}\n ],\n \"concepts\": [\"effect of temperature on yeast respiration and dough rising\", \"independent and dependent variables\", \"controlling variables and sources of error\", \"starch test with iodine\", \"carbon dioxide tests: hydrogencarbonate indicator, limewater\", \"planning an investigation of sugar mass on CO2 volume\"]\n}",
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-44": {
   "context": "A student wanted to investigate the effect of different growing conditions on the rate of photosynthesis in plants.\n\nWhen photosynthesis takes place in a leaf oxygen gas is produced and this is released into the air spaces in the leaf.\n\ncarbon dioxide + water ---> glucose + oxygen\n\nWhen small discs are cut from the leaf, the gases in the air spaces in the leaf discs can be removed. This allows the leaf discs to sink when they are placed in a liquid.\n\nAs photosynthesis takes place the leaf discs start to float. The time taken for the leaf discs to float indicates the rate of photosynthesis.\n\nStep 1 A student selected two plants, X and Y, which were of the same species but were growing in two different locations.\n\nStep 2 One leaf was removed from plant X and five small discs were cut from the leaf. Each leaf disc was 8 mm in diameter.\n\nStep 3 The student placed the five leaf discs from plant X into a syringe containing 5 cm3 of 2% sodium hydrogencarbonate solution.\n\nStep 4 The student removed the air from the air spaces in the leaf discs from plant X by pulling and releasing the syringe plunger as shown in Fig. 1.1a. The leaf discs then sank to the bottom of the syringe as shown in Fig. 1.1b.\n\nStep 5 The five leaf discs from plant X were removed from the syringe and each one was placed into a separate test-tube in a test-tube rack.\n\n2% sodium hydrogencarbonate solution was poured into each test-tube to a height of approximately 5 cm from the bottom of the test-tube. This is shown in Fig. 1.2.\n\nStep 6 A lamp was placed at a distance of 10 cm from the edge of the test-tube rack. This is shown in Fig. 1.3.\n\nStep 7 The lamp was switched on and a timer was started. The time taken for each of the five leaf discs to start to rise to the surface of the liquid in the test-tube was recorded.\n\nStep 8 The student repeated steps 2 to 7 for the five leaf discs from plant Y.\n\nThe student's results are shown in Fig. 1.4.",
@@ -1686,14 +2068,15 @@
    "reading thermometer and syringe scales"
   ],
   "status": "done",
-  "warnings": [
-   "(b): 6 marks but only 5 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 9893,
   "tokens_out": 3061,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b): 6 marks but only 5 mark points"
+  ]
  },
  "p6-102": {
   "context": "A student investigated the effect of glucose concentration on the rate of anaerobic respiration in yeast.\n\nAnaerobic respiration in yeast breaks down glucose to form ethanol and carbon dioxide.\n\nAnaerobic respiration in yeast causes the blue dye, methylene blue, to become colourless. The time taken for the blue colour to disappear can be used as a measure of the rate of anaerobic respiration in yeast.\n\nThe student used this method:\n\nStep 1 Label one test-tube 0.0%, one test-tube 0.5% and one test-tube 1.0%.\nStep 2 Put 5.0 cm3 of water into the test-tube labelled 0.0%.\nStep 3 Put 2.5 cm3 of 1.0% glucose solution and 2.5 cm3 of water into the test-tube labelled 0.5%.\nStep 4 Put 5.0 cm3 of 1.0% glucose solution into the test-tube labelled 1.0%.\nStep 5 Stir the contents of the beaker containing the yeast suspension with the glass rod.\nStep 6 Add 5.0 cm3 of the yeast suspension to each of the test-tubes labelled 0.0%, 0.5% and 1.0%.\nStep 7 Put all three test-tubes into a water-bath at 40 °C.\nStep 8 Start the stop-clock and wait for three minutes.\nStep 9 After three minutes, remove the test-tubes from the water-bath and place them in a test-tube rack.\nStep 10 Use a pipette to add one drop of methylene blue dye to each of the test-tubes. Carefully mix the contents of each test-tube with the glass rod.\nStep 11 Use a second pipette to slowly add a layer of oil to each of the test-tubes.\n\nThe layer of oil will float on top of the yeast suspension and methylene blue mixture, as shown in Fig. 1.1.\n\nStep 12 Put the test-tubes back into the water-bath and restart the stop-clock.\nStep 13 Measure the time taken for the blue colour in each of the test-tubes to disappear.\nRecord the time taken in seconds for each test-tube.\n\nThe student stopped timing if the blue colour had not disappeared after 10 minutes. They recorded this result as >600 in their table.\n\nThe stop-clocks from step 13 are shown in Fig. 1.2.",
@@ -2147,14 +2530,15 @@
    "apparatus for heating and measuring mass"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6877,
   "tokens_out": 1283,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points"
+  ]
  },
  "p6-59": {
   "context": "A student investigated the effect of temperature on water uptake in celery stalks.\n\nWater is transported in the xylem tissue in plant stems.\n\nStep 1 One celery stalk was placed into a beaker containing warm red stain. Another celery stalk was placed into a beaker containing cool red stain.\n\nThis is shown in Fig 1.1.\n\nStep 2 Both celery stalks were left in the red stain for 10 minutes.\n\nStep 3 After 10 minutes the celery stalks were removed from the red stain.\n\nStep 4 A 5 mm section was cut from the end of the celery stalk which had been in the warm red stain, as shown in Fig. 1.2.\n\nStep 5 The section was inspected for the presence of the red stain in the xylem tissue in the celery stalk, as shown in Fig. 1.3.\n\nStep 6 If the red stain was visible in the cut section, another 5 mm section was cut and the process repeated until no red stain was visible in the cut section. This allowed the student to estimate how far the red stain had moved up the celery stalk.\n\nStep 7 Steps 4 to 6 were repeated for the celery stalk which had been in the cool red stain.",
@@ -4867,14 +5251,15 @@
    "iodine test for starch"
   ],
   "status": "done",
-  "warnings": [
-   "(a): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 12651,
   "tokens_out": 2528,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a): 2 marks but only 1 mark points"
+  ]
  },
  "p6-132": {
   "context": "",
@@ -5589,14 +5974,16 @@
   "status": "done",
   "warnings": [
    "the parts add up to 18 marks but the question is tagged 22",
-   "the mark scheme adds up to 22 marks but the parts to 18",
-   "(c)(i): 2 marks but only 1 mark points"
+   "the mark scheme adds up to 22 marks but the parts to 18"
   ],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8770,
   "tokens_out": 1928,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(c)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p6-130": {
   "context": "A student investigated the rate of respiration in yeast using different concentrations of glucose.\n\nThey used a 5% glucose solution to make a 1% glucose solution and a 4% glucose solution.\n\nThe student used this method:\n\nStep 1 Label two small test-tubes 1% and 4%.\nStep 2 Use a syringe to put 1 cm3 of 5% glucose solution into the small test-tube labelled 1%.\nPut 4 cm3 of 5% glucose solution into the small test-tube labelled 4%.\nStep 3 Use a clean syringe to put 4 cm3 of distilled water into the small test-tube labelled 1%.\nPut 1 cm3 of distilled water into the small test-tube labelled 4%.\nStep 4 Pour yeast suspension into the small test-tube labelled 1% until it is completely full.\nStep 5 Keep the small test-tube upright and carefully place a large test-tube over the top of the small test-tube labelled 1%. Push the small test-tube up to the top of the large test-tube, as shown in Fig. 1.1A. Quickly invert the test-tubes, as shown in Fig. 1.1B.\nStep 6 Put the large test-tube and the small test-tube labelled 1% into a warm water-bath, as shown in Fig. 1.1C.\nStep 7 Start the stop-clock and wait for five minutes.\nStep 8 After five minutes, stop the stop-clock and use a ruler to measure the height of the yeast suspension in the large test-tube, as shown in Fig. 1.2.\nStep 9 Remove the test-tubes from the warm water-bath and discard them.\nStep 10 Pour yeast suspension into the small test-tube labelled 4% until it is completely full.\nStep 11 Repeat steps 5 to 8 with the small test-tube labelled 4%.",
@@ -5931,15 +6318,16 @@
    "biological drawing"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(ii): 3 marks but only 2 mark points",
-   "(b)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 6481,
   "tokens_out": 1547,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(ii): 3 marks but only 2 mark points",
+   "(b)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p6-6": {
   "context": "Fig. 1.1 shows some raisins, which are made by drying grapes. Raisins contain high concentrations of sugars.\n\nOsmosis is the movement of water across a partially permeable membrane from a dilute solution to a concentrated solution.\n\nA student investigated the effect of temperature on the rate of osmosis.\n\nStep 1 The student labelled one empty beaker cold and one empty beaker hot.\nStep 2 50 cm3 of cold water was poured into the cold beaker.\nStep 3 10 raisins were lined up along a ruler. Each raisin was touching end to end.\nStep 4 The total length of the line of 10 raisins was measured. The student recorded this measurement in their notebook.\nStep 5 The group of 10 raisins was placed in the cold beaker.\nStep 6 50 cm3 of hot water was poured into the hot beaker.\nStep 7 A second group of 10 raisins was lined up along the ruler, each touching end to end. The length of the line was measured and recorded. Fig. 1.2 shows the measurements the student recorded during step 4 and step 7.\nStep 8 The second group of 10 raisins was placed in the hot beaker.\nStep 9 The temperatures of the water in each beaker were measured. The thermometers are shown in Fig. 1.3.\nStep 10 A stop-clock was started.\nStep 11 After 20 minutes, the raisins were removed from the cold beaker.\nStep 12 The cold beaker raisins were lined up along the ruler, touching end to end and the total length of the 10 raisins was measured.\nStep 13 Step 11 and step 12 were repeated for the hot beaker raisins.\nA drawing of the two lines of raisins from step 12 and step 13 is shown in Fig. 1.4.",
@@ -7469,14 +7857,15 @@
    "effect of temperature on protease activity"
   ],
   "status": "done",
-  "warnings": [
-   "(c)(i): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 11705,
   "tokens_out": 2807,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(c)(i): 4 marks but only 3 mark points"
+  ]
  },
  "p6-75": {
   "context": "Anaerobic respiration in yeast causes the blue dye, methylene blue, to become colourless.\n\nA student investigated the effect of temperature on the rate of respiration in yeast.\n\nStep 1 7 cm3 of a yeast suspension was put into a test-tube labelled warm. The test-tube was then placed into a beaker of warm water. The temperature of the water in the beaker was 45 °C.\n\nStep 2 7 cm3 of a yeast suspension was put into a test-tube labelled cool. The test-tube was then placed into a beaker of cool water. The temperature of the water in the beaker was 20 °C.\n\nStep 3 After three minutes, the student added five drops of methylene blue dye to the yeast suspensions in each of the test-tubes. The yeast suspensions became blue in both test-tubes.\n\nStep 4 A layer of vegetable oil was carefully poured on top of the yeast suspension in each of the test-tubes, as shown in Fig. 1.1.\n\nThe layer of oil stopped air from reaching the yeast cells in the suspension so that the conditions were anaerobic\n\nStep 5 A stop-clock was started.\n\nStep 6 The student observed the warm and cool test-tubes. When they could no longer see the blue colour they recorded the time taken for the blue colour to disappear.\n\nFig. 1.2 shows the time on the stop-clock for each test-tube at the end of step 6.\n\nStep 7 The student used a thermometer to measure the temperatures of the warm water beaker and the cool water beaker at the end of the investigation.\n\nFig. 1.3 shows the temperatures on the thermometer at the end of the investigation.",
@@ -8361,14 +8750,15 @@
    "controlled and independent variables"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(i): 4 marks but only 3 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 9707,
   "tokens_out": 2175,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(i): 4 marks but only 3 mark points"
+  ]
  },
  "p6-61": {
   "context": "",
@@ -9377,14 +9767,201 @@
   "updated": "2026-12-10T00:27:15+00:00"
  },
  "p6-13": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Vitamin C is an important component of a balanced diet. Many health drinks contain vitamin C.\n\nA student estimated the concentration of vitamin C in a health drink by comparing it to solutions with known concentrations of vitamin C.\n\nDCPIP is an indicator for vitamin C. When added to a vitamin C solution, the blue DCPIP reacts with vitamin C and becomes colourless. Drops of DCPIP are added to the vitamin C solution until the solution remains blue.\n\nStep 1 The student labelled four beakers A, B, C and D and used the information in Table 1.1 to make the vitamin C solutions in the four labelled beakers.",
+  "tables": [
+   {
+    "label": "Table 1.1",
+    "rows": [
+     [
+      "beaker",
+      "volume of 1.00% vitamin C solution / cm3",
+      "volume of water / cm3",
+      "final percentage concentration of vitamin C"
+     ],
+     [
+      "A",
+      "10",
+      "30",
+      "0.25"
+     ],
+     [
+      "B",
+      "20",
+      "20",
+      "0.50"
+     ],
+     [
+      "C",
+      "30",
+      "10",
+      ""
+     ],
+     [
+      "D",
+      "40",
+      "0",
+      "1.00"
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Two tilted cards of results. Trial 1: test-tube A = 6 drops, B = 13 drops, C = 18 drops, D = 23 drops. Trial 2: test-tube A = 4 drops, B = 11 drops, C = 18 drops, D = 21 drops."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "text": "Complete Table 1.1 by calculating the final percentage concentration of vitamin C in beaker C."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 5,
+    "text": "Step 2 A syringe was used to transfer 0.5 cm3 of the vitamin C solution from beaker A into a test-tube labelled A.\nStep 3 The student filled a dropping pipette with a 1% DCPIP solution and added one drop at a time to test-tube A. The blue colour disappeared as vitamin C reacted with the DCPIP. The number of drops was counted as they were added to the test-tube.\nStep 4 The student stopped adding drops of DCPIP to test-tube A when the solution remained blue in colour when a drop was added. The total number of drops of DCPIP added was recorded.\nStep 5 The student then repeated steps 2 to 4 using the solutions from beakers B, C and D and test-tubes labelled B, C and D.\nStep 6 The student then repeated steps 2 to 5 to obtain a second set of results.\nThe student's results are shown in Fig. 1.1.\nPrepare a table to record the results shown in Fig. 1.1.\nYour table should include the average of the two trials."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "State a conclusion for the student's results."
+   },
+   {
+    "label": "(a)(iv)",
+    "marks": 1,
+    "text": "Suggest why the student repeated the investigation."
+   },
+   {
+    "label": "(a)(v)",
+    "marks": 1,
+    "text": "Step 7 The student put 0.5 cm3 of health drink H into a clean test-tube. They then added drops of 1% DCPIP to the test-tube until the solution in the test-tube remained blue.\nA total of 10 drops of DCPIP were added to the sample of health drink H.\nEstimate the percentage concentration of vitamin C in health drink H, using the information in Table 1.1, your table in 1(a)(ii) and step 7."
+   },
+   {
+    "label": "(a)(vi)",
+    "marks": 2,
+    "text": "Suggest two improvements to the method that would allow a more precise estimation of the vitamin C concentration in health drink H."
+   },
+   {
+    "label": "(a)(vii)",
+    "marks": 2,
+    "text": "Identify two variables that were kept constant in this investigation."
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "text": "Explain why counting the number of drops of DCPIP is not accurate."
+   },
+   {
+    "label": "(c)",
+    "marks": 5,
+    "text": "The manufacturers of health drink H claim that it also contains protein and glucose.\nDescribe how you would test health drink H for protein and glucose.\nInclude the results for a positive test."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 1,
+    "points": [
+     "0.75"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 5,
+    "points": [
+     "table with minimum two columns and a header row",
+     "suitable headings",
+     "additional columns for two trials and average with appropriate headings",
+     "eight values recorded",
+     "four correct averages calculated",
+     "e.g. concentration 0.25: trial 1 = 6, trial 2 = 4, average 5; 0.50: 13, 11, 12; 0.75: 18, 18, 18; 1.00: 23, 21, 22"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "points": [
+     "higher concentrations of vitamin C require greater number of drops of DCPIP; ora"
+    ]
+   },
+   {
+    "label": "(a)(iv)",
+    "marks": 1,
+    "points": [
+     "to identify anomalous results / AW"
+    ]
+   },
+   {
+    "label": "(a)(v)",
+    "marks": 1,
+    "points": [
+     "a value in range of 0.26 to 0.50 (%)"
+    ]
+   },
+   {
+    "label": "(a)(vi)",
+    "marks": 2,
+    "points": [
+     "any two from:",
+     "repeat the measurement for H",
+     "use intermediate concentrations / AW",
+     "measure the volume of DCPIP instead of drops",
+     "use a larger volume of vitamin C / lower DCPIP concentration",
+     "shake after adding each drop",
+     "keep temperature constant",
+     "AVP; e.g. plot results / values on a graph and read off value for 10 drops from a line of best fit"
+    ]
+   },
+   {
+    "label": "(a)(vii)",
+    "marks": 2,
+    "points": [
+     "any two from:",
+     "concentration of DCPIP",
+     "volume of vitamin C solution",
+     "type of indicator"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 1,
+    "points": [
+     "any one from:",
+     "drop size is variable / unknown drop size",
+     "unable to determine exact end-point as it may be between two drops / AW"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 5,
+    "points": [
+     "protein",
+     "biuret (solution / reagent)",
+     "purple colour",
+     "glucose",
+     "Benedict's (solution / reagent)",
+     "heat",
+     "(brick-)red / orange / yellow / green, colour"
+    ]
+   }
+  ],
+  "concepts": [
+   "DCPIP test for vitamin C",
+   "serial dilution and percentage concentration",
+   "repeats and averages, anomalous results",
+   "control variables and precision",
+   "biuret test for protein",
+   "Benedict's test for glucose"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 8901,
   "tokens_out": 2117,
-  "raw": "{\"context\":\"Vitamin C is an important component of a balanced diet. Many health drinks contain vitamin C.\\n\\nA student estimated the concentration of vitamin C in a health drink by comparing it to solutions with known concentrations of vitamin C.\\n\\nDCPIP is an indicator for vitamin C. When added to a vitamin C solution, the blue DCPIP reacts with vitamin C and becomes colourless. Drops of DCPIP are added to the vitamin C solution until the solution remains blue.\\n\\nStep 1 The student labelled four beakers A, B, C and D and used the information in Table 1.1 to make the vitamin C solutions in the four labelled beakers.\",\"tables\":[{\"label\":\"Table 1.1\",\"rows\":[[\"beaker\",\"volume of 1.00% vitamin C solution / cm3\",\"volume of water / cm3\",\"final percentage concentration of vitamin C\"],[\"A\",\"10\",\"30\",\"0.25\"],[\"B\",\"20\",\"20\",\"0.50\"],[\"C\",\"30\",\"10\",\"\"],[\"D\",\"40\",\"0\",\"1.00\"]]}],\"figures\":[{\"label\":\"Fig. 1.1\",\"description\":\"Two tilted cards of results. Trial 1: test-tube A = 6 drops, B = 13 drops, C = 18 drops, D = 23 drops. Trial 2: test-tube A = 4 drops, B = 11 drops, C = 18 drops, D = 21 drops.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(a)(i)\",\"marks\":1,\"text\":\"Complete Table 1.1 by calculating the final percentage concentration of vitamin C in beaker C.\"},{\"label\":\"(a)(ii)\",\"marks\":5,\"text\":\"Step 2 A syringe was used to transfer 0.5 cm3 of the vitamin C solution from beaker A into a test-tube labelled A.\\nStep 3 The student filled a dropping pipette with a 1% DCPIP solution and added one drop at a time to test-tube A. The blue colour disappeared as vitamin C reacted with the DCPIP. The number of drops was counted as they were added to the test-tube.\\nStep 4 The student stopped adding drops of DCPIP to test-tube A when the solution remained blue in colour when a drop was added. The total number of drops of DCPIP added was recorded.\\nStep 5 The student then repeated steps 2 to 4 using the solutions from beakers B, C and D and test-tubes labelled B, C and D.\\nStep 6 The student then repeated steps 2 to 5 to obtain a second set of results.\\nThe student's results are shown in Fig. 1.1.\\nPrepare a table to record the results shown in Fig. 1.1.\\nYour table should include the average of the two trials.\"},{\"label\":\"(a)(iii)\",\"marks\":1,\"text\":\"State a conclusion for the student's results.\"},{\"label\":\"(a)(iv)\",\"marks\":1,\"text\":\"Suggest why the student repeated the investigation.\"},{\"label\":\"(a)(v)\",\"marks\":1,\"text\":\"Step 7 The student put 0.5 cm3 of health drink H into a clean test-tube. They then added drops of 1% DCPIP to the test-tube until the solution in the test-tube remained blue.\\nA total of 10 drops of DCPIP were added to the sample of health drink H.\\nEstimate the percentage concentration of vitamin C in health drink H, using the information in Table 1.1, your table in 1(a)(ii) and step 7.\"},{\"label\":\"(a)(vi)\",\"marks\":2,\"text\":\"Suggest two improvements to the method that would allow a more precise estimation of the vitamin C concentration in health drink H.\"},{\"label\":\"(a)(vii)\",\"marks\":2,\"text\":\"Identify two variables that were kept constant in this investigation.\"},{\"label\":\"(b)\",\"marks\":1,\"text\":\"Explain why counting the number of drops of DCPIP is not accurate.\"},{\"label\":\"(c)\",\"marks\":5,\"text\":\"The manufacturers of health drink H claim that it also contains protein and glucose.\\nDescribe how you would test health drink H for protein and glucose.\\nInclude the results for a positive test.\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":1,\"points\":[\"0.75\"]},{\"label\":\"(a)(ii)\",\"marks\":5,\"points\":[\"table with minimum two columns and a header row\",\"suitable headings\",\"additional columns for two trials and average with appropriate headings\",\"eight values recorded\",\"four correct averages calculated\",\"e.g. concentration 0.25: trial 1 = 6, trial 2 = 4, average 5; 0.50: 13, 11, 12; 0.75: 18, 18, 18; 1.00: 23, 21, 22\"]},{\"label\":\"(a)(iii)\",\"marks\":1,\"points\":[\"higher concentrations of vitamin C require greater number of drops of DCPIP; ora\"]},{\"label\":\"(a)(iv)\",\"marks\":1,\"points\":[\"to identify anomalous results / AW\"]},{\"label\":\"(a)(v)\",\"marks\":1,\"points\":[\"a value in range of 0.26 to 0.50 (%)\"]},{\"label\":\"(a)(vi)\",\"marks\":2,\"points\":[\"any two from:\",\"repeat the measurement for H\",\"use intermediate concentrations / AW\",\"measure the volume of DCPIP instead of drops\",\"use a larger volume of vitamin C / lower DCPIP concentration\",\"shake after adding each drop\",\"keep temperature constant\",\"AVP; e.g. plot results / values on a graph and read off value for 10 drops from a line of best fit\"]},{\"label\":\"(a)(vii)\",\"marks\":2,\"points\":[\"any two from:\",\"concentration of DCPIP\",\"volume of vitamin C solution\",\"type of indicator\"]},{\"label\":\"(b)\",\"marks\":1,\"points\":[\"any one from:\",\"drop size is variable / unknown drop size\",\"unable to determine exact end-point as it may be between two drops / AW\"]},{\"label\":\"(c)\",\"marks\":5,\"points\":[\"protein\",\"biuret (solution / reagent)\",\"purple colour\",\"glucose\",\"Benedict's (solution / reagent)\",\"heat\",\"(brick-)red / orange / yellow / green, colour\"]}],\"concepts\":[\"DCPIP test for vitamin C\",\"serial dilution and percentage concentration\",\"repeats and averages, anomalous results\",\"control variables and precision\",\"biuret test for protein\",\"Benedict's test for glucose\"]}",
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-66": {
   "context": "",
@@ -9655,14 +10232,180 @@
   "updated": "2026-12-10T00:27:15+00:00"
  },
  "p6-111": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "A student investigated the movement of water across a membrane by osmosis.\n\nDialysis tubing is made from a type of membrane that is partially permeable. Only small molecules such as water can pass through this membrane.\n\nThe student used this method:\n\nStep 1 Label two test-tubes S and W.\nStep 2 Put 20 cm3 of distilled water into each of the labelled test-tubes.\nStep 3 Take a piece of dialysis tubing and knot it at one end to form a bag.\nStep 4 Put 6 cm3 of sucrose solution into the open end of the dialysis tubing bag.\nStep 5 Rinse the outside of the dialysis tubing bag with distilled water.\nStep 6 Use a ruler to measure the distance from the knot at the bottom of the dialysis tubing bag to the bottom of the meniscus in the bag, as shown in Fig. 1.1.\nStep 7 Place the dialysis tubing bag into test-tube S. Fold the open end of the bag over the top of the test-tube. Use an elastic band to hold the dialysis tubing in place, as shown in Fig. 1.2.\nStep 8 Repeat steps 3 to 7 using test-tube W and 6 cm3 of distilled water instead of sucrose solution in step 4.\nStep 9 Place both test-tubes into a hot water-bath for 15 minutes.\nStep 10 After 15 minutes, remove test-tubes S and W from the hot water-bath and put them into a test-tube rack.\nStep 11 Remove the dialysis tubing bag from test-tube S. Use the ruler to re-measure the distance from the knot at the bottom of the dialysis tubing bag to the bottom of the meniscus in the bag.\nStep 12 Repeat step 11 with test-tube W.",
+  "tables": [],
+  "figures": [
+   {
+    "label": "Fig. 1.1",
+    "description": "Drawing of a dialysis tubing bag held by a finger and thumb at the top, knotted end at the bottom. Labels: finger and thumb holding the dialysis tubing bag, bottom of the meniscus, knotted end, distance to measure (a vertical bar from the knot to the bottom of the meniscus)."
+   },
+   {
+    "label": "Fig. 1.2",
+    "description": "Test-tube containing a dialysis tubing bag with sucrose solution, knotted end at the bottom, open end folded over the top of the tube and held by an elastic band. Labels: elastic band, top of the open end of the dialysis tubing bag folded over, sucrose solution, dialysis tubing bag, distilled water, knotted end, test-tube."
+   },
+   {
+    "label": "Fig. 1.3",
+    "description": "Four drawings of dialysis tubing bags with knot at the bottom and a meniscus line: bag from test-tube S at 0 minutes, S at 15 minutes (meniscus higher up), bag from test-tube W at 0 minutes, W at 15 minutes (meniscus at about the same height). No scale is given; students measure with a ruler."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)",
+    "marks": 0,
+    "text": "Fig. 1.3 shows the student's dialysis tubing bags from test-tubes S and W at 0 minutes and 15 minutes."
+   },
+   {
+    "label": "(a)(i)",
+    "marks": 3,
+    "text": "Measure the distance from the knot at the bottom of the dialysis tubing bag to the bottom of the meniscus in the bag for all four dialysis tubing bags shown in Fig. 1.3.\n\n(Fig. 1.1. shows where the measurements should be taken on the dialysis tubing bags.)\n\nPrepare a table and record your measurements from Fig. 1.3 in your table."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "text": "Calculate the change in distance from the knot to the meniscus of the solution in the dialysis tubing bag in test-tubes S and W."
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "text": "State a conclusion for this investigation."
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "text": "Suggest a suitable piece of equipment that could be used to measure the distilled water in step 2."
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "text": "Suggest why the dialysis tubing bag was rinsed in step 5."
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 1,
+    "text": "Explain why water was used instead of sucrose solution in the dialysis tubing bag in test-tube W."
+   },
+   {
+    "label": "(b)(iv)",
+    "marks": 2,
+    "text": "Identify two variables that were kept constant in this investigation."
+   },
+   {
+    "label": "(b)(v)",
+    "marks": 1,
+    "text": "This investigation was only done once.\n\nExplain why it is better to repeat an investigation."
+   },
+   {
+    "label": "(b)(vi)",
+    "marks": 1,
+    "text": "Suggest an alternative method of measuring the movement of water in dialysis tubing bags."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "Sucrose is made from glucose and fructose.\n\nGlucose and fructose are reducing sugars.\n\nDescribe how you could test for the presence of reducing sugars."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 3,
+    "points": [
+     "table drawn with minimum of three columns and a header line",
+     "suitable headings for (test-)tube and distance with units in mm or cm",
+     "recording of four correct measurements (for both S and W, each at 0 minutes and 15 minutes)",
+     "Guidance: S0, W0, W15 = 53.5±2 mm, S15 = 65.0±2 mm"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 1,
+    "points": [
+     "correct calculation from candidate's results for S and W"
+    ]
+   },
+   {
+    "label": "(a)(iii)",
+    "marks": 1,
+    "points": [
+     "water has moved into, bag S / the sucrose solution"
+    ]
+   },
+   {
+    "label": "(b)(i)",
+    "marks": 1,
+    "points": [
+     "measuring cylinder / AVP"
+    ]
+   },
+   {
+    "label": "(b)(ii)",
+    "marks": 1,
+    "points": [
+     "to remove any sucrose solution (from the outside of the dialysis tubing bag)"
+    ]
+   },
+   {
+    "label": "(b)(iii)",
+    "marks": 1,
+    "points": [
+     "to ensure that it was the sucrose that was causing the effect / AW"
+    ]
+   },
+   {
+    "label": "(b)(iv)",
+    "marks": 2,
+    "points": [
+     "any two from:",
+     "volume of water in the test-tubes",
+     "volume of liquid in the tubing bag / AW",
+     "time (dialysis tubing bags left in, test-tubes / the water-bath)",
+     "temperature (of the water-bath)",
+     "type of dialysis, tubing / bag",
+     "where the measurements were taken from"
+    ]
+   },
+   {
+    "label": "(b)(v)",
+    "marks": 1,
+    "points": [
+     "to identify anomalous results / AW"
+    ]
+   },
+   {
+    "label": "(b)(vi)",
+    "marks": 1,
+    "points": [
+     "any one from:",
+     "measure the height of the liquid in the test-tube (at the start and end)",
+     "measure the volume (inside the bag / in the test tube)",
+     "measure the, mass of the liquid in bag / water in the test-tube"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "add Benedict's (solution / reagent)",
+     "heat"
+    ]
+   }
+  ],
+  "concepts": [
+   "osmosis across a partially permeable membrane",
+   "dialysis tubing",
+   "control experiment",
+   "controlled variables",
+   "repeats and anomalous results",
+   "Benedict's test for reducing sugars"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 10627,
   "tokens_out": 2465,
-  "raw": "{\"context\":\"A student investigated the movement of water across a membrane by osmosis.\\n\\nDialysis tubing is made from a type of membrane that is partially permeable. Only small molecules such as water can pass through this membrane.\\n\\nThe student used this method:\\n\\nStep 1 Label two test-tubes S and W.\\nStep 2 Put 20 cm3 of distilled water into each of the labelled test-tubes.\\nStep 3 Take a piece of dialysis tubing and knot it at one end to form a bag.\\nStep 4 Put 6 cm3 of sucrose solution into the open end of the dialysis tubing bag.\\nStep 5 Rinse the outside of the dialysis tubing bag with distilled water.\\nStep 6 Use a ruler to measure the distance from the knot at the bottom of the dialysis tubing bag to the bottom of the meniscus in the bag, as shown in Fig. 1.1.\\nStep 7 Place the dialysis tubing bag into test-tube S. Fold the open end of the bag over the top of the test-tube. Use an elastic band to hold the dialysis tubing in place, as shown in Fig. 1.2.\\nStep 8 Repeat steps 3 to 7 using test-tube W and 6 cm3 of distilled water instead of sucrose solution in step 4.\\nStep 9 Place both test-tubes into a hot water-bath for 15 minutes.\\nStep 10 After 15 minutes, remove test-tubes S and W from the hot water-bath and put them into a test-tube rack.\\nStep 11 Remove the dialysis tubing bag from test-tube S. Use the ruler to re-measure the distance from the knot at the bottom of the dialysis tubing bag to the bottom of the meniscus in the bag.\\nStep 12 Repeat step 11 with test-tube W.\",\"tables\":[],\"figures\":[{\"label\":\"Fig. 1.1\",\"description\":\"Drawing of a dialysis tubing bag held by a finger and thumb at the top, knotted end at the bottom. Labels: finger and thumb holding the dialysis tubing bag, bottom of the meniscus, knotted end, distance to measure (a vertical bar from the knot to the bottom of the meniscus).\"},{\"label\":\"Fig. 1.2\",\"description\":\"Test-tube containing a dialysis tubing bag with sucrose solution, knotted end at the bottom, open end folded over the top of the tube and held by an elastic band. Labels: elastic band, top of the open end of the dialysis tubing bag folded over, sucrose solution, dialysis tubing bag, distilled water, knotted end, test-tube.\"},{\"label\":\"Fig. 1.3\",\"description\":\"Four drawings of dialysis tubing bags with knot at the bottom and a meniscus line: bag from test-tube S at 0 minutes, S at 15 minutes (meniscus higher up), bag from test-tube W at 0 minutes, W at 15 minutes (meniscus at about the same height). No scale is given; students measure with a ruler.\"}],\"parts\":[{\"label\":\"(a)\",\"marks\":0,\"text\":\"Fig. 1.3 shows the student's dialysis tubing bags from test-tubes S and W at 0 minutes and 15 minutes.\"},{\"label\":\"(a)(i)\",\"marks\":3,\"text\":\"Measure the distance from the knot at the bottom of the dialysis tubing bag to the bottom of the meniscus in the bag for all four dialysis tubing bags shown in Fig. 1.3.\\n\\n(Fig. 1.1. shows where the measurements should be taken on the dialysis tubing bags.)\\n\\nPrepare a table and record your measurements from Fig. 1.3 in your table.\"},{\"label\":\"(a)(ii)\",\"marks\":1,\"text\":\"Calculate the change in distance from the knot to the meniscus of the solution in the dialysis tubing bag in test-tubes S and W.\"},{\"label\":\"(a)(iii)\",\"marks\":1,\"text\":\"State a conclusion for this investigation.\"},{\"label\":\"(b)\",\"marks\":0,\"text\":\"\"},{\"label\":\"(b)(i)\",\"marks\":1,\"text\":\"Suggest a suitable piece of equipment that could be used to measure the distilled water in step 2.\"},{\"label\":\"(b)(ii)\",\"marks\":1,\"text\":\"Suggest why the dialysis tubing bag was rinsed in step 5.\"},{\"label\":\"(b)(iii)\",\"marks\":1,\"text\":\"Explain why water was used instead of sucrose solution in the dialysis tubing bag in test-tube W.\"},{\"label\":\"(b)(iv)\",\"marks\":2,\"text\":\"Identify two variables that were kept constant in this investigation.\"},{\"label\":\"(b)(v)\",\"marks\":1,\"text\":\"This investigation was only done once.\\n\\nExplain why it is better to repeat an investigation.\"},{\"label\":\"(b)(vi)\",\"marks\":1,\"text\":\"Suggest an alternative method of measuring the movement of water in dialysis tubing bags.\"},{\"label\":\"(c)\",\"marks\":2,\"text\":\"Sucrose is made from glucose and fructose.\\n\\nGlucose and fructose are reducing sugars.\\n\\nDescribe how you could test for the presence of reducing sugars.\"}],\"mark_scheme\":[{\"label\":\"(a)(i)\",\"marks\":3,\"points\":[\"table drawn with minimum of three columns and a header line\",\"suitable headings for (test-)tube and distance with units in mm or cm\",\"recording of four correct measurements (for both S and W, each at 0 minutes and 15 minutes)\",\"Guidance: S0, W0, W15 = 53.5±2 mm, S15 = 65.0±2 mm\"]},{\"label\":\"(a)(ii)\",\"marks\":1,\"points\":[\"correct calculation from candidate's results for S and W\"]},{\"label\":\"(a)(iii)\",\"marks\":1,\"points\":[\"water has moved into, bag S / the sucrose solution\"]},{\"label\":\"(b)(i)\",\"marks\":1,\"points\":[\"measuring cylinder / AVP\"]},{\"label\":\"(b)(ii)\",\"marks\":1,\"points\":[\"to remove any sucrose solution (from the outside of the dialysis tubing bag)\"]},{\"label\":\"(b)(iii)\",\"marks\":1,\"points\":[\"to ensure that it was the sucrose that was causing the effect / AW\"]},{\"label\":\"(b)(iv)\",\"marks\":2,\"points\":[\"any two from:\",\"volume of water in the test-tubes\",\"volume of liquid in the tubing bag / AW\",\"time (dialysis tubing bags left in, test-tubes / the water-bath)\",\"temperature (of the water-bath)\",\"type of dialysis, tubing / bag\",\"where the measurements were taken from\"]},{\"label\":\"(b)(v)\",\"marks\":1,\"points\":[\"to identify anomalous results / AW\"]},{\"label\":\"(b)(vi)\",\"marks\":1,\"points\":[\"any one from:\",\"measure the height of the liquid in the test-tube (at the start and end)\",\"measure the volume (inside the bag / in the test tube)\",\"measure the, mass of the liquid in bag / water in the test-tube\"]},{\"label\":\"(c)\",\"marks\":2,\"points\":[\"add Benedict's (solution / reagent)\",\"heat\"]}],\"concepts\":[\"osmosis across a partially permeable membrane\",\"dialysis tubing\",\"control experiment\",\"controlled variables\",\"repeats and anomalous results\",\"Benedict's test for reducing sugars\"]}",
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-24": {
   "context": "Rice contains starch. Amylase is an enzyme that catalyses the breakdown of starch to form reducing sugars.\n\nA student investigated the effect of amylase on cooked rice.\n\nThe student used this method:\n\nStep 1 Two small beakers were prepared; each beaker contained 20 g of cooked white rice. One beaker was labelled W and one beaker was labelled A.\nStep 2 Both of the beakers were put into a 40 °C water-bath.\nStep 3 A measuring cylinder was used to add 20 cm3 of distilled water to the rice in beaker W.\nStep 4 The same measuring cylinder was then used to add 20 cm3 of a 1% amylase solution to the rice in beaker A.\nStep 5 The beakers were left in the water-bath for 10 minutes.\nStep 6 One test-tube was labelled W10 and a second test-tube was labelled A10.\nStep 7 After 10 minutes, a glass rod was used to stir the contents of beaker W.\nStep 8 A clean pipette was used to remove 2 cm3 of the liquid surrounding the rice in beaker W. The 2 cm3 of liquid was put into test-tube W10.\nStep 9 Steps 7 and 8 were repeated with beaker A and test-tube A10.\nStep 10 A syringe was used to add 2 cm3 of Benedict's solution to each of test-tubes W10 and A10.\nStep 11 Test-tubes W10 and A10 were put into an 80 °C water-bath for five minutes.\nStep 12 After five minutes, the colours of the contents of test-tubes W10 and A10 were observed.\n\nThe student's observations are shown in Fig. 1.1.",
@@ -10490,14 +11233,15 @@
    "water potential and concentration of solutions"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 11143,
   "tokens_out": 2964,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p6-78": {
   "context": "Some animals live in cold places. They sometimes huddle together as shown in Fig. 1.1.\n\nA student investigated the effect of huddling on heat loss from model animals.\n\nTest-tubes containing hot water represented the animals.\n\nThe student used the method described in step 1 to step 10.\n\nStep 1 Place a test-tube in an empty beaker and put a thermometer into the test-tube.\nStep 2 Approximately half-fill the test-tube with hot water and start the stop-clock.\nStep 3 After one minute record the temperature of the hot water in the test-tube.\nFig. 1.2 is a diagram of part of the thermometer from step 3.\n\nStep 4 Record the temperature of the hot water in the test-tube every minute for a total of five minutes.\nStep 5 Put three identical test-tubes together and keep them in place with an elastic band, as shown in Fig. 1.3. Place the group of three test-tubes in an empty beaker.\nStep 6 Half-fill all three test-tubes with hot water and put a thermometer into one of the test-tubes.\nStep 7 Record the temperature in the test-tube at one minute intervals for a total of five minutes.\nStep 8 Put seven identical test-tubes together and keep them in place with an elastic band, as shown in Fig. 1.4. Place the group of seven test-tubes in an empty beaker.\nStep 9 Half-fill all seven test-tubes with hot water and put a thermometer into the central test-tube.\nStep 10 Record the temperature in the test-tube at one minute intervals for a total of five minutes.\n\nFig. 1.5 shows the results the student recorded in their notebook.",
@@ -10846,14 +11590,15 @@
    "planning an investigation"
   ],
   "status": "done",
-  "warnings": [
-   "(c)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 9767,
   "tokens_out": 2399,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(c)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p6-43": {
   "context": "Fig. 2.1 shows Asterionella, which are microscopic algae that live in fresh water.",
@@ -11400,14 +12145,15 @@
    "planning an investigation with salt and dough"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(v): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 11686,
   "tokens_out": 2611,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(v): 2 marks but only 1 mark points"
+  ]
  },
  "p6-114": {
   "context": "Photosynthesis occurs in chloroplasts. Students investigated the effect of light intensity on the rate of photosynthesis in a chloroplast suspension.\n\nThe blue dye DCPIP can be used to investigate photosynthesis. During photosynthesis, the dark-blue colour of the DCPIP changes and gradually disappears so that it becomes colourless.\n\nA chloroplast suspension that is made from spinach leaves has a green colour.\n\nThe students used this method:\n\nStep 1 Prepare a chloroplast suspension from fresh spinach leaves.\nStep 2 Label one test-tube A and another test-tube B.\nStep 3 Put 1 cm3 of the green chloroplast suspension into test-tube A and into test-tube B.\nStep 4 Put test-tubes A and B into an ice-cold water-bath for two minutes.\nStep 5 Put 5 cm3 of the blue DCPIP solution into test-tube A. Put a test-tube rack 10 cm from a bright light. Put test-tube A into the test-tube rack.\nStep 6 Turn on the light and start the stop-clock.\nStep 7 Measure the time taken for the blue liquid in test-tube A to return to a green colour.\nStep 8 Reset the stop-clock to zero.\nStep 9 Move the test-tube rack so that it is 30 cm from the bright light.\nStep 10 Put 5 cm3 of the blue DCPIP solution into test-tube B.\nPut test-tube B into the test-tube rack and start the stop-clock.\nStep 11 Measure the time taken for the blue liquid in test-tube B to return to a green colour.\n\nThe times measured in step 7 and step 11 are shown in Fig. 1.1.",
@@ -12040,14 +12786,15 @@
    "investigating effect of temperature"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(iv): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8087,
   "tokens_out": 2767,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(iv): 2 marks but only 1 mark points"
+  ]
  },
  "p6-108": {
   "context": "",
@@ -12555,14 +13302,15 @@
    "reading values from a graph"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(ii): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8646,
   "tokens_out": 1767,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(ii): 3 marks but only 2 mark points"
+  ]
  },
  "p6-71": {
   "context": "Woodlice are small animals.\n\nThe rate of respiration of a woodlouse can be measured using a simple respirometer as shown in Fig. 2.1.\n\nAs the woodlouse respires the drop of coloured liquid moves along the capillary tube.",
@@ -13040,14 +13788,151 @@
   "updated": "2026-12-10T00:27:15+00:00"
  },
  "p6-60": {
-  "status": "unusable",
-  "reason": "a part has no text",
-  "stop_reason": "end_turn",
+  "context": "Fig. 2.1 is a photomicrograph of the epidermis of a leaf. It shows epidermal cells, guard cells and stomata.\n\nEach stoma is surrounded by two guard cells containing chloroplasts.",
+  "tables": [
+   {
+    "label": "Table 2.1",
+    "rows": [
+     [
+      "feature",
+      "epidermal cell",
+      "guard cell"
+     ],
+     [
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "figures": [
+   {
+    "label": "Fig. 2.1",
+    "description": "Grey photomicrograph of leaf epidermis. A square box (tilted as a diamond) in the centre encloses two guard cells and a stoma, with a line X-Y drawn across the width of the guard cells and stoma (X at lower left, Y at upper right). Labels: stoma, epidermal cells (wavy outlines), cytoplasm, chloroplast, cell wall, guard cell. A second stoma with guard cells containing chloroplasts is on the right."
+   },
+   {
+    "label": "Fig. 2.2",
+    "description": "Line graph. x-axis: time of day (06.00, 10.00, 14.00, 18.00, 22.00, 02.00, 06.00). y-axis: rate of water loss or gain /g per unit time, 0 to 60. Solid curve transpiration: 8 at 06.00, 15 at 10.00, 45 at 14.00, 43 at 18.00, 16 at 22.00, 4 at 02.00, 5 at 06.00; peaks about 46 between 14.00 and 18.00. Dashed curve absorption: 10 at 06.00, 13 at 10.00, 30 at 14.00, 42 at 18.00, 24 at 22.00, 11 at 02.00, 10 at 06.00."
+   },
+   {
+    "label": "Fig. 2.3",
+    "description": "Apparatus diagram: a leafy shoot with its cut stem end sealed by a bung into a glass tube of water. The tube bends into a horizontal capillary tube with a scale, open at the right end with an air bubble/air labelled at the open end. A vertical reservoir with a tap, 'water to refill the capillary tube', joins the capillary tube. Labels: leafy shoot, cut end of a leafy shoot stem, water, capillary tube with a scale, air, open end of the capillary tube."
+   }
+  ],
+  "parts": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "text": "Complete table 2.1 to show two visible differences between epidermal cells and guard cells."
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 4,
+    "text": "Make a large drawing of the two guard cells and the stoma shown inside the box on Fig. 2.1."
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "text": "Measure the total width of the guard cells and stoma along the line XY on Fig. 2.1. Include the units.\n\nTotal width of the guard cells and stoma on Fig. 2.1\n\nDraw a line on your drawing in the same position as the line XY.\n\nMeasure the width of the guard cells and stoma on your drawing. Include the units.\n\nTotal width of the guard cells and stoma on your drawing\n\nCalculate the magnification of your drawing using the formula:\n\nmagnification = width on your drawing / width on Fig. 2.1\n\nShow your working and give your answer to the nearest whole number."
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "text": "Fig. 2.2 shows the rate of water gain by absorption and the rate of water loss by transpiration in a plant during a 24-hour period on a hot sunny day.\n\nCompare the trends shown in Fig. 2.2 for the absorption and transpiration of water during the 24-hour period."
+   },
+   {
+    "label": "(d)",
+    "marks": 6,
+    "text": "Fig. 2.3 shows the apparatus used to measure water uptake by a leafy shoot. The leafy shoot is sealed tightly into a glass tube which is connected to a capillary tube containing water.\n\nAs the leafy shoot loses water through its leaves it absorbs water from the apparatus. Air is pulled into the open end of the capillary tube as the water moves towards the leafy shoot.\n\nThe distance moved by the air in the capillary tube can be measured on the scale and used to calculate the volume of water absorbed by the leafy shoot.\n\nDescribe how you would use the apparatus in Fig. 2.3 to investigate the effect of temperature OR humidity on the rate of water absorption by a leafy shoot."
+   }
+  ],
+  "mark_scheme": [
+   {
+    "label": "(a)(i)",
+    "marks": 2,
+    "points": [
+     "one mark per correct row",
+     "shape: epidermis cell wavy outline; guard cell oval / bean shaped / AW",
+     "chloroplasts / cell inclusions: epidermis cell absent; guard cell present",
+     "cell wall: epidermis cell thin; guard cell thick / thick on inside edge",
+     "cell size: epidermis cell large; guard cell small",
+     "cell arrangement: epidermis cell not paired; guard cell in pairs"
+    ]
+   },
+   {
+    "label": "(a)(ii)",
+    "marks": 4,
+    "points": [
+     "outline single clear continuous lines, no shading, 2 cells drawn",
+     "drawing occupies at least 50 mm along X-Y",
+     "stoma width is about one sixth of total width of XY",
+     "cell walls drawn as double line not too wide"
+    ]
+   },
+   {
+    "label": "(b)",
+    "marks": 3,
+    "points": [
+     "(diameter of guard cells and stomata) value within the range of 31-34 mm",
+     "line drawn on candidates diagram and measurement +/-1 mm",
+     "calculated magnification"
+    ]
+   },
+   {
+    "label": "(c)",
+    "marks": 2,
+    "points": [
+     "absorption (rate) is lower than transpiration 09:00 to 18:00 / during the day / during the light ora",
+     "absorption (rate) is higher than transpiration from 18:00 to 06:00 / at night / in the dark ora",
+     "absorption peaks at 18.00 and transpiration peaks between 14:00 to 16:00 / absorption rate peaks after transpiration rate ora",
+     "transpiration rate increases faster than absorption rate",
+     "comparative data quote for both curves",
+     "rate of absorption and rate transpiration are equal between 08:00 to 09:00 / at 18:00",
+     "A times in am and pm equivalents",
+     "A some variation in the 09:00 time"
+    ]
+   },
+   {
+    "label": "(d)",
+    "marks": 6,
+    "points": [
+     "1 ref. to using at least 3 temperatures / humidity",
+     "2 ref. to (three) values for temperature / humidity; A high, medium and low for humidity and temperature",
+     "3 ref. to means of obtaining the different temperatures / humidity",
+     "4 ref. to checking that the apparatus does not leak",
+     "5 ref. to one controlled variable",
+     "6 ref. to second controlled variable; e.g. for mp 5 and mp 6: light intensity, light wavelength, wind speed, temperature or humidity",
+     "7 ref. to measuring distance moved (by the air) along capillary",
+     "8 ref. to fixed time / timing for a fixed distance",
+     "9 ref. to refilling capillary between measurements",
+     "10 ref. to at least two replicates",
+     "11 use same shoot / same number of leaves / same area of leaves",
+     "12 AVP; e.g. detail of apparatus set up e.g. cutting shoot underwater / drying leaves allow apparatus to equilibrate before taking any readings"
+    ]
+   }
+  ],
+  "concepts": [
+   "guard cells and stomata structure",
+   "drawing and magnification calculation",
+   "transpiration and water absorption trends",
+   "potometer investigation",
+   "controlling variables and replicates",
+   "effect of temperature and humidity on transpiration"
+  ],
+  "notes": [],
+  "status": "done",
+  "warnings": [],
   "model": "claude-sonnet-5-5",
+  "effort": "low",
   "tokens_in": 8734,
   "tokens_out": 2629,
-  "raw": "{\n \"context\": \"Fig. 2.1 is a photomicrograph of the epidermis of a leaf. It shows epidermal cells, guard cells and stomata.\\n\\nEach stoma is surrounded by two guard cells containing chloroplasts.\",\n \"tables\": [\n  {\"label\": \"Table 2.1\", \"rows\": [[\"feature\", \"epidermal cell\", \"guard cell\"], [\"\", \"\", \"\"], [\"\", \"\", \"\"]]}\n ],\n \"figures\": [\n  {\"label\": \"Fig. 2.1\", \"description\": \"Grey photomicrograph of leaf epidermis. A square box (tilted as a diamond) in the centre encloses two guard cells and a stoma, with a line X-Y drawn across the width of the guard cells and stoma (X at lower left, Y at upper right). Labels: stoma, epidermal cells (wavy outlines), cytoplasm, chloroplast, cell wall, guard cell. A second stoma with guard cells containing chloroplasts is on the right.\"},\n  {\"label\": \"Fig. 2.2\", \"description\": \"Line graph. x-axis: time of day (06.00, 10.00, 14.00, 18.00, 22.00, 02.00, 06.00). y-axis: rate of water loss or gain /g per unit time, 0 to 60. Solid curve transpiration: 8 at 06.00, 15 at 10.00, 45 at 14.00, 43 at 18.00, 16 at 22.00, 4 at 02.00, 5 at 06.00; peaks about 46 between 14.00 and 18.00. Dashed curve absorption: 10 at 06.00, 13 at 10.00, 30 at 14.00, 42 at 18.00, 24 at 22.00, 11 at 02.00, 10 at 06.00.\"},\n  {\"label\": \"Fig. 2.3\", \"description\": \"Apparatus diagram: a leafy shoot with its cut stem end sealed by a bung into a glass tube of water. The tube bends into a horizontal capillary tube with a scale, open at the right end with an air bubble/air labelled at the open end. A vertical reservoir with a tap, 'water to refill the capillary tube', joins the capillary tube. Labels: leafy shoot, cut end of a leafy shoot stem, water, capillary tube with a scale, air, open end of the capillary tube.\"}\n ],\n \"parts\": [\n  {\"label\": \"(a)\", \"marks\": 0, \"text\": \"\"},\n  {\"label\": \"(a)(i)\", \"marks\": 2, \"text\": \"Complete table 2.1 to show two visible differences between epidermal cells and guard cells.\"},\n  {\"label\": \"(a)(ii)\", \"marks\": 4, \"text\": \"Make a large drawing of the two guard cells and the stoma shown inside the box on Fig. 2.1.\"},\n  {\"label\": \"(b)\", \"marks\": 3, \"text\": \"Measure the total width of the guard cells and stoma along the line XY on Fig. 2.1. Include the units.\\n\\nTotal width of the guard cells and stoma on Fig. 2.1\\n\\nDraw a line on your drawing in the same position as the line XY.\\n\\nMeasure the width of the guard cells and stoma on your drawing. Include the units.\\n\\nTotal width of the guard cells and stoma on your drawing\\n\\nCalculate the magnification of your drawing using the formula:\\n\\nmagnification = width on your drawing / width on Fig. 2.1\\n\\nShow your working and give your answer to the nearest whole number.\"},\n  {\"label\": \"(c)\", \"marks\": 2, \"text\": \"Fig. 2.2 shows the rate of water gain by absorption and the rate of water loss by transpiration in a plant during a 24-hour period on a hot sunny day.\\n\\nCompare the trends shown in Fig. 2.2 for the absorption and transpiration of water during the 24-hour period.\"},\n  {\"label\": \"(d)\", \"marks\": 6, \"text\": \"Fig. 2.3 shows the apparatus used to measure water uptake by a leafy shoot. The leafy shoot is sealed tightly into a glass tube which is connected to a capillary tube containing water.\\n\\nAs the leafy shoot loses water through its leaves it absorbs water from the apparatus. Air is pulled into the open end of the capillary tube as the water moves towards the leafy shoot.\\n\\nThe distance moved by the air in the capillary tube can be measured on the scale and used to calculate the volume of water absorbed by the leafy shoot.\\n\\nDescribe how you would use the apparatus in Fig. 2.3 to investigate the effect of temperature OR humidity on the rate of water absorption by a leafy shoot.\"}\n ],\n \"mark_scheme\": [\n  {\"label\": \"(a)(i)\", \"marks\": 2, \"points\": [\"one mark per correct row\", \"shape: epidermis cell wavy outline; guard cell oval / bean shaped / AW\", \"chloroplasts / cell inclusions: epidermis cell absent; guard cell present\", \"cell wall: epidermis cell thin; guard cell thick / thick on inside edge\", \"cell size: epidermis cell large; guard cell small\", \"cell arrangement: epidermis cell not paired; guard cell in pairs\"]},\n  {\"label\": \"(a)(ii)\", \"marks\": 4, \"points\": [\"outline single clear continuous lines, no shading, 2 cells drawn\", \"drawing occupies at least 50 mm along X-Y\", \"stoma width is about one sixth of total width of XY\", \"cell walls drawn as double line not too wide\"]},\n  {\"label\": \"(b)\", \"marks\": 3, \"points\": [\"(diameter of guard cells and stomata) value within the range of 31-34 mm\", \"line drawn on candidates diagram and measurement +/-1 mm\", \"calculated magnification\"]},\n  {\"label\": \"(c)\", \"marks\": 2, \"points\": [\"absorption (rate) is lower than transpiration 09:00 to 18:00 / during the day / during the light ora\", \"absorption (rate) is higher than transpiration from 18:00 to 06:00 / at night / in the dark ora\", \"absorption peaks at 18.00 and transpiration peaks between 14:00 to 16:00 / absorption rate peaks after transpiration rate ora\", \"transpiration rate increases faster than absorption rate\", \"comparative data quote for both curves\", \"rate of absorption and rate transpiration are equal between 08:00 to 09:00 / at 18:00\", \"A times in am and pm equivalents\", \"A some variation in the 09:00 time\"]},\n  {\"label\": \"(d)\", \"marks\": 6, \"points\": [\"1 ref. to using at least 3 temperatures / humidity\", \"2 ref. to (three) values for temperature / humidity; A high, medium and low for humidity and temperature\", \"3 ref. to means of obtaining the different temperatures / humidity\", \"4 ref. to checking that the apparatus does not leak\", \"5 ref. to one controlled variable\", \"6 ref. to second controlled variable; e.g. for mp 5 and mp 6: light intensity, light wavelength, wind speed, temperature or humidity\", \"7 ref. to measuring distance moved (by the air) along capillary\", \"8 ref. to fixed time / timing for a fixed distance\", \"9 ref. to refilling capillary between measurements\", \"10 ref. to at least two replicates\", \"11 use same shoot / same number of leaves / same area of leaves\", \"12 AVP; e.g. detail of apparatus set up e.g. cutting shoot underwater / drying leaves allow apparatus to equilibrate before taking any readings\"]}\n ],\n \"concepts\": [\"guard cells and stomata structure\", \"drawing and magnification calculation\", \"transpiration and water absorption trends\", \"potometer investigation\", \"controlling variables and replicates\", \"effect of temperature and humidity on transpiration\"]\n}",
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:35:44+00:00"
  },
  "p6-84": {
   "context": "",
@@ -13581,14 +14466,15 @@
    "plotting a line graph and interpolating"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8345,
   "tokens_out": 1979,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p6-128": {
   "context": "Amylase is an enzyme that catalyses the breakdown of starch to form reducing sugars.\n\nPlan an investigation to determine the effect of pH on the activity of amylase.\n\nUse iodine solution in your method.",
@@ -15142,14 +16028,15 @@
    "recording results in a table"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(ii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 8514,
   "tokens_out": 2239,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(ii): 2 marks but only 1 mark points"
+  ]
  },
  "p6-99": {
   "context": "Flour and yeast are used to make bread dough, as shown in Fig. 1.1. Respiration in yeast produces carbon dioxide gas bubbles that make the bread dough increase in volume.\n\nA student used bread dough to investigate the effect of temperature on the rate of respiration in yeast. They used this method:\n\nStep 1 Place three test-tubes labelled C, R and H into a test-tube rack.\nStep 2 Add 10 cm3 of water to each of the test-tubes.\nStep 3 Place test-tube C into a cold water-bath at 5 °C.\nStep 4 Place test-tube R into a water-bath at 20 °C.\nStep 5 Place test-tube H into a hot water-bath at 40 °C.\nStep 6 Leave the test-tubes in the water-baths for five minutes.\nStep 7 Label three transparent cups C, R and H.\nStep 8 You are provided with a mixture of flour and yeast. Use a spoon to put some of the flour and yeast mixture into each cup to a depth of approximately 1 cm.\nStep 9 Pour the water from test-tube C into cup C. Use the glass rod to stir the mixture to form a dough.\nStep 10 Pour the water from test-tube R into cup R. Use the glass rod to stir the mixture to form a dough.\nStep 11 Pour the water from test-tube H into cup H. Use the glass rod to stir the mixture to form a dough.\nStep 12 Draw a line on each cup to mark the position of the top of the dough, as shown in Fig. 1.2.\nStep 13 Leave the three cups of dough for 20 minutes.\nStep 14 After 20 minutes, draw a second line on each cup to mark the new position of the top of the dough.\n\nFig. 1.3 shows the cups after 20 minutes.",
@@ -16354,14 +17241,15 @@
    "plotting line graph and interpolation"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(iv): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 11318,
   "tokens_out": 2605,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(iv): 2 marks but only 1 mark points"
+  ]
  },
  "p6-77": {
   "context": "Yeast cells have a cell wall on the outside that appears as a dark layer and a large paler coloured vacuole occupying most of the cell.\n\nThe nucleus is round and often found near the centre of the cell. It is much smaller and darker than the vacuole.\n\nYeast grows by forming small buds on one side of the cell that eventually break off.\n\nFig. 2.1 shows a photograph of yeast cells viewed through a microscope.",
@@ -16815,15 +17703,16 @@
    "planning investigation with controlled variables"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(i): 3 marks but only 2 mark points",
-   "(c)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 9910,
   "tokens_out": 1976,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(i): 3 marks but only 2 mark points",
+   "(c)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p6-118": {
   "context": "Benedict's solution is used to test for reducing sugars. Glucose is a reducing sugar.\nA student estimated the concentration of glucose in a solution.\n\nThe student used this method:\n\nStep 1 Label six test-tubes 0.0%, 0.5%, 1.0%, 1.5%, 2.0% and U.",
@@ -17591,15 +18480,16 @@
    "hazards and safety precautions"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(i): 4 marks but only 3 mark points",
-   "(b)(iii): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 10385,
   "tokens_out": 1947,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(i): 4 marks but only 3 mark points",
+   "(b)(iii): 2 marks but only 1 mark points"
+  ]
  },
  "p6-115": {
   "context": "",
@@ -18044,14 +18934,15 @@
    "rate = mass / time and plotting a temperature graph"
   ],
   "status": "done",
-  "warnings": [
-   "(d)(i): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 12304,
   "tokens_out": 3492,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(d)(i): 3 marks but only 2 mark points"
+  ]
  },
  "p6-69": {
   "context": "Fig. 2.1 shows a photomicrograph of part of the lung of a mammal.",
@@ -18228,14 +19119,15 @@
    "breathing and chest circumference"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(ii): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7765,
   "tokens_out": 1596,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(ii): 3 marks but only 2 mark points"
+  ]
  },
  "p6-57": {
   "context": "Fig. 3.1 is a photograph of a type of seaweed called bladder wrack. The bladders help the seaweed float in water.",
@@ -19560,14 +20452,15 @@
    "unit conversion mm to µm"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(ii): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5758,
   "tokens_out": 1318,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(ii): 3 marks but only 2 mark points"
+  ]
  },
  "p6-106": {
   "context": "",
@@ -20985,15 +21878,16 @@
    "plotting a line graph and describing trends"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(i): 2 marks but only 1 mark points",
-   "(e)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 14382,
   "tokens_out": 3255,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(i): 2 marks but only 1 mark points",
+   "(e)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p6-122": {
   "context": "A student investigated the effect of the concentration of salt solutions on osmosis in potato tissue.\n\nThe student used three different concentrations of salt solution and potato tissue that had been cut into cylinders.",
@@ -21820,15 +22714,16 @@
    "magnification = image length / actual size"
   ],
   "status": "done",
-  "warnings": [
-   "(c)(i): 4 marks but only 3 mark points",
-   "(c)(ii): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 7872,
   "tokens_out": 2019,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(c)(i): 4 marks but only 3 mark points",
+   "(c)(ii): 3 marks but only 2 mark points"
+  ]
  },
  "p6-41": {
   "context": "Fig. 2.1 is a photomicrograph showing several cells from an Elodea sp. aquatic plant.",
@@ -22018,14 +22913,15 @@
    "percentage change"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(vi): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 9409,
   "tokens_out": 1895,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(vi): 3 marks but only 2 mark points"
+  ]
  },
  "p6-86": {
   "context": "",
@@ -22491,14 +23387,15 @@
    "bar chart plotting and trends"
   ],
   "status": "done",
-  "warnings": [
-   "(c)(i): 2 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 10791,
   "tokens_out": 2297,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(c)(i): 2 marks but only 1 mark points"
+  ]
  },
  "p6-81": {
   "context": "Fig. 2.1 is a photograph of the cut surface of half an apple.",
@@ -22948,14 +23845,15 @@
    "gametes and fertilisation"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(iii): 3 marks but only 1 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 5087,
   "tokens_out": 1348,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(iii): 3 marks but only 1 mark points"
+  ]
  },
  "p6-87": {
   "context": "Fig. 2.1 shows a photograph of two winged seeds from a sycamore tree.",
@@ -23513,14 +24411,15 @@
    "plotting a line graph"
   ],
   "status": "done",
-  "warnings": [
-   "(c)(i): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 9721,
   "tokens_out": 1890,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(c)(i): 3 marks but only 2 mark points"
+  ]
  },
  "p6-123": {
   "context": "",
@@ -24197,17 +25096,18 @@
    "tests for carbon dioxide"
   ],
   "status": "done",
-  "warnings": [
-   "(a)(i): 2 marks but only 1 mark points",
-   "(b)(i): 2 marks but only 1 mark points",
-   "(c)(i): 4 marks but only 3 mark points",
-   "(c)(ii): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 9645,
   "tokens_out": 2266,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(a)(i): 2 marks but only 1 mark points",
+   "(b)(i): 2 marks but only 1 mark points",
+   "(c)(i): 4 marks but only 3 mark points",
+   "(c)(ii): 3 marks but only 2 mark points"
+  ]
  },
  "p6-20": {
   "context": "A student investigated the nutrient content of three types of drink:\n- drink A\n- drink B\n- drink C.\n\nThe student used these methods for the three tests on each of the drinks:\n\nTest 1 Testing for reducing sugars:\n- Label three test-tubes A, B and C.\n- Put 1 cm3 of drink A into test-tube A.\n- Put 1 cm3 of drink B into test-tube B.\n- Put 1 cm3 of drink C into test-tube C.\n- Add 1 cm3 of Benedict's reagent to each test-tube.\n- Put all three test-tubes into a hot water-bath.\n- Start the stop-clock and leave the test-tubes in the water-bath for five minutes.\n- After five minutes, remove the test-tubes from the water-bath.\n- Observe and record the colours in each test-tube.\n\nTest 2 Testing for starch:\n- Place two drops of each drink onto a white tile.\n- Add two drops of iodine solution to each drink sample.\n- Observe and record the colours on the tile for each sample.\n\nTest 3 Testing for protein:\n- Label three test-tubes A, B and C.\n- Put 1 cm3 of drink A into test-tube A.\n- Put 1 cm3 of drink B into test-tube B.\n- Put 1 cm3 of drink C into test-tube C.\n- Add 1 cm3 of biuret reagent to each drink sample.\n- Observe and record the colours in each test-tube.",
@@ -24589,13 +25489,14 @@
    "planning a photosynthesis rate investigation"
   ],
   "status": "done",
-  "warnings": [
-   "(b)(ii): 3 marks but only 2 mark points"
-  ],
+  "warnings": [],
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "tokens_in": 13708,
   "tokens_out": 3662,
-  "updated": "2026-12-10T00:27:15+00:00"
+  "updated": "2026-12-10T00:27:15+00:00",
+  "notes": [
+   "(b)(ii): 3 marks but only 2 mark points"
+  ]
  }
 }
