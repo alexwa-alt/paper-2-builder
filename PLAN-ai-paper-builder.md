@@ -1,6 +1,8 @@
 # Plan: AI-assisted paper builder ("Build with AI")
 
-Status: proposal, not started. Builds on the conventional builders (`chooseMCQ`, `chooseStructured` in `site/app.js`;
+Status: proposal, not started. Updated 10 Dec 2026 for what has landed on `main` since it was first written: the
+Students / Staff landing screen and the Lock to Log out rename (#62, #63), and the finished 2c run (all Paper 4 and 6
+questions now have a text version, see "What the AI can read today"). Builds on the conventional builders (`chooseMCQ`, `chooseStructured` in `site/app.js`;
 the unit-test chooser in `site/unittest.js`; see `PLAN-unit-test.md`) and on the staff-job pattern used by Generate and
 Review (`site/staff.js` seals a request, a GitHub workflow runs, the result comes back as an encrypted file). Before
 starting, check this plan against whatever has changed on `main`.
@@ -26,6 +28,24 @@ the AI thinks are close, anything it could not fix) and can still reorder, swap 
 A second button, **Check my paper with AI**, runs only the checking half on a paper the teacher built by hand. It costs
 less and is a good first version to ship.
 
+## Who can use it, and where it lives
+
+**Staff only**, like Generate and Review. The site now opens on a **Students / Staff** landing screen (#62). Students
+never log in and never load a staff file, so they never see the AI buttons. Staff log in with the staff password, and
+(#63) go straight to the question bank, so the AI buttons sit with the other paper-building controls in staff mode. Staff
+only is needed anyway: the request is sealed with the staff password, the workflow token is held encrypted in
+`lock.json`, and a public button would let anyone spend the Claude budget.
+
+What the landing change means for the design:
+
+- Show **Build with AI** and **Check my paper with AI** only when `state.staff` is true (the same switch that shows the
+  Review button). Nothing to add for students.
+- **Log out** (formerly Lock) switches back to student mode, reloads the question data without the reserved questions and
+  returns to the landing screen (`staffChanged` in `site/app.js`). A build that is still running must not be lost: keep its ticket in the browser as decisions already are
+  (`S.sent` in `site/staff.js`, forgotten after `SAVED_LIMIT`, 6 hours), and show the result after the next login. The
+  result file is encrypted with the staff password, so nobody else can read it.
+- Use "Log out", not "Lock", in any new button text, help text or README wording.
+
 ## Design principle: the AI chooses among options, code guarantees the rules
 
 The AI never invents a paper. Code decides what is *allowed*; the AI decides what is *best* inside that.
@@ -46,11 +66,12 @@ If the AI's answer fails the checks twice, fall back to the conventional paper a
 |---|---|---|
 | Paper 2, past papers (imported) | `tag.text`: transcription of stem and options (about 360 characters median), answer letter | Diagrams, graphs and tables only in the image. A question that says "the graph shows" tells the AI nothing. |
 | Paper 2, AI-written | Stem and options in `tag.text`, `explanation`, answer | `draw_entry` in `review_apply.py` leaves the question's `table` out of `tag.text`, so table values are missing. Easy fix. |
-| Paper 4 / 6, past papers (imported) | After workflow **2c** (running now): full wording, tables, figure descriptions, mark scheme text, concepts | None once 2c finishes. Check the `unusable` count. |
+| Paper 4 / 6, past papers (imported) | **Done (workflow 2c and the 2d recheck, 10 Dec).** `enriched.json` beside each bank's `tags.json` holds all 2,444 questions: `context`, `tables`, `figures` (descriptions), `parts` (label, marks, text), `mark_scheme` (label, marks, points), `concepts`, plus `warnings` and `notes`. Total cost $27.76. | **112 questions carry warnings**: 43 mark scheme labels with no matching part, 34 part marks that differ from the tagged total, 27 mark scheme totals that differ from the parts, 23 with no mark scheme text, 1 part with no label. A further 291 have only a layout note ("N marks but only N mark points": a line worth several marks), which is not a fault. The builder must treat a question with warnings with care (see Phase 0). |
 | Paper 4 / 6, AI-written | `tag.text` capped at 900 characters (a summary plus context). Mark points only in the encrypted draft and in the mark scheme image | Store the full parts, tables and mark points in the released entry (as 2c does for imported ones). |
 
-**Phase 0 closes these gaps** (see Phases). Without it the AI is guessing for exactly the questions where give-aways are
-most likely: the ones with data and diagrams.
+**Phase 0 closes the remaining gaps** (see Phases). Without it the AI is guessing for exactly the questions where
+give-aways are most likely: the ones with data and diagrams. The big one for Paper 4 and 6 imported questions is already
+done, so Phase 1 can start on those banks straight away.
 
 ## How a build works
 
@@ -103,14 +124,20 @@ Fixed instructions first (cacheable), then the question texts.
 Claude Sonnet 5.5 at the repository's ordinary (non-batch) prices: $2 per million tokens in, $10 out (`generator:
 claude:` in `config.yaml`); the instructions can be cached.
 
+Question sizes are now **measured** from the 2c output (text plus mark scheme, about 4 characters a token): Paper 4
+about 350 (Physics) to 550 (Biology) tokens per question; Paper 6 about 450 to 1,100 (median about 600, longest about
+1,500). An earlier version of this plan assumed 1,200 and 1,500, which was too high. Paper 2 is about 90 to 150.
+
 | Build | Shortlist | Tokens in (select + verify) | Tokens out | Cost |
 |---|---|---|---|---|
-| Paper 2, 40 questions | about 100 questions, about 150 tokens each | about 25k | about 3k | about $0.08 |
-| Paper 4, 80 marks | about 25 questions, about 1,200 tokens each | about 45k | about 4k | about $0.13 |
-| Paper 6, 40 marks | about 12 questions, about 1,500 tokens each | about 30k | about 3k | about $0.09 |
-| Check my paper (no shortlist) | the paper itself | about 10 to 20k | about 1k | about $0.03 to 0.05 |
+| Paper 2, 40 questions | about 100 questions at about 150 tokens | about 24k | about 3k | about $0.08 |
+| Paper 4, 80 marks (about 10 questions) | about 25 questions at about 480 tokens | about 20k | about 4k | about $0.08 |
+| Paper 6, 40 marks (about 5 questions) | about 12 questions at about 600 tokens | about 13k | about 3k | about $0.06 |
+| Check my paper (no shortlist) | the paper itself | about 6 to 15k | about 1k | about $0.02 to 0.04 |
 
-So roughly **5 to 20 US cents per build**, one to two orders of magnitude less than the one-off 2c job. Add a daily cap
+So roughly **4 to 10 US cents per build** (allow up to 15 with a retry round), about a thousandth of the one-off 2c job.
+These are still estimates: the output side (reasons, concerns, any thinking) is the least certain part, so record real
+tokens per build from the first day. Add a daily cap
 (`ai_build: max_per_day`) and a per-run call limit, as the generator has. A Gemini free-tier option is possible but
 should be tried on the same test set (below) before being offered.
 
@@ -127,16 +154,25 @@ should be tried on the same test set (below) before being offered.
    a figure, graph or table (a cheap code filter finds them), about $5 to 10, rather than sending images at build time.
 5. **Teacher's note.** Allow a free-text instruction ("avoid circuits, I taught them last week"). Recommend yes; it
    passes through a short list of forbidden overrides (cannot change marks total or sections).
-6. **Mixed tests.** Leave for phase 4: Section A, B and C each get their own shortlist and selection, then one final
+6. **Who can use it.** Staff only (see "Who can use it"). A student-facing version would need a server holding the API
+   key and its own spending limit; not recommended.
+7. **Mixed tests.** Leave for phase 4: Section A, B and C each get their own shortlist and selection, then one final
    cross-section check, since a Paper 4 question can give away a Paper 2 answer.
 
 ## Phases
 
-0. **Data readiness.** Finish 2c and review its `unusable` and warning counts. Add `table` to AI Paper 2 `tag.text`.
-   Store full structured text on release for AI Paper 4/6 questions. Add a figure-reference filter and (decision 4) a
-   small Paper 2 diagram pass. Add a `full_text(question)` helper in Python that returns one clean text block for any
-   question in any bank, whichever file holds it, so the rest of the code never cares where text came from.
-1. **Checker first (offline, testable).** `scripts/aibuild/` with `check.py` (code checks and the free leak check) and
+0. **Data readiness.** *Done:* 2c and its 2d recheck (all 2,444 imported Paper 4 and 6 questions have a text version).
+   *To do:*
+   - Look through the **112 warned questions** (start with the 43 label mismatches, which may be a misread part label)
+     and fix or mark each. Until then, the builder should avoid, or flag in the AI notes, a question whose mark scheme
+     text is missing (23), because the leak check cannot use it.
+   - Add `table` to AI Paper 2 `tag.text`.
+   - Store full structured text on release for AI Paper 4/6 questions, **in the same shape as `enriched.json`** (parts,
+     mark scheme points, tables, figures, concepts) so there is one format to read.
+   - Add a figure-reference filter and (decision 4) a small Paper 2 diagram pass.
+   - Add a `full_text(question)` helper in Python that returns one clean text block for any question in any bank (from
+     `enriched.json`, `tag.text` or the released entry), so the rest of the code never cares where text came from.
+1. **Checker first (offline, testable).** Can begin now on the Paper 4 and 6 banks, using `enriched.json`. `scripts/aibuild/` with `check.py` (code checks and the free leak check) and
    `select.py` (prompt, call, parse). Fake-engine tests like `tests/test_generate.py`. A command line:
    `python scripts/aibuild/run.py --bank physics-p4 --paper-ids ...` printing concerns. No site changes yet. This is the
    moment to see whether the AI really finds what teachers would.
@@ -159,6 +195,8 @@ should be tried on the same test set (below) before being offered.
   the evaluation should include such papers.
 - **Cost run-away.** Per-day cap and a call cap per run; show the estimated cost in the logs.
 - **Latency.** Minutes, not seconds, with a static site. Say so in the button's help text.
+- **Logging out mid-build.** The result is only readable by staff. Keep the ticket across Log out and reload (see "Who
+  can use it") so a teacher who logs out and back in still gets their paper.
 - **Public data.** The 2c text versions of past papers are published on the site with the page images (as the images
   already are). Reserved question text only ever travels sealed and stays in encrypted files.
 
