@@ -1249,7 +1249,7 @@
     }
     showMode();
     if (on) { Staff.ready().then(updateReviewCount); aiResume(); }
-    else aiNotes(null);                       // the AI's notes quote staff-only questions
+    else { aiNotes(null); aiProgress(null); }   // the AI's notes quote staff-only questions
   }
 
   // ------------------------------------------------------------ Review mode
@@ -2181,8 +2181,27 @@
     box.hidden = false;
   }
 
+  // A bar under the message while a job runs. It is an estimate from the time since sending (AIBuild.progress): the
+  // site can't see inside the job. Hidden when the job ends, is stopped, or you log out.
+  let aiClock = null;
+  function aiProgress(p) {
+    clearInterval(aiClock); aiClock = null;
+    const box = $("#ai-progress");
+    if (!p) { box.hidden = true; return; }
+    const bar = box.querySelector(".ai-bar"), fill = bar.firstElementChild, label = box.querySelector("small");
+    const paint = () => {
+      const ms = Date.now() - p.since, f = AIBuild.progress(ms), mins = Math.floor(ms / 60000), secs = Math.floor(ms / 1000) % 60;
+      fill.style.width = `${Math.round(f * 100)}%`;
+      bar.setAttribute("aria-valuenow", String(Math.round(f * 100)));
+      const stage = ms < 8000 ? "Sent to GitHub" : f < 0.6 ? "The AI is working" : f < 0.9 ? "Nearly there: checking the result" : "Waiting for the site to publish the result";
+      label.textContent = `${stage}. ${mins}:${String(secs).padStart(2, "0")} so far (usually about 3 minutes).`;
+    };
+    box.hidden = false; paint();
+    aiClock = setInterval(paint, 1000);
+  }
+
   function aiStop() {
-    aiSave(null); aiBusy = false; refreshAI();
+    aiSave(null); aiBusy = false; aiProgress(null); refreshAI();
     setAutoMsg("Stopped waiting for the AI. Its result, if it finishes, is not used.", "", undoPaper?.ids.length > 0);
   }
 
@@ -2236,12 +2255,13 @@
       : "The AI is choosing and checking the questions. This usually takes a few minutes; you can keep working."), "",
       !!aiUndo && (aiUndo.ids.length > 0 || aiUndo.mixedOn), { label: "Stop waiting", run: aiStop });
     show();
+    aiProgress(p);
     const tick = async () => {
       const cur = aiLoad();
-      if (!cur || cur.ticket !== p.ticket) { aiBusy = false; refreshAI(); return; }      // stopped, or handled by another tab
-      if (!state.staff) { aiBusy = false; refreshAI(); return; }                          // logged out: resumes after login
+      if (!cur || cur.ticket !== p.ticket) { aiBusy = false; aiProgress(null); refreshAI(); return; }      // stopped, or handled by another tab
+      if (!state.staff) { aiBusy = false; aiProgress(null); refreshAI(); return; }                          // logged out: resumes after login
       if (Date.now() - p.since > AIBuild.TICKET_WAIT_MS) {
-        aiSave(null); aiBusy = false; refreshAI();
+        aiSave(null); aiBusy = false; aiProgress(null); refreshAI();
         setAutoMsg(text("The AI has not finished after 25 minutes. Check the repository's Actions tab. You keep the usual paper."), "bad", !!aiUndo);
         return;
       }
@@ -2256,7 +2276,7 @@
   }
 
   async function aiFinish(p, res) {
-    aiSave(null); aiBusy = false;
+    aiSave(null); aiBusy = false; aiProgress(null);
     const s = AIBuild.summarize(res);
     const word = p.mode === "check" ? "check" : "build";
     if (!s.ok) {
