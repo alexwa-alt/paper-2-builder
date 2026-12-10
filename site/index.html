@@ -163,10 +163,19 @@ AI-written questions have their own &#x27;AI-written&#x27; session, so you can i
 
     <section class="step" aria-labelledby="step-add">
       <h3 id="step-add"><span class="step-n">2</span> Add questions</h3>
-      <div class="mode" role="radiogroup" aria-label="How to add questions">
+      <div class="mode" id="p-mode-bar" role="radiogroup" aria-label="How to add questions">
         <label><input type="radio" name="p-mode" value="full" checked><span>Full paper</span></label>
-        <label><input type="radio" name="p-mode" value="unit"><span>End-of-unit test</span></label>
+        <label title="End-of-unit test"><input type="radio" name="p-mode" value="unit"><span>Unit test</span></label>
         <label><input type="radio" name="p-mode" value="hand"><span>By hand</span></label>
+        <label id="p-mode-ai" title="Build or check a paper with AI (staff only)" hidden><input type="radio" name="p-mode" value="ai"><span>AI build</span></label>
+      </div>
+
+      <div id="ai-top" class="ai-box" hidden>
+        <p class="muted small">The usual builder picks a shortlist; the AI chooses the final questions and puts them in order, checking that no question gives away another's answer and that none test the same thing. It takes a few minutes and costs a few cents. If it fails you keep the usual paper. Students never see this.</p>
+        <div class="mode" role="radiogroup" aria-label="What the AI builds">
+          <label><input type="radio" name="ai-scope" value="full" checked><span>Full paper</span></label>
+          <label><input type="radio" name="ai-scope" value="unit"><span>Chosen topics</span></label>
+        </div>
       </div>
 
       <fieldset class="p-kinds" id="p-kinds-wrap">
@@ -234,14 +243,13 @@ The time on the cover follows from the marks, at the official pace.">Marks from 
         <p class="muted small">Use <b>Add to paper</b> on any question in the list. Filter first to find the ones you want.</p>
       </div>
       <button id="u-open-mixed" class="ghost wide" hidden title="Open the mixed test you built earlier">Open your mixed test</button>
-      <div id="ai-box" class="ai-box" hidden>
-        <label class="check"><input type="checkbox" id="ai-on"><span>Choose with AI <small>(staff only)</small></span>
-          <span class="help" data-help="With this ticked, build a paper as usual and the AI is asked automatically; or press Run AI on this paper at any time. The AI chooses the final questions from a larger shortlist and puts them in order. It checks that no question gives away the answer to another, and that no two questions test the same thing. It takes a few minutes and costs a few cents. If it fails, you keep the usual paper. The old builder is unchanged, and is what students use.">Choose with AI</span></label>
-        <button type="button" id="ai-run" class="primary wide" hidden title="Send the paper you have now to the AI, which chooses the final questions from a larger shortlist and puts them in order. Use it after building a paper, or on one you made by hand.">Run AI on this paper</button>
-        <label class="field" id="ai-note-wrap" hidden>
+      <div id="ai-bottom" class="ai-box" hidden>
+        <label class="field" id="ai-note-wrap">
           <span>Note for the AI <small>(optional)</small></span>
           <textarea id="ai-note" rows="2" maxlength="400" placeholder="e.g. We haven't taught circuits yet, so avoid them if you can."></textarea>
         </label>
+        <button type="button" id="ai-build" class="primary wide" title="Build a paper with the usual builder, then have the AI choose the final questions">Build with AI</button>
+        <button type="button" id="ai-run" class="wide" hidden title="Send the paper you have now to the AI, which chooses the final questions from a larger shortlist and puts them in order. Works on a paper built by hand too.">Improve my current paper with AI</button>
       </div>
       <p id="auto-msg" class="msg" role="status"></p>
       <div id="ai-progress" class="ai-progress" hidden>

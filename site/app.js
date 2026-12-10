@@ -1765,6 +1765,10 @@
   let unitRun = null;     // the versions built for one set of choices: {sig, used: Set of "bank|id", version}
 
   const modeValue = () => document.querySelector("input[name=p-mode]:checked")?.value || "full";
+  const aiScope = () => document.querySelector("input[name=ai-scope]:checked")?.value || "full";
+  const inAI = () => modeValue() === "ai";
+  // What is being built: the AI tab builds a full paper or a unit test, so it behaves like one of those.
+  const buildKind = () => (inAI() ? aiScope() : modeValue());
   const kindValue = () => document.querySelector("input[name=p-kind]:checked")?.value || "p2";
   const KIND_LABEL = { p2: "Paper 2", p4: "Paper 4", p6: "Paper 6", mix: "Balanced mix" };
   const bankForKind = (k) => state.available.find((b) => (k === "p2" ? b.kind === "mcq"
@@ -1937,12 +1941,12 @@
   // Which papers can be built, and what each says about its size. Called when the mode, paper or bank changes.
   function refreshKinds() {
     if (!state.bank || state.review) return;
-    const mode = modeValue();
-    $("#p-kinds-wrap").hidden = mode !== "full";
+    $("#p-kinds-wrap").hidden = buildKind() !== "full";
     document.querySelectorAll("input[name=p-kind]").forEach((r) => {
       const k = r.value, ok = k === "mix" ? canMix() : !!bankForKind(k);
-      r.closest("label").hidden = !ok;
-      r.disabled = !ok;
+      const shown = ok && !(inAI() && k === "mix");       // the AI builds one paper at a time
+      r.closest("label").hidden = !shown;
+      r.disabled = !shown;
       if (!ok) return;   // this subject has no such paper yet (e.g. Chemistry has only Paper 2): nothing to describe
       r.closest("label").querySelector("small").textContent = k === "mix"
         ? `(about ${MIX_TOTAL} marks: ${MIX_MCQ} multiple choice, Paper 4, one long Paper 6 question)` : `(${officialText(k)})`;
@@ -1973,10 +1977,14 @@
     setAutoMsg("");
   }
   function setMode() {
-    const mode = modeValue();
-    ["full", "unit", "hand"].forEach((m) => { $(m === "unit" ? "#unit-box" : `#mode-${m}`).hidden = m !== mode; });
+    const mode = modeValue(), scope = buildKind();
+    $("#mode-full").hidden = mode !== "full";
+    $("#unit-box").hidden = scope !== "unit";
+    $("#mode-hand").hidden = mode !== "hand";
+    $("#ai-top").hidden = $("#ai-bottom").hidden = mode !== "ai";
+    $("#unit-box").classList.toggle("ai-scope", mode === "ai");     // the AI tab has its own build button
     refreshKinds();
-    if (mode === "unit") refreshUnitBox();
+    if (scope === "unit") refreshUnitBox();
   }
 
   // Capacity of the ticked topics for each paper, and which options show. Called after every filter change.
@@ -2137,21 +2145,25 @@
   const AI_PENDING = "qbank.ai.pending";
   const AI_POLL_MS = 20 * 1000;
   let aiBusy = false, aiUndo = null;
-  const aiWanted = () => state.staff && !state.review && !!$("#ai-on")?.checked;
+  const aiWanted = () => state.staff && !state.review && inAI();
   const aiLoad = () => { try { return JSON.parse(localStorage.getItem(AI_PENDING)); } catch { return null; } };
   const aiSave = (p) => { try { p ? localStorage.setItem(AI_PENDING, JSON.stringify(p)) : localStorage.removeItem(AI_PENDING); } catch { /* ignore */ } };
 
   function refreshAI() {
-    const box = $("#ai-box");
-    if (!box) return;
-    box.hidden = !state.staff || state.review;
-    $("#ai-note-wrap").hidden = box.hidden || !$("#ai-on").checked;
-    const check = $("#ai-check");
-    check.hidden = box.hidden || inMixed() || state.paper.length < 2;
-    check.disabled = aiBusy;
-    const run = $("#ai-run");
-    run.hidden = box.hidden || !$("#ai-on").checked || inMixed() || state.paper.length < 2;
-    run.disabled = aiBusy;
+    if (!$("#ai-bottom")) return;
+    const staff = state.staff && !state.review;
+    $("#p-mode-ai").hidden = !staff;
+    $("#p-mode-bar").classList.toggle("four", staff);
+    if (!staff && inAI()) {                                 // logged out (or in Review mode) on the AI tab: back to Full paper
+      document.querySelector("input[name=p-mode][value=full]").checked = true;
+      setMode();
+    }
+    const some = staff && !inMixed() && state.paper.length >= 2;
+    $("#ai-check").hidden = !some;
+    $("#ai-check").disabled = aiBusy;
+    $("#ai-run").hidden = !some;
+    $("#ai-run").disabled = aiBusy;
+    $("#ai-build").disabled = aiBusy;
   }
 
   function aiNotes(s) {
@@ -2216,12 +2228,22 @@
   // The "Run AI on this paper" button: the AI improves the paper on screen (built by the usual builder or by hand).
   function aiRun() {
     if (state.paper.length < 2) { setAutoMsg("Build a paper or add at least two questions first.", "bad"); return; }
-    const mode = modeValue();
-    const base = mode === "unit" && unitTicked().length ? unitPoolFor(state.bank) : fullPool(state.bank);
+    const base = buildKind() === "unit" && unitTicked().length ? unitPoolFor(state.bank) : fullPool(state.bank);
     const have = new Set(base.map((q) => q.id));
     const pool = base.concat(paperQuestions().filter((q) => !have.has(q.id)));   // questions added by hand count too
     const marks = paperQuestions().reduce((a, q) => a + (q.tag?.marks || 0), 0);
     aiBuild(pool, { ids: state.paper.slice() }, isMCQ() ? state.paper.length : marks, "", true);
+  }
+
+  // The "Build with AI" button: the usual builder first (full paper or the chosen topics), then the AI (buildSingle).
+  async function aiBuildClick() {
+    if (aiBusy) { setAutoMsg("An AI job is already running: wait for it, or stop waiting first.", "bad"); return; }
+    const full = aiScope() === "full";
+    if (full && kindValue() === "mix") { setAutoMsg("The AI builds one paper at a time: choose Paper 2, Paper 4 or Paper 6.", "bad"); return; }
+    if (!full && PAPER_KINDS.filter((k) => unitSizes()[k] > 0 && bankForKind(k)).length > 1) {
+      setAutoMsg("The AI builds one paper at a time: set marks for only one paper.", "bad"); return;
+    }
+    await buildPaper(full, false);
   }
 
   async function aiCheck() {
@@ -2330,8 +2352,8 @@
   }
 
   function wireAI() {
-    $("#ai-on").checked = recall("qbank.ai.on") === "1";
-    $("#ai-on").addEventListener("change", () => { remember("qbank.ai.on", $("#ai-on").checked ? "1" : "0"); refreshAI(); });
+    $("#ai-build").addEventListener("click", () => aiBuildClick());
+    document.querySelectorAll("input[name=ai-scope]").forEach((r) => r.addEventListener("change", setMode));
     $("#ai-check").addEventListener("click", () => aiCheck());
     $("#ai-run").addEventListener("click", () => aiRun());
     refreshAI();

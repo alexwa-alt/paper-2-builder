@@ -620,3 +620,11 @@ kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4p
 .ai-bar { height: .55rem; background: #dde3ee; border-radius: 99px; overflow: hidden; }
 .ai-bar > span { display: block; height: 100%; width: 0; background: #3b5bdb; border-radius: 99px; transition: width .9s linear; }
 .ai-progress small { display: block; margin-top: .2rem; }
+
+/* The mode ribbon is a 2x2 grid when staff also see the AI tab */
+#p-mode-bar.four { display: grid; grid-template-columns: 1fr 1fr; }
+#p-mode-bar.four label span { border: 0; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+#p-mode-bar.four label:nth-child(even) span { border-right: 0; }
+#p-mode-bar.four label:nth-child(n+3) span { border-bottom: 0; }
+.ai-box .mode { margin-top: .5rem; }
+#unit-box.ai-scope #u-build, #unit-box.ai-scope #u-again { display: none; }
