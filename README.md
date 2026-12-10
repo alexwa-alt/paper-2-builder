@@ -216,7 +216,7 @@ This writes the questions and their images to `gen-test/`. It needs `GEMINI_API_
 
 ## Building or checking a paper with AI (teachers only)
 
-**Status: the backend and its workflow are built; the website buttons (**Build with AI**, **Check my paper with AI**) are the next step.** Until then it can be started by hand (see below). The existing auto-build buttons are unchanged and stay available to students.
+**On the website (staff mode only):** under **Add questions** tick **Choose with AI** (optionally type a note for the AI), then press **Build full paper** or **Build unit test** as usual. The usual builder makes a paper straight away; it and a larger shortlist are sent to the AI, and a few minutes later the AI's paper replaces it (**Undo** goes back to the usual one). If the AI fails or breaks the rules twice, the usual paper stays and a message says why. Under **Your questions**, **Check my paper with AI** reads the paper you have and reports give-aways, overlaps and ordering problems. The **AI notes** panel lists the concerns, swaps, a reason for each question and any questions the AI could only read as a summary. It works on one paper at a time (not the balanced mix). A job that is still running survives a reload or **Log out**: it is picked up again on the next login. The website side is in `site/aibuild.js` (what is sent, how the result is read; checked by `tests/test_aibuild_site.py`) and the **AI paper builder** section of `site/app.js`. The existing auto-build buttons are unchanged and stay available to students.
 
 The conventional builder never reads the questions, so a paper can contain one question that gives away another's answer, or two that test the same idea. This feature has the AI read them. Staff only, like Generate and Review.
 
@@ -231,7 +231,7 @@ The conventional builder never reads the questions, so a paper can contain one q
 - **Reserved (staff-only) questions are used** and their text is sent to the AI (`ai_build: allow_reserved` in `config.yaml`). They are still never used as writing examples.
 - **Cost:** roughly 4 to 10 US cents per build (the AI call is made at normal, not batch, prices because a teacher is waiting). Limits are under `ai_build:` in `config.yaml` (calls per run, builds per day).
 - **Running it by hand** (prints the result, which contains question wording, so use it only on your own computer): `python scripts/aibuild/run.py --bank physics-p4 --mode check --ids p4-1,p4-2,p4-3 --show`. Needs `CLAUDE_API_KEY` and `SITE_PASSWORD`.
-- Tests: `tests/test_aibuild.py`, `tests/test_aibuild_run.py`, `tests/test_textversion.py`.
+- Tests: `tests/test_aibuild.py`, `tests/test_aibuild_run.py`, `tests/test_aibuild_site.py`, `tests/test_textversion.py`.
 
 ## Things to know
 

@@ -5,6 +5,7 @@
    data/staff/lock.json             the salt, a password check and the GitHub token (encrypted)
    data/staff/drafts/meta.enc       the draft bank's list of files, notes and run log
    data/staff/drafts/<bank>/<section>.enc   the drafts themselves (drafts.enc: the older single file)
+   data/staff/builds/<ticket>.enc   the result of one AI paper-building job
    data/staff/private/<bank>.enc    reserved (staff-only) and hidden questions; their images in private/img/
 
    Students never load any of this: nothing here runs until someone types the staff password or a device that
@@ -185,6 +186,12 @@ window.Vault = (() => {
       }
       if (privateBanks && !privateBanks.includes(bank)) return [];
       return ((await fetchJSON(`data/staff/private/${bank}.enc`)) || { questions: [] }).questions || [];
+    },
+
+    // The result of an AI paper-building job (workflow 8), or null while it isn't published yet.
+    async build(ticket) {
+      if (!key || !/^[A-Za-z0-9_-]{6,64}$/.test(ticket)) return null;
+      return fetchJSON(`data/staff/builds/${ticket}.enc`);
     },
 
     // An encrypted image as a blob: URL that <img> and the PDF builder can use (kept until logout).

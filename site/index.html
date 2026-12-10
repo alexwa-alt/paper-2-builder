@@ -234,11 +234,21 @@ The time on the cover follows from the marks, at the official pace.">Marks from 
         <p class="muted small">Use <b>Add to paper</b> on any question in the list. Filter first to find the ones you want.</p>
       </div>
       <button id="u-open-mixed" class="ghost wide" hidden title="Open the mixed test you built earlier">Open your mixed test</button>
+      <div id="ai-box" class="ai-box" hidden>
+        <label class="check"><input type="checkbox" id="ai-on"><span>Choose with AI <small>(staff only)</small></span>
+          <span class="help" data-help="After the usual builder makes a paper, the AI chooses the final questions from a larger shortlist and puts them in order. It checks that no question gives away the answer to another, and that no two questions test the same thing. It takes a few minutes and costs a few cents. If it fails, you keep the usual paper. The old builder is unchanged, and is what students use.">Choose with AI</span></label>
+        <label class="field" id="ai-note-wrap" hidden>
+          <span>Note for the AI <small>(optional)</small></span>
+          <textarea id="ai-note" rows="2" maxlength="400" placeholder="e.g. We haven't taught circuits yet, so avoid them if you can."></textarea>
+        </label>
+      </div>
       <p id="auto-msg" class="msg" role="status"></p>
     </section>
 
     <section class="step" aria-labelledby="step-list">
       <h3 id="step-list"><span class="step-n">3</span> Your questions</h3>
+      <button id="ai-check" class="ghost wide" hidden title="The AI reads your paper and reports any question that gives away another's answer, repeats another's content, or is out of order. Nothing changes unless it swaps a question out.">Check my paper with AI</button>
+      <div id="ai-notes" class="ai-notes" hidden></div>
       <ol id="paper-list" class="paper-list"></ol>
       <p id="paper-empty" class="muted">Add questions from the list to build a paper.</p>
       <p id="p-summary" class="muted small"></p>
@@ -357,6 +367,7 @@ The time on the cover follows from the marks, at the official pace.">Marks from 
 <script src="staff.js"></script>
 <script src="timing.js"></script>
 <script src="unittest.js"></script>
+<script src="aibuild.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

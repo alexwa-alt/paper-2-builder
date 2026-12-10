@@ -755,6 +755,7 @@
     store.save();
     renderPaper();
     update(true);
+    refreshAI();
   }
 
   function paperQuestions() { return state.paper.map((id) => state.byId.get(id)); }
@@ -1172,6 +1173,7 @@
     document.body.classList.toggle("staff-mode", st);
     document.body.classList.toggle("reviewing", r);
     $("#staff-controls").hidden = !st;
+    refreshAI();
     $("#open-staff").hidden = !st;
     $("#switch-role").hidden = st;
     $("#review-banner").hidden = !r;
@@ -1246,7 +1248,8 @@
       if (state.available.length) await switchBank(key || state.available[0].key, back ? back.f || null : state.f);
     }
     showMode();
-    if (on) Staff.ready().then(updateReviewCount);
+    if (on) { Staff.ready().then(updateReviewCount); aiResume(); }
+    else aiNotes(null);                       // the AI's notes quote staff-only questions
   }
 
   // ------------------------------------------------------------ Review mode
@@ -2122,6 +2125,181 @@
     }
     setAutoMsg(text, "good", undoPaper.ids.length > 0 || undoPaper.mixedOn, !full && (r.short || r.reused) ? extra : null);
     refreshUnitBox();
+    if (aiWanted()) aiBuild(pool, result, target, text);
+  }
+
+  // ------------------------------------------------------------ AI paper builder (staff only)
+  // The ordinary builder above always runs first. With "Choose with AI" ticked, its paper and a larger shortlist go to
+  // the AI job (workflow 8, via Staff.sendJob); the page then waits for the encrypted result to be published
+  // (Vault.build) and swaps the AI's paper in, with Undo. If the job fails or the AI can't do it, the ordinary paper
+  // stays. The pending job is kept in this browser (qbank.ai.pending) so reloading or logging out doesn't lose it.
+  // What goes in the request and how the result is read is in aibuild.js.
+  const AI_PENDING = "qbank.ai.pending";
+  const AI_POLL_MS = 20 * 1000;
+  let aiBusy = false, aiUndo = null;
+  const aiWanted = () => state.staff && !state.review && !!$("#ai-on")?.checked;
+  const aiLoad = () => { try { return JSON.parse(localStorage.getItem(AI_PENDING)); } catch { return null; } };
+  const aiSave = (p) => { try { p ? localStorage.setItem(AI_PENDING, JSON.stringify(p)) : localStorage.removeItem(AI_PENDING); } catch { /* ignore */ } };
+
+  function refreshAI() {
+    const box = $("#ai-box");
+    if (!box) return;
+    box.hidden = !state.staff || state.review;
+    $("#ai-note-wrap").hidden = box.hidden || !$("#ai-on").checked;
+    const check = $("#ai-check");
+    check.hidden = box.hidden || inMixed() || state.paper.length < 2;
+    check.disabled = aiBusy;
+  }
+
+  function aiNotes(s) {
+    const box = $("#ai-notes");
+    box.replaceChildren();
+    if (!s) { box.hidden = true; return; }
+    const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; box.append(e); return e; };
+    const list = (title, items, cls) => {
+      if (!items.length) return;
+      add("h5", title);
+      const ul = document.createElement("ul");
+      items.forEach((t) => { const li = document.createElement("li"); if (cls) li.className = cls; li.textContent = t; ul.append(li); });
+      box.append(ul);
+    };
+    const head = add("h4", "AI notes");
+    const close = document.createElement("button");
+    close.type = "button"; close.className = "link"; close.textContent = "Hide";
+    close.addEventListener("click", () => aiNotes(null));
+    head.append(close);
+    if (s.error || s.why.length) list("Why it didn't work", [s.error, ...s.why].filter(Boolean), "ai-bad");
+    list("Concerns it found", s.concerns, "ai-bad");
+    list("Questions swapped", s.swaps);
+    list("Left unfixed", s.unfixed, "ai-bad");
+    list("About the data", s.notes);
+    list("Why each question is there", s.reasons.filter((r) => r.text).map((r, i) => `${r.id}: ${r.text}`));
+    if (s.cost !== null) add("p", `This cost about $${s.cost.toFixed(2)}.`, "ai-id");
+    box.hidden = false;
+  }
+
+  function aiStop() {
+    aiSave(null); aiBusy = false; refreshAI();
+    setAutoMsg("Stopped waiting for the AI. Its result, if it finishes, is not used.", "", undoPaper?.ids.length > 0);
+  }
+
+  function aiBuild(pool, result, requested, builtText) {
+    let plan;
+    try { plan = AIBuild.plan({ pool, ids: result.ids, mcq: isMCQ(), requested }); }
+    catch (err) { setAutoMsg(`${builtText} The AI could not be asked: ${err.message}`, "bad", true); return; }
+    aiUndo = undoPaper;
+    aiSubmit("build", plan, builtText);
+  }
+
+  async function aiCheck() {
+    if (state.paper.length < 2) { setAutoMsg("Add at least two questions first.", "bad"); return; }
+    aiUndo = null;
+    await aiSubmit("check", { shortlist: state.paper.slice(), order: state.paper.slice() }, "");
+  }
+
+  async function aiSubmit(mode, payload, builtText) {
+    if (aiBusy) { setAutoMsg("An AI job is already running: wait for it, or stop waiting first.", "bad"); return; }
+    aiBusy = true; refreshAI();
+    const undoable = () => !!aiUndo && (aiUndo.ids.length > 0 || aiUndo.mixedOn);
+    try {
+      setAutoMsg(`${builtText ? builtText + " " : ""}Sending ${mode === "check" ? "your paper" : "it"} to the AI…`, "", undoable());
+      const note = ($("#ai-note").value || "").trim().slice(0, 400);
+      const ticket = await Staff.sendJob("build-paper.yml", { kind: "aibuild", bank: state.bank.key, mode, note, ...payload });
+      const p = { ticket, bank: state.bank.key, mode, since: Date.now(), base: state.paper.join(","), built: builtText };
+      aiSave(p);
+      aiWait(p);
+    } catch (err) {
+      aiBusy = false; refreshAI();
+      setAutoMsg(`${builtText ? builtText + " " : ""}The AI could not be asked: ${err.message}${mode === "build" ? " You keep the usual paper." : ""}`, "bad", undoable());
+    }
+  }
+
+  // Wait for the job: it takes a few minutes, then the site republishes the result a minute or so later.
+  function aiWait(p) {
+    aiBusy = true; refreshAI();
+    const text = (extra) => `${p.built ? p.built + " " : ""}${extra}`;
+    const show = () => setAutoMsg(text(p.mode === "check" ? "The AI is checking your paper. This usually takes a few minutes…"
+      : "The AI is choosing and checking the questions. This usually takes a few minutes; you can keep working."), "",
+      !!aiUndo && (aiUndo.ids.length > 0 || aiUndo.mixedOn), { label: "Stop waiting", run: aiStop });
+    show();
+    const tick = async () => {
+      const cur = aiLoad();
+      if (!cur || cur.ticket !== p.ticket) { aiBusy = false; refreshAI(); return; }      // stopped, or handled by another tab
+      if (!state.staff) { aiBusy = false; refreshAI(); return; }                          // logged out: resumes after login
+      if (Date.now() - p.since > AIBuild.TICKET_WAIT_MS) {
+        aiSave(null); aiBusy = false; refreshAI();
+        setAutoMsg(text("The AI has not finished after 25 minutes. Check the repository's Actions tab. You keep the usual paper."), "bad", !!aiUndo);
+        return;
+      }
+      if (document.hidden) { setTimeout(tick, 5000); return; }
+      try {
+        const res = await Vault.build(p.ticket);
+        if (res) { await aiFinish(p, res); return; }
+      } catch { /* network blip: try again */ }
+      setTimeout(tick, AI_POLL_MS);
+    };
+    setTimeout(tick, 15 * 1000);
+  }
+
+  async function aiFinish(p, res) {
+    aiSave(null); aiBusy = false;
+    const s = AIBuild.summarize(res);
+    const word = p.mode === "check" ? "check" : "build";
+    if (!s.ok) {
+      refreshAI(); aiNotes(s);
+      setAutoMsg(`${p.built ? p.built + " " : ""}The AI could not ${word} the paper${s.error ? ": " + s.error : ""}. ${p.mode === "build" ? "You keep the usual paper." : ""} See the AI notes below.`.replace(/\.\./g, "."),
+        "bad", !!aiUndo && (aiUndo.ids.length > 0 || aiUndo.mixedOn));
+      return;
+    }
+    if (state.bank.key !== p.bank) {
+      refreshAI();
+      setAutoMsg("The AI has finished a paper for another paper type than the one you are on now. Go back to it and run the AI again.", "bad");
+      return;
+    }
+    const order = s.order.filter((id) => state.byId.has(id));
+    if (order.length !== s.order.length) {
+      refreshAI(); aiNotes(s);
+      setAutoMsg("The AI's paper includes questions this page can't show (the list may have changed). Try again.", "bad");
+      return;
+    }
+    const sameAsNow = order.join(",") === state.paper.join(",");
+    const apply = () => {
+      const before = aiUndo || snapshot();
+      aiUndo = null;
+      state.paper = order;
+      paperChanged();
+      undoPaper = before;
+      refreshAI(); aiNotes(s);
+      const qs = paperQuestions(), marks = qs.reduce((a, q) => a + (q.tag?.marks || 0), 0);
+      const size = isMCQ() ? plural(qs.length, "question") : `${plural(qs.length, "question")}, ${marks} marks`;
+      const n = s.concerns.length;
+      setAutoMsg(p.mode === "check"
+        ? `The AI checked your paper (${size}): ${n ? `${plural(n, "concern")} found${s.swaps.length ? `, ${plural(s.swaps.length, "question")} swapped` : ""}` : "no problems found"}. See the notes below.`
+        : `The AI chose this paper (${size}): ${n ? `${plural(n, "concern")} found and handled` : "no give-aways or overlaps found"}. See the notes below.`,
+        "good", before.ids.length > 0 || before.mixedOn);
+    };
+    if (p.mode === "check" && sameAsNow) { apply(); return; }
+    if (state.paper.join(",") !== p.base) {         // the teacher changed the paper while waiting: ask first
+      refreshAI(); aiNotes(s);
+      setAutoMsg("The AI has finished, but you changed the paper meanwhile, so it was not replaced.", "", false,
+        { label: "Use the AI's paper instead", run: apply });
+      return;
+    }
+    apply();
+  }
+
+  function aiResume() {
+    const p = aiLoad();
+    if (!p || aiBusy || !state.staff) return;
+    if (Date.now() - p.since > AIBuild.TICKET_WAIT_MS) { aiSave(null); return; }
+    if (state.bank?.key === p.bank) aiWait(p);
+  }
+
+  function wireAI() {
+    $("#ai-on").checked = recall("qbank.ai.on") === "1";
+    $("#ai-on").addEventListener("change", () => { remember("qbank.ai.on", $("#ai-on").checked ? "1" : "0"); refreshAI(); });
+    $("#ai-check").addEventListener("click", () => aiCheck());
+    refreshAI();
   }
 
   // Open sections ({bankKey: ids}) as the mixed test, cover on, replacing the one before (Undo brings it back).
@@ -2327,6 +2505,7 @@
     wirePreview();
     wireDecisions();
     wireStaff();
+    wireAI();
     $("#subject-cards").addEventListener("click", (e) => {
       const card = e.target.closest("[data-subject]");
       if (card && !card.disabled) chooseSubject(card.dataset.subject);
@@ -2343,6 +2522,7 @@
     showMode();
     if (state.staff) Staff.ready().then(updateReviewCount);
     if (window.Vault?.unlocked !== state.staff) staffChanged();     // unlocked while the page was loading
+    else aiResume();
 
     window.addEventListener("hashchange", () => {
       const key = LEGACY_HASH[location.hash.slice(1)] || location.hash.slice(1);
