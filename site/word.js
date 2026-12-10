@@ -48,6 +48,18 @@ window.PaperWord = (() => {
     const msQs = structSecs.flatMap((s) => s.questions);
     const wantKey = !!opts.key;
 
+    // ---- shuffled copy: Version B has each multiple-choice section's questions in a new order (same pictures)
+    const shuffle = !!opts.shuffle;
+    if (shuffle && !P.canShuffle(laid)) throw new Error("a shuffled copy needs a multiple-choice section with at least two questions");
+    const versions = shuffle
+      ? [{ name: "Version A", laid }, { name: "Version B", laid: P.shuffleSections(laid, opts.random) }]
+      : [{ name: "", laid }];
+    versions.forEach((v) => {
+      v.all = v.laid.flatMap((s) => s.questions);
+      v.mcqSecs = v.laid.filter((s) => s.kind === "mcq");
+      v.title = v.name ? `${opts.title} (${v.name})` : opts.title;
+    });
+
     // ---- pictures
     const urls = new Set();
     all.forEach((q) => P.pagesOf(q).forEach((p) => urls.add(p.image)));
@@ -81,7 +93,7 @@ window.PaperWord = (() => {
     const refText = (q) => P.refOf(q);
 
     // ---- cover page
-    function cover() {
+    function cover({ laid, all, mcqSecs, title }) {
       const kind = laid[0].kind;
       const total = mixed && laid.every((s) => s.marks) ? laid.reduce((a, s) => a + s.marks, 0) : null;
       const words = P.coverBlocks(opts, mixed
@@ -93,7 +105,7 @@ window.PaperWord = (() => {
         run("\t", { size: 22 }),
         run(opts.paperName || (mixed ? "Mixed test" : kind === "mcq" ? "Multiple choice" : "Alternative to practical"), { size: 22 }),
       ], { tabStops: [{ type: D.TabStopType.RIGHT, position: contentW }], border: { bottom: line }, spacing: { before: 400, after: 300 } }));
-      out.push(text(opts.title, { bold: true, size: 40 }, { spacing: { before: 400, after: 400 } }));
+      out.push(text(title, { bold: true, size: 40 }, { spacing: { before: 400, after: 400 } }));
 
       const labelW = mm(16), halfW = Math.floor((contentW - mm(16) * 2) / 2);
       const nameBox = (extra = {}) => cell(para(run(" ")), { borders: boxBorders, margins: { top: mm(2), bottom: mm(2), left: 80, right: 80 }, ...extra });
@@ -196,7 +208,7 @@ window.PaperWord = (() => {
     }
 
     // ---- answer key and mark schemes
-    function answerKey(s) {
+    function answerKey(s, name) {
       const rows = Math.ceil(s.questions.length / 2);
       const h = (t) => cell(text(t, { bold: true, size: 19 }), { borders: { bottom: thin, top: noBorder, left: noBorder, right: noBorder } });
       const gap = () => cell(para([]), { borders: noBorders });
@@ -215,7 +227,8 @@ window.PaperWord = (() => {
       }
       const w = [mm(11), mm(18), mm(50), mm(8), mm(11), mm(18), mm(50)];
       return [
-        text(mixed ? `Answer key: Section ${s.letter}` : "Answer key", { bold: true, size: 32 }, { spacing: { after: 80 } }),
+        text(["Answer key", [name, mixed ? `Section ${s.letter}` : ""].filter(Boolean).join(", ")].filter(Boolean).join(": "),
+          { bold: true, size: 32 }, { spacing: { after: 80 } }),
         text(opts.title, { size: 20 }, { spacing: { after: 240 } }),
         table(trs, w, { borders: noBorders, margins: pad }),
       ];
@@ -248,24 +261,29 @@ window.PaperWord = (() => {
       size: { width: mm(L.PW), height: mm(L.PH) },
       margin: { top: mm(L.MT), bottom: mm(L.MB), left: mm(L.ML), right: mm(L.MR), footer: mm(9) },
     };
-    const footer = () => new D.Footer({ children: [para(new D.TextRun({ children: [D.PageNumber.CURRENT], font: FONT, size: 18 }),
-      { alignment: D.AlignmentType.CENTER })] });
-    const docSection = (children, noFooter) => ({
+    const footer = (tag) => new D.Footer({ children: [para([
+      ...(tag ? [run(tag, { size: 18 }), run("\t", { size: 18 })] : []),
+      new D.TextRun({ children: [D.PageNumber.CURRENT], font: FONT, size: 18 }),
+    ], { alignment: tag ? D.AlignmentType.LEFT : D.AlignmentType.CENTER,
+         tabStops: tag ? [{ type: D.TabStopType.CENTER, position: Math.round(contentW / 2) }] : [] })] });
+    const docSection = (children, noFooter, tag) => ({
       properties: { page },
-      footers: { default: noFooter ? new D.Footer({ children: [para([])] }) : footer() },
+      footers: { default: noFooter ? new D.Footer({ children: [para([])] }) : footer(tag) },
       children,
     });
 
     const docSections = [];
-    if (opts.cover) docSections.push(docSection(cover(), true));
-    const qChildren = [];
-    laid.forEach((s, si) => {
-      if (mixed) qChildren.push(...sectionHead(s, si));     // each section after the first starts a new page
-      qChildren.push(...(s.kind === "mcq" ? mcqQuestions(s) : structuredQuestions(s)));
+    versions.forEach((v) => {
+      if (opts.cover) docSections.push(docSection(cover(v), true));
+      const qChildren = [];
+      v.laid.forEach((s, si) => {
+        if (mixed) qChildren.push(...sectionHead(s, si));     // each section after the first starts a new page
+        qChildren.push(...(s.kind === "mcq" ? mcqQuestions(s) : structuredQuestions(s)));
+      });
+      docSections.push(docSection(qChildren, false, v.name));
     });
-    docSections.push(docSection(qChildren));
     if (wantKey) {
-      mcqSecs.forEach((s) => docSections.push(docSection(answerKey(s))));
+      versions.forEach((v) => v.mcqSecs.forEach((s) => docSections.push(docSection(answerKey(s, v.name)))));
       if (msQs.length) docSections.push(docSection(markSchemes()));
     }
 

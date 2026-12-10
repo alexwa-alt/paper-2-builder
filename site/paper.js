@@ -33,6 +33,37 @@ window.PaperPDF = (() => {
     return { w, h };
   }
 
+  // ------------------------------------------------------------ shuffled copy ("Version B")
+  /* A copy of the multiple-choice questions in a different order, so a student who has memorised the answer string
+     of one paper ("ABDCAAD") cannot use it on the other. It tries many random orders and keeps the best: first no
+     question may stay in its own position, then as few positions as possible may keep the same answer letter as the
+     original. Questions without a recorded answer are ignored when comparing letters. rng is for tests. */
+  function shuffleOrder(questions, rng = Math.random, tries = 2000) {
+    const n = questions.length;
+    if (n < 2) return questions.slice();
+    let best = null, bestScore = Infinity;
+    for (let t = 0; t < tries && bestScore > 0; t++) {
+      const order = questions.map((_, i) => i);
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      let score = 0;
+      order.forEach((from, pos) => {
+        if (from === pos) score += 1000;
+        else if (questions[from].answer && questions[from].answer === questions[pos].answer) score += 1;
+      });
+      if (score < bestScore) { best = order; bestScore = score; }
+    }
+    return best.map((i) => questions[i]);
+  }
+
+  // The test's sections with every multiple-choice section shuffled; other sections are copied as they are.
+  const shuffleSections = (sections, rng) =>
+    sections.map((s) => (s.kind === "mcq" ? { ...s, questions: shuffleOrder(s.questions, rng) } : s));
+
+  const canShuffle = (sections) => sections.some((s) => s.kind === "mcq" && s.questions.length > 1);
+
   // ------------------------------------------------------------ layout
   // startN: number of the first question; head: space kept at the top of the first page (section heading).
   function layoutMCQ(questions, withRefs, startN = 1, head = 0) {
@@ -124,11 +155,12 @@ window.PaperPDF = (() => {
 
   function refOf(q) { return q.generated ? "AI-written" : `${q.refs[0].paper} Q${q.refs[0].q}`; }
 
-  function footer(doc, label, turnOver) {
+  function footer(doc, label, turnOver, tag) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.setTextColor(0);
     doc.text(label, PW / 2, PH - 10, { align: "center" });
+    if (tag) doc.text(tag, ML, PH - 10);
     if (turnOver) {
       doc.setFont("helvetica", "bold");
       doc.text("[Turn over", PW - MR, PH - 10, { align: "right" });
@@ -198,7 +230,7 @@ window.PaperPDF = (() => {
   // The time line on the cover, for the PDF and the Word file alike.
   const timeAllowed = (opts) => `Time allowed: ${opts.minutes} minutes`;
 
-  function drawCover(doc, opts, questions, totalPages) {
+  function drawCover(doc, opts, questions, totalPages, tag) {
     const n = questions.length;
     const mcq = opts.kind === "mcq";
     const marks = totalMarks(questions, opts.kind);
@@ -298,7 +330,7 @@ window.PaperPDF = (() => {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.text(`This document has ${totalPages} page${totalPages === 1 ? "" : "s"}.`, ML, PH - 14);
-    footer(doc, "", true);
+    footer(doc, "", true, tag);
   }
 
   function drawKey(doc, opts, questions, startPage, startN = 1, heading = "Answer key") {
@@ -382,10 +414,16 @@ window.PaperPDF = (() => {
     if (!window.jspdf) throw new Error("the PDF library didn't load - check your connection");
     const { jsPDF } = window.jspdf;
     const mcq = opts.kind === "mcq";
-    const pages = layout(questions, opts.kind, opts.refs);
+    const shuffle = !!opts.shuffle && mcq;
+    if (shuffle && questions.length < 2) throw new Error("a shuffled copy needs at least two multiple-choice questions");
+    // Version A is the paper as built; Version B (if asked for) has the same questions in another order.
+    const versions = shuffle
+      ? [{ name: "Version A", qs: questions }, { name: "Version B", qs: shuffleOrder(questions, opts.random) }]
+      : [{ name: "", qs: questions }];
+    versions.forEach((v) => { v.pages = layout(v.qs, opts.kind, opts.refs); });
     const msPages = !mcq && opts.key ? msLayout(questions) : [];
-    const keyPages = mcq && opts.key ? keyLayout(questions.length).pages : 0;
-    const total = (opts.cover ? 1 : 0) + pages.length + keyPages + msPages.length;
+    const keyPages = mcq && opts.key ? keyLayout(questions.length).pages * versions.length : 0;
+    const total = versions.reduce((a, v) => a + (opts.cover ? 1 : 0) + v.pages.length, 0) + keyPages + msPages.length;
 
     const urls = new Set();
     questions.forEach((q) => {
@@ -398,19 +436,29 @@ window.PaperPDF = (() => {
     opts.doc = doc;
     doc.setProperties({ title: opts.title, creator: "IGCSE question bank" });
     let first = true;
-    if (opts.cover) {
-      drawCover(doc, opts, questions, total);
-      first = false;
-    }
-    let pageNo = opts.cover ? 2 : 1;
-    pages.forEach((page, pi) => {
-      if (!first) doc.addPage();
-      first = false;
-      drawItems(doc, opts, page, images);
-      footer(doc, String(pageNo), pi < pages.length - 1);
-      pageNo++;
+    let pageNo = 1;
+    versions.forEach((v, vi) => {
+      const vOpts = v.name ? { ...opts, title: `${opts.title} (${v.name})` } : opts;
+      if (opts.cover) {
+        if (!first) doc.addPage();
+        drawCover(doc, vOpts, v.qs, total, v.name);
+        first = false;
+        pageNo++;
+      }
+      v.pages.forEach((page, pi) => {
+        if (!first) doc.addPage();
+        first = false;
+        drawItems(doc, opts, page, images);
+        footer(doc, String(pageNo), pi < v.pages.length - 1 || vi < versions.length - 1, v.name);
+        pageNo++;
+      });
     });
-    if (keyPages) drawKey(doc, opts, questions, pageNo);
+    if (keyPages) {
+      versions.forEach((v) => {
+        drawKey(doc, opts, v.qs, pageNo, 1, v.name ? `Answer key: ${v.name}` : "Answer key");
+        pageNo += keyLayout(v.qs.length).pages;
+      });
+    }
     if (msPages.length) drawMarkSchemes(doc, opts, msPages, images, pageNo);
     save(doc, opts);
   }
@@ -493,7 +541,7 @@ window.PaperPDF = (() => {
     doc.line(ML, MT + 11.5, PW - MR, MT + 11.5);
   }
 
-  function drawMixedCover(doc, opts, plan) {
+  function drawMixedCover(doc, opts, plan, tag) {
     const all = plan.laid.flatMap((s) => s.questions);
     const n = all.length;
     const marks = plan.laid.map(sectionMarks);
@@ -601,14 +649,23 @@ window.PaperPDF = (() => {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.text(`This document has ${plan.total} page${plan.total === 1 ? "" : "s"}.`, ML, PH - 14);
-    footer(doc, "", true);
+    footer(doc, "", true, tag);
   }
 
   async function buildMixed(sections, opts) {
     if (!window.jspdf) throw new Error("the PDF library didn't load - check your connection");
     const { jsPDF } = window.jspdf;
-    const plan = mixedPlan(sections, opts);
+    const shuffle = !!opts.shuffle;
+    if (shuffle && !canShuffle(sections)) throw new Error("a shuffled copy needs a multiple-choice section with at least two questions");
+    // Version A is the test as built; Version B (if asked for) shuffles each multiple-choice section.
+    const versions = shuffle
+      ? [{ name: "Version A", plan: mixedPlan(sections, opts) },
+         { name: "Version B", plan: mixedPlan(shuffleSections(sections, opts.random), opts) }]
+      : [{ name: "", plan: mixedPlan(sections, opts) }];
+    const plan = versions[0].plan;
     if (!plan.laid.length) throw new Error("the test has no questions");
+    // Mark schemes are the same for both versions, so they are printed once.
+    const total = versions.reduce((a, v) => a + (opts.cover ? 1 : 0) + v.plan.qPages + v.plan.keyPages, 0) + plan.msPages.length;
     const urls = new Set();
     plan.laid.forEach((s) => s.questions.forEach((q) => pagesOf(q).forEach((p) => urls.add(p.image))));
     if (plan.msPages.length) plan.msQs.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image)));
@@ -618,32 +675,42 @@ window.PaperPDF = (() => {
     opts.doc = doc;
     doc.setProperties({ title: opts.title, creator: "IGCSE question bank" });
     let first = true;
-    if (opts.cover) { drawMixedCover(doc, { answerGrid: true, ...opts }, plan); first = false; }
-    let pageNo = opts.cover ? 2 : 1;
-    plan.laid.forEach((s, si) => {
-      s.pages.forEach((page, pi) => {
+    let pageNo = 1;
+    versions.forEach((v, vi) => {
+      const vOpts = v.name ? { ...opts, title: `${opts.title} (${v.name})` } : opts;
+      if (opts.cover) {
         if (!first) doc.addPage();
+        drawMixedCover(doc, { answerGrid: true, ...vOpts }, { ...v.plan, total }, v.name);
         first = false;
-        if (pi === 0) drawSectionHead(doc, s);
-        drawItems(doc, opts, page, images);
-        const lastPage = si === plan.laid.length - 1 && pi === s.pages.length - 1;
-        footer(doc, String(pageNo), !lastPage);
         pageNo++;
+      }
+      v.plan.laid.forEach((s, si) => {
+        s.pages.forEach((page, pi) => {
+          if (!first) doc.addPage();
+          first = false;
+          if (pi === 0) drawSectionHead(doc, s);
+          drawItems(doc, opts, page, images);
+          const lastPage = si === v.plan.laid.length - 1 && pi === s.pages.length - 1 && vi === versions.length - 1;
+          footer(doc, String(pageNo), !lastPage, v.name);
+          pageNo++;
+        });
       });
     });
-    if (plan.keyPages) {
-      plan.mcq.forEach((s) => {
-        drawKey(doc, opts, s.questions, pageNo, s.start,
-          plan.laid.length > 1 ? `Answer key: Section ${s.letter}` : "Answer key");
+    versions.forEach((v) => {
+      v.plan.mcq.forEach((s) => {
+        if (!v.plan.keyPages) return;
+        const where = v.plan.laid.length > 1 ? `Section ${s.letter}` : "";
+        const heading = ["Answer key", [v.name, where].filter(Boolean).join(", ")].filter(Boolean).join(": ");
+        drawKey(doc, opts, s.questions, pageNo, s.start, heading);
         pageNo += keyLayout(s.questions.length).pages;
       });
-    }
+    });
     if (plan.msPages.length) drawMarkSchemes(doc, opts, plan.msPages, images, pageNo);
     save(doc, opts);
   }
 
   return { build, buildMixed, estimatePages, estimateMixedPages, timeAllowed, totalMarks,
            // also used by the Word export (site/word.js)
-           pagesOf, fit, refOf, loadImages, coverBlocks, sectionMarks, letters,
+           pagesOf, fit, refOf, loadImages, coverBlocks, sectionMarks, letters, shuffleOrder, shuffleSections, canShuffle,
            limits: { PW, PH, ML, MR, MT, MB, NUMW, MAX_W } };
 })();
