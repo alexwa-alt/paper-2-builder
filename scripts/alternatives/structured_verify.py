@@ -72,9 +72,14 @@ def has_value(value, points, rel=0.05):
 ELLIPSIS = re.compile(r"(?<!\.)\.\.\.(?!\.)|…")
 
 
+def _unellipse(text):
+    return re.sub(r"\s{2,}", " ", ELLIPSIS.sub(" ", text)).replace(" ,", ",").replace(" .", ".").strip() if ELLIPSIS.search(text) else text
+
+
 def prep_of(var):
     """A variant dict as a `prep` dict (what the prompts and the render step read)."""
-    return {"context": var.get("context", ""),
+    pics = [f for f in var.get("figures") or [] if f.get("kind") == "keep"]
+    return {**({"pictures": pics} if pics else {}), "context": var.get("context", ""),
             "tables": [var["table"]] if var.get("table") else [],
             "figures": [__import__("alternatives.structured_prompts", fromlist=["x"]).figure_text(f) for f in var.get("figures") or []],
             "parts": [{"label": p["label"], "marks": p["marks"], "text": p["text"]} for p in var.get("parts") or []],
@@ -261,6 +266,10 @@ def fix_figures(var, orig=None):
 def check_structure(orig, var):
     """(problems, var) where var is the variant with the generator's quiet clean-ups applied. orig: the `prep` of the original."""
     q = merge_points(fix_figures(copy.deepcopy(var), orig))
+    if not ELLIPSIS.search(_all_text(orig)):          # an ellipsis the original does not have is dropped from the wording too
+        q["context"] = _unellipse(q.get("context") or "")
+        for p in q.get("parts") or []:
+            p["text"] = _unellipse(p.get("text") or "")
     for p in q.get("parts") or []:                 # an ellipsis in a mark point ("accept ... N") is just dropped (the original's own text is untouched)
         p["mark_points"] = [ELLIPSIS.sub(" ", m).replace("  ", " ").strip(" ;") if ELLIPSIS.search(m) else m for m in p.get("mark_points") or []]
     for p in q.get("parts") or []:                 # a worked line becomes its expression before the generator's own check reads it
@@ -351,8 +360,9 @@ def check_numbers(orig, var):
     """Did the numbers really change? orig: prep of the original; var: the variant dict (clean-ups applied)."""
     problems = []
     mine = prep_of(var)
-    before = {round(n, 6) for n in _numbers(orig)}
-    after = {round(n, 6) for n in _numbers(mine)}
+    # compared to 6 significant figures (not 6 decimal places: 6.6e-7 m and 4.5e-9 m must not both round to 0)
+    before = {float(f"{n:.6g}") for n in _numbers(orig)}
+    after = {float(f"{n:.6g}") for n in _numbers(mine)}
     if not before:
         problems.append("the original has no numbers to change")
         return problems

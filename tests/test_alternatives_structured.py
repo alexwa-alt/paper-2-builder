@@ -74,10 +74,13 @@ def test_unchanged_numbers_are_rejected():
     assert any("still there" in p or "same as the original" in p for p in probs)
 
 
-def test_ellipsis_rejected():
+def test_ellipsis_is_dropped_not_rejected():
     v = variant()
     v["parts"][0]["text"] = "State what is meant by ..."
-    assert any("'...'" in p for p in sv.check_variant("numbers", ORIG, v)[0])
+    problems, _, fixed = sv.check_variant("numbers", ORIG, v)
+    assert not any("'...'" in p for p in problems) and "..." not in fixed["parts"][0]["text"]
+    orig = {**ORIG, "context": "Complete: the ... is large."}          # the original's own ellipsis is left alone
+    assert not sv.ELLIPSIS.search("x") and sv.ELLIPSIS.search(sv._all_text(orig))
 
 
 def test_context_needs_a_new_setting():

@@ -68,7 +68,13 @@ def ask_variants(engine, kind, orig, n, subject, extra=""):
 
 
 def solve_one(engine, prep, subject):
-    return engine.ask(_contents(sp.SOLVE_RULES.format(subject=subject), [sp.solve_prompt(prep)]), ss.SolveSheet)
+    """Solve one sheet blind. A question whose original picture is kept is solved with that picture in view (the description alone left
+    the solver short of what the picture shows)."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent.parent
+    pics = [engine.upload(str(root / f["image"]), "image/png") for f in prep.get("pictures") or []]
+    rest = [sp.solve_prompt(prep)] + ([*pics, "The image(s) above are the figure(s) of the question."] if pics else [])
+    return engine.ask(_contents(sp.SOLVE_RULES.format(subject=subject), rest), ss.SolveSheet)
 
 
 def mark_all(engine, items, subject):
