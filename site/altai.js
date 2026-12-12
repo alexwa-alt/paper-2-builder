@@ -12,8 +12,9 @@
 window.AltAI = (() => {
   "use strict";
 
-  const BANKS = ["physics-p2"];            // banks the job accepts (config.yaml: alternatives.banks)
+  const BANKS = ["physics-p2", "physics-p4"];            // banks the job accepts (config.yaml: alternatives.banks)
   const POOL = 3;                          // the job writes at least this many at a time, so spares wait in the bank
+  const USD_STRUCT = 0.025;                // structured questions (measured about US$0.05 a question, two variants)
   const USD_EACH = 0.012;                  // rough cost of one new variant (measured: about 0.006 context, 0.017 numbers)
   const KINDS = { numbers: "New numbers", context: "New context", both: "New numbers and context" };
 
@@ -47,7 +48,7 @@ window.AltAI = (() => {
 
   /* What a request would cost. rows: [{id, base}], kinds, want. Returns {have, need, usd, questions}: have = variants in the
      bank, need = new variants the job would write (it writes at least POOL at a time), questions = those that need the job. */
-  function estimate(book, rows, kinds, want) {
+  function estimate(book, rows, kinds, want, structured = false) {
     let have = 0, need = 0; const questions = [];
     for (const r of rows) {
       let missing = false;
@@ -58,7 +59,7 @@ window.AltAI = (() => {
       }
       if (missing) questions.push(r.id);
     }
-    return { have, need, usd: Math.round(need * USD_EACH * 100) / 100, questions };
+    return { have, need, usd: Math.round(need * (structured ? USD_STRUCT : USD_EACH) * 100) / 100, questions };
   }
 
   /* The variants the screen should offer for a question, version by version: Version B gets the first, C the second, ... */
@@ -72,6 +73,7 @@ window.AltAI = (() => {
   function verdict(v) {
     switch (v.solve) {
       case "agree": return { text: "Checked: a second AI, solving it blind, got the same answer", tone: "good" };
+      case "concern": return { text: "Checked: a blind solver got full marks, but raised a concern (see the notes)", tone: "warn" };
       case "uncertain": return { text: "Checked by code; the blind solver could not be trusted for this question", tone: "warn" };
       case "disagree": return { text: "The blind solver disagreed", tone: "bad" };
       default: return { text: "Checked by code", tone: "warn" };
@@ -110,6 +112,6 @@ window.AltAI = (() => {
     for (const c of chunks) await Staff.sendJob("alternatives.yml", { kind: "alt-decide", bank, decisions: c });
   }
 
-  return { BANKS, KINDS, POOL, USD_EACH, fingerprint, kindsFor, stored, notApplicable, estimate, assign, verdict, readBank, runJob, sendDecisions,
+  return { BANKS, KINDS, POOL, USD_EACH, USD_STRUCT, fingerprint, kindsFor, stored, notApplicable, estimate, assign, verdict, readBank, runJob, sendDecisions,
            setPromptVersion: (n) => { currentPrompt = n; } };
 })();

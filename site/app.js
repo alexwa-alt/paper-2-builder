@@ -867,7 +867,7 @@
   async function applyAlt(o, alt, hasMCQ) {
     const rng = PaperPDF.seededRng(alt.seed);
     // o.bank: lets a single paper's fixed questions be recognised (a mixed test's sections carry their own bank)
-    Object.assign(o, { versions: alt.versions, shuffle: false, shuffleStructured: !alt.keepOrder, pinned: alt.pinned, random: rng, bank: state.bank.key,
+    Object.assign(o, { versions: alt.versions, shuffle: false, shuffleStructured: true, pinned: alt.pinned, random: rng, bank: state.bank.key,
       keepOrder: !!alt.keepOrder, variantFor: alt.variantFor || undefined });
     if (hasMCQ) o.retypeset = await optionShuffler(rng, undefined, alt.keepOrder);
   }
@@ -882,7 +882,10 @@
       hookFor: (rng, keepOptions) => optionShuffler(rng, async () => ({ url: "", w_mm: 0, h_mm: 0 }), keepOptions),
       staff: () => !!(state.staff && window.Vault && Vault.unlocked && window.Staff),
       // The paper type the AI can rewrite (a bank key the job accepts), or "" when this subject has none.
-      aiBank: () => { const b = state.subject && mcqBank(); return b && AltAI.BANKS.includes(b.key) ? b.key : ""; },
+      aiBanks: () => (state.subject ? state.subject.banks.filter((b) => AltAI.BANKS.includes(b.key)).map((b) => b.key) : []),
+      isStructured: (key) => { const b = state.subject.banks.find((x) => x.key === key); return !!b && b.kind !== "mcq"; },
+      // Public list of the structured questions the AI can rewrite, with the fingerprint of each as it is now (no question text).
+      altIndex: (key) => fetchJSON(`${state.subject.banks.find((x) => x.key === key).data}/alt_index.json`, null),
       textRec: (q, s) => (s.bank === (mcqBank() || {}).key ? altTexts[q.id] : null),
       title: () => $("#p-title").value.trim() || "Alternative test",
       download: (btn, format, alt) => downloadPaper(btn, format, alt),

@@ -43,7 +43,7 @@ window.AltTests = (() => {
     const retypeset = hasMCQ && makeHook ? await makeHook(rng, !shuffle) : null;
     const versions = await P.makeVersions(sections, count, {
       random: rng, retypeset, shuffleStructured: shuffle, pinned: cfg.pinned,
-      keepOrder: !shuffle, variantFor: retypeset && cfg.variantFor ? cfg.variantFor : undefined,
+      keepOrder: !shuffle, variantFor: cfg.variantFor || undefined,
     });
     // moves[version][section] = for each number in that section, the number (within the section) it had in Version A
     const moves = versions.map((secs) => secs.map((s, si) => {
@@ -58,9 +58,9 @@ window.AltTests = (() => {
   /* The AI part's state. It lives as long as the page, so reopening the view keeps the review. rows: one per question that can
      be rewritten (checked text, not fixed): {id, key, base, no (number in the test)}. use / no: variant ids the teacher accepted /
      rejected. book: the variant bank as last read (null until read). */
-  const ai = { sig: "", bank: "", kind: "", rows: [], book: null, est: null, need: [], busy: false, status: "", error: "", usage: null,
-               use: new Set(), no: new Set(), abort: null, loadedBank: "",
-               listOf(r) { return AltAI.stored(ai.book, r.id, r.base, ai.kind); } };
+  const ai = { kind: "", rows: [], books: {}, idx: {}, bases: new Map(), est: null, need: [], busy: false, status: "", error: "", usage: null,
+               use: new Set(), no: new Set(), abort: null,
+               listOf(r) { return AltAI.stored(ai.books[r.bank], r.id, r.base, ai.kind); } };
   const markup = (t) => esc(t).replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>");
   const $ = (sel) => document.querySelector(sel);
 
@@ -129,13 +129,13 @@ window.AltTests = (() => {
     const staff = host.staff();
     for (const id of ["numbers", "context"]) {
       const box = $(`#alt-${id}`);
-      box.disabled = !staff || !host.aiBank();
+      box.disabled = !staff || !host.aiBanks().length;
       box.checked = !box.disabled && cfg[id];
       cfg[id] = box.checked;
     }
     document.querySelectorAll("[data-staff-note]").forEach((el) => { el.hidden = staff; });
     $("#alt-ai-note").textContent = !staff ? "The AI options are for staff: unlock staff mode to use them."
-      : !host.aiBank() ? "The AI options are not available for this paper type yet (they work for Physics Paper 2)." : "";
+      : !host.aiBanks().length ? "The AI options are not available for this paper type yet (they work for Physics Paper 2 and Paper 4)." : "";
     $("#alt-count").value = cfg.alternatives;
     $("#alt-body").addEventListener("input", onInput);
     $("#alt-body").addEventListener("click", onClick);
@@ -174,7 +174,7 @@ window.AltTests = (() => {
     const b = e.target.closest ? e.target.closest("button") : null;
     if (!b) return;
     if (b.id === "alt-ai-write") generate(ai.need, false);
-    else if (b.dataset.regen) generate([b.dataset.regen], true);
+    else if (b.dataset.regen) { const [bank, id] = b.dataset.regen.split("/"); generate([{ bank, id }], true); }
     else if (b.id === "alt-ai-accept") {
       for (const r of ai.rows) for (const v of ai.listOf(r)) if (v.solve === "agree" && !ai.no.has(v.id)) ai.use.add(v.id);
       refresh();
@@ -229,110 +229,155 @@ window.AltTests = (() => {
   const acceptedFor = (r) => ai.listOf(r).filter((v) => ai.use.has(v.id)).slice(0, MAX_ALT);
   function makeVariantFor(alts) {
     const map = new Map();
-    for (const r of ai.rows) map.set(r.key, AltAI.assign(acceptedFor(r), alts + 1));
+    for (const r of ai.rows) {
+      // a structured variant is drawn pages (pictures); a multiple-choice one is typeset by the browser from its text
+      map.set(r.key, AltAI.assign(acceptedFor(r), alts + 1));
+    }
     return (q, v, s) => (map.get(pinKey(s, q)) || {})[v] || null;
   }
 
-  /* Work out which questions can be rewritten and what the bank already holds (cheap: one fetch per bank, then fingerprints). */
+  /* Work out which questions can be rewritten and what the variant banks already hold. Multiple choice: a question with a checked
+     text version (fingerprinted here). Structured: a question listed in the bank's public alt_index.json (ids and fingerprints). */
   async function loadAI(sections, kinds) {
     ai.kind = kinds[0] || "";
-    ai.bank = host.aiBank() || "";
-    if (!ai.kind || !ai.bank || !host.staff()) { ai.rows = []; ai.est = null; ai.need = []; ai.sig = ""; return; }
+    const banks = host.aiBanks();
+    if (!ai.kind || !banks.length || !host.staff()) { ai.rows = []; ai.est = null; ai.need = []; return; }
+    for (const b of banks) {
+      if (!ai.books[b]) ai.books[b] = (await AltAI.readBank(b).catch(() => null)) || { questions: {} };
+      if (!ai.idx[b] && host.isStructured(b)) ai.idx[b] = (await host.altIndex(b).catch(() => null)) || {};
+    }
     const rows = [];
     let n = 1;
     for (const s of sections) {
       for (const q of s.questions) {
         const num = n++;
-        if (s.kind !== "mcq" || s.bank !== ai.bank || cfg.pinned.has(pinKey(s, q)) || !host.usable(q, s.bank)) continue;
-        const rec = host.textRec(q, s);
-        if (rec) rows.push({ id: q.id, key: pinKey(s, q), no: num, rec, q });
+        if (!banks.includes(s.bank) || cfg.pinned.has(pinKey(s, q))) continue;
+        if (s.kind === "mcq") {
+          if (!host.usable(q, s.bank)) continue;
+          const rec = host.textRec(q, s);
+          if (!rec) continue;
+          const id = `${s.bank}:${q.id}:${rec.stem}`;
+          if (!ai.bases.has(id)) ai.bases.set(id, await AltAI.fingerprint(rec.stem, rec.options, q.answer));
+          rows.push({ id: q.id, key: pinKey(s, q), no: num, bank: s.bank, structured: false, rec, q, base: ai.bases.get(id) });
+        } else {
+          const base = ((ai.idx[s.bank] || {}).questions || {})[q.id];
+          if (base) rows.push({ id: q.id, key: pinKey(s, q), no: num, bank: s.bank, structured: true, rec: null, q, base });
+        }
       }
     }
-    const sig = `${ai.bank}|${rows.map((r) => r.id).join(",")}`;
-    if (sig !== ai.sig || ai.loadedBank !== ai.bank) {
-      if (ai.loadedBank !== ai.bank) { ai.book = null; ai.book = (await AltAI.readBank(ai.bank).catch(() => null)) || { questions: {} }; ai.loadedBank = ai.bank; }
-      for (const r of rows) r.base = await AltAI.fingerprint(r.rec.stem, r.rec.options, r.q.answer);
-      ai.sig = sig;
-      ai.rowsFor = rows;
-    } else {
-      const old = new Map((ai.rowsFor || []).map((r) => [r.id, r]));
-      for (const r of rows) r.base = (old.get(r.id) || {}).base;
-      ai.rowsFor = rows;
-    }
     ai.rows = rows;
-    ai.est = AltAI.estimate(ai.book, rows.map((r) => ({ id: r.id, base: r.base })), [ai.kind], curAlts);
-    ai.need = ai.est.questions.slice(0, 60);
+    const est = { have: 0, need: 0, usd: 0, questions: [] };
+    for (const b of banks) {
+      const mine = rows.filter((r) => r.bank === b);
+      if (!mine.length) continue;
+      const e = AltAI.estimate(ai.books[b], mine.map((r) => ({ id: r.id, base: r.base })), [ai.kind], curAlts, mine[0].structured);
+      est.have += e.have; est.need += e.need; est.usd += e.usd;
+      est.questions.push(...e.questions.map((id) => ({ bank: b, id })));
+    }
+    est.usd = Math.round(est.usd * 100) / 100;
+    ai.est = est;
+    ai.need = est.questions.slice(0, 60);
   }
 
-  async function generate(ids, regen) {
-    if (ai.busy || !ids.length) return;
+  /* Ask the job for variants of [{bank, id}] (one job per paper type, one after the other). */
+  async function generate(entries, regen) {
+    if (ai.busy || !entries.length) return;
     ai.busy = true; ai.error = ""; ai.abort = new AbortController();
     renderAI(AltAI.kindsFor(cfg.numbers, cfg.context), curAlts);
     try {
-      const items = ids.map((id) => ({ id, kinds: [ai.kind], want: curAlts }));
-      const res = await AltAI.runJob({ bank: ai.bank, items, cache_only: false, regenerate: regen ? ids : [] },
-        (t) => { ai.status = t; const el = $("#alt-ai-status"); if (el) el.textContent = t; }, { signal: ai.abort.signal });
-      ai.error = res.error || "";
-      ai.usage = res.usage || null;
-      ai.book = (await AltAI.readBank(ai.bank).catch(() => null)) || ai.book;
+      const byBank = {};
+      for (const e of entries) (byBank[e.bank] = byBank[e.bank] || []).push(e.id);
+      let calls = 0, usd = 0;
+      for (const [bank, ids] of Object.entries(byBank)) {
+        const items = ids.map((id) => ({ id, kinds: [ai.kind], want: curAlts }));
+        const res = await AltAI.runJob({ bank, items, cache_only: false, regenerate: regen ? ids : [] },
+          (t) => { ai.status = t; const el = $("#alt-ai-status"); if (el) el.textContent = t; }, { signal: ai.abort.signal });
+        if (res.error) ai.error = res.error;
+        calls += (res.usage || {}).calls || 0; usd += Number((res.usage || {}).usd || 0);
+        ai.books[bank] = (await AltAI.readBank(bank).catch(() => null)) || ai.books[bank];
+      }
+      ai.usage = { calls, usd };
     } catch (e) {
       ai.error = e.message;
     } finally {
       ai.busy = false; ai.abort = null; ai.status = "";
-      ai.sig = "";                                           // read the questions again with the new bank
       if (!$("#alt").hidden) refresh();
     }
   }
 
+  const imgs = (list, enc, cls = "alt-pic") => (list || []).map((p) =>
+    `<img class="${cls}" alt="" ${enc ? `data-enc="${esc(p.image)}"` : `src="${esc(p.image)}"`} loading="lazy">`).join("");
+
   function variantCard(v, r) {
     const verdict = AltAI.verdict(v);
     const on = ai.use.has(v.id), off = ai.no.has(v.id);
+    const head = `<p class="muted small">${v.setting ? `New setting: ${esc(v.setting)}. ` : ""}${v.structured && v.score ? `A blind solver scored ${v.score[0]} out of ${v.score[1]}. ` : ""}
+        <span class="alt-verdict ${verdict.tone}">${esc(verdict.text)}</span>${v.older ? " (written by an older version of the prompt)" : ""}${(v.used || []).length ? ` Used in ${plural(v.used.length, "test")} before.` : ""}</p>`;
+    const use = `<label class="check"><input type="checkbox" data-use="${esc(v.id)}" ${on ? "checked" : ""} aria-label="Use this wording for question ${r.no}"> <span>Use this wording</span></label>`;
+    if (r.structured) {
+      const changed = (v.changed || []).length ? `<p class="small">Changed: ${(v.changed || []).map(esc).join("; ")}</p>` : "";
+      const notes = (v.notes || []).length ? `<p class="small alt-notes">${(v.notes || []).map(esc).join("<br>")}</p>` : "";
+      return `<div class="alt-variant${on ? " accepted" : ""}${off ? " rejected" : ""}">
+        <div class="alt-pics">${imgs(v.pages, true)}</div>
+        <details><summary>Mark scheme for this version</summary><div class="alt-pics">${imgs(v.ms, true)}</div></details>
+        ${changed}${notes}${head}${use}</div>`;
+    }
     const q = (v.quantities || []).map((x) => `${esc(x.name)}: ${esc(x.old)} → ${esc(x.new)} ${esc(x.unit || "")}`).join("; ");
     return `<div class="alt-variant${on ? " accepted" : ""}${off ? " rejected" : ""}">
       <p class="alt-vstem">${markup(v.stem)}</p>
       <ol class="alt-vopts" type="A">${v.options.map((o, k) => `<li${"ABCD"[k] === v.answer ? ' class="right"' : ""}>${markup(o)}</li>`).join("")}</ol>
-      <p class="muted small">${q ? `Values: ${q}. ` : ""}${v.setting ? `New setting: ${esc(v.setting)}. ` : ""}Answer ${esc(v.answer)}.
-        <span class="alt-verdict ${verdict.tone}">${esc(verdict.text)}</span>${v.older ? " (written by an older version of the prompt)" : ""}${(v.used || []).length ? ` Used in ${plural(v.used.length, "test")} before.` : ""}</p>
-      <label class="check"><input type="checkbox" data-use="${esc(v.id)}" ${on ? "checked" : ""} aria-label="Use this wording for question ${r.no}"> <span>Use this wording</span></label>
-    </div>`;
+      <p class="muted small">${q ? `Values: ${q}. ` : ""}Answer ${esc(v.answer)}.</p>${head}${use}</div>`;
+  }
+
+  function originalCard(r) {
+    if (r.structured) {
+      return `<div class="alt-orig"><p class="muted small">Original</p><div class="alt-pics">${imgs(r.q.pages, false)}</div>
+        <details><summary>Original mark scheme</summary><div class="alt-pics">${imgs(r.q.ms, false)}</div></details></div>`;
+    }
+    return `<div class="alt-orig"><p class="muted small">Original</p><p class="alt-vstem">${markup(r.rec.stem)}</p>
+      <ol class="alt-vopts" type="A">${r.rec.options.map((o, k) => `<li${"ABCD"[k] === r.q.answer ? ' class="right"' : ""}>${markup(o)}</li>`).join("")}</ol></div>`;
   }
 
   function renderAI(kinds, alts) {
     const card = $("#alt-ai-card"), box = $("#alt-ai");
-    card.hidden = !kinds.length || !host.staff() || !ai.bank;
+    card.hidden = !kinds.length || !host.staff() || !host.aiBanks().length;
     if (card.hidden) return;
     const label = AltAI.KINDS[ai.kind] || "";
     const est = ai.est || { have: 0, need: 0, usd: 0, questions: [] };
     const withVariants = ai.rows.filter((r) => ai.listOf(r).length);
     const accepted = ai.rows.reduce((n, r) => n + acceptedFor(r).length, 0);
+    const nS = ai.rows.filter((r) => r.structured).length;
     const parts = [];
-    parts.push(`<p><b>${esc(label)}</b>: ${plural(ai.rows.length, "question")} in this test can be rewritten (past-paper questions with a checked text version, not kept fixed).
+    parts.push(`<p><b>${esc(label)}</b>: ${plural(ai.rows.length, "question")} in this test can be rewritten${nS ? ` (${nS} structured)` : ""}: past-paper questions with a text version${nS ? " and, for structured questions, no figure" : ""}, not kept fixed.
       The bank already holds ${plural(est.have, "usable variant")} for them.</p>`);
     if (!ai.rows.length) parts.push(`<p class="muted">No question in this test qualifies.</p>`);
     else if (ai.busy) {
       parts.push(`<p role="status"><span id="alt-ai-status">${esc(ai.status || "Working…")}</span> <button type="button" class="ghost" id="alt-ai-stop">Stop waiting</button></p>`);
     } else if (est.need > 0) {
-      parts.push(`<p>${plural(ai.need.length, "question")} still need${ai.need.length === 1 ? "s" : ""} new variants: the AI would write about ${est.need} (roughly <b>US$${est.usd.toFixed(2)}</b>). It takes a few minutes, and what it writes is stored, so it is never paid for twice.
+      parts.push(`<p>${plural(ai.need.length, "question")} still need${ai.need.length === 1 ? "s" : ""} new variants: the AI would write about ${est.need} (roughly <b>US$${est.usd.toFixed(2)}</b>). It takes a few minutes${nS ? " (longer for structured questions, which are also drawn)" : ""}, and what it writes is stored, so it is never paid for twice.
         <button type="button" class="primary" id="alt-ai-write">Write the missing variants</button></p>`);
     } else parts.push(`<p>Everything needed is already in the bank, so there is no AI cost.</p>`);
     if (ai.error) parts.push(`<p class="bad" role="alert">${esc(ai.error)}</p>`);
     if (ai.usage && ai.usage.calls) parts.push(`<p class="muted small">Last job: ${ai.usage.calls} AI calls, about US$${Number(ai.usage.usd || 0).toFixed(3)}.</p>`);
     if (withVariants.length) {
       parts.push(`<p><b>${accepted}</b> accepted. Only wording you accept is used; a question without one keeps its original wording (still shuffled if you ticked shuffle).
-        Each alternative uses a different variant of the same question, in order (Version B the first accepted, Version C the second).
+        Each alternative uses a different variant of the same question, in order (Version B the first accepted, Version C the second). A rewritten structured question comes with its own mark scheme, printed with that version.
         <button type="button" id="alt-ai-accept">Accept all that the second AI confirmed</button></p>`);
-      parts.push(withVariants.map((r) => `<details class="alt-aiq" ${acceptedFor(r).length ? "" : "open"}>
+      parts.push(withVariants.map((r) => `<details class="alt-aiq" data-q="${esc(r.key)}" ${acceptedFor(r).length ? "" : "open"}>
         <summary>Question ${r.no} (${esc(window.PaperPDF.refOf(r.q))}): ${plural(ai.listOf(r).length, "variant")}, ${acceptedFor(r).length} accepted</summary>
-        <div class="alt-orig"><p class="muted small">Original</p><p class="alt-vstem">${markup(r.rec.stem)}</p>
-          <ol class="alt-vopts" type="A">${r.rec.options.map((o, k) => `<li${"ABCD"[k] === r.q.answer ? ' class="right"' : ""}>${markup(o)}</li>`).join("")}</ol></div>
+        ${originalCard(r)}
         ${ai.listOf(r).map((v) => variantCard(v, r)).join("")}
-        <button type="button" class="ghost" data-regen="${esc(r.id)}" ${ai.busy ? "disabled" : ""}>Write new variants for this question</button></details>`).join(""));
+        <button type="button" class="ghost" data-regen="${esc(r.bank)}/${esc(r.id)}" ${ai.busy ? "disabled" : ""}>Write new variants for this question</button></details>`).join(""));
     }
-    const nothing = ai.rows.filter((r) => !ai.listOf(r).length && AltAI.notApplicable(ai.book, r.id, r.base, ai.kind));
+    const nothing = ai.rows.filter((r) => !ai.listOf(r).length && AltAI.notApplicable(ai.books[r.bank], r.id, r.base, ai.kind));
     if (nothing.length) parts.push(`<p class="muted small">Not suitable for ${esc(label.toLowerCase())} (the AI said so, and it is remembered): questions ${nothing.map((r) => r.no).join(", ")}.</p>`);
-    const open = new Set([...box.querySelectorAll("details[open]")].map((d) => d.querySelector("summary").textContent.slice(0, 12)));
+    const open = new Set([...box.querySelectorAll("details[data-q][open]")].map((d) => d.dataset.q));
     box.innerHTML = parts.join("");
-    box.querySelectorAll("details").forEach((d) => { if (open.has(d.querySelector("summary").textContent.slice(0, 12))) d.open = true; });
+    box.querySelectorAll("details[data-q]").forEach((d) => { d.open = open.size ? open.has(d.dataset.q) || d.open : d.open; });
+    // Drawn pages are encrypted files: the staff key opens them into blob: addresses.
+    box.querySelectorAll("img[data-enc]").forEach((img) => {
+      Vault.imageURL(img.dataset.enc).then((u) => { img.src = u; }).catch(() => { img.alt = "Image could not be opened"; });
+    });
   }
 
   // Which question number each section starts at (numbering runs straight through the sections).
@@ -389,12 +434,15 @@ window.AltTests = (() => {
 
   /* After a download: tell the variant bank which variants were used (so later tests prefer fresh ones), accepted or rejected. */
   async function recordDecisions(alts) {
-    const test = host.title(), date = new Date().toISOString().slice(0, 10), out = [];
+    const test = host.title(), date = new Date().toISOString().slice(0, 10), byBank = {};
     for (const r of ai.rows) {
+      const out = (byBank[r.bank] = byBank[r.bank] || []);
       acceptedFor(r).slice(0, alts).forEach((v) => { out.push({ qid: r.id, id: v.id, action: "approve" }, { qid: r.id, id: v.id, action: "used", test, date }); });
       for (const v of ai.listOf(r)) if (ai.no.has(v.id)) out.push({ qid: r.id, id: v.id, action: "retire" });
     }
-    try { await AltAI.sendDecisions(ai.bank, out); } catch { /* the PDF is made; the bank just doesn't learn from this test */ }
+    for (const [bank, list] of Object.entries(byBank)) {
+      try { await AltAI.sendDecisions(bank, list); } catch { /* the PDF is made; the bank just doesn't learn from this test */ }
+    }
   }
 
   async function download(btn, format) {

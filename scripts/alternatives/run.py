@@ -36,6 +36,7 @@ import vault  # noqa: E402
 from common import bank_paths, get_bank, load_config, load_json  # noqa: E402
 
 from alternatives import cache, generate  # noqa: E402
+from alternatives import structured_generate as sgen  # noqa: E402
 
 TICKET_RE = re.compile(r"^[A-Za-z0-9_-]{6,64}$")
 KEEP_DAYS = 3
@@ -96,8 +97,32 @@ def validate(request, alt, cfg):
 
 
 # ---------------------------------------------------------------- the questions that can be rewritten
+def is_structured(cfg, bank):
+    return get_bank(cfg, bank).get("kind") == "structured"
+
+
+def base_of(q):
+    """The fingerprint of a question as it is now (variants written for older wording are not offered)."""
+    return q["base"] if q.get("structured") else generate.fingerprint(q["stem"], q["options"], q["answer"])
+
+
+def load_structured(cfg, bank):
+    """{id: prep} for structured past-paper questions with a text version and no figure (class A of structured_audit.py)."""
+    paths = bank_paths(cfg, bank)
+    reserved = {q["id"] for q in load_json(paths["questions"], {"questions": []})["questions"] if q.get("reserved") or q.get("generated")}
+    out = {}
+    for qid, rec in load_json(paths["data"] / "enriched.json", {}).items():
+        prep = sgen.prepare(rec)
+        if prep and prep["class"] == "A" and qid not in reserved:
+            out[qid] = {**prep, "id": qid, "structured": True, "base": sgen.fingerprint(prep)}
+    return out
+
+
 def load_questions(cfg, bank):
-    """{id: {id, stem, options, answer}} for past-paper questions with a checked text version and no picture."""
+    """{id: {id, stem, options, answer}} for past-paper questions with a checked text version and no picture
+    (structured banks: {id: prep, structured: True, base})."""
+    if is_structured(cfg, bank):
+        return load_structured(cfg, bank)
     paths = bank_paths(cfg, bank)
     texts = load_json(paths["data"] / "mcq_text.json", {})
     out = {}
@@ -122,17 +147,21 @@ def spent_today(index, today=None):
 def estimate(items, book, questions, alt, regenerate=()):
     """(variants still to write, rough US$) for a request, from what the variant bank already holds."""
     pool = int(alt.get("pool", 3))
-    need = 0
+    need, usd = 0, 0.0
     for it in items:
         q = questions.get(it["id"])
         if not q:
             continue
-        base = generate.fingerprint(q["stem"], q["options"], q["answer"])
+        structured = bool(q.get("structured"))
+        each = float(alt.get("est_usd_per_variant_structured" if structured else "est_usd_per_variant", 0.01))
+        base = base_of(q)
         for kind in it["kinds"]:
-            have = 0 if it["id"] in regenerate else len(cache.pick(book, it["id"], base, kind, 99))
+            have = 0 if it["id"] in regenerate else len(cache.pick(book, it["id"], base, kind, 99, structured=structured))
             if have < it["want"]:
-                need += max(pool, it["want"] - have)
-    return need, round(need * float(alt.get("est_usd_per_variant", 0.01)), 3)
+                n = max(pool, it["want"] - have)
+                need += n
+                usd += n * each
+    return need, round(usd, 3)
 
 
 # ---------------------------------------------------------------- the run
@@ -148,6 +177,7 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
     index = store.read_sealed(key, index_path(), []) or []
     regenerate = set(request["regenerate"])
     pool = int(alt.get("pool", 3))
+    subject = {"physics": "Physics", "chemistry": "Chemistry", "biology": "Biology"}.get(get_bank(cfg, bank).get("subject"), "Physics")
     engine = None
     spent_before = spent_today(index)
     cap_day, cap_run = float(alt.get("max_usd_per_day", 5)), float(alt.get("max_usd_per_run", 1.5))
@@ -164,14 +194,15 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
         if not q:
             result["items"][it["id"]] = {"error": "this question has no checked text version, so it can't be rewritten"}
             continue
-        base = generate.fingerprint(q["stem"], q["options"], q["answer"])
+        base = base_of(q)
+        structured = bool(q.get("structured"))
         out = {"base": base}
         for kind in it["kinds"]:
             skip = it["id"] in regenerate
-            have = [] if skip else cache.pick(book, it["id"], base, kind, it["want"])
+            have = [] if skip else cache.pick(book, it["id"], base, kind, it["want"], structured=structured)
             slot = {"cached": len(have), "generated": 0, "applicable": True, "reason": "", "variants": []}
             made = []                      # filled in as variants pass, so work finished before an error is kept
-            known = None if skip else cache.not_applicable(book, it["id"], base, kind)
+            known = None if skip else cache.not_applicable(book, it["id"], base, kind, structured=structured)
             if known and not have:
                 slot.update(applicable=False, reason=known)          # the AI already said so: not asked again
             elif len(have) < it["want"] and can_spend():
@@ -179,7 +210,7 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
                     engine = (engine_factory or make_engine)(alt)
                 need = max(pool, it["want"] - len(have))
                 try:
-                    write_kind(engine, kind, it["id"], q, base, need, book, slot, made)
+                    write_kind(engine, kind, it["id"], q, base, need, book, slot, made, subject=subject, bank=bank, key=key)
                 except Exception as e:  # noqa: BLE001 - a quota or network problem is reported, finished work is kept
                     stopped = f"{type(e).__name__}: {str(e)[:160]}"
                     slot["reason"] = "the AI could not be reached"
@@ -187,7 +218,7 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
                 slot["reason"] = ("only cached variants were asked for" if request["cache_only"]
                                   else "the spending limit was reached")
             if slot["applicable"] is False and not made and not known:
-                cache.mark_not_applicable(book, it["id"], base, kind, slot["reason"])
+                cache.mark_not_applicable(book, it["id"], base, kind, slot["reason"], structured=structured)
             stored = cache.add(book, it["id"], made, alt["model"], stamp) if made else []
             slot["generated"] = len(stored)
             mine = stored if skip else have + stored          # regenerate: only the fresh ones
@@ -203,9 +234,43 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
     return result, book
 
 
-def write_kind(engine, kind, qid, q, base, need, book, slot, made):
+def store_images(key, bank, vid, pics):
+    """Encrypt a drawn variant's pages and mark scheme into the staff folder. Returns ({pages: [...], ms: [...]}) of
+    {image, w_mm, h_mm}, with image the site path (the website decrypts it with Vault.imageURL)."""
+    folder = store.STAFF / "alternatives" / "images" / bank
+    folder.mkdir(parents=True, exist_ok=True)
+    out = {}
+    for kind, tag in (("pages", "q"), ("ms", "ms")):
+        out[kind] = []
+        for n, (png, w, h) in enumerate(pics[kind], 1):
+            name = f"{vid}-{tag}{n}.enc"
+            (folder / name).write_bytes(vault.seal(key, png))
+            out[kind].append({"image": f"data/staff/alternatives/images/{bank}/{name}", "w_mm": w, "h_mm": h})
+    return out
+
+
+def write_structured(engine, kind, qid, q, need, slot, made, subject, bank, key):
+    """Structured question: variants straight from the pipeline (kind "both" is one rewrite of numbers and context together),
+    each drawn as pages and a mark scheme and stored encrypted."""
+    res = sgen.make_variants(engine, kind, q, need, subject)
+    slot["applicable"], slot["reason"] = res["applicable"], res["reason"]
+    for rec in res["variants"]:
+        if not rec["ok"]:
+            continue
+        rec["id"] = cache.variant_id_structured(kind, rec["variant"])
+        try:
+            rec.update(store_images(key, bank, rec["id"], sgen.render(rec["variant"], dpi=150)))
+        except Exception as e:  # noqa: BLE001 - a variant that cannot be drawn is not offered
+            slot["reason"] = f"a variant could not be drawn ({type(e).__name__})"
+            continue
+        made.append(rec)
+
+
+def write_kind(engine, kind, qid, q, base, need, book, slot, made, subject="Physics", bank="", key=None):
     """Write `need` variants of one kind for one question, appending each one that passes to `made` (so an error part-way
     loses nothing already finished). Sets slot["applicable"] and slot["reason"]."""
+    if q.get("structured"):
+        return write_structured(engine, kind, qid, q, need, slot, made, subject, bank, key)
     if kind != "both":
         res = generate.make_variants(engine, kind, q, need)
         slot["applicable"], slot["reason"] = res["applicable"], res["reason"]

@@ -52,7 +52,7 @@ window.PaperWord = (() => {
     // opts.shuffleStructured the other sections are shuffled too, and then each version needs its own mark schemes.
     const count = P.versionCount(opts);
     const shuffle = count > 1;
-    if (shuffle && !P.canShuffle(laid, opts.shuffleStructured)) throw new Error("a shuffled copy needs a section with at least two questions that can be shuffled");
+    if (shuffle && !P.canShuffle(laid, opts.shuffleStructured, opts.keepOrder)) throw new Error("a shuffled copy needs a section with at least two questions that can be shuffled");
     const versions = shuffle
       ? (await P.makeVersions(laid, count, opts)).map((secs, i) => ({ name: P.versionName(i), laid: secs }))
       : [{ name: "", laid }];
@@ -66,7 +66,7 @@ window.PaperWord = (() => {
     // ---- pictures
     const urls = new Set();
     versions.forEach((v) => v.all.forEach((q) => P.pagesOf(q).forEach((p) => urls.add(p.image))));
-    if (wantKey) msQs.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image)));
+    if (wantKey) versions.forEach((v) => v.all.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image))));
     const images = await P.loadImages(urls);
 
     // ---- small building blocks

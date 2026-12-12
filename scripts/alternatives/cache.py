@@ -10,6 +10,7 @@ A variant is only offered for the question text it was made from (base): if the 
 stop matching. Teachers approve, retire and record uses (so a variant students have seen is the last one to be reused).
 """
 import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -19,6 +20,12 @@ sys.path.insert(0, str(HERE.parent / "generator"))
 import store  # noqa: E402
 
 from . import generate  # noqa: E402
+from . import structured_generate as sgen  # noqa: E402
+
+
+def current(structured=False):
+    """The prompt version that written variants must carry to count as current."""
+    return sgen.PROMPT_VERSION if structured else generate.PROMPT_VERSION
 
 KINDS = ("numbers", "context", "both")
 STATUSES = ("unreviewed", "approved", "retired")
@@ -46,6 +53,14 @@ def variant_id(kind, stem, options):
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:10]
 
 
+def variant_id_structured(kind, variant):
+    """Id of a structured variant: from its text (context, table and every part with its mark points)."""
+    raw = json.dumps([kind, variant.get("context", ""), variant.get("table", []),
+                      [[p["label"], p["text"], p["marks"], p["mark_points"]] for p in variant.get("parts", [])]],
+                     ensure_ascii=False, sort_keys=True)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:10]
+
+
 def variants(book, qid):
     return book["questions"].get(qid, {}).get("variants", [])
 
@@ -54,23 +69,23 @@ def _last_used(v):
     return max((u.get("date", "") for u in v.get("used", [])), default="")
 
 
-def not_applicable(book, qid, base, kind):
+def not_applicable(book, qid, base, kind, structured=False):
     """The reason this kind can't be made for the question as it is now (remembered, so the AI is not asked again), or None."""
     e = book["questions"].get(qid, {}).get("na", {}).get(kind)
-    return e["reason"] if e and e["base"] == base and e.get("prompt_v") == generate.PROMPT_VERSION else None
+    return e["reason"] if e and e["base"] == base and e.get("prompt_v") == current(structured) else None
 
 
-def mark_not_applicable(book, qid, base, kind, reason):
+def mark_not_applicable(book, qid, base, kind, reason, structured=False):
     book["questions"].setdefault(qid, {"variants": []}).setdefault("na", {})[kind] = {
-        "base": base, "reason": str(reason)[:200], "prompt_v": generate.PROMPT_VERSION}
+        "base": base, "reason": str(reason)[:200], "prompt_v": current(structured)}
 
 
-def pick(book, qid, base, kind, n, exclude=()):
+def pick(book, qid, base, kind, n, exclude=(), structured=False):
     """Up to n usable variants of this kind for the question as it is now, best first: written with the current prompts,
     approved by a teacher, never used with students, least recently used, oldest."""
     ok = [v for v in variants(book, qid)
           if v["kind"] == kind and v["base"] == base and v["status"] != "retired" and v["id"] not in set(exclude)]
-    ok.sort(key=lambda v: (v.get("prompt_v") != generate.PROMPT_VERSION, v["status"] != "approved", len(v.get("used", [])),
+    ok.sort(key=lambda v: (v.get("prompt_v") != current(structured), v["status"] != "approved", len(v.get("used", [])),
                            _last_used(v), v.get("created", ""), v["id"]))
     return ok[:max(0, n)]
 
@@ -81,6 +96,18 @@ def add(book, qid, records, model, now):
     have = {v["id"] for v in entry["variants"]}
     out = []
     for r in records:
+        if r.get("variant"):                       # a structured question (pages and a mark scheme drawn by the job)
+            vid = r.get("id") or variant_id_structured(r["kind"], r["variant"])
+            if vid in have:
+                continue
+            v = {"id": vid, "kind": r["kind"], "base": r["base"], "prompt_v": r["prompt_v"], "model": model, "structured": True,
+                 "variant": r["variant"], "pages": r.get("pages", []), "ms": r.get("ms", []), "setting": r.get("setting", ""),
+                 "changed": r["variant"].get("changed", []), "notes": r.get("notes", []), "score": r.get("score"),
+                 "solve": r.get("solve", ""), "status": "unreviewed", "created": now, "used": []}
+            entry["variants"].append(v)
+            have.add(vid)
+            out.append(v)
+            continue
         vid = variant_id(r["kind"], r["stem"], r["options"])
         if vid in have:
             continue
@@ -122,8 +149,12 @@ def decide(book, decisions):
 
 def public_view(v):
     """What the website needs of a stored variant."""
+    if v.get("structured"):
+        out = {k: v.get(k) for k in ("id", "kind", "setting", "changed", "notes", "score", "solve", "status", "created", "pages", "ms")}
+        out.update(structured=True, used=v.get("used", [])[-5:], older=v.get("prompt_v") != current(True))
+        return out
     keys = ("id", "kind", "stem", "options", "answer", "setting", "quantities", "expression", "solve", "status", "source", "created")
     out = {k: v.get(k) for k in keys}
     out["used"] = v.get("used", [])[-5:]
-    out["older"] = v.get("prompt_v") != generate.PROMPT_VERSION
+    out["older"] = v.get("prompt_v") != current(False)
     return out

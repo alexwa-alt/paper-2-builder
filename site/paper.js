@@ -94,7 +94,6 @@ window.PaperPDF = (() => {
      text version also have their A-D options shuffled, avoiding the letters used by every earlier version. */
   async function makeVersions(sections, count, opts = {}) {
     const rt = opts.retypeset;
-    if (opts.variantFor && !rt) throw new Error("AI variants need the text typesetter (opts.retypeset)");
     const all = [sections];
     for (let v = 1; v < count; v++) {
       const out = [];
@@ -105,17 +104,22 @@ window.PaperPDF = (() => {
         // Questions the teacher fixed ("bank:id" in opts.pinned) stay at their number, unchanged, in every version;
         // the rest are shuffled among the other numbers.
         const idx = s.questions.map((q, i) => i).filter((i) => !(opts.pinned && opts.pinned.has(`${s.bank || ""}:${s.questions[i].id}`)));
-        const variants = mcq && opts.variantFor;
+        const variants = !!opts.variantFor;
         if (idx.length < 2 && !variants) { out.push(s); continue; }
         const pick = (qs) => idx.map((i) => qs[i]);
         const earlier = all.map((secs) => pick(secs[si].questions));
         let sub = opts.keepOrder || idx.length < 2 ? pick(s.questions) : shuffleOrder(pick(s.questions), opts.random, 2000, mcq && rt ? rt.safe : undefined, earlier);
         // An AI variant (opts.variantFor(question, version, section) -> {id, kind, stem, options, answer} or null) replaces the
         // question's wording; the typesetter then draws it. opts.keepOrder leaves every question at its number.
+        // A structured variant arrives as drawn pages: {id, kind, pages: [{image, w_mm, h_mm}], ms: [...]} (images may be .enc paths).
         if (variants) {
           sub = sub.map((q) => {
             const w = opts.variantFor(q, v, s);
-            return w ? { ...q, answer: w.answer, textRec: { stem: w.stem, options: w.options }, variant: { id: w.id, kind: w.kind } } : q;
+            if (!w) return q;
+            const tag = { id: w.id, kind: w.kind };
+            if (w.pages) return { ...q, pages: w.pages, ms: w.ms || [], ms_status: "ok", variant: tag };
+            if (!rt) throw new Error("AI variants of multiple-choice questions need the text typesetter (opts.retypeset)");
+            return { ...q, answer: w.answer, textRec: { stem: w.stem, options: w.options }, variant: tag };
           });
         }
         if (mcq && rt) sub = await rt.apply(sub, sub.map((_, k) => earlier.map((e) => e[k].answer || "").join("")));
@@ -131,8 +135,9 @@ window.PaperPDF = (() => {
   // Version B only (the older "shuffled copy" option).
   async function makeVersionB(sections, opts) { return (await makeVersions(sections, 2, opts))[1]; }
 
-  const canShuffle = (sections, structuredToo = false) =>
-    sections.some((s) => (s.kind === "mcq" || structuredToo) && s.questions.length > 1);
+  // keepOrder (only AI variants differ, nothing moves): any test will do.
+  const canShuffle = (sections, structuredToo = false, keepOrder = false) =>
+    keepOrder || sections.some((s) => (s.kind === "mcq" || structuredToo) && s.questions.length > 1);
 
   // ------------------------------------------------------------ layout
   // startN: number of the first question; head: space kept at the top of the first page (section heading).
@@ -486,7 +491,7 @@ window.PaperPDF = (() => {
     const mcq = opts.kind === "mcq";
     const count = versionCount(opts);
     const shuffle = count > 1 && (mcq || !!opts.shuffleStructured);
-    if (shuffle && questions.length < 2) throw new Error("a shuffled copy needs at least two questions");
+    if (shuffle && questions.length < 2 && !opts.keepOrder) throw new Error("a shuffled copy needs at least two questions");
     // Version A is the paper as built; the others (if asked for) have the same questions in other orders.
     const versions = shuffle
       ? (await makeVersions([{ kind: opts.kind, bank: opts.bank, questions }], count, opts)).map((secs, i) => ({ name: versionName(i), qs: secs[0].questions }))
@@ -502,7 +507,7 @@ window.PaperPDF = (() => {
 
     const urls = new Set();
     versions.forEach((v) => v.qs.forEach((q) => pagesOf(q).forEach((p) => urls.add(p.image))));
-    if (msTotal) questions.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image)));
+    if (msTotal) versions.forEach((v) => v.qs.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image))));   // a variant has its own mark scheme
     const images = await loadImages(urls);
 
     const doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
@@ -736,7 +741,7 @@ window.PaperPDF = (() => {
     const { jsPDF } = window.jspdf;
     const count = versionCount(opts);
     const shuffle = count > 1;
-    if (shuffle && !canShuffle(sections, opts.shuffleStructured)) throw new Error("a shuffled copy needs a section with at least two questions that can be shuffled");
+    if (shuffle && !canShuffle(sections, opts.shuffleStructured, opts.keepOrder)) throw new Error("a shuffled copy needs a section with at least two questions that can be shuffled");
     // Version A is the test as built; the others (if asked for) shuffle each multiple-choice section.
     const versions = shuffle
       ? (await makeVersions(sections, count, opts)).map((secs, i) => ({ name: versionName(i), plan: mixedPlan(secs, opts) }))
@@ -749,7 +754,7 @@ window.PaperPDF = (() => {
     const total = versions.reduce((a, v) => a + (opts.cover ? 1 : 0) + v.plan.qPages + v.plan.keyPages, 0) + msTotal;
     const urls = new Set();
     versions.forEach((v) => v.plan.laid.forEach((s) => s.questions.forEach((q) => pagesOf(q).forEach((p) => urls.add(p.image)))));
-    if (plan.msPages.length) plan.msQs.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image)));
+    if (plan.msPages.length) versions.forEach((v) => v.plan.msQs.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image))));
     const images = await loadImages(urls);
 
     const doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
