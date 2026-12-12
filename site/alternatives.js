@@ -299,13 +299,22 @@ window.AltTests = (() => {
       const byBank = {};
       for (const e of entries) (byBank[e.bank] = byBank[e.bank] || []).push(e.id);
       let calls = 0, usd = 0;
-      for (const [bank, ids] of Object.entries(byBank)) {
-        const items = ids.map((id) => ({ id, kinds: [ai.kind], want: curAlts }));
-        const res = await AltAI.runJob({ bank, items, cache_only: false, regenerate: regen ? ids : [] },
-          (t) => { ai.status = t; const el = $("#alt-ai-status"); if (el) el.textContent = t; }, { signal: ai.abort.signal });
-        if (res.error) ai.error = res.error;
-        calls += (res.usage || {}).calls || 0; usd += Number((res.usage || {}).usd || 0);
-        ai.books[bank] = (await AltAI.readBank(bank).catch(() => null)) || ai.books[bank];
+      // One job per bank, all started at once (the banks are separate files and the jobs save on top of each other safely),
+      // so a mixed test takes as long as its slowest bank, not the banks added together.
+      const states = {};
+      const say = (bank, t) => {
+        states[bank] = t;
+        ai.status = Object.entries(states).map(([b, s]) => (Object.keys(byBank).length > 1 ? `${b}: ${s}` : s)).join("  |  ");
+        const el = $("#alt-ai-status"); if (el) el.textContent = ai.status;
+      };
+      const outcomes = await AltAI.runBanks(byBank, { kind: ai.kind, want: curAlts, regen, onStatus: say, signal: ai.abort.signal });
+      for (const o of outcomes) {
+        if (o.error) ai.error = [ai.error, `${o.bank}: ${o.error}`].filter(Boolean).join(" ");
+        else {
+          if (o.res.error) ai.error = [ai.error, o.res.error].filter(Boolean).join(" ");
+          calls += (o.res.usage || {}).calls || 0; usd += Number((o.res.usage || {}).usd || 0);
+        }
+        ai.books[o.bank] = (await AltAI.readBank(o.bank).catch(() => null)) || ai.books[o.bank];
       }
       ai.usage = { calls, usd };
     } catch (e) {

@@ -88,6 +88,20 @@ window.AltAI = (() => {
 
   /* Send the job and wait for its encrypted result. onStatus(text) is told what is happening. Resolves with the result
      ({items, usage, error?}); rejects with a readable Error. */
+  /* Start one job per bank, all at once, and wait for every one. byBank: {bank: [question ids]}. Each bank's outcome is
+     {bank, res} or {bank, error}, so one bank failing never hides what another finished. `run` is runJob (a stand-in in tests). */
+  async function runBanks(byBank, { kind, want, regen, onStatus, signal, run = runJob }) {
+    return Promise.all(Object.entries(byBank).map(async ([bank, ids]) => {
+      const items = ids.map((id) => ({ id, kinds: [kind], want }));
+      try {
+        const res = await run({ bank, items, cache_only: false, regenerate: regen ? ids : [] }, (t) => onStatus(bank, t), { signal });
+        return { bank, res };
+      } catch (e) {
+        return { bank, error: e.message };
+      }
+    }));
+  }
+
   async function runJob(payload, onStatus, { signal } = {}) {
     onStatus("Sending the request…");
     const ticket = await Staff.sendJob("alternatives.yml", { kind: "alternatives", ...payload });
@@ -112,6 +126,6 @@ window.AltAI = (() => {
     for (const c of chunks) await Staff.sendJob("alternatives.yml", { kind: "alt-decide", bank, decisions: c });
   }
 
-  return { BANKS, KINDS, POOL, USD_EACH, USD_STRUCT, fingerprint, kindsFor, stored, notApplicable, estimate, assign, verdict, readBank, runJob, sendDecisions,
+  return { BANKS, KINDS, POOL, USD_EACH, USD_STRUCT, fingerprint, kindsFor, stored, notApplicable, estimate, assign, verdict, readBank, runJob, runBanks, sendDecisions,
            setPromptVersion: (n) => { currentPrompt = n; } };
 })();

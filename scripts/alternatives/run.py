@@ -24,6 +24,8 @@ import json
 import os
 import re
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -189,25 +191,31 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
         return not request["cache_only"] and usd() < cap_run and spent_before + usd() < cap_day
 
     stopped = ""
-    for it in request["items"]:
+    lock = threading.Lock()                 # the variant bank and the results are shared by the worker threads
+    workers = max(1, int(alt.get("parallel", 4)))
+
+    def do_item(it):
+        """One question: every requested kind. Returns {id: its result}. Several run at once (alt["parallel"])."""
+        nonlocal engine, stopped
         q = questions.get(it["id"])
         if not q:
-            result["items"][it["id"]] = {"error": "this question has no checked text version, so it can't be rewritten"}
-            continue
+            return {"error": "this question has no checked text version, so it can't be rewritten"}
         base = base_of(q)
         structured = bool(q.get("structured"))
         out = {"base": base}
         for kind in it["kinds"]:
             skip = it["id"] in regenerate
-            have = [] if skip else cache.pick(book, it["id"], base, kind, it["want"], structured=structured)
+            with lock:
+                have = [] if skip else cache.pick(book, it["id"], base, kind, it["want"], structured=structured)
+                known = None if skip else cache.not_applicable(book, it["id"], base, kind, structured=structured)
             slot = {"cached": len(have), "generated": 0, "applicable": True, "reason": "", "variants": []}
             made = []                      # filled in as variants pass, so work finished before an error is kept
-            known = None if skip else cache.not_applicable(book, it["id"], base, kind, structured=structured)
             if known and not have:
                 slot.update(applicable=False, reason=known)          # the AI already said so: not asked again
-            elif len(have) < it["want"] and can_spend():
-                if engine is None:
-                    engine = (engine_factory or make_engine)(alt)
+            elif len(have) < it["want"] and can_spend() and not stopped:
+                with lock:
+                    if engine is None:
+                        engine = (engine_factory or make_engine)(alt)
                 need = max(pool, it["want"] - len(have))
                 try:
                     write_kind(engine, kind, it["id"], q, base, need, book, slot, made, subject=subject, bank=bank, key=key)
@@ -216,15 +224,25 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
                     slot["reason"] = "the AI could not be reached"
             elif len(have) < it["want"] and not slot["reason"]:
                 slot["reason"] = ("only cached variants were asked for" if request["cache_only"]
-                                  else "the spending limit was reached")
-            if slot["applicable"] is False and not made and not known:
-                cache.mark_not_applicable(book, it["id"], base, kind, slot["reason"], structured=structured)
-            stored = cache.add(book, it["id"], made, alt["model"], stamp) if made else []
+                                  else "the AI stopped early" if stopped else "the spending limit was reached")
+            with lock:
+                if slot["applicable"] is False and not made and not known:
+                    cache.mark_not_applicable(book, it["id"], base, kind, slot["reason"], structured=structured)
+                stored = cache.add(book, it["id"], made, alt["model"], stamp) if made else []
             slot["generated"] = len(stored)
             mine = stored if skip else have + stored          # regenerate: only the fresh ones
             slot["variants"] = [cache.public_view(v) for v in mine[: it["want"]]]
             out[kind] = slot
-        result["items"][it["id"]] = out
+        return out
+
+    items = request["items"]
+    if workers > 1 and len(items) > 1:
+        with ThreadPoolExecutor(max_workers=min(workers, len(items))) as pool_:
+            done = list(pool_.map(do_item, items))
+    else:
+        done = [do_item(it) for it in items]
+    for it, res in zip(items, done):                       # the request's order, whichever finished first
+        result["items"][it["id"]] = res
     if stopped:
         result["error"] = f"The AI stopped early ({stopped}). Variants finished before that are saved."
     result["usage"] = ({"calls": engine.calls, "input": engine.input_tokens, "output": engine.output_tokens,
