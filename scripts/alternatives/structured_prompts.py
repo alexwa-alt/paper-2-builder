@@ -21,7 +21,8 @@ The rewritten question must be a complete, ready-to-print question and mark sche
   mark) for explanations, 'value' (prefix such as 'm =' and the unit) for a single calculated value, 'table' to complete \
   Table 1, 'grid' to plot on a grid figure, 'space' for a drawing, 'none' to tick or circle. Any part that refers to a figure \
   gives that figure's number in `figure`.
-- Put a table in `table` (first row = headings 'quantity / unit', numbers only in the cells). At most one table, as 'Table 1'.
+- Put a table in `table` (first row = headings 'quantity / unit', numbers only in the cells). At most one table, as 'Table 1', \
+  with at most 8 data rows.
 - A figure may only be one of the kinds you are offered (graph, grid, circuit, scale); never describe a figure that cannot be \
   drawn from numbers. If the original needs a picture you cannot give as such a figure, it is NOT applicable.
 - Write complete text. Never abbreviate with '...'. Use powers and subscripts with braces: m/s^{{2}}, 10^{{3}}, H_{{2}}O. No LaTeX.
@@ -73,7 +74,9 @@ AUDIT_RULES = """You compare rewritten versions of a Cambridge IGCSE {subject} s
 variant judge whether every part tests the same skills with the same command words and the same number of steps, and whether \
 the whole question is as hard as the original. Report real differences only; `note` is for the teacher. Separately, check each \
 variant's mark scheme against that variant's own question, redoing the arithmetic of every worked answer and every accepted \
-alternative: put any error in `scheme_fault` (leave `note` for other remarks). Reply only in the requested structure."""
+alternative: put any error in `scheme_fault` (leave `note` for other remarks). `scheme_fault` must stay EMPTY unless you found a \
+specific wrong value, unit or step: then quote the wrong item and say what it should be. Never list things that are correct. Reply \
+only in the requested structure."""
 
 
 FIX_RULES = """You correct the MARK SCHEME of a Cambridge IGCSE {subject} structured question. The question text is fixed and must not \
@@ -98,7 +101,7 @@ drawable spec with the new values, in the same order and of the same kind of fig
 - grid (axes for the student to plot or sketch on): points []. If the original's axes are labelled and numbered, give x_label, \
   y_label (as 'quantity / unit'), x_max and y_max so they are drawn labelled with a scale; leave them empty only for blank graph paper. EVERY part that asks the student to plot or sketch is \
   `answer` 'grid' with `figure` set to that grid's number. A blank set of axes in the original is a grid, never a graph.
-- circuit: supply, `series` and `parallel` hold components written as a kind plus an optional label, like 'resistor R1', 'lamp L', \
+- circuit: `supply` is exactly one of cell, battery, dc, ac (never none); `series` and `parallel` hold components written as a kind plus an optional label, like 'resistor R1', 'lamp L', \
   'thermistor', 'ldr', 'ammeter', 'switch'. Use only the kinds in this list: {kinds}. Any other device (heater, fan, motor, pump, \
   wire) must be drawn as a 'resistor' or 'lamp' and named in the text. Give at least one component. A voltmeter in `voltmeters` \
   must use exactly the label of a component in the circuit (voltmeters ['R1'] needs 'resistor R1'); values such as 6.0 V or \

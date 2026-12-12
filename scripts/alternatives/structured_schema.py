@@ -65,7 +65,7 @@ class Verdict(BaseModel):
     difficulty: str = Field(description="'same', 'easier' or 'harder' than the original")
     note: str = Field(description="One sentence for the teacher if anything is different or odd; '' if fine")
     scheme_fault: str = Field(description="Check this variant's mark scheme against its own question: every worked answer, accepted "
-                                          "alternative and unit. '' if it is right; otherwise name the part(s) and what is wrong")
+                                          "alternative and unit. '' if it is right; otherwise quote the specific wrong item and what it should be (never list correct items)")
 
 
 class Audit(BaseModel):

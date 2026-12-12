@@ -194,6 +194,16 @@ def _audit(engine, orig, recs, subject, out=None):
             rec["problems"].append("the mark scheme is still wrong after one repair: " + _clip(fault, 160))
 
 
+FAULT_WORDS = re.compile(r"wrong|incorrect|should be|should read|error|mistake|inconsisten|contradict|does not match|doesn't match|not equal|"
+                         r"instead of|actually|too (high|low|large|small)|miscalculat", re.I)
+
+
+def is_fault(text):
+    """A scheme_fault note counts only if it names something wrong; a note that just says values are correct is ignored."""
+    text = (text or "").strip()
+    return bool(text) and bool(FAULT_WORDS.search(text))
+
+
 def _tick(out):
     if out is not None:
         out["calls"] += 1
@@ -212,7 +222,7 @@ def _audit_once(engine, orig, recs, subject, out=None, quiet=False):
         v = by.get(i)
         if v is None:
             continue
-        if v.scheme_fault.strip():
+        if is_fault(v.scheme_fault):
             faulty.append((rec, v.scheme_fault.strip()))
         if quiet:
             continue

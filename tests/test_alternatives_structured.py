@@ -350,3 +350,28 @@ def test_a_worked_line_in_working_is_read_as_its_expression():
     assert sv.clean_working("V = 9.0 × 2.0 / (2.0 + 4.0) = 3.0 V", ["A1: 3.0 V"])[1] == "9.0 * 2.0 / (2.0 + 4.0)"
     with pytest.raises(ValueError):
         sv.clean_working("hello = world", ["A1: 3"])
+
+
+def test_figure_slips_are_repaired_in_code():
+    var = variant()
+    var["figures"] = [{"kind": "circuit", "supply": "none", "series": ["resistor R1"], "parallel": [], "voltmeters": []},
+                      {"kind": "grid", "x_label": "t / s", "y_label": "d / m", "x_max": 10, "y_max": 50, "points": [], "line": "none"}]
+    var["parts"][0]["answer"], var["parts"][0]["figure"] = "grid", 0
+    fixed = sv.fix_figures(copy.deepcopy(var))
+    assert fixed["figures"][0]["supply"] in ("dc", "battery") and fixed["parts"][0]["figure"] == 2
+
+
+def test_only_a_note_that_names_something_wrong_is_a_fault():
+    assert not sg.is_fault("") and not sg.is_fault("0.4*0.6/(0.4+0.6) = 0.24 ohm is correct")
+    assert sg.is_fault("(b) the accepted alternative is wrong: it should be 8")
+
+
+def test_figure_questions_may_keep_their_set_up_numbers():
+    orig = {"context": "A graph of speed against time at 0, 5, 30, 45 and 55 s. Speed 12 and 14 and 9 and 11 m/s.", "tables": [],
+            "figures": ["graph"], "parts": [{"label": "(a)", "marks": 1, "text": "Read the speed at 30 s."}],
+            "scheme": [{"label": "(a)", "marks": 1, "points": ["A1 9 m/s"]}]}
+    var = {"context": "A graph of speed against time at 0, 5, 30, 45 and 55 s. Speed 22 and 24 and 19 and 11 m/s.", "table": [], "figures": [],
+           "parts": [{"label": "(a)", "marks": 1, "text": "Read the speed at 30 s.", "mark_points": ["A1 19 m/s"], "working": ""}]}
+    assert sv.check_numbers(orig, var) == []
+    orig2 = {**orig, "figures": []}
+    assert any("most of the original's numbers" in p for p in sv.check_numbers(orig2, var))
