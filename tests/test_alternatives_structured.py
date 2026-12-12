@@ -97,6 +97,7 @@ class FakeEngine:
         self.lose, self.applicable, self.control_ok, self.audit_note = set(lose), applicable, control_ok, audit_note
         self.asked = []
         self.calls = 0
+        self.faults = 0          # how many Audit calls report a wrong mark scheme for variant 1
 
     def ask(self, contents, schema, light=False):
         self.calls += 1
@@ -117,7 +118,12 @@ class FakeEngine:
                 marks += [ss.PartMark(n=n, label="(a)", awarded=1, reason=""), ss.PartMark(n=n, label="(b)", awarded=0 if lose else 2, reason="")]
             return ss.MarkSheet(marks=marks, problem="")
         if name == "Audit":
-            return ss.Audit(verdicts=[ss.Verdict(n=i, same_skills=True, difficulty="same", note=self.audit_note) for i in range(1, 4)])
+            fault = "(b) the accepted alternative is wrong" if self.faults > 0 else ""
+            self.faults -= 1
+            return ss.Audit(verdicts=[ss.Verdict(n=i, same_skills=True, difficulty="same", note=self.audit_note,
+                                                 scheme_fault=fault if i == 1 else "") for i in range(1, 4)])
+        if name == "SchemeFix":
+            return ss.SchemeFix(parts=[ss.PartFix(label="(b)", working="", mark_points=["C1: fixed", "A1: 1435 (kg/m^{3})"])])
         raise AssertionError(name)
 
 
@@ -286,3 +292,22 @@ def test_examiner_note_only_for_its_own_sheet_and_clipped():
     assert g._about_sheet("Sheet 1 and Sheet 2 differ", 2) == ""
     c = g._clip("word " * 100, 50)
     assert c.endswith("...") and len(c) <= 54
+
+
+def test_wrong_mark_scheme_is_repaired_not_regenerated():
+    eng = FakeEngine([variant()])
+    eng.faults = 1                                  # first audit finds a fault, the audit after the repair is clean
+    out = sg.make_variants(eng, "numbers", ORIG, 1)
+    rec = out["variants"][0]
+    assert rec["ok"] and not rec["problems"]
+    assert eng.asked.count("SBatch") == 1 and eng.asked.count("SchemeFix") == 1      # no new question was written
+    assert rec["variant"]["parts"][1]["mark_points"] == ["C1: fixed", "A1: 1435 (kg/m^{3})"]
+    assert any("corrected after review" in n for n in rec["notes"])
+
+
+def test_mark_scheme_still_wrong_after_repair_fails_the_variant():
+    eng = FakeEngine([variant()])
+    eng.faults = 2
+    out = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)
+    rec = out["variants"][0]
+    assert not rec["ok"] and any("still wrong after one repair" in p for p in rec["problems"])
