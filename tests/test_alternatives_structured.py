@@ -393,3 +393,23 @@ def test_trial_taxonomy_groups_failures_and_counts_pass_rates():
     assert "| A | numbers | 1 | 1 | 2 | 1 | 50% |" in md and "| B | numbers | 1 | 0 | 2 | 0 | 0% |" in md
     assert "numbers p4-2" in md and "| 3 | 2 |" in md
     assert pilot.compact_rows(rows)[0]["variants"][0]["ok"] is True and "prep" not in pilot.compact_rows(rows)[0]
+
+
+def test_a_worked_line_with_an_en_dash_passes_the_whole_check():
+    v = variant()
+    v["parts"][1]["working"] = "0.31/0.06^3 = 1435 kg/m^3"            # a worked line, not an expression
+    assert sv.check_variant("numbers", ORIG, v)[0] == []
+    assert sv.clean_working("0.55 × 0.45 × (100 – 15)", ["A1: 21"])[0] == pytest.approx(21.04, abs=0.01)
+
+
+def test_constants_and_the_table_first_column_are_not_inputs():
+    orig = {"context": "Light travels at 3.0 x 10^8 m/s. Table 1 gives readings.", "tables": [[["t / s", "d / m"], ["5", "40"], ["10", "80"], ["15", "120"]]],
+            "parts": [{"label": "(a)", "marks": 1, "text": "Use g = 9.8 m/s^2 and the table."}], "figures": []}
+    assert 5.0 not in sv._numbers(orig) and 10.0 not in sv._numbers(orig) and 9.8 not in sv._numbers(orig)
+    assert 40.0 in sv._numbers(orig) and 120.0 in sv._numbers(orig)
+
+
+def test_the_examiners_reason_is_kept_with_a_blind_solver_failure():
+    eng = FakeEngine([variant()], lose={2})
+    out = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)
+    assert any("blind solver lost marks on calculation part (b)" in p for p in out["variants"][0]["problems"])

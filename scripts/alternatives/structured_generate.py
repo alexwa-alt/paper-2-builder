@@ -170,7 +170,9 @@ def _blind(engine, orig, batch, out, subject):
         calc = {p["label"] for p in rec["variant"]["parts"] if (p.get("working") or "").strip()}
         short = [lab for lab in calc if per.get(lab, (0, 1))[0] < per[lab][1]]
         if short:
-            rec["problems"].append(f"the blind solver lost marks on calculation part {', '.join(short)}")
+            why = "; ".join(f"{lab}: {_clip(marks.get(i, {}).get(lab.replace(' ', '')).reason, 110)}" for lab in short
+                            if marks.get(i, {}).get(lab.replace(" ", "")) is not None and marks[i][lab.replace(" ", "")].reason.strip())
+            rec["problems"].append(f"the blind solver lost marks on calculation part {', '.join(short)}" + (f" ({why})" if why else ""))
             rec["solve"] = "disagree"
         elif tot < c_tot - 1 and out["control"]:
             rec["problems"].append(f"the blind solver scored {tot}/{mx}, well below the original's {c_tot}/{c_max}")

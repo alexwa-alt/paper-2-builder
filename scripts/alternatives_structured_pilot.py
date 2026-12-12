@@ -327,7 +327,9 @@ def report(args, rows, engine, prices, secs, ab):
                f"- Variants written: {s['variants']}; passed every check: **{s['ok']}**; blind solver agreed: {s['agree']}; "
                f"uncertain (it lost marks on the original): {s['uncertain']}; questions where it did: {s['control_wrong']}.",
                f"- Questions with at least one good variant: {s['got_enough']} of {s['applicable']}.",
-               f"- Cost US${s['usd']:.3f} for {s['calls']} calls (about US${s['usd'] / max(1, s['questions']):.3f} per question).",
+               (f"- {s['calls']} calls (about US${total * s['calls'] / max(1, sum(x['calls'] for x in st.values())) / max(1, s['questions']):.3f} per question; "
+                "with several workers the cost is split by calls)." if args.workers > 1 else
+                f"- Cost US${s['usd']:.3f} for {s['calls']} calls (about US${s['usd'] / max(1, s['questions']):.3f} per question)."),
                "- Why variants failed:"] + [f"  - {n} x {r}" for r, n in s["reasons"]] + [""]
     md += taxonomy(rows)
     if args.compact:
