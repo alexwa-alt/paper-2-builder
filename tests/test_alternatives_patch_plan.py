@@ -106,3 +106,12 @@ def test_the_score_counts_only_the_rewritten_parts():
             self.awarded = a
     tot, mx, per = sg._score(ORIG, {"(a)": M(0), "(b)": M(2), "(c)": M(0)}, ["(b)"])
     assert (tot, mx, list(per)) == (2, 2, ["(b)"])
+
+
+def test_an_opening_text_with_numbers_may_change_and_then_all_parts_are_scored():
+    o = copy.deepcopy(ORIG)
+    o["context"] = "A trolley of mass 0.50 kg runs down a ramp."
+    c = patch_plan.chain_prep(o, "plain")
+    v = variant(context="A trolley of mass 0.75 kg runs down a ramp.")
+    assert sv.check_unchanged(c, v)[0] == [] and sv.context_changed(c, v)
+    assert not sv.context_changed(c, variant(context="A trolley of mass 0.50 kg runs down a ramp."))

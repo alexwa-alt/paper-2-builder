@@ -536,6 +536,12 @@ def _same_words(a, b):
     return f(a) == f(b)
 
 
+def context_changed(orig, var):
+    """True if a part-by-part variant changed the opening text (allowed when it holds numbers): the parts that stay may then no longer
+    agree with it, so the blind solver is asked to answer ALL parts and every part is scored."""
+    return not _same_words(var.get("context") or "", orig.get("context") or "")
+
+
 def check_unchanged(orig, var):
     """Part-by-part questions: everything outside the rewritten parts must be as in the original. A part, the opening text or the table
     that differs is put back from the original when that is safe (it names no figure); otherwise it is reported as a problem."""
@@ -545,7 +551,9 @@ def check_unchanged(orig, var):
         return problems, var
     var = copy.deepcopy(var)
     if not _same_words(var.get("context") or "", orig.get("context") or ""):
-        if FIG_REF.search(orig.get("context") or ""):
+        if re.search(r"\d", orig.get("context") or ""):
+            pass            # the opening text states the set-up values the rewritten parts use, so it may change with them (see context_changed)
+        elif FIG_REF.search(orig.get("context") or ""):
             problems.append("the opening text must stay as in the original (only the parts named may change)")
         else:
             var["context"] = orig.get("context") or ""

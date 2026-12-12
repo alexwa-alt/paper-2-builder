@@ -185,8 +185,8 @@ def chain_note(orig):
     """Part-by-part rewriting: which parts the AI may change."""
     labels = ", ".join(orig.get("scope") or [])
     return (f"PART BY PART. Change the numbers of ONLY these parts: {labels} (and the table or figures they use). Give every other part, the "
-            "opening text and their mark schemes exactly as in the original: same wording, same values, same mark points (only the figure "
-            "numbers may change, to match yours). The changed parts must not quote or depend on any part that stays. Still return every part.")
+            "mark schemes exactly as in the original: same wording, same values, same mark points (only the figure numbers may change, to match "
+            "yours). The opening text may change ONLY to carry the new set-up values of the changed parts; keep every value the other parts use. The changed parts must not quote or depend on any part that stays. Still return every part.")
 
 
 def mixed_summary(orig):

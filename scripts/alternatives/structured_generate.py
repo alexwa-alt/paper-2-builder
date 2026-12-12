@@ -271,16 +271,19 @@ def _blind(engine, orig, batch, out, subject):
     out["calls"] += 1
     scope = orig.get("scope")
     c_tot, c_max, c_per = _score(orig, marks.get(1, {}), scope)
+    c_all = _score(orig, marks.get(1, {}))
     out["control"] = bool(c_max and c_tot >= c_max - 1 and not concerns[0])
     out["_ctrl"] = (c_tot, c_max)
     for i, rec in enumerate(batch, 2):
         prep = sheets[i - 1]
-        tot, mx, per = _score(prep, marks.get(i, {}), scope)
+        # an opening text that changed may have broken a part that stays: then every part is scored, not just the rewritten ones
+        wide = None if (scope and sv.context_changed(orig, rec["variant"])) else scope
+        tot, mx, per = _score(prep, marks.get(i, {}), wide)
         rec["score"] = [tot, mx]
         concern = concerns[i - 1]
         if concern and not concerns[0]:
             rec["notes"].append(f"check: the solver raised a concern: {_clip(concern, 200)}")     # for the teacher, not a failure
-        calc = {p["label"] for p in rec["variant"]["parts"] if (p.get("working") or "").strip() and (not scope or sv.lab(p["label"]) in {sv.lab(x) for x in scope})}
+        calc = {p["label"] for p in rec["variant"]["parts"] if (p.get("working") or "").strip() and (not wide or sv.lab(p["label"]) in {sv.lab(x) for x in wide})}
         short = [lab for lab in calc if per.get(lab, (0, 1))[0] < per[lab][1]]
         also = [lab for lab in short if lab in c_per and c_per[lab][0] < c_per[lab][1]]       # the solver lost marks on the ORIGINAL's part too
         if also:
@@ -291,8 +294,8 @@ def _blind(engine, orig, batch, out, subject):
                             if marks.get(i, {}).get(sv.lab(lab)) is not None and marks[i][sv.lab(lab)].reason.strip())
             rec["problems"].append(f"the blind solver lost marks on calculation part {', '.join(short)}" + (f" ({why})" if why else ""))
             rec["solve"] = "disagree"
-        elif tot < c_tot - 1 and out["control"]:
-            rec["problems"].append(f"the blind solver scored {tot}/{mx}, well below the original's {c_tot}/{c_max}")
+        elif tot < (c_all[0] if (scope and wide is None) else c_tot) - 1 and out["control"]:
+            rec["problems"].append(f"the blind solver scored {tot}/{mx}, well below the original's {c_all[0] if (scope and wide is None) else c_tot}/{c_all[1] if (scope and wide is None) else c_max}")
             rec["solve"] = "disagree"
         elif also:
             rec["solve"] = "uncertain"
