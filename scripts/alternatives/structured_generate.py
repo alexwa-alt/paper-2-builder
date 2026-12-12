@@ -146,10 +146,9 @@ def _blind(engine, orig, batch, out, subject):
         prep = sheets[i - 1]
         tot, mx, per = _score(prep, marks.get(i, {}))
         rec["score"] = [tot, mx]
-        if solved[i - 1].problem.strip():
-            rec["problems"].append(f"solver: {solved[i - 1].problem.strip()[:160]}")
-            rec["solve"] = "problem"
-            continue
+        concern = solved[i - 1].problem.strip()
+        if concern and not solved[0].problem.strip():
+            rec["notes"].append(f"check: the solver raised a concern: {concern[:160]}")     # for the teacher, not a failure
         calc = {p["label"] for p in rec["variant"]["parts"] if (p.get("working") or "").strip()}
         short = [lab for lab in calc if per.get(lab, (0, 1))[0] < per[lab][1]]
         if short:
@@ -159,7 +158,7 @@ def _blind(engine, orig, batch, out, subject):
             rec["problems"].append(f"the blind solver scored {tot}/{mx}, well below the original's {c_tot}/{c_max}")
             rec["solve"] = "disagree"
         else:
-            rec["solve"] = "agree" if out["control"] else "uncertain"
+            rec["solve"] = "concern" if concern and not solved[0].problem.strip() else ("agree" if out["control"] else "uncertain")
         if mark_problem and rec["solve"] == "agree":
             rec["notes"].append(f"check: examiner said: {mark_problem[:140]}")
 

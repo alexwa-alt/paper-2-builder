@@ -5,7 +5,8 @@ COMMON = """You rewrite Cambridge IGCSE {subject} structured (written) questions
 sit the same test on different days cannot pass answers on. You are given one question as text, with its mark scheme.
 
 The rewritten question must be a complete, ready-to-print question and mark scheme:
-- Keep EVERY part, exactly as listed in the original: the same labels, the same order, the same marks for each part, the same \
+- Keep EVERY part, exactly as listed in the original: the same labels written exactly as in the original (including forms like \
+  '(b)(iii)1'), the same order, the same marks for each part, the same \
   command words and the same skills. This includes introductory parts worth 0 marks (for example '(a)' that only introduces \
   '(a)(i)' and '(a)(ii)'): keep them, with 0 marks and no mark points. Do not merge, drop or add parts.
   A part that is recall or explanation stays as it is unless the new setting forces a rewording.
@@ -110,7 +111,7 @@ def question_text(q, with_scheme=True, with_marks=True):
     for k, d in enumerate(q.get("figures") or [], 1):
         out.append(f"Fig. {k}: {d}")
     for p in q["parts"]:
-        out.append(f"{p['label']} {p['text']}" + (f" [{p['marks']}]" if with_marks else ""))
+        out.append(f"{p['label']} {p['text']}" + (f" [{p['marks']}]" if with_marks and p["marks"] else ""))
     if with_scheme:
         out.append("MARK SCHEME")
         for s in q.get("scheme") or []:

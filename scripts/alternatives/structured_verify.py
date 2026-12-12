@@ -47,6 +47,25 @@ def plain_points(points):
     return [LEAD.sub(r"\1: ", m) for m in points]
 
 
+GROUPS = re.compile(r"(?<![\d.,])(\d{1,3})((?:[ \u00a0\u2009,]\d{3})+)(?![\d])")
+RANGE = re.compile(r"([-−]?\d+(?:\.\d+)?)\s*(?:to|-|–)\s*([-−]?\d+(?:\.\d+)?)")
+
+
+def has_value(value, points, rel=0.05):
+    """Does any mark point show `value` (within rounding: `rel`, default 5%, which allows 1435 -> 1400), or a range containing it?
+    Unlike the generator's reader this works for tiny and huge values (4.5 x 10^-13) and reads '120 000' as one number."""
+    for text in plain_points(points):
+        t = GROUPS.sub(lambda m: m.group(1) + re.sub(r"\D", "", m.group(2)), str(text))
+        for m in RANGE.finditer(t):
+            lo, hi = sorted((float(m.group(1).replace("−", "-")), float(m.group(2).replace("−", "-"))))
+            if lo <= value <= hi:
+                return True
+        for n in verify.numbers_in(t):
+            if abs(value - n) <= rel * max(abs(n), 1e-300):
+                return True
+    return False
+
+
 ELLIPSIS = re.compile(r"(?<!\.)\.\.\.(?!\.)|…")
 
 
@@ -72,18 +91,34 @@ def check_structure(orig, var):
     for p in shown["parts"]:
         p["mark_points"] = plain_points(p["mark_points"])
     zero = {p["label"].replace(" ", "") for p in orig["parts"] if p["marks"] == 0}
+    want_labels = {p["label"].replace(" ", "") for p in orig["parts"]}
     total = sum(p["marks"] for p in orig["parts"])
     errs = gchecks.check_structured(shown, {"x"}, {"x"}, marks_range=(total, total))
     keep = []
     for e in errs:
+        if "no mark point contains" in e:
+            continue                                           # replaced by our own reader below (works for tiny and huge values)
         if e.startswith("give between 3 and 8 parts") and not 3 <= len(orig["parts"]) <= 10:
             continue                                           # the original has that many parts, so must the variant
+        m = re.match(r"label parts .*; '(.*)' is not a part label", e)
+        if m and m.group(1) in want_labels:
+            continue                                           # deeper labels such as (b)(iii)1 are the original's own
         if any(e == f"part {lab} must be worth at least 1 mark" for lab in zero):
             continue                                           # an introduction such as "(a)" before "(a)(i)" has no marks
         if e.startswith("describe the investigation") and len(orig.get("context", "")) < 40:
             continue
         keep.append(e)
     problems = keep
+    for p in q["parts"]:
+        w = (p.get("working") or "").strip()
+        if w:
+            try:
+                val = verify.evaluate(w, {})
+            except (ValueError, KeyError, ZeroDivisionError, OverflowError):
+                problems.append(f"part {p['label']}: the working '{w}' is not a plain arithmetic expression")
+                continue
+            if not has_value(val, p["mark_points"]):
+                problems.append(f"part {p['label']}: the working gives {val:.4g}, which no mark point shows: check the science and the arithmetic")
     labels = [p["label"] for p in q["parts"]]
     want = [p["label"].replace(" ", "") for p in orig["parts"]]
     if labels != want:
@@ -131,7 +166,7 @@ def check_numbers(orig, var):
     old_scheme = {s["label"]: s["points"] for s in orig["scheme"]}
     values = calc_values(var)
     if values:
-        same = [lab for lab, v in values.items() if any(gchecks.in_mark_point(v, m) for m in plain_points(old_scheme.get(lab, [])))]
+        same = [lab for lab, v in values.items() if has_value(v, old_scheme.get(lab, []), rel=0.02)]
         if len(same) == len(values):
             problems.append("every calculated answer is the same as the original's: the values did not change")
     return problems

@@ -62,7 +62,7 @@ def test_mark_points_must_match_marks():
 def test_the_working_must_appear_in_the_mark_scheme():
     v = variant()
     v["parts"][1]["working"] = "0.31/0.06^2"           # not the value in the mark scheme
-    assert any("no mark point contains" in p for p in sv.check_variant("numbers", ORIG, v)[0])
+    assert any("no mark point shows" in p for p in sv.check_variant("numbers", ORIG, v)[0])
 
 
 def test_unchanged_numbers_are_rejected():
@@ -237,3 +237,42 @@ def test_an_introductory_part_with_no_marks_is_kept():
     assert sv.check_variant("numbers", orig, v)[0] == []
     del v["parts"][0]
     assert any("exactly" in p for p in sv.check_variant("numbers", orig, v)[0])
+
+
+def test_tiny_and_huge_values_are_matched_properly():
+    assert sv.has_value(4.5e-13, ["C1 7.2 x 10^{-12} / 16", "A1 4.5 x 10^{-13} (g)"])
+    assert not sv.has_value(4.5e-13, ["(mass =) 1.2 × 10^-12 g", "3 half-lives OR 9.6 × 10^-12 / 8"])    # the generator's reader said yes
+    assert sv.has_value(120000, ["A1 120 000 N"]) and not sv.has_value(1120000, ["A1 120 000 N"])
+    assert sv.has_value(1435.2, ["A1 1400 (kg/m^{3})"]) and sv.has_value(5, ["between 4 to 6"])
+
+
+def test_deeper_labels_of_the_original_are_allowed():
+    orig = {"context": "", "tables": [], "figures": [], "class": "A",
+            "parts": [{"label": "(a)", "marks": 1, "text": "Calculate 0.5 x 40."},
+                      {"label": "(b)(iii)1", "marks": 1, "text": "State the unit."}],
+            "scheme": [{"label": "(a)", "marks": 1, "points": ["20 N"]}, {"label": "(b)(iii)1", "marks": 1, "points": ["N"]}]}
+    v = {"context": "A box.", "table": [], "figures": [], "setting": "", "changed": [],
+         "parts": [part("(a)", 1, "Calculate 0.5 x 60.", ["30 N"], "value", "0.5*60"), part("(b)(iii)1", 1, "State the unit.", ["N"])]}
+    v["context"] = "A box of mass 60 kg is on a table."
+    assert sv.check_variant("numbers", orig, v)[0] == []
+
+
+def test_zero_mark_parts_are_not_shown_with_a_mark():
+    from alternatives import structured_prompts as sp
+    text = sp.question_text({"context": "", "parts": [{"label": "(a)", "marks": 0, "text": "Intro."}, {"label": "(a)(i)", "marks": 2, "text": "Do."}],
+                             "scheme": []}, with_scheme=False)
+    assert "(a) Intro." in text and "[0]" not in text and "[2]" in text
+
+
+def test_a_solver_concern_is_a_note_not_a_failure():
+    class Eng(FakeEngine):
+        def ask(self, contents, schema, light=False):
+            r = super().ask(contents, schema, light)
+            if schema.__name__ == "SolveSheet":
+                self.solves = getattr(self, "solves", 0) + 1
+                if self.solves == 2:
+                    r.problem = "the value is slightly unusual"
+            return r
+    out = sg.make_variants(Eng([variant()]), "numbers", ORIG, 1, retry=False)
+    rec = out["variants"][0]
+    assert rec["ok"] and rec["solve"] == "concern" and any("concern" in n for n in rec["notes"])
