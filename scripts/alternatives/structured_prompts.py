@@ -119,8 +119,14 @@ def question_text(q, with_scheme=True, with_marks=True):
     return "\n\n".join(out)
 
 
+def required_parts(orig):
+    """The parts every variant must contain, in order, with their marks (a 0-mark part only introduces the parts after it)."""
+    return "REQUIRED PARTS, in this order, with these marks: " + "; ".join(
+        f"{p['label']} [{p['marks']}]" + (" (introduction only: keep its text, no mark points)" if not p["marks"] else "") for p in orig["parts"])
+
+
 def generate_prompt(orig, n, extra=""):
-    return (f"Write {n} different rewritten version{'s' if n != 1 else ''} of this question.\n"
+    return (f"Write {n} different rewritten version{'s' if n != 1 else ''} of this question.\n" + required_parts(orig) + "\n"
             + (extra + "\n" if extra else "") + "\nORIGINAL QUESTION\n\n" + question_text(orig))
 
 

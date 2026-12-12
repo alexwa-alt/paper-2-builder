@@ -150,6 +150,23 @@ daily and per-run caps already in `config.yaml` apply, and I would add a separat
 pipeline with blind solve-and-mark and the equivalence audit (`structured_generate.py`), and drawing a variant as pages plus a mark scheme
 with the generator's renderer. 20 unit tests use a fake AI. Still to do: workflow/job wiring, the image bank, the review screen, a pilot.
 
+## Pilot results so far (Physics Paper 4, questions with no figure; reports in `pilot-reports/`)
+
+Three real runs, about US$2 in total of the US$15. Run 3 (20 questions, US$1.00, about US$0.05 per question including the checks):
+
+| Kind | Questions | AI says applicable | Variants written | Passed every check |
+|---|---|---|---|---|
+| Numbers | 10 | 9 | 22 | 18 |
+| Context | 5 | 2 | 7 | 4 |
+| Numbers and context | 5 | 4 | 13 | 6 |
+
+Every applicable numbers question got at least one good variant. Most conceptual and recall questions are rightly judged "not
+applicable" for context shifting. The first runs failed almost entirely on my own checks (zero-mark introduction parts, deeper part
+labels, a number reader that mis-read tiny values and "A1 120 000"); those are fixed. Remaining failures are real: the AI dropping an
+introductory part (now listed explicitly in the prompt), a blank part text, a context too close to the original, and the blind
+solver losing marks on a calculation part, which is the check doing its job. Real cost is about a third of my US$0.10 to 0.30
+estimate.
+
 ## Phases
 
 1. **Audit and pilot design (no or tiny spend).** *Audit done* (`scripts/alternatives/structured_audit.py`, `pilot-reports/structured-audit.md`): all 2,444 questions classified A/B/C from `enriched.json` by code. Write the
