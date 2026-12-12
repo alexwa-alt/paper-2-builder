@@ -112,7 +112,7 @@ drawable spec with the new values, in the same order and of the same kind of fig
 KEEP = """
 
 PICTURE. This question has a picture that is printed UNCHANGED (the original, added by code after your context); you cannot see it, but \
-its description is given. Refer to it as Fig. 1 (Fig. 2) exactly as the original does, and leave `figures` EMPTY.
+its description is given. Refer to it only as Fig. 1 (and Fig. 2 for a second one), in that order, even if the original calls it Fig. 10.1 (the picture is printed with that number), and leave `figures` EMPTY.
 - Do not change anything the picture shows (objects, directions, labels, layout) and do not write anything that depends on a detail of it \
   that the description does not confirm.
 - Change only the values and words that are in the text. The picture carries no numbers, so every number in the text may change.
