@@ -1,0 +1,91 @@
+name: 9b. Structured alternatives pilot (paid, a few dollars)
+
+# A paid test of "Make alternatives" for STRUCTURED questions (Paper 4 theory, Paper 6 practical). Start it by hand: Actions ->
+# "9b. Structured alternatives pilot" -> Run workflow.
+#
+# Takes real past-paper structured questions (already public on the site), writes alternative versions with Claude (new numbers, a new
+# context, or both) with their mark schemes, runs the code checks, a blind solve-and-mark and an equivalence audit, draws the
+# passing variants as pages and saves a report with the pass rates, every failure reason, the real cost and the pictures:
+# pilot-reports/<name>.md. Nothing on the site changes. The spending cap stops it starting new questions once that much is spent.
+on:
+  workflow_dispatch:
+    inputs:
+      bank:
+        description: "Structured bank"
+        default: "physics-p4"
+      numbers:
+        description: "Questions for the new-numbers test"
+        default: "4"
+      context:
+        description: "Questions for the new-context test"
+        default: "2"
+      both:
+        description: "Questions for the numbers-and-context test"
+        default: "0"
+      variants:
+        description: "Variants wanted per question"
+        default: "2"
+      effort:
+        description: "How hard Claude thinks"
+        type: choice
+        options: [low, medium, high]
+        default: medium
+      max_usd:
+        description: "Spending cap in US dollars (it stops starting new questions once this is spent)"
+        default: "2.5"
+      name:
+        description: "Report file name (without extension)"
+        default: "alternatives-structured-pilot"
+
+
+permissions:
+  contents: write
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: claude    # where the Claude key lives (as for workflows 2b, 2c and 8)
+    concurrency:
+      group: data-writes
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt "anthropic>=2.15,<3" pytest
+      - name: Unit tests of the checks (free)
+        run: python -m pytest -q tests/test_alternatives_ai.py tests/test_alternatives_structured.py
+      - name: Run the pilot
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          BANK: ${{ inputs.bank }}
+          NUMBERS: ${{ inputs.numbers }}
+          BOTH: ${{ inputs.both }}
+          CONTEXT: ${{ inputs.context }}
+          VARIANTS: ${{ inputs.variants }}
+          EFFORT: ${{ inputs.effort }}
+          MAX_USD: ${{ inputs.max_usd }}
+          NAME: ${{ inputs.name }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            python scripts/alternatives_structured_pilot.py --request pilot-requests/alternatives-structured.json | tee pilot.log
+          else
+            python scripts/alternatives_structured_pilot.py --bank "$BANK" --both "$BOTH" --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
+              --effort "$EFFORT" --max-usd "$MAX_USD" --name "$NAME" | tee pilot.log
+          fi
+      - name: Show the report
+        run: |
+          f=$(grep -o 'pilot-reports/[A-Za-z0-9_-]*\.md' pilot.log | tail -1)
+          [ -n "$f" ] && head -c 60000 "$f" >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Commit the report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pilot-reports
+          if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Structured alternatives pilot report"
+          bash scripts/push_retry.sh

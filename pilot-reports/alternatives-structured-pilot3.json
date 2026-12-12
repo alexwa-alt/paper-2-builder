@@ -1,0 +1,5904 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 10,
+   "applicable": 9,
+   "not_applicable": {
+    "The question is qualitative recall (describing a timing method and matching instruments to": 1
+   },
+   "got_enough": 9,
+   "variants": 22,
+   "ok": 18,
+   "agree": 17,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.517,
+   "calls": 50,
+   "reasons": [
+    [
+     "the parts must be exactly (a), (b), (b)(i), (b)(ii) in that order, not (a), (b)(i), (b)(ii)",
+     2
+    ],
+    [
+     "the parts must be exactly (a), (a)(i), (a)(ii), (b), (c) in that order, not (a)(i), (a)(ii), (b), (c)",
+     2
+    ]
+   ]
+  },
+  "context": {
+   "questions": 5,
+   "applicable": 2,
+   "not_applicable": {
+    "The question tests recall of specific energy resources that use water, so the setting is t": 1,
+    "The question tests recall of total internal reflection and the named device (optical fibre": 1,
+    "The question tests specific named cosmology facts (the Milky Way, the Big Bang theory, the": 1
+   },
+   "got_enough": 2,
+   "variants": 7,
+   "ok": 4,
+   "agree": 2,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.202,
+   "calls": 20,
+   "reasons": [
+    [
+     "the parts must be exactly (a), (b), (b)(i), (b)(ii) in that order, not (a), (b)(i), (b)(ii)",
+     2
+    ],
+    [
+     "the wording is too close to the original: change the setting more",
+     1
+    ]
+   ]
+  },
+  "both": {
+   "questions": 5,
+   "applicable": 4,
+   "not_applicable": {
+    "Part (a) tests recall that seismic P-waves are longitudinal and S-waves are transverse, so": 1
+   },
+   "got_enough": 3,
+   "variants": 13,
+   "ok": 6,
+   "agree": 6,
+   "uncertain": 0,
+   "control_wrong": 1,
+   "usd": 0.284,
+   "calls": 25,
+   "reasons": [
+    [
+     "the blind solver lost marks on calculation part (c)",
+     3
+    ],
+    [
+     "part (b) has no text",
+     2
+    ],
+    [
+     "the wording is too close to the original: change the setting more",
+     2
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p4-1",
+   "prep": {
+    "context": "",
+    "tables": [
+     [
+      [
+       "quantity",
+       "device"
+      ],
+      [
+       "volume of water in a glass",
+       ""
+      ],
+      [
+       "width of a small swimming pool",
+       ""
+      ],
+      [
+       "thickness of a piece of aluminium foil",
+       ""
+      ]
+     ]
+    ],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "A pendulum swings with a time period of approximately one second.\n\nDescribe how to use a stop-watch to determine the time period of the pendulum."
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "text": "Complete Table 2.1 by writing in each space of the right-hand column which one of the following devices is used to measure the quantity in the left-hand column.\n\ndigital balance, measuring cylinder, metre rule, micrometer screw gauge, stop-watch, thermocouple"
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "(use stop-watch to) time oscillations",
+       "(use of fiduciary) aid to determine a complete cycle",
+       "(use of) multiple oscillations AND division (to determine period)"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "points": [
+       "volume of water in a glass: measuring cylinder",
+       "width of a small swimming pool: metre rule",
+       "thickness of a piece of aluminium foil: micrometer screw gauge",
+       "1 mark for each correct response"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0128,
+   "applicable": false,
+   "reason": "The question is qualitative recall (describing a timing method and matching instruments to quantities) with no numerical inputs that can be changed by 10% or recalculated.",
+   "variants": [],
+   "control": null,
+   "base": "cd7ec30df494",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-87",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 2,
+      "text": "State the principle of conservation of energy."
+     },
+     {
+      "label": "(b)",
+      "marks": 0,
+      "text": "A wind turbine has a maximum output power of 1.8 MW. The turbine operates at maximum power for 4.0 h."
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 1,
+      "text": "Define the unit kWh."
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "text": "Calculate the energy produced by the wind turbine operating at maximum power for 4.0 h. Give your answer in kWh."
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "text": "Radiation from the Sun is the main source of energy for most of our energy resources.\n\nState two energy resources that are not due to radiation from the Sun."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 2,
+      "points": [
+       "energy cannot be created or destroyed",
+       "energy can be transferred / transformed (between energy stores)"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 1,
+      "points": [
+       "energy transferred in one hour at a rate of transfer of 1 kW"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "points": [
+       "7200 (kWh)",
+       "(Δ)E = Pt OR (ΔE) = Pt OR 1800 × 4.0 OR 1.8 × 4.0 OR 7.2 × 10^n"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "points": [
+       "any two from: geothermal; nuclear; tidal"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0386,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State the principle of conservation of energy.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "energy cannot be created or destroyed",
+         "energy can be transferred / transformed (between energy stores), total energy stays the same"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A wind turbine has a maximum output power of 2.4 MW. The turbine operates at maximum power for 5.0 h.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Define the unit kWh.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "energy transferred in one hour at a rate of transfer of 1 kW"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the energy produced by the wind turbine operating at maximum power for 5.0 h. Give your answer in kWh.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "energy =",
+        "unit": "kWh",
+        "figure": 0,
+        "working": "2400*5.0",
+        "mark_points": [
+         "C1: E = Pt OR 2400 × 5.0 OR 2.4 × 5.0 OR 1.2 × 10^n",
+         "A1: 12000 (kWh)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "Radiation from the Sun is the main source of energy for most of our energy resources.\n\nState two energy resources that are not due to radiation from the Sun.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "any two from: geothermal; nuclear; tidal",
+         "B1 for each of the two correct resources (second mark for a different second resource)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "power 1.8 MW -> 2.4 MW",
+       "time 4.0 h -> 5.0 h",
+       "answer 7200 kWh -> 12000 kWh"
+      ]
+     },
+     "base": "553493fec2dd",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (c): the student gave three resources (nuclear, geothermal, tidal), but the question asks for two. All three are correct, so full ma",
+      "check: Check the mark scheme: 2.4 MW × 5.0 h = 12 000 kWh is correct, but the alternative '1.2 × 10^n' should read '1.2 × 10^n' for 12 000 (fine) —"
+     ],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot3-images/physics-p4-p4-87-numbers-1-q1.png",
+      "alternatives-structured-pilot3-images/physics-p4-p4-87-numbers-1-ms1.png"
+     ]
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State the principle of conservation of energy.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "energy cannot be created or destroyed",
+         "energy can be transferred / transformed (between energy stores), total energy stays the same"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A wind turbine has a maximum output power of 1.5 MW. The turbine operates at maximum power for 3.0 h.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Define the unit kWh.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "energy transferred in one hour at a rate of transfer of 1 kW"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the energy produced by the wind turbine operating at maximum power for 3.0 h. Give your answer in kWh.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "energy =",
+        "unit": "kWh",
+        "figure": 0,
+        "working": "1500*3.0",
+        "mark_points": [
+         "C1: E = Pt OR 1500 × 3.0 OR 1.5 × 3.0 OR 4.5 × 10^n",
+         "A1: 4500 (kWh)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "Radiation from the Sun is the main source of energy for most of our energy resources.\n\nState two energy resources that are not due to radiation from the Sun.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "any two from: geothermal; nuclear; tidal",
+         "B1 for each of the two correct resources (second mark for a different second resource)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "power 1.8 MW -> 1.5 MW",
+       "time 4.0 h -> 3.0 h",
+       "answer 7200 kWh -> 4500 kWh"
+      ]
+     },
+     "base": "553493fec2dd",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (c): the student gave three resources (nuclear, geothermal, tidal), but the question asks for two. All three are correct, so full ma",
+      "check: 1.5 MW × 3.0 h = 4500 kWh is correct and the steps match the original. The mark scheme has a stray '(b) [0]' line that can be ignored."
+     ],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot3-images/physics-p4-p4-87-numbers-2-q1.png",
+      "alternatives-structured-pilot3-images/physics-p4-p4-87-numbers-2-ms1.png"
+     ]
+    }
+   ],
+   "control": true,
+   "base": "553493fec2dd",
+   "calls": 5
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-155",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "The temperature of a fixed mass of gas at constant volume is decreased.\n\nState and explain, in terms of particles, how the pressure of the gas changes."
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 1,
+      "text": "State the value of absolute zero in °C."
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "text": "Explain what is meant by the term absolute zero. Refer to particles in your answer."
+     },
+     {
+      "label": "(c)",
+      "marks": 3,
+      "text": "Cylinder 1 contains 350 cm3 of gas at a pressure of 9.0 × 10^4 Pa. The gas is transferred to cylinder 2 and the pressure increases to 1.6 × 10^5 Pa. The temperature remains constant.\n\nCalculate the volume of cylinder 2."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "pressure decreases AND particles have smaller velocity / momentum / smaller EK / kinetic energy (when temperature is lower)",
+       "lower rate / frequency of collision of particles",
+       "particles collide with smaller force OR smaller impulse change"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 1,
+      "points": [
+       "–273 (°C)"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "points": [
+       "(temperature at which) particles have least EK / kinetic energy",
+       "lowest possible temperature"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 3,
+      "points": [
+       "200 cm3 (A3)",
+       "pV = constant OR 9.0 × 10^4 × 350 = 1.6 × 10^5 × V2 (C1)",
+       "V2 = [9.0 × 10^4 × 350] / 1.6 × 10^5 OR V2 = 2.0 × 10^N OR 1.97 × 10^N (C1)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0516,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The temperature of a fixed mass of gas at constant volume is decreased.\n\nState and explain, in terms of particles, how the pressure of the gas changes.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: pressure decreases",
+         "B1: particles have smaller average speed / velocity / momentum / smaller kinetic energy (when temperature is lower)",
+         "B1: lower rate / frequency of collisions of particles with the walls OR particles collide with the walls with smaller force / smaller impulse change"
+        ]
+       },
+       {
+        "label": "(b)(i)",
+        "text": "State the value of absolute zero in °C.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "",
+        "unit": "°C",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: -273 (°C)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Explain what is meant by the term absolute zero. Refer to particles in your answer.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: lowest possible temperature",
+         "B1: (temperature at which) particles have least / lowest possible kinetic energy"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "Cylinder 1 contains 480 cm^{3} of gas at a pressure of 1.2 × 10^{5} Pa. The gas is transferred to cylinder 2 and the pressure increases to 2.4 × 10^{5} Pa. The temperature remains constant.\n\nCalculate the volume of cylinder 2.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "volume =",
+        "unit": "cm^{3}",
+        "figure": 0,
+        "working": "1.2*10^5*480/(2.4*10^5)",
+        "mark_points": [
+         "C1: pV = constant OR p_{1}V_{1} = p_{2}V_{2} OR 1.2 × 10^{5} × 480 = 2.4 × 10^{5} × V_{2}",
+         "C1: V_{2} = (1.2 × 10^{5} × 480) / (2.4 × 10^{5})",
+         "A1: 240 (cm^{3})"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "volume of gas in cylinder 1: 350 cm^{3} -> 480 cm^{3}",
+       "initial pressure: 9.0 × 10^{4} Pa -> 1.2 × 10^{5} Pa",
+       "final pressure: 1.6 × 10^{5} Pa -> 2.4 × 10^{5} Pa",
+       "answer to (c): about 200 cm^{3} -> 240 cm^{3}"
+      ]
+     },
+     "base": "cd1441df427a",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (c): the mark scheme's answer of 200 cm3 is only approximate; 9.0e4 x 350 / 1.6e5 = 196.9 cm3, so the scheme is loosely worded, but ",
+      "check: judged easier than the original (Parts (a) and (b) are unchanged. In (c) the numbers are simpler: 1.2×10^5 × 480 / 2.4×10^5 gives exa)"
+     ],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot3-images/physics-p4-p4-155-numbers-1-q1.png",
+      "alternatives-structured-pilot3-images/physics-p4-p4-155-numbers-1-ms1.png"
+     ]
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The temperature of a fixed mass of gas at constant volume is decreased.\n\nState and explain, in terms of particles, how the pressure of the gas changes.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: pressure decreases",
+         "B1: particles have smaller average speed / velocity / momentum / smaller kinetic energy (when temperature is lower)",
+         "B1: lower rate / frequency of collisions of particles with the walls OR particles collide with the walls with smaller force / smaller impulse change"
+        ]
+       },
+       {
+        "label": "(b)(i)",
+        "text": "State the value of absolute zero in °C.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "",
+        "unit": "°C",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: -273 (°C)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Explain what is meant by the term absolute zero. Refer to particles in your answer.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: lowest possible temperature",
+         "B1: (temperature at which) particles have least / lowest possible kinetic energy"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "Cylinder 1 contains 280 cm^{3} of gas at a pressure of 7.5 × 10^{4} Pa. The gas is transferred to cylinder 2 and the pressure increases to 2.1 × 10^{5} Pa. The temperature remains constant.\n\nCalculate the volume of cylinder 2.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "volume =",
+        "unit": "cm^{3}",
+        "figure": 0,
+        "working": "7.5*10^4*280/(2.1*10^5)",
+        "mark_points": [
+         "C1: pV = constant OR p_{1}V_{1} = p_{2}V_{2} OR 7.5 × 10^{4} × 280 = 2.1 × 10^{5} × V_{2}",
+         "C1: V_{2} = (7.5 × 10^{4} × 280) / (2.1 × 10^{5})",
+         "A1: 100 (cm^{3})"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "volume of gas in cylinder 1: 350 cm^{3} -> 280 cm^{3}",
+       "initial pressure: 9.0 × 10^{4} Pa -> 7.5 × 10^{4} Pa",
+       "final pressure: 1.6 × 10^{5} Pa -> 2.1 × 10^{5} Pa",
+       "answer to (c): about 200 cm^{3} -> 100 cm^{3}"
+      ]
+     },
+     "base": "cd1441df427a",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (c): the mark scheme's answer of 200 cm3 is only approximate; 9.0e4 x 350 / 1.6e5 = 196.9 cm3, so the scheme is loosely worded, but "
+     ],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot3-images/physics-p4-p4-155-numbers-2-q1.png",
+      "alternatives-structured-pilot3-images/physics-p4-p4-155-numbers-2-ms1.png"
+     ]
+    }
+   ],
+   "control": true,
+   "base": "cd1441df427a",
+   "calls": 5
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-205",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 2,
+      "text": "Define the specific latent heat of fusion of a substance."
+     },
+     {
+      "label": "(b)",
+      "marks": 0,
+      "text": "Small pieces of ice at 0 °C are added to 0.35 kg of water. The initial temperature of the water is 24.5 °C. The temperature of the water decreases to 0 °C. The water loses 35 000 J of thermal energy as it cools. All of the ice added to the water melts.\n\nThe specific latent heat of fusion of ice is 3.3 × 10^5 J/kg.\n\nCalculate:"
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "text": "the specific heat capacity of water"
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 3,
+      "text": "the mass of ice added to the water."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 2,
+      "points": [
+       "M1: (thermal) energy to change state o.w.t.t.e.",
+       "A1: to melt (solid) per kg / unit mass NOT per °C"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "points": [
+       "C1: E = mc(Δ)T in any form OR (c =) E / m(Δ)T OR (c =) 35 000 / (0.35 × 24.5)",
+       "A1: (c =) 4 100 J / (kg °C)"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 3,
+      "points": [
+       "B1: use of 35 000",
+       "C1: E = ml in any form OR (m =) E / l OR 35000 / 3.3 × 10^5",
+       "A1: (m =) 0.11 kg"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.1039,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "Small pieces of ice at 0 °C are added to 0.45 kg of water. The initial temperature of the water is 22.0 °C. The temperature of the water decreases to 0 °C. The water loses 41 000 J of thermal energy as it cools. All of the ice added to the water melts.\n\nThe specific latent heat of fusion of ice is 2.9 × 10^{5} J/kg.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Define the specific latent heat of fusion of a substance.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "M1: (thermal) energy to change state o.w.t.t.e.",
+         "A1: to melt (solid) per kg / unit mass NOT per °C"
+        ]
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the specific heat capacity of water.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "c =",
+        "unit": "J/(kg °C)",
+        "figure": 0,
+        "working": "41000/(0.45*22.0)",
+        "mark_points": [
+         "C1: E = mc(Δ)T in any form OR (c =) E / m(Δ)T OR (c =) 41 000 / (0.45 × 22.0)",
+         "A1: (c =) 4 100 J / (kg °C)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the mass of ice added to the water.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "m =",
+        "unit": "kg",
+        "figure": 0,
+        "working": "41000/290000",
+        "mark_points": [
+         "B1: use of 41 000",
+         "C1: E = ml in any form OR (m =) E / l OR 41 000 / 2.9 × 10^{5}",
+         "A1: (m =) 0.14 kg"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "mass of water 0.35 kg -> 0.45 kg",
+       "initial temperature 24.5 °C -> 22.0 °C",
+       "energy lost 35 000 J -> 41 000 J",
+       "specific latent heat of fusion 3.3 × 10^5 -> 2.9 × 10^5 J/kg",
+       "answers now c = 4 100 J/(kg °C), m = 0.14 kg"
+      ]
+     },
+     "base": "d30c7dd8b81f",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "the parts must be exactly (a), (b), (b)(i), (b)(ii) in that order, not (a), (b)(i), (b)(ii)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "Small pieces of ice at 0 °C are added to 0.32 kg of water. The initial temperature of the water is 34.0 °C. The temperature of the water decreases to 0 °C. The water loses 46 000 J of thermal energy as it cools. All of the ice added to the water melts.\n\nThe specific latent heat of fusion of ice is 3.7 × 10^{5} J/kg.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Define the specific latent heat of fusion of a substance.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "M1: (thermal) energy to change state o.w.t.t.e.",
+         "A1: to melt (solid) per kg / unit mass NOT per °C"
+        ]
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the specific heat capacity of water.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "c =",
+        "unit": "J/(kg °C)",
+        "figure": 0,
+        "working": "46000/(0.32*34.0)",
+        "mark_points": [
+         "C1: E = mc(Δ)T in any form OR (c =) E / m(Δ)T OR (c =) 46 000 / (0.32 × 34.0)",
+         "A1: (c =) 4 200 J / (kg °C)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the mass of ice added to the water.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "m =",
+        "unit": "kg",
+        "figure": 0,
+        "working": "46000/370000",
+        "mark_points": [
+         "B1: use of 46 000",
+         "C1: E = ml in any form OR (m =) E / l OR 46 000 / 3.7 × 10^{5}",
+         "A1: (m =) 0.12 kg"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "mass of water 0.35 kg -> 0.32 kg (about 9% would be too small, see note: other inputs changed by more than 10%)",
+       "initial temperature 24.5 °C -> 34.0 °C",
+       "energy lost 35 000 J -> 46 000 J",
+       "specific latent heat of fusion 3.3 × 10^5 -> 3.7 × 10^5 J/kg",
+       "answers now c = 4 200 J/(kg °C), m = 0.12 kg"
+      ]
+     },
+     "base": "d30c7dd8b81f",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "the parts must be exactly (a), (b), (b)(i), (b)(ii) in that order, not (a), (b)(i), (b)(ii)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Define the specific latent heat of fusion of a substance.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "M1: (thermal) energy to change state o.w.t.t.e.",
+         "A1: to melt (solid) per kg / unit mass NOT per °C"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Small pieces of ice at 0 °C are added to 0.45 kg of water. The initial temperature of the water is 20.5 °C. The temperature of the water decreases to 0 °C. The water loses 39 000 J of thermal energy as it cools. All of the ice added to the water melts.\n\nThe specific latent heat of fusion of ice is 2.9 × 10^{5} J/kg.\n\nCalculate:",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "the specific heat capacity of water",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "c =",
+        "unit": "J / (kg °C)",
+        "figure": 0,
+        "working": "39000/(0.45*20.5)",
+        "mark_points": [
+         "C1: E = mc(Δ)T in any form OR (c =) E / m(Δ)T OR (c =) 39 000 / (0.45 × 20.5)",
+         "A1: (c =) 4 200 J / (kg °C)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "the mass of ice added to the water.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "m =",
+        "unit": "kg",
+        "figure": 0,
+        "working": "39000/290000",
+        "mark_points": [
+         "B1: use of 39 000",
+         "C1: E = ml in any form OR (m =) E / l OR 39 000 / 2.9 × 10^{5}",
+         "A1: (m =) 0.13 kg"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "mass of water 0.35 kg -> 0.45 kg",
+       "initial temperature 24.5 °C -> 20.5 °C",
+       "thermal energy lost 35 000 J -> 39 000 J",
+       "specific latent heat of fusion 3.3 × 10^5 -> 2.9 × 10^5 J/kg",
+       "answers: c 4 200 J/(kg °C), ice mass 0.13 kg"
+      ]
+     },
+     "base": "d30c7dd8b81f",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheets 2-4 mark schemes include a '(b) [0]' header line, which is only a structural heading and does not affect marking. Sheet 1: the scheme",
+      "check: Checked: 39000/(0.45×20.5)=4228 ≈ 4200; 39000/2.9e5=0.134 ≈ 0.13. Fine; the c value is slightly off 4200 only by rounding."
+     ],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot3-images/physics-p4-p4-205-numbers-3-q1.png",
+      "alternatives-structured-pilot3-images/physics-p4-p4-205-numbers-3-ms1.png"
+     ]
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Define the specific latent heat of fusion of a substance.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "M1: (thermal) energy to change state o.w.t.t.e.",
+         "A1: to melt (solid) per kg / unit mass NOT per °C"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Small pieces of ice at 0 °C are added to 0.24 kg of water. The initial temperature of the water is 29.5 °C. The temperature of the water decreases to 0 °C. The water loses 30 000 J of thermal energy as it cools. All of the ice added to the water melts.\n\nThe specific latent heat of fusion of ice is 3.8 × 10^{5} J/kg.\n\nCalculate:",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "the specific heat capacity of water",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "c =",
+        "unit": "J / (kg °C)",
+        "figure": 0,
+        "working": "30000/(0.24*29.5)",
+        "mark_points": [
+         "C1: E = mc(Δ)T in any form OR (c =) E / m(Δ)T OR (c =) 30 000 / (0.24 × 29.5)",
+         "A1: (c =) 4 200 J / (kg °C)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "the mass of ice added to the water.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "m =",
+        "unit": "kg",
+        "figure": 0,
+        "working": "30000/380000",
+        "mark_points": [
+         "B1: use of 30 000",
+         "C1: E = ml in any form OR (m =) E / l OR 30 000 / 3.8 × 10^{5}",
+         "A1: (m =) 0.079 kg"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "mass of water 0.35 kg -> 0.24 kg",
+       "initial temperature 24.5 °C -> 29.5 °C",
+       "thermal energy lost 35 000 J -> 30 000 J",
+       "specific latent heat of fusion 3.3 × 10^5 -> 3.8 × 10^5 J/kg",
+       "answers: c 4 200 J/(kg °C), ice mass 0.079 kg"
+      ]
+     },
+     "base": "d30c7dd8b81f",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheets 2-4 mark schemes include a '(b) [0]' header line, which is only a structural heading and does not affect marking. Sheet 1: the scheme",
+      "check: Checked: 30000/(0.24×29.5)=4237 ≈ 4200; 30000/3.8e5=0.0789 ≈ 0.079. Fine."
+     ],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot3-images/physics-p4-p4-205-numbers-4-q1.png",
+      "alternatives-structured-pilot3-images/physics-p4-p4-205-numbers-4-ms1.png"
+     ]
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Define the specific latent heat of fusion of a substance.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "M1: (thermal) energy to change state o.w.t.t.e.",
+         "A1: to melt (solid) per kg / unit mass NOT per °C"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Small pieces of ice at 0 °C are added to 0.60 kg of water. The initial temperature of the water is 16.5 °C. The temperature of the water decreases to 0 °C. The water loses 42 000 J of thermal energy as it cools. All of the ice added to the water melts.\n\nThe specific latent heat of fusion of ice is 2.8 × 10^{5} J/kg.\n\nCalculate:",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "the specific heat capacity of water",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "c =",
+        "unit": "J / (kg °C)",
+        "figure": 0,
+        "working": "42000/(0.60*16.5)",
+        "mark_points": [
+         "C1: E = mc(Δ)T in any form OR (c =) E / m(Δ)T OR (c =) 42 000 / (0.60 × 16.5)",
+         "A1: (c =) 4 200 J / (kg °C)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "the mass of ice added to the water.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "m =",
+        "unit": "kg",
+        "figure": 0,
+        "working": "42000/280000",
+        "mark_points": [
+         "B1: use of 42 000",
+         "C1: E = ml in any form OR (m =) E / l OR 42 000 / 2.8 × 10^{5}",
+         "A1: (m =) 0.15 kg"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "mass of water 0.35 kg -> 0.60 kg",
+       "initial temperature 24.5 °C -> 16.5 °C",
+       "thermal energy lost 35 000 J -> 42 000 J",
+       "specific latent heat of fusion 3.3 × 10^5 -> 2.8 × 10^5 J/kg",
+       "answers: c 4 200 J/(kg °C), ice mass 0.15 kg"
+      ]
+     },
+     "base": "d30c7dd8b81f",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [
+      "check: the solver raised a concern: The value of 2.8 × 10^5 J/kg for the latent heat of fusion of ice is somewhat lower than the usual 3.3 × 10^5 J/kg, but it is given in the question and is accep",
+      "check: Checked: 42000/(0.60×16.5)=4242 ≈ 4200; 42000/2.8e5=0.15. Fine."
+     ],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "d30c7dd8b81f",
+   "calls": 7
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-258",
+   "prep": {
+    "context": "Two types of seismic waves are P-waves and S-waves.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 2,
+      "text": "State the types of wave that P-waves and S-waves can be modelled as."
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "text": "The velocity of a P-wave in the Earth's solid crust is 7.2 km/s and its frequency is 4.5 Hz.\n\nCalculate the wavelength of this P-wave."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 2,
+      "points": [
+       "P-waves: longitudinal (B1)",
+       "S-waves: transverse (B1)"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "points": [
+       "1600 m OR 1.6 km (A3)",
+       "v = fλ OR (λ =) v/f (C1)",
+       "(λ =) [7.2 × 1000] / 4.5 OR (λ =) 1.6 × 10^N OR (λ =) 7.2 / 4.5 (C1)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0247,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "Two types of seismic waves are P-waves and S-waves.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State the types of wave that P-waves and S-waves can be modelled as.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "P-waves: longitudinal (B1)",
+         "S-waves: transverse (B1)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "The velocity of a P-wave in the Earth's solid crust is 6.4 km/s and its frequency is 5.0 Hz.\n\nCalculate the wavelength of this P-wave.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "wavelength =",
+        "unit": "m",
+        "figure": 0,
+        "working": "6.4*1000/5.0",
+        "mark_points": [
+         "v = fλ OR (λ =) v/f (C1)",
+         "(λ =) [6.4 × 1000] / 5.0 OR (λ =) 6.4 / 5.0 OR (λ =) 1.28 × 10^N (C1)",
+         "1280 m OR 1.28 km (A1) (accept 1300 m or 1.3 km)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "P-wave velocity 7.2 km/s -> 6.4 km/s",
+       "frequency 4.5 Hz -> 5.0 Hz",
+       "answer 1600 m -> 1280 m"
+      ]
+     },
+     "base": "2e37d0a99256",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (b): the mark scheme is internally inconsistent. It lists the answer as A3 (3 marks) but then lists two C1 method marks, so the tota",
+      "check: The numbers 6.4 km/s and 5.0 Hz give 1.28 km, which is a 3 s.f. answer that is not a round value. The mark scheme accepts 1300 m, so the ext"
+     ],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot3-images/physics-p4-p4-258-numbers-1-q1.png",
+      "alternatives-structured-pilot3-images/physics-p4-p4-258-numbers-1-ms1.png"
+     ]
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "Two types of seismic waves are P-waves and S-waves.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State the types of wave that P-waves and S-waves can be modelled as.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "P-waves: longitudinal (B1)",
+         "S-waves: transverse (B1)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "The velocity of a P-wave in the Earth's solid crust is 8.4 km/s and its frequency is 3.0 Hz.\n\nCalculate the wavelength of this P-wave.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "wavelength =",
+        "unit": "m",
+        "figure": 0,
+        "working": "8.4*1000/3.0",
+        "mark_points": [
+         "v = fλ OR (λ =) v/f (C1)",
+         "(λ =) [8.4 × 1000] / 3.0 OR (λ =) 8.4 / 3.0 OR (λ =) 2.8 × 10^N (C1)",
+         "2800 m OR 2.8 km (A1)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "P-wave velocity 7.2 km/s -> 8.4 km/s",
+       "frequency 4.5 Hz -> 3.0 Hz",
+       "answer 1600 m -> 2800 m"
+      ]
+     },
+     "base": "2e37d0a99256",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (b): the mark scheme is internally inconsistent. It lists the answer as A3 (3 marks) but then lists two C1 method marks, so the tota"
+     ],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot3-images/physics-p4-p4-258-numbers-2-q1.png",
+      "alternatives-structured-pilot3-images/physics-p4-p4-258-numbers-2-ms1.png"
+     ]
+    }
+   ],
+   "control": true,
+   "base": "2e37d0a99256",
+   "calls": 5
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-357",
+   "prep": {
+    "context": "A vibrating source on a ship produces a sound wave that travels through the ocean. The wave produced is a longitudinal wave.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "Explain what is meant by the term longitudinal wave."
+     },
+     {
+      "label": "(b)",
+      "marks": 0,
+      "text": "The frequency of the sound wave is 800 Hz."
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 1,
+      "text": "The speed of sound in air is 330 m / s.\n\nState a typical value for the speed of sound in a liquid."
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "text": "Using your value from (b)(i), calculate the wavelength of the sound wave in the ocean."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "Particles / molecules / water / medium vibrate",
+       "Vibration is in the direction travel of the wave",
+       "Has compressions and rarefactions"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 1,
+      "points": [
+       "Value in range from 900 m / s to 2000 m / s"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "points": [
+       "v = fλ in any form OR (λ =) v / f OR answer to (b)(i) / 800",
+       "correct evaluation with unit (m)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0348,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A vibrating source on a submarine produces a sound wave that travels through the sea. The wave produced is a longitudinal wave.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Explain what is meant by the term longitudinal wave.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: Particles / molecules / water / medium vibrate",
+         "B1: Vibration is in the direction of travel of the wave",
+         "B1: Has compressions and rarefactions"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "The frequency of the sound wave is 500 Hz.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The speed of sound in air is 330 m / s. State a typical value for the speed of sound in a liquid.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "speed =",
+        "unit": "m / s",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: Value in range from 900 m / s to 2000 m / s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Using your value from (b)(i), calculate the wavelength of the sound wave in the sea.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "wavelength =",
+        "unit": "m",
+        "figure": 0,
+        "working": "1500/500",
+        "mark_points": [
+         "C1: v = fλ in any form OR (λ =) v / f OR answer to (b)(i) / 500",
+         "A1: correct evaluation with unit (m); e.g. 1500 / 500 = 3.0 m for a value of 1500 m / s"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "frequency 800 Hz -> 500 Hz",
+       "ship -> submarine, ocean -> sea (wording only)",
+       "example answer for (b)(ii) uses 1500 m/s giving 3.0 m"
+      ]
+     },
+     "base": "c738a8ce6fa0",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1's (b)(ii) scheme does not state the unit as a separate mark point beyond 'with unit (m)'; the student's 1.875 m answer is accepted. "
+     ],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A vibrating source on a research boat produces a sound wave that travels through a lake. The wave produced is a longitudinal wave.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Explain what is meant by the term longitudinal wave.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: Particles / molecules / water / medium vibrate",
+         "B1: Vibration is in the direction of travel of the wave",
+         "B1: Has compressions and rarefactions"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "The frequency of the sound wave is 1200 Hz.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The speed of sound in air is 330 m / s. State a typical value for the speed of sound in a liquid.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "speed =",
+        "unit": "m / s",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: Value in range from 900 m / s to 2000 m / s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Using your value from (b)(i), calculate the wavelength of the sound wave in the lake.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "wavelength =",
+        "unit": "m",
+        "figure": 0,
+        "working": "1440/1200",
+        "mark_points": [
+         "C1: v = fλ in any form OR (λ =) v / f OR answer to (b)(i) / 1200",
+         "A1: correct evaluation with unit (m); e.g. 1440 / 1200 = 1.2 m for a value of 1440 m / s"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "frequency 800 Hz -> 1200 Hz",
+       "ship -> research boat, ocean -> lake (wording only)",
+       "example answer for (b)(ii) uses 1440 m/s giving 1.2 m"
+      ]
+     },
+     "base": "c738a8ce6fa0",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1's (b)(ii) scheme does not state the unit as a separate mark point beyond 'with unit (m)'; the student's 1.875 m answer is accepted. ",
+      "check: Lake water is fresh rather than ocean water, but the speed range of 900 to 2000 m/s still applies, so this makes no difference. Frequency 12"
+     ],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "c738a8ce6fa0",
+   "calls": 5
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-446",
+   "prep": {
+    "context": "The voltage across the primary coil of a 100% efficient transformer is 220 V and the voltage across the secondary coil is 12 V.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "The current in the secondary coil is 2.5 A.\n\nCalculate the current in the primary coil."
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "text": "Calculate the ratio of the number of turns on the primary coil to the number of turns on the secondary coil of the transformer."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "(Ip =) 0.14 A",
+       "Vp Ip = Vs Is OR (Ip =) Vs Is / Vp OR (Ip =) 12 × 2.5 / 220",
+       "(Ip =) 12 × 2.5 / 220"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "points": [
+       "(turns ratio =) 18 (: 1)",
+       "Np / Ns = Vp / Vs OR (Np / Ns =) Vp / Vs OR (turns ratio =) 220 / 12"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0277,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "The voltage across the primary coil of a 100% efficient transformer is 240 V and the voltage across the secondary coil is 8.0 V.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The current in the secondary coil is 3.0 A.\n\nCalculate the current in the primary coil.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "I_{p} =",
+        "unit": "A",
+        "figure": 0,
+        "working": "8*3/240",
+        "mark_points": [
+         "C1: V_{p} I_{p} = V_{s} I_{s} (for a 100% efficient transformer)",
+         "C1: I_{p} = V_{s} I_{s} / V_{p} OR 8.0 × 3.0 / 240",
+         "A1: I_{p} = 0.10 A"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Calculate the ratio of the number of turns on the primary coil to the number of turns on the secondary coil of the transformer.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "N_{p} : N_{s} =",
+        "unit": "",
+        "figure": 0,
+        "working": "240/8",
+        "mark_points": [
+         "C1: N_{p} / N_{s} = V_{p} / V_{s} OR 240 / 8.0",
+         "A1: 30 (: 1)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "primary voltage 220 V -> 240 V",
+       "secondary voltage 12 V -> 8.0 V",
+       "secondary current 2.5 A -> 3.0 A",
+       "answers: I_p 0.14 A -> 0.10 A; turns ratio 18 -> 30"
+      ]
+     },
+     "base": "5da3fe082f67",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1's mark scheme is badly formatted and unclear: it does not show which marks are method and which are accuracy. It also repeats the sa"
+     ],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "The voltage across the primary coil of a 100% efficient transformer is 230 V and the voltage across the secondary coil is 15 V.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The current in the secondary coil is 4.6 A.\n\nCalculate the current in the primary coil.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "I_{p} =",
+        "unit": "A",
+        "figure": 0,
+        "working": "15*4.6/230",
+        "mark_points": [
+         "C1: V_{p} I_{p} = V_{s} I_{s} (for a 100% efficient transformer)",
+         "C1: I_{p} = V_{s} I_{s} / V_{p} OR 15 × 4.6 / 230",
+         "A1: I_{p} = 0.30 A"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Calculate the ratio of the number of turns on the primary coil to the number of turns on the secondary coil of the transformer.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "N_{p} : N_{s} =",
+        "unit": "",
+        "figure": 0,
+        "working": "230/15",
+        "mark_points": [
+         "C1: N_{p} / N_{s} = V_{p} / V_{s} OR 230 / 15",
+         "A1: 15.3 (: 1) OR 15 (: 1) OR 46 : 3"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "primary voltage 220 V -> 230 V",
+       "secondary voltage 12 V -> 15 V",
+       "secondary current 2.5 A -> 4.6 A",
+       "answers: I_p 0.14 A -> 0.30 A; turns ratio 18 -> 15.3"
+      ]
+     },
+     "base": "5da3fe082f67",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1's mark scheme is badly formatted and unclear: it does not show which marks are method and which are accuracy. It also repeats the sa",
+      "check: Part (b) gives a non-integer ratio (230/15 = 46/3 ≈ 15.3), so students must round or give a fraction, which is slightly less clean than the "
+     ],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "5da3fe082f67",
+   "calls": 5
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-521",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 0,
+      "text": "A detector of radioactivity is placed in a laboratory where there are no radioactive samples. A student notices that the detector shows a count rate that varies between 20 counts/min and 24 counts/min."
+     },
+     {
+      "label": "(a)(i)",
+      "marks": 1,
+      "text": "Suggest a source of these readings."
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 1,
+      "text": "Explain why these readings are not constant."
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "text": "A nucleus of uranium (U) contains 92 protons and 146 neutrons. It decays by emitting an α-particle to become a nucleus of thorium (Th).\n\nComplete the nuclide equation for this radioactive decay.\n\n.....U → .....Th + .....α (each symbol has blanks for the proton number and nucleon number)"
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "text": "An isotope of radon has a half-life of 3.8 days. It decays by emitting α-radiation.\n\nCalculate the time taken for 16 mg of this isotope to decay to 2 mg of this isotope.\n\ntime = ............ days"
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)(i)",
+      "marks": 1,
+      "points": [
+       "background radiation OR any reasonable specific source of background radiation e.g. cosmic rays, the sun, space, building materials, earth, rocks, radon gas, student etc."
+      ]
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 1,
+      "points": [
+       "(radioactive decay is a) random (process)"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "points": [
+       "U: proton no 92 and nucleon number 238",
+       "Th: proton number 90 and nucleon number 234",
+       "α: proton number 2 and nucleon number 4"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "points": [
+       "three half lives or evidence of multiplying half-life by 3",
+       "11"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0988,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)(i)",
+        "text": "A detector of radioactivity is placed in a laboratory where there are no radioactive samples. A student notices that the detector shows a count rate that varies between 30 counts/min and 36 counts/min. Suggest a source of these readings.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "background radiation OR any reasonable specific source of background radiation e.g. cosmic rays, the sun, space, building materials, earth, rocks, radon gas etc."
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Explain why these readings are not constant.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "(radioactive decay is a) random (process)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of plutonium (Pu) contains 94 protons and 146 neutrons. It decays by emitting an α-particle to become a nucleus of uranium (U). Complete the nuclide equation for this radioactive decay: .....Pu → .....U + .....α (write the proton number and nucleon number for each symbol).",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Pu: proton number 94 and nucleon number 240",
+         "U: proton number 92 and nucleon number 236",
+         "α: proton number 2 and nucleon number 4"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "An isotope of radon has a half-life of 5.0 days. It decays by emitting α-radiation. Calculate the time taken for 24 mg of this isotope to decay to 3 mg of this isotope.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "time =",
+        "unit": "days",
+        "figure": 0,
+        "working": "3*5.0",
+        "mark_points": [
+         "three half-lives (24 to 12 to 6 to 3) or evidence of multiplying half-life by 3",
+         "15 (days)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "background count rate 20-24 -> 30-36 counts/min",
+       "nuclide U-238 (92 protons, 146 neutrons) -> Pu-240 (94 protons, 146 neutrons) decaying to U-236",
+       "half-life 3.8 days -> 5.0 days",
+       "mass 16 mg to 2 mg -> 24 mg to 3 mg (answer 11.4 -> 15 days)"
+      ]
+     },
+     "base": "58645b43ac33",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "the parts must be exactly (a), (a)(i), (a)(ii), (b), (c) in that order, not (a)(i), (a)(ii), (b), (c)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)(i)",
+        "text": "A detector of radioactivity is placed in a laboratory where there are no radioactive samples. A student notices that the detector shows a count rate that varies between 14 counts/min and 19 counts/min. Suggest a source of these readings.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "background radiation OR any reasonable specific source of background radiation e.g. cosmic rays, the sun, space, building materials, earth, rocks, radon gas etc."
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Explain why these readings are not constant.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "(radioactive decay is a) random (process)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of thorium (Th) contains 90 protons and 142 neutrons. It decays by emitting an α-particle to become a nucleus of radium (Ra). Complete the nuclide equation for this radioactive decay: .....Th → .....Ra + .....α (write the proton number and nucleon number for each symbol).",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Th: proton number 90 and nucleon number 232",
+         "Ra: proton number 88 and nucleon number 228",
+         "α: proton number 2 and nucleon number 4"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "An isotope of radon has a half-life of 2.5 days. It decays by emitting α-radiation. Calculate the time taken for 20 mg of this isotope to decay to 5 mg of this isotope.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "time =",
+        "unit": "days",
+        "figure": 0,
+        "working": "2*2.5",
+        "mark_points": [
+         "two half-lives (20 to 10 to 5) or evidence of multiplying half-life by 2",
+         "5.0 (days)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "background count rate 20-24 -> 14-19 counts/min",
+       "nuclide U-238 (92 protons, 146 neutrons) -> Th-232 (90 protons, 142 neutrons) decaying to Ra-228",
+       "half-life 3.8 days -> 2.5 days",
+       "mass 16 mg to 2 mg -> 20 mg to 5 mg (answer 11.4 -> 5.0 days)"
+      ]
+     },
+     "base": "58645b43ac33",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "the parts must be exactly (a), (a)(i), (a)(ii), (b), (c) in that order, not (a)(i), (a)(ii), (b), (c)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "A detector of radioactivity is placed in a laboratory where there are no radioactive samples. A student notices that the detector shows a count rate that varies between 28 counts/min and 33 counts/min.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "Suggest a source of these readings.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 background radiation OR any reasonable specific source of background radiation e.g. cosmic rays, the sun, space, building materials, earth, rocks, radon gas, student etc."
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Explain why these readings are not constant.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 (radioactive decay is a) random (process)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of plutonium (Pu) contains 94 protons and 145 neutrons. It decays by emitting an α-particle to become a nucleus of uranium (U).\n\nComplete the nuclide equation for this radioactive decay.\n\n.....Pu → .....U + .....α\n\n(Write the proton number and the nucleon number for each symbol.)",
+        "marks": 3,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 Pu: proton number 94 and nucleon number 239",
+         "B1 U: proton number 92 and nucleon number 235",
+         "B1 α: proton number 2 and nucleon number 4"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "An isotope of radon has a half-life of 4.2 days. It decays by emitting α-radiation.\n\nCalculate the time taken for 40 mg of this isotope to decay to 5 mg of this isotope.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "time =",
+        "unit": "days",
+        "figure": 0,
+        "working": "3*4.2",
+        "mark_points": [
+         "C1 three half-lives OR evidence of multiplying half-life by 3",
+         "A1 12.6 (days) (accept 13)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "count rate range 20-24 -> 28-33 counts/min",
+       "parent nucleus uranium (92 p, 146 n) -> plutonium (94 p, 145 n)",
+       "daughter thorium -> uranium (nucleon number 235)",
+       "half-life 3.8 days -> 4.2 days",
+       "initial mass 16 mg -> 40 mg",
+       "final mass 2 mg -> 5 mg",
+       "answer 11.4 days -> 12.6 days"
+      ]
+     },
+     "base": "58645b43ac33",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (c): the mark scheme's '11' is not exactly 3 × 3.8 = 11.4 days, but the student's 11.4 (≈11) is accepted. Sheets 2-4 are consistent.",
+      "check: Checked: Pu 94+145=239, decays to U-235 with 92 protons; 40→5 mg is 3 half-lives, 3×4.2=12.6 days. The mark scheme has a stray '(a) [0]' lin"
+     ],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "A detector of radioactivity is placed in a laboratory where there are no radioactive samples. A student notices that the detector shows a count rate that varies between 14 counts/min and 18 counts/min.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "Suggest a source of these readings.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 background radiation OR any reasonable specific source of background radiation e.g. cosmic rays, the sun, space, building materials, earth, rocks, radon gas, student etc."
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Explain why these readings are not constant.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 (radioactive decay is a) random (process)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of radium (Ra) contains 88 protons and 138 neutrons. It decays by emitting an α-particle to become a nucleus of radon (Rn).\n\nComplete the nuclide equation for this radioactive decay.\n\n.....Ra → .....Rn + .....α\n\n(Write the proton number and the nucleon number for each symbol.)",
+        "marks": 3,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 Ra: proton number 88 and nucleon number 226",
+         "B1 Rn: proton number 86 and nucleon number 222",
+         "B1 α: proton number 2 and nucleon number 4"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "An isotope of polonium has a half-life of 3.3 days. It decays by emitting α-radiation.\n\nCalculate the time taken for 24 mg of this isotope to decay to 3 mg of this isotope.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "time =",
+        "unit": "days",
+        "figure": 0,
+        "working": "3*3.3",
+        "mark_points": [
+         "C1 three half-lives OR evidence of multiplying half-life by 3",
+         "A1 9.9 (days) (accept 10)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "count rate range 20-24 -> 14-18 counts/min",
+       "parent nucleus uranium (92 p, 146 n) -> radium (88 p, 138 n)",
+       "daughter thorium -> radon (nucleon number 222)",
+       "half-life 3.8 days -> 3.3 days",
+       "isotope in (c) radon -> polonium",
+       "initial mass 16 mg -> 24 mg",
+       "final mass 2 mg -> 3 mg",
+       "answer 11.4 days -> 9.9 days"
+      ]
+     },
+     "base": "58645b43ac33",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (c): the mark scheme's '11' is not exactly 3 × 3.8 = 11.4 days, but the student's 11.4 (≈11) is accepted. Sheets 2-4 are consistent.",
+      "check: Checked: Ra 88+138=226, decays to Rn-222 with 86 protons; 24→3 mg is 3 half-lives, 3×3.3=9.9 days. The isotope changes to polonium in (c), w"
+     ],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "A detector of radioactivity is placed in a laboratory where there are no radioactive samples. A student notices that the detector shows a count rate that varies between 35 counts/min and 41 counts/min.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "Suggest a source of these readings.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 background radiation OR any reasonable specific source of background radiation e.g. cosmic rays, the sun, space, building materials, earth, rocks, radon gas, student etc."
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Explain why these readings are not constant.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 (radioactive decay is a) random (process)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of thorium (Th) contains 90 protons and 142 neutrons. It decays by emitting an α-particle to become a nucleus of radium (Ra).\n\nComplete the nuclide equation for this radioactive decay.\n\n.....Th → .....Ra + .....α\n\n(Write the proton number and the nucleon number for each symbol.)",
+        "marks": 3,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 Th: proton number 90 and nucleon number 232",
+         "B1 Ra: proton number 88 and nucleon number 228",
+         "B1 α: proton number 2 and nucleon number 4"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "An isotope of radon has a half-life of 5.5 days. It decays by emitting α-radiation.\n\nCalculate the time taken for 48 mg of this isotope to decay to 6 mg of this isotope.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "time =",
+        "unit": "days",
+        "figure": 0,
+        "working": "3*5.5",
+        "mark_points": [
+         "C1 three half-lives OR evidence of multiplying half-life by 3",
+         "A1 16.5 (days) (accept 17)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "count rate range 20-24 -> 35-41 counts/min",
+       "parent nucleus uranium (92 p, 146 n) -> thorium (90 p, 142 n)",
+       "daughter thorium -> radium (nucleon number 228)",
+       "half-life 3.8 days -> 5.5 days",
+       "initial mass 16 mg -> 48 mg",
+       "final mass 2 mg -> 6 mg",
+       "answer 11.4 days -> 16.5 days"
+      ]
+     },
+     "base": "58645b43ac33",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [
+      "check: the solver raised a concern: The question says the thorium nucleus decays to radium, and the data are consistent (Th-232 → Ra-228 is a real decay), so there is no problem, although the ques",
+      "check: Checked: Th 90+142=232, decays to Ra-228 with 88 protons; 48→6 mg is 3 half-lives, 3×5.5=16.5 days. The mark scheme has a stray '(a) [0]' li"
+     ],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "58645b43ac33",
+   "calls": 7
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-558",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)(i)",
+      "marks": 1,
+      "text": "State the name of one planet that has an orbit further away from the Sun than Venus."
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 1,
+      "text": "State the name of one planet that has an orbit closer to the Sun than Venus."
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "text": "Venus has an average radius of orbit of 1.1 × 10^11 m and an orbital period of 220 Earth days. Calculate the average orbital speed of Venus. Give your answer in m/s."
+     },
+     {
+      "label": "(c)",
+      "marks": 1,
+      "text": "State the relationship between the orbital speeds of the planets and their distances from the Sun."
+     },
+     {
+      "label": "(d)",
+      "marks": 3,
+      "text": "Comets are balls of ice and dust. Some comets orbit the Sun.\n\nState how the speed of a comet changes as it orbits the Sun.\nExplain your answer using ideas about the conservation of energy.\n\nYou may include a labelled diagram in your answer."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)(i)",
+      "marks": 1,
+      "points": [
+       "Earth / Mars / Jupiter / Saturn / Uranus / Neptune"
+      ]
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 1,
+      "points": [
+       "Mercury"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "points": [
+       "3.6 × 10^4 (m/s) (A3)",
+       "(T =) 220 × 24 × 60 × 60 OR (T =) 1.9 × 10^7 (s) (C1)",
+       "(v =) 2πr/T OR (v =) 2π × 1.1 × 10^11 / (220 × 24 × 60 × 60) (C1)"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 1,
+      "points": [
+       "The further away from the Sun the slower the orbital speed / ORA"
+      ]
+     },
+     {
+      "label": "(d)",
+      "marks": 3,
+      "points": [
+       "1 any one from: comet has an elliptical orbit; speed of comet is faster when it closer to the Sun; speed of comet is slower when it is further away from the Sun (B1)",
+       "2 any one from: (conservation of energy requires that) transfers between kinetic and gravitational stores (as comet changes speed); total energy remains constant; energy cannot be created or destroyed (B1)",
+       "3 as radius of orbit decreases, gravitational energy decreases and kinetic energy increases ORA (B1)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0676,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)(i)",
+        "text": "State the name of one planet that has an orbit further away from the Sun than Earth.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Mars / Jupiter / Saturn / Uranus / Neptune (B1)"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "State the name of one planet that has an orbit closer to the Sun than Earth.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Mercury / Venus (B1)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Earth has an average radius of orbit of 1.5 × 10^{11} m and an orbital period of 365 days. Calculate the average orbital speed of Earth. Give your answer in m/s.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "v =",
+        "unit": "m/s",
+        "figure": 0,
+        "working": "2*pi*1.5*10^11/(365*24*60*60)",
+        "mark_points": [
+         "(T =) 365 × 24 × 60 × 60 OR (T =) 3.2 × 10^{7} (s) (C1)",
+         "(v =) 2πr/T OR (v =) 2π × 1.5 × 10^{11} / (365 × 24 × 60 × 60) (C1)",
+         "3.0 × 10^{4} (m/s) (A1) (accept 2.99 × 10^{4})"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "State the relationship between the orbital speeds of the planets and their distances from the Sun.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "The further away from the Sun the slower the orbital speed / ORA (B1)"
+        ]
+       },
+       {
+        "label": "(d)",
+        "text": "Comets are balls of ice and dust. Some comets orbit the Sun.\n\nState how the speed of a comet changes as it orbits the Sun.\nExplain your answer using ideas about the conservation of energy.\n\nYou may include a labelled diagram in your answer.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "1 any one from: comet has an elliptical orbit; speed of comet is faster when it is closer to the Sun; speed of comet is slower when it is further away from the Sun (B1)",
+         "2 any one from: (conservation of energy requires that) transfers between kinetic and gravitational stores (as comet changes speed); total energy remains constant; energy cannot be created or destroyed (B1)",
+         "3 as radius of orbit decreases, gravitational energy decreases and kinetic energy increases ORA (B1)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "planet Venus -> Earth",
+       "radius of orbit 1.1 × 10^{11} m -> 1.5 × 10^{11} m",
+       "orbital period 220 days -> 365 days",
+       "answer to (b) 3.6 × 10^{4} m/s -> 3.0 × 10^{4} m/s",
+       "(a)(i) and (a)(ii) answers adjusted for Earth"
+      ]
+     },
+     "base": "2c5dd2e80109",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (b): mark scheme is oddly written, with 3.6 × 10^4 given as A3 and the method marks listed as C1, so it cannot be applied literally ",
+      "check: Part (a)(ii) now has two acceptable answers (Mercury or Venus) instead of one, which is marginally more lenient. Check of (b): 2π×1.5×10^11/"
+     ],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)(i)",
+        "text": "State the name of one planet that has an orbit further away from the Sun than Mars.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Jupiter / Saturn / Uranus / Neptune (B1)"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "State the name of one planet that has an orbit closer to the Sun than Mars.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Mercury / Venus / Earth (B1)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Mars has an average radius of orbit of 2.3 × 10^{11} m and an orbital period of 690 Earth days. Calculate the average orbital speed of Mars. Give your answer in m/s.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "v =",
+        "unit": "m/s",
+        "figure": 0,
+        "working": "2*pi*2.3*10^11/(690*24*60*60)",
+        "mark_points": [
+         "(T =) 690 × 24 × 60 × 60 OR (T =) 6.0 × 10^{7} (s) (C1)",
+         "(v =) 2πr/T OR (v =) 2π × 2.3 × 10^{11} / (690 × 24 × 60 × 60) (C1)",
+         "2.4 × 10^{4} (m/s) (A1)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "State the relationship between the orbital speeds of the planets and their distances from the Sun.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "The further away from the Sun the slower the orbital speed / ORA (B1)"
+        ]
+       },
+       {
+        "label": "(d)",
+        "text": "Comets are balls of ice and dust. Some comets orbit the Sun.\n\nState how the speed of a comet changes as it orbits the Sun.\nExplain your answer using ideas about the conservation of energy.\n\nYou may include a labelled diagram in your answer.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "1 any one from: comet has an elliptical orbit; speed of comet is faster when it is closer to the Sun; speed of comet is slower when it is further away from the Sun (B1)",
+         "2 any one from: (conservation of energy requires that) transfers between kinetic and gravitational stores (as comet changes speed); total energy remains constant; energy cannot be created or destroyed (B1)",
+         "3 as radius of orbit decreases, gravitational energy decreases and kinetic energy increases ORA (B1)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "planet Venus -> Mars",
+       "radius of orbit 1.1 × 10^{11} m -> 2.3 × 10^{11} m",
+       "orbital period 220 days -> 690 days",
+       "answer to (b) 3.6 × 10^{4} m/s -> 2.4 × 10^{4} m/s",
+       "(a)(i) and (a)(ii) answers adjusted for Mars"
+      ]
+     },
+     "base": "2c5dd2e80109",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: the solver raised a concern: In part (b), an orbital radius of 2.3 × 10^11 m is consistent with Mars (about 2.28 × 10^11 m), so there is no real problem; the question is fine, though part (",
+      "check: Part (a)(ii) accepts three planets rather than one, which is slightly more lenient. Check of (b): 2π×2.3×10^11/(690×86400) = 2.42×10^4 m/s, "
+     ],
+     "solve": "concern",
+     "score": [
+      9,
+      9
+     ],
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "2c5dd2e80109",
+   "calls": 5
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-609",
+   "prep": {
+    "context": "A train travels with a constant velocity of 56 m/s on a horizontal track. The mass of the train is 440 000 kg.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "text": "State the difference between the velocity of the train and its speed."
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "text": "Calculate the kinetic energy stored in the moving train."
+     },
+     {
+      "label": "(c)(i)",
+      "marks": 2,
+      "text": "The train has a uniform deceleration of 1.2 m/s^2.\n\nCalculate the constant braking force which brings the train to rest."
+     },
+     {
+      "label": "(c)(ii)",
+      "marks": 3,
+      "text": "Calculate the distance travelled by the train as it comes to rest."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "points": [
+       "the velocity is the speed in a particular direction OR velocity has a direction OR velocity is 56 m/s in a certain direction velocity is a vector OR speed is a scalar"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "points": [
+       "6.9 x 10^8 J OR 690 000 000 J OR 690 MJ (A2)",
+       "(KE =) 1/2 mv^2 OR 0.5 x 440 000 x (56)^2 (C1)"
+      ]
+     },
+     {
+      "label": "(c)(i)",
+      "marks": 3,
+      "points": [
+       "5.3 x 10^5 N OR 530 000 N (A2)",
+       "(F =) ma OR 440 000 x 1.2 (C1)"
+      ]
+     },
+     {
+      "label": "(c)(ii)",
+      "marks": 3,
+      "points": [
+       "1300 m OR 1.3 km (A3)",
+       "(d =) W/F OR (delta)t = delta v / a OR 56 / 1.2 OR (delta) t = change of momentum / force (C1)",
+       "(distance =) 6.9 x 10^8 / 530 000 OR (distance =) average velocity x time taken OR 1.3 x 10^N (C1)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0566,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A train travels with a constant velocity of 48 m/s on a horizontal track. The mass of the train is 360 000 kg.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State the difference between the velocity of the train and its speed.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: velocity is the speed in a particular direction OR velocity has a direction OR velocity is 48 m/s in a certain direction OR velocity is a vector and speed is a scalar"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Calculate the kinetic energy stored in the moving train.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "kinetic energy =",
+        "unit": "J",
+        "figure": 0,
+        "working": "0.5*360000*48^2",
+        "mark_points": [
+         "C1: (KE =) 1/2 mv^2 OR 0.5 x 360 000 x (48)^2",
+         "A1: 4.1 x 10^8 J OR 410 000 000 J OR 410 MJ (accept 4.15 x 10^8 J)"
+        ]
+       },
+       {
+        "label": "(c)(i)",
+        "text": "The train has a uniform deceleration of 0.80 m/s^{2}.\n\nCalculate the constant braking force which brings the train to rest.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "force =",
+        "unit": "N",
+        "figure": 0,
+        "working": "360000*0.8",
+        "mark_points": [
+         "C1: (F =) ma OR 360 000 x 0.80",
+         "A1: 2.9 x 10^5 N OR 290 000 N (accept 2.88 x 10^5 N)"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "Calculate the distance travelled by the train as it comes to rest.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "distance =",
+        "unit": "m",
+        "figure": 0,
+        "working": "48^2/(2*0.8)",
+        "mark_points": [
+         "C1: (d =) W/F OR time t = change in v / a OR 48 / 0.80 (= 60 s)",
+         "C1: (distance =) 4.1 x 10^8 / 2.9 x 10^5 OR (distance =) average velocity x time taken OR 24 x 60",
+         "A1: 1400 m OR 1.4 km (1440 m accepted)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "velocity 56 m/s -> 48 m/s",
+       "mass 440 000 kg -> 360 000 kg",
+       "deceleration 1.2 m/s^2 -> 0.80 m/s^2"
+      ]
+     },
+     "base": "762423329439",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1: the mark scheme totals do not match the question. (b) is marked [3] but the question says [2], and (c)(i) is marked [3] but the que"
+     ],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A train travels with a constant velocity of 64 m/s on a horizontal track. The mass of the train is 520 000 kg.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State the difference between the velocity of the train and its speed.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: velocity is the speed in a particular direction OR velocity has a direction OR velocity is 64 m/s in a certain direction OR velocity is a vector and speed is a scalar"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Calculate the kinetic energy stored in the moving train.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "kinetic energy =",
+        "unit": "J",
+        "figure": 0,
+        "working": "0.5*520000*64^2",
+        "mark_points": [
+         "C1: (KE =) 1/2 mv^2 OR 0.5 x 520 000 x (64)^2",
+         "A1: 1.1 x 10^9 J OR 1 100 000 000 J OR 1100 MJ (accept 1.06 x 10^9 J)"
+        ]
+       },
+       {
+        "label": "(c)(i)",
+        "text": "The train has a uniform deceleration of 1.4 m/s^{2}.\n\nCalculate the constant braking force which brings the train to rest.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "force =",
+        "unit": "N",
+        "figure": 0,
+        "working": "520000*1.4",
+        "mark_points": [
+         "C1: (F =) ma OR 520 000 x 1.4",
+         "A1: 7.3 x 10^5 N OR 730 000 N (accept 7.28 x 10^5 N)"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "Calculate the distance travelled by the train as it comes to rest.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "distance =",
+        "unit": "m",
+        "figure": 0,
+        "working": "64^2/(2*1.4)",
+        "mark_points": [
+         "C1: (d =) W/F OR time t = change in v / a OR 64 / 1.4 (= 46 s)",
+         "C1: (distance =) 1.1 x 10^9 / 7.3 x 10^5 OR (distance =) average velocity x time taken OR 32 x 46",
+         "A1: 1500 m OR 1.5 km (1463 m accepted)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "velocity 56 m/s -> 64 m/s",
+       "mass 440 000 kg -> 520 000 kg",
+       "deceleration 1.2 m/s^2 -> 1.4 m/s^2"
+      ]
+     },
+     "base": "762423329439",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1: the mark scheme totals do not match the question. (b) is marked [3] but the question says [2], and (c)(i) is marked [3] but the que"
+     ],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "762423329439",
+   "calls": 5
+  },
+  {
+   "kind": "context",
+   "id": "p4-91",
+   "prep": {
+    "context": "Many methods of generating electrical power involve the use of water.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "Describe one method of generating electrical power from energy stored in water."
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "text": "For the method you chose in (a), state one advantage and one disadvantage of generating electricity this way."
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "text": "State two methods of generating electrical power for which the main source of energy is not the Sun."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "Any three from:",
+       "description of how the (energy from) water is released",
+       "mention of transfers between energy stores",
+       "(moving) water turns turbine",
+       "turbine turns / drives generator",
+       "name of method to match description"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "points": [
+       "advantage of generating electricity from energy stored in water",
+       "disadvantage of generating electricity from energy stored in water"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "points": [
+       "any two from:",
+       "geothermal (energy / power)",
+       "tidal (energy / power)",
+       "nuclear (energy / power)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0352,
+   "applicable": false,
+   "reason": "The question tests recall of specific energy resources that use water, so the setting is the point and changing it would change the science being tested.",
+   "variants": [
+    {
+     "kind": "context",
+     "variant": {
+      "context": "A remote island community is planning a new power station. It wants to use the sea and the water supplies on the island to generate electrical power.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Describe one method by which the island community could generate electrical power using energy stored in water.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Any three from:",
+         "description of how the (energy from) water is released, e.g. water falls from a high reservoir OR waves / tides move OR water heated to steam",
+         "mention of transfers between energy stores, e.g. gravitational potential (energy) to kinetic (energy) to electrical (energy)",
+         "(moving) water turns a turbine",
+         "turbine turns / drives a generator",
+         "name of a method that matches the description, e.g. hydroelectric / wave / tidal"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "For the method you chose in (a), state one advantage and one disadvantage of generating electricity this way.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 a correct advantage of generating electricity from energy stored in water, e.g. renewable / no fuel needed / no greenhouse gases produced / no pollution from burning fuel",
+         "B1 a correct disadvantage of generating electricity from energy stored in water, e.g. expensive to build / damages habitats / depends on the weather or rainfall / needs a suitable site"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "State two methods of generating electrical power for which the main source of energy is not the Sun.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Any two from:",
+         "geothermal (energy / power)",
+         "tidal (energy / power)",
+         "nuclear (energy / power)"
+        ]
+       }
+      ],
+      "setting": "Remote island community choosing a power station",
+      "changed": [
+       "Setting: general statement about water changed to a remote island community planning a power station",
+       "Part (a) and (b) wording changed to refer to the island community",
+       "Marks and mark scheme science unchanged"
+      ]
+     },
+     "base": "35b100555563",
+     "prompt_v": 1,
+     "setting": "Remote island community choosing a power station",
+     "problems": [
+      "part (a) is worth 3 marks but has 6 mark points: give one mark point per mark",
+      "part (c) is worth 2 marks but has 4 mark points: give one mark point per mark"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "A mountain village in a river valley needs its own electricity supply. Engineers are comparing ways of generating electrical power that use water.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Describe one way in which the village could use energy stored in water to generate electrical power.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Any three from:",
+         "description of how the (energy from) water is released, e.g. water stored behind a dam flows downhill OR tides / waves move",
+         "mention of transfers between energy stores, e.g. gravitational potential (energy) to kinetic (energy) to electrical (energy)",
+         "(moving) water turns a turbine",
+         "turbine turns / drives a generator",
+         "name of a method that matches the description, e.g. hydroelectric / tidal / wave"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "For the method you described in (a), give one advantage and one disadvantage of using it to supply the village.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 a correct advantage of generating electricity from energy stored in water, e.g. renewable / no fuel costs / no greenhouse gases produced / can respond quickly to demand",
+         "B1 a correct disadvantage of generating electricity from energy stored in water, e.g. high building cost / floods land and damages habitats / output depends on water supply / needs a suitable site"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "State two methods of generating electrical power for which the main source of energy is not the Sun.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Any two from:",
+         "geothermal (energy / power)",
+         "tidal (energy / power)",
+         "nuclear (energy / power)"
+        ]
+       }
+      ],
+      "setting": "Mountain village in a river valley choosing a water-based power supply",
+      "changed": [
+       "Setting: general statement about water changed to a mountain village needing electricity",
+       "Part (a) and (b) wording changed to refer to the village",
+       "Marks and mark scheme science unchanged"
+      ]
+     },
+     "base": "35b100555563",
+     "prompt_v": 1,
+     "setting": "Mountain village in a river valley choosing a water-based power supply",
+     "problems": [
+      "part (a) is worth 3 marks but has 6 mark points: give one mark point per mark",
+      "part (c) is worth 2 marks but has 4 mark points: give one mark point per mark"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    }
+   ],
+   "control": null,
+   "base": "35b100555563",
+   "calls": 2
+  },
+  {
+   "kind": "context",
+   "id": "p4-295",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)(i)",
+      "marks": 1,
+      "text": "Describe what is observed during total internal reflection."
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 2,
+      "text": "State two conditions required for light to be totally internally reflected."
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "text": "Describe and explain the action of optical fibres in communication technology. You may draw a diagram in your answer."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)(i)",
+      "marks": 1,
+      "points": [
+       "wave / light / energy / ray is completely / entirely reflected (at the boundary between two mediums) or no refraction or no wave / light / energy / ray passes into second medium / across boundary or only reflection occurs"
+      ]
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 2,
+      "points": [
+       "light (must pass) from medium where it travels slower or to medium where it is faster or from medium with larger refractive index or to medium with smaller refractive index",
+       "angle of incidence (must be) greater than the critical angle / sin-1(1 ÷ n)"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "points": [
+       "light / infrared travels in fibre",
+       "total internal reflection at inner surface or within (graded-index) fibre",
+       "light carries information / signal / data / message or signal / light encoded"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.002,
+   "applicable": false,
+   "reason": "The question tests recall of total internal reflection and the named device (optical fibres in communication), so the setting is the point of the question and cannot be substantially changed without b",
+   "variants": [],
+   "control": null,
+   "base": "1ba743d44986",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "p4-555",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "text": "Name the galaxy that contains the Sun."
+     },
+     {
+      "label": "(b)",
+      "marks": 1,
+      "text": "Light observed from distant galaxies is redshifted.\n\nState the theory of the Universe that this observation supports."
+     },
+     {
+      "label": "(c)",
+      "marks": 0,
+      "text": "Cosmic microwave background radiation (CMBR) is observed at all points in space."
+     },
+     {
+      "label": "(c)(i)",
+      "marks": 1,
+      "text": "State when this radiation was produced."
+     },
+     {
+      "label": "(c)(ii)",
+      "marks": 2,
+      "text": "Explain why this radiation is now in the microwave region of the electromagnetic spectrum."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "points": [
+       "Milky Way"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 1,
+      "points": [
+       "Big Bang (Theory)"
+      ]
+     },
+     {
+      "label": "(c)(i)",
+      "marks": 1,
+      "points": [
+       "shortly after the Universe was formed"
+      ]
+     },
+     {
+      "label": "(c)(ii)",
+      "marks": 2,
+      "points": [
+       "Universe has expanded",
+       "(radiation) has been redshifted (to the microwave region of the electromagnetic spectrum)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0019,
+   "applicable": false,
+   "reason": "The question tests specific named cosmology facts (the Milky Way, the Big Bang theory, the origin of the CMBR), so the setting is the point of the question and cannot be changed without breaking the s",
+   "variants": [],
+   "control": null,
+   "base": "93dc263976c4",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "p4-128",
+   "prep": {
+    "context": "A footballer kicks a ball vertically upwards. Initially, the ball is stationary.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 0,
+      "text": "His boot is in contact with the ball for 0.050 s. The average resultant force on the ball during this time is 180 N. The ball leaves his foot at 20 m/s.\n\nCalculate"
+     },
+     {
+      "label": "(a)(i)",
+      "marks": 2,
+      "text": "the impulse of the force acting on the ball,"
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 2,
+      "text": "the mass of the ball,"
+     },
+     {
+      "label": "(a)(iii)",
+      "marks": 3,
+      "text": "the height to which the ball rises. Ignore air resistance."
+     },
+     {
+      "label": "(b)",
+      "marks": 1,
+      "text": "While the boot is in contact with the ball, the ball is no longer spherical.\n\nState the word used to describe the energy stored in the ball."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)(i)",
+      "marks": 2,
+      "points": [
+       "C1: Ft OR 180 × 0.050",
+       "A1: 9.0 Ns OR 9.0 kg m/s"
+      ]
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 2,
+      "points": [
+       "C1: Ft = m(v – u) OR Ft = mv – mu OR Ft = mv OR (m =) Ft/v OR 9.0/20",
+       "A1: 0.45 kg"
+      ]
+     },
+     {
+      "label": "(a)(iii)",
+      "marks": 3,
+      "points": [
+       "C1: mgh = ½ mv^2 OR (h =) v^2/2g",
+       "C1: (h =) 20^2/(2 × 10)",
+       "A1: 20 m",
+       "OR",
+       "(C1): t = v/g = 2",
+       "(C1): h = average speed × time",
+       "(A1): 20 m"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 1,
+      "points": [
+       "B1: Elastic (energy) OR strain (energy)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0789,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "variant": {
+      "context": "A volleyball player serves a ball by hitting it vertically upwards. Initially, the ball is stationary.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Her hand is in contact with the ball for 0.050 s. The average resultant force on the ball during this time is 180 N. The ball leaves her hand at 20 m/s.\n\nCalculate",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "the impulse of the force acting on the ball,",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "impulse =",
+        "unit": "Ns",
+        "figure": 0,
+        "working": "180*0.050",
+        "mark_points": [
+         "C1: Ft OR 180 × 0.050",
+         "A1: 9.0 Ns OR 9.0 kg m/s"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "the mass of the ball,",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "m =",
+        "unit": "kg",
+        "figure": 0,
+        "working": "9/20",
+        "mark_points": [
+         "C1: Ft = m(v – u) OR Ft = mv – mu OR Ft = mv OR (m =) Ft/v OR 9.0/20",
+         "A1: 0.45 kg"
+        ]
+       },
+       {
+        "label": "(a)(iii)",
+        "text": "the height to which the ball rises. Ignore air resistance. The gravitational field strength is 10 N/kg.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "h =",
+        "unit": "m",
+        "figure": 0,
+        "working": "20^2/(2*10)",
+        "mark_points": [
+         "C1: mgh = ½ mv^2 OR (h =) v^2/2g",
+         "C1: (h =) 20^2/(2 × 10)",
+         "A1: 20 m OR alternative: (C1) t = v/g = 2 s, (C1) h = average speed × time, (A1) 20 m"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "While the hand is in contact with the ball, the ball is squashed and is no longer spherical.\n\nState the word used to describe the energy stored in the ball.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: Elastic (energy) OR strain (energy)"
+        ]
+       }
+      ],
+      "setting": "Volleyball serve",
+      "changed": [
+       "footballer kicking a ball -> volleyball player serving",
+       "boot -> hand",
+       "numerical values unchanged",
+       "added g = 10 N/kg to (a)(iii)"
+      ]
+     },
+     "base": "c55b8a35eb3f",
+     "prompt_v": 1,
+     "setting": "Volleyball serve",
+     "problems": [
+      "the wording is too close to the original: change the setting more"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "A tennis coach hits a ball vertically upwards with a racket during a practice drill. Initially, the ball is stationary.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The strings of the racket are in contact with the ball for 0.050 s. The average resultant force on the ball during this time is 180 N. The ball leaves the racket at 20 m/s.\n\nCalculate",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "the impulse of the force acting on the ball,",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "impulse =",
+        "unit": "Ns",
+        "figure": 0,
+        "working": "180*0.050",
+        "mark_points": [
+         "C1: Ft OR 180 × 0.050",
+         "A1: 9.0 Ns OR 9.0 kg m/s"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "the mass of the ball,",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "m =",
+        "unit": "kg",
+        "figure": 0,
+        "working": "9/20",
+        "mark_points": [
+         "C1: Ft = m(v – u) OR Ft = mv – mu OR Ft = mv OR (m =) Ft/v OR 9.0/20",
+         "A1: 0.45 kg"
+        ]
+       },
+       {
+        "label": "(a)(iii)",
+        "text": "the maximum height above the racket to which the ball rises. Ignore air resistance. The gravitational field strength is 10 N/kg.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "h =",
+        "unit": "m",
+        "figure": 0,
+        "working": "20^2/(2*10)",
+        "mark_points": [
+         "C1: mgh = ½ mv^2 OR (h =) v^2/2g",
+         "C1: (h =) 20^2/(2 × 10)",
+         "A1: 20 m OR alternative: (C1) t = v/g = 2 s, (C1) h = average speed × time, (A1) 20 m"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "While the strings are in contact with the ball, the ball is squashed and is no longer spherical.\n\nState the word used to describe the energy stored in the ball.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: Elastic (energy) OR strain (energy)"
+        ]
+       }
+      ],
+      "setting": "Tennis racket hitting a ball",
+      "changed": [
+       "footballer kicking a ball -> tennis coach using a racket",
+       "boot -> racket strings",
+       "numerical values unchanged",
+       "added g = 10 N/kg to (a)(iii)"
+      ]
+     },
+     "base": "c55b8a35eb3f",
+     "prompt_v": 1,
+     "setting": "Tennis racket hitting a ball",
+     "problems": [],
+     "notes": [
+      "check: the solver raised a concern: The mass of 0.45 kg is unrealistic for a tennis ball (real mass is about 0.057 kg), and the resultant force of 180 N is unusually large for 0.050 s contact. The",
+      "check: Numbers, command words and steps are unchanged. The variant adds g = 10 N/kg, which the original left implicit, so it is slightly more expli"
+     ],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "A volleyball machine in a sports hall launches a ball vertically upwards. Initially, the ball is stationary.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "A plunger is in contact with the ball for 0.050 s. The average resultant force on the ball during this time is 180 N. The ball leaves the plunger at 20 m/s.\n\nCalculate",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "the impulse of the force acting on the ball.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "impulse =",
+        "unit": "N s",
+        "figure": 0,
+        "working": "180*0.050",
+        "mark_points": [
+         "C1: Ft OR 180 × 0.050",
+         "A1: 9.0 N s OR 9.0 kg m/s"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "the mass of the ball.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "mass =",
+        "unit": "kg",
+        "figure": 0,
+        "working": "9.0/20",
+        "mark_points": [
+         "C1: Ft = m(v – u) OR Ft = mv – mu OR Ft = mv OR (m =) Ft/v OR 9.0/20",
+         "A1: 0.45 kg"
+        ]
+       },
+       {
+        "label": "(a)(iii)",
+        "text": "the height to which the ball rises above the plunger. Ignore air resistance. The gravitational field strength is 10 N/kg.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "height =",
+        "unit": "m",
+        "figure": 0,
+        "working": "20^2/(2*10)",
+        "mark_points": [
+         "C1: mgh = ½ mv^{2} OR (h =) v^{2}/2g",
+         "C1: (h =) 20^{2}/(2 × 10)",
+         "A1: 20 m OR alternative: (C1) t = v/g = 2 s, (C1) h = average speed × time, (A1) 20 m"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "While the plunger is in contact with the ball, the ball is squashed and is no longer spherical.\n\nState the word used to describe the energy stored in the ball.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: Elastic (energy) OR strain (energy)"
+        ]
+       }
+      ],
+      "setting": "Volleyball launching machine",
+      "changed": [
+       "footballer kicking ball -> volleyball machine plunger",
+       "boot -> plunger",
+       "numerical values unchanged",
+       "gravitational field strength 10 N/kg stated"
+      ]
+     },
+     "base": "c55b8a35eb3f",
+     "prompt_v": 1,
+     "setting": "Volleyball launching machine",
+     "problems": [],
+     "notes": [
+      "check: the solver raised a concern: The ball mass of 0.45 kg is realistic for a volleyball (about 0.27 kg), but the data are self-consistent and the question is answerable. However, the resultant ",
+      "check: Only the context changes (volleyball machine). Numbers, command words and mark scheme are unchanged. g = 10 N/kg is now given, which the ori"
+     ],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "A tennis coach uses a spring-driven launcher to fire a ball straight up into the air. Initially, the ball is at rest in the launcher.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The launcher arm pushes on the ball for 0.050 s. The average resultant force on the ball during this time is 180 N. The ball leaves the arm at 20 m/s.\n\nCalculate",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "the impulse of the force acting on the ball.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "impulse =",
+        "unit": "N s",
+        "figure": 0,
+        "working": "180*0.050",
+        "mark_points": [
+         "C1: Ft OR 180 × 0.050",
+         "A1: 9.0 N s OR 9.0 kg m/s"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "the mass of the ball.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "mass =",
+        "unit": "kg",
+        "figure": 0,
+        "working": "9.0/20",
+        "mark_points": [
+         "C1: Ft = m(v – u) OR Ft = mv – mu OR Ft = mv OR (m =) Ft/v OR 9.0/20",
+         "A1: 0.45 kg"
+        ]
+       },
+       {
+        "label": "(a)(iii)",
+        "text": "the maximum height reached by the ball after leaving the arm. Ignore air resistance. The gravitational field strength is 10 N/kg.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "height =",
+        "unit": "m",
+        "figure": 0,
+        "working": "20^2/(2*10)",
+        "mark_points": [
+         "C1: mgh = ½ mv^{2} OR (h =) v^{2}/2g",
+         "C1: (h =) 20^{2}/(2 × 10)",
+         "A1: 20 m OR alternative: (C1) t = v/g = 2 s, (C1) h = average speed × time, (A1) 20 m"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "While the arm pushes on it, the ball is deformed and is no longer spherical.\n\nState the word used to describe the energy stored in the ball.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: Elastic (energy) OR strain (energy)"
+        ]
+       }
+      ],
+      "setting": "Tennis ball spring launcher",
+      "changed": [
+       "footballer -> tennis coach with launcher",
+       "boot -> launcher arm",
+       "numerical values unchanged",
+       "gravitational field strength 10 N/kg stated"
+      ]
+     },
+     "base": "c55b8a35eb3f",
+     "prompt_v": 1,
+     "setting": "Tennis ball spring launcher",
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [
+      "check: the solver raised a concern: A 0.45 kg ball is unrealistic for a tennis ball (about 0.057 kg), but the data are otherwise consistent.",
+      "check: Only the context changes (tennis launcher). Numbers, command words and mark scheme are unchanged. g = 10 N/kg is now given, which the origin"
+     ],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "c55b8a35eb3f",
+   "calls": 9
+  },
+  {
+   "kind": "context",
+   "id": "p4-445",
+   "prep": {
+    "context": "The electricity supplied to a town is transmitted using a high-voltage cable. A transformer in the town has a soft-iron core.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 4,
+      "text": "Explain the principle of operation of a simple iron-cored transformer."
+     },
+     {
+      "label": "(b)",
+      "marks": 0,
+      "text": "The transformer steps the supply voltage down from 220 000 V to 33 000 V."
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "text": "There are 450 turns on the secondary coil.\n\nCalculate the number of turns on the primary coil."
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 3,
+      "text": "The electrical power transferred to the transformer by the high-voltage cable is 77 MW.\n\nCalculate the current in the primary coil."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 4,
+      "points": [
+       "any four from:",
+       "alternating current in (primary coil)",
+       "(current in primary generates) changing magnetic field",
+       "iron core concentrates (magnetic) field OR iron core transfers (magnetic) field (to secondary coil)",
+       "secondary coil is in alternating / changing (magnetic) field OR secondary coil cuts (magnetic) field",
+       "e.m.f. induced (in secondary coil)"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "points": [
+       "(number of turns =) 3000 (A2)",
+       "Np / Ns = Vp / Vs OR (Np =) Ns Vp / Vs OR (Np =) 450 × 220 000 / 33 000 (C1)"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 3,
+      "points": [
+       "(current =) 350 A (A3)",
+       "P = IV OR (I =) P / V OR (I =) 7.7 × 10^7 / 220 000 (C1)",
+       "(I =) 3.5 × 10^N (C1)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0838,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "variant": {
+      "context": "Electricity generated by an offshore wind farm is sent to the coast along a high-voltage cable. At a substation on the coast, a transformer with a soft-iron core reduces the voltage before the electricity is passed to a harbour.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Describe and explain how a simple iron-cored transformer works.",
+        "marks": 4,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: alternating current in the primary coil",
+         "B1: (the current) produces a changing magnetic field",
+         "B1: the iron core concentrates the magnetic field OR the iron core carries the magnetic field to the secondary coil",
+         "B1: the secondary coil is in a changing magnetic field (so cuts field lines), so an e.m.f. is induced in the secondary coil. Any four of the available points; accept alternative wording of the same ideas"
+        ]
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The substation transformer steps the voltage down from 220 000 V to 33 000 V. There are 450 turns on the secondary coil.\n\nCalculate the number of turns on the primary coil.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "number of turns =",
+        "unit": "",
+        "figure": 0,
+        "working": "450*220000/33000",
+        "mark_points": [
+         "C1: Np / Ns = Vp / Vs OR Np = Ns Vp / Vs OR Np = 450 × 220 000 / 33 000",
+         "A1: 3000"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "The electrical power delivered to the transformer by the high-voltage cable is 77 MW.\n\nCalculate the current in the primary coil.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "I =",
+        "unit": "A",
+        "figure": 0,
+        "working": "77000000/220000",
+        "mark_points": [
+         "C1: P = IV OR I = P / V",
+         "C1: I = 7.7 × 10^{7} / 220 000",
+         "A1: 350 (A)"
+        ]
+       }
+      ],
+      "setting": "Offshore wind farm cable and coastal substation supplying a harbour",
+      "changed": [
+       "setting: town supply -> offshore wind farm cable to coastal substation and harbour",
+       "wording of all parts rewritten",
+       "numbers unchanged (220 000 V, 33 000 V, 450 turns, 77 MW; answers 3000 turns, 350 A)"
+      ]
+     },
+     "base": "10752add6544",
+     "prompt_v": 1,
+     "setting": "Offshore wind farm cable and coastal substation supplying a harbour",
+     "problems": [
+      "the parts must be exactly (a), (b), (b)(i), (b)(ii) in that order, not (a), (b)(i), (b)(ii)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "A railway company takes electricity from the national grid through a high-voltage overhead cable. At a trackside substation, a transformer with a soft-iron core lowers the voltage for the trains' power lines.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Explain how a simple transformer with an iron core is able to change the voltage of an electricity supply.",
+        "marks": 4,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: alternating current in the primary coil",
+         "B1: (the current) produces a changing magnetic field",
+         "B1: the iron core concentrates the magnetic field OR the iron core links the field to the secondary coil",
+         "B1: the secondary coil is in a changing magnetic field (cuts field lines) so an e.m.f. is induced in the secondary coil. Any four of the available points; accept alternative wording of the same ideas"
+        ]
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The trackside transformer steps the voltage down from 132 000 V to 11 000 V. There are 600 turns on the secondary coil.\n\nCalculate the number of turns on the primary coil.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "number of turns =",
+        "unit": "",
+        "figure": 0,
+        "working": "600*132000/11000",
+        "mark_points": [
+         "C1: Np / Ns = Vp / Vs OR Np = Ns Vp / Vs OR Np = 600 × 132 000 / 11 000",
+         "A1: 7200"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "The electrical power delivered to the transformer by the overhead cable is 44 MW.\n\nCalculate the current in the primary coil.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "I =",
+        "unit": "A",
+        "figure": 0,
+        "working": "44000000/132000",
+        "mark_points": [
+         "C1: P = IV OR I = P / V",
+         "C1: I = 4.4 × 10^{7} / 132 000",
+         "A1: 333 (A) (accept 333.3)"
+        ]
+       }
+      ],
+      "setting": "Railway trackside substation fed from the grid",
+      "changed": [
+       "setting: town supply -> railway electrification substation",
+       "primary voltage 220 000 V -> 132 000 V",
+       "secondary voltage 33 000 V -> 11 000 V",
+       "secondary turns 450 -> 600; answer 3000 -> 7200 turns",
+       "power 77 MW -> 44 MW; answer 350 A -> 333 A",
+       "wording of all parts rewritten"
+      ]
+     },
+     "base": "10752add6544",
+     "prompt_v": 1,
+     "setting": "Railway trackside substation fed from the grid",
+     "problems": [
+      "the parts must be exactly (a), (b), (b)(i), (b)(ii) in that order, not (a), (b)(i), (b)(ii)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "Electricity is supplied to a large factory from a national grid line. A transformer at the factory has a laminated soft-iron core.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Explain the principle of operation of a simple iron-cored transformer.",
+        "marks": 4,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "alternating current in the primary coil",
+         "the current in the primary coil produces a changing magnetic field",
+         "iron core concentrates the magnetic field OR iron core transfers the magnetic field to the secondary coil",
+         "secondary coil is in a changing magnetic field OR secondary coil cuts the magnetic field, so an e.m.f. is induced in the secondary coil"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "The transformer at the factory steps the supply voltage down from 220 000 V to 33 000 V.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "There are 450 turns on the secondary coil. Calculate the number of turns on the primary coil.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "number of turns =",
+        "unit": "",
+        "figure": 0,
+        "working": "450*220000/33000",
+        "mark_points": [
+         "Np / Ns = Vp / Vs OR Np = Ns Vp / Vs OR Np = 450 × 220 000 / 33 000 (C1)",
+         "3000 (A1)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "The electrical power transferred to the transformer by the grid line is 77 MW. Calculate the current in the primary coil.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "I =",
+        "unit": "A",
+        "figure": 0,
+        "working": "77000000/220000",
+        "mark_points": [
+         "P = IV OR I = P / V OR I = 7.7 × 10^{7} / 220 000 (C1)",
+         "I = 3.5 × 10^{N} (C1)",
+         "350 A (A1)"
+        ]
+       }
+      ],
+      "setting": "factory supplied from a national grid line",
+      "changed": [
+       "town -> factory",
+       "high-voltage cable -> grid line",
+       "soft-iron core -> laminated soft-iron core",
+       "numbers unchanged"
+      ]
+     },
+     "base": "10752add6544",
+     "prompt_v": 1,
+     "setting": "factory supplied from a national grid line",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (b)(i) and (b)(ii) schemes list marks as A2 and A3 plus C1 points, so they appear to be mis-labelled in total. Sheets 2-4 (b) scheme",
+      "check: The context now says 'laminated' soft-iron core, which adds a detail students do not need. The mark scheme gives the (b)(i) answer mark as A"
+     ],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "A railway company uses overhead power lines to supply a rail depot. A transformer at the depot has a soft-iron core.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Describe and explain how a simple iron-cored transformer works.",
+        "marks": 4,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "alternating current in the primary coil",
+         "the primary current produces a changing magnetic field",
+         "iron core concentrates the magnetic field OR iron core carries the magnetic field to the secondary coil",
+         "secondary coil is in a changing magnetic field OR secondary coil cuts the magnetic field, so an e.m.f. is induced in the secondary coil"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "The transformer at the depot steps the line voltage down from 220 000 V to 33 000 V.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The secondary coil has 450 turns. Calculate the number of turns on the primary coil.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "number of turns =",
+        "unit": "",
+        "figure": 0,
+        "working": "450*220000/33000",
+        "mark_points": [
+         "Np / Ns = Vp / Vs OR Np = Ns Vp / Vs OR Np = 450 × 220 000 / 33 000 (C1)",
+         "3000 (A1)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "The power delivered to the transformer by the overhead line is 77 MW. Calculate the current in the primary coil.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "I =",
+        "unit": "A",
+        "figure": 0,
+        "working": "77000000/220000",
+        "mark_points": [
+         "P = IV OR I = P / V OR I = 7.7 × 10^{7} / 220 000 (C1)",
+         "I = 3.5 × 10^{N} (C1)",
+         "350 A (A1)"
+        ]
+       }
+      ],
+      "setting": "rail depot supplied by overhead lines",
+      "changed": [
+       "town cable -> rail depot overhead lines",
+       "numbers unchanged"
+      ]
+     },
+     "base": "10752add6544",
+     "prompt_v": 1,
+     "setting": "rail depot supplied by overhead lines",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (b)(i) and (b)(ii) schemes list marks as A2 and A3 plus C1 points, so they appear to be mis-labelled in total. Sheets 2-4 (b) scheme",
+      "check: skills or steps differ from the original (The command word in (a) changes from 'Explain' to 'Describe and explain', which asks for slightly mo)"
+     ],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "Electricity from a wind farm is sent to a port by an underground high-voltage cable. A transformer at the port has a soft-iron core.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Explain how a simple iron-cored transformer operates.",
+        "marks": 4,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "alternating current in the primary coil",
+         "the primary current produces a changing magnetic field",
+         "iron core concentrates the magnetic field OR iron core transfers the magnetic field to the secondary coil",
+         "secondary coil is in a changing magnetic field OR secondary coil cuts the magnetic field, so an e.m.f. is induced in the secondary coil"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "The transformer at the port steps the voltage down from 220 000 V to 33 000 V.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "There are 450 turns on the secondary coil. Calculate the number of turns on the primary coil.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "number of turns =",
+        "unit": "",
+        "figure": 0,
+        "working": "450*220000/33000",
+        "mark_points": [
+         "Np / Ns = Vp / Vs OR Np = Ns Vp / Vs OR Np = 450 × 220 000 / 33 000 (C1)",
+         "3000 (A1)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "The wind farm sends 77 MW of electrical power to the transformer through the cable. Calculate the current in the primary coil.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "I =",
+        "unit": "A",
+        "figure": 0,
+        "working": "77000000/220000",
+        "mark_points": [
+         "P = IV OR I = P / V OR I = 7.7 × 10^{7} / 220 000 (C1)",
+         "I = 3.5 × 10^{N} (C1)",
+         "350 A (A1)"
+        ]
+       }
+      ],
+      "setting": "wind farm cable supplying a port",
+      "changed": [
+       "town -> port supplied from a wind farm",
+       "numbers unchanged"
+      ]
+     },
+     "base": "10752add6544",
+     "prompt_v": 1,
+     "setting": "wind farm cable supplying a port",
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [
+      "check: examiner said: Sheet 1 (b)(i) and (b)(ii) schemes list marks as A2 and A3 plus C1 points, so they appear to be mis-labelled in total. Sheets 2-4 (b) scheme"
+     ],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "10752add6544",
+   "calls": 7
+  },
+  {
+   "kind": "both",
+   "id": "p4-3",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "text": "Define acceleration."
+     },
+     {
+      "label": "(b)",
+      "marks": 0,
+      "text": "A train has a total mass of 520 000 kg. The train accelerates at 1.1 m/s^2."
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "text": "Calculate the time taken for the train to increase its speed from 15 m/s to 28 m/s."
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "text": "Calculate the force required to produce an acceleration of 1.1 m/s^2 for this train."
+     },
+     {
+      "label": "(b)(iii)",
+      "marks": 1,
+      "text": "The train uses electric motors.\n\nExplain why the force on the train due to the motors is greater than the value calculated in (ii)."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "points": [
+       "change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "points": [
+       "12 s",
+       "(Δt =) Δv / a OR 13 / 1.1"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "points": [
+       "570 000 N",
+       "F = ma OR (F =) ma OR (F =) 520 000 × 1.1"
+      ]
+     },
+     {
+      "label": "(b)(iii)",
+      "marks": 1,
+      "points": [
+       "(additional force is needed to overcome) friction OR air resistance OR drag"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0938,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A loaded cargo lift in a mine shaft has a total mass of 3 600 kg. The lift accelerates upwards at 0.80 m/s^{2}. Take the gravitational field strength g as 10 N/kg.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Define acceleration.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the time taken for the lift to increase its speed from 2.0 m/s to 6.0 m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "t =",
+        "unit": "s",
+        "figure": 0,
+        "working": "(6.0-2.0)/0.80",
+        "mark_points": [
+         "(Δt =) Δv / a OR 4.0 / 0.80 (C1)",
+         "5.0 s (A1)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the resultant force required to produce an acceleration of 0.80 m/s^{2} for this lift.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "F =",
+        "unit": "N",
+        "figure": 0,
+        "working": "3600*0.80",
+        "mark_points": [
+         "F = ma OR 3 600 × 0.80 (C1)",
+         "2 880 N (A1) accept 2 900 N"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "The lift is raised by a cable pulled by an electric motor.\n\nExplain why the force on the lift due to the cable is greater than the value calculated in (b)(ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "(the cable force must also) support the weight of the lift OR overcome the weight / gravity (acting downwards) OR overcome friction with the guide rails"
+        ]
+       }
+      ],
+      "setting": "Mine shaft cargo lift",
+      "changed": [
+       "train -> mine shaft cargo lift",
+       "mass 520 000 kg -> 3 600 kg",
+       "acceleration 1.1 m/s^{2} -> 0.80 m/s^{2}",
+       "speeds 15 m/s to 28 m/s -> 2.0 m/s to 6.0 m/s",
+       "(b)(iii) reason changed to weight of lift (accept friction) for the new setting",
+       "answers: 12 s -> 5.0 s; 570 000 N -> 2 880 N"
+      ]
+     },
+     "base": "1714de40e095",
+     "prompt_v": 1,
+     "setting": "Mine shaft cargo lift",
+     "problems": [
+      "part (b) has no text"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A rocket sled on a test track has a total mass of 1 800 kg. The sled accelerates along a straight horizontal track at 2.5 m/s^{2}.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Define acceleration.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the time taken for the sled to increase its speed from 20 m/s to 45 m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "t =",
+        "unit": "s",
+        "figure": 0,
+        "working": "(45-20)/2.5",
+        "mark_points": [
+         "(Δt =) Δv / a OR 25 / 2.5 (C1)",
+         "10 s (A1)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the resultant force required to produce an acceleration of 2.5 m/s^{2} for this sled.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "F =",
+        "unit": "N",
+        "figure": 0,
+        "working": "1800*2.5",
+        "mark_points": [
+         "F = ma OR 1 800 × 2.5 (C1)",
+         "4 500 N (A1)"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "The sled is driven by a rocket engine.\n\nExplain why the thrust from the engine is greater than the value calculated in (b)(ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "(additional force is needed to overcome) friction (with the track) OR air resistance OR drag"
+        ]
+       }
+      ],
+      "setting": "Rocket sled on a test track",
+      "changed": [
+       "train -> rocket sled",
+       "motors -> rocket engine",
+       "mass 520 000 kg -> 1 800 kg",
+       "acceleration 1.1 m/s^{2} -> 2.5 m/s^{2}",
+       "speeds 15 m/s to 28 m/s -> 20 m/s to 45 m/s",
+       "answers: 12 s -> 10 s; 570 000 N -> 4 500 N"
+      ]
+     },
+     "base": "1714de40e095",
+     "prompt_v": 1,
+     "setting": "Rocket sled on a test track",
+     "problems": [
+      "part (b) has no text"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by acceleration.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "An electric ferry has a total mass of 380 000 kg. The ferry accelerates in a straight line at 0.80 m/s^{2}.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the time taken for the ferry to increase its speed from 2.5 m/s to 6.5 m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "time =",
+        "unit": "s",
+        "figure": 0,
+        "working": "(6.5-2.5)/0.80",
+        "mark_points": [
+         "C1: (Δt =) Δv / a OR 4.0 / 0.80",
+         "A1: 5.0 s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the resultant force required to produce an acceleration of 0.80 m/s^{2} for this ferry.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "F =",
+        "unit": "N",
+        "figure": 0,
+        "working": "380000*0.80",
+        "mark_points": [
+         "C1: F = ma OR 380 000 × 0.80",
+         "A1: 304 000 N (accept 3.0 × 10^{5} N)"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "The ferry is driven through the water by electric motors. Explain why the force produced by the motors is greater than the value calculated in (b)(ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: (additional force is needed to overcome) water resistance OR drag OR friction OR air resistance"
+        ]
+       }
+      ],
+      "setting": "Electric ferry",
+      "changed": [
+       "mass 520 000 kg -> 380 000 kg",
+       "acceleration 1.1 m/s^2 -> 0.80 m/s^2",
+       "initial speed 15 m/s -> 2.5 m/s",
+       "final speed 28 m/s -> 6.5 m/s",
+       "answers now 5.0 s and 304 000 N",
+       "setting train -> ferry"
+      ]
+     },
+     "base": "1714de40e095",
+     "prompt_v": 1,
+     "setting": "Electric ferry",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 mark scheme is wrong: 13/1.1 = 11.8 s (about 12 s, accepted) and 520 000 x 1.1 = 572 000 N, not 570 000 N; the answer 572 000 N is c",
+      "check: Part (a) uses 'State what is meant by' instead of 'Define', which is equivalent. In (b)(ii) the mark scheme gives 304 000 N, which is correc"
+     ],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "ok": true
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Write down the definition of acceleration.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "An electric bus has a total mass of 18 000 kg when carrying passengers. The bus accelerates along a straight, level road at 1.5 m/s^{2}.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the time taken for the bus to increase its speed from 6.0 m/s to 15 m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "time =",
+        "unit": "s",
+        "figure": 0,
+        "working": "(15-6.0)/1.5",
+        "mark_points": [
+         "C1: (Δt =) Δv / a OR 9.0 / 1.5",
+         "A1: 6.0 s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the resultant force needed to give the bus an acceleration of 1.5 m/s^{2}.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "F =",
+        "unit": "N",
+        "figure": 0,
+        "working": "18000*1.5",
+        "mark_points": [
+         "C1: F = ma OR 18 000 × 1.5",
+         "A1: 27 000 N"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "The bus is driven by an electric motor. Explain why the force provided by the motor is greater than the value calculated in (b)(ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: (additional force is needed to overcome) friction OR air resistance OR drag"
+        ]
+       }
+      ],
+      "setting": "Electric bus on a road",
+      "changed": [
+       "mass 520 000 kg -> 18 000 kg",
+       "acceleration 1.1 m/s^2 -> 1.5 m/s^2",
+       "initial speed 15 m/s -> 6.0 m/s",
+       "final speed 28 m/s -> 15 m/s",
+       "answers now 6.0 s and 27 000 N",
+       "setting train -> bus"
+      ]
+     },
+     "base": "1714de40e095",
+     "prompt_v": 1,
+     "setting": "Electric bus on a road",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 mark scheme is wrong: 13/1.1 = 11.8 s (about 12 s, accepted) and 520 000 x 1.1 = 572 000 N, not 570 000 N; the answer 572 000 N is c"
+     ],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "ok": true
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Give the meaning of the term acceleration.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A loaded mining locomotive has a total mass of 80 000 kg. It accelerates along a straight tunnel track at 0.60 m/s^{2}.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the time taken for the locomotive to increase its speed from 2.0 m/s to 5.0 m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "time =",
+        "unit": "s",
+        "figure": 0,
+        "working": "(5.0-2.0)/0.60",
+        "mark_points": [
+         "C1: (Δt =) Δv / a OR 3.0 / 0.60",
+         "A1: 5.0 s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the resultant force required to produce an acceleration of 0.60 m/s^{2} for this locomotive.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "F =",
+        "unit": "N",
+        "figure": 0,
+        "working": "80000*0.60",
+        "mark_points": [
+         "C1: F = ma OR 80 000 × 0.60",
+         "A1: 48 000 N"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "The locomotive is powered by electric motors. Explain why the force produced by the motors is greater than the value calculated in (b)(ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: (additional force is needed to overcome) friction OR air resistance OR drag"
+        ]
+       }
+      ],
+      "setting": "Mining locomotive in a tunnel",
+      "changed": [
+       "mass 520 000 kg -> 80 000 kg",
+       "acceleration 1.1 m/s^2 -> 0.60 m/s^2",
+       "initial speed 15 m/s -> 2.0 m/s",
+       "final speed 28 m/s -> 5.0 m/s",
+       "answers now 5.0 s and 48 000 N",
+       "setting train -> mining locomotive"
+      ]
+     },
+     "base": "1714de40e095",
+     "prompt_v": 1,
+     "setting": "Mining locomotive in a tunnel",
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [
+      "check: examiner said: Sheet 1 mark scheme is wrong: 13/1.1 = 11.8 s (about 12 s, accepted) and 520 000 x 1.1 = 572 000 N, not 570 000 N; the answer 572 000 N is c"
+     ],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "1714de40e095",
+   "calls": 7
+  },
+  {
+   "kind": "both",
+   "id": "p4-145",
+   "prep": {
+    "context": "A rectangular container has a base of dimensions 0.12 m × 0.16 m. The container is filled with a liquid. The mass of the liquid in the container is 4.8 kg.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 0,
+      "text": "Calculate"
+     },
+     {
+      "label": "(a)(i)",
+      "marks": 1,
+      "text": "the weight of liquid in the container,"
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 2,
+      "text": "the pressure due to the liquid on the base of the container."
+     },
+     {
+      "label": "(b)",
+      "marks": 1,
+      "text": "Explain why the total pressure on the base of the container is greater than the value calculated in (a)(ii)."
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "text": "The depth of liquid in the container is 0.32 m.\n\nCalculate the density of the liquid."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)(i)",
+      "marks": 1,
+      "points": [
+       "W = (4.8 × 10 =) 48 N"
+      ]
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 2,
+      "points": [
+       "(P =) F ÷ A OR 48 ÷ (0.12 × 0.16)",
+       "2500 Pa"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 1,
+      "points": [
+       "Atmospheric pressure (in addition to liquid pressure)"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "points": [
+       "P = hdg or in words OR (d =) P ÷ hg OR 2500 ÷ (0.32 × 10)",
+       "780 kg / m^3",
+       "OR d = M ÷ V = 4.8 ÷ (0.12 × 0.16 × 0.32) (1)",
+       "780 kg / m^3 (1)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0578,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A rectangular metal tank has a base of dimensions 0.15 m × 0.20 m. The tank is filled with cooking oil. The mass of the oil in the tank is 6.0 kg.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Calculate",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "the weight of oil in the tank,",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "W =",
+        "unit": "N",
+        "figure": 0,
+        "working": "6.0*10",
+        "mark_points": [
+         "W = (6.0 × 10 =) 60 N"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "the pressure due to the oil on the base of the tank.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "P =",
+        "unit": "Pa",
+        "figure": 0,
+        "working": "60/(0.15*0.20)",
+        "mark_points": [
+         "(P =) F ÷ A OR 60 ÷ (0.15 × 0.20)",
+         "2000 Pa"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Explain why the total pressure on the base of the tank is greater than the value calculated in (a)(ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Atmospheric pressure acts on the surface of the oil (in addition to the pressure due to the oil)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The depth of oil in the tank is 0.25 m.\n\nCalculate the density of the oil.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "density =",
+        "unit": "kg / m^{3}",
+        "figure": 0,
+        "working": "2000/(0.25*10)",
+        "mark_points": [
+         "P = hdg or in words OR (d =) P ÷ hg OR 2000 ÷ (0.25 × 10) OR d = M ÷ V = 6.0 ÷ (0.15 × 0.20 × 0.25)",
+         "800 kg / m^{3}"
+        ]
+       }
+      ],
+      "setting": "Cooking oil in a rectangular metal tank",
+      "changed": [
+       "base 0.12 m × 0.16 m -> 0.15 m × 0.20 m",
+       "mass 4.8 kg -> 6.0 kg",
+       "depth 0.32 m -> 0.25 m",
+       "liquid and container: unspecified liquid in container -> cooking oil in metal tank",
+       "answers recalculated: 60 N, 2000 Pa, 800 kg / m^{3}"
+      ]
+     },
+     "base": "47a77d503b72",
+     "prompt_v": 1,
+     "setting": "Cooking oil in a rectangular metal tank",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1: the mark scheme's (c) answer of 780 kg/m^3 is a rounding of 2500/3.2 = 781.25. Sheets 2 and 3: the mark schemes' (c) lines do not s",
+      "check: Calculations check out: 60 N, 2000 Pa, 800 kg/m^3. Oil density of 800 kg/m^3 is realistic. The mark scheme has a stray empty '(a) [0]' line,"
+     ],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "ok": true
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A food factory stores sugar syrup in a rectangular plastic tray. The base of the tray has dimensions 0.25 m × 0.10 m. The tray is filled with the syrup. The mass of the syrup in the tray is 5.5 kg.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Calculate",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "the weight of syrup in the tray,",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "W =",
+        "unit": "N",
+        "figure": 0,
+        "working": "5.5*10",
+        "mark_points": [
+         "W = (5.5 × 10 =) 55 N"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "the pressure due to the syrup on the base of the tray.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "P =",
+        "unit": "Pa",
+        "figure": 0,
+        "working": "55/(0.25*0.10)",
+        "mark_points": [
+         "(P =) F ÷ A OR 55 ÷ (0.25 × 0.10)",
+         "2200 Pa"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Explain why the total pressure on the base of the tray is greater than the value calculated in (a)(ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Atmospheric pressure acts on the surface of the syrup (in addition to the pressure due to the syrup)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The depth of syrup in the tray is 0.20 m.\n\nCalculate the density of the syrup.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "density =",
+        "unit": "kg / m^{3}",
+        "figure": 0,
+        "working": "2200/(0.20*10)",
+        "mark_points": [
+         "P = hdg or in words OR (d =) P ÷ hg OR 2200 ÷ (0.20 × 10) OR d = M ÷ V = 5.5 ÷ (0.25 × 0.10 × 0.20)",
+         "1100 kg / m^{3}"
+        ]
+       }
+      ],
+      "setting": "Sugar syrup in a plastic tray in a food factory",
+      "changed": [
+       "base 0.12 m × 0.16 m -> 0.25 m × 0.10 m",
+       "mass 4.8 kg -> 5.5 kg",
+       "depth 0.32 m -> 0.20 m",
+       "liquid and container: unspecified liquid in container -> sugar syrup in plastic tray",
+       "answers recalculated: 55 N, 2200 Pa, 1100 kg / m^{3}"
+      ]
+     },
+     "base": "47a77d503b72",
+     "prompt_v": 1,
+     "setting": "Sugar syrup in a plastic tray in a food factory",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1: the mark scheme's (c) answer of 780 kg/m^3 is a rounding of 2500/3.2 = 781.25. Sheets 2 and 3: the mark schemes' (c) lines do not s",
+      "check: Calculations check out: 55 N, 2200 Pa, 1100 kg/m^3. The mark scheme has a stray empty '(a) [0]' line, which is harmless. Syrup density of 11"
+     ],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "47a77d503b72",
+   "calls": 5
+  },
+  {
+   "kind": "both",
+   "id": "p4-258",
+   "prep": {
+    "context": "Two types of seismic waves are P-waves and S-waves.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 2,
+      "text": "State the types of wave that P-waves and S-waves can be modelled as."
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "text": "The velocity of a P-wave in the Earth's solid crust is 7.2 km/s and its frequency is 4.5 Hz.\n\nCalculate the wavelength of this P-wave."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 2,
+      "points": [
+       "P-waves: longitudinal (B1)",
+       "S-waves: transverse (B1)"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "points": [
+       "1600 m OR 1.6 km (A3)",
+       "v = fλ OR (λ =) v/f (C1)",
+       "(λ =) [7.2 × 1000] / 4.5 OR (λ =) 1.6 × 10^N OR (λ =) 7.2 / 4.5 (C1)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0033,
+   "applicable": false,
+   "reason": "Part (a) tests recall that seismic P-waves are longitudinal and S-waves are transverse, so the seismic setting is the point of the question and cannot be changed without losing that content.",
+   "variants": [],
+   "control": null,
+   "base": "2e37d0a99256",
+   "calls": 1
+  },
+  {
+   "kind": "both",
+   "id": "p4-449",
+   "prep": {
+    "context": "A radio is connected to the mains supply using a step-down transformer.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "Draw a labelled diagram of the structure of a basic step-down transformer."
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "text": "Explain the operation of a basic transformer."
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "text": "The voltage of the mains supply is 230 V. The output voltage of the transformer is 6.0 V.\n\nCalculate the value of the turns ratio (Ns/Np). Give your answer to two significant figures."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "Labelled diagram showing",
+       "labelled Iron (core)",
+       "two coils, labelled primary and secondary, (around core and connected to separate circuits)",
+       "Fewer turns on labelled secondary coil"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "points": [
+       "(Primary voltage causes) an alternating current in primary coil",
+       "produces a changing magnetic field",
+       "(changing) field induces pd / e.m.f. (in secondary coil)"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "points": [
+       "0.026",
+       "(Ns / Np =) Vs / Vp in any form (C1)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0707,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A battery charger for a handheld torch is connected to the mains supply using a step-down transformer.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Draw a labelled diagram of the structure of a basic step-down transformer.",
+        "marks": 3,
+        "answer": "space",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Labelled diagram showing / labelled iron (core)",
+         "Two coils, labelled primary and secondary, (around core and connected to separate circuits)",
+         "Fewer turns on labelled secondary coil"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Describe and explain how a basic transformer works.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "(Primary voltage causes) an alternating current in primary coil",
+         "Produces a changing magnetic field (in the core)",
+         "(Changing) field induces pd / e.m.f. (in secondary coil)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The voltage of the mains supply is 240 V. The output voltage of the transformer is 9.0 V. Calculate the value of the turns ratio (Ns/Np). Give your answer to two significant figures.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "Ns/Np =",
+        "unit": "",
+        "figure": 0,
+        "working": "9.0/240",
+        "mark_points": [
+         "(Ns / Np =) Vs / Vp in any form (C1)",
+         "0.038 (A1) (accept 0.0375)"
+        ]
+       }
+      ],
+      "setting": "Torch battery charger",
+      "changed": [
+       "Radio -> torch battery charger",
+       "mains 230 V -> 240 V",
+       "output 6.0 V -> 9.0 V",
+       "answer 0.026 -> 0.038"
+      ]
+     },
+     "base": "1da4a48b47f0",
+     "prompt_v": 1,
+     "setting": "Torch battery charger",
+     "problems": [
+      "the wording is too close to the original: change the setting more"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A laptop is powered from the mains supply through a step-down transformer in its power adapter.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Draw a labelled diagram showing the structure of a basic step-down transformer.",
+        "marks": 3,
+        "answer": "space",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Labelled diagram showing / labelled iron (core)",
+         "Two coils, labelled primary and secondary, (around core and connected to separate circuits)",
+         "Fewer turns on labelled secondary coil"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Explain how a basic transformer operates.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "(Primary voltage causes) an alternating current in primary coil",
+         "Produces a changing magnetic field (in the core)",
+         "(Changing) field induces pd / e.m.f. (in secondary coil)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The voltage of the mains supply is 220 V. The output voltage of the adapter is 19 V. Calculate the value of the turns ratio (Ns/Np). Give your answer to two significant figures.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "Ns/Np =",
+        "unit": "",
+        "figure": 0,
+        "working": "19/220",
+        "mark_points": [
+         "(Ns / Np =) Vs / Vp in any form (C1)",
+         "0.086 (A1) (accept 0.0864)"
+        ]
+       }
+      ],
+      "setting": "Laptop power adapter",
+      "changed": [
+       "Radio -> laptop adapter",
+       "mains 230 V -> 220 V",
+       "output 6.0 V -> 19 V",
+       "answer 0.026 -> 0.086"
+      ]
+     },
+     "base": "1da4a48b47f0",
+     "prompt_v": 1,
+     "setting": "Laptop power adapter",
+     "problems": [
+      "the wording is too close to the original: change the setting more"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A doorbell in a house in a country with a 120 V mains supply is powered through a step-down transformer. The transformer is plugged into the mains and supplies the bell circuit.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Sketch a labelled diagram to show the structure of a simple step-down transformer.",
+        "marks": 3,
+        "answer": "space",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: Iron (core) shown and labelled",
+         "B1: Two coils labelled primary and secondary, around the core (and connected to separate circuits)",
+         "B1: Fewer turns drawn on the secondary coil than on the primary coil"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Describe how a simple transformer works.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: (Primary voltage causes) an alternating current in the primary coil",
+         "B1: This produces a changing magnetic field (in the core)",
+         "B1: The changing field induces an e.m.f. / pd in the secondary coil"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The mains voltage is 120 V. The output voltage of the transformer is 9.0 V.\n\nCalculate the turns ratio Ns/Np. Give your answer to two significant figures.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "Ns/Np =",
+        "unit": "",
+        "figure": 0,
+        "working": "9.0/120",
+        "mark_points": [
+         "C1: Ns/Np = Vs/Vp in any form (or 9.0/120)",
+         "A1: 0.075"
+        ]
+       }
+      ],
+      "setting": "Doorbell powered from 120 V mains",
+      "changed": [
+       "mains voltage 230 V -> 120 V",
+       "output voltage 6.0 V -> 9.0 V",
+       "answer 0.026 -> 0.075",
+       "radio -> doorbell"
+      ]
+     },
+     "base": "1da4a48b47f0",
+     "prompt_v": 1,
+     "setting": "Doorbell powered from 120 V mains",
+     "problems": [
+      "the blind solver lost marks on calculation part (c)"
+     ],
+     "notes": [],
+     "solve": "disagree",
+     "score": [
+      0,
+      8
+     ],
+     "ok": false
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A workshop has a 400 V three-phase style supply. A step-down transformer is used to run a small lamp over a workbench from this supply.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Draw a labelled diagram showing how a basic step-down transformer is built.",
+        "marks": 3,
+        "answer": "space",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: Iron (core) shown and labelled",
+         "B1: Two coils labelled primary and secondary, around the core (and connected to separate circuits)",
+         "B1: Secondary coil labelled and drawn with fewer turns than the primary coil"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Explain how a basic transformer works.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: (Input voltage causes) an alternating current in the primary coil",
+         "B1: which produces a changing magnetic field (in the core)",
+         "B1: The changing field induces a pd / e.m.f. in the secondary coil"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The supply voltage is 400 V. The output voltage of the transformer is 12 V.\n\nCalculate the turns ratio Ns/Np. Give your answer to two significant figures.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "Ns/Np =",
+        "unit": "",
+        "figure": 0,
+        "working": "12/400",
+        "mark_points": [
+         "C1: Ns/Np = Vs/Vp in any form (or 12/400)",
+         "A1: 0.030"
+        ]
+       }
+      ],
+      "setting": "Workshop bench lamp on a 400 V supply",
+      "changed": [
+       "supply voltage 230 V -> 400 V",
+       "output voltage 6.0 V -> 12 V",
+       "answer 0.026 -> 0.030",
+       "radio -> workshop bench lamp"
+      ]
+     },
+     "base": "1da4a48b47f0",
+     "prompt_v": 1,
+     "setting": "Workshop bench lamp on a 400 V supply",
+     "problems": [
+      "the blind solver lost marks on calculation part (c)"
+     ],
+     "notes": [
+      "check: the solver raised a concern: The '400 V three-phase style supply' is vague: a transformer in this context is a single-phase device, so it is assumed that 400 V is the single-phase a.c. inpu"
+     ],
+     "solve": "disagree",
+     "score": [
+      0,
+      8
+     ],
+     "ok": false
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A cordless electric toothbrush is recharged from a 110 V mains socket. Inside its charging base is a step-down transformer.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Draw and label a diagram of the main parts of a basic step-down transformer.",
+        "marks": 3,
+        "answer": "space",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: Iron (core) shown and labelled",
+         "B1: Two coils labelled primary and secondary, around the core (and connected to separate circuits)",
+         "B1: Fewer turns shown on the secondary coil than on the primary coil"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Explain how a basic transformer operates.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: (Mains voltage causes) an alternating current in the primary coil",
+         "B1: which produces a changing magnetic field",
+         "B1: The changing field induces an e.m.f. / pd in the secondary coil"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The mains voltage is 110 V. The output voltage of the transformer in the charging base is 4.5 V.\n\nCalculate the turns ratio Ns/Np. Give your answer to two significant figures.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "Ns/Np =",
+        "unit": "",
+        "figure": 0,
+        "working": "4.5/110",
+        "mark_points": [
+         "C1: Ns/Np = Vs/Vp in any form (or 4.5/110)",
+         "A1: 0.041"
+        ]
+       }
+      ],
+      "setting": "Electric toothbrush charging base on 110 V mains",
+      "changed": [
+       "mains voltage 230 V -> 110 V",
+       "output voltage 6.0 V -> 4.5 V",
+       "answer 0.026 -> 0.041",
+       "radio -> electric toothbrush charger"
+      ]
+     },
+     "base": "1da4a48b47f0",
+     "prompt_v": 1,
+     "setting": "Electric toothbrush charging base on 110 V mains",
+     "problems": [
+      "the blind solver lost marks on calculation part (c)"
+     ],
+     "notes": [],
+     "solve": "disagree",
+     "score": [
+      0,
+      8
+     ],
+     "ok": false
+    }
+   ],
+   "control": false,
+   "base": "1da4a48b47f0",
+   "calls": 7
+  },
+  {
+   "kind": "both",
+   "id": "p4-561",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "The time taken for Mars to orbit the Sun is 690 Earth days. The average orbital radius of Mars is 2.28 × 10^8 km. An Earth day is 24 h.\n\nCalculate the average orbital speed of Mars in km/s."
+     },
+     {
+      "label": "(b)",
+      "marks": 1,
+      "text": "State the shape of the orbits of the planets."
+     },
+     {
+      "label": "(c)",
+      "marks": 0,
+      "text": "Light from a distant galaxy is redshifted."
+     },
+     {
+      "label": "(c)(i)",
+      "marks": 2,
+      "text": "Explain what is meant by redshift."
+     },
+     {
+      "label": "(c)(ii)",
+      "marks": 1,
+      "text": "State the quantity that the redshift of a galaxy is used to calculate."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "24 km/s (A3)",
+       "v = 2πr / T OR (v =) 2πr / T OR (2π × 2.28 × 10^8) / (690 × 24 × 60 × 60) (C1)",
+       "(2π × 2.28 × 10^8) / (690 × 24 × 60 × 60) OR (T =) 690 × 24 × 60 × 60 OR (T=) 59 616 000 (s) (C1)"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 1,
+      "points": [
+       "elliptical / ellipse"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 0,
+      "points": []
+     },
+     {
+      "label": "(c)(i)",
+      "marks": 2,
+      "points": [
+       "wavelength (of light from distant galaxies) increases",
+       "occurs when galaxies are moving away (from Earth)"
+      ]
+     },
+     {
+      "label": "(c)(ii)",
+      "marks": 1,
+      "points": [
+       "speed / velocity (that galaxy is moving away from Earth)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0582,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "both",
+     "variant": {
+      "context": "Ganymede is a moon of the planet Jupiter. The time taken for Ganymede to orbit Jupiter is 7.2 Earth days. The average orbital radius of Ganymede is 1.07 × 10^{6} km. An Earth day is 24 h.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Calculate the average orbital speed of Ganymede in km/s.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "speed =",
+        "unit": "km/s",
+        "figure": 0,
+        "working": "2*pi*1.07*10^6/(7.2*24*60*60)",
+        "mark_points": [
+         "A1: 11 km/s (10.8 km/s accept)",
+         "C1: v = 2πr / T OR (2π × 1.07 × 10^{6}) / (7.2 × 24 × 60 × 60)",
+         "C1: T = 7.2 × 24 × 60 × 60 OR T = 622 080 (s)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "State the shape of the orbits of the moons around Jupiter.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: elliptical / ellipse (accept almost circular)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "Light from a distant cluster of galaxies is redshifted.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(c)(i)",
+        "text": "Explain what is meant by redshift.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: wavelength (of light from the cluster) increases / is longer than expected",
+         "B1: (occurs when) the cluster / galaxies are moving away (from Earth)"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "State the quantity that the redshift of a cluster of galaxies is used to calculate.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: speed / velocity (that the cluster is moving away from Earth)"
+        ]
+       }
+      ],
+      "setting": "A moon orbiting Jupiter and a distant galaxy cluster",
+      "changed": [
+       "Orbiting body: Mars around the Sun -> Ganymede around Jupiter",
+       "period 690 days -> 7.2 days",
+       "orbital radius 2.28 × 10^8 km -> 1.07 × 10^6 km",
+       "answer 24 km/s -> 11 km/s",
+       "part (b): planets -> moons",
+       "part (c): distant galaxy -> distant cluster of galaxies"
+      ]
+     },
+     "base": "aadb3eaaca94",
+     "prompt_v": 1,
+     "setting": "A moon orbiting Jupiter and a distant galaxy cluster",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (a): the mark scheme's answer of 24 km/s is wrong. 2π×2.28×10^8 / 5.96×10^7 s = 24.0 km/s is correct, so no error there. Sheet 1 (c)"
+     ],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "ok": true
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A planet called Kepler-X orbits a distant star. Astronomers measure the time taken for the planet to orbit the star as 320 Earth days. The average orbital radius of the planet is 1.35 × 10^{8} km. An Earth day is 24 h.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Calculate the average orbital speed of the planet in km/s.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "speed =",
+        "unit": "km/s",
+        "figure": 0,
+        "working": "2*pi*1.35*10^8/(320*24*60*60)",
+        "mark_points": [
+         "A1: 31 km/s (30.7 km/s accept)",
+         "C1: v = 2πr / T OR (2π × 1.35 × 10^{8}) / (320 × 24 × 60 × 60)",
+         "C1: T = 320 × 24 × 60 × 60 OR T = 27 648 000 (s)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "State the shape of the orbits of planets around a star.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: elliptical / ellipse (accept almost circular)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "Light from a faraway galaxy is observed to be redshifted.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(c)(i)",
+        "text": "Explain what is meant by redshift.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: wavelength (of light from the galaxy) increases / is longer than expected",
+         "B1: (occurs when) the galaxy is moving away (from Earth)"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "State the quantity that the redshift of a galaxy is used to calculate.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: speed / velocity (that the galaxy is moving away from Earth)"
+        ]
+       }
+      ],
+      "setting": "An exoplanet orbiting a distant star",
+      "changed": [
+       "Orbiting body: Mars around the Sun -> exoplanet Kepler-X around a distant star",
+       "period 690 days -> 320 days",
+       "orbital radius 2.28 × 10^8 km -> 1.35 × 10^8 km",
+       "answer 24 km/s -> 31 km/s",
+       "part (b): planets of the Sun -> planets around a star",
+       "part (c): reworded to a faraway galaxy"
+      ]
+     },
+     "base": "aadb3eaaca94",
+     "prompt_v": 1,
+     "setting": "An exoplanet orbiting a distant star",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (a): the mark scheme's answer of 24 km/s is wrong. 2π×2.28×10^8 / 5.96×10^7 s = 24.0 km/s is correct, so no error there. Sheet 1 (c)"
+     ],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "aadb3eaaca94",
+   "calls": 5
+  }
+ ],
+ "usd": 1.0027
+}

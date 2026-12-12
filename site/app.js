@@ -790,7 +790,7 @@
     $("#paper-count-top").textContent = n;
     $("#paper-empty").hidden = n > 0;
     $("#download").disabled = $("#download-word").disabled = n === 0;
-    $("#preview-paper").disabled = n === 0;
+    $("#preview-paper").disabled = $("#make-alternatives").disabled = n === 0;
     $("#clear-paper").disabled = n === 0;
     updateKahoot();
     updateShuffle(secs.some((sec) => bankKind(sec.bank) === "mcq"));
@@ -847,10 +847,55 @@
     note.hidden = false;
   }
   // The hook that makes Version B shuffle options too (site/mcqtext.js); its pictures are drawn in the browser.
-  async function optionShuffler() {
+  async function optionShuffler(rng, draw, keepOptions) {
     const bank = mcqBank();
-    return MCQText.hook({ [bank.key]: await MCQText.load(bank) }, () => bank.key);
+    return MCQText.hook({ [bank.key]: await MCQText.load(bank) }, () => bank.key, rng ? { rng, draw, keepOptions: !!keepOptions } : {});
   }
+
+  // ------------------------------------------------------------ Make alternatives (site/alternatives.js)
+  // The test as sections for the version builder; bank lets a question be told apart from another bank's question
+  // with the same id.
+  function altSections() {
+    if (inMixed()) {
+      return mixedSections().map((sec) => ({ kind: bankKind(sec.bank), bank: sec.bank.key,
+        name: sec.bank.long.replace(/ \(Extended\)$/, ""), questions: sec.questions }));
+    }
+    return [{ kind: bankKind(state.bank), bank: state.bank.key, name: state.bank.long, questions: paperQuestions() }];
+  }
+  // Set what the PDF/Word builders need to make the versions: how many, a seeded shuffle, fixed questions and the
+  // A-D option shuffler (which draws with the same random stream, so the screen plan matches the file).
+  async function applyAlt(o, alt, hasMCQ) {
+    const rng = PaperPDF.seededRng(alt.seed);
+    // o.bank: lets a single paper's fixed questions be recognised (a mixed test's sections carry their own bank)
+    Object.assign(o, { versions: alt.versions, shuffle: false, shuffleStructured: true, pinned: alt.pinned, random: rng, bank: state.bank.key,
+      keepOrder: !!alt.keepOrder, variantFor: alt.variantFor || undefined });
+    if (hasMCQ) o.retypeset = await optionShuffler(rng, undefined, alt.keepOrder);
+  }
+  function wireAlternatives() {
+    AltTests.init({
+      sections: altSections,
+      hasStructured: () => altSections().some((s) => s.kind !== "mcq"),
+      usable: (q) => MCQText.usable(q, altTexts),
+      // Load the checked texts (which questions can have their A-D options shuffled) before the screen is drawn.
+      prepare: async () => { const bank = mcqBank(); altTexts = bank ? await MCQText.load(bank) : {}; },
+      // A no-drawing version of the option shuffler: same random choices, no pictures made.
+      hookFor: (rng, keepOptions) => optionShuffler(rng, async () => ({ url: "", w_mm: 0, h_mm: 0 }), keepOptions),
+      staff: () => !!(state.staff && window.Vault && Vault.unlocked && window.Staff),
+      // The paper type the AI can rewrite (a bank key the job accepts), or "" when this subject has none.
+      aiBanks: () => (state.subject ? state.subject.banks.filter((b) => AltAI.BANKS.includes(b.key)).map((b) => b.key) : []),
+      isStructured: (key) => { const b = state.subject.banks.find((x) => x.key === key); return !!b && b.kind !== "mcq"; },
+      // Public list of the structured questions the AI can rewrite, with the fingerprint of each as it is now (no question text).
+      altIndex: (key) => fetchJSON(`${state.subject.banks.find((x) => x.key === key).data}/alt_index.json`, null),
+      textRec: (q, s) => (s.bank === (mcqBank() || {}).key ? altTexts[q.id] : null),
+      title: () => $("#p-title").value.trim() || "Alternative test",
+      download: (btn, format, alt) => downloadPaper(btn, format, alt),
+      beforeOpen: () => {
+        document.querySelectorAll(".panel.open").forEach((p) => p.classList.remove("open"));
+        $("#scrim").hidden = true;
+      },
+    });
+  }
+  let altTexts = {};
 
   function renderPaper() {
     if (state.review) return;
@@ -861,7 +906,7 @@
     $("#paper-count-top").textContent = ids.length;
     $("#paper-empty").hidden = ids.length > 0;
     $("#download").disabled = $("#download-word").disabled = ids.length === 0;
-    $("#preview-paper").disabled = ids.length === 0;
+    $("#preview-paper").disabled = $("#make-alternatives").disabled = ids.length === 0;
     $("#clear-paper").disabled = ids.length === 0;
     updateKahoot();
     updateShuffle(isMCQ());
@@ -1163,10 +1208,12 @@
   }
 
   // format: "pdf" or "word" (an editable .docx, see site/word.js).
-  async function downloadPaper(btn, format = "pdf") {
+  // alt (from Make alternatives): {versions, seed, pinned}: print that many versions, shuffled with that seed. Resolves
+  // with the option-shuffling statistics (alt only), or false if the download was cancelled or failed.
+  async function downloadPaper(btn, format = "pdf", alt = null) {
     const word = format === "word";
     const label = btn.textContent;
-    if (!(await confirmReservedUse(reservedInPaper()))) return;
+    if (!(await confirmReservedUse(reservedInPaper()))) return false;
     btn.disabled = true;
     btn.textContent = word ? "Building Word file…" : "Building PDF…";
     const build = word ? PaperWord.build : null;
@@ -1180,9 +1227,12 @@
           shuffle: $("#p-shuffle").checked && !$("#p-shuffle-row").hidden,
           minutes: mixedMinutes(secs),
         };
-        if (o.shuffle) o.retypeset = await optionShuffler();
-        if (word) await build(pdfSections(secs), { ...o, mixed: true });
-        else await PaperPDF.buildMixed(pdfSections(secs), o);
+        if (alt) await applyAlt(o, alt, secs.some((s) => bankKind(s.bank) === "mcq"));
+        else if (o.shuffle) o.retypeset = await optionShuffler();
+        const sections = alt ? altSections().map((s) => ({ ...s, bank: s.bank })) : pdfSections(secs);
+        if (word) await build(sections, { ...o, mixed: true });
+        else await PaperPDF.buildMixed(sections, o);
+        if (alt) return MCQText.lastStats();
         if (o.shuffle) reportShuffle();
         return;
       }
@@ -1197,13 +1247,16 @@
         shuffle: $("#p-shuffle").checked && !$("#p-shuffle-row").hidden,
         minutes: paperMinutes(qs),
       };
-      if (o.shuffle) o.retypeset = await optionShuffler();
-      if (word) await build([{ kind: bankKind(state.bank), name: state.bank.long, questions: qs }], o);
+      if (alt) await applyAlt(o, alt, bankKind(state.bank) === "mcq");
+      else if (o.shuffle) o.retypeset = await optionShuffler();
+      if (word) await build([{ kind: bankKind(state.bank), name: state.bank.long, questions: qs, bank: state.bank.key }], o);
       else await PaperPDF.build(qs, o);
+      if (alt) return MCQText.lastStats();
       if (o.shuffle) reportShuffle();
     } catch (err) {
       console.error(err);
       alert(`The ${word ? "Word file" : "PDF"} couldn't be built: ` + err.message);
+      return false;
     } finally {
       btn.disabled = false;
       btn.textContent = label;
@@ -2737,6 +2790,7 @@
     wireResults();
     wirePaper();
     wirePreview();
+    wireAlternatives();
     wireDecisions();
     wireStaff();
     wireAI();

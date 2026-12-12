@@ -75,6 +75,22 @@ ai_build:
   clash_max_pairs: 2000      # most pairs the clash list keeps (oldest unconfirmed suggestions go first)
   prices: [{input: 2.0, output: 10.0, cached_input: 0.1, cache_write: 2.5}]
 
+# Make alternatives (staff only; scripts/alternatives/, workflow "9. Make alternatives"): AI-written alternative versions of Paper 2
+# multiple-choice questions (new numbers, new context) that have a checked text version. Every variant is checked by code and by an
+# independent blind solve before a teacher sees it, and is kept (encrypted) in the variant bank so it is never paid for twice.
+alternatives:
+  banks: [physics-p2, physics-p4]   # banks that may use it: multiple choice with checked text (mcq_text.json), or structured
+                               # with a text version (enriched.json; only questions with no figure so far)
+  effort: medium
+  pool: 3                      # variants written per question and kind when any are missing: spares wait for the next test
+  max_questions: 60            # most questions one request may carry
+  max_calls: 300               # per run: a hard cap on the number of Claude calls (a structured question takes about 7 to 12)
+  max_usd_per_run: 1.5         # a run stops starting new questions once it has spent this much
+  max_usd_per_day: 5           # across all runs in a day (UTC); TO BE CONFIRMED by the department
+  est_usd_per_variant: 0.006   # for the estimate the website shows before sending (measured by pilot-reports/alternatives-pilot*.md)
+  est_usd_per_variant_structured: 0.025   # the same for structured questions (pilot-reports/alternatives-structured-pilot3.md: about 0.05 a question)
+  max_output_tokens: 16000
+
 # Writing new Paper 2 questions with AI (website: Generate questions; README "Generating questions").
 # Drafts wait in the encrypted draft bank until a teacher approves them.
 generator:

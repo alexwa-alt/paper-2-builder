@@ -40,7 +40,7 @@ window.PaperPDF = (() => {
      original. Questions without a recorded answer are ignored when comparing letters. rng is for tests.
      safe(q): true for a question whose options will be shuffled too (see mcqtext.js); its answer letter will be
      changed to a different one, so it can't match and isn't counted. */
-  function shuffleOrder(questions, rng = Math.random, tries = 2000, safe = () => false) {
+  function shuffleOrder(questions, rng = Math.random, tries = 2000, safe = () => false, earlier = [questions]) {
     const n = questions.length;
     if (n < 2) return questions.slice();
     let best = null, bestScore = Infinity;
@@ -50,10 +50,14 @@ window.PaperPDF = (() => {
         const j = Math.floor(rng() * (i + 1));
         [order[i], order[j]] = [order[j], order[i]];
       }
+      // `earlier`: the orders already used by other versions (the original included). A question may not sit at the
+      // same number as in any of them (heavy penalty); an answer letter matching at the same number costs a little.
       let score = 0;
       order.forEach((from, pos) => {
-        if (from === pos) score += 1000;
-        else if (!safe(questions[from]) && questions[from].answer && questions[from].answer === questions[pos].answer) score += 1;
+        earlier.forEach((e) => {
+          if (e[pos].id === questions[from].id) score += 1000;
+          else if (!safe(questions[from]) && questions[from].answer && questions[from].answer === e[pos].answer) score += 1;
+        });
       });
       if (score < bestScore) { best = order; bestScore = score; }
     }
@@ -64,21 +68,76 @@ window.PaperPDF = (() => {
   const shuffleSections = (sections, rng) =>
     sections.map((s) => (s.kind === "mcq" ? { ...s, questions: shuffleOrder(s.questions, rng) } : s));
 
-  /* Version B's sections: each multiple-choice section in a new order and, if opts.retypeset is given (mcqtext.js),
-     with the options of every question that has a checked text version shuffled as well. */
-  async function makeVersionB(sections, opts) {
-    const rt = opts.retypeset;
-    const out = [];
-    for (const s of sections) {
-      if (s.kind !== "mcq") { out.push(s); continue; }
-      let qs = shuffleOrder(s.questions, opts.random, 2000, rt ? rt.safe : undefined);
-      if (rt) qs = await rt.apply(qs, s.questions.map((q) => q.answer));
-      out.push({ ...s, questions: qs });
-    }
-    return out;
+  // ------------------------------------------------------------ several versions (A, B, C, D)
+  const MAX_VERSIONS = 4;                                          // the original plus up to 3 alternatives
+  const versionName = (i) => `Version ${String.fromCharCode(65 + i)}`;
+  // How many versions an export makes: opts.versions (2-4), or 2 for the older "shuffled copy" tick box, else 1.
+  const versionCount = (opts) => Math.max(1, Math.min(MAX_VERSIONS, Math.floor(opts.versions || (opts.shuffle ? 2 : 1))));
+
+  /* A small seeded random-number generator (mulberry32). With the same seed it gives the same shuffles, so the
+     versions shown on screen are exactly the ones printed, and a test can be printed again later. */
+  function seededRng(seed) {
+    let a = (seed >>> 0) || 1;
+    return () => {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
   }
 
-  const canShuffle = (sections) => sections.some((s) => s.kind === "mcq" && s.questions.length > 1);
+  /* The test as `count` versions: the sections as built, then count-1 shuffles. Returns an array of section lists
+     (index 0 is the original). Each version puts every question at a number no other version uses, and keeps
+     answer letters apart where it can. Multiple-choice sections are always shuffled; the others only when
+     opts.shuffleStructured is set (their mark schemes then have to be printed once per version, because the
+     question numbers differ). If opts.retypeset is given (mcqtext.js), multiple-choice questions with a checked
+     text version also have their A-D options shuffled, avoiding the letters used by every earlier version. */
+  async function makeVersions(sections, count, opts = {}) {
+    const rt = opts.retypeset;
+    const all = [sections];
+    for (let v = 1; v < count; v++) {
+      const out = [];
+      for (let si = 0; si < sections.length; si++) {
+        const s = sections[si];
+        const mcq = s.kind === "mcq";
+        if (!mcq && !opts.shuffleStructured) { out.push(s); continue; }
+        // Questions the teacher fixed ("bank:id" in opts.pinned) stay at their number, unchanged, in every version;
+        // the rest are shuffled among the other numbers.
+        const idx = s.questions.map((q, i) => i).filter((i) => !(opts.pinned && opts.pinned.has(`${s.bank || ""}:${s.questions[i].id}`)));
+        const variants = !!opts.variantFor;
+        if (idx.length < 2 && !variants) { out.push(s); continue; }
+        const pick = (qs) => idx.map((i) => qs[i]);
+        const earlier = all.map((secs) => pick(secs[si].questions));
+        let sub = opts.keepOrder || idx.length < 2 ? pick(s.questions) : shuffleOrder(pick(s.questions), opts.random, 2000, mcq && rt ? rt.safe : undefined, earlier);
+        // An AI variant (opts.variantFor(question, version, section) -> {id, kind, stem, options, answer} or null) replaces the
+        // question's wording; the typesetter then draws it. opts.keepOrder leaves every question at its number.
+        // A structured variant arrives as drawn pages: {id, kind, pages: [{image, w_mm, h_mm}], ms: [...]} (images may be .enc paths).
+        if (variants) {
+          sub = sub.map((q) => {
+            const w = opts.variantFor(q, v, s);
+            if (!w) return q;
+            const tag = { id: w.id, kind: w.kind };
+            if (w.pages) return { ...q, pages: w.pages, ms: w.ms || [], ms_status: "ok", variant: tag };
+            if (!rt) throw new Error("AI variants of multiple-choice questions need the text typesetter (opts.retypeset)");
+            return { ...q, answer: w.answer, textRec: { stem: w.stem, options: w.options }, variant: tag };
+          });
+        }
+        if (mcq && rt) sub = await rt.apply(sub, sub.map((_, k) => earlier.map((e) => e[k].answer || "").join("")));
+        const qs = s.questions.slice();
+        idx.forEach((i, k) => { qs[i] = sub[k]; });
+        out.push({ ...s, questions: qs });
+      }
+      all.push(out);
+    }
+    return all;
+  }
+
+  // Version B only (the older "shuffled copy" option).
+  async function makeVersionB(sections, opts) { return (await makeVersions(sections, 2, opts))[1]; }
+
+  // keepOrder (only AI variants differ, nothing moves): any test will do.
+  const canShuffle = (sections, structuredToo = false, keepOrder = false) =>
+    keepOrder || sections.some((s) => (s.kind === "mcq" || structuredToo) && s.questions.length > 1);
 
   // ------------------------------------------------------------ layout
   // startN: number of the first question; head: space kept at the top of the first page (section heading).
@@ -389,14 +448,14 @@ window.PaperPDF = (() => {
     }
   }
 
-  function drawMarkSchemes(doc, opts, pages, images, startPage) {
+  function drawMarkSchemes(doc, opts, pages, images, startPage, heading = "Mark schemes") {
     pages.forEach((page, pi) => {
       doc.addPage();
       doc.setTextColor(0);
       if (pi === 0) {
         doc.setFont("helvetica", "bold");
         doc.setFontSize(16);
-        doc.text("Mark schemes", ML, 22);
+        doc.text(heading, ML, 22);
         doc.setFont("helvetica", "normal");
         doc.setFontSize(10);
         doc.text(opts.title, ML, 28);
@@ -430,21 +489,25 @@ window.PaperPDF = (() => {
     if (!window.jspdf) throw new Error("the PDF library didn't load - check your connection");
     const { jsPDF } = window.jspdf;
     const mcq = opts.kind === "mcq";
-    const shuffle = !!opts.shuffle && mcq;
-    if (shuffle && questions.length < 2) throw new Error("a shuffled copy needs at least two multiple-choice questions");
-    // Version A is the paper as built; Version B (if asked for) has the same questions in another order.
+    const count = versionCount(opts);
+    const shuffle = count > 1 && (mcq || !!opts.shuffleStructured);
+    if (shuffle && questions.length < 2 && !opts.keepOrder) throw new Error("a shuffled copy needs at least two questions");
+    // Version A is the paper as built; the others (if asked for) have the same questions in other orders.
     const versions = shuffle
-      ? [{ name: "Version A", qs: questions },
-         { name: "Version B", qs: (await makeVersionB([{ kind: "mcq", questions }], opts))[0].questions }]
+      ? (await makeVersions([{ kind: opts.kind, bank: opts.bank, questions }], count, opts)).map((secs, i) => ({ name: versionName(i), qs: secs[0].questions }))
       : [{ name: "", qs: questions }];
     versions.forEach((v) => { v.pages = layout(v.qs, opts.kind, opts.refs); });
-    const msPages = !mcq && opts.key ? msLayout(questions) : [];
+    // Mark schemes are numbered by question, so shuffled structured papers need one set per version.
+    const msPerVersion = shuffle && !mcq;
+    if (msPerVersion) versions.forEach((v) => { v.msPages = opts.key ? msLayout(v.qs) : []; });
+    const msPages = !mcq && opts.key && !msPerVersion ? msLayout(questions) : [];
+    const msTotal = msPerVersion ? versions.reduce((a, v) => a + v.msPages.length, 0) : msPages.length;
     const keyPages = mcq && opts.key ? keyLayout(questions.length).pages * versions.length : 0;
-    const total = versions.reduce((a, v) => a + (opts.cover ? 1 : 0) + v.pages.length, 0) + keyPages + msPages.length;
+    const total = versions.reduce((a, v) => a + (opts.cover ? 1 : 0) + v.pages.length, 0) + keyPages + msTotal;
 
     const urls = new Set();
     versions.forEach((v) => v.qs.forEach((q) => pagesOf(q).forEach((p) => urls.add(p.image))));
-    if (msPages.length) questions.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image)));
+    if (msTotal) versions.forEach((v) => v.qs.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image))));   // a variant has its own mark scheme
     const images = await loadImages(urls);
 
     const doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
@@ -474,7 +537,13 @@ window.PaperPDF = (() => {
         pageNo += keyLayout(v.qs.length).pages;
       });
     }
-    if (msPages.length) drawMarkSchemes(doc, opts, msPages, images, pageNo);
+    if (msPerVersion) {
+      versions.forEach((v) => {
+        if (!v.msPages.length) return;
+        drawMarkSchemes(doc, opts, v.msPages, images, pageNo, `Mark schemes: ${v.name}`);
+        pageNo += v.msPages.length;
+      });
+    } else if (msPages.length) drawMarkSchemes(doc, opts, msPages, images, pageNo);
     save(doc, opts);
   }
 
@@ -670,20 +739,22 @@ window.PaperPDF = (() => {
   async function buildMixed(sections, opts) {
     if (!window.jspdf) throw new Error("the PDF library didn't load - check your connection");
     const { jsPDF } = window.jspdf;
-    const shuffle = !!opts.shuffle;
-    if (shuffle && !canShuffle(sections)) throw new Error("a shuffled copy needs a multiple-choice section with at least two questions");
-    // Version A is the test as built; Version B (if asked for) shuffles each multiple-choice section.
+    const count = versionCount(opts);
+    const shuffle = count > 1;
+    if (shuffle && !canShuffle(sections, opts.shuffleStructured, opts.keepOrder)) throw new Error("a shuffled copy needs a section with at least two questions that can be shuffled");
+    // Version A is the test as built; the others (if asked for) shuffle each multiple-choice section.
     const versions = shuffle
-      ? [{ name: "Version A", plan: mixedPlan(sections, opts) },
-         { name: "Version B", plan: mixedPlan(await makeVersionB(sections, opts), opts) }]
+      ? (await makeVersions(sections, count, opts)).map((secs, i) => ({ name: versionName(i), plan: mixedPlan(secs, opts) }))
       : [{ name: "", plan: mixedPlan(sections, opts) }];
     const plan = versions[0].plan;
     if (!plan.laid.length) throw new Error("the test has no questions");
-    // Mark schemes are the same for both versions, so they are printed once.
-    const total = versions.reduce((a, v) => a + (opts.cover ? 1 : 0) + v.plan.qPages + v.plan.keyPages, 0) + plan.msPages.length;
+    // Mark schemes are the same for every version (so printed once) unless structured questions were shuffled too.
+    const msPerVersion = shuffle && !!opts.shuffleStructured && plan.msPages.length > 0;
+    const msTotal = msPerVersion ? versions.reduce((a, v) => a + v.plan.msPages.length, 0) : plan.msPages.length;
+    const total = versions.reduce((a, v) => a + (opts.cover ? 1 : 0) + v.plan.qPages + v.plan.keyPages, 0) + msTotal;
     const urls = new Set();
     versions.forEach((v) => v.plan.laid.forEach((s) => s.questions.forEach((q) => pagesOf(q).forEach((p) => urls.add(p.image)))));
-    if (plan.msPages.length) plan.msQs.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image)));
+    if (plan.msPages.length) versions.forEach((v) => v.plan.msQs.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image))));
     const images = await loadImages(urls);
 
     const doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
@@ -720,12 +791,17 @@ window.PaperPDF = (() => {
         pageNo += keyLayout(s.questions.length).pages;
       });
     });
-    if (plan.msPages.length) drawMarkSchemes(doc, opts, plan.msPages, images, pageNo);
+    if (msPerVersion) {
+      versions.forEach((v) => {
+        drawMarkSchemes(doc, opts, v.plan.msPages, images, pageNo, `Mark schemes: ${v.name}`);
+        pageNo += v.plan.msPages.length;
+      });
+    } else if (plan.msPages.length) drawMarkSchemes(doc, opts, plan.msPages, images, pageNo);
     save(doc, opts);
   }
 
   return { build, buildMixed, estimatePages, estimateMixedPages, timeAllowed, totalMarks,
            // also used by the Word export (site/word.js)
-           pagesOf, fit, refOf, loadImages, coverBlocks, sectionMarks, letters, shuffleOrder, shuffleSections, makeVersionB, canShuffle,
+           pagesOf, fit, refOf, loadImages, coverBlocks, sectionMarks, letters, shuffleOrder, shuffleSections, makeVersionB, makeVersions, versionCount, versionName, seededRng, MAX_VERSIONS, canShuffle,
            limits: { PW, PH, ML, MR, MT, MB, NUMW, MAX_W } };
 })();

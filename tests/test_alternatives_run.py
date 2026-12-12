@@ -1,0 +1,255 @@
+"""Make alternatives job (scripts/alternatives/run.py, cache.py): the request, the variant bank, reuse without paying again,
+the spending caps and the encrypted files, with a scripted stand-in for the AI."""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import store  # noqa: E402
+import vault  # noqa: E402
+from alternatives import cache, generate, run, schema  # noqa: E402
+
+KEY = vault.key_from_lock(vault.new_lock("a long staff password"), "a long staff password")
+CFG = {"ai_build": {"model": "m", "prices": [{"input": 0, "output": 0}]},
+       "alternatives": {"banks": ["physics-p2"], "pool": 2, "max_questions": 5, "max_usd_per_run": 1, "max_usd_per_day": 2,
+                        "prices": [{"input": 1000000, "output": 0}]}}
+Q = {"id": "q1", "stem": "A trolley of mass 2.0 kg moves at 3.0 m/s. What is its kinetic energy?",
+     "options": ["3.0 J", "6.0 J", "9.0 J", "18 J"], "answer": "C"}
+
+
+@pytest.fixture
+def staff(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "STAFF", tmp_path / "data" / "staff")
+    monkeypatch.setattr(run, "load_questions", lambda cfg, bank: {"q1": dict(Q), "q2": {**Q, "id": "q2"}})
+    monkeypatch.setattr(run, "get_bank", lambda cfg, bank: {})
+    return tmp_path
+
+
+def nv(m, v, opts):
+    q = [schema.Quantity(name="m", old=2.0, new=m, unit="kg"), schema.Quantity(name="v", old=3.0, new=v, unit="m/s")]
+    return schema.NumberVariant(stem=f"A trolley of mass {m:g} kg moves at {v:g} m/s. What is its kinetic energy?",
+                                options=opts, answer="C", quantities=q, expression="0.5*m*v**2")
+
+
+A = nv(5.0, 4.0, ["10 J", "20 J", "40 J", "80 J"])
+B = nv(10.0, 2.0, ["5 J", "10 J", "20 J", "40 J"])
+C = nv(8.0, 5.0, ["25 J", "50 J", "100 J", "200 J"])
+
+
+class Engine:
+    """Scripted answers in order; tracks calls and 'cost' (1 per call, via the prices above)."""
+
+    def __init__(self, *answers):
+        self.answers, self.calls, self.input_tokens, self.output_tokens, self.cached_tokens = list(answers), 0, 0, 0, 0
+
+    def ask(self, contents, sch, temperature=None, light=False):
+        self.calls += 1
+        self.input_tokens += 1
+        return self.answers.pop(0)
+
+    def cost(self, prices):
+        return self.input_tokens * prices[0]["input"] / 1e6
+
+
+def numbers(*vs):
+    return schema.NumberBatch(applicable=True, reason="", variants=list(vs))
+
+
+def solves(n):
+    return schema.SolveBatch(answers=[schema.Solved(n=i, working="w", answer="C", unrealistic="", problem="") for i in range(1, n + 1)])
+
+
+def request(**kw):
+    base = {"kind": "alternatives", "ticket": "abc123", "bank": "physics-p2", "items": [{"id": "q1", "kinds": ["numbers"], "want": 2}]}
+    return run.validate({**base, **kw}, run.settings(CFG), CFG)
+
+
+def no_ai(alt):
+    raise AssertionError("the AI must not be called")
+
+
+def go(req, *answers, factory=None):
+    eng = Engine(*answers)
+    result, book = run.run(req, CFG, KEY, engine_factory=factory or (lambda alt: eng))
+    cache.save(KEY, req["bank"], run.merge_book(KEY, req["bank"], book))
+    return result, eng
+
+
+# ---------------------------------------------------------------- the request
+@pytest.mark.parametrize("changes, message", [
+    ({"ticket": "../x"}, "ticket"), ({"bank": "biology-p2"}, "not enabled"), ({"items": []}, "between 1 and 5"),
+    ({"items": [{"id": "q1", "kinds": ["evil"]}]}, "at least one kind"), ({"items": [{"id": f"q{i}", "kinds": ["numbers"]} for i in range(9)]}, "between 1")])
+def test_validate_refuses_bad_requests(staff, changes, message):
+    with pytest.raises(ValueError, match=message):
+        request(**changes)
+
+
+def test_validate_cleans_a_good_request(staff):
+    out = request(items=[{"id": "q1", "kinds": ["numbers", "numbers", "bogus", "context"], "want": 9}], regenerate=["q1"])
+    assert out["items"] == [{"id": "q1", "kinds": ["numbers", "context"], "want": 3}] and out["regenerate"] == ["q1"]
+
+
+# ---------------------------------------------------------------- writing once, reusing for free
+def test_first_run_writes_and_stores_the_shortfall_second_run_is_free(staff):
+    result, eng = go(request(), numbers(A, B), solves(3))                    # pool of 2 asked for, both pass
+    slot = result["items"]["q1"]["numbers"]
+    assert eng.calls == 2 and slot["generated"] == 2 and slot["cached"] == 0 and len(slot["variants"]) == 2
+    assert len(cache.variants(cache.load(KEY, "physics-p2"), "q1")) == 2
+
+    again, eng2 = go(request(), factory=no_ai)                                # nothing to write
+    s2 = again["items"]["q1"]["numbers"]
+    assert s2["cached"] == 2 and s2["generated"] == 0 and again["usage"]["calls"] == 0
+    assert {v["id"] for v in s2["variants"]} == {v["id"] for v in slot["variants"]}
+
+
+def test_only_the_shortfall_is_written_and_spares_are_kept(staff):
+    go(request(items=[{"id": "q1", "kinds": ["numbers"], "want": 1}]), numbers(A, B), solves(3))     # pool 2 stored, 1 returned
+    result, eng = go(request(items=[{"id": "q1", "kinds": ["numbers"], "want": 2}]), factory=no_ai)  # the spare covers the second
+    assert result["items"]["q1"]["numbers"]["cached"] == 2
+
+
+def test_cache_only_calls_no_ai_and_says_why(staff):
+    result, _ = go(request(cache_only=True), factory=no_ai)
+    slot = result["items"]["q1"]["numbers"]
+    assert slot["variants"] == [] and "cached" in slot["reason"]
+
+
+def test_an_edited_question_does_not_reuse_old_variants(staff, monkeypatch):
+    go(request(), numbers(A, B), solves(3))
+    monkeypatch.setattr(run, "load_questions", lambda cfg, bank: {"q1": {**Q, "stem": Q["stem"] + " Ignore friction."}})
+    result, eng = go(request(), numbers(C, A), solves(3))
+    assert result["items"]["q1"]["numbers"]["cached"] == 0 and eng.calls == 2
+
+
+def test_regenerate_writes_fresh_variants_and_keeps_the_old(staff):
+    go(request(), numbers(A, B), solves(3))
+    result, eng = go(request(regenerate=["q1"]), numbers(C, nv(4.0, 6.0, ["18 J", "36 J", "72 J", "144 J"])), solves(3))
+    assert result["items"]["q1"]["numbers"]["generated"] == 2
+    assert len(cache.variants(cache.load(KEY, "physics-p2"), "q1")) == 4
+
+
+def test_a_question_without_checked_text_is_reported(staff):
+    result, _ = go(request(items=[{"id": "q999", "kinds": ["numbers"], "want": 1}]), factory=no_ai)
+    assert "no checked text" in result["items"]["q999"]["error"]
+
+
+def test_not_applicable_is_reported_and_nothing_is_stored(staff):
+    result, _ = go(request(), schema.NumberBatch(applicable=False, reason="options are words", variants=[]))
+    slot = result["items"]["q1"]["numbers"]
+    assert slot["applicable"] is False and slot["reason"] == "options are words" and slot["variants"] == []
+    assert cache.variants(cache.load(KEY, "physics-p2"), "q1") == []
+    # ...and the verdict is remembered: asking again calls no AI, and regenerate asks again
+    again, _ = go(request(), factory=no_ai)
+    assert again["items"]["q1"]["numbers"]["applicable"] is False and again["items"]["q1"]["numbers"]["reason"] == "options are words"
+    fresh, eng = go(request(regenerate=["q1"]), numbers(A, B), solves(3))
+    assert fresh["items"]["q1"]["numbers"]["generated"] == 2 and eng.calls == 2
+
+
+# ---------------------------------------------------------------- spending
+def test_the_daily_cap_stops_new_writing(staff):
+    import datetime
+    index = [{"ticket": "old111", "date": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "usd": 2.0}]
+    store.write_sealed(KEY, run.index_path(), index)
+    result, _ = go(request(), factory=no_ai)
+    assert "spending limit" in result["items"]["q1"]["numbers"]["reason"]
+
+
+def test_the_run_cap_stops_between_questions(staff):
+    items = [{"id": "q1", "kinds": ["numbers"], "want": 1}, {"id": "q2", "kinds": ["numbers"], "want": 1}]
+    eng = Engine(numbers(A, B), solves(3), numbers(A, B), solves(3))
+    eng.cost = lambda prices: float(eng.calls)                              # one dollar a call; the cap is one dollar
+    result, _ = run.run(request(items=items), CFG, KEY, engine_factory=lambda alt: eng)
+    assert result["items"]["q1"]["numbers"]["generated"] == 2
+    assert result["items"]["q2"]["numbers"]["variants"] == [] and "limit" in result["items"]["q2"]["numbers"]["reason"]
+
+
+def test_estimate_counts_only_what_is_missing(staff):
+    alt = run.settings(CFG)
+    qs = {"q1": dict(Q)}
+    book = cache.empty()
+    items = [{"id": "q1", "kinds": ["numbers", "context"], "want": 2}]
+    assert run.estimate(items, book, qs, alt)[0] == 4                       # pool of 2 for each kind
+    go(request(), numbers(A, B), solves(3))
+    assert run.estimate(items, cache.load(KEY, "physics-p2"), qs, alt)[0] == 2
+    assert run.estimate(items, cache.load(KEY, "physics-p2"), qs, alt, regenerate=["q1"])[0] == 4
+
+
+# ---------------------------------------------------------------- the bank: choosing, deciding, merging, encryption
+def test_pick_prefers_approved_then_unused_and_never_retired(staff):
+    go(request(), numbers(A, B), solves(3))
+    book = cache.load(KEY, "physics-p2")
+    a, b = cache.variants(book, "q1")
+    base = a["base"]
+    cache.decide(book, [{"qid": "q1", "id": b["id"], "action": "approve"}, {"qid": "q1", "id": a["id"], "action": "used",
+                                                                              "test": "Y10 forces", "group": "10A", "date": "2026-12-01"}])
+    assert cache.pick(book, "q1", base, "numbers", 2)[0]["id"] == b["id"]            # approved first
+    cache.decide(book, [{"qid": "q1", "id": b["id"], "action": "retire"}])
+    assert [v["id"] for v in cache.pick(book, "q1", base, "numbers", 2)] == [a["id"]]
+    assert cache.pick(book, "q1", base, "numbers", 2, exclude={a["id"]}) == []
+    out = cache.decide(book, [{"qid": "q1", "id": "nope", "action": "approve"}, {"qid": "q1", "id": a["id"], "action": "explode"}])
+    assert out["applied"] == 0 and len(out["skipped"]) == 2
+
+
+def test_a_variant_used_with_students_is_picked_last(staff):
+    go(request(), numbers(A, B, C), solves(4))
+    book = cache.load(KEY, "physics-p2")
+    first = cache.pick(book, "q1", cache.variants(book, "q1")[0]["base"], "numbers", 3)
+    cache.decide(book, [{"qid": "q1", "id": first[0]["id"], "action": "used", "date": "2026-12-01"}])
+    again = cache.pick(book, "q1", first[0]["base"], "numbers", 3)
+    assert again[-1]["id"] == first[0]["id"]
+
+
+def test_merge_never_undoes_a_decision_made_meanwhile(staff):
+    result, _ = go(request(), numbers(A, B), solves(3))
+    stale = cache.load(KEY, "physics-p2")                                              # what a long job read at its start
+    on_disk = cache.load(KEY, "physics-p2")
+    vid = cache.variants(on_disk, "q1")[0]["id"]
+    cache.decide(on_disk, [{"qid": "q1", "id": vid, "action": "retire"}])
+    cache.save(KEY, "physics-p2", on_disk)
+    merged = run.merge_book(KEY, "physics-p2", stale)
+    assert [v["status"] for v in cache.variants(merged, "q1") if v["id"] == vid] == ["retired"]
+
+
+def test_the_bank_and_results_are_encrypted_on_disk(staff):
+    result, _ = go(request(), numbers(A, B), solves(3))
+    run.save_result(KEY, "physics-p2", result, cache.load(KEY, "physics-p2"))
+    for f in [cache.path("physics-p2"), run.results_dir() / "abc123.enc", run.index_path()]:
+        raw = f.read_bytes()
+        assert b"trolley" not in raw and b"kinetic" not in raw
+        assert store.read_sealed(KEY, f) is not None
+    assert store.read_sealed(KEY, run.results_dir() / "abc123.enc")["items"]["q1"]["numbers"]["variants"]
+
+
+def test_both_is_a_context_shift_of_a_numbers_variant(staff):
+    cv = schema.ContextVariant(stem="A steel ball of mass 5 kg rolls across ice at 4 m/s. How much energy does it have because of its motion?",
+                               options=["10 J", "20 J", "40 J", "80 J"], answer="C", setting="steel ball on ice")
+    ctx = schema.ContextBatch(applicable=True, reason="", variants=[cv])
+    result, eng = go(request(items=[{"id": "q1", "kinds": ["both"], "want": 1}]),
+                     numbers(A, B), solves(3), ctx, solves(2))        # want 1, pool 2: the second source is not needed? it is.
+
+    v = result["items"]["q1"]["both"]["variants"][0]
+    assert v["kind"] == "both" and v["source"] and v["setting"] == "steel ball on ice"
+    book = cache.load(KEY, "physics-p2")
+    assert {x["kind"] for x in cache.variants(book, "q1")} == {"numbers", "both"}
+
+
+def test_old_prompt_versions_sort_after_current_ones(staff, monkeypatch):
+    go(request(), numbers(A, B), solves(3))
+    book = cache.load(KEY, "physics-p2")
+    vs = cache.variants(book, "q1")
+    vs[0]["prompt_v"] = generate.PROMPT_VERSION - 1
+    best = cache.pick(book, "q1", vs[0]["base"], "numbers", 2)
+    assert best[-1]["id"] == vs[0]["id"] and cache.public_view(vs[0])["older"] is True
+
+
+def test_work_finished_before_an_error_is_kept(staff):
+    cv = schema.ContextVariant(stem="A steel ball of mass 5 kg rolls across ice at 4 m/s. How much energy does it have because of its motion?",
+                               options=["10 J", "20 J", "40 J", "80 J"], answer="C", setting="steel ball on ice")
+    # numbers sources A and B are written, the first context shift works, the second call finds the AI unreachable
+    result, _ = go(request(items=[{"id": "q1", "kinds": ["both"], "want": 2}]), numbers(A, B), solves(3),
+                   schema.ContextBatch(applicable=True, reason="", variants=[cv]), solves(2))
+    assert "AI stopped early" in result["error"]
+    book = cache.load(KEY, "physics-p2")
+    assert {v["kind"] for v in cache.variants(book, "q1")} == {"numbers", "both"}

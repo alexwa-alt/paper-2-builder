@@ -1,0 +1,188 @@
+"""Write and check alternative versions of one STRUCTURED question (see PLAN-alternative-structured.md).
+
+For each question and kind ("numbers", "context" or "both"):
+  1. ask the AI for n variants (one call), as drawable question + mark scheme;
+  2. code checks (structured_verify.py): shape, marks, every calculation part re-run, did it really change;
+  3. blind solve and mark: an AI answers each surviving variant WITHOUT its mark scheme (one call each, the original is the control),
+     then one examiner call marks every sheet against its own scheme. A variant must score like the control: calculation parts in
+     full, and no more than one mark below the control's total. Otherwise it fails;
+  4. one equivalence audit call (same skills, same difficulty) adds notes for the teacher;
+  5. failed variants are asked for once more, told why. Only variants that pass everything are returned as ok.
+"""
+import hashlib
+import json
+import re
+
+from . import structured_prompts as sp
+from . import structured_schema as ss
+from . import structured_verify as sv
+from .generate import fixed
+
+PROMPT_VERSION = 1
+SPARE = "not needed (enough variants already)"
+GOOD_FIG = {"graph", "grid", "circuit", "scale"}
+
+
+def prepare(record):
+    """The `prep` dict of an enriched.json record (workflow 2c), or None if it can't be rewritten: only questions whose figures
+    the code can redraw, at most one table, and every part with marks and a mark scheme entry."""
+    from .structured_audit import classify
+    if record.get("status") not in (None, "done") or not record.get("parts"):
+        return None
+    cls, _ = classify(record)
+    tables = [t.get("rows") for t in record.get("tables") or [] if t.get("rows")]
+    if cls == "C" or len(tables) > 1:
+        return None
+    scheme = [{"label": s["label"], "marks": int(s.get("marks") or 0), "points": [str(x) for x in s.get("points") or []]}
+              for s in record.get("mark_scheme") or []]
+    parts = [{"label": p["label"], "marks": int(p.get("marks") or 0), "text": p["text"]} for p in record["parts"]]
+    have = {s["label"] for s in scheme}
+    if any(p["marks"] > 0 and p["label"] not in have for p in parts):
+        return None
+    return {"context": record.get("context", ""), "tables": tables,
+            "figures": [f.get("description", "") for f in record.get("figures") or []], "parts": parts, "scheme": scheme,
+            "class": cls}
+
+
+def fingerprint(prep):
+    raw = json.dumps({k: prep[k] for k in ("context", "tables", "figures", "parts", "scheme")}, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def _contents(rules, rest):
+    return [fixed(rules), *rest]
+
+
+def ask_variants(engine, kind, orig, n, subject, extra=""):
+    rules = sp.rules(kind, subject)
+    return engine.ask(_contents(rules, [sp.generate_prompt(orig, n, extra)]), ss.SBatch)
+
+
+def solve_one(engine, prep, subject):
+    return engine.ask(_contents(sp.SOLVE_RULES.format(subject=subject), [sp.solve_prompt(prep)]), ss.SolveSheet)
+
+
+def mark_all(engine, items, subject):
+    """items: [(prep, answers)] -> {n: {label: PartMark}}, problem text per sheet."""
+    got = engine.ask(_contents(sp.MARK_RULES.format(subject=subject), [sp.mark_prompt(items)]), ss.MarkSheet)
+    by = {}
+    for m in got.marks:
+        by.setdefault(m.n, {})[m.label.replace(" ", "")] = m
+    return by, (got.problem or "").strip()
+
+
+def _score(prep, marks):
+    """(total awarded, max, {label: (awarded, max)}) from a {label: PartMark} for one sheet."""
+    per = {}
+    for p in prep["parts"]:
+        m = marks.get(p["label"].replace(" ", ""))
+        per[p["label"]] = (max(0, min(p["marks"], m.awarded)) if m else 0, p["marks"])
+    return sum(a for a, _ in per.values()), sum(b for _, b in per.values()), per
+
+
+def _record(kind, var, base):
+    return {"kind": kind, "variant": var, "base": base, "prompt_v": PROMPT_VERSION, "setting": var.get("setting", ""),
+            "problems": [], "notes": [], "solve": "", "score": None, "ok": False}
+
+
+def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
+    """orig: a `prep` dict. Returns {"applicable", "reason", "variants": [record], "control": bool|None, "base", "calls"}.
+    Never raises for a bad AI answer (those become failed records)."""
+    base = fingerprint(orig)
+    out = {"applicable": True, "reason": "", "variants": [], "control": None, "base": base, "calls": 0}
+    good, extra = [], ""
+    for attempt in range(2 if retry else 1):
+        want = n - len(good)
+        if want <= 0:
+            break
+        got = ask_variants(engine, kind, orig, want if attempt == 0 else want + 1, subject, extra)
+        out["calls"] += 1
+        if not got.applicable:
+            out.update(applicable=False, reason=got.reason.strip()[:200])
+            return out
+        batch = []
+        for v in got.variants[: want + 1]:
+            rec = _record(kind, v.model_dump(), base)
+            rec["problems"], rec["notes"], rec["variant"] = sv.check_variant(kind, orig, rec["variant"])
+            if any(sp.question_text(sv.prep_of(rec["variant"]), False) == sp.question_text(sv.prep_of(g["variant"]), False)
+                   for g in out["variants"]):
+                rec["problems"].append("duplicate of another variant")
+            out["variants"].append(rec)
+            if not rec["problems"]:
+                batch.append(rec)
+        if batch:
+            _blind(engine, orig, batch, out, subject)
+            passed = [r for r in batch if not r["problems"]]
+            if passed:
+                _audit(engine, orig, passed, subject)
+            for rec in passed:
+                if len(good) >= n:
+                    rec["problems"].append(SPARE)
+                else:
+                    rec["ok"] = True
+                    good.append(rec)
+        failed = [r for r in out["variants"] if r["problems"] and r["problems"] != [SPARE]]
+        extra = ("Earlier attempts were rejected for these reasons, so avoid them: "
+                 + "; ".join(sorted({p for r in failed for p in r["problems"]}))[:700]) if failed else ""
+    out.pop("_ctrl", None)
+    return out
+
+
+def _blind(engine, orig, batch, out, subject):
+    """Solve the original (control) and every variant blind, mark them all, and set rec['solve'] / problems."""
+    sheets = [orig] + [sv.prep_of(r["variant"]) for r in batch]
+    answers, solved = [], []
+    for s in sheets:
+        a = solve_one(engine, s, subject)
+        solved.append(a)
+        answers.append([{"label": x.label, "answer": x.answer} for x in a.answers])
+    out["calls"] += len(sheets)
+    marks, mark_problem = mark_all(engine, list(zip(sheets, answers)), subject)
+    out["calls"] += 1
+    c_tot, c_max, _ = _score(orig, marks.get(1, {}))
+    out["control"] = bool(c_max and c_tot >= c_max - 1 and not solved[0].problem.strip())
+    out["_ctrl"] = (c_tot, c_max)
+    for i, rec in enumerate(batch, 2):
+        prep = sheets[i - 1]
+        tot, mx, per = _score(prep, marks.get(i, {}))
+        rec["score"] = [tot, mx]
+        concern = solved[i - 1].problem.strip()
+        if concern and not solved[0].problem.strip():
+            rec["notes"].append(f"check: the solver raised a concern: {concern[:160]}")     # for the teacher, not a failure
+        calc = {p["label"] for p in rec["variant"]["parts"] if (p.get("working") or "").strip()}
+        short = [lab for lab in calc if per.get(lab, (0, 1))[0] < per[lab][1]]
+        if short:
+            rec["problems"].append(f"the blind solver lost marks on calculation part {', '.join(short)}")
+            rec["solve"] = "disagree"
+        elif tot < c_tot - 1 and out["control"]:
+            rec["problems"].append(f"the blind solver scored {tot}/{mx}, well below the original's {c_tot}/{c_max}")
+            rec["solve"] = "disagree"
+        else:
+            rec["solve"] = "concern" if concern and not solved[0].problem.strip() else ("agree" if out["control"] else "uncertain")
+        if mark_problem and rec["solve"] == "agree":
+            rec["notes"].append(f"check: examiner said: {mark_problem[:140]}")
+
+
+def _audit(engine, orig, recs, subject):
+    got = engine.ask(_contents(sp.AUDIT_RULES.format(subject=subject),
+                               [sp.audit_prompt(orig, [sv.prep_of(r["variant"]) for r in recs])]), ss.Audit)
+    by = {v.n: v for v in got.verdicts}
+    for i, rec in enumerate(recs, 1):
+        v = by.get(i)
+        if v is None:
+            continue
+        if not v.same_skills:
+            rec["notes"].append("check: skills or steps differ from the original" + (f" ({v.note.strip()[:100]})" if v.note.strip() else ""))
+        elif v.difficulty.strip().lower() in ("easier", "harder"):
+            rec["notes"].append(f"check: judged {v.difficulty.strip().lower()} than the original" + (f" ({v.note.strip()[:100]})" if v.note.strip() else ""))
+        elif v.note.strip():
+            rec["notes"].append(f"check: {v.note.strip()[:140]}")
+
+
+# ---------------------------------------------------------------- drawing
+def render(var, dpi=200):
+    """Question pages and mark scheme pages for a variant: {"pages": [(png, w_mm, h_mm)], "ms": [...]} (needs pymupdf)."""
+    import render as grender            # scripts/generator/render.py
+    var = sv.unicodeize_all(var)
+    q = {"context": var["context"], "table": var.get("table") or [], "figures": var.get("figures") or [], "parts": var["parts"]}
+    return {"pages": grender.structured_pages(q, dpi), "ms": grender.mark_scheme_pages(q, dpi)}

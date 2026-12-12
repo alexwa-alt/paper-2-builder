@@ -280,6 +280,7 @@ The time on the cover follows from the marks, at the official pace.">Marks from 
     <section class="step" aria-labelledby="step-export">
       <h3 id="step-export"><span class="step-n">5</span> Export</h3>
       <button id="preview-paper" class="wide" disabled>Preview paper</button>
+      <button id="make-alternatives" class="wide" disabled title="Makes up to three alternative versions of this test (different question order, and more to come), so classes sitting it on different days can't pass answers on">Make alternatives</button>
       <button id="download" class="primary wide" disabled>Download PDF</button>
       <button id="download-word" class="wide" disabled title="An editable version: the questions are pictures, but the cover, headings and answer key are Word text">Download Word (.docx)</button>
       <button id="download-kahoot" class="wide" hidden>Kahoot quiz (.xlsx)</button>
@@ -309,6 +310,21 @@ The time on the cover follows from the marks, at the official pace.">Marks from 
     </div>
   </div>
   <div class="preview-body" id="preview-list"></div>
+</div>
+
+<div class="preview alt" id="alt" role="dialog" aria-modal="true" aria-labelledby="alt-title" hidden>
+  <div class="preview-bar">
+    <div class="preview-heading">
+      <h2 id="alt-title">Make alternatives</h2>
+      <p id="alt-summary" class="muted small"></p>
+    </div>
+    <div class="preview-actions">
+      <button id="alt-download" class="primary">Download PDF (all versions)</button>
+      <button id="alt-download-word" title="An editable version of every version of the test, in one Word file">Download Word</button>
+      <button id="alt-close">Close</button>
+    </div>
+  </div>
+  <div class="preview-body alt-body" id="alt-body"></div>
 </div>
 
 <dialog id="kahoot-dialog" class="kahoot-dialog" aria-labelledby="kahoot-title">
@@ -377,6 +393,8 @@ The time on the cover follows from the marks, at the official pace.">Marks from 
 <script src="paper.js"></script>
 <script src="word.js"></script>
 <script src="mcqtext.js"></script>
+<script src="altai.js"></script>
+<script src="alternatives.js"></script>
 <script src="kahoot.js"></script>
 <script src="vault.js"></script>
 <script src="staff.js"></script>

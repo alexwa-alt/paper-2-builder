@@ -99,11 +99,12 @@ window.MCQText = (() => {
   const defaultRng = () => Math.random();
 
   /* Where the right answer goes and in what order the options are printed.
-     right: index 0-3 of the correct option in the original; avoid: the letter the ORIGINAL paper has at this number
-     (the new letter is never that one, so ABDCAAD-style strings stay useless); returns {order, letter}:
+     right: index 0-3 of the correct option in the original; avoid: the letter(s) the EARLIER versions have at this number
+     (the new letter is never one of them, so ABDCAAD-style strings stay useless); returns {order, letter}:
      order[i] = which original option is printed as the i-th, letter = "ABCD"[where the right one landed]. */
   function pickLetters(right, avoid, rng = defaultRng) {
-    const choices = [0, 1, 2, 3].filter((i) => LETTERS[i] !== avoid);
+    const choices = [0, 1, 2, 3].filter((i) => !(avoid || "").includes(LETTERS[i]));
+    if (!choices.length) choices.push(0, 1, 2, 3);        // every letter is taken (cannot happen with up to 4 versions)
     const target = choices[Math.floor(rng() * choices.length)];
     const others = [0, 1, 2, 3].filter((i) => i !== right);
     for (let i = others.length - 1; i > 0; i--) {
@@ -172,17 +173,19 @@ window.MCQText = (() => {
   /* Build the hook used as opts.retypeset: {safe(q), apply(questions, originalAnswers)}.
      texts: {bankKey: {id: {stem, options}}}; bankOf(q) says which bank a question is from (mixed tests have several);
      draw: how to make the picture (typeset; tests pass a fake). */
-  function hook(texts, bankOf, { rng = defaultRng, draw = typeset } = {}) {
-    const textOf = (q) => (texts[bankOf(q)] || {})[q.id];
-    const safe = (q) => usable(q, texts[bankOf(q)]);
+  function hook(texts, bankOf, { rng = defaultRng, draw = typeset, keepOptions = false } = {}) {
+    // q.textRec: the wording of an AI variant (set by PaperPDF.makeVersions); it replaces the question's own text.
+    const textOf = (q) => q.textRec || (texts[bankOf(q)] || {})[q.id];
+    const safe = (q) => (q.textRec ? /^[ABCD]$/.test(q.answer || "") && q.textRec.options.length === 4 : usable(q, texts[bankOf(q)]));
     async function apply(questions, originalAnswers) {
       const out = [];
       for (let i = 0; i < questions.length; i++) {
         const q = questions[i];
         stats.total++;
-        if (!safe(q)) { out.push(q); continue; }
+        // keepOptions: only AI variants are redrawn, with their options in the order the AI wrote them.
+        if (!safe(q) || (keepOptions && !q.textRec)) { out.push(q); continue; }
         const rec = textOf(q);
-        const { order, letter } = pickLetters("ABCD".indexOf(q.answer), originalAnswers[i], rng);
+        const { order, letter } = keepOptions ? { order: [0, 1, 2, 3], letter: q.answer } : pickLetters("ABCD".indexOf(q.answer), originalAnswers[i], rng);
         const img = await draw(rec.stem, order.map((k) => rec.options[k]));
         stats.shuffled++;
         out.push({ ...q, answer: letter, retyped: true, pages: [{ image: img.url, w_mm: img.w_mm, h_mm: img.h_mm }] });
