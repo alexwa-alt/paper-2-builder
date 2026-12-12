@@ -13,7 +13,7 @@ from alternatives import cache, generate, run, schema  # noqa: E402
 
 KEY = vault.key_from_lock(vault.new_lock("a long staff password"), "a long staff password")
 CFG = {"ai_build": {"model": "m", "prices": [{"input": 0, "output": 0}]},
-       "alternatives": {"banks": ["physics-p2"], "pool": 2, "max_questions": 5, "max_usd_per_run": 1, "max_usd_per_day": 2,
+       "alternatives": {"banks": ["physics-p2"], "pool": 2, "parallel": 1, "max_questions": 5, "max_usd_per_run": 1, "max_usd_per_day": 2,
                         "prices": [{"input": 1000000, "output": 0}]}}
 Q = {"id": "q1", "stem": "A trolley of mass 2.0 kg moves at 3.0 m/s. What is its kinetic energy?",
      "options": ["3.0 J", "6.0 J", "9.0 J", "18 J"], "answer": "C"}
@@ -253,3 +253,55 @@ def test_work_finished_before_an_error_is_kept(staff):
     assert "AI stopped early" in result["error"]
     book = cache.load(KEY, "physics-p2")
     assert {v["kind"] for v in cache.variants(book, "q1")} == {"numbers", "both"}
+
+
+class SlowEngine(Engine):
+    """Answers by question type (so the order of arrival does not matter), slowly, and records how many ran at once."""
+
+    def __init__(self):
+        import threading
+        super().__init__()
+        self.lock, self.now, self.peak = threading.Lock(), 0, 0
+
+    def ask(self, contents, sch, temperature=None, light=False):
+        import time
+        with self.lock:
+            self.calls += 1
+            self.input_tokens += 1
+            self.now += 1
+            self.peak = max(self.peak, self.now)
+        time.sleep(0.15)
+        with self.lock:
+            self.now -= 1
+        return numbers(A, B) if sch is schema.NumberBatch else solves(3)
+
+
+def test_questions_run_at_the_same_time_and_results_keep_the_request_order(staff, monkeypatch):
+    cfg = {**CFG, "alternatives": {**CFG["alternatives"], "parallel": 3, "prices": [{"input": 1000, "output": 0}]}}   # cheap: the cap is not the point
+    monkeypatch.setattr(run, "load_questions", lambda c, b: {f"q{i}": {**Q, "id": f"q{i}"} for i in range(1, 4)})
+    req = run.validate({"kind": "alternatives", "ticket": "par123", "bank": "physics-p2",
+                        "items": [{"id": f"q{i}", "kinds": ["numbers"], "want": 1} for i in (3, 1, 2)]}, run.settings(cfg), cfg)
+    eng = SlowEngine()
+    result, book = run.run(req, cfg, KEY, engine_factory=lambda alt: eng)
+    assert eng.peak == 3                                                    # all three questions were in flight together
+    assert list(result["items"]) == ["q3", "q1", "q2"]
+    assert all(result["items"][q]["numbers"]["generated"] == 2 for q in ("q1", "q2", "q3"))
+    assert all(len(book["questions"][q]["variants"]) == 2 for q in ("q1", "q2", "q3"))
+    assert result["usage"]["calls"] == eng.calls == 6                       # 2 calls a question, none lost to a race
+
+
+def test_one_failing_question_does_not_lose_the_others(staff, monkeypatch):
+    cfg = {**CFG, "alternatives": {**CFG["alternatives"], "parallel": 3, "prices": [{"input": 1000, "output": 0}]}}   # cheap: the cap is not the point
+    monkeypatch.setattr(run, "load_questions", lambda c, b: {f"q{i}": {**Q, "id": f"q{i}"} for i in range(1, 4)})
+    eng = SlowEngine()
+    real = eng.ask
+
+    def ask(contents, sch, temperature=None, light=False):
+        if "q2" in str(contents):
+            raise RuntimeError("boom")
+        return real(contents, sch, temperature, light)
+    eng.ask = ask
+    req = run.validate({"kind": "alternatives", "ticket": "par124", "bank": "physics-p2",
+                        "items": [{"id": f"q{i}", "kinds": ["numbers"], "want": 1} for i in (1, 2, 3)]}, run.settings(cfg), cfg)
+    result, _ = run.run(req, cfg, KEY, engine_factory=lambda alt: eng)
+    assert set(result["items"]) == {"q1", "q2", "q3"}

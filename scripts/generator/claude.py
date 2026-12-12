@@ -14,6 +14,7 @@ Differences from Gemini that callers don't need to care about:
 """
 import base64
 import os
+import threading
 import time
 from pathlib import Path
 
@@ -57,6 +58,7 @@ class Claude:
         self.tokens = self.input_tokens = self.output_tokens = 0
         self.cached_tokens = self.cache_write_tokens = self.thinking_tokens = 0
         self.call_log = []
+        self._lock = threading.Lock()      # the counters are updated from several threads (alternatives runs questions in parallel)
         self.key_name = KEY_VAR
         self.client = self._make_client(key)
         self._files = {}
@@ -137,12 +139,14 @@ class Claude:
         if self.fallbacks:
             request.update(betas=[FALLBACK_BETA], fallbacks=self.fallbacks)
         for attempt in range(1, 4):
-            self.attempts += 1
+            with self._lock:
+                self.attempts += 1
             try:
                 # Streamed, because replies with thinking can take several minutes.
                 with self.client.beta.messages.stream(**request) as stream:
                     r = stream.get_final_message()
-                self.calls += 1
+                with self._lock:
+                    self.calls += 1
             except anthropic.NotFoundError as e:
                 raise SystemExit(f"Claude model {self.model!r} was not found. Change 'model:' under 'generator: claude:' in "
                                  "config.yaml.") from e
@@ -171,6 +175,10 @@ class Claude:
         raise RuntimeError("Claude did not return a usable reply")
 
     def _count(self, r, schema):
+        with self._lock:
+            self._count_locked(r, schema)
+
+    def _count_locked(self, r, schema):
         u = r.usage
         fresh = getattr(u, "input_tokens", 0) or 0
         cached = getattr(u, "cache_read_input_tokens", 0) or 0

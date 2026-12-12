@@ -82,6 +82,7 @@ alternatives:
   banks: [physics-p2, physics-p4]   # banks that may use it: multiple choice with checked text (mcq_text.json), or structured
                                # with a text version (enriched.json; only questions with no figure so far)
   effort: medium
+  parallel: 4                   # questions written at the same time in one job (the spending caps below still apply; a few in flight can overshoot slightly)
   pool: 3                      # variants written per question and kind when any are missing: spares wait for the next test
   max_questions: 60            # most questions one request may carry
   max_calls: 300               # per run: a hard cap on the number of Claude calls (a structured question takes about 7 to 12)

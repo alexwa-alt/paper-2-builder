@@ -179,5 +179,23 @@ check(m3.doc.getNumberOfPages() > m1.doc.getNumberOfPages() * 2, `mixed, 3 versi
   check(!out2[1][0].questions.some((q) => q.variant), "a fixed question must not be rewritten");
   void seen;
 }
+
+{
+  // one job per bank, all started at once; one failing bank does not hide the other's result
+  let running = 0, peak = 0; const started = [];
+  const run = async (payload) => {
+    started.push(payload.bank); running++; peak = Math.max(peak, running);
+    await new Promise((r) => setTimeout(r, 40));
+    running--;
+    if (payload.bank === "physics-p4" && payload.regenerate.length) throw new Error("boom");
+    return { items: {}, usage: { calls: 2, usd: 0.1 }, n: payload.items.length };
+  };
+  const msgs = [];
+  const out = await window.AltAI.runBanks({ "physics-p2": ["a", "b"], "physics-p4": ["c"] }, { kind: "numbers", want: 2, regen: false, onStatus: (b, t) => msgs.push(b), run });
+  check(peak === 2 && started.length === 2, "both banks must be started before either finishes");
+  check(out.map((o) => o.bank).join() === "physics-p2,physics-p4" && out[0].res.n === 2 && out[1].res.n === 1, "results come back per bank, in order");
+  const bad = await window.AltAI.runBanks({ "physics-p2": ["a"], "physics-p4": ["c"] }, { kind: "numbers", want: 1, regen: true, onStatus() {}, run });
+  check(bad[0].res && bad[1].error === "boom", "a failing bank is reported without losing the other");
+}
 console.log(JSON.stringify({ problems }, null, 1));
 process.exit(problems.length ? 1 : 0);
