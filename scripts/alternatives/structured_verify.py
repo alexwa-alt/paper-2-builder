@@ -13,17 +13,17 @@ from . import verify
 import checks as gchecks  # noqa: E402  (scripts/generator/checks.py)
 
 SUP = dict(zip("0123456789+-−()ni", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁽⁾ⁿⁱ"))
-SUB = dict(zip("0123456789+-−()aehiklmnopstx", "₀₁₂₃₄₅₆₇₈₉₊₋₋₍₎ₐₑₕᵢₖₗₘₙₒₚₛₜₓ"))
+SUB = dict(zip("0123456789+-−()aehijklmnoprstuvx", "₀₁₂₃₄₅₆₇₈₉₊₋₋₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ"))
 MARKUP = re.compile(r"([\^_])\{([^{}]*)\}")
 
 
 def unicodeize(text):
     """'m/s^{2}' -> 'm/s²', 'H_{2}O' -> 'H₂O', '10^{-4}' -> '10⁻⁴' (what the page renderer and the generator's checks use).
-    A power or subscript with a character that has no such form is left as it is."""
+    A power or subscript with a character that has no such form is written plainly (V_c, x^q) rather than rejected."""
     def one(m):
         table = SUP if m.group(1) == "^" else SUB
         inner = m.group(2).replace(" ", "")
-        return "".join(table[c] for c in inner) if inner and all(c in table for c in inner) else m.group(0)
+        return "".join(table[c] for c in inner) if inner and all(c in table for c in inner) else m.group(1) + m.group(2)
     return MARKUP.sub(one, text)
 
 
@@ -36,6 +36,15 @@ def unicodeize_all(obj):
     if isinstance(obj, dict):
         return {k: unicodeize_all(v) for k, v in obj.items()}
     return obj
+
+
+LEAD = re.compile(r"\b([ABCMQ]\d)\s+(?=[\d(])")
+
+
+def plain_points(points):
+    """Mark points as the generator's number reader should see them: 'A1 120 000 N' -> 'A1: 120 000 N' (else the 1 of A1 joins the
+    digit group and the value reads as 1 120 000)."""
+    return [LEAD.sub(r"\1: ", m) for m in points]
 
 
 ELLIPSIS = re.compile(r"(?<!\.)\.\.\.(?!\.)|…")
@@ -60,18 +69,21 @@ def check_structure(orig, var):
     q = copy.deepcopy(var)
     shown = unicodeize_all(q)                      # the generator's checks read powers as printed: 10⁻⁴, not 10^{-4}
     shown.update(subpoints=["x"], skills=["x"], difficulty=2, summary="x")
+    for p in shown["parts"]:
+        p["mark_points"] = plain_points(p["mark_points"])
+    zero = {p["label"].replace(" ", "") for p in orig["parts"] if p["marks"] == 0}
     total = sum(p["marks"] for p in orig["parts"])
     errs = gchecks.check_structured(shown, {"x"}, {"x"}, marks_range=(total, total))
     keep = []
     for e in errs:
         if e.startswith("give between 3 and 8 parts") and not 3 <= len(orig["parts"]) <= 10:
             continue                                           # the original has that many parts, so must the variant
+        if any(e == f"part {lab} must be worth at least 1 mark" for lab in zero):
+            continue                                           # an introduction such as "(a)" before "(a)(i)" has no marks
         if e.startswith("describe the investigation") and len(orig.get("context", "")) < 40:
             continue
         keep.append(e)
     problems = keep
-    if MARKUP.search(" ".join(str(x) for x in [shown["context"], shown["table"], [(p["text"], p["mark_points"], p["unit"], p["prefix"]) for p in shown["parts"]]])):
-        problems.append("use only simple powers and subscripts (digits, + and - and a few letters) inside ^{ } and _{ }")
     labels = [p["label"] for p in q["parts"]]
     want = [p["label"].replace(" ", "") for p in orig["parts"]]
     if labels != want:
@@ -119,7 +131,7 @@ def check_numbers(orig, var):
     old_scheme = {s["label"]: s["points"] for s in orig["scheme"]}
     values = calc_values(var)
     if values:
-        same = [lab for lab, v in values.items() if any(gchecks.in_mark_point(v, m) for m in old_scheme.get(lab, []))]
+        same = [lab for lab, v in values.items() if any(gchecks.in_mark_point(v, m) for m in plain_points(old_scheme.get(lab, [])))]
         if len(same) == len(values):
             problems.append("every calculated answer is the same as the original's: the values did not change")
     return problems

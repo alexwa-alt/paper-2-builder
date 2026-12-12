@@ -5,9 +5,12 @@ COMMON = """You rewrite Cambridge IGCSE {subject} structured (written) questions
 sit the same test on different days cannot pass answers on. You are given one question as text, with its mark scheme.
 
 The rewritten question must be a complete, ready-to-print question and mark scheme:
-- Keep EVERY part: the same labels, the same order, the same marks for each part, the same command words and the same skills.
+- Keep EVERY part, exactly as listed in the original: the same labels, the same order, the same marks for each part, the same \
+  command words and the same skills. This includes introductory parts worth 0 marks (for example '(a)' that only introduces \
+  '(a)(i)' and '(a)(ii)'): keep them, with 0 marks and no mark points. Do not merge, drop or add parts.
   A part that is recall or explanation stays as it is unless the new setting forces a rewording.
-- `marks` equals the number of `mark_points` for each part: one entry per mark, in Cambridge mark scheme style (C1 for a \
+- `marks` equals the number of `mark_points` for each part, exactly: if a part is worth 3 marks write exactly 3 entries (split a \
+  point worth two marks into two entries). One entry per mark, in Cambridge mark scheme style (C1 for a \
   method mark, M1, A1, B1; 'OR' for alternatives; 'ecf' when an error carried forward is allowed; 'accept' / 'ignore').
 - For every part that is a calculation, put in `working` ONE plain arithmetic expression (numbers, + - * / ^ and brackets, \
   sqrt, pi) that gives the correct final value, in the unit the mark scheme uses. The mark scheme must contain that value.

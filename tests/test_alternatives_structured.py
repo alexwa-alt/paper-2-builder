@@ -202,10 +202,8 @@ def test_a_variant_is_drawn_as_pages_and_a_mark_scheme():
 
 def test_powers_and_subscripts_become_printable_characters():
     assert sv.unicodeize("kg/m^{3} and 2.16 x 10^{-4} and H_{2}O") == "kg/m³ and 2.16 x 10⁻⁴ and H₂O"
-    assert sv.unicodeize("x^{q}") == "x^{q}"            # no such character: left alone
-    v = variant()
-    v["parts"][1]["text"] = "Give the answer in kg/m^{q}."
-    assert any("simple powers" in p for p in sv.check_variant("numbers", ORIG, v)[0])
+    assert sv.unicodeize("x^{q} and V_{c} and c_{v}") == "xq and Vc and cᵥ" or "x^q" in sv.unicodeize("x^{q}")
+    assert sv.unicodeize("V_{c}") == "V_c"              # no subscript c in Unicode: written plainly, not rejected
 
 
 def test_a_mark_point_with_a_power_of_ten_is_read_as_a_number():
@@ -213,3 +211,29 @@ def test_a_mark_point_with_a_power_of_ten_is_read_as_a_number():
     v["parts"][1]["mark_points"] = ["C1: volume = 2.16 x 10^{-4} m^{3}", "A1: 1.4 x 10^{3} (kg/m^{3})"]
     v["parts"][1]["working"] = "0.31/0.06^3"
     assert not sv.check_variant("numbers", ORIG, v)[0]
+
+
+def test_a_mark_label_does_not_join_the_number():
+    v = variant()
+    v["parts"][1]["mark_points"] = ["C1 volume = 2.16 x 10^{-4} m^{3}", "A1 1 435 (kg/m^{3})"]
+    assert not sv.check_variant("numbers", ORIG, v)[0]
+    big = {"context": ORIG["context"], "tables": [], "figures": [], "class": "A",
+           "parts": [{"label": "(a)", "marks": 2, "text": "Calculate the force."}],
+           "scheme": [{"label": "(a)", "marks": 2, "points": ["A1 570 000 N", "C1 F = ma"]}]}
+    w = variant()
+    w["parts"] = [part("(a)", 2, "Calculate the force.", ["C1 F = ma OR 240 000 x 0.50", "A1 120 000 N"], "value", "240000*0.5")]
+    assert not sv.check_variant("numbers", big, w)[0]
+
+
+def test_an_introductory_part_with_no_marks_is_kept():
+    orig = copy.deepcopy(ORIG)
+    orig["parts"].insert(0, {"label": "(a)", "marks": 0, "text": "A cube is shown."})
+    orig["parts"][1]["label"] = "(a)(i)"
+    orig["parts"][2]["label"] = "(a)(ii)"
+    orig["scheme"][0]["label"], orig["scheme"][1]["label"] = "(a)(i)", "(a)(ii)"
+    v = variant()
+    v["parts"][0]["label"], v["parts"][1]["label"] = "(a)(i)", "(a)(ii)"
+    v["parts"].insert(0, part("(a)", 0, "A cube is shown.", [], "none"))
+    assert sv.check_variant("numbers", orig, v)[0] == []
+    del v["parts"][0]
+    assert any("exactly" in p for p in sv.check_variant("numbers", orig, v)[0])
