@@ -170,13 +170,13 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
             skip = it["id"] in regenerate
             have = [] if skip else cache.pick(book, it["id"], base, kind, it["want"])
             slot = {"cached": len(have), "generated": 0, "applicable": True, "reason": "", "variants": []}
-            made = []
+            made = []                      # filled in as variants pass, so work finished before an error is kept
             if len(have) < it["want"] and can_spend():
                 if engine is None:
                     engine = (engine_factory or make_engine)(alt)
                 need = max(pool, it["want"] - len(have))
                 try:
-                    made, slot = write_kind(engine, kind, it["id"], q, base, need, book, slot, request["cache_only"])
+                    write_kind(engine, kind, it["id"], q, base, need, book, slot, made)
                 except Exception as e:  # noqa: BLE001 - a quota or network problem is reported, finished work is kept
                     stopped = f"{type(e).__name__}: {str(e)[:160]}"
                     slot["reason"] = "the AI could not be reached"
@@ -198,12 +198,14 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
     return result, book
 
 
-def write_kind(engine, kind, qid, q, base, need, book, slot, cache_only):
-    """Write `need` variants of one kind for one question. Returns (records to store, the slot with applicable/reason set)."""
+def write_kind(engine, kind, qid, q, base, need, book, slot, made):
+    """Write `need` variants of one kind for one question, appending each one that passes to `made` (so an error part-way
+    loses nothing already finished). Sets slot["applicable"] and slot["reason"]."""
     if kind != "both":
         res = generate.make_variants(engine, kind, q, need)
         slot["applicable"], slot["reason"] = res["applicable"], res["reason"]
-        return [v for v in res["variants"] if v["ok"]], slot
+        made.extend(v for v in res["variants"] if v["ok"])
+        return
     # both: a context shift of a numbers variant of this question (cached ones first, else write them)
     sources = cache.pick(book, qid, base, "numbers", 3)
     if not sources:
@@ -211,18 +213,22 @@ def write_kind(engine, kind, qid, q, base, need, book, slot, cache_only):
         slot["applicable"], slot["reason"] = res["applicable"], res["reason"]
         sources = [v for v in res["variants"] if v["ok"]]
         if sources:
-            sources = cache.add(book, qid, sources, "", store.now())
-    made = []
+            sources = cache.add(book, qid, sources, engine_model(engine), store.now())
     taken = {v.get("source") for v in cache.variants(book, qid) if v["kind"] == "both"}
     for src in sources:
-        if len(made) >= need or src["id"] in taken:
+        if len(made) >= need:
+            break
+        if src["id"] in taken:
             continue
         res = generate.make_variants(engine, "context", {"stem": src["stem"], "options": src["options"], "answer": src["answer"]}, 1)
         for v in res["variants"]:
             if v["ok"]:
                 v.update(kind="both", base=base, source=src["id"], quantities=src.get("quantities", []))
                 made.append(v)
-    return made, slot
+
+
+def engine_model(engine):
+    return getattr(engine, "model", "")
 
 
 def make_engine(alt):
