@@ -1,0 +1,2887 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 15,
+   "applicable": 14,
+   "not_applicable": {
+    "Options are statements combining a number with a qualitative trend, not plain si": 1
+   },
+   "got_enough": 14,
+   "variants_written": 47,
+   "variants_ok": 42,
+   "solver_agree": 42,
+   "solver_uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.252,
+   "reasons": [
+    [
+     "the correct answer is (almost) the same number as the original's",
+     4
+    ],
+    [
+     "no quantity changed by at least 10%",
+     3
+    ],
+    [
+     "duplicate of another variant",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 15,
+   "applicable": 6,
+   "not_applicable": {
+    "The question tests a definition (weight as gravitational force on mass); a diffe": 1,
+    "The question tests the specific mechanism of electron conduction in metals; chan": 1,
+    "The question tests specific facts about named EM waves (visible light, X-rays, m": 1,
+    "The question tests knowledge of the split-ring commutator in a d.c. motor itself": 1,
+    "The question tests recall of a specific named experiment (alpha scattering by th": 1,
+    "The question tests specific knowledge about the Sun's radiation; changing the so": 1,
+    "The question tests a single fact (thermal radiation is infrared); any new contex": 1,
+    "The question tests specific knowledge of nuclear fusion in stable stars; changin": 1,
+    "The question tests a specific nuclear process (beta decay); any different contex": 1
+   },
+   "got_enough": 6,
+   "variants_written": 19,
+   "variants_ok": 18,
+   "solver_agree": 18,
+   "solver_uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.083,
+   "reasons": [
+    [
+     "solver: Thickness of strips not stated, but assuming it is the same, A is still the only correct option.",
+     1
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "q45",
+   "original": {
+    "stem": "The drag force on a car increases with speed. At 20 m/s, the total drag force is 400 N. The mass of the car is 1200 kg and the driving force is constant at 700 N.\n\nWhich statement about the acceleration of the car at 20 m/s is correct?",
+    "options": [
+     "The acceleration is 0.25 m/s^{2} but will decrease as time passes.",
+     "The acceleration is 0.25 m/s^{2} but will increase as time passes.",
+     "The acceleration is 0.58 m/s^{2} but will decrease as time passes.",
+     "The acceleration is 0.58 m/s^{2} but will increase as time passes."
+    ],
+    "answer": "A"
+   },
+   "usd": 0.006,
+   "applicable": false,
+   "reason": "Options are statements combining a number with a qualitative trend, not plain single numbers.",
+   "variants": [],
+   "control": null,
+   "base": "cf17a9bda10a"
+  },
+  {
+   "kind": "numbers",
+   "id": "q154",
+   "original": {
+    "stem": "The gravitational field strength on the Moon is 1.6 N/kg.\n\nAn astronaut has a mass of 75 kg.\n\nWhat is the weight of the astronaut on the Moon?",
+    "options": [
+     "47 N",
+     "75 N",
+     "120 N",
+     "750 N"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0099,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The gravitational field strength on the Moon is 1.6 N/kg.\n\nAn astronaut has a mass of 85 kg.\n\nWhat is the weight of the astronaut on the Moon?",
+     "options": [
+      "53 N",
+      "85 N",
+      "136 N",
+      "850 N"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 75.0,
+       "new": 85.0,
+       "unit": "kg"
+      }
+     ],
+     "expression": "1.6*m",
+     "base": "b175ae8dadfe",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The gravitational field strength on the Moon is 1.6 N/kg.\n\nAn astronaut has a mass of 90 kg.\n\nWhat is the weight of the astronaut on the Moon?",
+     "options": [
+      "56 N",
+      "90 N",
+      "144 N",
+      "900 N"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 75.0,
+       "new": 90.0,
+       "unit": "kg"
+      }
+     ],
+     "expression": "1.6*m",
+     "base": "b175ae8dadfe",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The gravitational field strength on the Moon is 1.6 N/kg.\n\nAn astronaut has a mass of 60 kg.\n\nWhat is the weight of the astronaut on the Moon?",
+     "options": [
+      "38 N",
+      "60 N",
+      "96 N",
+      "600 N"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 75.0,
+       "new": 60.0,
+       "unit": "kg"
+      }
+     ],
+     "expression": "1.6*m",
+     "base": "b175ae8dadfe",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "b175ae8dadfe",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q317",
+   "original": {
+    "stem": "An object has a mass of 60 kg.\n\nIt decelerates from 50 m/s to 20 m/s when a resultant force of 300 N acts on it.\n\nFor how long does the force act?",
+    "options": [
+     "0.071 s",
+     "0.17 s",
+     "6.0 s",
+     "14 s"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.017,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "An object has a mass of 80 kg.\n\nIt decelerates from 40 m/s to 10 m/s when a resultant force of 200 N acts on it.\n\nFor how long does the force act?",
+     "options": [
+      "0.050 s",
+      "0.083 s",
+      "12 s",
+      "20 s"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 60.0,
+       "new": 80.0,
+       "unit": "kg"
+      },
+      {
+       "name": "u",
+       "old": 50.0,
+       "new": 40.0,
+       "unit": "m/s"
+      },
+      {
+       "name": "v",
+       "old": 20.0,
+       "new": 10.0,
+       "unit": "m/s"
+      },
+      {
+       "name": "F",
+       "old": 300.0,
+       "new": 200.0,
+       "unit": "N"
+      }
+     ],
+     "expression": "m*(u-v)/F",
+     "base": "2e86118c2a04",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An object has a mass of 40 kg.\n\nIt decelerates from 30 m/s to 12 m/s when a resultant force of 150 N acts on it.\n\nFor how long does the force act?",
+     "options": [
+      "0.089 s",
+      "0.21 s",
+      "4.8 s",
+      "11.2 s"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 60.0,
+       "new": 40.0,
+       "unit": "kg"
+      },
+      {
+       "name": "u",
+       "old": 50.0,
+       "new": 30.0,
+       "unit": "m/s"
+      },
+      {
+       "name": "v",
+       "old": 20.0,
+       "new": 12.0,
+       "unit": "m/s"
+      },
+      {
+       "name": "F",
+       "old": 300.0,
+       "new": 150.0,
+       "unit": "N"
+      }
+     ],
+     "expression": "m*(u-v)/F",
+     "base": "2e86118c2a04",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An object has a mass of 90 kg.\n\nIt decelerates from 60 m/s to 25 m/s when a resultant force of 450 N acts on it.\n\nFor how long does the force act?",
+     "options": [
+      "0.059 s",
+      "0.14 s",
+      "7.0 s",
+      "17 s"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 60.0,
+       "new": 90.0,
+       "unit": "kg"
+      },
+      {
+       "name": "u",
+       "old": 50.0,
+       "new": 60.0,
+       "unit": "m/s"
+      },
+      {
+       "name": "v",
+       "old": 20.0,
+       "new": 25.0,
+       "unit": "m/s"
+      },
+      {
+       "name": "F",
+       "old": 300.0,
+       "new": 450.0,
+       "unit": "N"
+      }
+     ],
+     "expression": "m*(u-v)/F",
+     "base": "2e86118c2a04",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "2e86118c2a04",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q410",
+   "original": {
+    "stem": "An electric motor provides 900 J of useful output energy. The efficiency of the motor is 60%.\n\nHow much electrical energy is supplied to the motor?",
+    "options": [
+     "15 J",
+     "540 J",
+     "1500 J",
+     "5400 J"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0137,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "An electric motor provides 720 J of useful output energy. The efficiency of the motor is 40%.\n\nHow much electrical energy is supplied to the motor?",
+     "options": [
+      "18 J",
+      "288 J",
+      "1800 J",
+      "2880 J"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "E",
+       "old": 900.0,
+       "new": 720.0,
+       "unit": "J"
+      },
+      {
+       "name": "eff",
+       "old": 60.0,
+       "new": 40.0,
+       "unit": "%"
+      }
+     ],
+     "expression": "E/(eff/100)",
+     "base": "e8b3586f4f30",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An electric motor provides 1200 J of useful output energy. The efficiency of the motor is 80%.\n\nHow much electrical energy is supplied to the motor?",
+     "options": [
+      "15 J",
+      "960 J",
+      "1500 J",
+      "9600 J"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "E",
+       "old": 900.0,
+       "new": 1200.0,
+       "unit": "J"
+      },
+      {
+       "name": "eff",
+       "old": 60.0,
+       "new": 80.0,
+       "unit": "%"
+      }
+     ],
+     "expression": "E/(eff/100)",
+     "base": "e8b3586f4f30",
+     "prompt_v": 1,
+     "problems": [
+      "the correct answer is (almost) the same number as the original's"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "An electric motor provides 450 J of useful output energy. The efficiency of the motor is 75%.\n\nHow much electrical energy is supplied to the motor?",
+     "options": [
+      "6 J",
+      "338 J",
+      "600 J",
+      "3375 J"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "E",
+       "old": 900.0,
+       "new": 450.0,
+       "unit": "J"
+      },
+      {
+       "name": "eff",
+       "old": 60.0,
+       "new": 75.0,
+       "unit": "%"
+      }
+     ],
+     "expression": "E/(eff/100)",
+     "base": "e8b3586f4f30",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An electric motor provides 1200 J of useful output energy. The efficiency of the motor is 40%.\n\nHow much electrical energy is supplied to the motor?",
+     "options": [
+      "30 J",
+      "480 J",
+      "3000 J",
+      "48000 J"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "E",
+       "old": 900.0,
+       "new": 1200.0,
+       "unit": "J"
+      },
+      {
+       "name": "eff",
+       "old": 60.0,
+       "new": 40.0,
+       "unit": "%"
+      }
+     ],
+     "expression": "E/(eff/100)",
+     "base": "e8b3586f4f30",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An electric motor provides 720 J of useful output energy. The efficiency of the motor is 80%.\n\nHow much electrical energy is supplied to the motor?",
+     "options": [
+      "9 J",
+      "576 J",
+      "900 J",
+      "57600 J"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "E",
+       "old": 900.0,
+       "new": 720.0,
+       "unit": "J"
+      },
+      {
+       "name": "eff",
+       "old": 60.0,
+       "new": 80.0,
+       "unit": "%"
+      }
+     ],
+     "expression": "E/(eff/100)",
+     "base": "e8b3586f4f30",
+     "prompt_v": 1,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [],
+     "solve": "agree",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "e8b3586f4f30",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q458",
+   "original": {
+    "stem": "An object, initially at rest, is dropped from a height of 12.0 m. The change in gravitational potential energy when it falls to the ground is 565 J.\n\nThe frictional forces are negligible.\n\nWhat is its speed when it hits the ground?",
+    "options": [
+     "4.71 m/s",
+     "15.5 m/s",
+     "47.1 m/s",
+     "240 m/s"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0185,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "An object, initially at rest, is dropped from a height of 20.0 m. The change in gravitational potential energy when it falls to the ground is 840 J.\n\nThe frictional forces are negligible.\n\nWhat is its speed when it hits the ground?",
+     "options": [
+      "4.20 m/s",
+      "20.0 m/s",
+      "42.0 m/s",
+      "400 m/s"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "h",
+       "old": 12.0,
+       "new": 20.0,
+       "unit": "m"
+      },
+      {
+       "name": "E",
+       "old": 565.0,
+       "new": 840.0,
+       "unit": "J"
+      }
+     ],
+     "expression": "sqrt(2*10*h)",
+     "base": "52509a405e95",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An object, initially at rest, is dropped from a height of 8.00 m. The change in gravitational potential energy when it falls to the ground is 360 J.\n\nThe frictional forces are negligible.\n\nWhat is its speed when it hits the ground?",
+     "options": [
+      "4.50 m/s",
+      "12.6 m/s",
+      "45.0 m/s",
+      "160 m/s"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "h",
+       "old": 12.0,
+       "new": 8.0,
+       "unit": "m"
+      },
+      {
+       "name": "E",
+       "old": 565.0,
+       "new": 360.0,
+       "unit": "J"
+      }
+     ],
+     "expression": "sqrt(2*10*h)",
+     "base": "52509a405e95",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An object, initially at rest, is dropped from a height of 18.0 m. The change in gravitational potential energy when it falls to the ground is 450 J.\n\nThe frictional forces are negligible.\n\nWhat is its speed when it hits the ground?",
+     "options": [
+      "2.50 m/s",
+      "19.0 m/s",
+      "25.0 m/s",
+      "360 m/s"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "h",
+       "old": 12.0,
+       "new": 18.0,
+       "unit": "m"
+      },
+      {
+       "name": "E",
+       "old": 565.0,
+       "new": 450.0,
+       "unit": "J"
+      }
+     ],
+     "expression": "sqrt(2*10*h)",
+     "base": "52509a405e95",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "52509a405e95",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q510",
+   "original": {
+    "stem": "The pressure due to the liquid on an object immersed in that liquid is 4500 Pa.\n\nThe density of the liquid is 900 kg/m^{3}.\n\nWhat is the depth of the object below the surface of the liquid?",
+    "options": [
+     "0.5 cm",
+     "2.0 cm",
+     "50 cm",
+     "200 cm"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0103,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The pressure due to the liquid on an object immersed in that liquid is 6000 Pa.\n\nThe density of the liquid is 800 kg/m^{3}.\n\nWhat is the depth of the object below the surface of the liquid?",
+     "options": [
+      "0.75 cm",
+      "1.3 cm",
+      "75 cm",
+      "130 cm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 4500.0,
+       "new": 6000.0,
+       "unit": "Pa"
+      },
+      {
+       "name": "rho",
+       "old": 900.0,
+       "new": 800.0,
+       "unit": "kg/m^{3}"
+      }
+     ],
+     "expression": "p/(rho*10)*100",
+     "base": "64f09c5f7177",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The pressure due to the liquid on an object immersed in that liquid is 3600 Pa.\n\nThe density of the liquid is 1200 kg/m^{3}.\n\nWhat is the depth of the object below the surface of the liquid?",
+     "options": [
+      "0.30 cm",
+      "3.3 cm",
+      "30 cm",
+      "330 cm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 4500.0,
+       "new": 3600.0,
+       "unit": "Pa"
+      },
+      {
+       "name": "rho",
+       "old": 900.0,
+       "new": 1200.0,
+       "unit": "kg/m^{3}"
+      }
+     ],
+     "expression": "p/(rho*10)*100",
+     "base": "64f09c5f7177",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The pressure due to the liquid on an object immersed in that liquid is 7200 Pa.\n\nThe density of the liquid is 1000 kg/m^{3}.\n\nWhat is the depth of the object below the surface of the liquid?",
+     "options": [
+      "0.72 cm",
+      "1.4 cm",
+      "72 cm",
+      "140 cm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 4500.0,
+       "new": 7200.0,
+       "unit": "Pa"
+      },
+      {
+       "name": "rho",
+       "old": 900.0,
+       "new": 1000.0,
+       "unit": "kg/m^{3}"
+      }
+     ],
+     "expression": "p/(rho*10)*100",
+     "base": "64f09c5f7177",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "64f09c5f7177",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q654",
+   "original": {
+    "stem": "100 g of water at 25 °C is poured into an insulated cup. 50 g of ice at 0 °C is added to the water. The water is stirred until the temperature of the water has fallen to 0 °C.\n\n18 g of ice remains unmelted.\n\nThe specific heat capacity of water is 4.2 J/g °C.\n\nWhich value does this experiment give for the specific latent heat of fusion of ice?",
+    "options": [
+     "210 J/g",
+     "330 J/g",
+     "580 J/g",
+     "770 J/g"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0482,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "120 g of water at 20 °C is poured into an insulated cup. 40 g of ice at 0 °C is added to the water. The water is stirred until the temperature of the water has fallen to 0 °C.\n\n10 g of ice remains unmelted.\n\nThe specific heat capacity of water is 4.2 J/g °C.\n\nWhich value does this experiment give for the specific latent heat of fusion of ice?",
+     "options": [
+      "250 J/g",
+      "340 J/g",
+      "1000 J/g",
+      "1300 J/g"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "mw",
+       "old": 100.0,
+       "new": 120.0,
+       "unit": "g"
+      },
+      {
+       "name": "T",
+       "old": 25.0,
+       "new": 20.0,
+       "unit": "°C"
+      },
+      {
+       "name": "mi",
+       "old": 50.0,
+       "new": 40.0,
+       "unit": "g"
+      },
+      {
+       "name": "mr",
+       "old": 18.0,
+       "new": 10.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "mw*4.2*T/(mi-mr)",
+     "base": "8d49929b0297",
+     "prompt_v": 1,
+     "problems": [
+      "the correct answer is (almost) the same number as the original's"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "200 g of water at 15 °C is poured into an insulated cup. 80 g of ice at 0 °C is added to the water. The water is stirred until the temperature of the water has fallen to 0 °C.\n\n30 g of ice remains unmelted.\n\nThe specific heat capacity of water is 4.2 J/g °C.\n\nWhich value does this experiment give for the specific latent heat of fusion of ice?",
+     "options": [
+      "160 J/g",
+      "250 J/g",
+      "420 J/g",
+      "560 J/g"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "mw",
+       "old": 100.0,
+       "new": 200.0,
+       "unit": "g"
+      },
+      {
+       "name": "T",
+       "old": 25.0,
+       "new": 15.0,
+       "unit": "°C"
+      },
+      {
+       "name": "mi",
+       "old": 50.0,
+       "new": 80.0,
+       "unit": "g"
+      },
+      {
+       "name": "mr",
+       "old": 18.0,
+       "new": 30.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "mw*4.2*T/(mi-mr)",
+     "base": "8d49929b0297",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "80 g of water at 40 °C is poured into an insulated cup. 60 g of ice at 0 °C is added to the water. The water is stirred until the temperature of the water has fallen to 0 °C.\n\n12 g of ice remains unmelted.\n\nThe specific heat capacity of water is 4.2 J/g °C.\n\nWhich value does this experiment give for the specific latent heat of fusion of ice?",
+     "options": [
+      "220 J/g",
+      "280 J/g",
+      "360 J/g",
+      "1100 J/g"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "mw",
+       "old": 100.0,
+       "new": 80.0,
+       "unit": "g"
+      },
+      {
+       "name": "T",
+       "old": 25.0,
+       "new": 40.0,
+       "unit": "°C"
+      },
+      {
+       "name": "mi",
+       "old": 50.0,
+       "new": 60.0,
+       "unit": "g"
+      },
+      {
+       "name": "mr",
+       "old": 18.0,
+       "new": 12.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "mw*4.2*T/(mi-mr)",
+     "base": "8d49929b0297",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "the wording changed a lot, not just the numbers"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "120 g of water at 20 °C is poured into an insulated cup. 60 g of ice at 0 °C is added to the water. The water is stirred until the temperature of the water has fallen to 0 °C.\n\n24 g of ice remains unmelted.\n\nThe specific heat capacity of water is 4.2 J/g °C.\n\nWhich value does this experiment give for the specific latent heat of fusion of ice?",
+     "options": [
+      "170 J/g",
+      "280 J/g",
+      "420 J/g",
+      "450 J/g"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "mw",
+       "old": 100.0,
+       "new": 120.0,
+       "unit": "g"
+      },
+      {
+       "name": "T",
+       "old": 25.0,
+       "new": 20.0,
+       "unit": "°C"
+      },
+      {
+       "name": "mi",
+       "old": 50.0,
+       "new": 60.0,
+       "unit": "g"
+      },
+      {
+       "name": "mr",
+       "old": 18.0,
+       "new": 24.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "mw*4.2*T/(mi-mr)",
+     "base": "8d49929b0297",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "200 g of water at 40 °C is poured into an insulated cup. 100 g of ice at 0 °C is added to the water. The water is stirred until the temperature of the water has fallen to 0 °C.\n\n30 g of ice remains unmelted.\n\nThe specific heat capacity of water is 4.2 J/g °C.\n\nWhich value does this experiment give for the specific latent heat of fusion of ice?",
+     "options": [
+      "340 J/g",
+      "480 J/g",
+      "820 J/g",
+      "1100 J/g"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "mw",
+       "old": 100.0,
+       "new": 200.0,
+       "unit": "g"
+      },
+      {
+       "name": "T",
+       "old": 25.0,
+       "new": 40.0,
+       "unit": "°C"
+      },
+      {
+       "name": "mi",
+       "old": 50.0,
+       "new": 100.0,
+       "unit": "g"
+      },
+      {
+       "name": "mr",
+       "old": 18.0,
+       "new": 30.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "mw*4.2*T/(mi-mr)",
+     "base": "8d49929b0297",
+     "prompt_v": 1,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [],
+     "solve": "agree",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "8d49929b0297",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q794",
+   "original": {
+    "stem": "An earthquake-monitoring station records the arrival of 16 complete waves of an earthquake wave in 20 s.\n\nThe speed of the earthquake wave is 6.0 km/s.\n\nWhat is the wavelength of the earthquake wave?",
+    "options": [
+     "1.3 × 10^{-4} m",
+     "2.1 × 10^{-4} m",
+     "4.8 × 10^{3} m",
+     "7.5 × 10^{3} m"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0243,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "An earthquake-monitoring station records the arrival of 9 complete waves of an earthquake wave in 25 s.\n\nThe speed of the earthquake wave is 3.6 km/s.\n\nWhat is the wavelength of the earthquake wave?",
+     "options": [
+      "1.0 × 10^{-4} m",
+      "7.7 × 10^{-4} m",
+      "1.3 × 10^{3} m",
+      "1.0 × 10^{4} m"
+     ],
+     "answer": "D",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 16.0,
+       "new": 9.0,
+       "unit": ""
+      },
+      {
+       "name": "t",
+       "old": 20.0,
+       "new": 25.0,
+       "unit": "s"
+      },
+      {
+       "name": "v",
+       "old": 6.0,
+       "new": 3.6,
+       "unit": "km/s"
+      }
+     ],
+     "expression": "v*1000/(n/t)",
+     "base": "b86a1bb96544",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An earthquake-monitoring station records the arrival of 21 complete waves of an earthquake wave in 30 s.\n\nThe speed of the earthquake wave is 4.2 km/s.\n\nWhat is the wavelength of the earthquake wave?",
+     "options": [
+      "1.7 × 10^{-4} m",
+      "3.4 × 10^{-4} m",
+      "2.9 × 10^{3} m",
+      "6.0 × 10^{3} m"
+     ],
+     "answer": "D",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 16.0,
+       "new": 21.0,
+       "unit": ""
+      },
+      {
+       "name": "t",
+       "old": 20.0,
+       "new": 30.0,
+       "unit": "s"
+      },
+      {
+       "name": "v",
+       "old": 6.0,
+       "new": 4.2,
+       "unit": "km/s"
+      }
+     ],
+     "expression": "v*1000/(n/t)",
+     "base": "b86a1bb96544",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An earthquake-monitoring station records the arrival of 10 complete waves of an earthquake wave in 40 s.\n\nThe speed of the earthquake wave is 8.0 km/s.\n\nWhat is the wavelength of the earthquake wave?",
+     "options": [
+      "3.1 × 10^{-5} m",
+      "5.0 × 10^{-4} m",
+      "2.0 × 10^{3} m",
+      "3.2 × 10^{4} m"
+     ],
+     "answer": "D",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 16.0,
+       "new": 10.0,
+       "unit": ""
+      },
+      {
+       "name": "t",
+       "old": 20.0,
+       "new": 40.0,
+       "unit": "s"
+      },
+      {
+       "name": "v",
+       "old": 6.0,
+       "new": 8.0,
+       "unit": "km/s"
+      }
+     ],
+     "expression": "v*1000/(n/t)",
+     "base": "b86a1bb96544",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: A wave speed of 8.0 km/s is at the high end for earthquake waves, but plausible."
+     ],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "b86a1bb96544",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q859",
+   "original": {
+    "stem": "Light from a torch is incident on a plane mirror. The angle of incidence is 38°.\n\nWhat is the angle of reflection?",
+    "options": [
+     "38°",
+     "52°",
+     "76°",
+     "142°"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0071,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "Light from a torch is incident on a plane mirror. The angle of incidence is 26°.\n\nWhat is the angle of reflection?",
+     "options": [
+      "26°",
+      "64°",
+      "52°",
+      "154°"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "i",
+       "old": 38.0,
+       "new": 26.0,
+       "unit": "°"
+      }
+     ],
+     "expression": "i",
+     "base": "2aaba419fdc5",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "Light from a torch is incident on a plane mirror. The angle of incidence is 44°.\n\nWhat is the angle of reflection?",
+     "options": [
+      "44°",
+      "46°",
+      "88°",
+      "136°"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "i",
+       "old": 38.0,
+       "new": 44.0,
+       "unit": "°"
+      }
+     ],
+     "expression": "i",
+     "base": "2aaba419fdc5",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "Light from a torch is incident on a plane mirror. The angle of incidence is 31°.\n\nWhat is the angle of reflection?",
+     "options": [
+      "31°",
+      "59°",
+      "62°",
+      "149°"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "i",
+       "old": 38.0,
+       "new": 31.0,
+       "unit": "°"
+      }
+     ],
+     "expression": "i",
+     "base": "2aaba419fdc5",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "2aaba419fdc5",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1397",
+   "original": {
+    "stem": "An a.c. generator contains a coil that rotates at a rate of 4500 revolutions per minute.\n\nWhat is the frequency of the alternating current?",
+    "options": [
+     "1.25 Hz",
+     "75 Hz",
+     "150 Hz",
+     "4500 Hz"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0081,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "An a.c. generator contains a coil that rotates at a rate of 3600 revolutions per minute.\n\nWhat is the frequency of the alternating current?",
+     "options": [
+      "1.67 Hz",
+      "60 Hz",
+      "120 Hz",
+      "3600 Hz"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 4500.0,
+       "new": 3600.0,
+       "unit": "revolutions per minute"
+      }
+     ],
+     "expression": "n/60",
+     "base": "af581838bd15",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An a.c. generator contains a coil that rotates at a rate of 6000 revolutions per minute.\n\nWhat is the frequency of the alternating current?",
+     "options": [
+      "1.67 Hz",
+      "100 Hz",
+      "200 Hz",
+      "6000 Hz"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 4500.0,
+       "new": 6000.0,
+       "unit": "revolutions per minute"
+      }
+     ],
+     "expression": "n/60",
+     "base": "af581838bd15",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An a.c. generator contains a coil that rotates at a rate of 1800 revolutions per minute.\n\nWhat is the frequency of the alternating current?",
+     "options": [
+      "3.33 Hz",
+      "30 Hz",
+      "60 Hz",
+      "1800 Hz"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 4500.0,
+       "new": 1800.0,
+       "unit": "revolutions per minute"
+      }
+     ],
+     "expression": "n/60",
+     "base": "af581838bd15",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "af581838bd15",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1571",
+   "original": {
+    "stem": "The nuclide notation for an isotope of silver is ^{109}_{47}Ag.\n\nHow many nucleons are in a nucleus of this isotope?",
+    "options": [
+     "47",
+     "62",
+     "109",
+     "156"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0079,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The nuclide notation for an isotope of copper is ^{65}_{29}Cu.\n\nHow many nucleons are in a nucleus of this isotope?",
+     "options": [
+      "29",
+      "36",
+      "65",
+      "94"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 109.0,
+       "new": 65.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 47.0,
+       "new": 29.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A",
+     "base": "21a28bf6bbe2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The nuclide notation for an isotope of iron is ^{56}_{26}Fe.\n\nHow many nucleons are in a nucleus of this isotope?",
+     "options": [
+      "26",
+      "30",
+      "56",
+      "82"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 109.0,
+       "new": 56.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 47.0,
+       "new": 26.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A",
+     "base": "21a28bf6bbe2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The nuclide notation for an isotope of lead is ^{208}_{82}Pb.\n\nHow many nucleons are in a nucleus of this isotope?",
+     "options": [
+      "82",
+      "126",
+      "208",
+      "290"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 109.0,
+       "new": 208.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 47.0,
+       "new": 82.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A",
+     "base": "21a28bf6bbe2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "21a28bf6bbe2",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1763",
+   "original": {
+    "stem": "The radioactive isotope radon, ^{222}_{86}Rn, is an alpha (α) emitter.\n\nDuring this radioactive decay, an isotope of polonium, Po, is produced.\n\nHow many neutrons does a nucleus of this isotope of polonium contain?",
+    "options": [
+     "130",
+     "132",
+     "134",
+     "136"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0309,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The radioactive isotope radium, ^{226}_{88}Ra, is an alpha (α) emitter.\n\nDuring this radioactive decay, an isotope of radon, Rn, is produced.\n\nHow many neutrons does a nucleus of this isotope of radon contain?",
+     "options": [
+      "134",
+      "136",
+      "138",
+      "140"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 222.0,
+       "new": 226.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 86.0,
+       "new": 88.0,
+       "unit": ""
+      }
+     ],
+     "expression": "(A-4)-(Z-2)",
+     "base": "8dac1ebfa0d9",
+     "prompt_v": 1,
+     "problems": [
+      "no quantity changed by at least 10%",
+      "the correct answer is (almost) the same number as the original's"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The radioactive isotope uranium, ^{238}_{92}U, is an alpha (α) emitter.\n\nDuring this radioactive decay, an isotope of thorium, Th, is produced.\n\nHow many neutrons does a nucleus of this isotope of thorium contain?",
+     "options": [
+      "140",
+      "142",
+      "144",
+      "146"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 222.0,
+       "new": 238.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 86.0,
+       "new": 92.0,
+       "unit": ""
+      }
+     ],
+     "expression": "(A-4)-(Z-2)",
+     "base": "8dac1ebfa0d9",
+     "prompt_v": 1,
+     "problems": [
+      "no quantity changed by at least 10%"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The radioactive isotope thorium, ^{230}_{90}Th, is an alpha (α) emitter.\n\nDuring this radioactive decay, an isotope of radium, Ra, is produced.\n\nHow many neutrons does a nucleus of this isotope of radium contain?",
+     "options": [
+      "134",
+      "136",
+      "138",
+      "140"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 222.0,
+       "new": 230.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 86.0,
+       "new": 90.0,
+       "unit": ""
+      }
+     ],
+     "expression": "(A-4)-(Z-2)",
+     "base": "8dac1ebfa0d9",
+     "prompt_v": 1,
+     "problems": [
+      "no quantity changed by at least 10%",
+      "the correct answer is (almost) the same number as the original's",
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The radioactive isotope samarium, ^{147}_{62}Sm, is an alpha (α) emitter.\n\nDuring this radioactive decay, an isotope of neodymium, Nd, is produced.\n\nHow many neutrons does a nucleus of this isotope of neodymium contain?",
+     "options": [
+      "79",
+      "81",
+      "83",
+      "85"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 222.0,
+       "new": 147.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 86.0,
+       "new": 62.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A-Z-2",
+     "base": "8dac1ebfa0d9",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The radioactive isotope hafnium, ^{174}_{72}Hf, is an alpha (α) emitter.\n\nDuring this radioactive decay, an isotope of ytterbium, Yb, is produced.\n\nHow many neutrons does a nucleus of this isotope of ytterbium contain?",
+     "options": [
+      "96",
+      "98",
+      "100",
+      "102"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 222.0,
+       "new": 174.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 86.0,
+       "new": 72.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A-Z-2",
+     "base": "8dac1ebfa0d9",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The radioactive isotope platinum, ^{190}_{78}Pt, is an alpha (α) emitter.\n\nDuring this radioactive decay, an isotope of osmium, Os, is produced.\n\nHow many neutrons does a nucleus of this isotope of osmium contain?",
+     "options": [
+      "106",
+      "108",
+      "110",
+      "112"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 222.0,
+       "new": 190.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 86.0,
+       "new": 78.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A-Z-2",
+     "base": "8dac1ebfa0d9",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The radioactive isotope tellurium, ^{108}_{52}Te, is an alpha (α) emitter.\n\nDuring this radioactive decay, an isotope of tin, Sn, is produced.\n\nHow many neutrons does a nucleus of this isotope of tin contain?",
+     "options": [
+      "50",
+      "52",
+      "54",
+      "56"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 222.0,
+       "new": 108.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 86.0,
+       "new": 52.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A-Z-2",
+     "base": "8dac1ebfa0d9",
+     "prompt_v": 1,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [],
+     "solve": "agree",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "8dac1ebfa0d9",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q1846",
+   "original": {
+    "stem": "The Earth orbits the Sun once in approximately 365 days.\n\nThe average radius of the orbit is 1.5 × 10^{11} m.\n\nWhat is the average orbital speed of the Earth?",
+    "options": [
+     "3.0 × 10^{4} m/s",
+     "1.1 × 10^{8} m/s",
+     "2.6 × 10^{9} m/s",
+     "1.3 × 10^{15} m/s"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0204,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "Mars orbits the Sun once in approximately 687 days.\n\nThe average radius of the orbit is 2.3 × 10^{11} m.\n\nWhat is the average orbital speed of Mars?",
+     "options": [
+      "2.4 × 10^{4} m/s",
+      "8.8 × 10^{7} m/s",
+      "2.1 × 10^{9} m/s",
+      "3.8 × 10^{15} m/s"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "T",
+       "old": 365.0,
+       "new": 687.0,
+       "unit": "days"
+      },
+      {
+       "name": "r",
+       "old": 150000000000.0,
+       "new": 230000000000.0,
+       "unit": "m"
+      }
+     ],
+     "expression": "2*pi*r/(T*24*3600)",
+     "base": "b8ebc387539e",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "Venus orbits the Sun once in approximately 225 days.\n\nThe average radius of the orbit is 1.1 × 10^{11} m.\n\nWhat is the average orbital speed of Venus?",
+     "options": [
+      "3.6 × 10^{4} m/s",
+      "1.3 × 10^{8} m/s",
+      "3.1 × 10^{9} m/s",
+      "5.9 × 10^{14} m/s"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "T",
+       "old": 365.0,
+       "new": 225.0,
+       "unit": "days"
+      },
+      {
+       "name": "r",
+       "old": 150000000000.0,
+       "new": 110000000000.0,
+       "unit": "m"
+      }
+     ],
+     "expression": "2*pi*r/(T*24*3600)",
+     "base": "b8ebc387539e",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "Mercury orbits the Sun once in approximately 88 days.\n\nThe average radius of the orbit is 5.8 × 10^{10} m.\n\nWhat is the average orbital speed of Mercury?",
+     "options": [
+      "4.8 × 10^{4} m/s",
+      "1.7 × 10^{8} m/s",
+      "4.1 × 10^{9} m/s",
+      "1.2 × 10^{14} m/s"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "T",
+       "old": 365.0,
+       "new": 88.0,
+       "unit": "days"
+      },
+      {
+       "name": "r",
+       "old": 150000000000.0,
+       "new": 58000000000.0,
+       "unit": "m"
+      }
+     ],
+     "expression": "2*pi*r/(T*24*3600)",
+     "base": "b8ebc387539e",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "b8ebc387539e",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1962",
+   "original": {
+    "stem": "An atom of boron contains 5 protons and 5 electrons. The nucleon number of the atom is 11.\n\nHow many neutrons are there in the atom?",
+    "options": [
+     "5",
+     "6",
+     "11",
+     "16"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0076,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "An atom of nitrogen contains 7 protons and 7 electrons. The nucleon number of the atom is 15.\n\nHow many neutrons are there in the atom?",
+     "options": [
+      "7",
+      "8",
+      "15",
+      "22"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 5.0,
+       "new": 7.0,
+       "unit": ""
+      },
+      {
+       "name": "A",
+       "old": 11.0,
+       "new": 15.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A-p",
+     "base": "3af5126701b7",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An atom of sodium contains 11 protons and 11 electrons. The nucleon number of the atom is 23.\n\nHow many neutrons are there in the atom?",
+     "options": [
+      "11",
+      "12",
+      "23",
+      "34"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 5.0,
+       "new": 11.0,
+       "unit": ""
+      },
+      {
+       "name": "A",
+       "old": 11.0,
+       "new": 23.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A-p",
+     "base": "3af5126701b7",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An atom of phosphorus contains 15 protons and 15 electrons. The nucleon number of the atom is 31.\n\nHow many neutrons are there in the atom?",
+     "options": [
+      "15",
+      "16",
+      "31",
+      "46"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 5.0,
+       "new": 15.0,
+       "unit": ""
+      },
+      {
+       "name": "A",
+       "old": 11.0,
+       "new": 31.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A-p",
+     "base": "3af5126701b7",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "3af5126701b7",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q2129",
+   "original": {
+    "stem": "When a pendulum passes a marker, a timer displays 1 minute 30 seconds.\n\nThe pendulum passes the marker 12 more times from the same direction.\n\nOn the final pass, the timer displays a time of 2 minutes 18 seconds.\n\nWhat is the time period of oscillation of the pendulum?",
+    "options": [
+     "4.0 s",
+     "4.4 s",
+     "7.5 s",
+     "12 s"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0216,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "When a pendulum passes a marker, a timer displays 1 minute 10 seconds.\n\nThe pendulum passes the marker 9 more times from the same direction.\n\nOn the final pass, the timer displays a time of 1 minute 55 seconds.\n\nWhat is the time period of oscillation of the pendulum?",
+     "options": [
+      "5.0 s",
+      "5.6 s",
+      "7.8 s",
+      "13 s"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "t1",
+       "old": 90.0,
+       "new": 70.0,
+       "unit": "s"
+      },
+      {
+       "name": "t2",
+       "old": 138.0,
+       "new": 115.0,
+       "unit": "s"
+      },
+      {
+       "name": "n",
+       "old": 12.0,
+       "new": 9.0,
+       "unit": ""
+      }
+     ],
+     "expression": "(t2-t1)/n",
+     "base": "2ed4fa86ddda",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "t1 = 70 does not appear in the new question text",
+      "t2 = 115 does not appear in the new question text"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "When a pendulum passes a marker, a timer displays 2 minutes 5 seconds.\n\nThe pendulum passes the marker 15 more times from the same direction.\n\nOn the final pass, the timer displays a time of 2 minutes 50 seconds.\n\nWhat is the time period of oscillation of the pendulum?",
+     "options": [
+      "3.0 s",
+      "3.2 s",
+      "8.3 s",
+      "11 s"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "t1",
+       "old": 90.0,
+       "new": 125.0,
+       "unit": "s"
+      },
+      {
+       "name": "t2",
+       "old": 138.0,
+       "new": 170.0,
+       "unit": "s"
+      },
+      {
+       "name": "n",
+       "old": 12.0,
+       "new": 15.0,
+       "unit": ""
+      }
+     ],
+     "expression": "(t2-t1)/n",
+     "base": "2ed4fa86ddda",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "t1 = 125 does not appear in the new question text",
+      "t2 = 170 does not appear in the new question text",
+      "the wording changed a lot, not just the numbers"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "When a pendulum passes a marker, a timer displays 2 minutes 40 seconds.\n\nThe pendulum passes the marker 8 more times from the same direction.\n\nOn the final pass, the timer displays a time of 3 minutes 28 seconds.\n\nWhat is the time period of oscillation of the pendulum?",
+     "options": [
+      "6.0 s",
+      "6.9 s",
+      "20 s",
+      "26 s"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "t1",
+       "old": 90.0,
+       "new": 160.0,
+       "unit": "s"
+      },
+      {
+       "name": "t2",
+       "old": 138.0,
+       "new": 208.0,
+       "unit": "s"
+      },
+      {
+       "name": "n",
+       "old": 12.0,
+       "new": 8.0,
+       "unit": ""
+      }
+     ],
+     "expression": "(t2-t1)/n",
+     "base": "2ed4fa86ddda",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "t1 = 160 does not appear in the new question text",
+      "t2 = 208 does not appear in the new question text",
+      "the wording changed a lot, not just the numbers"
+     ],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "2ed4fa86ddda",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "q52",
+   "original": {
+    "stem": "An aircraft is moving at 60 m/s in a northerly direction when a cross-wind from the east starts to blow. The speed of the wind is 13 m/s.\n\nWhat is the magnitude of the aircraft's velocity when the wind is blowing?",
+    "options": [
+     "47 m/s",
+     "59 m/s",
+     "61 m/s",
+     "73 m/s"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0143,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A boat crosses a river at 60 m/s relative to the water, pointing directly north. The river current flows from the east at 13 m/s. The boat's heading is not changed.\n\nWhat is the magnitude of the boat's velocity relative to the ground?",
+     "options": [
+      "47 m/s",
+      "59 m/s",
+      "61 m/s",
+      "73 m/s"
+     ],
+     "answer": "C",
+     "setting": "Fast boat crossing a river with a current",
+     "quantities": [],
+     "expression": "",
+     "base": "39f953344622",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: A boat at 60 m/s (216 km/h) and a 13 m/s river current are unrealistic."
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A rocket sled on a flat test track moves at 60 m/s due north. A steady side wind from the east, with a speed of 13 m/s, then pushes the sled sideways so that it also moves east-to-west at 13 m/s relative to the ground. Its northward speed stays at 60 m/s.\n\nWhat is the magnitude of the sled's velocity after the side wind starts?",
+     "options": [
+      "47 m/s",
+      "59 m/s",
+      "61 m/s",
+      "73 m/s"
+     ],
+     "answer": "C",
+     "setting": "Rocket sled pushed by side wind on a test track",
+     "quantities": [],
+     "expression": "",
+     "base": "39f953344622",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A hot air balloon is drifting north at 60 m/s relative to the ground in a strong jet stream. A new wind from the east then blows at 13 m/s and adds a sideways velocity to the balloon. The northward velocity does not change.\n\nWhat is the magnitude of the balloon's velocity once the new wind is acting?",
+     "options": [
+      "47 m/s",
+      "59 m/s",
+      "61 m/s",
+      "73 m/s"
+     ],
+     "answer": "C",
+     "setting": "Balloon in a jet stream hit by a side wind",
+     "quantities": [],
+     "expression": "",
+     "base": "39f953344622",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: A balloon drifting at 60 m/s (216 km/h) is unrealistically fast, even in a jet stream."
+     ],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "39f953344622",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "q1948",
+   "original": {
+    "stem": "The speed of light in a material is 50% of the speed of light in air.\n\nWhat is the refractive index of the material?",
+    "options": [
+     "0.5",
+     "2.0",
+     "6.0 × 10^{8}",
+     "1.5 × 10^{8}"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0089,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A beam of light travels through a block of clear plastic. The speed of light in the plastic is 50% of its speed in air.\n\nWhat is the refractive index of the plastic?",
+     "options": [
+      "0.5",
+      "2.0",
+      "6.0 x 10^{8}",
+      "1.5 x 10^{8}"
+     ],
+     "answer": "B",
+     "setting": "Clear plastic block in a lab",
+     "quantities": [],
+     "expression": "",
+     "base": "32af26afe811",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: Plastic with n = 2.0 is higher than typical plastics (about 1.5)."
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A diver shines a torch into a swimming pool. In a certain liquid used in an experiment, the speed of light is 50% of its speed in air.\n\nWhat is the refractive index of this liquid?",
+     "options": [
+      "0.5",
+      "2.0",
+      "6.0 x 10^{8}",
+      "1.5 x 10^{8}"
+     ],
+     "answer": "B",
+     "setting": "Light in an unusual liquid",
+     "quantities": [],
+     "expression": "",
+     "base": "32af26afe811",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: A liquid with n = 2.0 is unusually high; water is about 1.33."
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "An optical fibre maker tests a new type of glass. Light passes through the glass at a speed that is 50% of the speed of light in air.\n\nWhat is the refractive index of the glass?",
+     "options": [
+      "0.5",
+      "2.0",
+      "6.0 x 10^{8}",
+      "1.5 x 10^{8}"
+     ],
+     "answer": "B",
+     "setting": "Testing new glass for optical fibres",
+     "quantities": [],
+     "expression": "",
+     "base": "32af26afe811",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: Glass with n = 2.0 is higher than typical glass (about 1.5), though dense flint glass gets near."
+     ],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "32af26afe811",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "q130",
+   "original": {
+    "stem": "Which property of a body results from the effect of a gravitational field on its mass?",
+    "options": [
+     "the ability of the body to resist a change in motion",
+     "the density of the body",
+     "the volume of the body",
+     "the weight of the body"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "The question tests a definition (weight as gravitational force on mass); a different context would not change anything meaningful, and it names no object to vary.",
+   "variants": [],
+   "control": null,
+   "base": "a47f01cae700"
+  },
+  {
+   "kind": "context",
+   "id": "q329",
+   "original": {
+    "stem": "What is the relationship between the impulse acting on an object and the change in momentum of the object?",
+    "options": [
+     "impulse = change in momentum",
+     "impulse = change in momentum × time",
+     "impulse = change in momentum / time",
+     "impulse = change in momentum / mass"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0085,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A football player kicks a ball that is at rest, and the ball flies off. What is the relationship between the impulse the foot gives to the ball and the change in momentum of the ball?",
+     "options": [
+      "impulse = change in momentum",
+      "impulse = change in momentum × time",
+      "impulse = change in momentum / time",
+      "impulse = change in momentum / mass"
+     ],
+     "answer": "A",
+     "setting": "Football kicked by a player",
+     "quantities": [],
+     "expression": "",
+     "base": "da5b399200cd",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A tennis racket hits an incoming tennis ball and sends it back. What is the relationship between the impulse that the racket applies to the ball and the change in momentum of the ball?",
+     "options": [
+      "impulse = change in momentum",
+      "impulse = change in momentum × time",
+      "impulse = change in momentum / time",
+      "impulse = change in momentum / mass"
+     ],
+     "answer": "A",
+     "setting": "Tennis racket striking a ball",
+     "quantities": [],
+     "expression": "",
+     "base": "da5b399200cd",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A runaway shopping trolley rolling along a car park is stopped by a person who grabs it. What is the relationship between the impulse acting on the trolley and the change in momentum of the trolley?",
+     "options": [
+      "impulse = change in momentum",
+      "impulse = change in momentum × time",
+      "impulse = change in momentum / time",
+      "impulse = change in momentum / mass"
+     ],
+     "answer": "A",
+     "setting": "Stopping a rolling shopping trolley",
+     "quantities": [],
+     "expression": "",
+     "base": "da5b399200cd",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "da5b399200cd",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "q543",
+   "original": {
+    "stem": "Which statement describes thermal conduction in a metal by electrons?",
+    "options": [
+     "Atoms and electrons move freely throughout the metal.",
+     "Atoms and electrons vibrate about their fixed positions only.",
+     "Electrons move freely throughout the metal.",
+     "Electrons remain attached to atoms."
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "The question tests the specific mechanism of electron conduction in metals; changing the context would not alter the physics but there is no meaningful alternative setting.",
+   "variants": [],
+   "control": null,
+   "base": "83d911131bca"
+  },
+  {
+   "kind": "context",
+   "id": "q674",
+   "original": {
+    "stem": "An object of mass 800 g and specific heat capacity 250 J/(kg °C) is heated. It absorbs 5300 J of energy.\n\nWhat is the increase in temperature of the object?",
+    "options": [
+     "0.027 °C",
+     "17 °C",
+     "27 °C",
+     "17 000 °C"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0092,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A metal spoon of mass 800 g has a specific heat capacity of 250 J/(kg °C). It is placed in a bowl of hot soup and absorbs 5300 J of energy. What is the increase in temperature of the spoon?",
+     "options": [
+      "0.027 °C",
+      "17 °C",
+      "27 °C",
+      "17 000 °C"
+     ],
+     "answer": "C",
+     "setting": "Metal spoon in hot soup",
+     "quantities": [],
+     "expression": "",
+     "base": "1ccca7d87ef3",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: A metal spoon of 800 g with c = 250 J/(kg °C) is unrealistic; spoons are far lighter."
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A block of material used in a night storage heater has a mass of 800 g and a specific heat capacity of 250 J/(kg °C). The block takes in 5300 J of energy from an electric heating element. What is the rise in temperature of the block?",
+     "options": [
+      "0.027 °C",
+      "17 °C",
+      "27 °C",
+      "17 000 °C"
+     ],
+     "answer": "C",
+     "setting": "Block in electric storage heater",
+     "quantities": [],
+     "expression": "",
+     "base": "1ccca7d87ef3",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: Storage heater blocks have a much larger mass than 800 g and a higher specific heat capacity."
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A metal tray of mass 800 g and specific heat capacity 250 J/(kg °C) is left in bright sunshine. It absorbs 5300 J of energy from the Sun. By how much does the temperature of the tray increase?",
+     "options": [
+      "0.027 °C",
+      "17 °C",
+      "27 °C",
+      "17 000 °C"
+     ],
+     "answer": "C",
+     "setting": "Metal tray in sunshine",
+     "quantities": [],
+     "expression": "",
+     "base": "1ccca7d87ef3",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "1ccca7d87ef3",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "q762",
+   "original": {
+    "stem": "Why is the heating coil of a domestic immersion heater placed at the bottom of the tank?",
+    "options": [
+     "Cold water is less dense than hot water and therefore sinks.",
+     "Cold water is more dense than hot water and therefore rises.",
+     "Hot water is less dense than cold water and therefore rises.",
+     "Hot water is more dense than cold water and therefore sinks."
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0098,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "Why is the heating element of an electric kettle fitted at the bottom of the kettle?",
+     "options": [
+      "Cold water is less dense than hot water and therefore sinks.",
+      "Cold water is more dense than hot water and therefore rises.",
+      "Hot water is less dense than cold water and therefore rises.",
+      "Hot water is more dense than cold water and therefore sinks."
+     ],
+     "answer": "C",
+     "setting": "Electric kettle heating element",
+     "quantities": [],
+     "expression": "",
+     "base": "d8a832a08298",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A school laboratory uses a large metal tank of oil to warm samples. Why is the electric heater fixed near the bottom of the tank?",
+     "options": [
+      "Cold oil is less dense than hot oil and therefore sinks.",
+      "Cold oil is more dense than hot oil and therefore rises.",
+      "Hot oil is less dense than cold oil and therefore rises.",
+      "Hot oil is more dense than cold oil and therefore sinks."
+     ],
+     "answer": "C",
+     "setting": "Oil bath heater in laboratory",
+     "quantities": [],
+     "expression": "",
+     "base": "d8a832a08298",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A fish keeper fits a small heater into a tank of water so that the whole tank becomes warm. Why is the heater best placed near the bottom of the tank?",
+     "options": [
+      "Cold water is less dense than warm water and therefore sinks.",
+      "Cold water is more dense than warm water and therefore rises.",
+      "Warm water is less dense than cold water and therefore rises.",
+      "Warm water is more dense than cold water and therefore sinks."
+     ],
+     "answer": "C",
+     "setting": "Aquarium heater for fish tank",
+     "quantities": [],
+     "expression": "",
+     "base": "d8a832a08298",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "d8a832a08298",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "q963",
+   "original": {
+    "stem": "Visible light, X-rays and microwaves are all components of the electromagnetic spectrum.\n\nWhich statement about the waves is correct?",
+    "options": [
+     "In a vacuum, microwaves travel faster than visible light and have a shorter wavelength.",
+     "In a vacuum, microwaves travel at the same speed as visible light and have a shorter wavelength.",
+     "In a vacuum, X-rays travel faster than visible light and have a shorter wavelength.",
+     "In a vacuum, X-rays travel at the same speed as visible light and have a shorter wavelength."
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0012,
+   "applicable": false,
+   "reason": "The question tests specific facts about named EM waves (visible light, X-rays, microwaves); changing context would change the physics being tested.",
+   "variants": [],
+   "control": null,
+   "base": "c259ce523f44"
+  },
+  {
+   "kind": "context",
+   "id": "q1135",
+   "original": {
+    "stem": "Four wires are made of the same metal.\n\nWhich wire has the greatest resistance?",
+    "options": [
+     "a 100 cm long wire with a diameter of 3.0 mm",
+     "a 100 cm long wire with a diameter of 6.0 mm",
+     "a 10 cm long wire with a diameter of 3.0 mm",
+     "a 10 cm long wire with a diameter of 6.0 mm"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0226,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "Four heating elements for a toaster are made from the same alloy.\n\nWhich heating element has the greatest resistance?",
+     "options": [
+      "a 100 cm long strip with a width of 3.0 mm",
+      "a 100 cm long strip with a width of 6.0 mm",
+      "a 10 cm long strip with a width of 3.0 mm",
+      "a 10 cm long strip with a width of 6.0 mm"
+     ],
+     "answer": "A",
+     "setting": "Toaster heating elements",
+     "quantities": [],
+     "expression": "",
+     "base": "4b14bdaa07c0",
+     "prompt_v": 1,
+     "problems": [
+      "solver: Thickness of strips not stated, but assuming it is the same, A is still the only correct option."
+     ],
+     "notes": [],
+     "solve": "problem",
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "stem": "An electrician has four cables for an extension lead. All the cables are made of copper and each has a circular cross-section.\n\nWhich cable has the greatest resistance?",
+     "options": [
+      "a cable 100 cm long with a diameter of 3.0 mm",
+      "a cable 100 cm long with a diameter of 6.0 mm",
+      "a cable 10 cm long with a diameter of 3.0 mm",
+      "a cable 10 cm long with a diameter of 6.0 mm"
+     ],
+     "answer": "A",
+     "setting": "Copper extension lead cables",
+     "quantities": [],
+     "expression": "",
+     "base": "4b14bdaa07c0",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: A 10 cm or 100 cm cable is very short for an extension lead."
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A student tests four rods of the same graphite material, each with a circular cross-section, in a pencil-lead experiment.\n\nWhich rod has the greatest resistance?",
+     "options": [
+      "a rod 100 cm long with a diameter of 3.0 mm",
+      "a rod 100 cm long with a diameter of 6.0 mm",
+      "a rod 10 cm long with a diameter of 3.0 mm",
+      "a rod 10 cm long with a diameter of 6.0 mm"
+     ],
+     "answer": "A",
+     "setting": "Graphite rods in a school experiment",
+     "quantities": [],
+     "expression": "",
+     "base": "4b14bdaa07c0",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: A 100 cm, 6 mm graphite rod is unrealistic for pencil lead."
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "Four cylindrical copper cables are used to connect a garden light to a power supply. All four are at the same temperature.\n\nWhich cable has the greatest resistance?",
+     "options": [
+      "a 100 cm long cable with a diameter of 3.0 mm",
+      "a 100 cm long cable with a diameter of 6.0 mm",
+      "a 10 cm long cable with a diameter of 3.0 mm",
+      "a 10 cm long cable with a diameter of 6.0 mm"
+     ],
+     "answer": "A",
+     "setting": "Copper cables for a garden light",
+     "quantities": [],
+     "expression": "",
+     "base": "4b14bdaa07c0",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A student cuts four round rods from the same piece of iron to use in an electrical heater test. The rods are kept at the same temperature.\n\nWhich rod has the greatest electrical resistance between its two ends?",
+     "options": [
+      "a rod of length 100 cm and diameter 3.0 mm",
+      "a rod of length 100 cm and diameter 6.0 mm",
+      "a rod of length 10 cm and diameter 3.0 mm",
+      "a rod of length 10 cm and diameter 6.0 mm"
+     ],
+     "answer": "A",
+     "setting": "Iron rods in a heater test",
+     "quantities": [],
+     "expression": "",
+     "base": "4b14bdaa07c0",
+     "prompt_v": 1,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [],
+     "solve": "agree",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "4b14bdaa07c0",
+   "calls": 2
+  },
+  {
+   "kind": "context",
+   "id": "q1358",
+   "original": {
+    "stem": "What is the function of the split-ring commutator in an electric motor with a single rotating coil?",
+    "options": [
+     "to enable the motor to function with an a.c. source",
+     "to reverse the current in the coil once every revolution",
+     "to reverse the current in the coil whenever its plane becomes perpendicular to the magnetic field",
+     "to reverse the current in the coil whenever its plane is parallel with the magnetic field"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "The question tests knowledge of the split-ring commutator in a d.c. motor itself; a different context would change the physics being tested.",
+   "variants": [],
+   "control": null,
+   "base": "e9ebbf78d89e"
+  },
+  {
+   "kind": "context",
+   "id": "q1540",
+   "original": {
+    "stem": "Which observation provides evidence for the nuclear atom?",
+    "options": [
+     "attraction of opposite charges",
+     "emission of γ-rays during the decay of a radioactive nuclide",
+     "scattering of α-particles by thin metal foils",
+     "scattering of γ-rays by a thin metal foil"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "The question tests recall of a specific named experiment (alpha scattering by thin foil); changing the context would change the physics being tested.",
+   "variants": [],
+   "control": null,
+   "base": "263c78d90e33"
+  },
+  {
+   "kind": "context",
+   "id": "q1688",
+   "original": {
+    "stem": "The Sun transfers energy to the Earth through electromagnetic radiation.\n\nWhat are two of the parts of the electromagnetic spectrum to which most of the energy belongs?",
+    "options": [
+     "gamma rays and X-rays",
+     "infrared radiation and visible light",
+     "microwaves and visible light",
+     "radio waves and microwaves"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "The question tests specific knowledge about the Sun's radiation; changing the source would change the physics and the correct answer.",
+   "variants": [],
+   "control": null,
+   "base": "41e8d95c47bf"
+  },
+  {
+   "kind": "context",
+   "id": "q1831",
+   "original": {
+    "stem": "Thermal radiation is part of the electromagnetic spectrum.\n\nWhat is the name of this region of the spectrum?",
+    "options": [
+     "gamma rays",
+     "infrared",
+     "ultraviolet",
+     "visible light"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "The question tests a single fact (thermal radiation is infrared); any new context would not change it, so only the wording could vary.",
+   "variants": [],
+   "control": null,
+   "base": "b44de3ba80ce"
+  },
+  {
+   "kind": "context",
+   "id": "q2007",
+   "original": {
+    "stem": "Stars are powered by nuclear reactions that release energy.\n\nWhich statement describes the nuclear reaction in stable stars?",
+    "options": [
+     "Nuclear fission converts helium into hydrogen.",
+     "Nuclear fission converts hydrogen into helium.",
+     "Nuclear fusion converts helium into hydrogen.",
+     "Nuclear fusion converts hydrogen into helium."
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "The question tests specific knowledge of nuclear fusion in stable stars; changing the context would remove the physics being tested.",
+   "variants": [],
+   "control": null,
+   "base": "ed3c1d7808cc"
+  },
+  {
+   "kind": "context",
+   "id": "q2125",
+   "original": {
+    "stem": "Which change takes place in the nucleus when it decays by beta (β) emission?",
+    "options": [
+     "neutron + electron → proton",
+     "neutron → proton + electron",
+     "proton + electron → neutron",
+     "proton → neutron + electron"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "The question tests a specific nuclear process (beta decay); any different context would change the physics being tested.",
+   "variants": [],
+   "control": null,
+   "base": "62ceb68edfcf"
+  }
+ ],
+ "usd": 0.3339
+}
