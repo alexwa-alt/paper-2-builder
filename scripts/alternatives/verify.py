@@ -12,7 +12,7 @@ FUNCS = {"sqrt": math.sqrt, "sin": math.sin, "cos": math.cos, "tan": math.tan, "
          "degrees": math.degrees, "abs": abs}
 CONSTS = {"pi": math.pi}
 MAX_NODES = 80
-MAX_POWER = 12
+MAX_POWER = 400      # powers of ten such as 1.6e-19 or 10^23 are ordinary physics; floats keep them cheap and safe
 
 
 class Unsafe(ValueError):
@@ -57,7 +57,7 @@ def evaluate(expr, values):
             if abs(b) > MAX_POWER:
                 raise Unsafe("power too large")
             try:
-                r = a ** b
+                r = float(a) ** b if isinstance(a, int) and abs(b) > 12 else a ** b
             except (ZeroDivisionError, OverflowError) as e:
                 raise Unsafe("power failed") from e
             if isinstance(r, complex):

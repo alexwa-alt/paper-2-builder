@@ -133,8 +133,12 @@ def check_structure(orig, var):
     return problems, q
 
 
+FIG_TABLE_REF = re.compile(r"\b(Fig(ure|\.)?|Table)\s*\d+(\.\d+)?", re.I)
+
+
 def _numbers(q):
-    return [n for n in verify.numbers_in(_all_text(q)) if not (n == int(n) and 0 <= n <= 3)]
+    text = FIG_TABLE_REF.sub(" ", _all_text(q))                # "Fig. 1.1" and "Table 1" are labels, not data
+    return [n for n in verify.numbers_in(text) if not (n == int(n) and 0 <= n <= 3)]
 
 
 def calc_values(var):

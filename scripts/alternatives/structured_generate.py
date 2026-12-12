@@ -18,7 +18,7 @@ from . import structured_schema as ss
 from . import structured_verify as sv
 from .generate import fixed
 
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 SPARE = "not needed (enough variants already)"
 GOOD_FIG = {"graph", "grid", "circuit", "scale"}
 
@@ -54,7 +54,7 @@ def _contents(rules, rest):
 
 
 def ask_variants(engine, kind, orig, n, subject, extra=""):
-    rules = sp.rules(kind, subject)
+    rules = sp.rules(kind, subject, bool(orig.get("figures")))
     return engine.ask(_contents(rules, [sp.generate_prompt(orig, n, extra)]), ss.SBatch)
 
 

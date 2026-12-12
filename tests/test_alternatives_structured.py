@@ -323,3 +323,23 @@ def test_zero_mark_lead_in_part_shows_no_mark_label():
     html = grender.structured_html(q, []) if hasattr(grender, "structured_html") else None
     assert html is not None
     assert "[0]" not in html and "[1]" in html
+
+
+def test_powers_of_ten_are_accepted_in_working():
+    from alternatives import verify
+    assert verify.evaluate("13/(1.6*10^(-19))", {}) == pytest.approx(8.125e19)
+    assert verify.evaluate("3*10^8", {}) == 3e8
+    with pytest.raises(verify.Unsafe):
+        verify.evaluate("9^9999", {})
+
+
+def test_figure_labels_are_not_numbers_to_change():
+    orig = {"context": "On Fig. 1.1, sketch the graph. See Table 1.", "tables": [], "parts": [{"label": "(a)", "marks": 1, "text": "Use Fig. 1.2."}]}
+    assert sv._numbers(orig) == []
+
+
+def test_figure_rules_are_added_only_for_questions_with_figures():
+    from alternatives import structured_prompts as sp
+    assert "FIGURES" not in sp.rules("numbers", "Physics")
+    text = sp.rules("numbers", "Physics", True)
+    assert "FIGURES" in text and "thermistor" in text and "line 'straight' ONLY" in text
