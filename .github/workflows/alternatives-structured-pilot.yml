@@ -49,6 +49,19 @@ on:
         type: choice
         options: ["no", "yes"]
         default: "no"
+      offset:
+        description: "0 to 1: pick other questions than a run with 0"
+        default: "0"
+      store:
+        description: "Store the valid variants in the real variant bank"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
+      import_old:
+        description: "Also store the valid variants from the earlier full pilot reports"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
       bench:
         description: "Speed test of the real job: questions written with 1 worker and then with N (0 = skip)"
         default: "0"
@@ -94,12 +107,14 @@ jobs:
           FIGURES: ${{ inputs.figures }}
           BENCH: ${{ inputs.bench }}
           WORKERS: ${{ inputs.workers }}
+          OFFSET: ${{ inputs.offset }}
+          STORE: ${{ inputs.store }}
           COMPACT: ${{ inputs.compact }}
           PARALLEL: ${{ inputs.parallel }}
           NAME: ${{ inputs.name }}
         run: |
           python scripts/alternatives_structured_pilot.py --bank "$BANK" --both "$BOTH" --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
-            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --e2e "$E2E" --bench "$BENCH" --workers "$WORKERS" $([ "$COMPACT" = yes ] && echo --compact) --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
+            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --e2e "$E2E" --bench "$BENCH" --workers "$WORKERS" --offset "$OFFSET" $([ "$STORE" = yes ] && echo --store-out pilot-store.json) $([ "$COMPACT" = yes ] && echo --compact) --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
       - name: Show the report
         run: |
           f=$(grep -o 'pilot-reports/[A-Za-z0-9_-]*\.md' pilot.log | tail -1)
@@ -112,3 +127,16 @@ jobs:
           if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Structured alternatives pilot report"
           bash scripts/push_retry.sh
+      - name: Store the valid variants in the variant bank
+        if: ${{ inputs.store == 'yes' || inputs.import_old == 'yes' }}
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          BANK: ${{ inputs.bank }}
+          STORE: ${{ inputs.store }}
+          IMPORT_OLD: ${{ inputs.import_old }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ "$IMPORT_OLD" = yes ] && python scripts/alternatives_import.py --reports --push
+          [ "$STORE" = yes ] && [ -f pilot-store.json ] && python scripts/alternatives_import.py --bank "$BANK" --rows pilot-store.json --push
+          true
