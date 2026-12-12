@@ -169,6 +169,19 @@ def required_parts(orig):
         f"{p['label']} [{p['marks']}]" + (" (introduction only: keep its text, no mark points)" if not p["marks"] else "") for p in orig["parts"])
 
 
+def change_these(numbers):
+    """A line telling the AI which of the original's numbers must not come back (constants such as 3e8 or 9.8 may)."""
+    seen = []
+    for n in numbers:
+        t = f"{n:g}"
+        if t not in seen:
+            seen.append(t)
+    if not seen:
+        return ""
+    return ("These numbers are in the original. Your question must use DIFFERENT values for every one of them (do not keep any, and do "
+            "not just swap two of them): " + ", ".join(seen[:30]) + ". Physical constants and fixed set-up values such as axis steps may stay.")
+
+
 def generate_prompt(orig, n, extra=""):
     return (f"Write {n} different rewritten version{'s' if n != 1 else ''} of this question.\n" + required_parts(orig) + "\n"
             + (extra + "\n" if extra else "") + "\nORIGINAL QUESTION\n\n" + question_text(orig))

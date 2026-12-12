@@ -11,6 +11,7 @@ from . import structured_schema  # noqa: F401  (puts scripts/generator on sys.pa
 from . import verify
 
 import checks as gchecks  # noqa: E402  (scripts/generator/checks.py)
+import circuits  # noqa: E402  (scripts/generator/circuits.py)
 
 SUP = dict(zip("0123456789+-−()ni", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁽⁾ⁿⁱ"))
 SUB = dict(zip("0123456789+-−()aehijklmnoprstuvx", "₀₁₂₃₄₅₆₇₈₉₊₋₋₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ"))
@@ -83,13 +84,38 @@ def _all_text(q):
     return " ".join([q.get("context", ""), *cells, *[p["text"] for p in q["parts"]]])
 
 
-def clean_working(w, mark_points):
-    """(value, expression). The AI sometimes writes a worked line ('V = 9.0*2.0/6.0 = 3.0 V') where an expression is wanted. Read
-    × ÷ − as * / -, and if there are '=' signs take the first piece that is an expression whose value a mark point shows."""
-    norm = lambda s: s.replace("×", "*").replace("÷", "/").replace("−", "-").replace("–", "-").replace("—", "-").replace("·", "*").replace(",", "").strip()
-    w = norm(w)
+THOUSANDS = re.compile(r"(?<=\d)[ \u00a0\u2009](?=\d{3}(?!\d))")
+UNIT_TAIL = re.compile(r"\s*(?:%|[A-Za-zΩμ°]+(?:\s*/\s*[A-Za-z]+)?(?:\^?-?\d)?)\s*$")
+FLOORS = re.compile(r"\b(floor|ceil|round)\b")
+
+
+def _eval_piece(seg):
+    """The value of one piece of a worked line. A trailing unit or % is dropped (22.5 % -> 22.5) if the piece does not read as it is."""
     try:
-        return verify.evaluate(w, {}), w
+        return verify.evaluate(seg, {})
+    except (ValueError, KeyError, ZeroDivisionError, OverflowError):
+        bare = UNIT_TAIL.sub("", seg).strip()
+        if bare and bare != seg:
+            return verify.evaluate(bare, {}), bare
+        raise
+
+
+def clean_working(w, mark_points):
+    """(value, expression). The AI sometimes writes a worked line ('V = 9.0*2.0/6.0 = 3.0 V', 'floor(a/b)', '100 × 3600 / 16 000 = 22.5 %') where
+    an expression is wanted. Read × ÷ − as * / -, join digit groups ('16 000'), drop a trailing unit or %, and if there are '=' signs take the
+    first piece that is an expression whose value a mark point shows. floor/ceil/round are worked out here (the answer is then a plain number)."""
+    norm = lambda s: THOUSANDS.sub("", s.replace("×", "*").replace("÷", "/").replace("−", "-").replace("–", "-").replace("—", "-").replace("·", "*").replace(",", "").strip())
+    w = norm(w)
+
+    def read(seg):
+        got = _eval_piece(seg)
+        val, expr = (got, seg) if not isinstance(got, tuple) else got
+        if FLOORS.search(expr):
+            expr = f"{val:.10g}"
+        return val, expr
+
+    try:
+        return read(w)
     except (ValueError, KeyError, ZeroDivisionError, OverflowError):
         if "=" not in w:
             raise
@@ -97,16 +123,74 @@ def clean_working(w, mark_points):
     for seg in w.split("="):
         seg = seg.strip()
         try:
-            val = verify.evaluate(seg, {})
+            val, expr = read(seg)
         except (ValueError, KeyError, ZeroDivisionError, OverflowError) as e:
             first_error = first_error or e
             continue
         if has_value(val, mark_points):
-            return val, seg
-        first_ok = first_ok or (val, seg)
+            return val, expr
+        first_ok = first_ok or (val, expr)
     if first_ok:
         return first_ok            # a real expression whose value no mark point shows: the caller reports that clearly
     raise ValueError(str(first_error or "no expression"))
+
+
+LEADING_NOTE = re.compile(r"^(accept|allow|ignore|reject|ecf|or|owtte|condone)\b", re.I)
+
+
+def merge_points(var):
+    """A part with more mark points than marks: the AI often writes an 'accept ...' note or a second half of the same step as its own point.
+    Join the points (a note joins the point before it, else the two shortest neighbours) until there is one per mark. A part with too FEW
+    points is left alone (code cannot invent a mark point)."""
+    for p in var.get("parts") or []:
+        pts = [m for m in p.get("mark_points") or [] if str(m).strip()]
+        while p.get("marks", 0) >= 1 and len(pts) > p["marks"]:
+            k = next((i for i in range(1, len(pts)) if LEADING_NOTE.match(pts[i].strip())), None)
+            if k is None:
+                k = min(range(1, len(pts)), key=lambda i: len(pts[i - 1]) + len(pts[i]))
+            pts[k - 1:k + 1] = [pts[k - 1].rstrip(" .;") + "; " + pts[k]]
+        if pts:
+            p["mark_points"] = pts
+    return var
+
+
+def _fix_voltmeters(fig):
+    """A voltmeter 'across the thermistor' when the component is labelled 'TH' (or 'R1'): use the label of the one component that matches
+    by kind or by name; if the matching component has no label, give it one. Anything unclear is left for the check to report."""
+    labels, parsed = set(), []
+    for i, token in enumerate(list(fig.get("series") or []) + [t for b in fig.get("parallel") or [] for t in b]):
+        try:
+            kind, label = circuits.parse(token)
+        except ValueError:
+            continue
+        parsed.append((token, kind, label))
+        if label:
+            labels.add(label)
+    out = []
+    for v in fig.get("voltmeters") or []:
+        if v in labels:
+            out.append(v)
+            continue
+        low = str(v).lower().replace(" ", "")
+        hit = [l for l in labels if l.lower() == low or l.lower().startswith(low) or low.startswith(l.lower())]
+        if len(hit) != 1:
+            hit = [l for _, k, l in parsed if l and str(k).lower() == low]
+        if len(hit) == 1:
+            out.append(hit[0])
+            continue
+        bare = [t for t, k, l in parsed if not l and str(k).lower() == low]
+        if len(bare) == 1 and low[:1].isalpha():
+            new = low[:1].upper() + "1"
+            while new in labels:
+                new = low[:1].upper() + str(int(new[1:]) + 1)
+            for key in ("series",):
+                fig[key] = [f"{t} {new}" if t == bare[0] else t for t in fig.get(key) or []]
+            fig["parallel"] = [[f"{t} {new}" if t == bare[0] else t for t in b] for b in fig.get("parallel") or []]
+            labels.add(new)
+            out.append(new)
+            continue
+        out.append(v)
+    fig["voltmeters"] = out
 
 
 def fix_figures(var):
@@ -116,6 +200,9 @@ def fix_figures(var):
     for f in figs:
         if f.get("kind") == "circuit" and f.get("supply") not in ("cell", "battery", "dc", "ac"):
             f["supply"] = "battery" if any("battery" in str(c).lower() for c in (var.get("context") or "").split()) else "dc"
+    for f in figs:
+        if f.get("kind") == "circuit":
+            _fix_voltmeters(f)
     grids = [k for k, f in enumerate(figs, 1) if f.get("kind") == "grid"]
     if len(grids) == 1:
         for p in var.get("parts") or []:
@@ -126,7 +213,7 @@ def fix_figures(var):
 
 def check_structure(orig, var):
     """(problems, var) where var is the variant with the generator's quiet clean-ups applied. orig: the `prep` of the original."""
-    q = fix_figures(copy.deepcopy(var))
+    q = merge_points(fix_figures(copy.deepcopy(var)))
     for p in q.get("parts") or []:                 # a worked line becomes its expression before the generator's own check reads it
         w = (p.get("working") or "").strip()
         if w:

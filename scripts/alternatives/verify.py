@@ -9,7 +9,7 @@ import re
 NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,15}$")
 FUNCS = {"sqrt": math.sqrt, "sin": math.sin, "cos": math.cos, "tan": math.tan, "asin": math.asin, "acos": math.acos,
          "atan": math.atan, "log": math.log, "log10": math.log10, "exp": math.exp, "radians": math.radians,
-         "degrees": math.degrees, "abs": abs}
+         "degrees": math.degrees, "abs": abs, "floor": math.floor, "ceil": math.ceil, "round": round}
 CONSTS = {"pi": math.pi}
 MAX_NODES = 80
 MAX_POWER = 400      # powers of ten such as 1.6e-19 or 10^23 are ordinary physics; floats keep them cheap and safe
