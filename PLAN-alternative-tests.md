@@ -14,6 +14,7 @@ beaten by "what did you get for question 4?".
 - **AI engine: Claude** (the site's existing Claude job setup and `CLAUDE_API_KEY` secret).
 - **Daily cost cap: to be confirmed.** Build the cap in as a setting in `config.yaml`; the value is still to decide.
 - **Regenerate data for graph and table questions is in scope** as its own option (see below).
+- **Alternatives are cached for reuse** so nothing is paid for twice (see "Caching" below).
 
 ## What the existing code tells us (these drive the design)
 
@@ -90,6 +91,7 @@ New files (names follow the existing layout):
 | `site/typeset.js` (generalised from `mcqtext.js`) | Draw a text question (stem, parts (a)(i), tables of text, marks, answer lines) in the exam look. Needed because rewritten questions have no picture |
 | `site/chartdraw.js` | Draw an exam-style graph from data (Phase 4) |
 | `scripts/alternatives/datagen.py` | Run the AI's data-generating function and compute answers from the data |
+| `scripts/alternatives/cache.py` | Cache keys, reading/writing the encrypted variant bank, picking unused variants, usage history |
 | `scripts/alternatives/run.py` | Reads the request, loops over questions and versions, calls AI, runs checks, writes the encrypted result |
 | `scripts/alternatives/prompts.py` | The AI instructions (numerical, context) and the JSON answer shape |
 | `scripts/alternatives/verify.py` | The checks below |
@@ -151,6 +153,57 @@ gradient", "which reading is anomalous", "state the relationship").
 After all versions exist, one AI pass compares them: same syllabus points, same total marks, similar difficulty,
 and no question that accidentally became easier or harder. It reports a table the teacher sees on the review screen.
 
+### Caching (never pay for the same work twice)
+
+**Cache per question, not per test.** The same question appears in many tests, so the unit of storage is one
+*variant of one question*. Building a new test from questions that already have variants costs nothing.
+
+What is stored, each as its own cache entry so later steps can reuse earlier ones:
+
+| Entry | Why it is worth keeping | Lifetime |
+|---|---|---|
+| Picture-to-text reading of a question (Phase 3) | Slowest and most expensive step; depends only on the question | Permanent |
+| "Has a calculation / has a table / has a diagram" classification | Same | Permanent |
+| Numerical variant (new values, answer, mark scheme, check function, verification result) | The main product | Until retired |
+| Context-shift variant | Same | Until retired |
+| Data-regeneration variant (constants, seed, generating function, computed answer) | Reproducible exactly from the seed | Until retired |
+| Combined variants (numbers *and* context) | Built from the two entries above, not regenerated | Until retired |
+
+Shuffle is not cached (it is free and instant); the shuffle seed is saved with the test so the same versions can
+be printed again.
+
+**Cache key:** question id + a fingerprint of the question's content (so an edited or re-extracted question
+automatically misses) + option type + the **prompt/model version** in `scripts/alternatives/prompts.py` (so
+improving the prompts or switching model does not silently reuse older, weaker variants; old entries stay
+available but are marked "older"). Verification results are stored with the variant, so a cached variant is
+never re-checked.
+
+**Only teacher-accepted variants count as "ready".** A variant the AI wrote and the checks passed is stored as
+*unreviewed*; once a teacher accepts it on the review screen it becomes *approved* and is reused without further
+review. A teacher can **retire** a variant (wrong, or unhappy with it), and that is never offered again.
+**Regenerate** deliberately skips the cache.
+
+**Variant pool, not one-off variants.** The AI is asked for several variants per question when asked at all
+(for example 3 to 6), because cost per extra variant is small compared with a second call later. Each version
+draws a *different* variant from the pool, and only the shortfall is generated.
+
+**Caching must not defeat the purpose.** A cached variant is only useful if students have not seen it. So each
+variant records where and when it was used (**test name, class group, date**). The picker prefers variants never
+used before, then least recently used, and the review screen warns when it has had to reuse one ("this variant was
+used with Year 10 on 3 March"). Teachers can mark a variant as "seen by students" in bulk after a sitting.
+Within a single test, versions B, C and D never share a variant.
+
+**Where it lives.** The site has no server, so the cache is **encrypted files in the repository**
+(`site/data/staff/alternatives/`, one file per bank, same encryption and same save-on-top-of-each-other method
+as the existing staff data in `scripts/generator/sync.py`), read by the page after the staff password is
+entered. Reasons not to store variants in the browser alone: different teachers and devices would each pay again.
+The log never shows question text (the repository is public).
+
+**What the screen shows.** The cost estimate splits **"12 variants ready from the cache, 6 to generate"**, and an
+option **"Only use what is already cached"** makes a run completely free (it fills what it can and reports the
+rest as "no cached variant"). A small **Variant bank** page lists variants per question with status (unreviewed,
+approved, retired, times used), so teachers can approve or retire in bulk.
+
 ### Privacy and cost
 Results are saved encrypted (the repository is public) and the log shows counts and cost only. Cost is shown
 before sending; a daily cap in `config.yaml` (like the existing `max_runs_per_day`) prevents runaway spend.
@@ -160,7 +213,8 @@ before sending; a daily cap in `config.yaml` (like the existing `max_runs_per_da
 1. **Foundation (shuffle only).** Button and view, options, spinner, per-question availability list, shuffle
    versions A to D with answer keys, export. No AI, so no cost, and it lets us settle the screen and export early.
    Absorb the old "MCQ shuffled copy" checkbox.
-2. **Text questions with AI.** New workflow and scripts; numerical rewriting and context shifting for questions
+2. **Text questions with AI.** New workflow and scripts, **with the variant cache from the start** (building
+   it later would mean paying again for everything made before); numerical rewriting and context shifting for questions
    that already have text (checked MCQ text first); verification checks; review screen; generalised typesetter.
 3. **Picture-only questions and data tables.** The AI reads the picture (vision) into text with two independent readings that must
    agree, as `scripts/mcq_transcribe.py` already does for Paper 2; then the Phase 2 pipeline. Extends coverage to
@@ -176,6 +230,10 @@ repo's other features have done) should come before Phase 3.
 
 ## Risks and open questions
 
+- **Cache growth and staleness.** Variants accumulate; the Variant bank page and "retire" keep it tidy. A prompt
+  or model upgrade marks old variants "older" rather than deleting them.
+- **Reuse versus exposure.** The more a variant is reused, the more students may have seen it. The usage history
+  and the warning on reuse manage this, but teachers must record which classes have sat a test.
 - **AI physics errors.** Mitigated by the checks and mandatory teacher review, but the review screen has to make
   checking fast or teachers will skip it. This is the main thing to test with real users.
 - **Equal difficulty is a judgement.** "Same marks" is easy to check; "same difficulty" is not. Expect to tune.
