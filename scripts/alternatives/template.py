@@ -241,9 +241,11 @@ def static_problems(tpl):
     return probs
 
 
-def _nums(text):
-    """The numbers of a text, not counting figure and table labels ('Fig. 2.1', 'Table 1')."""
-    return verify.numbers_in(sv.FIG_TABLE_REF.sub(" ", str(text)))
+def _nums(text, chem=False):
+    """The numbers of a text, not counting figure and table labels ('Fig. 2.1', 'Table 1') or, in chemistry, the digits inside formulas
+    (H2SO4, 2H2O, Cu2+)."""
+    t = sv.FIG_TABLE_REF.sub(" ", str(text).replace("_{", "").replace("^{", "").replace("}", ""))
+    return verify.numbers_in(sv.strip_formulas(t) if chem else t)
 
 
 def _close(a, b, rel=0.02):
@@ -262,6 +264,7 @@ def roundtrip_problems(tpl, orig):
     except Exception as e:  # noqa: BLE001 - any failure here means the template does not work
         return [f"the template does not run with the original's values ({type(e).__name__}: {str(e)[:100]})"]
     probs = []
+    chem = str(orig.get("subject", "")).lower() == "chemistry"
     want = [p["label"].replace(" ", "") for p in orig["parts"]]
     have = [p["label"].replace(" ", "") for p in var["parts"]]
     if want != have:
@@ -270,7 +273,7 @@ def roundtrip_problems(tpl, orig):
     for op, vp in zip(orig["parts"], var["parts"]):
         if op["marks"] != vp["marks"]:
             probs.append(f"part {vp['label']} must be worth {op['marks']} marks, not {vp['marks']}")
-        a, b = _nums(op["text"]), _nums(vp["text"])
+        a, b = _nums(op["text"], chem), _nums(vp["text"], chem)
         if orig.get("mode") == "words":          # the picture's values are added to the text: the original's own numbers must all be there
             ok = all(any(_close(x, y) for y in b) for x in a)
         else:
@@ -290,7 +293,7 @@ def roundtrip_problems(tpl, orig):
         if not _same_numbers(verify.numbers_in(" ".join(c for r in orig["tables"][0] for c in r)),
                              verify.numbers_in(" ".join(c for r in var["table"] for c in r))):
             probs.append("with the original's values Table 1 does not give the original's numbers")
-    a, b = _nums(orig.get("context", "")), _nums(var["context"])
+    a, b = _nums(orig.get("context", ""), chem), _nums(var["context"], chem)
     if not (all(any(_close(x, y) for y in b) for x in a) if orig.get("mode") == "words" else _same_numbers(a, b)):
         probs.append(f"with the original's values the opening text has the numbers {[round(x, 4) for x in sorted(b)][:8]}, the original had "
                      f"{[round(x, 4) for x in sorted(a)][:8]}: every number of the opening text is either the same plain number or a placeholder")
@@ -302,6 +305,7 @@ def make_instances(tpl, orig, n, seed=0, tries=1500):
     least half of the parameters change by MIN_CHANGE or more, two variants differ in at least one parameter by that much, every constraint holds."""
     rng = random.Random(seed)
     got, seen, last = [], [], []
+    why = {"too close to the original": 0, "too close to another variant": 0, "constraint": 0, "formula error": 0}
     need = max(1, math.ceil(len(tpl.params) / 2))
     base = original_values(tpl)
 
@@ -311,15 +315,21 @@ def make_instances(tpl, orig, n, seed=0, tries=1500):
         if len(got) >= n:
             break
         vals = {p.name: float(f"{round(rng.uniform(p.lo, p.hi), p.decimals):.10g}") for p in tpl.params}
-        if far(vals, base) < need or any(far(vals, s) < 1 for s in seen):
+        if far(vals, base) < need:
+            why["too close to the original"] += 1
+            continue
+        if any(far(vals, s) < 1 for s in seen):
+            why["too close to another variant"] += 1
             continue
         try:
             env = evaluate(tpl, vals)
             if not all(holds(c, env) for c in tpl.constraints) or any(not math.isfinite(x) for x in env.values()):
+                why["constraint"] += 1
                 continue
             var, _ = instance(tpl, vals)
         except Exception as e:  # noqa: BLE001 - a draw the formulas cannot handle (divide by zero ...) is skipped
             last = [f"{type(e).__name__}: {str(e)[:80]}"]
+            why["formula error"] += 1
             continue
         problems, notes, var = sv.check_variant("numbers", orig, var)
         if problems:
@@ -327,4 +337,6 @@ def make_instances(tpl, orig, n, seed=0, tries=1500):
             continue
         got.append((var, notes, vals))
         seen.append(vals)
+    if not last and not got:
+        last = ["constraints too tight (draws rejected: " + ", ".join(f"{v} {k}" for k, v in why.items() if v) + ")"]
     return got, last

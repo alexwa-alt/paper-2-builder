@@ -184,7 +184,7 @@ def main():
         row["variants"] = made
         row["why_few"] = last
         if len(made) < 2:
-            row["status"] = "could not make variants: " + (last[0][:100] if last else "constraints too tight")
+            row["status"] = "could not make variants: " + (last[0][:170] if last else "constraints too tight")
     # ---- stage 2: an independent solve of the original and two variants
     jobs = {}
     for qid, row in rows.items():
@@ -251,7 +251,7 @@ def report(args, rows, runner, engine, prices, secs):
           f"- Whole-question AI rewriting for comparison: about US$0.05 to 0.10 per passing variant at 66 to 90% pass rate (Physics P4 A-class).", "",
           "## Outcome per question", "", "| outcome | questions |", "|---|---|"]
     md += [f"| {k} | {v} |" for k, v in tried.most_common()]
-    reasons = Counter(r["status"][:110] for r in rows.values() if r["status"] != "valid")
+    reasons = Counter(r["status"][:180] for r in rows.values() if r["status"] != "valid")
     md += ["", "## Why not valid", ""] + [f"- {v} x {k}" for k, v in reasons.most_common()]
     probs = Counter(p[:130] for r in rows.values() for p in r["problems"] if r["status"] != "valid")
     md += ["", "## Template problems found by the checks (first attempt of the questions that failed)", ""] + [f"- {v} x {k}" for k, v in probs.most_common(15)]
