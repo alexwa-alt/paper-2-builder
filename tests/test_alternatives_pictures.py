@@ -96,3 +96,40 @@ def test_a_words_variant_that_still_mentions_a_figure_is_rejected():
                       "working": "(2*10*22)**0.5", "mark_points": ["B1 v = sqrt(2 x 10 x 22) = 21"], "unit": ""}]}
     problems, _ = sv.check_structure(orig, var)
     assert any("Fig. 1" in p for p in problems)
+
+
+def test_tiny_numbers_are_not_all_rounded_to_zero():
+    orig = {"context": "Light of wavelength 6.6e-7 m and slit 4.5e-9 m, speed 8.0 m/s and 5.0 s and 12 kg.", "tables": [], "figures": [], "scheme": [],
+            "parts": [{"label": "(a)", "marks": 1, "text": "Calculate."}]}
+    var = {"context": "Light of wavelength 5.1e-7 m and slit 2.2e-9 m, speed 9.0 m/s and 6.0 s and 14 kg.", "table": [], "figures": [],
+           "parts": [{"label": "(a)", "marks": 1, "text": "Calculate.", "working": "", "mark_points": ["x"]}]}
+    assert sv.check_numbers(orig, var) == []
+
+
+def test_ellipses_are_dropped_from_the_wording_when_the_original_has_none():
+    orig = {"context": "A car moves.", "tables": [], "figures": [], "class": "A",
+            "parts": [{"label": "(a)", "marks": 1, "text": "Calculate the speed."}],
+            "scheme": [{"label": "(a)", "marks": 1, "points": ["B1 12 m/s"]}]}
+    var = {"context": "A car moves ... along a road at 20 m/s.", "table": [], "figures": [], "setting": "",
+           "parts": [{"label": "(a)", "marks": 1, "text": "Calculate the speed ... in m/s.", "answer": "lines", "lines": 2, "figure": 0,
+                      "working": "20", "mark_points": ["B1 20 m/s"], "unit": ""}]}
+    problems, fixed = sv.check_structure(orig, var)
+    assert not any("..." in p for p in problems) and "..." not in fixed["context"] and "..." not in fixed["parts"][0]["text"]
+
+
+def test_a_kept_picture_goes_to_the_solver_with_the_question():
+    sent = []
+
+    class Eng:
+        upload = lambda self, path, mime: ("img", Path(path).name)
+
+        def ask(self, contents, schema):
+            sent.append(contents)
+            return None
+
+    prep = {"context": "c", "tables": [], "figures": ["d"], "parts": [{"label": "(a)", "marks": 1, "text": "t"}], "scheme": [],
+            "pictures": [{"kind": "keep", "image": "site/data/physics/p4/figures/p4-1-1.png"}]}
+    sg.solve_one(Eng(), prep, "Physics")
+    assert ("img", "p4-1-1.png") in sent[0]
+    sg.solve_one(Eng(), {**prep, "pictures": []}, "Physics")
+    assert not any(isinstance(c, tuple) for c in sent[1])

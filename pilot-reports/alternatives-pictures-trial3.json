@@ -1,0 +1,812 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 16,
+   "applicable": 13,
+   "not_applicable": {
+    "The question depends on measuring a drawn picture (Fig. 7.1) that must stay unchanged, and": 1,
+    "the picture of Fig. 2 could not be cut out of the page": 1,
+    "Part (a) requires the student to draw the electric field pattern on a picture of a charged": 1
+   },
+   "got_enough": 12,
+   "variants": 36,
+   "ok": 24,
+   "agree": 19,
+   "uncertain": 6,
+   "control_wrong": 3,
+   "usd": 4.84,
+   "calls": 126,
+   "reasons": [
+    [
+     "the blind solver lost marks on calculation part (a)(ii)1.",
+     5
+    ],
+    [
+     "the text contains '...': write everything out in full",
+     2
+    ],
+    [
+     "every calculated answer is the same as the original's: the values did not change",
+     2
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: The final A1 line is garbled: '40 / 9.8 = 56 / (1.4 × 9.8) = 4.08 (kg)' ",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (a)(iii): 705600/120 = 5880 W, which rounds to 5900 W, so that part is f",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: In (a)(iii), \"accept 12700 W OR 12667 W OR 12.7 kW if 3.8 x 10^{6} J is ",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "reasons": []
+  },
+  "both": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p4-33",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The variant gives g = 10 N/kg explicitly, whereas the original leaves g to be recalled (the original scheme implies 10 N/kg, giving 1200 N, but also quotes 9.8). This is a minor, helpful..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The variant gives g = 10 N/kg explicitly, whereas the original does not. The 10.0 s time with 3 s.f. is fine."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-69",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 18,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: The final A1 line is garbled: '40 / 9.8 = 56 / (1.4 × 9.8) = 4.08 (kg)' is wrong, since 56/(1.4×9.8) = 4.08 but 40/9.8 = 4.08 and 56 is not equal to 40/9.8..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Variant 1 does not start balanced in the original sense: 600×1.40 = 840 N m versus 700×1.20 = 840 N m, so it is balanced. The new version also states g = 9.8 N/kg, which the original left implicit.",
+      "check: the mark scheme was corrected after review (Moment of backpack 56 N m is wrong: 700 × 1.28 = 896, 600 × 1.4 = 840, so the difference is 56 N m (correct). Then W =...)",
+      "check: the mark scheme was corrected after review (Moment of backpack 56 N m is not what the arithmetic gives for W: clockwise 700×1.28 = 896, anticlockwise 600×1.4 =...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Balanced initially: 360×1.8 = 648 and 540×1.2 = 648. The new version states g = 9.8 N/kg, which the original left implicit."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Fig. 3.1 is replaced by a text description and g = 9.8 N/kg is stated explicitly, which the original left implicit. Skills and steps are otherwise unchanged."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Fig. 3.1 is replaced by a text description and g = 9.8 N/kg is stated explicitly. Skills and steps are otherwise unchanged.",
+      "check: the mark scheme was corrected after review (Child B moves from 1.5 m to 1.7 m, so the clockwise moment is 600 × 1.7 = 1020 N m, which is correct. The anticlockwise...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-96",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the text contains '...': write everything out in full"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the text contains '...': write everything out in full"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      5,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The resultant (about 1.7 m/s at about 24°) is small and almost along the stream, so a slightly less accurate diagram is likely, but the demand is the same."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      5,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-119",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: g = 10 N/kg is now given explicitly, which the original did not state, but this is unlikely to change difficulty."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: g = 10 N/kg is now given explicitly, which the original did not state, but this is unlikely to change difficulty."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-146",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 10,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Only the numbers change; g = 10 N/kg is now stated explicitly, which helps students slightly but does not alter the steps."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "every calculated answer is the same as the original's: the values did not change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The variant states g = 10 N/kg explicitly, which the original did not. This is a minor helpful addition and does not change the difficulty."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "every calculated answer is the same as the original's: the values did not change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-180",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-213",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 11,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (a)(ii)1."
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (a)(ii)1."
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (a)(ii)1."
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (a)(ii)1."
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (a)(ii)1."
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: The question does not say whether the volume stays at 2.6 × 10^-4 m^3 while heating (it does, as the piston is held by the catch), and the heated gas at 3.5 × 10^5 Pa is not consistent with a gas..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-257",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review ((b)(iii) The scheme gives 'time for one wave = 5.0 s' and 'f = 0.20 Hz'. These should be 1.6×10^4/3200 = 5.0 s and f =...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-285",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The speed of light is now given in the question, whereas the original left students to recall it. This is a very slight easing."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The speed of light is now given in the question, whereas the original left students to recall it. This is a very slight easing."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-312",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question depends on measuring a drawn picture (Fig. 7.1) that must stay unchanged, and the text has no numbers that can change; the focal length in (c) is read from the student's own drawing, so n",
+   "control": null,
+   "calls": 1,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-341",
+   "class": "K",
+   "figures": 2,
+   "applicable": false,
+   "reason": "the picture of Fig. 2 could not be cut out of the page",
+   "control": null,
+   "calls": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-381",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Part (a) requires the student to draw the electric field pattern on a picture of a charged sphere, which cannot be redrawn as a figure and would need a drawing, so it cannot be rewritten without a pic",
+   "control": null,
+   "calls": 1,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-453",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review (Part (b): 20000 x 33000 / 132000 = 5000, which is correct, so no arithmetic error.)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-533",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Plutonium-239 etc. are actinides rather than the fission products in the original, but the question still works. The original's 6 days/1.5 days gives 4 half-lives; here 10/2.5 = 4, the same."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-601",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 11,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: The specific heat capacity of water given (4.7 J/(g °C)) is unrealistic; the real value is about 4.2 J/(g °C).",
+      "check: Water's specific heat capacity is changed to 4.7 J/(g °C), which is unrealistic (real value about 4.2); this does not affect the difficulty.",
+      "check: the mark scheme was corrected after review (Energy gained by water is 80 × 4.7 × 17 = 6392, which is correct. But 72 × c × 55 = 6392 gives c = 6392/3960 = 1.614...)",
+      "check: the mark scheme was corrected after review ((b)(ii) Energy gained by water is 80 × 4.7 × 17 = 6392, which is correct. However the final answer: 6392 / (72 × 55) =...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: The specific heat capacity of water given (3.8 J/(g °C)) is unrealistic; the actual value is about 4.2 J/(g °C).",
+      "check: Water's specific heat capacity is changed to 3.8 J/(g °C), which is unrealistic (real value about 4.2); this does not affect the difficulty.",
+      "check: the mark scheme was corrected after review (Energy gained by water is 40 × 3.8 × 21 = 3192, which is correct. Then c = 3192/(45×84) = 3192/3780 = 0.844, so the...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-652",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 20,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (a)(iii): 705600/120 = 5880 W, which rounds to 5900 W, so that part is fine. The ecf note says 'accept 5920 W' if 7.1 x 10^5 is used, but 7.1 x 10^5/120 = 5917..."
+     ],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (Density is given as 1.0 g/cm^3 and flow rate in cm^3/min, so students must convert g to kg (6000 g to 6.0 kg). This adds a unit-conversion...)",
+      "check: the mark scheme was corrected after review ((a)(iii): 705600/120 = 5880 W, so 5900 W (5.9 kW) is right, but the accepted alternative 5800 W is wrong for an answer...)",
+      "check: the mark scheme was corrected after review ((a)(iii) 705600/120 = 5880 W, which rounds to 5900 W. The scheme also accepts 5917 W, which comes from 710000/120 and...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (Density 1.0 kg/litre and flow in litres/min make the (a)(i) calculation a straight multiplication with no unit conversion. The original...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: In (a)(iii), \"accept 12700 W OR 12667 W OR 12.7 kW if 3.8 x 10^{6} J is used\" is wrong. 3.8 x 10^6/300 = 12667 W, which rounds to 12700 W, so those values are..."
+     ],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Density and flow rate are now given in dm^3 units (1.0 kg/dm^3, 6.0 dm^3/min) rather than m^3, so no unit conversion is needed. This is marginally simpler and the numbers are different, but the steps...",
+      "check: the mark scheme was corrected after review ((a)(iii): 3.78x10^6/300 = 12600 W, and 3.8x10^6/300 = 12667, which rounds to 12700 W. The listed accepted answers 1.3 x...)",
+      "check: the mark scheme was corrected after review ((a)(iii) The accepted alternatives are wrong. 3.78 x 10^6 / 300 = 12600 W, but 3.8 x 10^6 / 300 = 12666.7 W, so '12700...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Density and flow rate are given in dm^3 units, so no unit conversion is needed; this is marginally simpler than the original. The steps are otherwise the same."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  }
+ ],
+ "usd": 1.3984
+}
