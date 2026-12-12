@@ -163,7 +163,11 @@ def evaluate(tpl, values):
     """{name: float} for the parameters (`values`) and every derived quantity."""
     env = dict(values)
     for d in tpl.derived:
-        env[d.name] = verify.evaluate(fill(d.expr, env, {}, plain=True) if "{" in d.expr else d.expr, env)
+        expr = fill(d.expr, env, {}, plain=True) if "{" in d.expr else d.expr
+        try:
+            env[d.name] = verify.evaluate(expr, env)
+        except verify.Unsafe as e:
+            raise verify.Unsafe(f"{e} in '{d.name} = {d.expr[:70]}'") from e
     return env
 
 
