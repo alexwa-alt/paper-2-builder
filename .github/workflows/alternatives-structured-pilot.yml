@@ -33,6 +33,11 @@ on:
       max_usd:
         description: "Spending cap in US dollars (it stops starting new questions once this is spent)"
         default: "2.5"
+      figures:
+        description: "none = questions without a figure; redrawable = also graphs, scales and circuits"
+        type: choice
+        options: [none, redrawable]
+        default: "none"
       e2e:
         description: "Questions for the end-to-end test of the website job (run twice; the second run must be free). 0 = skip"
         default: "0"
@@ -78,12 +83,13 @@ jobs:
           EFFORT: ${{ inputs.effort }}
           MAX_USD: ${{ inputs.max_usd }}
           E2E: ${{ inputs.e2e }}
+          FIGURES: ${{ inputs.figures }}
           BENCH: ${{ inputs.bench }}
           PARALLEL: ${{ inputs.parallel }}
           NAME: ${{ inputs.name }}
         run: |
           python scripts/alternatives_structured_pilot.py --bank "$BANK" --both "$BOTH" --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
-            --effort "$EFFORT" --max-usd "$MAX_USD" --e2e "$E2E" --bench "$BENCH" --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
+            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --e2e "$E2E" --bench "$BENCH" --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
       - name: Show the report
         run: |
           f=$(grep -o 'pilot-reports/[A-Za-z0-9_-]*\.md' pilot.log | tail -1)
