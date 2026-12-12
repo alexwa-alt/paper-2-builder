@@ -37,7 +37,7 @@ import sync  # noqa: E402
 import vault  # noqa: E402
 from common import bank_paths, get_bank, load_config, load_json  # noqa: E402
 
-from alternatives import cache, generate  # noqa: E402
+from alternatives import cache, generate, methods  # noqa: E402
 from alternatives import pictures  # noqa: E402
 from alternatives import structured_generate as sgen  # noqa: E402
 
@@ -113,7 +113,7 @@ def load_structured(cfg, bank):
     """{id: prep} for structured past-paper questions with a text version and no figure or only figures the code can redraw (classes A and B of structured_audit.py)."""
     paths = bank_paths(cfg, bank)
     questions = {q["id"]: q for q in load_json(paths["questions"], {"questions": []})["questions"]}
-    reserved = {i for i, q in questions.items() if q.get("reserved") or q.get("generated")}
+    reserved = {i for i, q in questions.items() if q.get("reserved") or q.get("generated")} | methods.swap_ids(cfg, bank)
     out = {}
     for qid, rec in load_json(paths["data"] / "enriched.json", {}).items():
         prep = sgen.prepare(rec)

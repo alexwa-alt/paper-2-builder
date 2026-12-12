@@ -20,7 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "generator"))
 
-from alternatives import pictures  # noqa: E402
+from alternatives import methods, pictures  # noqa: E402
 from alternatives import structured_generate as sg  # noqa: E402
 from alternatives import structured_prompts as sp  # noqa: E402
 from alternatives.structured_audit import classify, has_calculation  # noqa: E402
@@ -46,8 +46,11 @@ def candidates(cfg, bank, figures="none"):
     rec = load_json(paths["data"] / "enriched.json", {})
     questions = {q["id"]: q for q in load_json(paths["questions"], {"questions": []})["questions"]}
     calc, other = [], []
+    swapped = methods.swap_ids(cfg, bank)       # method questions are swapped in with no AI, so they are never rewritten
     for qid in sorted(rec, key=lambda i: (len(i), i)):
         r = rec[qid]
+        if qid in swapped:
+            continue
         prep = sg.prepare(r)
         if not prep:
             continue
