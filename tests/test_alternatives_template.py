@@ -54,3 +54,9 @@ def test_a_constraint_that_cannot_be_met_gives_no_variants_instead_of_a_wrong_on
 def test_standard_form_and_unknown_names():
     assert tp._spec("sci2", 0.00051, None) == "5.1 x 10^{-4}"
     assert any("no parameter" in p for p in tp.static_problems(template(context="mass {zz} kg")))
+
+
+def test_significant_figures_are_written_out_never_as_e_notation():
+    assert tp._spec(".2g", 4494.0, None) == "4500" and tp._spec(".3g", 1735000.0, None) == "1740000"
+    assert tp._spec(".3g", 0.0123456, None) == "0.0123" and tp._spec(".2g", 17.0, None) == "17"
+    assert tp._spec(None, 12.3456, None) == "12.3"

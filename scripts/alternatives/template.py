@@ -38,7 +38,7 @@ class TParam(BaseModel):
 class TDerived(BaseModel):
     model_config = ALL_REQUIRED
     name: str = Field(description="Name of a calculated quantity (an answer or a value used by a later part)")
-    expr: str = Field(description="Arithmetic over parameters and EARLIER derived names: + - * / ** ( ) sqrt sin cos tan log exp pi. "
+    expr: str = Field(description="Arithmetic over parameters and EARLIER derived names: + - * / ** ( ) sqrt sin cos tan asin acos atan log log10 exp radians degrees abs pi. "
                                   "Written with the quantity's full precision (no rounding)")
 
 
@@ -85,13 +85,14 @@ How to write the template:
   {{name:.2f}} / {{name:.3g}} (any Python format: choose the figures the original's mark scheme uses) or {{name:sci2}} (a standard form with 2 \
   significant figures, printed as 5.1 x 10^{{-4}}). Never write a literal brace for any other purpose.
 - Every number in the question text, table and mark scheme that depends on a parameter or derived value is a placeholder, so that nothing printed \
-  can contradict another value. Words that name a number ("double", "half") are not parameters; leave them as they are, but only if they stay true \
+  can contradict another value. In the opening text too: it must contain exactly the original's numbers when the original's values are filled in. Words that name a number ("double", "half") are not parameters; leave them as they are, but only if they stay true \
   for every allowed value (otherwise make the multiple a formula).
 - Keep EVERY part, with the original's labels (written exactly), order and marks, and the original's wording except where a number is. \
   `marks` equals the number of `mark_points`: one entry per mark in Cambridge style (C1, M1, A1, B1; 'accept'/'ignore'). Where the mark scheme shows \
   working such as '0.45 x 9.8 = 4.4', write it with placeholders so every value in it is the variant's own.
 - A part that is a calculation has `working`: ONE arithmetic expression over placeholders that gives the final value (for example '{{m}} * 9.8 * {{h}}'); \
-  where it uses an earlier answer write that answer's placeholder. Other parts have '' as `working`.
+  where it uses an earlier answer write that answer's placeholder. In `working` use only + - * / ** brackets, sqrt and pi: put any other function \
+  (log, exp, sin, cos ...) into a `derived` quantity and write its placeholder. Other parts have '' as `working`.
 - Choose `answer`, `lines`, `prefix` and `unit` for each part as an exam would ('value' for a single calculated value with a prefix such as 'E =' \
   and the unit, 'lines' for explanations, 'table' to complete the table, 'space' to draw, 'none' to tick or circle). Never 'grid'.
 - `constraints`: conditions that keep every variant sensible (an order between two values, a total, a physical limit such as a speed below c).
@@ -123,6 +124,14 @@ def _spec(spec, value, decimals):
         if float(text) >= 10:
             text, exp = f"{float(text) / 10:.{max(0, digits - 1)}f}", exp + 1
         return f"{text} x 10^{{{exp}}}"
+    g = re.fullmatch(r"\.(\d+)g", spec or "")
+    if g or (not spec and decimals is None):
+        n = int(g.group(1)) if g else 3
+        if value == 0:
+            return "0"
+        # significant figures written out in full (4500, not 4.5e+03): the mark scheme and the checks read plain numbers
+        r = float(f"{value:.{n}g}")
+        return f"{r:.{max(0, n - 1 - math.floor(math.log10(abs(r))))}f}"
     if spec:
         try:
             return format(value, spec)
@@ -250,8 +259,10 @@ def roundtrip_problems(tpl, orig):
         if not _same_numbers(verify.numbers_in(" ".join(c for r in orig["tables"][0] for c in r)),
                              verify.numbers_in(" ".join(c for r in var["table"] for c in r))):
             probs.append("with the original's values Table 1 does not give the original's numbers")
-    if not _same_numbers(verify.numbers_in(orig.get("context", "")), verify.numbers_in(var["context"])):
-        probs.append("with the original's values the opening text does not give the original's numbers")
+    a, b = verify.numbers_in(orig.get("context", "")), verify.numbers_in(var["context"])
+    if not _same_numbers(a, b):
+        probs.append(f"with the original's values the opening text has the numbers {[round(x, 4) for x in sorted(b)][:8]}, the original had "
+                     f"{[round(x, 4) for x in sorted(a)][:8]}: every number of the opening text is either the same plain number or a placeholder")
     return probs
 
 
