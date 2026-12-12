@@ -78,7 +78,7 @@ def make_variants(engine, kind, orig, n, retry=True):
         for v in got.variants[: want + 1]:
             rec = _record(kind, v, base)
             rec["problems"], rec["notes"] = check(orig, v.model_dump())
-            if any(rec["stem"] == g["stem"] or rec["options"] == g["options"] for g in out["variants"]):
+            if any(rec["stem"] == g["stem"] or (kind == "numbers" and rec["options"] == g["options"]) for g in out["variants"]):
                 rec["problems"].append("duplicate of another variant")
             out["variants"].append(rec)
             if not rec["problems"]:

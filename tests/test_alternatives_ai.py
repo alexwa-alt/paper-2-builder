@@ -176,3 +176,20 @@ def test_context_pipeline():
 def test_fingerprint_changes_with_the_question():
     a = generate.fingerprint("s", ["1", "2", "3", "4"], "A")
     assert a == generate.fingerprint("s ", ["1", "2", "3", "4"], "A") and a != generate.fingerprint("s", ["1", "2", "3", "5"], "A")
+
+
+def test_ellipsis_and_much_shorter_stems_are_caught():
+    cut = {"stem": "A boat is crossing a river, heading directly north relative to the water at 60 m/s...",
+           "options": ORIG["options"], "answer": "C"}
+    assert any("ellipsis" in p for p in verify.check_context(ORIG, cut)[0])
+    short = {"stem": "Energy?", "options": ORIG["options"], "answer": "C"}
+    assert any("shorter" in p for p in verify.check_context(ORIG, short)[0])
+
+
+def test_context_variants_may_share_options():
+    cv = lambda s: schema.ContextVariant(stem=s, options=ORIG["options"], answer="C", setting="x")      # noqa: E731
+    a = cv("A steel ball of mass 2.0 kg rolls across ice at 3.0 m/s. How much kinetic energy does the ball have?")
+    b = cv("A cyclist of mass 2.0 kg freewheels along a path at 3.0 m/s. What is the energy of the cyclist due to its motion?")
+    eng = FakeEngine(schema.ContextBatch(applicable=True, reason="", variants=[a, b]), solved("C", "C", "C"))
+    out = generate.make_variants(eng, "context", ORIG, 2, retry=False)
+    assert [v["ok"] for v in out["variants"]] == [True, True]

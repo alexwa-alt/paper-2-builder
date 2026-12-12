@@ -7,7 +7,7 @@ TASK: rewrite the question with DIFFERENT NUMBERS but the same physics, wording 
 
 First decide `applicable`. It is false unless the question is a calculation whose four options are each a single plain \
 number with a unit (or no unit), answerable from the text alone. Not applicable: qualitative questions, options that are \
-words, equations or tables of several values, anything needing a diagram or a physical constant that is not in the stem.
+words, equations or tables of several values, anything needing a diagram. The exam's standard values may be used without being in the stem: g = 10 N/kg (m/s^{2}), as the original question's options do; put that 10 straight into `expression`.
 
 Rules for every variant:
 - Change the input values (the numbers in the stem). Do not change the physics, the quantities asked for or the question type.
@@ -23,6 +23,7 @@ values, so the distractors still test the same misconceptions. All four numbers 
 `expression`: one arithmetic expression using those names that gives the correct option's number. Check it by hand: it \
 must give the original's correct answer when old values are used, and your correct option when new values are used.
 - Write powers and subscripts exactly as the original does, with braces: m/s^{2}, cm^{3}, 2.5 x 10^{3}, H_{2}O. No LaTeX.
+- Write the complete question: every sentence in full, all four options in full. Never abbreviate with '...'.
 - Reply only in the requested structure."""
 
 CONTEXT_RULES = """You write alternative versions of Cambridge IGCSE multiple-choice questions so that students who sit \
@@ -35,7 +36,8 @@ First decide `applicable`. It is false if the context is the point of the questi
 experiment whose details are what is being tested), or if a different context would change the physics.
 
 Rules for every variant:
-- Change the setting substantially: different objects and scenario, not just synonyms. Example: snooker balls colliding on a \
+- Change the setting substantially: different objects and scenario, not just synonyms; reword at least half of the stem.
+- Write the complete question: every sentence in full, all four options in full. Never abbreviate with '...'. Example: snooker balls colliding on a \
 frictionless table becomes steel balls colliding on ice. The variants must also differ from each other.
 - Keep the same numbers, units and symbols unless the new context makes them absurd; then change them and recalculate the \
 options so the correct option still comes at the same letter with a consistent value.

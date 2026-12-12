@@ -131,11 +131,15 @@ def similarity(a, b):
 
 
 # ---------------------------------------------------------------- the checks
-def structure(stem, options, answer):
-    """Problems with the shape of a question (empty list = fine)."""
+def structure(stem, options, answer, original_stem=""):
+    """Problems with the shape of a question (empty list = fine). original_stem: the question it was made from."""
     problems = []
     if not str(stem).strip():
         problems.append("empty stem")
+    elif re.search(r"\.\.\.|\u2026", f"{stem} {' '.join(map(str, options))}"):
+        problems.append("contains an ellipsis (the AI left something out)")
+    elif original_stem and len(str(stem).strip()) < 0.5 * len(str(original_stem).strip()):
+        problems.append("the stem is much shorter than the original")
     if len(options) != 4 or any(not str(o).strip() for o in options):
         problems.append("needs exactly four non-empty options")
     elif len({re.sub(r"\s+", " ", str(o).strip().lower()) for o in options}) < 4:
@@ -150,7 +154,7 @@ def structure(stem, options, answer):
 def check_numbers(orig, var, min_change=0.08):
     """Problems with a numeric variant. orig: {stem, options, answer}; var: a NumberVariant as a dict.
     Returns (problems, notes). Problems fail the variant; notes are for the teacher (not failures)."""
-    problems, notes = structure(var["stem"], var["options"], var["answer"]), []
+    problems, notes = structure(var["stem"], var["options"], var["answer"], orig["stem"]), []
     if var["answer"] != orig["answer"]:
         problems.append("the correct option moved to another letter")
     qs = var.get("quantities") or []
@@ -206,7 +210,7 @@ def check_numbers(orig, var, min_change=0.08):
 
 def check_context(orig, var, max_similarity=0.8):
     """Problems with a context variant (same shape as check_numbers)."""
-    problems, notes = structure(var["stem"], var["options"], var["answer"]), []
+    problems, notes = structure(var["stem"], var["options"], var["answer"], orig["stem"]), []
     if var["answer"] != orig["answer"]:
         problems.append("the correct option moved to another letter")
     sim = similarity(orig["stem"], var["stem"])
