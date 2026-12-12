@@ -118,8 +118,7 @@ window.AltTests = (() => {
   const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
   const letter = (i) => String.fromCharCode(65 + i);
 
-  const DATA_OPTION = ["AI data regeneration", "Questions built on a table or graph get a new, similar set of data, with the answer worked out from it."];
-  const NUMBERS_HELP = "Questions with calculations are given a new, valid set of values. The AI writes the new question; code then checks the arithmetic, and a second AI solves it blind to confirm the answer. You review every rewritten question before it is printed.";
+  const NUMBERS_HELP = "Questions with calculations are given a new, valid set of values. Questions built on a table or a graph get a new, similar set of data (the table or graph is redrawn, and the answers and mark scheme are worked out from it again). A picture that shows no numbers is printed unchanged; one that does is left out and described in words. The AI writes the new question; code then checks the arithmetic, and a second AI solves it blind to confirm the answer. You review every rewritten question before it is printed.";
   const CONTEXT_HELP = "The scenario of a question is rewritten (snooker balls on a table become steel balls on ice) while the physics stays the same. The AI writes it, a second AI solves it blind, and you review every rewritten question before it is printed.";
 
   function shell() {
@@ -132,8 +131,6 @@ window.AltTests = (() => {
         <label class="check"><input type="checkbox" id="alt-numbers"> <span>AI numerical rewriting <span class="alt-soon" data-staff-note>Staff only</span> ${help(NUMBERS_HELP, "AI numerical rewriting")}</span></label>
         <label class="check"><input type="checkbox" id="alt-context"> <span>AI context shifting <span class="alt-soon" data-staff-note>Staff only</span> ${help(CONTEXT_HELP, "AI context shifting")}</span></label>
         <label class="check" id="alt-methods-row" hidden><input type="checkbox" id="alt-methods"> <span>Swap in a different method question <span id="alt-methods-n"></span> ${help("Some tests end with a practical question where students write a method (plan an investigation). Which practical it is doesn't matter, because the skill is the same, so each alternative can use a different one: another past-paper question of the same kind and about the same marks, found from the question tags. No AI is used, and each version prints its own mark scheme.", "Swap in a different method question")}</span></label>
-        <label class="check alt-off"><input type="checkbox" disabled aria-describedby="alt-soon-data">
-          <span>${esc(DATA_OPTION[0])} <span class="alt-soon" id="alt-soon-data">Not built yet</span> ${help(DATA_OPTION[1] + "\n\nThis will use AI, so it will be staff only and will show a cost estimate first.", DATA_OPTION[0])}</span></label>
       </fieldset>
       <label class="check alt-sub" id="alt-sameunit-row" hidden><input type="checkbox" id="alt-sameunit"> <span>Prefer questions from the same unit as the one they replace</span></label>
       <p class="muted small" id="alt-ai-note"></p>
