@@ -49,6 +49,22 @@ on:
         type: choice
         options: ["no", "yes"]
         default: "no"
+      offset:
+        description: "0 to 1: pick other questions than a run with 0"
+        default: "0"
+      store:
+        description: "Store the valid variants in the real variant bank"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
+      merge_from:
+        description: "Free: skip the pilot and add the variants of the banks in this git revision (commit id) to this branch's banks"
+        default: ""
+      import_old:
+        description: "Also store the valid variants from the earlier full pilot reports"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
       bench:
         description: "Speed test of the real job: questions written with 1 worker and then with N (0 = skip)"
         default: "0"
@@ -73,14 +89,18 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt "anthropic>=2.15,<3" pytest
       - name: Unit tests of the checks (free)
+        if: ${{ inputs.merge_from == '' }}
         run: python -m pytest -q tests/test_alternatives_ai.py tests/test_alternatives_structured.py
       - name: Run the pilot
+        if: ${{ inputs.merge_from == '' }}
         env:
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
           BANK: ${{ inputs.bank }}
@@ -94,17 +114,21 @@ jobs:
           FIGURES: ${{ inputs.figures }}
           BENCH: ${{ inputs.bench }}
           WORKERS: ${{ inputs.workers }}
+          OFFSET: ${{ inputs.offset }}
+          STORE: ${{ inputs.store }}
           COMPACT: ${{ inputs.compact }}
           PARALLEL: ${{ inputs.parallel }}
           NAME: ${{ inputs.name }}
         run: |
           python scripts/alternatives_structured_pilot.py --bank "$BANK" --both "$BOTH" --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
-            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --e2e "$E2E" --bench "$BENCH" --workers "$WORKERS" $([ "$COMPACT" = yes ] && echo --compact) --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
+            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --e2e "$E2E" --bench "$BENCH" --workers "$WORKERS" --offset "$OFFSET" $([ "$STORE" = yes ] && echo --store-out pilot-store.json) $([ "$COMPACT" = yes ] && echo --compact) --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
       - name: Show the report
+        if: ${{ inputs.merge_from == '' }}
         run: |
           f=$(grep -o 'pilot-reports/[A-Za-z0-9_-]*\.md' pilot.log | tail -1)
           [ -n "$f" ] && head -c 60000 "$f" >> "$GITHUB_STEP_SUMMARY" || true
       - name: Commit the report
+        if: ${{ inputs.merge_from == '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -112,3 +136,26 @@ jobs:
           if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Structured alternatives pilot report"
           bash scripts/push_retry.sh
+      - name: Store the valid variants in the variant bank
+        if: ${{ inputs.merge_from == '' && (inputs.store == 'yes' || inputs.import_old == 'yes') }}
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          BANK: ${{ inputs.bank }}
+          STORE: ${{ inputs.store }}
+          IMPORT_OLD: ${{ inputs.import_old }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ "$IMPORT_OLD" = yes ] && python scripts/alternatives_import.py --reports --push
+          [ "$STORE" = yes ] && [ -f pilot-store.json ] && python scripts/alternatives_import.py --bank "$BANK" --rows pilot-store.json --push
+          true
+      - name: Merge the variants of another revision's banks
+        if: ${{ inputs.merge_from != '' }}
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          FROM_REV: ${{ inputs.merge_from }}
+          BANK: ${{ inputs.bank }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/alternatives_merge_banks.py --from "$FROM_REV" --banks "$BANK,physics-p2" --push

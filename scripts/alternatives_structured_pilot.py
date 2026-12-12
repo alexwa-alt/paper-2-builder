@@ -26,7 +26,7 @@ from alternatives.structured_audit import classify, has_calculation  # noqa: E40
 from common import bank_paths, get_bank, load_config, load_json  # noqa: E402
 
 OUT = HERE.parent / "pilot-reports"
-HARD_CAP_USD = 6.0
+HARD_CAP_USD = 12.0
 SUBJECTS = {"physics": "Physics", "chemistry": "Chemistry", "biology": "Biology"}
 
 
@@ -45,13 +45,14 @@ def candidates(cfg, bank, figures="none"):
     return calc, other
 
 
-def spread(items, k):
+def spread(items, k, offset=0.0):
+    """k items spread evenly through the list; offset (0 to 1, a fraction of one step) shifts the choice to other questions."""
     if k <= 0:
         return []
     if k >= len(items):
         return items
     step = len(items) / k
-    return [items[int(i * step)] for i in range(k)]
+    return [items[int((i + offset) * step) % len(items)] for i in range(k)]
 
 
 def md_question(q, title):
@@ -86,6 +87,8 @@ def main():
     ap.add_argument("--bench", type=int, default=0, help="speed test of the real website job: this many questions (numbers) written with "
                     "1 worker and then with --parallel workers, each into an empty variant bank; reports the time of each")
     ap.add_argument("--parallel", type=int, default=4)
+    ap.add_argument("--offset", type=float, default=0.0, help="0 to 1: pick other questions than the same spread with offset 0")
+    ap.add_argument("--store-out", help="write every valid variant (with its question record) to this JSON file, to be stored in the real bank")
     ap.add_argument("--workers", type=int, default=1, help="questions written at the same time in the main trial")
     ap.add_argument("--compact", action="store_true", help="large trial: no question text in the report, an error taxonomy instead")
     ap.add_argument("--dry-run", action="store_true")
@@ -102,9 +105,9 @@ def main():
     bank = get_bank(cfg, args.bank)
     subject = SUBJECTS.get(bank["subject"], "Physics")
     calc, other = candidates(cfg, args.bank, args.figures)
-    plan = ([("numbers", i, p) for i, p in spread(calc, args.numbers)]
-            + [("context", i, p) for i, p in spread(other + calc[1::2], args.context)]
-            + [("both", i, p) for i, p in spread(calc[1::3], args.both)])
+    plan = ([("numbers", i, p) for i, p in spread(calc, args.numbers, args.offset)]
+            + [("context", i, p) for i, p in spread(other + calc[1::2], args.context, args.offset)]
+            + [("both", i, p) for i, p in spread(calc[1::3], args.both, args.offset)])
     print(f"{args.bank}: {len(calc)} rewritable questions with a calculation and {len(other)} without. Sample: {args.numbers} numbers, "
           f"{args.context} context, {args.both} both, {args.variants} variants each, effort {args.effort}, cap US${args.max_usd:.2f}.")
     if args.dry_run:
@@ -166,6 +169,10 @@ def main():
                     v["notes"].append(f"check: drawing failed: {type(e).__name__}: {str(e)[:100]}")
     if rows:
         report(args, rows, engine, prices, time.time() - started, ab)
+    if rows and args.store_out:
+        keep = [{"id": r["id"], "kind": r["kind"], "variants": [v for v in r["variants"] if v["ok"]]} for r in rows]
+        Path(args.store_out).write_text(json.dumps([r for r in keep if r["variants"]], ensure_ascii=False, default=dict), encoding="utf-8")
+        print(f"Valid variants for the real bank: {sum(len(r['variants']) for r in keep)} (in {args.store_out})")
     if args.e2e:
         e2e(args, cfg, calc, other)
 

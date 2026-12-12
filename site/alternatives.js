@@ -247,6 +247,29 @@ window.AltTests = (() => {
     return (q, v, s) => (map.get(pinKey(s, q)) || {})[v] || null;
   }
 
+  /* Marks, not just questions: a multiple-choice question is 1 mark; a structured question is worth its tagged marks (null when
+     a question has none, so the figure is then shown as "at least"). */
+  const marksOf = (q, kind) => (kind === "mcq" ? 1 : (q.tag && q.tag.marks) || null);
+  function marksSummary(sections, rows) {
+    const kindOf = (r) => (r.structured ? "structured" : "mcq");
+    let total = 0, totalUnknown = 0, adapt = 0, adaptUnknown = 0;
+    for (const s of sections) for (const q of s.questions) {
+      const m = marksOf(q, s.kind);
+      if (m === null) totalUnknown++; else total += m;
+    }
+    for (const r of rows) {
+      const m = marksOf(r.q, kindOf(r));
+      if (m === null) adaptUnknown++; else adapt += m;
+    }
+    return { total, totalUnknown, adapt, adaptUnknown };
+  }
+  // "23 of 61 marks", "at least 23 of 61 marks" when some questions have no mark tag
+  function marksText(m) {
+    if (!m) return "";
+    const of = m.total ? ` of ${m.total}${m.totalUnknown ? "+" : ""}` : "";
+    return `${m.adaptUnknown ? "at least " : ""}${m.adapt}${of} mark${m.adapt === 1 && !of ? "" : "s"}`;
+  }
+
   /* Work out which questions can be rewritten and what the variant banks already hold. Multiple choice: a question with a checked
      text version (fingerprinted here). Structured: a question listed in the bank's public alt_index.json (ids and fingerprints). */
   async function loadAI(sections, kinds) {
@@ -277,6 +300,7 @@ window.AltTests = (() => {
       }
     }
     ai.rows = rows;
+    ai.marks = marksSummary(sections, rows);
     const est = { have: 0, need: 0, usd: 0, questions: [] };
     for (const b of banks) {
       const mine = rows.filter((r) => r.bank === b);
@@ -371,7 +395,7 @@ window.AltTests = (() => {
     const accepted = ai.rows.reduce((n, r) => n + acceptedFor(r).length, 0);
     const nS = ai.rows.filter((r) => r.structured).length;
     const parts = [];
-    parts.push(`<p><b>${esc(label)}</b>: ${plural(ai.rows.length, "question")} in this test can be rewritten${nS ? ` (${nS} structured)` : ""}: past-paper questions with a text version${nS ? " and, for structured questions, no figure or only a graph, scale or circuit the code can redraw" : ""}, not kept fixed.
+    parts.push(`<p><b>${esc(label)}</b>: ${plural(ai.rows.length, "question")}${ai.rows.length ? ` (${esc(marksText(ai.marks))})` : ""} in this test can be rewritten${nS ? ` (${nS} structured)` : ""}: past-paper questions with a text version${nS ? " and, for structured questions, no figure or only a graph, scale or circuit the code can redraw" : ""}, not kept fixed.
       The bank already holds ${plural(est.have, "usable variant")} for them.</p>`);
     if (!ai.rows.length) parts.push(`<p class="muted">No question in this test qualifies.</p>`);
     else if (ai.busy) {
@@ -413,7 +437,7 @@ window.AltTests = (() => {
     const start = starts(sections);
     $("#alt-plan").innerHTML = `
       <p class="muted small">Each row is a version. The number in each box is that question's number in Version A (your test as it is now).
-      Every column has a different number in every row. ✎ marks a question whose wording was rewritten by the AI.</p>
+      Every column has a different number in every row${sections.some((s) => s.questions.length === 1) ? " (except a section with only one question, which cannot move)" : ""}. ✎ marks a question whose wording was rewritten by the AI.</p>
       ${sections.map((s, si) => {
         const head = sections.length > 1 ? `<h4>${esc(s.name)}</h4>` : "";
         const cols = s.questions.map((_, i) => `<th scope="col">${start[si] + i}</th>`).join("");
@@ -421,13 +445,18 @@ window.AltTests = (() => {
           const cells = plan.moves[vi][si].map((from, i) => {
             const q = secs[si].questions[i];
             const fixed = cfg.pinned.has(pinKey(s, q));
-            return `<td class="${vi && !fixed && from === i + 1 && !q.variant ? "same" : ""}${fixed ? " fixed" : ""}${q.variant ? " ai" : ""}"${q.variant ? ` title="AI-rewritten wording (${esc(AltAI.KINDS[q.variant.kind] || "")})"` : ""}>${start[si] + from - 1}${q.variant ? " ✎" : ""}</td>`;
+            const unchanged = vi && !fixed && from === i + 1 && !q.variant;
+            return `<td class="${unchanged ? (s.questions.length < 2 ? "single" : "same") : ""}${fixed ? " fixed" : ""}${q.variant ? " ai" : ""}"${q.variant ? ` title="AI-rewritten wording (${esc(AltAI.KINDS[q.variant.kind] || "")})"` : ""}>${start[si] + from - 1}${q.variant ? " ✎" : ""}</td>`;
           }).join("");
           const ans = s.kind === "mcq"
             ? `<tr class="alt-ans"><th scope="row">${letter(vi)} answers</th>${secs[si].questions.map((q) => `<td>${esc(q.answer || "?")}</td>`).join("")}</tr>` : "";
           return `<tr><th scope="row">${vi ? `Version ${letter(vi)}` : "Version A"}</th>${cells}</tr>${ans}`;
         }).join("");
-        return `${head}<div class="alt-scroll"><table class="alt-table"><thead><tr><th scope="col">Number</th>${cols}</tr></thead><tbody>${rows}</tbody></table></div>`;
+        // one question can't be moved, so a grey outline (not a red warning) and a note on what would help
+        const alone = s.questions.length === 1 && !cfg.pinned.has(pinKey(s, s.questions[0])) && plan.versions.length > 1
+          && plan.versions.slice(1).some((secs) => !secs[si].questions[0].variant)
+          ? `<p class="muted small">Only one question in this section, so it can't move and keeps its number in every version. If classes could share it, rewrite it with the AI options above so each version has different numbers or wording.</p>` : "";
+        return `${head}<div class="alt-scroll"><table class="alt-table"><thead><tr><th scope="col">Number</th>${cols}</tr></thead><tbody>${rows}</tbody></table></div>${alone}`;
       }).join("")}`;
   }
 
@@ -498,5 +527,5 @@ window.AltTests = (() => {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#alt").hidden) close(); });
   }
 
-  return { init, limits, buildPlan, pinKey, MAX_ALT };
+  return { init, limits, buildPlan, pinKey, MAX_ALT, renderPlan };
 })();
