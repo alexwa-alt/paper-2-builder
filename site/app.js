@@ -95,7 +95,7 @@
       try {
         localStorage.setItem(storeKey(), JSON.stringify({
           ids: state.paper, title: $("#p-title").value, cover: $("#p-cover").checked,
-          key: $("#p-key").checked, refs: $("#p-refs").checked, shuffle: $("#p-shuffle").checked,
+          key: $("#p-key").checked, refs: $("#p-refs").checked,
         }));
       } catch { /* storage unavailable: the paper just won't persist */ }
     },
@@ -124,7 +124,7 @@
   function syncMixed() {
     mixed.sections[state.bank.key] = state.paper.slice();
     Object.assign(mixed, { title: $("#p-title").value, cover: $("#p-cover").checked,
-                           key: $("#p-key").checked, refs: $("#p-refs").checked, shuffle: $("#p-shuffle").checked });
+                           key: $("#p-key").checked, refs: $("#p-refs").checked });
   }
   function bankQuestion(bankKey, id) {
     const data = state.cache[bankKey];
@@ -154,7 +154,6 @@
     $("#p-cover").checked = !!saved.cover;
     $("#p-key").checked = saved.key !== undefined ? saved.key : true;
     $("#p-refs").checked = !!saved.refs;
-    $("#p-shuffle").checked = !!saved.shuffle;
   }
   function bankDefaultTitle() {
     const subj = state.subject.name;
@@ -793,7 +792,6 @@
     $("#preview-paper").disabled = $("#make-alternatives").disabled = n === 0;
     $("#clear-paper").disabled = n === 0;
     updateKahoot();
-    updateShuffle(secs.some((sec) => bankKind(sec.bank) === "mcq"));
     let k = 0;
     $("#paper-list").innerHTML = secs.map((sec) => {
       const marks = PaperPDF.totalMarks(sec.questions, bankKind(sec.bank));
@@ -817,35 +815,8 @@
   const pdfSections = (secs) => secs.map((sec) => ({ kind: bankKind(sec.bank), name: sec.bank.long.replace(/ \(Extended\)$/, ""),
                                                      questions: sec.questions }));
 
-  // The shuffled-copy option only makes sense when the paper has Paper 2 (multiple-choice) questions.
-  function updateShuffle(hasMCQ) {
-    $("#p-shuffle-row").hidden = !hasMCQ;
-    refreshShuffleNote();
-  }
-  // Which of the paper's multiple-choice questions can have their A-D options shuffled too (a checked text version exists).
+  // Which of the paper's multiple-choice questions can have their A-D options shuffled (a checked text version exists).
   const mcqBank = () => state.subject.banks.find((b) => b.kind === "mcq");
-  const mcqQuestionsOfPaper = () => inMixed()
-    ? mixedSections().filter((s) => bankKind(s.bank) === "mcq").flatMap((s) => s.questions)
-    : isMCQ() ? paperQuestions() : [];
-  async function refreshShuffleNote() {
-    const note = $("#p-shuffle-note");
-    if (!$("#p-shuffle").checked || $("#p-shuffle-row").hidden) { note.hidden = true; return; }
-    const texts = await MCQText.load(mcqBank());
-    const qs = mcqQuestionsOfPaper();
-    const n = qs.filter((q) => MCQText.usable(q, texts)).length;
-    note.textContent = n
-      ? `Version B shuffles the question order, and the A–D options too in ${n} of ${qs.length} multiple-choice questions (those with a checked text version, re-typeset). The others keep their picture and option order.`
-      : "Version B shuffles the question order. None of these questions has a checked text version yet, so their A–D options stay as printed.";
-    note.hidden = false;
-  }
-  // After a download: say how many questions of Version B had their options shuffled (they should be skimmed).
-  function reportShuffle() {
-    const st = MCQText.lastStats(), note = $("#p-shuffle-note");
-    note.textContent = st.shuffled
-      ? `Version B: the A–D options were shuffled in ${st.shuffled} of ${st.total} multiple-choice questions. Those were re-typeset from checked text, so skim them before printing; the other ${st.total - st.shuffled} keep their picture and option order.`
-      : "Version B: the questions are in a new order. None had a checked text version, so their A–D options are as printed.";
-    note.hidden = false;
-  }
   // The hook that makes Version B shuffle options too (site/mcqtext.js); its pictures are drawn in the browser.
   async function optionShuffler(rng, draw, keepOptions) {
     const bank = mcqBank();
@@ -909,7 +880,6 @@
     $("#preview-paper").disabled = $("#make-alternatives").disabled = ids.length === 0;
     $("#clear-paper").disabled = ids.length === 0;
     updateKahoot();
-    updateShuffle(isMCQ());
     $("#paper-list").innerHTML = ids.map((id, i) => paperItemHTML(state.byId.get(id), i, i + 1, ids.length)).join("");
     const mins = paperMinutes(qs);
     const marks = PaperPDF.totalMarks(qs, state.bank.kind);
@@ -1022,7 +992,7 @@
       }
       paperChanged();
     });
-    ["#p-title", "#p-cover", "#p-key", "#p-refs", "#p-shuffle"].forEach((s) =>
+    ["#p-title", "#p-cover", "#p-key", "#p-refs"].forEach((s) =>
       $(s).addEventListener("input", () => { store.save(); renderPaper(); }));
     wireBuilder();
     $("#clear-paper").addEventListener("click", () => {
@@ -1224,16 +1194,13 @@
           paperName: "Mixed test", subject: state.subject.key, subjectName: state.subject.name, code: state.subject.code,
           title: $("#p-title").value.trim() || "Mixed test",
           cover: $("#p-cover").checked, key: $("#p-key").checked, refs: $("#p-refs").checked,
-          shuffle: $("#p-shuffle").checked && !$("#p-shuffle-row").hidden,
           minutes: mixedMinutes(secs),
         };
         if (alt) await applyAlt(o, alt, secs.some((s) => bankKind(s.bank) === "mcq"));
-        else if (o.shuffle) o.retypeset = await optionShuffler();
         const sections = alt ? altSections().map((s) => ({ ...s, bank: s.bank })) : pdfSections(secs);
         if (word) await build(sections, { ...o, mixed: true });
         else await PaperPDF.buildMixed(sections, o);
         if (alt) return MCQText.lastStats();
-        if (o.shuffle) reportShuffle();
         return;
       }
       const qs = paperQuestions();
@@ -1244,15 +1211,12 @@
         cover: $("#p-cover").checked,
         key: $("#p-key").checked,
         refs: $("#p-refs").checked,
-        shuffle: $("#p-shuffle").checked && !$("#p-shuffle-row").hidden,
         minutes: paperMinutes(qs),
       };
       if (alt) await applyAlt(o, alt, bankKind(state.bank) === "mcq");
-      else if (o.shuffle) o.retypeset = await optionShuffler();
       if (word) await build([{ kind: bankKind(state.bank), name: state.bank.long, questions: qs, bank: state.bank.key }], o);
       else await PaperPDF.build(qs, o);
       if (alt) return MCQText.lastStats();
-      if (o.shuffle) reportShuffle();
     } catch (err) {
       console.error(err);
       alert(`The ${word ? "Word file" : "PDF"} couldn't be built: ` + err.message);
@@ -1797,7 +1761,6 @@
     if (inMixed()) syncMixed();
     return { ids: state.paper.slice(), title: $("#p-title").value,
              cover: $("#p-cover").checked, key: $("#p-key").checked, refs: $("#p-refs").checked,
-             shuffle: $("#p-shuffle").checked,
              run: unitRun && { ...unitRun, used: new Set(unitRun.used) },
              mixedOn: inMixed(), mixed: mixed && JSON.parse(JSON.stringify(mixed)) };
   }
