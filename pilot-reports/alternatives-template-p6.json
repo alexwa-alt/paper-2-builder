@@ -1,0 +1,356 @@
+{
+ "stats": {
+  "questions": 39,
+  "valid": 9,
+  "variants": 54,
+  "usd": 0.784,
+  "batch": true,
+  "outcomes": {
+   "valid": 9,
+   "could not make variants": 7,
+   "template rejected": 11,
+   "not applicable": 10,
+   "not solved (no answer)": 2
+  }
+ },
+ "rows": [
+  {
+   "id": "p6-1",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 8
+  },
+  {
+   "id": "p6-2",
+   "status": "could not make variants: most of the original's numbers are still there (0.395, 1.5, 1.66, 1.79, 1.99): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p6-5",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p6-8",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p6-9",
+   "status": "template rejected: part (c)(ii): with the original's values the working gives 1.16, which the original's mark scheme do",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c)(ii): with the original's values the working gives 1.16, which the original's mark scheme does not show",
+    "with the original's values the opening text has the numbers [], the original had [1.1, 1.2]: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p6-21",
+   "status": "template rejected: part (c)(ii): with the original's values the working gives 10.15, which the original's mark scheme d",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c)(ii): with the original's values the working gives 10.15, which the original's mark scheme does not show"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p6-27",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [0.785, 7.8], the original had [0.785,",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [0.785, 7.8], the original had [0.785, 1.0, 2.0]",
+    "part (c): with the original's values the text has the numbers [232.0], the original had [2.0]"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p6-39",
+   "status": "template rejected: part (c): with the original's values the working gives 1.094, which the original's mark scheme does ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c): with the original's values the working gives 1.094, which the original's mark scheme does not show"
+   ],
+   "params": 11
+  },
+  {
+   "id": "p6-40",
+   "status": "not applicable: Parts (b), (c) and (d) require the student to plot a graph on paper and read the gradient and interc",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-42",
+   "status": "not applicable: The question depends on the student plotting a graph and drawing a gradient triangle on it, and on r",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-45",
+   "status": "template rejected: part (c)(ii): with the original's values the working gives 1.136, which the original's mark scheme d",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c)(ii): with the original's values the working gives 1.136, which the original's mark scheme does not show",
+    "part (c)(iii): with the original's values the working gives 146.7, which the original's mark scheme does not show"
+   ],
+   "params": 16
+  },
+  {
+   "id": "p6-48",
+   "status": "could not make variants: most of the original's numbers are still there (0.04, 0.3, 300): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p6-58",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p6-60",
+   "status": "not applicable: The question has no numerical calculation and its answers do not depend on any input values that cou",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-61",
+   "status": "not applicable: The question depends on figures the student must read: the load position on a metre rule scale, five",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-65",
+   "status": "not applicable: The question depends on the student plotting a graph and drawing a gradient triangle on it, and read",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-73",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 11
+  },
+  {
+   "id": "p6-77",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p6-99",
+   "status": "template rejected: part (c)(ii): with the original's values the working gives 0.1167, which the original's mark scheme ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c)(ii): with the original's values the working gives 0.1167, which the original's mark scheme does not show"
+   ],
+   "params": 11
+  },
+  {
+   "id": "p6-102",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 15
+  },
+  {
+   "id": "p6-157",
+   "status": "could not make variants: most of the original's numbers are still there (5): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p6-165",
+   "status": "not applicable: The question depends on a figure: the student must draw on and measure lengths a and b from the prin",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-166",
+   "status": "not applicable: The question depends on the student drawing on the printed outline of the block and the pin position",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-193",
+   "status": "could not make variants: part (a)(ii): the working gives 46, which no mark point shows: check the science and the arithmetic",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p6-269",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p6-274",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p6-283",
+   "status": "template rejected: part (d)(ii): with the original's values the working gives 0.04444, which the original's mark scheme",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (d)(ii): with the original's values the working gives 0.04444, which the original's mark scheme does not show",
+    "part (d)(iii): with the original's values the working gives 0.02222, which the original's mark scheme does not show"
+   ],
+   "params": 11
+  },
+  {
+   "id": "p6-291",
+   "status": "not applicable: The question depends on a ray-trace sheet that the student must draw on and measure from (normal, in",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-292",
+   "status": "not applicable: Part (a) requires reading the pivot position from a magnified scale in a figure, and parts (d) and (",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-295",
+   "status": "template rejected: part (d)(i): with the original's values the working gives 0.09722, which the original's mark scheme ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (d)(i): with the original's values the working gives 0.09722, which the original's mark scheme does not show"
+   ],
+   "params": 15
+  },
+  {
+   "id": "p6-298",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p6-299",
+   "status": "template rejected: part (d)(ii): with the original's values the working gives 0.06111, which the original's mark scheme",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (d)(ii): with the original's values the working gives 0.06111, which the original's mark scheme does not show"
+   ],
+   "params": 14
+  },
+  {
+   "id": "p6-318",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p6-322",
+   "status": "could not make variants: the question has 6 distinct numbers but the original (with its picture) had 8: state every value the",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p6-328",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p6-343",
+   "status": "template rejected: part (d)(ii): with the original's values the working gives 0.04444, which the original's mark scheme",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (d)(ii): with the original's values the working gives 0.04444, which the original's mark scheme does not show"
+   ],
+   "params": 15
+  },
+  {
+   "id": "p6-350",
+   "status": "not applicable: The question depends on the student drawing on and measuring from a printed ray-trace figure (drawin",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-354",
+   "status": "template rejected: part (e): with the original's values the working gives 56, which the original's mark scheme does not",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (e): with the original's values the working gives 56, which the original's mark scheme does not show"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p6-367",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  }
+ ]
+}
