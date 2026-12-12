@@ -9,12 +9,14 @@ from pathlib import Path
 
 from common import bank_paths, iter_banks, load_config, load_json
 
+from . import methods
 from . import structured_generate as sg
 
 
 def build(cfg, bank):
     paths = bank_paths(cfg, bank)
     skip = {q["id"] for q in load_json(paths["questions"], {"questions": []})["questions"] if q.get("reserved") or q.get("generated")}
+    skip |= methods.swap_ids(cfg, bank)     # "write a method" questions are swapped for other past questions with no AI
     out = {}
     for qid, rec in load_json(paths["data"] / "enriched.json", {}).items():
         prep = sg.prepare(rec)

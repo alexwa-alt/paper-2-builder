@@ -79,7 +79,7 @@ ai_build:
 # multiple-choice questions (new numbers, new context) that have a checked text version. Every variant is checked by code and by an
 # independent blind solve before a teacher sees it, and is kept (encrypted) in the variant bank so it is never paid for twice.
 alternatives:
-  banks: [physics-p2, physics-p4, chemistry-p4]   # banks that may use it: multiple choice with checked text (mcq_text.json), or structured
+  banks: [physics-p2, physics-p4, chemistry-p4, biology-p4]   # banks that may use it: multiple choice with checked text (mcq_text.json), or structured
                                # with a text version (enriched.json; figures: redrawable, kept or put into words, see pictures.py)
   effort: medium
   parallel: 4                   # questions written at the same time in one job (the spending caps below still apply; a few in flight can overshoot slightly)

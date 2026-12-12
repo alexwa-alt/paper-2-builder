@@ -1,0 +1,75 @@
+{
+ "physics-p6": {
+  "questions": 205,
+  "patch>=20%": 28,
+  "patch>=30%": 9,
+  "patch>=40%": 3,
+  "patch>=60%": 1,
+  "no patchable part": 116,
+  "mean share of marks": 0.083,
+  "by class (>=30%)": {
+   "W": 2,
+   "K": 5,
+   "M": 2
+  },
+  "reasons parts stay": {
+   "picture": 827,
+   "other": 395,
+   "linked to a part that must stay": 60
+  }
+ },
+ "chemistry-p6": {
+  "questions": 88,
+  "patch>=20%": 3,
+  "patch>=30%": 2,
+  "patch>=40%": 2,
+  "patch>=60%": 2,
+  "no patchable part": 78,
+  "mean share of marks": 0.034,
+  "by class (>=30%)": {
+   "A": 2
+  },
+  "reasons parts stay": {
+   "picture": 128,
+   "other": 411
+  }
+ },
+ "biology-p6": {
+  "questions": 42,
+  "patch>=20%": 2,
+  "patch>=30%": 1,
+  "patch>=40%": 0,
+  "patch>=60%": 0,
+  "no patchable part": 23,
+  "mean share of marks": 0.052,
+  "by class (>=30%)": {
+   "W": 1
+  },
+  "reasons parts stay": {
+   "other": 180,
+   "picture": 149,
+   "linked to a part that must stay": 2
+  }
+ },
+ "physics-p4": {
+  "questions": 639,
+  "patch>=20%": 261,
+  "patch>=30%": 168,
+  "patch>=40%": 104,
+  "patch>=60%": 33,
+  "no patchable part": 351,
+  "mean share of marks": 0.163,
+  "by class (>=30%)": {
+   "B": 26,
+   "W": 29,
+   "K": 60,
+   "A": 49,
+   "M": 4
+  },
+  "reasons parts stay": {
+   "other": 1805,
+   "picture": 839,
+   "linked to a part that must stay": 11
+  }
+ }
+}
