@@ -1,0 +1,178 @@
+"""Make alternatives, AI half (scripts/alternatives/): the code checks, the safe expression evaluator and the generate-check-
+solve pipeline, with a scripted stand-in for the AI (no network, no cost)."""
+import sys
+from pathlib import Path
+from types import SimpleNamespace as NS
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+from alternatives import generate, schema, verify  # noqa: E402
+
+ORIG = {"stem": "A trolley of mass 2.0 kg moves at 3.0 m/s. What is its kinetic energy?",
+        "options": ["3.0 J", "6.0 J", "9.0 J", "18 J"], "answer": "C"}
+
+
+def nv(m, v, opts, answer="C", stem=None, expr="0.5*m*v**2", extra=None):
+    q = [schema.Quantity(name="m", old=2.0, new=m, unit="kg"), schema.Quantity(name="v", old=3.0, new=v, unit="m/s")]
+    return schema.NumberVariant(stem=stem or f"A trolley of mass {m:g} kg moves at {v:g} m/s. What is its kinetic energy?",
+                                options=opts, answer=answer, quantities=extra or q, expression=expr)
+
+
+GOOD = nv(5.0, 4.0, ["10 J", "20 J", "40 J", "80 J"])          # 0.5*5*16 = 40
+GOOD2 = nv(4.0, 5.0, ["25 J", "50 J", "100 J", "200 J"])       # 50, answer C = 100? no: fixed below
+GOOD2 = nv(6.0, 5.0, ["37 J", "75 J", "150 J", "300 J"], expr="0.5*m*v**2")    # 75 is B: wrong letter on purpose
+
+
+def d(v):
+    return v.model_dump()
+
+
+# ---------------------------------------------------------------- evaluator and number reading
+def test_evaluate_arithmetic_and_functions():
+    assert verify.evaluate("0.5*m*v**2", {"m": 2, "v": 3}) == 9
+    assert verify.evaluate("sqrt(2*g*h)", {"g": 10, "h": 5}) == pytest.approx(10)
+    assert verify.evaluate("2*pi*r", {"r": 1}) == pytest.approx(6.2832, rel=1e-4)
+    assert verify.evaluate("v^2/r", {"v": 6, "r": 3}) == 12            # ^ is written as a power
+
+
+@pytest.mark.parametrize("bad", ["__import__('os').system('x')", "m.real", "open('f')", "m if v else 1", "[1,2]", "x**999",
+                                 "1/0", "sqrt(-1)", "lambda: 1", "m == 1", "a"])
+def test_evaluate_refuses_anything_but_arithmetic(bad):
+    with pytest.raises(verify.Unsafe):
+        verify.evaluate(bad, {"m": 1, "v": 1})
+
+
+@pytest.mark.parametrize("text,value", [("2.5 x 10^3 N", 2500), ("0.50 m/s^2", 0.5), ("120 cm3", 120), ("4.0 J", 4.0),
+                                        ("1.2 × 10^-3 m", 0.0012), ("−5 C", -5), ("30 N", 30)])
+def test_parse_number(text, value):
+    assert verify.parse_number(text)[0] == pytest.approx(value)
+
+
+@pytest.mark.parametrize("text", ["3 N and 4 N", "force and weight", "", "2.0 kg 3.0 m"])
+def test_parse_number_needs_exactly_one_number(text):
+    assert verify.parse_number(text) is None
+
+
+# ---------------------------------------------------------------- the code checks
+def test_a_good_numeric_variant_passes():
+    problems, notes = verify.check_numbers(ORIG, d(GOOD))
+    assert problems == [] and notes == []
+
+
+def test_wrong_arithmetic_is_caught():
+    bad = nv(5.0, 4.0, ["10 J", "20 J", "45 J", "80 J"])               # 40 J is right, option says 45
+    assert any("new values" in p for p in verify.check_numbers(ORIG, d(bad))[0])
+
+
+def test_an_expression_that_does_not_match_the_original_is_caught():
+    bad = nv(5.0, 4.0, ["10 J", "20 J", "40 J", "80 J"], expr="0.5*m*v**2 + 1")
+    assert verify.check_numbers(ORIG, d(bad))[0]
+
+
+def test_unchanged_values_and_moved_answer_are_caught():
+    same = nv(2.0, 3.0, ["3.0 J", "6.0 J", "9.0 J", "18 J"])
+    p = " ".join(verify.check_numbers(ORIG, d(same))[0])
+    assert "did not change" in p and "almost" in p and "still in the stem" in p
+    moved = nv(5.0, 4.0, ["10 J", "20 J", "80 J", "40 J"], answer="D")
+    assert any("another letter" in p for p in verify.check_numbers(ORIG, d(moved))[0])
+
+
+def test_options_that_are_not_single_numbers_are_caught():
+    bad = nv(5.0, 4.0, ["10 J", "20 J", "40 J", "a lot"])
+    assert verify.check_numbers(ORIG, d(bad))[0]
+
+
+def test_context_check_wants_a_real_change():
+    same = {"stem": ORIG["stem"] + " Quickly.", "options": ORIG["options"], "answer": "C"}
+    assert any("too similar" in p for p in verify.check_context(ORIG, same)[0])
+    new = {"stem": "A steel ball of mass 2.0 kg rolls across ice at 3.0 m/s. How much energy does the ball have because of its motion?",
+           "options": ORIG["options"], "answer": "C"}
+    assert verify.check_context(ORIG, new)[0] == []
+
+
+def test_structure_catches_latex_and_duplicates():
+    assert verify.structure("Q?", ["a", "a", "b", "c"], "A")
+    assert verify.structure("Find $$x$$?", ["a", "b", "c", "d"], "A")
+    assert verify.structure("Q?", ["a", "b", "c", "d"], "E")
+
+
+# ---------------------------------------------------------------- the pipeline, with a scripted AI
+class FakeEngine:
+    """Returns the scripted answers in order and remembers what it was asked."""
+
+    def __init__(self, *answers):
+        self.answers, self.asked = list(answers), []
+
+    def ask(self, contents, sch, temperature=None, light=False):
+        self.asked.append((sch.__name__, contents))
+        return self.answers.pop(0)
+
+
+def batch(*variants, applicable=True, reason=""):
+    return schema.NumberBatch(applicable=applicable, reason=reason, variants=list(variants))
+
+
+def solved(*letters, problem=""):
+    return schema.SolveBatch(answers=[schema.Solved(n=i, working="w", answer=a, problem=problem if i == 1 and False else "")
+                                      for i, a in enumerate(letters, 1)])
+
+
+def test_pipeline_keeps_variants_the_solver_agrees_with():
+    eng = FakeEngine(batch(GOOD), solved("C", "C"))                    # control (original) and the variant
+    out = generate.make_variants(eng, "numbers", ORIG, 1)
+    assert out["control"] is True and out["calls"] == 1
+    assert [v["ok"] for v in out["variants"]] == [True] and out["variants"][0]["solve"] == "agree"
+    # the solver is never shown the intended answers
+    solver_text = str(eng.asked[1][1])
+    assert "correct answer" not in solver_text.lower()
+
+
+def test_pipeline_drops_a_variant_the_solver_disagrees_with_then_asks_again():
+    other = nv(10.0, 2.0, ["5 J", "10 J", "20 J", "40 J"])             # 0.5*10*4 = 20 -> C
+    eng = FakeEngine(batch(GOOD), solved("C", "B"), batch(other, GOOD), solved("C", "C", "C"))
+    out = generate.make_variants(eng, "numbers", ORIG, 1)
+    assert out["calls"] == 2
+    ok = [v for v in out["variants"] if v["ok"]]
+    assert len(ok) == 1 and ok[0]["stem"] == other.stem
+    assert any("solver chose B" in p for v in out["variants"] for p in v["problems"])
+    assert "solver chose B" in str(eng.asked[2][1])                    # told why the first one failed
+
+
+def test_pipeline_not_applicable_stops_early():
+    eng = FakeEngine(batch(applicable=False, reason="options are words"))
+    out = generate.make_variants(eng, "numbers", ORIG, 2)
+    assert out["applicable"] is False and out["reason"] == "options are words" and len(eng.asked) == 1
+
+
+def test_uncertain_when_the_solver_fails_the_original():
+    eng = FakeEngine(batch(GOOD), solved("B", "C"))
+    out = generate.make_variants(eng, "numbers", ORIG, 1, retry=False)
+    assert out["control"] is False and out["variants"][0]["ok"] and out["variants"][0]["solve"] == "uncertain"
+
+
+def test_solver_problem_report_fails_the_variant():
+    ans = schema.SolveBatch(answers=[schema.Solved(n=1, working="w", answer="C", problem=""),
+                                     schema.Solved(n=2, working="w", answer="C", problem="two options are correct")])
+    out = generate.make_variants(FakeEngine(batch(GOOD), ans), "numbers", ORIG, 1, retry=False)
+    assert not out["variants"][0]["ok"] and "two options" in out["variants"][0]["problems"][0]
+
+
+def test_duplicates_are_dropped():
+    eng = FakeEngine(batch(GOOD, GOOD), solved("C", "C"))
+    out = generate.make_variants(eng, "numbers", ORIG, 2, retry=False)
+    assert [v["ok"] for v in out["variants"]] == [True, False]
+
+
+def test_context_pipeline():
+    cv = schema.ContextVariant(stem="A steel ball of mass 2.0 kg rolls across ice at 3.0 m/s. How much kinetic energy does the ball have?",
+                               options=["3.0 J", "6.0 J", "9.0 J", "18 J"], answer="C", setting="steel ball on ice")
+    eng = FakeEngine(schema.ContextBatch(applicable=True, reason="", variants=[cv]), solved("C", "C"))
+    out = generate.make_variants(eng, "context", ORIG, 1)
+    assert out["variants"][0]["ok"] and out["variants"][0]["setting"] == "steel ball on ice"
+
+
+def test_fingerprint_changes_with_the_question():
+    a = generate.fingerprint("s", ["1", "2", "3", "4"], "A")
+    assert a == generate.fingerprint("s ", ["1", "2", "3", "4"], "A") and a != generate.fingerprint("s", ["1", "2", "3", "5"], "A")
