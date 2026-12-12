@@ -38,6 +38,7 @@ import vault  # noqa: E402
 from common import bank_paths, get_bank, load_config, load_json  # noqa: E402
 
 from alternatives import cache, generate  # noqa: E402
+from alternatives import pictures  # noqa: E402
 from alternatives import structured_generate as sgen  # noqa: E402
 
 TICKET_RE = re.compile(r"^[A-Za-z0-9_-]{6,64}$")
@@ -111,11 +112,13 @@ def base_of(q):
 def load_structured(cfg, bank):
     """{id: prep} for structured past-paper questions with a text version and no figure or only figures the code can redraw (classes A and B of structured_audit.py)."""
     paths = bank_paths(cfg, bank)
-    reserved = {q["id"] for q in load_json(paths["questions"], {"questions": []})["questions"] if q.get("reserved") or q.get("generated")}
+    questions = {q["id"]: q for q in load_json(paths["questions"], {"questions": []})["questions"]}
+    reserved = {i for i, q in questions.items() if q.get("reserved") or q.get("generated")}
     out = {}
     for qid, rec in load_json(paths["data"] / "enriched.json", {}).items():
         prep = sgen.prepare(rec)
-        if prep and prep["class"] in ("A", "B") and qid not in reserved:
+        if prep and prep["class"] in sgen.ELIGIBLE and qid not in reserved:
+            pictures.attach(prep, paths["data"], qid, questions.get(qid))
             out[qid] = {**prep, "id": qid, "structured": True, "base": sgen.fingerprint(prep)}
     return out
 
@@ -397,7 +400,9 @@ def main(argv=None):
         merged = merge_book(key, request["bank"], book)
         cache.save(key, request["bank"], merged)
         save_result(key, request["bank"], result, merged)
-    sync.publish(save, ["site/data/staff"], f"Alternatives {request['ticket']}") if args.push else save()
+    figs = bank_paths(cfg, request["bank"])["data"] / "figures"     # pictures cut out of the original pages (public, see pictures.py)
+    keep = [figs.resolve().relative_to(Path(__file__).resolve().parent.parent.parent).as_posix()] if figs.is_dir() else []
+    sync.publish(save, ["site/data/staff", *keep], f"Alternatives {request['ticket']}") if args.push else save()
     set_output("ok", "false" if result.get("error") else "true")
     return 0
 

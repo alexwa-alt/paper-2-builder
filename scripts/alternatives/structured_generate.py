@@ -21,6 +21,7 @@ from .generate import fixed
 PROMPT_VERSION = 2
 SPARE = "not needed (enough variants already)"
 GOOD_FIG = {"graph", "grid", "circuit", "scale"}
+ELIGIBLE = ("A", "B", "K", "W")     # A no figure; B figures code redraws; K the original picture is kept; W the picture is put into words
 
 
 def prepare(record):
@@ -30,6 +31,11 @@ def prepare(record):
     if record.get("status") not in (None, "done") or not record.get("parts"):
         return None
     cls, _ = classify(record)
+    how = None
+    if cls == "C":
+        from .pictures import mode
+        how = mode(record)
+        cls = {"keep": "K", "words": "W"}.get(how, "C")
     tables = [t.get("rows") for t in record.get("tables") or [] if t.get("rows")]
     if cls == "C" or len(tables) > 1:
         return None
@@ -41,7 +47,7 @@ def prepare(record):
         return None
     return {"context": record.get("context", ""), "tables": tables,
             "figures": [f.get("description", "") for f in record.get("figures") or []], "parts": parts, "scheme": scheme,
-            "class": cls}
+            "class": cls, **({"mode": how} if how else {})}
 
 
 def fingerprint(prep):
@@ -54,9 +60,10 @@ def _contents(rules, rest):
 
 
 def ask_variants(engine, kind, orig, n, subject, extra=""):
-    rules = sp.rules(kind, subject, bool(orig.get("figures")))
+    rules = sp.rules(kind, subject, bool(orig.get("figures")), orig.get("mode", ""))
     if kind in ("numbers", "both"):
-        extra = ((extra + "\n") if extra else "") + sp.change_these(sv._numbers(orig)) + "\n" + sp.change_answers(orig, sv.verify.numbers_in)
+        nums = sv._numbers(orig) + (sv.verify.numbers_in(" ".join(orig.get("figures") or [])) if orig.get("mode") == "words" else [])
+        extra = ((extra + "\n") if extra else "") + sp.change_these(nums) + "\n" + sp.change_answers(orig, sv.verify.numbers_in)
     return engine.ask(_contents(rules, [sp.generate_prompt(orig, n, extra)]), ss.SBatch)
 
 
@@ -93,6 +100,15 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
     base = fingerprint(orig)
     out = {"applicable": True, "reason": "", "variants": [], "control": None, "base": base, "calls": 0}
     good, extra = [], ""
+    if orig.get("mode") == "keep":            # the original picture is printed unchanged: cut it out of the page first (once, then cached)
+        from . import pictures
+        try:
+            ready = pictures.ensure(engine, orig)
+        except Exception as e:  # noqa: BLE001 - a picture that cannot be cut out only makes this question not applicable
+            orig["picture_problem"], ready = f"could not cut out the picture ({type(e).__name__})", False
+        if not ready:
+            out.update(applicable=False, reason=orig.get("picture_problem", "no picture"))
+            return out
     for attempt in range(2 if retry else 1):
         want = n - len(good)
         if want <= 0:
@@ -106,6 +122,10 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
         for v in got.variants[: want + 1]:
             rec = _record(kind, v.model_dump(), base)
             rec["problems"], rec["notes"], rec["variant"] = sv.check_variant(kind, orig, rec["variant"])
+            if orig.get("mode") == "words":
+                rec["notes"].append("the original's picture is left out and described in words")
+            elif orig.get("mode") == "keep":
+                rec["notes"].append("the original's picture is printed unchanged")
             if any(sp.question_text(sv.prep_of(rec["variant"]), False) == sp.question_text(sv.prep_of(g["variant"]), False)
                    for g in out["variants"]):
                 rec["problems"].append("duplicate of another variant")

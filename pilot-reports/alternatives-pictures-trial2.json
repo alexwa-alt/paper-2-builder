@@ -1,0 +1,837 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 16,
+   "applicable": 13,
+   "not_applicable": {
+    "The question has no numbers or data in its text; the object, image and ray positions all e": 1,
+    "the picture of Fig. 2 could not be cut out of the page": 1,
+    "Part (a) asks the student to draw the field pattern on the printed sphere diagram, and tha": 1
+   },
+   "got_enough": 11,
+   "variants": 38,
+   "ok": 22,
+   "agree": 10,
+   "uncertain": 10,
+   "control_wrong": 6,
+   "usd": 4.307,
+   "calls": 97,
+   "reasons": [
+    [
+     "the blind solver lost marks on calculation part (a)(ii)1.",
+     5
+    ],
+    [
+     "most of the original's numbers are still there (0): change the inputs",
+     5
+    ],
+    [
+     "the text contains '...': write everything out in full",
+     2
+    ],
+    [
+     "part (b) is worth 2 marks but has 1 mark points: give one mark point per mark",
+     2
+    ],
+    [
+     "duplicate of another variant",
+     2
+    ],
+    [
+     "the blind solver lost marks on calculation part (b)(ii) ((b)(ii): Gave 4.5 × 10^3 m, not 1.5λ = 1.35 × 10^4 m.)",
+     1
+    ],
+    [
+     "the blind solver lost marks on calculation part (b)(ii) ((b)(ii): Gave 8.0 × 10^3 m, not 1.5λ = 2.4 × 10^4 m.)",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "reasons": []
+  },
+  "both": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p4-33",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The variant states g = 9.8 N/kg in part (a), which the original does not; this is a minor help to students.",
+      "check: the mark scheme was corrected after review ((a) '1500 N (accept 1470 N)': 150 × 9.8 = 1470 N, so 1500 N is only a rounding of that. Acceptable, but the primary...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The variant states g = 9.8 N/kg in part (a), which the original does not. Part (c) uses 10 s, which is 2 s.f. and is fine."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-69",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Original gives the figure; the variant states the values in text, and the weights are given as forces, so the mass step (W/g) is still needed. The backpack mass is not a round number, which matches..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: the solver raised a concern: Child B's original moment (1200 × 0.90 = 1080 N m) equals A's (540 × 2.0 = 1080 N m), which is consistent. However, 'gravitational field strength' is given but the problem is otherwise fine; the..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-96",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the text contains '...': write everything out in full"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the text contains '...': write everything out in full"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The 20° angle is small, so the diagram needs slightly more care, but the steps are the same as the original."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      5,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The scheme asks for a scale of at least 4 cm : 1 m/s instead of 2 cm : 1 m/s, which suits the smaller vectors and does not change the difficulty."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-119",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (b) is worth 2 marks but has 1 mark points: give one mark point per mark"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b) is worth 2 marks but has 1 mark points: give one mark point per mark"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The variant states g = 10 N/kg, which the original does not; this is a minor change. The mark scheme gives the answer as 11 m (11.25 m)."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The variant states g = 10 N/kg, which the original does not. The numbers are simple (30 m/s gives 45 m)."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The variant states g = 10 N/kg, which the original does not; this is a minor change. The mark scheme gives the answer as 31 m (31.25 m)."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-146",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The original's mark scheme uses 12 240 Pa inconsistently, but this variant gives g explicitly (10 N/kg) and the scheme is consistent."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-180",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: examiner said: Sheets 2 and 3 list a '(b)' entry with 0 marks, which is just the stem and has no mark scheme to apply; this does not affect marking."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-213",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 11,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (a)(ii)1."
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (a)(ii)1."
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (a)(ii)1."
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (a)(ii)1."
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (a)(ii)1."
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-257",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 12,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (b)(ii) ((b)(ii): Gave 4.5 × 10^3 m, not 1.5λ = 1.35 × 10^4 m.)"
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (b)(ii) ((b)(ii): Gave 8.0 × 10^3 m, not 1.5λ = 2.4 × 10^4 m.)"
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (The variants state that J to K is 1.5 wavelengths, whereas the original requires students to read this from the figure. This makes part...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (The variant states that J to K is 1.5 wavelengths, whereas the original requires students to read this from the figure, so (b)(ii) is...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (The variant states that J to K is 1.5 wavelengths, whereas the original requires students to read this from the figure, so (b)(ii) is...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-285",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 2,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "most of the original's numbers are still there (0): change the inputs"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "most of the original's numbers are still there (0): change the inputs"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "most of the original's numbers are still there (0): change the inputs",
+      "duplicate of another variant"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "most of the original's numbers are still there (0): change the inputs",
+      "duplicate of another variant"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "most of the original's numbers are still there (0): change the inputs"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-312",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question has no numbers or data in its text; the object, image and ray positions all exist only in the unchanged picture, so no input values can be changed without breaking the picture.",
+   "control": null,
+   "calls": 1,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-341",
+   "class": "K",
+   "figures": 2,
+   "applicable": false,
+   "reason": "the picture of Fig. 2 could not be cut out of the page",
+   "control": null,
+   "calls": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-381",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Part (a) asks the student to draw the field pattern on the printed sphere diagram, and that diagram cannot be redrawn or replaced by words without changing the task.",
+   "control": null,
+   "calls": 1,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-453",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review (Part (b): 11000 x 24000 / 132000 = 2000, which is correct, so no error in the answer; but the scheme text '/ 2000' is...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-533",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      8,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: Fig. 1 is only described in words, so the exact paths cannot be drawn here; the description is also slightly inconsistent in that the top alpha is aimed directly at its nucleus.",
+      "check: the mark scheme was corrected after review (Part (b): 480 / 16 is wrongly used as the division. 10 days / 2.5 = 4 half-lives gives 480 / 16 = 30, which is correct...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-601",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-652",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Density is given in kg/litre rather than kg/m^3, so no unit conversion is needed. The original also needed none, because its rate was in m^3/min, so the difficulty is unchanged."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Uses dm^3 units with density 1.0 kg/dm^3. This is slightly less familiar, but the steps are the same as the original and no conversion is required."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  }
+ ],
+ "usd": 1.1477
+}

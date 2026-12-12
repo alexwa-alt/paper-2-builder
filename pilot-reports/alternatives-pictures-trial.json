@@ -1,0 +1,1324 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 16,
+   "applicable": 14,
+   "not_applicable": {
+    "The question depends entirely on a printed, full-size ray diagram: the focal length in (c)": 1,
+    "the picture of Fig. 2 could not be cut out of the page": 1
+   },
+   "got_enough": 11,
+   "variants": 43,
+   "ok": 21,
+   "agree": 13,
+   "uncertain": 8,
+   "control_wrong": 6,
+   "usd": 5.319,
+   "calls": 108,
+   "reasons": [
+    [
+     "the text refers to Fig. 4, which is not given",
+     5
+    ],
+    [
+     "most of the original's numbers are still there (0): change the inputs",
+     3
+    ],
+    [
+     "the text contains '...': write everything out in full",
+     2
+    ],
+    [
+     "the blind solver lost marks on calculation part (a)(ii)1.",
+     2
+    ],
+    [
+     "the text refers to Fig. 5, which is not given",
+     2
+    ],
+    [
+     "the text refers to Fig. 6, which is not given",
+     2
+    ],
+    [
+     "the text refers to Fig. 11, which is not given",
+     2
+    ],
+    [
+     "the blind solver lost marks on calculation part (b)(ii) ((b)(ii): Assumed 0.5λ; did not use 1.5λ or reach 1.35 × 10^4 m.",
+     1
+    ],
+    [
+     "the blind solver lost marks on calculation part (b)(ii) ((b)(ii): Gave 0.5λ or 1λ; scheme requires 1.5λ = 2.4 × 10^4 m.)",
+     1
+    ],
+    [
+     "the blind solver lost marks on calculation part (b)(ii) ((b)(ii): Used 0.5λ = 3.2 × 10^3 m; scheme requires 1.5λ = 9.6 ×",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: Part (b): 8 days / 2.0 days = 4 half-lives is right, but the scheme says",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 6,
+   "applicable": 5,
+   "not_applicable": {
+    "Parts (a)(i) and (a)(ii) require the student to draw rays on the supplied scale diagram an": 1
+   },
+   "got_enough": 5,
+   "variants": 14,
+   "ok": 10,
+   "agree": 7,
+   "uncertain": 4,
+   "control_wrong": 2,
+   "usd": 1.947,
+   "calls": 43,
+   "reasons": [
+    [
+     "the text refers to Fig. 5, which is not given",
+     2
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (a)(ii) The β-decay of He-6 (2 protons, 4 neutrons) gives 3 protons and ",
+     1
+    ],
+    [
+     "the blind solver scored 6/9, well below the original's 9/9",
+     1
+    ]
+   ]
+  },
+  "both": {
+   "questions": 4,
+   "applicable": 3,
+   "not_applicable": {
+    "The unchanged picture is labelled 'sulfur' and shows molten liquid in a beaker, so the set": 1
+   },
+   "got_enough": 3,
+   "variants": 6,
+   "ok": 6,
+   "agree": 2,
+   "uncertain": 4,
+   "control_wrong": 2,
+   "usd": 0.77,
+   "calls": 19,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p4-33",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: g = 10 N/kg is now given in part (a), whereas the original did not state g; this is a slight scaffold but the skill is unchanged.",
+      "check: the mark scheme was corrected after review ((a) accepted alternative '1470 N if g = 9.8 N/kg is used' is correct (150×9.8 = 1470), so no fault. No errors found.)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: g = 10 N/kg is now given in part (a), whereas the original did not state g. Numbers are simpler (10.0 s, 0.80 m/s^2) but the steps are the same."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-69",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The weights are given directly in newtons and g is stated, whereas the original showed the forces on a figure and left g implicit. The mark scheme is also restructured, but the skills and number of..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The weights are given directly in newtons and g is stated, whereas the original showed the forces on a figure and left g implicit. The skills and number of steps are unchanged.",
+      "check: the mark scheme was corrected after review (Initial balance is wrong: 375 × 2.00 = 750 N m but 600 × 1.25 = 750 N m, so that is fine, and after moving, 600 × 1.45...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-96",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the text contains '...': write everything out in full"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the text contains '...': write everything out in full"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      5,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      5,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The water is slower than the canoe here, and the resultant is nearly perpendicular to the bank (about 79°). This differs slightly in character from the original, and the angle is more sensitive to..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The scale minimum is 1 cm : 1 m/s, not 2 cm : 1 m/s as in the original. This is sensible because the 7.0 m/s vector is long."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-119",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Variant 1 states g = 10 N/kg, whereas the original does not give g, so the g value is now supplied. The numbers (14 m/s, answer 9.8 m) are also smaller."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: g = 10 N/kg is now given in the question, whereas the original gave no g value. The numbers are clean (30 m/s gives 45 m)."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-146",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Original gave no g value in the question (mark scheme uses g = 10); the variant states g = 10 N/kg, a small help. Numbers are slightly less friendly but still simple."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Variant states g = 10 N/kg, which the original did not. Numbers are comparable in difficulty."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-180",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-213",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (a)(ii)1."
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (a)(ii)1."
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 4, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 4, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 4, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-257",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 7,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 5, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 5, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (b)(ii) ((b)(ii): Assumed 0.5λ; did not use 1.5λ or reach 1.35 × 10^4 m.)"
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (b)(ii) ((b)(ii): Gave 0.5λ or 1λ; scheme requires 1.5λ = 2.4 × 10^4 m.)"
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (b)(ii) ((b)(ii): Used 0.5λ = 3.2 × 10^3 m; scheme requires 1.5λ = 9.6 × 10^3 m.)"
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-285",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 2,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 6, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 6, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "most of the original's numbers are still there (0): change the inputs"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "most of the original's numbers are still there (0): change the inputs"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "most of the original's numbers are still there (0): change the inputs"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-312",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question depends entirely on a printed, full-size ray diagram: the focal length in (c) is measured from the drawing. The text contains no numbers that could change, and the picture must stay uncha",
+   "control": null,
+   "calls": 1,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-341",
+   "class": "K",
+   "figures": 2,
+   "applicable": false,
+   "reason": "the picture of Fig. 2 could not be cut out of the page",
+   "control": null,
+   "calls": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-381",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      4,
+      4
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The original gives a drawn sphere with charges to add field lines to; the variant requires students to draw the circle themselves, a small...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      4,
+      4
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The student must draw the circle themselves rather than annotate a given figure, a minor difference. The calculation is the same one-step Q...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-453",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 10,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review (Part (b): 33000 x 50000 / 275000 = 6000 is correct as written, but the final answer should be 6000 (correct) - no...)",
+      "check: the mark scheme was corrected after review (The worked answer is wrong: 33000 x 50000 / 275000 = 6000, which is correct, so no fault in the arithmetic; however the...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-533",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 11,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: Part (b): 8 days / 2.0 days = 4 half-lives is right, but the scheme says 384 / 16 = 24, which is wrong; it should be 384 / 16 = 24 only if the number of..."
+     ],
+     "solve": "agree",
+     "score": [
+      9,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review (Part (b): 4 half-lives gives 384 / 16 = 24 and the final answer is 36, but the scheme's 'C1 384 / 16 = 24' is correct....)",
+      "check: the mark scheme was corrected after review ((b) 396 - 12 = 384 and 8/2.0 = 4 half-lives are right, but 384/16 = 24 is wrong: it should be 24 only if... in fact...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 11, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 11, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-601",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 13,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 4, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 4, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review ((b)(ii) The answer is wrong. Water gains 80 × 4.0 × 12 = 3840 J and the metal falls 90 − 30 = 60 °C, so 75 × c × 60 =...)",
+      "check: the mark scheme was corrected after review ((b)(ii) Water temperature change is 30 − 18 = 12 °C, so 80 × 4.0 × 12 = 3840 J is correct. Metal 75 × c × 60 = 4500c...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: The specific heat capacity of water is given as 4.4 J/(g °C), but the correct value is about 4.2 J/(g °C); the question's value is slightly unrealistic (answer uses the value given)."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: The specific heat capacity of water is given as 4.5 J/(g °C), but the real value is about 4.2 J/(g °C). The question also does not say which unit of mass the definition should use.",
+      "check: the mark scheme was corrected after review ((b)(ii) 40 × c × 50 = 2700 gives c = 1.35 J/(g °C). The scheme says 'accept 1.4', which is a rounding of 1.35 and is...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-652",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 10,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Density is given in kg/litre and the flow rate in litres/min, so the unit conversion from m^3 is removed, which makes part (a)(i) very slightly easier. The numbers are otherwise comparable.",
+      "check: the mark scheme was corrected after review ((a)(iii): 4.0 x 10^6 / 300 = 13 333 W, so 13 000 W or 13 kW is acceptable, but the accepted alternative '13 400 W /...)",
+      "check: the mark scheme was corrected after review ((a)(iii) The accepted 13 000 W / 13 kW is imprecise: 4.0 x 10^6/300 = 13 333 W, which rounds to 13 000 W at 2 s.f. but...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Density is given in kg/litre and the flow rate in litres/min, so the unit conversion is removed, which makes (a)(i) very slightly easier. Otherwise the structure is the same."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-246",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 5, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 5, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-378",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Students now sketch the sphere themselves in a box rather than annotating a printed figure, but the skills and marks are unchanged. The stray '(b) [0]' line in the mark scheme is harmless."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Part (c) now refers to two insulators (nylon and glass), but the explanation is the same. Students also sketch the sphere themselves rather than annotating a printed figure. The stray '(b) [0]' line..."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-531",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 16,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (a)(ii) The β-decay of He-6 (2 protons, 4 neutrons) gives 3 protons and 3 neutrons, so the 3 shaded and 3 plain circles are right. (b)(iii) The scheme's answer..."
+     ],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Variant 1 describes the nucleus in words rather than with a figure, and the circle representation is now explained. This is a minor difference in presentation only.",
+      "check: the mark scheme was corrected after review ((a)(ii): the scheme says 3 shaded and 3 plain circles. Beta decay of He-6 (2 protons, 4 neutrons) gives Li-6 with 3...)",
+      "check: the mark scheme was corrected after review ((a)(ii) The nucleus after β decay of He-6 (2 protons, 4 neutrons) has 3 protons and 3 neutrons, which matches the...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The nucleus is described in words rather than shown in a figure. The sample count is large, so the arithmetic is slightly more demanding (4 half-lives, dividing by 16), but the steps are the same."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver scored 6/9, well below the original's 9/9"
+     ],
+     "solve": "disagree",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Fig. 1 and 2 are replaced by a text description and a box, so the question cannot be done as printed without a diagram. Beryllium-10 is also a more realistic isotope than the original lithium-8."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-103",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-276",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Parts (a)(i) and (a)(ii) require the student to draw rays on the supplied scale diagram and measure the image distance from it, so the question depends on drawing on the picture, which cannot be redra",
+   "control": null,
+   "calls": 1,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-503",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Context changed to fuel pipeline; the count rate 382 is now stated in the text rather than read from a figure, and 'Define' became 'State what is meant by', which is a trivial change."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Context changed to farm irrigation; 382 is given in the text instead of read from a figure, and 'Determine' became 'Calculate', which is a minor change in command word."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-80",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-194",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The unchanged picture is labelled 'sulfur' and shows molten liquid in a beaker, so the setting cannot be substantially changed, and the only number (400 °C) alone does not meet the requirement to chan",
+   "control": null,
+   "calls": 1,
+   "variants": []
+  },
+  {
+   "kind": "both",
+   "id": "p4-322",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The original supplies Fig. 5.1 to draw on, but this variant asks students to sketch the fibre themselves first. That adds a small drawing step and is slightly more demanding."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Students must sketch the curved fibre themselves instead of drawing on a given figure, which adds a small step. The context also states that visible light is used, which gives away part of the..."
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-549",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: judged easier than the original (Variant 1 names a comet as the orbiting object in Fig. 1, so 'comets' in part (a) is partly given away. Otherwise the skills and steps...)"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: judged easier than the original (Variant 2 names an asteroid as the orbiting object in Fig. 1, which partly gives away one of the answers to (a). Otherwise the skills and...)"
+     ],
+     "kind": "both"
+    }
+   ]
+  }
+ ],
+ "usd": 2.1107
+}

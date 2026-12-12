@@ -219,6 +219,8 @@ Each phase ships on its own. Because every phase writes into the same variant ba
 
 ## Parked ideas (revisit later)
 
+*(The first idea below, options 1 and 2, was built: see `scripts/alternatives/pictures.py` — the original picture is kept when it shows no numbers, and put into words when it does. Option 2, drawing templates, is still parked.)*
+
 - **Questions with a labelled sketch (class C, figure kind "other").** Example: 0625_s21_qp_42 Q3 (`p4-103`, water falling 15 m over a cliff). The
   numbers could change, but the printed label on the picture would then be wrong, so these questions are only shuffled today. Option 1: let the
   AI replace a simple sketch whose only data are labelled values with a sentence ("a cliff 22 m high…"), then measure how many extra questions
