@@ -1,0 +1,357 @@
+{
+ "stats": {
+  "questions": 40,
+  "valid": 18,
+  "variants": 108,
+  "usd": 0.448,
+  "batch": true,
+  "outcomes": {
+   "not applicable": 1,
+   "template rejected": 8,
+   "valid": 18,
+   "could not make variants": 13
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-1",
+   "status": "not applicable: The question is purely descriptive and recall-based (describing a method and matching devices to qua",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-5",
+   "status": "template rejected: with the original's values the opening text does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values the opening text does not give the original's numbers"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-27",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-66",
+   "status": "could not make variants: part (a)(ii): the working gives 4494, which no mark point shows: check the science and the arithmeti",
+   "rounds": 1,
+   "variants": 1,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-87",
+   "status": "could not make variants: part (b)(ii): the working gives 9180, which no mark point shows: check the science and the arithmeti",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-97",
+   "status": "could not make variants: part (b)(i): the working gives 1.735e+06, which no mark point shows: check the science and the arith",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-123",
+   "status": "could not make variants: part (a)(ii): the working gives 8611, which no mark point shows: check the science and the arithmeti",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-128",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-155",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-159",
+   "status": "could not make variants: part (c): the working gives 1.402e+05, which no mark point shows: check the science and the arithmet",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-182",
+   "status": "could not make variants: part (b)(ii): the working gives 4.896e+05, which no mark point shows: check the science and the arit",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-195",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-205",
+   "status": "could not make variants: part (b)(i): the working gives 4247, which no mark point shows: check the science and the arithmetic",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-207",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-219",
+   "status": "could not make variants: part (a): the working gives 2.299e+04, which no mark point shows: check the science and the arithmet",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-241",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [0.5, 0.91, 5.1, 2600.0, 7600.0], the ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [0.5, 0.91, 5.1, 2600.0, 7600.0], the original had [5.1]",
+    "with the original's values the opening text does not give the original's numbers"
+   ],
+   "params": 7
+  },
+  {
+   "id": "p4-258",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-307",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [], the original had [30.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [], the original had [30.0]",
+    "with the original's values the opening text does not give the original's numbers"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-338",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-348",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-357",
+   "status": "template rejected: part (b)(ii): with the original's values the working gives 1.875, which the original's mark scheme d",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(ii): with the original's values the working gives 1.875, which the original's mark scheme does not show"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-367",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-382",
+   "status": "template rejected: with the original's values the opening text does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values the opening text does not give the original's numbers"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-422",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-446",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-469",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [0.0, 0.0, 22.0, 400.0], the original ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [0.0, 0.0, 22.0, 400.0], the original had [0.0, 0.0, 0.0, 0.0, 22.0, 22.0]",
+    "with the original's values the opening text does not give the original's numbers"
+   ],
+   "params": 6
+  },
+  {
+   "id": "p4-505",
+   "status": "could not make variants: part (b)(ii): the working '5905 * log(15) / log(2)' is not a plain arithmetic expression",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-517",
+   "status": "could not make variants: most of the original's numbers are still there (-220, -90, 38, 52): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-521",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [], the original had [20.0, 24.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [], the original had [20.0, 24.0]",
+    "with the original's values the opening text does not give the original's numbers"
+   ],
+   "params": 7
+  },
+  {
+   "id": "p4-535",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-547",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-556",
+   "status": "template rejected: part (b)(i): with the original's values the text has the numbers [0.0], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(i): with the original's values the text has the numbers [0.0], the original had []"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-558",
+   "status": "could not make variants: part (b): the working gives 6.374e+04, which no mark point shows: check the science and the arithmet",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-562",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-566",
+   "status": "could not make variants: the original has no numbers to change",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-594",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-609",
+   "status": "could not make variants: part (b): the working gives 6.053e+08, which no mark point shows: check the science and the arithmet",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-625",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-630",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-653",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  }
+ ]
+}
