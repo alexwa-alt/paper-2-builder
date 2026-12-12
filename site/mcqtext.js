@@ -99,11 +99,12 @@ window.MCQText = (() => {
   const defaultRng = () => Math.random();
 
   /* Where the right answer goes and in what order the options are printed.
-     right: index 0-3 of the correct option in the original; avoid: the letter the ORIGINAL paper has at this number
-     (the new letter is never that one, so ABDCAAD-style strings stay useless); returns {order, letter}:
+     right: index 0-3 of the correct option in the original; avoid: the letter(s) the EARLIER versions have at this number
+     (the new letter is never one of them, so ABDCAAD-style strings stay useless); returns {order, letter}:
      order[i] = which original option is printed as the i-th, letter = "ABCD"[where the right one landed]. */
   function pickLetters(right, avoid, rng = defaultRng) {
-    const choices = [0, 1, 2, 3].filter((i) => LETTERS[i] !== avoid);
+    const choices = [0, 1, 2, 3].filter((i) => !(avoid || "").includes(LETTERS[i]));
+    if (!choices.length) choices.push(0, 1, 2, 3);        // every letter is taken (cannot happen with up to 4 versions)
     const target = choices[Math.floor(rng() * choices.length)];
     const others = [0, 1, 2, 3].filter((i) => i !== right);
     for (let i = others.length - 1; i > 0; i--) {

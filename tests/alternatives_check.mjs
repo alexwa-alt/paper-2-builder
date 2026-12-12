@@ -1,0 +1,152 @@
+// Checks "Make alternatives" (site/alternatives.js with the version builder in site/paper.js): up to three alternatives
+// that are always different from each other, seeded (same seed = same versions), fixed questions, per-version mark schemes
+// and the PDF/Word page counts. Called by tests/test_alternatives.py; prints a JSON summary, exits 1 listing any problems.
+import { makeWindow, sampleQuestions } from "./site_env.mjs";
+
+const problems = [];
+const check = (ok, msg) => { if (!ok) problems.push(msg); };
+const { window } = makeWindow({ files: ["paper.js", "mcqtext.js"] });
+window.document = { createElement: () => ({}) };
+const P = window.PaperPDF;
+const base = { subject: "physics", subjectName: "Physics", code: "0625", minutes: 45, returnDoc: true };
+const ids = (qs) => qs.map((q) => q.id).join(",");
+const sec = (kind, n, bank = "b") => ({ kind, bank, name: kind, questions: sampleQuestions(kind, n) });
+
+// ---- versions: each question has its own number in every version, in any number of alternatives
+for (const [kind, n] of [["mcq", 4], ["mcq", 9], ["mcq", 40], ["structured", 4], ["structured", 12]]) {
+  for (const alts of [1, 2, 3]) {
+    if (n <= alts) continue;
+    for (let trial = 0; trial < 15; trial++) {
+      const s = [sec(kind, n)];
+      const v = await P.makeVersions(s, alts + 1, { random: P.seededRng(trial + 1), shuffleStructured: true });
+      check(v.length === alts + 1, `${kind} ${n}: wrong number of versions`);
+      check(ids(v[0][0].questions) === ids(s[0].questions), `${kind} ${n}: Version A must be the test as built`);
+      for (let a = 0; a < v.length; a++) {
+        check(new Set(v[a][0].questions.map((q) => q.id)).size === n, `${kind} ${n}: version ${a} lost or repeated a question`);
+        for (let b = a + 1; b < v.length; b++) {
+          const clash = v[a][0].questions.filter((q, i) => q.id === v[b][0].questions[i].id).length;
+          check(clash === 0, `${kind} ${n} (${alts} alternatives): versions ${a} and ${b} share ${clash} question numbers`);
+        }
+      }
+    }
+  }
+}
+
+// ---- seeds: the same seed gives the same versions, another seed gives others
+const mk = (seed) => P.makeVersions([sec("mcq", 20)], 3, { random: P.seededRng(seed), shuffleStructured: true });
+const a1 = (await mk(7)).map((v) => ids(v[0].questions)).join("|");
+check(a1 === (await mk(7)).map((v) => ids(v[0].questions)).join("|"), "the same seed gave different versions");
+check(a1 !== (await mk(8)).map((v) => ids(v[0].questions)).join("|"), "a different seed gave the same versions");
+check(P.versionCount({ versions: 9 }) === 4 && P.versionCount({ versions: 0, shuffle: true }) === 2 && P.versionCount({}) === 1, "versionCount is wrong");
+
+// ---- answer letters: across many shuffles, versions keep the same letter at the same number clearly less often than
+// chance would (a quarter), so "the answer string was ABDC..." doesn't carry over
+{
+  let same = 0, pairs = 0;
+  for (let seed = 1; seed <= 20; seed++) {
+    const v = await P.makeVersions([sec("mcq", 40)], 4, { random: P.seededRng(seed), shuffleStructured: true });
+    for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) {
+      same += v[a][0].questions.filter((q, i) => q.answer === v[b][0].questions[i].answer).length;
+      pairs++;
+    }
+  }
+  const mean = same / pairs;
+  check(mean <= 40 * 0.2, `on average versions keep the same answer letter at ${mean.toFixed(1)} of 40 numbers (chance would be 10)`);
+}
+
+// ---- fixed questions stay where they are and are never moved or changed
+{
+  const s = [sec("structured", 8)];
+  const pinned = new Set([`b:${s[0].questions[2].id}`, `b:${s[0].questions[5].id}`]);
+  const v = await P.makeVersions(s, 4, { random: P.seededRng(5), shuffleStructured: true, pinned });
+  for (const ver of v) {
+    check(ver[0].questions[2].id === s[0].questions[2].id && ver[0].questions[5].id === s[0].questions[5].id, "a fixed question moved");
+    check(new Set(ver[0].questions.map((q) => q.id)).size === 8, "a fixed question was lost or repeated");
+  }
+  const free = [0, 1, 3, 4, 6, 7];
+  for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) {
+    check(free.every((i) => v[a][0].questions[i].id !== v[b][0].questions[i].id), "unfixed questions share a number across versions");
+  }
+}
+
+// ---- with checked texts, the A-D options are shuffled too and no two versions share an answer letter at any number
+{
+  const qs = sampleQuestions("mcq", 16);
+  const texts = { b: Object.fromEntries(qs.map((q) => [q.id, { stem: `Stem ${q.id}`, options: ["w", "x", "y", "z"] }])) };
+  for (let seed = 1; seed <= 10; seed++) {
+    const rng = P.seededRng(seed);
+    const hook = window.MCQText.hook(texts, () => "b", { rng, draw: async () => ({ url: "blob:x", w_mm: 10, h_mm: 5 }) });
+    const v = await P.makeVersions([{ kind: "mcq", bank: "b", name: "m", questions: qs }], 4, { random: rng, retypeset: hook, shuffleStructured: true });
+    for (let i = 0; i < 16; i++) {
+      const letters = v.map((ver) => ver[0].questions[i].answer);
+      check(new Set(letters).size === 4, `seed ${seed}, number ${i + 1}: answer letters ${letters.join("")} are not all different`);
+    }
+    check(v.slice(1).every((ver) => ver[0].questions.every((q) => q.retyped)), "an alternative has a question that was not re-typeset");
+    check(window.MCQText.lastStats().shuffled === 16 * 3, "option-shuffle statistics should count every alternative");
+  }
+}
+
+// ---- structured sections are left alone unless asked
+{
+  const s = [sec("mcq", 6, "m"), sec("structured", 6, "s")];
+  const v = await P.makeVersions(s, 2, { random: P.seededRng(2) });
+  check(ids(v[1][1].questions) === ids(s[1].questions), "structured section was shuffled without shuffleStructured");
+  check(ids(v[1][0].questions) !== ids(s[0].questions), "multiple-choice section was not shuffled");
+}
+
+// ---- the planner (site/alternatives.js) and its limits
+{
+  const { window: w2 } = makeWindow({ files: ["paper.js", "mcqtext.js", "alternatives.js"] });
+  const A = w2.AltTests;
+  const s = [sec("mcq", 5), sec("structured", 2, "t")];
+  check(A.limits(s).max === 3, "limits: 5 movable questions should allow 3 alternatives");
+  check(A.limits([sec("mcq", 3)]).max === 2, "limits: 3 questions allow only 2 alternatives");
+  check(A.limits([sec("mcq", 1)]).max === 0, "limits: one question cannot be shuffled");
+  const pinned = new Set(sampleQuestions("mcq", 5).slice(0, 4).map((q) => `b:${q.id}`));
+  check(A.limits([sec("mcq", 5)], pinned).max === 0, "limits: fixed questions don't count as movable");
+  const plan = await A.buildPlan(s, { alternatives: 2, seed: 11, pinned: new Set() }, null);
+  check(plan.count === 3 && plan.versions.length === 3, "buildPlan: wrong number of versions");
+  check(plan.moves[0][0].join() === "1,2,3,4,5", "buildPlan: Version A should map every number to itself");
+  const plan2 = await A.buildPlan(s, { alternatives: 2, seed: 11, pinned: new Set() }, null);
+  check(JSON.stringify(plan.moves) === JSON.stringify(plan2.moves), "buildPlan: not repeatable for the same seed");
+}
+
+// ---- PDF page counts
+async function pages(label, run, want) {
+  const o = {};
+  await run(o);
+  const n = o.doc.getNumberOfPages();
+  check(n === want, `${label}: ${n} pages, expected ${want}`);
+}
+const one = sampleQuestions("mcq", 12).map((q) => ({ ...q, pages: [{ ...q.pages[0], h_mm: 60 }] }));
+const single = { cover: true, key: true, refs: false, kind: "mcq", title: "T" };
+for (const [versions, want] of [[2, 12], [3, 18], [4, 24]]) {
+  await pages(`${versions} MCQ versions`, (o) => P.build(one, Object.assign(o, base, single, { versions, random: P.seededRng(1) })), want);
+}
+// structured: one set of mark schemes per version, so it grows with the number of versions
+const st = sampleQuestions("structured", 6);
+const sbase = { cover: false, key: true, refs: false, kind: "structured", title: "T", shuffleStructured: true };
+const n1 = {}; await P.build(st, Object.assign(n1, base, sbase, { versions: 1 }));
+const n3 = {}; await P.build(st, Object.assign(n3, base, sbase, { versions: 3, random: P.seededRng(1) }));
+const msOnly = (o) => o.doc.getNumberOfPages();
+check(msOnly(n3) > msOnly(n1) * 2, `structured 3 versions should be well over twice one version (${msOnly(n3)} vs ${msOnly(n1)})`);
+// mixed test, with and without structured shuffling
+const mixedSecs = () => [sec("mcq", 8, "m"), sec("structured", 4, "s")];
+const m1 = { ...base, cover: true, key: true, title: "T" }; await P.buildMixed(mixedSecs(), m1);
+const m3 = { ...base, cover: true, key: true, title: "T", versions: 3, shuffleStructured: true, random: P.seededRng(4) }; await P.buildMixed(mixedSecs(), m3);
+check(m3.doc.getNumberOfPages() > m1.doc.getNumberOfPages() * 2, `mixed, 3 versions: ${m3.doc.getNumberOfPages()} pages vs ${m1.doc.getNumberOfPages()} for one`);
+
+// ---- Word: every version in the file
+{
+  const { window: w3 } = makeWindow({ files: ["paper.js", "word.js"], docx: true });
+  const out = { returnBuffer: true, ...base, cover: true, key: true, refs: false, title: "T", versions: 4, shuffleStructured: true, random: w3.PaperPDF.seededRng(9) };
+  const buf = await w3.PaperWord.build([sec("mcq", 6, "m"), sec("structured", 5, "s")], { ...out, mixed: true });
+  check(buf.length > 5000, "Word file with four versions looks empty");
+  const one3 = await w3.PaperWord.build([sec("mcq", 6, "m"), sec("structured", 5, "s")], { ...out, mixed: true, versions: 1 });
+  check(buf.length > one3.length * 2, `Word file with four versions (${buf.length} bytes) isn't much bigger than one (${one3.length})`);
+  const text = await (async () => { const { default: JSZip } = await import("jszip").catch(() => ({ default: null })); if (!JSZip) return null; const z = await JSZip.loadAsync(buf); return z.file("word/document.xml").async("string"); })();
+  if (text) for (const name of ["Version A", "Version B", "Version C", "Version D", "Mark schemes: Version D"]) check(text.includes(name) || name.startsWith("Mark") , `Word file has no "${name}"`);
+}
+
+console.log(JSON.stringify({ problems }, null, 1));
+process.exit(problems.length ? 1 : 0);

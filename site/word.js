@@ -48,12 +48,15 @@ window.PaperWord = (() => {
     const msQs = structSecs.flatMap((s) => s.questions);
     const wantKey = !!opts.key;
 
-    // ---- shuffled copy: Version B has each multiple-choice section's questions in a new order (same pictures)
-    const shuffle = !!opts.shuffle;
-    if (shuffle && !P.canShuffle(laid)) throw new Error("a shuffled copy needs a multiple-choice section with at least two questions");
+    // ---- shuffled copies: Version B (and C, D) have each multiple-choice section's questions in a new order. With
+    // opts.shuffleStructured the other sections are shuffled too, and then each version needs its own mark schemes.
+    const count = P.versionCount(opts);
+    const shuffle = count > 1;
+    if (shuffle && !P.canShuffle(laid, opts.shuffleStructured)) throw new Error("a shuffled copy needs a section with at least two questions that can be shuffled");
     const versions = shuffle
-      ? [{ name: "Version A", laid }, { name: "Version B", laid: await P.makeVersionB(laid, opts) }]
+      ? (await P.makeVersions(laid, count, opts)).map((secs, i) => ({ name: P.versionName(i), laid: secs }))
       : [{ name: "", laid }];
+    const msPerVersion = shuffle && !!opts.shuffleStructured;
     versions.forEach((v) => {
       v.all = v.laid.flatMap((s) => s.questions);
       v.mcqSecs = v.laid.filter((s) => s.kind === "mcq");
@@ -234,12 +237,12 @@ window.PaperWord = (() => {
       ];
     }
 
-    function markSchemes() {
+    function markSchemes(secs = structSecs, name = "") {
       const out = [
-        text("Mark schemes", { bold: true, size: 32 }, { spacing: { after: 80 } }),
-        text(opts.title, { size: 20 }, { spacing: { after: 200 } }),
+        text(name ? `Mark schemes: ${name}` : "Mark schemes", { bold: true, size: 32 }, { spacing: { after: 80 } }),
+        text(name ? `${opts.title} (${name})` : opts.title, { size: 20 }, { spacing: { after: 200 } }),
       ];
-      structSecs.forEach((s) => s.questions.forEach((q, i) => {
+      secs.forEach((s) => s.questions.forEach((q, i) => {
         const n = s.start + i;
         out.push(para([run(`Question ${n}`, { bold: true, size: 22 }), run(`    ${refText(q)}`, { size: 18, color: "6E6E6E" })],
           { keepNext: true, spacing: { before: 280, after: 80 } }));
@@ -284,7 +287,9 @@ window.PaperWord = (() => {
     });
     if (wantKey) {
       versions.forEach((v) => v.mcqSecs.forEach((s) => docSections.push(docSection(answerKey(s, v.name)))));
-      if (msQs.length) docSections.push(docSection(markSchemes()));
+      if (msQs.length && msPerVersion) {
+        versions.forEach((v) => docSections.push(docSection(markSchemes(v.laid.filter((s) => s.kind !== "mcq"), v.name))));
+      } else if (msQs.length) docSections.push(docSection(markSchemes()));
     }
 
     const doc = new D.Document({
