@@ -6,6 +6,7 @@ independent blind solve of two of them checks the formulas. Runs through the Mes
 Writes pilot-reports/<name>.md and .json (no question text) and, with --store-out, the valid variants for the real variant bank."""
 import argparse
 import json
+import re
 import sys
 import time
 from collections import Counter
@@ -77,7 +78,16 @@ def solve_prompt(prep):
 def compare(values, answers):
     """({label: bool matched}) for each calculation part: does the solver's answer text contain the computed value?"""
     got = {sv.lab(a.label): a.answer for a in answers}
-    return {lab: sv.has_value(v, [got.get(lab, "")], rel=0.05) for lab, v in values.items()}
+
+    def find(lab):
+        if lab in got:
+            return got[lab]
+        bare = re.sub(r"[()\s]", "", lab)
+        for k, v in got.items():                    # the solver may write a(i) or (a)(i) or (a) (i)
+            if re.sub(r"[()\s]", "", k) == bare:
+                return v
+        return ""
+    return {lab: sv.has_value(v, [find(lab)], rel=0.05) for lab, v in values.items()}
 
 
 def control_values(orig):
@@ -212,8 +222,10 @@ def main():
                 if not okp and c_ok.get(lab, True):          # the solver got the original's part right but not this one
                     bad.append(lab)
         row["checked"], row["bad"] = checked, sorted(set(bad))
-        if ctrl is None or checked == 0:
+        if ctrl is None:
             row["status"] = "not solved (no answer)"
+        elif checked == 0:
+            row["status"] = "valid, not checked (no calculation part could be compared with the solver's answers)"
         elif bad:
             row["status"] = "solver disagrees on " + ", ".join(sorted(set(bad)))
         else:
@@ -222,13 +234,13 @@ def main():
     if args.store_out:
         keep = []
         for qid, row in rows.items():
-            if row["status"] != "valid":
+            if not row["status"].startswith("valid"):
                 continue
             base = sg.fingerprint(row["prep"])
             recs = []
             for var, notes, vals in row["variants"]:
                 rec = sg._record("numbers", var, base)
-                rec.update(ok=True, solve="agree", notes=["parametric: made by code from a template; every answer is computed from the formulas"] + notes,
+                rec.update(ok=True, solve="agree" if row["status"] == "valid" else "uncertain", notes=["parametric: made by code from a template; every answer is computed from the formulas"] + notes,
                            score=None)
                 recs.append(rec)
             keep.append({"id": qid, "kind": "numbers", "variants": recs})
@@ -239,14 +251,15 @@ def main():
 def report(args, rows, runner, engine, prices, secs):
     OUT.mkdir(exist_ok=True)
     n = len(rows)
-    tried = Counter(r["status"].split(":")[0].split(" on ")[0] for r in rows.values())
+    tried = Counter(r["status"].split(":")[0].split(" on ")[0].split(" (")[0] for r in rows.values())
     valid = [r for r in rows.values() if r["status"] == "valid"]
+    unchecked = [r for r in rows.values() if r["status"].startswith("valid, not checked")]
     nv = sum(len(r["variants"]) for r in valid)
     usd = runner.usd
     batched = args.batch
     md = [f"# Parametric templates: {args.bank}, {n} questions ({'batch, half price' if batched else 'live, full price'})", "",
           f"- Real cost **US${usd:.2f}** ({engine.input_tokens:,} tokens in, {engine.output_tokens:,} out, {engine.calls} answers) in {secs / 60:.1f} minutes.",
-          f"- Templates valid: **{len(valid)} of {n}** ({len(valid) / max(n, 1):.0%}). Variants made by code from them: **{nv}** ({args.variants} each).",
+          f"- Templates valid: **{len(valid)} of {n}** ({len(valid) / max(n, 1):.0%}), plus {len(unchecked)} valid but not checkable by the solver. Variants made by code from the valid ones: **{nv}** ({args.variants} each).",
           f"- Cost per valid template US${usd / max(len(valid), 1):.3f}; per variant US${usd / max(nv, 1):.4f}; per question tried US${usd / max(n, 1):.3f}.",
           f"- Whole-question AI rewriting for comparison: about US$0.05 to 0.10 per passing variant at 66 to 90% pass rate (Physics P4 A-class).", "",
           "## Outcome per question", "", "| outcome | questions |", "|---|---|"]
