@@ -369,6 +369,11 @@ def check_structure(orig, var):
             continue                                           # an introduction such as "(a)" before "(a)(i)" has no marks
         if e.startswith("describe the investigation") and len(orig.get("context", "")) < 40:
             continue
+        old = (orig.get("tables") or [[]])[0]
+        if e.startswith("keep Table 1 to at most") and len(q.get("table") or []) <= len(old):
+            continue                                           # a table as long as the original's is as long as it needs to be
+        if e == "Table 1 has empty cells but no part asks the student to complete it" and any(c == "" for r in old[1:] for c in r):
+            continue                                           # the original's own table has blank cells (the student fills them or they are not applicable)
         keep.append(e)
     problems = keep
     for p in q["parts"]:

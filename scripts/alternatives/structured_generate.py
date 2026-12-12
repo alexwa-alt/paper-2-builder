@@ -61,6 +61,9 @@ def _contents(rules, rest):
 
 def ask_variants(engine, kind, orig, n, subject, extra=""):
     rules = sp.rules(kind, subject, bool(orig.get("figures")), orig.get("mode", ""))
+    old = (orig.get("tables") or [[]])[0]
+    if len(old) > 9:
+        extra = ((extra + "\n") if extra else "") + f"The original's Table 1 has {len(old) - 1} data rows: your Table 1 may have the same number (no more)."
     if orig.get("mode") == "mixed":
         extra = ((extra + "\n") if extra else "") + sp.mixed_note(orig)
     if kind in ("numbers", "both"):
