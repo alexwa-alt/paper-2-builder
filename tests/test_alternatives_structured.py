@@ -126,6 +126,12 @@ class FakeEngine:
             self.faults -= 1
             return ss.Audit(verdicts=[ss.Verdict(n=i, same_skills=True, difficulty="same", note=self.audit_note,
                                                  scheme_fault=fault if i == 1 else "") for i in range(1, 4)])
+        if name == "SFixed":
+            self.repairs = getattr(self, "repairs", [])
+            fixed_v = self.repair_with.pop(0) if getattr(self, "repair_with", None) else None
+            if fixed_v is None:
+                return ss.SFixed(applicable=False, reason="cannot", variant=ss.SVariant(**variant()))
+            return ss.SFixed(applicable=True, reason="", variant=ss.SVariant(**fixed_v))
         if name == "SchemeFix":
             return ss.SchemeFix(parts=[ss.PartFix(label="(b)", working="", mark_points=["C1: fixed", "A1: 1435 (kg/m^{3})"])])
         raise AssertionError(name)
@@ -498,3 +504,40 @@ def test_the_prompt_lists_the_original_answers_that_must_differ():
     text = sp.change_answers(ORIG, sv.verify.numbers_in)
     assert "860" in text and "10%" in text
     assert sp.change_answers({"scheme": []}, sv.verify.numbers_in) == ""
+
+
+# ---------------------------------------------------------------- repairs, no-number questions, an unfair solver
+def test_a_variant_that_fails_a_code_check_is_repaired_not_thrown_away():
+    bad = variant()
+    bad["parts"][1]["working"] = "0.31/0.06^2"            # the arithmetic does not match the mark scheme
+    eng = FakeEngine([bad], per_call=1)
+    eng.repair_with = [variant()]
+    out = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)
+    rec = out["variants"][0]
+    assert rec["ok"] and out["repaired"] == 1 and eng.asked.count("SFixed") == 1
+    assert any("corrected after the checks found" in n for n in rec["notes"])
+    # a repair that cannot be done leaves the failure in place (and costs one call, not a whole new variant)
+    eng = FakeEngine([bad], per_call=1)
+    out = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)
+    assert not out["variants"][0]["ok"] and out["repaired"] == 0
+
+
+def test_nothing_is_repaired_when_there_is_nothing_to_change():
+    assert not sg.repairable(["the original has no numbers to change"]) and not sg.repairable(["duplicate of another variant"])
+    assert sg.repairable(["every calculated answer is the same as the original's: the values did not change"]) and not sg.repairable([])
+
+
+def test_new_numbers_for_a_question_with_no_numbers_costs_nothing():
+    orig = {**copy.deepcopy(ORIG), "context": "A plastic cube is made of a solid material.",
+            "parts": [{"label": "(a)", "marks": 1, "text": "State what is meant by density."}], "scheme": [{"label": "(a)", "marks": 1, "points": ["B1 mass per unit volume"]}],
+            "tables": [], "figures": []}
+    eng = FakeEngine([variant()])
+    out = sg.make_variants(eng, "numbers", orig, 2)
+    assert out["applicable"] is False and "no numbers" in out["reason"] and eng.calls == 0
+
+
+def test_the_solver_losing_marks_on_the_original_too_is_not_held_against_the_variant():
+    eng = FakeEngine([variant()], control_ok=False, lose=[2])        # the solver loses part (b) on the original AND on the variant
+    out = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)
+    rec = out["variants"][0]
+    assert rec["ok"] and rec["solve"] == "uncertain" and any("ORIGINAL" in n for n in rec["notes"])

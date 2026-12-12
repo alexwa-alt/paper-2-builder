@@ -89,6 +89,20 @@ def fix_prompt(q, fault):
     return "THE QUESTION AND ITS CURRENT MARK SCHEME\n\n" + question_text(q) + "\n\nWHAT IS WRONG\n" + fault
 
 
+REPAIR = """
+
+REPAIR. Below is a rewritten question (as data) that FAILED automatic checks, with the reasons. Return the corrected question as `variant` \
+(applicable = true). Change only what is needed to remove each reason; keep the same setting, the same parts, labels and marks, and keep \
+every value that is fine. Wherever you change a value, re-derive every answer, `working` and mark point that depends on it (all later parts \
+too). Follow the same rules as before. If a reason says the answers or numbers did not change, change the inputs named so that the \
+answers really change. Only answer applicable = false if the checks cannot be met without breaking the science or the marks."""
+
+
+def repair_prompt(orig, var_json, problems, extra=""):
+    return ("THE ORIGINAL QUESTION (for reference)\n\n" + question_text(orig) + "\n\nTHE REWRITTEN QUESTION THAT FAILED (data)\n\n" + var_json
+            + "\n\nWHY IT FAILED\n- " + "\n- ".join(problems) + (("\n\n" + extra) if extra else ""))
+
+
 FIGURES = """
 
 FIGURES. This question has figure(s). You cannot see them; their descriptions are given. Give every figure again in `figures` as a \

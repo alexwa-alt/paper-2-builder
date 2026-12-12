@@ -285,7 +285,7 @@ def stats(rows, kind):
             "variants": len(vs), "ok": sum(v["ok"] for v in vs),
             "agree": sum(v["solve"] == "agree" for v in vs), "uncertain": sum(v["solve"] == "uncertain" for v in vs),
             "control_wrong": sum(r["control"] is False for r in app),
-            "usd": round(sum(r["usd"] for r in mine), 3), "calls": sum(r.get("calls", 0) for r in mine),
+            "usd": round(sum(r["usd"] for r in mine), 3), "calls": sum(r.get("calls", 0) for r in mine), "repaired": sum(r.get("repaired", 0) for r in mine),
             "reasons": Counter(p[:120] for v in vs for p in v["problems"]).most_common(12)}
 
 
@@ -335,7 +335,7 @@ def taxonomy(rows):
 def compact_rows(rows):
     """The rows without question text: what the JSON keeps for a large trial."""
     return [{"kind": r["kind"], "id": r["id"], "class": r["prep"].get("class"), "figures": len(r["prep"].get("figures") or []),
-             "applicable": r["applicable"], "reason": r.get("reason", ""), "control": r.get("control"), "calls": r.get("calls", 0),
+             "applicable": r["applicable"], "reason": r.get("reason", ""), "control": r.get("control"), "calls": r.get("calls", 0), "repaired": r.get("repaired", 0),
              "variants": [{"ok": v["ok"], "problems": v["problems"], "solve": v["solve"], "score": v.get("score"), "notes": v["notes"],
                            "kind": v["kind"]} for v in r["variants"]]} for r in rows]
 
@@ -353,7 +353,7 @@ def report(args, rows, engine, prices, secs, ab):
         md += [f"## {kind}", "", f"- Tried {s['questions']}; the AI judged {s['applicable']} applicable (not applicable: {dict(s['not_applicable']) or 'none'}).",
                f"- Variants written: {s['variants']}; passed every check: **{s['ok']}**; blind solver agreed: {s['agree']}; "
                f"uncertain (it lost marks on the original): {s['uncertain']}; questions where it did: {s['control_wrong']}.",
-               f"- Questions with at least one good variant: {s['got_enough']} of {s['applicable']}.",
+               f"- Questions with at least one good variant: {s['got_enough']} of {s['applicable']}. Variants corrected by a repair call after failing a check: {s['repaired']}.",
                (f"- {s['calls']} calls (about US${total * s['calls'] / max(1, sum(x['calls'] for x in st.values())) / max(1, s['questions']):.3f} per question; "
                 "with several workers the cost is split by calls)." if args.workers > 1 else
                 f"- Cost US${s['usd']:.3f} for {s['calls']} calls (about US${s['usd'] / max(1, s['questions']):.3f} per question)."),
