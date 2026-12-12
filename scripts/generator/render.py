@@ -134,17 +134,17 @@ def structured_html(q, figure_names):
                         f'<p class="cap">Fig. {fig}</p>')
             shown.add(fig)
         kind = p.get("answer")
-        marks = f"[{p['marks']}]"
+        # a lead-in part (0 marks) carries no mark label, as in the printed papers
+        mk = f'<p class="marks">[{p["marks"]}]</p>' if p.get("marks") else ""
         if kind == "lines":
             n = max(1, min(4, p.get("lines") or 1))
-            body += [f'<p class="dots">{DOTS}</p>'] * n + [f'<p class="marks">{marks}</p>']
+            body += [f'<p class="dots">{DOTS}</p>'] * n + [mk]
         elif kind == "value":
-            body.append(f'<p class="dots">{e(p.get("prefix") or "")} {"." * 40} {e(p.get("unit") or "")}</p>'
-                        f'<p class="marks">{marks}</p>')
+            body.append(f'<p class="dots">{e(p.get("prefix") or "")} {"." * 40} {e(p.get("unit") or "")}</p>' + mk)
         elif kind == "space":
-            body.append(f'<div class="space"></div><p class="marks">{marks}</p>')
+            body.append(f'<div class="space"></div>' + mk)
         else:
-            body.append(f'<p class="marks">{marks}</p>')
+            body.append(mk)
         # A graph to read from comes before the part; a grid to plot on comes after it, as in the papers.
         if fig_html and kind == "grid":
             body.append(fig_html)
