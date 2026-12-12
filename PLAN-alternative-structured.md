@@ -33,22 +33,29 @@ each version** when structured questions move (`msPerVersion` in `site/paper.js`
 - **The safe arithmetic evaluator** from `scripts/alternatives/verify.py`, and `Vault.imageURL`, which already decrypts staff-only
   images in the browser.
 
-## How much can be covered (from the enriched data)
+## How much can be covered (audit, `pilot-reports/structured-audit.md`)
 
-| Bank | Questions | No figure at all | Mention "calculate / determine" |
-|---|---|---|---|
-| Physics Paper 4 | 671 | 159 | 480 |
-| Physics Paper 6 | 367 | 32 | 257 |
-| Chemistry Paper 4 | 487 | 181 | 162 |
-| Chemistry Paper 6 | 140 | 67 | 32 |
-| Biology Paper 4 | 644 | 57 | 150 |
-| Biology Paper 6 | 135 | 7 | 119 |
+Sorted by key words in each figure's description, so the B/C split is an estimate that the pilot must confirm.
+
+| Bank | Questions | A: no figure | B: redrawable | C: shuffle only | with a calculation (A+B) |
+|---|---|---|---|---|---|
+| Physics Paper 4 | 671 | 159 | 101 | 411 | 194 |
+| Physics Paper 6 | 367 | 32 | 49 | 286 | 35 |
+| Biology Paper 4 | 644 | 57 | 77 | 510 | 39 |
+| Biology Paper 6 | 135 | 7 | 3 | 125 | 8 |
+| Chemistry Paper 4 | 487 | 181 | 19 | 287 | 71 |
+| Chemistry Paper 6 | 140 | 67 | 8 | 65 | 12 |
+| **All** | **2,444** | **503** | **257** | **1,684** | **359** |
+
+So about **760 questions (31%)** can be rewritten and about **1,680 (69%)** can only be shuffled. Most questions have a figure, and most of
+those figures are photographs, drawings or apparatus. This is lower than my first guess, so Paper 6 (mostly apparatus and readings from
+real equipment) gains much less than hoped; Physics Paper 4 gains most.
 
 Most questions have a figure, so **figures decide coverage**, not text. I would sort every question into three kinds:
 
-- **A. Text and tables only** (about 500 questions). Everything can be rewritten and redrawn with the page renderer. First target.
+- **A. Text and tables only** (503 questions). Everything can be rewritten and redrawn with the page renderer. First target.
 - **B. Figures the code can redraw**: graphs, scale readings, circuits, simple labelled charts. The AI gives the figure as numbers
-  (a "figure spec"), our code draws it. Most of Paper 6 is here.
+  (a "figure spec"), our code draws it. 
 - **C. Figures we cannot redraw** (apparatus photos, organism drawings, complex diagrams). These stay as they are. They can still be
   **shuffled**, and shown as "cannot be rewritten" in the list. We never let an AI draw a picture.
 
@@ -138,7 +145,7 @@ daily and per-run caps already in `config.yaml` apply, and I would add a separat
 
 ## Phases
 
-1. **Audit and pilot design (no or tiny spend).** Classify all 2,444 questions A/B/C from `enriched.json` by code. Write the
+1. **Audit and pilot design (no or tiny spend).** *Audit done* (`scripts/alternatives/structured_audit.py`, `pilot-reports/structured-audit.md`): all 2,444 questions classified A/B/C from `enriched.json` by code. Write the
    structured schema, prompts and the four checks with unit tests (fake AI, like Phase 2). Settle storage and image size on a few
    hand-made examples.
 2. **Physics Paper 4, kind A (text and tables).** Numbers and context. Render in the job, review screen with images, export to PDF
@@ -168,7 +175,16 @@ Each phase ships on its own. Because every phase writes into the same variant ba
 - **Exam-board style.** Marking points must use the board's phrasing. The existing mark scheme text in `enriched.json` is given to the
   AI as style examples.
 
-## Decisions I need from you
+## Decisions agreed
+
+1. **Order:** Physics Paper 4, then Physics Paper 6, then Chemistry, then Biology.
+2. **Budget:** up to US$15 for the structured pilot and testing (the multiple-choice work used about US$0.8 of its US$10). Daily cap still to
+   be set by the department.
+3. **Sign-off:** one teacher's accept tick is enough for now; revisit later (a second person, or an "approved by" name in the bank).
+4. **Look:** rewritten questions are typeset rather than scanned, as the multiple-choice ones already are; revisit if teachers object.
+5. **Figures that cannot be redrawn (class C):** stay in the list as "shuffle only" and are never rewritten.
+
+## Original decision list (answered above)
 
 1. **Subject order.** I suggest Physics Paper 4, then Physics Paper 6, then Chemistry, then Biology (most calculation first). Agree?
 2. **Budget** for the structured pilot (I suggest up to US$15) and the daily cap for this kind of work.
