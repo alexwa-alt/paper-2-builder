@@ -81,6 +81,9 @@ def main():
     ap.add_argument("--e2e", type=int, default=0, help="also run the real website job (alternatives/run.py) on this many questions, twice "
                                                        "(the second run must be free), and export the variants and their pictures decrypted into "
                                                        "pilot-reports/<name>-e2e/ for testing the review screen")
+    ap.add_argument("--bench", type=int, default=0, help="speed test of the real website job: this many questions (numbers) written with "
+                    "1 worker and then with --parallel workers, each into an empty variant bank; reports the time of each")
+    ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--name", default="alternatives-structured-pilot")
     ap.add_argument("--request", help="a JSON file with any of these options (used when started by a push to the development branch)")
@@ -103,6 +106,9 @@ def main():
     if args.dry_run:
         for kind, qid, _ in plan:
             print(f"  {kind:8} {qid}")
+        return
+    if args.bench:
+        bench(args, cfg, calc)
         return
     from claude import Claude
     engine = Claude(model=ab["model"], effort=args.effort, max_calls=len(plan) * 30, revision_effort=args.effort,
@@ -187,6 +193,40 @@ def e2e(args, cfg, calc, other):
     (out / "bank.json").write_text(json.dumps(book, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Exported {sum(len(e['variants']) for e in book['questions'].values())} variants to pilot-reports/{args.name}-e2e/")
     shutil.rmtree(root, ignore_errors=True)
+
+
+def bench(args, cfg, calc):
+    """Time the real website job on the same questions with 1 worker and with N, each into an empty variant bank. The AI's answers
+    differ a little from run to run, so the calls and cost are shown too; the parallel run goes first so any prompt-cache benefit
+    to the later run counts against the parallel result, not for it."""
+    import tempfile
+
+    import store
+    import vault
+    from alternatives import cache, run
+
+    key = vault.key_from_lock(vault.new_lock("pilot only password"), "pilot only password")
+    ids = [i for i, _ in spread(calc, args.bench)]
+    items = [{"id": i, "kinds": ["numbers"], "want": 2} for i in ids]
+    rows = []
+    for workers in (args.parallel, 1):
+        store.STAFF = Path(tempfile.mkdtemp()) / "data" / "staff"
+        alt = {**run.settings(cfg), "parallel": workers, "max_usd_per_run": args.max_usd, "max_usd_per_day": 100, "max_calls": 400}
+        c = {**cfg, "alternatives": alt}
+        req = run.validate({"kind": "alternatives", "ticket": "bench001", "bank": args.bank, "items": items}, run.settings(c), c)
+        t0 = time.time()
+        result, book = run.run(req, c, key)
+        secs = time.time() - t0
+        new = sum(s.get("generated", 0) for it in result["items"].values() for s in it.values() if isinstance(s, dict))
+        u = result["usage"]
+        rows.append((workers, secs, new, u["calls"], u["usd"], result.get("error") or "none"))
+        print(f"BENCH workers={workers}: {len(items)} questions, {new} variants stored, {u['calls']} calls, US${u['usd']:.3f}, {secs:.0f} s; error: {rows[-1][5]}", flush=True)
+    OUT.mkdir(exist_ok=True)
+    (a, b) = rows
+    md = [f"# Speed test: {len(items)} structured questions, 1 worker against {a[0]}", "", "| workers | seconds | variants stored | AI calls | US$ |", "|---|---|---|---|---|"]
+    md += [f"| {w} | {s:.0f} | {n} | {c_} | {u:.3f} |" for w, s, n, c_, u, _ in rows]
+    md += ["", f"Speed-up: **{b[1] / a[1]:.1f}x** ({b[1]:.0f} s down to {a[1]:.0f} s).", ""]
+    (OUT / f"{args.name}.md").write_text("\n".join(md), encoding="utf-8")
 
 
 def stats(rows, kind):

@@ -197,5 +197,17 @@ check(m3.doc.getNumberOfPages() > m1.doc.getNumberOfPages() * 2, `mixed, 3 versi
   const bad = await window.AltAI.runBanks({ "physics-p2": ["a"], "physics-p4": ["c"] }, { kind: "numbers", want: 1, regen: true, onStatus() {}, run });
   check(bad[0].res && bad[1].error === "boom", "a failing bank is reported without losing the other");
 }
+
+// ---- in a mixed test every question stays inside its own section (its own paper type): no shuffling across sections
+{
+  const s = [sec("mcq", 6, "m"), sec("structured", 6, "s")];
+  const v = await P.makeVersions(s, 3, { random: P.seededRng(9), shuffleStructured: true });
+  for (let a = 0; a < 3; a++) {
+    check(v[a].length === 2, "a version must keep both sections");
+    check(v[a][0].questions.every((q) => q.id.startsWith("m")) && v[a][1].questions.every((q) => q.id.startsWith("s")),
+      `version ${a}: a question moved into another paper's section`);
+    check([...v[a][0].questions.map((q) => q.id)].sort().join() === [...s[0].questions.map((q) => q.id)].sort().join(), `version ${a}: section 1 lost a question`);
+  }
+}
 console.log(JSON.stringify({ problems }, null, 1));
 process.exit(problems.length ? 1 : 0);
