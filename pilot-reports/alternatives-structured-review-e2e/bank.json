@@ -1,0 +1,1119 @@
+{
+ "questions": {
+  "p4-1": {
+   "na": {
+    "both": {
+     "base": "cd7ec30df494",
+     "prompt_v": 1,
+     "reason": "The question is recall of measuring technique and device choice, with no input values or data that can be changed and recalculated; the only number is the approximate period of one second."
+    },
+    "numbers": {
+     "base": "cd7ec30df494",
+     "prompt_v": 1,
+     "reason": "The question has no numerical values or data that can be changed except the approximate period of one second, so changing numbers would only alter a trivial detail and the recall answers (stop-watch m"
+    }
+   },
+   "variants": []
+  },
+  "p4-182": {
+   "variants": [
+    {
+     "base": "218861293466",
+     "changed": [
+      "volume 0.0024 m^3 -> 0.0030 m^3",
+      "time 7.0 min -> 5.0 min",
+      "initial temperature 20 °C -> 30 °C",
+      "final temperature 180 °C -> 210 °C",
+      "density 910 -> 800 kg/m^3",
+      "specific heat capacity 2000 -> 2400 J/(kg °C)"
+     ],
+     "created": "2026-12-12T04:07:15+00:00",
+     "id": "3c50707d28",
+     "kind": "numbers",
+     "model": "claude-sonnet-5-5",
+     "ms": [
+      {
+       "h_mm": 73.3,
+       "image": "data/staff/alternatives/images/physics-p4/3c50707d28-ms1.enc",
+       "w_mm": 163.1,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/3c50707d28-ms1.png"
+      }
+     ],
+     "notes": [
+      "check: examiner said: Sheet 1: the mark scheme's (b)(iii) is wrong/inconsistent: 700 000 / (7 × 60) = 1667 W (about 1700 W to 2 s.f.), and the student's 1664 W is"
+     ],
+     "pages": [
+      {
+       "h_mm": 120.2,
+       "image": "data/staff/alternatives/images/physics-p4/3c50707d28-q1.enc",
+       "w_mm": 160.0,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/3c50707d28-q1.png"
+      }
+     ],
+     "prompt_v": 1,
+     "score": [
+      8,
+      8
+     ],
+     "setting": "",
+     "solve": "agree",
+     "status": "unreviewed",
+     "structured": true,
+     "used": [],
+     "variant": {
+      "changed": [
+       "volume 0.0024 m^3 -> 0.0030 m^3",
+       "time 7.0 min -> 5.0 min",
+       "initial temperature 20 °C -> 30 °C",
+       "final temperature 180 °C -> 210 °C",
+       "density 910 -> 800 kg/m^3",
+       "specific heat capacity 2000 -> 2400 J/(kg °C)"
+      ],
+      "context": "",
+      "figures": [],
+      "parts": [
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(a)",
+        "lines": 2,
+        "mark_points": [
+         "B1 energy transferred (to or from a substance) per unit mass",
+         "B1 per unit temperature change OR energy needed to raise the temperature of 1 kg by 1 °C"
+        ],
+        "marks": 2,
+        "prefix": "",
+        "text": "Define specific heat capacity.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "none",
+        "figure": 0,
+        "label": "(b)",
+        "lines": 0,
+        "mark_points": [],
+        "marks": 0,
+        "prefix": "",
+        "text": "A volume of 0.0030 m^{3} of oil is heated in a pan for 5.0 min. The temperature of the oil increases from 30 °C to 210 °C. The density of the oil is 800 kg/m^{3}. The specific heat capacity of the oil is 2400 J/(kg °C).",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(i)",
+        "lines": 0,
+        "mark_points": [
+         "C1 m = ρV in any form OR 800 × 0.0030",
+         "A1 2.4 kg"
+        ],
+        "marks": 2,
+        "prefix": "m =",
+        "text": "Calculate the mass of oil in the pan.",
+        "unit": "kg",
+        "working": "800*0.0030"
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(ii)",
+        "lines": 0,
+        "mark_points": [
+         "C1 (ΔE =) mcΔθ OR 2.4 × 2400 × 180",
+         "A1 1.0 × 10^{6} J (1 036 800 J)"
+        ],
+        "marks": 2,
+        "prefix": "E =",
+        "text": "Calculate the energy required to increase the temperature of the oil.",
+        "unit": "J",
+        "working": "800*0.0030*2400*180"
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(iii)",
+        "lines": 0,
+        "mark_points": [
+         "C1 (P =) E / t OR 1 036 800 / (5.0 × 60) OR 1 000 000 / 300",
+         "A1 3500 W (3456 W) ecf from (b)(ii)"
+        ],
+        "marks": 2,
+        "prefix": "P =",
+        "text": "Calculate the power required to supply the energy calculated in (b)(ii).",
+        "unit": "W",
+        "working": "800*0.0030*2400*180/(5.0*60)"
+       }
+      ],
+      "setting": "",
+      "table": []
+     }
+    },
+    {
+     "base": "218861293466",
+     "changed": [
+      "volume 0.0024 m^3 -> 0.0018 m^3",
+      "time 7.0 min -> 9.0 min",
+      "initial temperature 20 °C -> 15 °C",
+      "final temperature 180 °C -> 155 °C",
+      "density 910 -> 780 kg/m^3",
+      "specific heat capacity 2000 -> 2300 J/(kg °C)"
+     ],
+     "created": "2026-12-12T04:07:15+00:00",
+     "id": "986dd9bb3f",
+     "kind": "numbers",
+     "model": "claude-sonnet-5-5",
+     "ms": [
+      {
+       "h_mm": 73.3,
+       "image": "data/staff/alternatives/images/physics-p4/986dd9bb3f-ms1.enc",
+       "w_mm": 163.1,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/986dd9bb3f-ms1.png"
+      }
+     ],
+     "notes": [
+      "check: examiner said: Sheet 1: the mark scheme's (b)(iii) is wrong/inconsistent: 700 000 / (7 × 60) = 1667 W (about 1700 W to 2 s.f.), and the student's 1664 W is"
+     ],
+     "pages": [
+      {
+       "h_mm": 120.2,
+       "image": "data/staff/alternatives/images/physics-p4/986dd9bb3f-q1.enc",
+       "w_mm": 160.0,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/986dd9bb3f-q1.png"
+      }
+     ],
+     "prompt_v": 1,
+     "score": [
+      8,
+      8
+     ],
+     "setting": "",
+     "solve": "agree",
+     "status": "unreviewed",
+     "structured": true,
+     "used": [],
+     "variant": {
+      "changed": [
+       "volume 0.0024 m^3 -> 0.0018 m^3",
+       "time 7.0 min -> 9.0 min",
+       "initial temperature 20 °C -> 15 °C",
+       "final temperature 180 °C -> 155 °C",
+       "density 910 -> 780 kg/m^3",
+       "specific heat capacity 2000 -> 2300 J/(kg °C)"
+      ],
+      "context": "",
+      "figures": [],
+      "parts": [
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(a)",
+        "lines": 2,
+        "mark_points": [
+         "B1 energy transferred (to or from a substance) per unit mass",
+         "B1 per unit temperature change OR energy needed to raise the temperature of 1 kg by 1 °C"
+        ],
+        "marks": 2,
+        "prefix": "",
+        "text": "Define specific heat capacity.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "none",
+        "figure": 0,
+        "label": "(b)",
+        "lines": 0,
+        "mark_points": [],
+        "marks": 0,
+        "prefix": "",
+        "text": "A volume of 0.0018 m^{3} of oil is heated in a pan for 9.0 min. The temperature of the oil increases from 15 °C to 155 °C. The density of the oil is 780 kg/m^{3}. The specific heat capacity of the oil is 2300 J/(kg °C).",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(i)",
+        "lines": 0,
+        "mark_points": [
+         "C1 m = ρV in any form OR 780 × 0.0018",
+         "A1 1.4 kg (1.404 kg)"
+        ],
+        "marks": 2,
+        "prefix": "m =",
+        "text": "Calculate the mass of oil in the pan.",
+        "unit": "kg",
+        "working": "780*0.0018"
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(ii)",
+        "lines": 0,
+        "mark_points": [
+         "C1 (ΔE =) mcΔθ OR 1.4 × 2300 × 140 OR 1.404 × 2300 × 140",
+         "A1 4.5 × 10^{5} J (452 088 J)"
+        ],
+        "marks": 2,
+        "prefix": "E =",
+        "text": "Calculate the energy required to increase the temperature of the oil.",
+        "unit": "J",
+        "working": "780*0.0018*2300*140"
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(iii)",
+        "lines": 0,
+        "mark_points": [
+         "C1 (P =) E / t OR 450 000 / (9.0 × 60) OR 452 088 / (9.0 × 60)",
+         "A1 840 W (837 W) ecf from (b)(ii)"
+        ],
+        "marks": 2,
+        "prefix": "P =",
+        "text": "Calculate the power required to supply the energy calculated in (b)(ii).",
+        "unit": "W",
+        "working": "780*0.0018*2300*140/(9.0*60)"
+       }
+      ],
+      "setting": "",
+      "table": []
+     }
+    },
+    {
+     "base": "218861293466",
+     "changed": [
+      "volume 0.0024 m^3 -> 0.0032 m^3",
+      "time 7.0 min -> 6.0 min",
+      "initial temperature 20 °C -> 35 °C",
+      "final temperature 180 °C -> 205 °C",
+      "density 910 -> 760 kg/m^3",
+      "specific heat capacity 2000 -> 1600 J/(kg °C)"
+     ],
+     "created": "2026-12-12T04:07:15+00:00",
+     "id": "00991b221d",
+     "kind": "numbers",
+     "model": "claude-sonnet-5-5",
+     "ms": [
+      {
+       "h_mm": 73.3,
+       "image": "data/staff/alternatives/images/physics-p4/00991b221d-ms1.enc",
+       "w_mm": 163.1,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/00991b221d-ms1.png"
+      }
+     ],
+     "notes": [
+      "check: examiner said: Sheet 1: the mark scheme's (b)(iii) is wrong/inconsistent: 700 000 / (7 × 60) = 1667 W (about 1700 W to 2 s.f.), and the student's 1664 W is",
+      "check: In (b)(ii), the mark scheme's 2.4 × 1600 × 170 gives 652 800 J (6.5 × 10^5 J), not the stated 6.6 × 10^5 J. Only the unrounded mass of 2.432"
+     ],
+     "pages": [
+      {
+       "h_mm": 120.2,
+       "image": "data/staff/alternatives/images/physics-p4/00991b221d-q1.enc",
+       "w_mm": 160.0,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/00991b221d-q1.png"
+      }
+     ],
+     "prompt_v": 1,
+     "score": [
+      8,
+      8
+     ],
+     "setting": "",
+     "solve": "agree",
+     "status": "unreviewed",
+     "structured": true,
+     "used": [],
+     "variant": {
+      "changed": [
+       "volume 0.0024 m^3 -> 0.0032 m^3",
+       "time 7.0 min -> 6.0 min",
+       "initial temperature 20 °C -> 35 °C",
+       "final temperature 180 °C -> 205 °C",
+       "density 910 -> 760 kg/m^3",
+       "specific heat capacity 2000 -> 1600 J/(kg °C)"
+      ],
+      "context": "",
+      "figures": [],
+      "parts": [
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(a)",
+        "lines": 2,
+        "mark_points": [
+         "B1 energy transferred (to or from a substance) per unit mass",
+         "B1 per unit temperature change OR energy needed to raise the temperature of 1 kg by 1 °C"
+        ],
+        "marks": 2,
+        "prefix": "",
+        "text": "Define specific heat capacity.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "none",
+        "figure": 0,
+        "label": "(b)",
+        "lines": 0,
+        "mark_points": [],
+        "marks": 0,
+        "prefix": "",
+        "text": "A volume of 0.0032 m^{3} of oil is heated in a pan for 6.0 min. The temperature of the oil increases from 35 °C to 205 °C. The density of the oil is 760 kg/m^{3}. The specific heat capacity of the oil is 1600 J/(kg °C).",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(i)",
+        "lines": 0,
+        "mark_points": [
+         "C1 m = ρV in any form OR 760 × 0.0032",
+         "A1 2.4 kg (2.432 kg)"
+        ],
+        "marks": 2,
+        "prefix": "m =",
+        "text": "Calculate the mass of oil in the pan.",
+        "unit": "kg",
+        "working": "760*0.0032"
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(ii)",
+        "lines": 0,
+        "mark_points": [
+         "C1 (ΔE =) mcΔθ OR 2.4 × 1600 × 170 OR 2.432 × 1600 × 170",
+         "A1 6.6 × 10^{5} J (661 504 J)"
+        ],
+        "marks": 2,
+        "prefix": "E =",
+        "text": "Calculate the energy required to increase the temperature of the oil.",
+        "unit": "J",
+        "working": "760*0.0032*1600*170"
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(iii)",
+        "lines": 0,
+        "mark_points": [
+         "C1 (P =) E / t OR 660 000 / (6.0 × 60) OR 661 504 / (6.0 × 60)",
+         "A1 1800 W (1837 W) ecf from (b)(ii)"
+        ],
+        "marks": 2,
+        "prefix": "P =",
+        "text": "Calculate the power required to supply the energy calculated in (b)(ii).",
+        "unit": "W",
+        "working": "760*0.0032*1600*170/(6.0*60)"
+       }
+      ],
+      "setting": "",
+      "table": []
+     }
+    }
+   ]
+  },
+  "p4-357": {
+   "variants": [
+    {
+     "base": "c738a8ce6fa0",
+     "changed": [
+      "frequency 800 Hz -> 600 Hz",
+      "speed of sound in air 330 m / s -> 340 m / s",
+      "ship / ocean -> submarine / sea"
+     ],
+     "created": "2026-12-12T04:07:15+00:00",
+     "id": "c1a73d5d9f",
+     "kind": "numbers",
+     "model": "claude-sonnet-5-5",
+     "ms": [
+      {
+       "h_mm": 59.8,
+       "image": "data/staff/alternatives/images/physics-p4/c1a73d5d9f-ms1.enc",
+       "w_mm": 163.1,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/c1a73d5d9f-ms1.png"
+      }
+     ],
+     "notes": [
+      "check: examiner said: Sheet 1 (b)(ii) scheme gives no 'correct evaluation' value, but it can be applied via ecf. Sheet 1 (b)(i) student gave 1500 m/s, within rang"
+     ],
+     "pages": [
+      {
+       "h_mm": 113.8,
+       "image": "data/staff/alternatives/images/physics-p4/c1a73d5d9f-q1.enc",
+       "w_mm": 160.0,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/c1a73d5d9f-q1.png"
+      }
+     ],
+     "prompt_v": 1,
+     "score": [
+      6,
+      6
+     ],
+     "setting": "",
+     "solve": "agree",
+     "status": "unreviewed",
+     "structured": true,
+     "used": [],
+     "variant": {
+      "changed": [
+       "frequency 800 Hz -> 600 Hz",
+       "speed of sound in air 330 m / s -> 340 m / s",
+       "ship / ocean -> submarine / sea"
+      ],
+      "context": "A vibrating source on a submarine produces a sound wave that travels through the sea. The wave produced is a longitudinal wave.",
+      "figures": [],
+      "parts": [
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(a)",
+        "lines": 3,
+        "mark_points": [
+         "Particles / molecules / water / medium vibrate",
+         "Vibration is in the direction of travel of the wave (parallel to the direction of energy transfer)",
+         "Has compressions and rarefactions"
+        ],
+        "marks": 3,
+        "prefix": "",
+        "text": "Explain what is meant by the term longitudinal wave.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "none",
+        "figure": 0,
+        "label": "(b)",
+        "lines": 0,
+        "mark_points": [],
+        "marks": 0,
+        "prefix": "",
+        "text": "The frequency of the sound wave is 600 Hz.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(i)",
+        "lines": 0,
+        "mark_points": [
+         "B1: Value in range from 900 m / s to 2000 m / s"
+        ],
+        "marks": 1,
+        "prefix": "v =",
+        "text": "The speed of sound in air is 340 m / s. State a typical value for the speed of sound in a liquid.",
+        "unit": "m / s",
+        "working": ""
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(ii)",
+        "lines": 0,
+        "mark_points": [
+         "C1: v = f λ in any form OR (λ =) v / f OR answer to (b)(i) / 600",
+         "A1: correct evaluation with unit (m), e.g. 1500 / 600 = 2.5 m (ecf from (b)(i))"
+        ],
+        "marks": 2,
+        "prefix": "wavelength =",
+        "text": "Using your value from (b)(i), calculate the wavelength of the sound wave in the sea.",
+        "unit": "m",
+        "working": "1500/600"
+       }
+      ],
+      "setting": "",
+      "table": []
+     }
+    },
+    {
+     "base": "c738a8ce6fa0",
+     "changed": [
+      "frequency 800 Hz -> 1200 Hz",
+      "speed of sound in air 330 m / s -> 320 m / s",
+      "ship -> research vessel"
+     ],
+     "created": "2026-12-12T04:07:15+00:00",
+     "id": "0823d175bb",
+     "kind": "numbers",
+     "model": "claude-sonnet-5-5",
+     "ms": [
+      {
+       "h_mm": 59.8,
+       "image": "data/staff/alternatives/images/physics-p4/0823d175bb-ms1.enc",
+       "w_mm": 163.1,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/0823d175bb-ms1.png"
+      }
+     ],
+     "notes": [
+      "check: the solver raised a concern: The question says the speed of sound in air is 320 m/s, which is slightly lower than the usual 330-340 m/s, but this is acceptable and not needed for the answer"
+     ],
+     "pages": [
+      {
+       "h_mm": 113.8,
+       "image": "data/staff/alternatives/images/physics-p4/0823d175bb-q1.enc",
+       "w_mm": 160.0,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/0823d175bb-q1.png"
+      }
+     ],
+     "prompt_v": 1,
+     "score": [
+      6,
+      6
+     ],
+     "setting": "",
+     "solve": "concern",
+     "status": "unreviewed",
+     "structured": true,
+     "used": [],
+     "variant": {
+      "changed": [
+       "frequency 800 Hz -> 1200 Hz",
+       "speed of sound in air 330 m / s -> 320 m / s",
+       "ship -> research vessel"
+      ],
+      "context": "A vibrating source on a research vessel produces a sound wave that travels through the ocean. The wave produced is a longitudinal wave.",
+      "figures": [],
+      "parts": [
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(a)",
+        "lines": 3,
+        "mark_points": [
+         "Particles / molecules / water / medium vibrate",
+         "Vibration is in the direction of travel of the wave (parallel to the direction of energy transfer)",
+         "Has compressions and rarefactions"
+        ],
+        "marks": 3,
+        "prefix": "",
+        "text": "Explain what is meant by the term longitudinal wave.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "none",
+        "figure": 0,
+        "label": "(b)",
+        "lines": 0,
+        "mark_points": [],
+        "marks": 0,
+        "prefix": "",
+        "text": "The frequency of the sound wave is 1200 Hz.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(i)",
+        "lines": 0,
+        "mark_points": [
+         "B1: Value in range from 900 m / s to 2000 m / s"
+        ],
+        "marks": 1,
+        "prefix": "v =",
+        "text": "The speed of sound in air is 320 m / s. State a typical value for the speed of sound in a liquid.",
+        "unit": "m / s",
+        "working": ""
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(ii)",
+        "lines": 0,
+        "mark_points": [
+         "C1: v = f λ in any form OR (λ =) v / f OR answer to (b)(i) / 1200",
+         "A1: correct evaluation with unit (m), e.g. 1500 / 1200 = 1.25 m (ecf from (b)(i))"
+        ],
+        "marks": 2,
+        "prefix": "wavelength =",
+        "text": "Using your value from (b)(i), calculate the wavelength of the sound wave in the ocean.",
+        "unit": "m",
+        "working": "1500/1200"
+       }
+      ],
+      "setting": "",
+      "table": []
+     }
+    },
+    {
+     "base": "c738a8ce6fa0",
+     "changed": [
+      "frequency 800 Hz -> 500 Hz",
+      "speed of sound in air 330 m / s -> 350 m / s",
+      "ship / ocean -> fishing boat / lake"
+     ],
+     "created": "2026-12-12T04:07:15+00:00",
+     "id": "aba52e6ad5",
+     "kind": "numbers",
+     "model": "claude-sonnet-5-5",
+     "ms": [
+      {
+       "h_mm": 59.8,
+       "image": "data/staff/alternatives/images/physics-p4/aba52e6ad5-ms1.enc",
+       "w_mm": 163.1,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/aba52e6ad5-ms1.png"
+      }
+     ],
+     "notes": [
+      "check: examiner said: Sheet 1 (b)(ii) scheme gives no 'correct evaluation' value, but it can be applied via ecf. Sheet 1 (b)(i) student gave 1500 m/s, within rang",
+      "check: The setting changes to a lake, so the liquid is fresh water. The 900-2000 m/s range still applies, so the mark scheme works. Students might "
+     ],
+     "pages": [
+      {
+       "h_mm": 113.8,
+       "image": "data/staff/alternatives/images/physics-p4/aba52e6ad5-q1.enc",
+       "w_mm": 160.0,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/aba52e6ad5-q1.png"
+      }
+     ],
+     "prompt_v": 1,
+     "score": [
+      6,
+      6
+     ],
+     "setting": "",
+     "solve": "agree",
+     "status": "unreviewed",
+     "structured": true,
+     "used": [],
+     "variant": {
+      "changed": [
+       "frequency 800 Hz -> 500 Hz",
+       "speed of sound in air 330 m / s -> 350 m / s",
+       "ship / ocean -> fishing boat / lake"
+      ],
+      "context": "A vibrating source on a fishing boat produces a sound wave that travels through the lake. The wave produced is a longitudinal wave.",
+      "figures": [],
+      "parts": [
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(a)",
+        "lines": 3,
+        "mark_points": [
+         "Particles / molecules / water / medium vibrate",
+         "Vibration is in the direction of travel of the wave (parallel to the direction of energy transfer)",
+         "Has compressions and rarefactions"
+        ],
+        "marks": 3,
+        "prefix": "",
+        "text": "Explain what is meant by the term longitudinal wave.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "none",
+        "figure": 0,
+        "label": "(b)",
+        "lines": 0,
+        "mark_points": [],
+        "marks": 0,
+        "prefix": "",
+        "text": "The frequency of the sound wave is 500 Hz.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(i)",
+        "lines": 0,
+        "mark_points": [
+         "B1: Value in range from 900 m / s to 2000 m / s"
+        ],
+        "marks": 1,
+        "prefix": "v =",
+        "text": "The speed of sound in air is 350 m / s. State a typical value for the speed of sound in a liquid.",
+        "unit": "m / s",
+        "working": ""
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(b)(ii)",
+        "lines": 0,
+        "mark_points": [
+         "C1: v = f λ in any form OR (λ =) v / f OR answer to (b)(i) / 500",
+         "A1: correct evaluation with unit (m), e.g. 1400 / 500 = 2.8 m (ecf from (b)(i))"
+        ],
+        "marks": 2,
+        "prefix": "wavelength =",
+        "text": "Using your value from (b)(i), calculate the wavelength of the sound wave in the lake.",
+        "unit": "m",
+        "working": "1400/500"
+       }
+      ],
+      "setting": "",
+      "table": []
+     }
+    }
+   ]
+  },
+  "p4-547": {
+   "variants": [
+    {
+     "base": "f1754570429e",
+     "changed": [
+      "isotope Tc-99 (43, 99) -> In-113 (49, 113)",
+      "background 16 -> 8 counts/minute",
+      "initial count rate 112 -> 72 counts/minute",
+      "later count rate 28 -> 16 counts/minute",
+      "time 18 h -> 21 h",
+      "half-life 6.0 h -> 7.0 h"
+     ],
+     "created": "2026-12-12T04:07:15+00:00",
+     "id": "855761cffc",
+     "kind": "numbers",
+     "model": "claude-sonnet-5-5",
+     "ms": [
+      {
+       "h_mm": 91.1,
+       "image": "data/staff/alternatives/images/physics-p4/855761cffc-ms1.enc",
+       "w_mm": 163.1,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/855761cffc-ms1.png"
+      }
+     ],
+     "notes": [
+      "check: examiner said: Sheet 2 and 3 (c)(ii) mark schemes are wrong: sheet 2's 72-8=64 to 16-8=8 is 3 half-lives, which is consistent, but sheet 3's scheme says 14",
+      "check: Checked: 72-8=64, 16-8=8, ratio 8 is three half-lives, 21/3 = 7.0 hours, so the answer is correct. Indium-113 (Z=49) is fine. The original's"
+     ],
+     "pages": [
+      {
+       "h_mm": 206.6,
+       "image": "data/staff/alternatives/images/physics-p4/855761cffc-q1.enc",
+       "w_mm": 160.0,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/855761cffc-q1.png"
+      }
+     ],
+     "prompt_v": 1,
+     "score": [
+      10,
+      10
+     ],
+     "setting": "",
+     "solve": "agree",
+     "status": "unreviewed",
+     "structured": true,
+     "used": [],
+     "variant": {
+      "changed": [
+       "isotope Tc-99 (43, 99) -> In-113 (49, 113)",
+       "background 16 -> 8 counts/minute",
+       "initial count rate 112 -> 72 counts/minute",
+       "later count rate 28 -> 16 counts/minute",
+       "time 18 h -> 21 h",
+       "half-life 6.0 h -> 7.0 h"
+      ],
+      "context": "",
+      "figures": [],
+      "parts": [
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(a)",
+        "lines": 2,
+        "mark_points": [
+         "electromagnetic (waves/rays/radiation)",
+         "high frequency/energy or short wavelength"
+        ],
+        "marks": 2,
+        "prefix": "",
+        "text": "State the nature of γ-rays.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "none",
+        "figure": 0,
+        "label": "(b)",
+        "lines": 0,
+        "mark_points": [],
+        "marks": 0,
+        "prefix": "",
+        "text": "A nucleus of indium-113 (113 49 In) emits only a γ-ray.\n\nState any effect of this on",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(b)(i)",
+        "lines": 1,
+        "mark_points": [
+         "no change or (stays at) 49"
+        ],
+        "marks": 1,
+        "prefix": "",
+        "text": "the proton number of the nucleus,",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(b)(ii)",
+        "lines": 1,
+        "mark_points": [
+         "no change or (stays at) 113"
+        ],
+        "marks": 1,
+        "prefix": "",
+        "text": "the nucleon number of the nucleus.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "none",
+        "figure": 0,
+        "label": "(c)",
+        "lines": 0,
+        "mark_points": [],
+        "marks": 0,
+        "prefix": "",
+        "text": "In a laboratory a radiation detector displays a count rate of 8 counts/minute due to background radiation.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(c)(i)",
+        "lines": 2,
+        "mark_points": [
+         "(radiation) always present/due to environment/in absence of radioactive sample/natural (radiation)"
+        ],
+        "marks": 1,
+        "prefix": "",
+        "text": "State what is meant by background radiation.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(c)(ii)",
+        "lines": 0,
+        "mark_points": [
+         "C1: 72 – 8 or 64 or 16 – 8 or 8 or 1/8",
+         "C1: 64 to 8 is three half-lives or 21/3",
+         "A1: 7.0 hours"
+        ],
+        "marks": 3,
+        "prefix": "half-life =",
+        "text": "A sample of a radioactive isotope is placed near to the radiation detector and a count rate of 72 counts/minute is recorded.\n\nAfter 21 hours, the count rate recorded is 16 counts/minute.\n\nDetermine the half-life of this isotope.",
+        "unit": "hours",
+        "working": "21/3"
+       },
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(d)",
+        "lines": 2,
+        "mark_points": [
+         "any two of: (distance): tongs/manipulator/centre of cardboard box",
+         "(absorption): lead gloves/suit/lead glass screen/goggles/glasses; (time): limit exposure time/keep in box until needed/film badge"
+        ],
+        "marks": 2,
+        "prefix": "",
+        "text": "Radioactive isotopes are stored in thick lead containers.\n\nState two precautions to be taken when radioactive isotopes are used.",
+        "unit": "",
+        "working": ""
+       }
+      ],
+      "setting": "",
+      "table": []
+     }
+    },
+    {
+     "base": "f1754570429e",
+     "changed": [
+      "isotope Tc-99 (43, 99) -> Hf-178 (72, 178)",
+      "background 16 -> 24 counts/minute",
+      "initial count rate 112 -> 168 counts/minute",
+      "later count rate 28 -> 42 counts/minute",
+      "time 18 h -> 33 h",
+      "half-life 6.0 h -> 11 h"
+     ],
+     "created": "2026-12-12T04:07:15+00:00",
+     "id": "c9c0794c5b",
+     "kind": "numbers",
+     "model": "claude-sonnet-5-5",
+     "ms": [
+      {
+       "h_mm": 91.1,
+       "image": "data/staff/alternatives/images/physics-p4/c9c0794c5b-ms1.enc",
+       "w_mm": 163.1,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/c9c0794c5b-ms1.png"
+      }
+     ],
+     "notes": [
+      "check: examiner said: Sheet 2 and 3 (c)(ii) mark schemes are wrong: sheet 2's 72-8=64 to 16-8=8 is 3 half-lives, which is consistent, but sheet 3's scheme says 14",
+      "check: Checked: 168-24=144, 42-24=18, ratio 8 is three half-lives, 33/3 = 11 hours, so the answer is correct. Hafnium-178 (Z=72) is fine. Structure"
+     ],
+     "pages": [
+      {
+       "h_mm": 206.6,
+       "image": "data/staff/alternatives/images/physics-p4/c9c0794c5b-q1.enc",
+       "w_mm": 160.0,
+       "file": "pilot-reports/alternatives-structured-review-e2e/images/c9c0794c5b-q1.png"
+      }
+     ],
+     "prompt_v": 1,
+     "score": [
+      10,
+      10
+     ],
+     "setting": "",
+     "solve": "agree",
+     "status": "unreviewed",
+     "structured": true,
+     "used": [],
+     "variant": {
+      "changed": [
+       "isotope Tc-99 (43, 99) -> Hf-178 (72, 178)",
+       "background 16 -> 24 counts/minute",
+       "initial count rate 112 -> 168 counts/minute",
+       "later count rate 28 -> 42 counts/minute",
+       "time 18 h -> 33 h",
+       "half-life 6.0 h -> 11 h"
+      ],
+      "context": "",
+      "figures": [],
+      "parts": [
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(a)",
+        "lines": 2,
+        "mark_points": [
+         "electromagnetic (waves/rays/radiation)",
+         "high frequency/energy or short wavelength"
+        ],
+        "marks": 2,
+        "prefix": "",
+        "text": "State the nature of γ-rays.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "none",
+        "figure": 0,
+        "label": "(b)",
+        "lines": 0,
+        "mark_points": [],
+        "marks": 0,
+        "prefix": "",
+        "text": "A nucleus of hafnium-178 (178 72 Hf) emits only a γ-ray.\n\nState any effect of this on",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(b)(i)",
+        "lines": 1,
+        "mark_points": [
+         "no change or (stays at) 72"
+        ],
+        "marks": 1,
+        "prefix": "",
+        "text": "the proton number of the nucleus,",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(b)(ii)",
+        "lines": 1,
+        "mark_points": [
+         "no change or (stays at) 178"
+        ],
+        "marks": 1,
+        "prefix": "",
+        "text": "the nucleon number of the nucleus.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "none",
+        "figure": 0,
+        "label": "(c)",
+        "lines": 0,
+        "mark_points": [],
+        "marks": 0,
+        "prefix": "",
+        "text": "In a laboratory a radiation detector displays a count rate of 24 counts/minute due to background radiation.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(c)(i)",
+        "lines": 2,
+        "mark_points": [
+         "(radiation) always present/due to environment/in absence of radioactive sample/natural (radiation)"
+        ],
+        "marks": 1,
+        "prefix": "",
+        "text": "State what is meant by background radiation.",
+        "unit": "",
+        "working": ""
+       },
+       {
+        "answer": "value",
+        "figure": 0,
+        "label": "(c)(ii)",
+        "lines": 0,
+        "mark_points": [
+         "C1: 168 – 24 or 144 or 42 – 24 or 18 or 1/8",
+         "C1: 144 to 18 is three half-lives or 33/3",
+         "A1: 11 hours"
+        ],
+        "marks": 3,
+        "prefix": "half-life =",
+        "text": "A sample of a radioactive isotope is placed near to the radiation detector and a count rate of 168 counts/minute is recorded.\n\nAfter 33 hours, the count rate recorded is 42 counts/minute.\n\nDetermine the half-life of this isotope.",
+        "unit": "hours",
+        "working": "33/3"
+       },
+       {
+        "answer": "lines",
+        "figure": 0,
+        "label": "(d)",
+        "lines": 2,
+        "mark_points": [
+         "any two of: (distance): tongs/manipulator/centre of cardboard box",
+         "(absorption): lead gloves/suit/lead glass screen/goggles/glasses; (time): limit exposure time/keep in box until needed/film badge"
+        ],
+        "marks": 2,
+        "prefix": "",
+        "text": "Radioactive isotopes are stored in thick lead containers.\n\nState two precautions to be taken when radioactive isotopes are used.",
+        "unit": "",
+        "working": ""
+       }
+      ],
+      "setting": "",
+      "table": []
+     }
+    }
+   ]
+  },
+  "p4-91": {
+   "na": {
+    "context": {
+     "base": "35b100555563",
+     "prompt_v": 1,
+     "reason": "The question tests recall of specific named water-based generation methods (hydroelectric, tidal, pumped storage) and their advantages and disadvantages, so the setting is the point and cannot be chan"
+    }
+   },
+   "variants": []
+  }
+ },
+ "version": 1
+}
