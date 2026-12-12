@@ -82,7 +82,7 @@ def mark_all(engine, items, subject):
     got = engine.ask(_contents(sp.MARK_RULES.format(subject=subject), [sp.mark_prompt(items)]), ss.MarkSheet)
     by = {}
     for m in got.marks:
-        by.setdefault(m.n, {})[m.label.replace(" ", "")] = m
+        by.setdefault(m.n, {})[sv.lab(m.label)] = m
     return by, (got.problem or "").strip()
 
 
@@ -90,7 +90,7 @@ def _score(prep, marks):
     """(total awarded, max, {label: (awarded, max)}) from a {label: PartMark} for one sheet."""
     per = {}
     for p in prep["parts"]:
-        m = marks.get(p["label"].replace(" ", ""))
+        m = marks.get(sv.lab(p["label"]))
         per[p["label"]] = (max(0, min(p["marks"], m.awarded)) if m else 0, p["marks"])
     return sum(a for a, _ in per.values()), sum(b for _, b in per.values()), per
 
@@ -199,7 +199,7 @@ def _blind(engine, orig, batch, out, subject):
         short = [lab for lab in calc if per.get(lab, (0, 1))[0] < per[lab][1]]
         if short:
             why = "; ".join(f"{lab}: {_clip(marks.get(i, {}).get(lab.replace(' ', '')).reason, 110)}" for lab in short
-                            if marks.get(i, {}).get(lab.replace(" ", "")) is not None and marks[i][lab.replace(" ", "")].reason.strip())
+                            if marks.get(i, {}).get(sv.lab(lab)) is not None and marks[i][sv.lab(lab)].reason.strip())
             rec["problems"].append(f"the blind solver lost marks on calculation part {', '.join(short)}" + (f" ({why})" if why else ""))
             rec["solve"] = "disagree"
         elif tot < c_tot - 1 and out["control"]:

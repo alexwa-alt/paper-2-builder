@@ -133,3 +133,36 @@ def test_a_kept_picture_goes_to_the_solver_with_the_question():
     assert ("img", "p4-1-1.png") in sent[0]
     sg.solve_one(Eng(), {**prep, "pictures": []}, "Physics")
     assert not any(isinstance(c, tuple) for c in sent[1])
+
+
+def test_a_label_with_or_without_a_full_stop_is_the_same_part():
+    assert sv.lab("(a)(ii)1.") == sv.lab("(a)(ii)1") == sv.lab("(a) (ii) 1")
+
+    class M:
+        awarded = 2
+        reason = ""
+
+    prep = {"parts": [{"label": "(a)(ii)1.", "marks": 2, "text": "t"}]}
+    tot, mx, per = sg._score(prep, {sv.lab("(a)(ii)1"): M()})
+    assert (tot, mx) == (2, 2)                      # the marker's label lacked the full stop: the mark was not lost
+
+
+def test_table_headings_are_put_in_quantity_slash_unit_form():
+    orig = {"tables": [[["time / s", "length / cm", "mass / kg"], ["1", "2", "3"]]]}
+    var = {"table": [["time (s)", "length in cm", "mass"], ["1.0", "2.0", "3.0"], ["2.0", "4.0", "5.0"]]}
+    out = sv.fix_table_headings(var, orig)["table"][0]
+    assert out == ["time / s", "length / cm", "mass / kg"]
+    cols = {"table": [["trial", "x"], ["1", "5"], ["2", "6"]]}
+    assert sv.fix_table_headings(cols, None)["table"][0] == ["trial", "x"]       # a column with no unit, or no known unit, is left alone
+
+
+def test_a_words_variant_must_keep_every_value_the_picture_showed():
+    orig = {"mode": "words", "context": "Water falls over a cliff.", "tables": [], "figures": ["Cliff, a vertical arrow labelled 15 m and a pool 4.0 m deep."],
+            "parts": [{"label": "(a)", "marks": 1, "text": "Calculate the speed."}], "scheme": []}
+    keep = {"context": "Water falls 15 m into a pool 4.0 m deep.", "table": [], "figures": [], "parts": [{"label": "(a)", "marks": 1, "text": "Calculate."}]}
+    lose = {"context": "Water falls into a pool.", "table": [], "figures": [], "parts": [{"label": "(a)", "marks": 1, "text": "Calculate."}]}
+    assert sv.check_picture_words("context", orig, keep) == []
+    assert "15" in sv.check_picture_words("context", orig, lose)[0]
+    new = {"context": "Water falls 22 m into a pool 5.5 m deep.", "table": [], "figures": [], "parts": [{"label": "(a)", "marks": 1, "text": "Calculate."}]}
+    assert sv.check_picture_words("numbers", orig, new) == [] and sv.check_picture_words("numbers", orig, lose)
+    assert sv.check_picture_words("numbers", {**orig, "mode": "keep"}, lose) == []

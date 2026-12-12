@@ -124,7 +124,7 @@ WORDS = """
 NO PICTURE. The original has a picture, described below, that cannot be redrawn. Your version has NO figures: leave `figures` empty and \
 never write 'Fig.', 'the diagram', 'the picture' or 'shown below'. Put everything the picture showed that the student needs (what the \
 apparatus or situation is, every labelled value, directions, positions) into the context or the part text in words, with the NEW values \
-for your version; state each value the picture carried once, clearly. Do not make the question easier or harder than the original: \
+for your version; state each value the picture carried once, clearly (EVERY value the picture showed must appear in your text: the same value when only the context changes, a new one when the numbers change). Do not make the question easier or harder than the original: \
 do not give away anything the student had to read or work out from the picture. If the question depends on the student studying the \
 picture itself (reading a shape, drawing on it), answer applicable = false."""
 
