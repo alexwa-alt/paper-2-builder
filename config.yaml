@@ -79,8 +79,8 @@ ai_build:
 # multiple-choice questions (new numbers, new context) that have a checked text version. Every variant is checked by code and by an
 # independent blind solve before a teacher sees it, and is kept (encrypted) in the variant bank so it is never paid for twice.
 alternatives:
-  banks: [physics-p2, physics-p4]   # banks that may use it: multiple choice with checked text (mcq_text.json), or structured
-                               # with a text version (enriched.json; only questions with no figure so far)
+  banks: [physics-p2, physics-p4, chemistry-p4]   # banks that may use it: multiple choice with checked text (mcq_text.json), or structured
+                               # with a text version (enriched.json; figures: redrawable, kept or put into words, see pictures.py)
   effort: medium
   parallel: 4                   # questions written at the same time in one job (the spending caps below still apply; a few in flight can overshoot slightly)
   pool: 3                      # variants written per question and kind when any are missing: spares wait for the next test
@@ -89,7 +89,7 @@ alternatives:
   max_usd_per_run: 1.5         # a run stops starting new questions once it has spent this much
   max_usd_per_day: 5           # across all runs in a day (UTC); TO BE CONFIRMED by the department
   est_usd_per_variant: 0.006   # for the estimate the website shows before sending (measured by pilot-reports/alternatives-pilot*.md)
-  est_usd_per_variant_structured: 0.025   # the same for structured questions (pilot-reports/alternatives-structured-pilot3.md: about 0.05 a question)
+  est_usd_per_variant_structured: 0.07    # the same for structured questions (pilot-reports/alternatives-chemistry-p4-trial3.md: US$0.068 per passing variant)
   max_output_tokens: 16000
 
 # Writing new Paper 2 questions with AI (website: Generate questions; README "Generating questions").
