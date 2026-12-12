@@ -1,0 +1,495 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 3,
+   "applicable": 1,
+   "not_applicable": {
+    "Options are statements combining a number with a qualitative trend, not single p": 1,
+    "Requires g (10 N/kg), a physical constant not given in the stem.": 1
+   },
+   "got_enough": 1,
+   "variants_written": 4,
+   "variants_ok": 1,
+   "solver_agree": 1,
+   "solver_uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.018,
+   "reasons": [
+    [
+     "some listed quantities did not change by at least 8%",
+     2
+    ],
+    [
+     "duplicate of another variant",
+     2
+    ]
+   ]
+  },
+  "context": {
+   "questions": 3,
+   "applicable": 2,
+   "not_applicable": {
+    "The question tests recall of the specific alpha-particle scattering experiment; ": 1
+   },
+   "got_enough": 1,
+   "variants_written": 8,
+   "variants_ok": 1,
+   "solver_agree": 1,
+   "solver_uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.021,
+   "reasons": [
+    [
+     "duplicate of another variant",
+     6
+    ],
+    [
+     "the stem is too similar to the original (85%)",
+     1
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "q45",
+   "original": {
+    "stem": "The drag force on a car increases with speed. At 20 m/s, the total drag force is 400 N. The mass of the car is 1200 kg and the driving force is constant at 700 N.\n\nWhich statement about the acceleration of the car at 20 m/s is correct?",
+    "options": [
+     "The acceleration is 0.25 m/s^{2} but will decrease as time passes.",
+     "The acceleration is 0.25 m/s^{2} but will increase as time passes.",
+     "The acceleration is 0.58 m/s^{2} but will decrease as time passes.",
+     "The acceleration is 0.58 m/s^{2} but will increase as time passes."
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0057,
+   "applicable": false,
+   "reason": "Options are statements combining a number with a qualitative trend, not single plain numbers.",
+   "variants": [],
+   "control": null,
+   "base": "cf17a9bda10a"
+  },
+  {
+   "kind": "numbers",
+   "id": "q510",
+   "original": {
+    "stem": "The pressure due to the liquid on an object immersed in that liquid is 4500 Pa.\n\nThe density of the liquid is 900 kg/m^{3}.\n\nWhat is the depth of the object below the surface of the liquid?",
+    "options": [
+     "0.5 cm",
+     "2.0 cm",
+     "50 cm",
+     "200 cm"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0026,
+   "applicable": false,
+   "reason": "Requires g (10 N/kg), a physical constant not given in the stem.",
+   "variants": [],
+   "control": null,
+   "base": "64f09c5f7177"
+  },
+  {
+   "kind": "numbers",
+   "id": "q1571",
+   "original": {
+    "stem": "The nuclide notation for an isotope of silver is ^{109}_{47}Ag.\n\nHow many nucleons are in a nucleus of this isotope?",
+    "options": [
+     "47",
+     "62",
+     "109",
+     "156"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.01,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The nuclide notation for an isotope of copper is ^{65}_{29}Cu.\n\nHow many nucleons are in a nucleus of this isotope?",
+     "options": [
+      "29",
+      "36",
+      "65",
+      "94"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 109.0,
+       "new": 65.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 47.0,
+       "new": 29.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A",
+     "base": "21a28bf6bbe2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The nuclide notation for an isotope of tin is ^{120}_{50}Sn.\n\nHow many nucleons are in a nucleus of this isotope?",
+     "options": [
+      "50",
+      "70",
+      "120",
+      "170"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 109.0,
+       "new": 120.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 47.0,
+       "new": 50.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A",
+     "base": "21a28bf6bbe2",
+     "prompt_v": 1,
+     "problems": [
+      "some listed quantities did not change by at least 8%"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The nuclide notation for an isotope of copper is ^{65}_{29}Cu.\n\nHow many nucleons are in a nucleus of this isotope?",
+     "options": [
+      "29",
+      "36",
+      "65",
+      "94"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 109.0,
+       "new": 65.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 47.0,
+       "new": 29.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A",
+     "base": "21a28bf6bbe2",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The nuclide notation for an isotope of tin is ^{120}_{50}Sn.\n\nHow many nucleons are in a nucleus of this isotope?",
+     "options": [
+      "50",
+      "70",
+      "120",
+      "170"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 109.0,
+       "new": 120.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 47.0,
+       "new": 50.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A",
+     "base": "21a28bf6bbe2",
+     "prompt_v": 1,
+     "problems": [
+      "some listed quantities did not change by at least 8%",
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "21a28bf6bbe2",
+   "calls": 2
+  },
+  {
+   "kind": "context",
+   "id": "q52",
+   "original": {
+    "stem": "An aircraft is moving at 60 m/s in a northerly direction when a cross-wind from the east starts to blow. The speed of the wind is 13 m/s.\n\nWhat is the magnitude of the aircraft's velocity when the wind is blowing?",
+    "options": [
+     "47 m/s",
+     "59 m/s",
+     "61 m/s",
+     "73 m/s"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0114,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A boat is crossing a lake at 60 m/s relative to the water in a northerly direction when a current flowing from the east starts to act on it. The speed of the current is 13 m/s. The boat's speed relative to the water and its heading do not change.\n\nWhat is the magnitude of the boat's velocity relative to the ground when the current is acting?",
+     "options": [
+      "47 m/s",
+      "59 m/s",
+      "61 m/s",
+      "73 m/s"
+     ],
+     "answer": "C",
+     "setting": "Boat crossing a lake with a current",
+     "quantities": [],
+     "expression": "",
+     "base": "39f953344622",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A rocket sled is moving at 60 m/s in a northerly direction along a flat salt desert when a steady side-wind from the east starts to push it sideways at 13 m/s. Assume the sled's own speed northwards stays at 60 m/s.\n\nWhat is the magnitude of the sled's velocity when the side-wind is pushing it?",
+     "options": [
+      "47 m/s",
+      "59 m/s",
+      "61 m/s",
+      "73 m/s"
+     ],
+     "answer": "C",
+     "setting": "Sled on a desert with a side-wind",
+     "quantities": [],
+     "expression": "",
+     "base": "39f953344622",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "stem": "A boat is crossing a river, heading directly north relative to the water at 60 m/s...",
+     "options": [
+      "47 m/s",
+      "59 m/s",
+      "61 m/s",
+      "73 m/s"
+     ],
+     "answer": "C",
+     "setting": "Boat with river current",
+     "quantities": [],
+     "expression": "",
+     "base": "39f953344622",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "39f953344622",
+   "calls": 2
+  },
+  {
+   "kind": "context",
+   "id": "q674",
+   "original": {
+    "stem": "An object of mass 800 g and specific heat capacity 250 J/(kg °C) is heated. It absorbs 5300 J of energy.\n\nWhat is the increase in temperature of the object?",
+    "options": [
+     "0.027 °C",
+     "17 °C",
+     "27 °C",
+     "17 000 °C"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0089,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A metal cooking pan of mass 800 g and specific heat capacity 250 J/(kg °C) is placed on a hob. It absorbs 5300 J of energy.\n\nWhat is the increase in temperature of the pan?",
+     "options": [
+      "0.027 °C",
+      "17 °C",
+      "27 °C",
+      "17 000 °C"
+     ],
+     "answer": "C",
+     "setting": "Metal pan heated on a hob",
+     "quantities": [],
+     "expression": "",
+     "base": "1ccca7d87ef3",
+     "prompt_v": 1,
+     "problems": [
+      "the stem is too similar to the original (85%)"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "stem": "A block of metal of mass 800 g and specific heat capacity 250 J/(kg °C) is left in strong sunlight on a workshop bench. It absorbs 5300 J of energy from the Sun.\n\nWhat is the increase in temperature of the block?",
+     "options": [
+      "0.027 °C",
+      "17 °C",
+      "27 °C",
+      "17 000 °C"
+     ],
+     "answer": "C",
+     "setting": "Metal block warmed by sunlight",
+     "quantities": [],
+     "expression": "",
+     "base": "1ccca7d87ef3",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "stem": "A metal cooking pot of mass 800 g has a specific heat capacity of 250 J/(kg °C). It sits on a stove and takes in 5300 J of thermal energy from the flame. No energy is lost to the surroundings.\n\nBy how much does the temperature of the pot rise?",
+     "options": [
+      "0.027 °C",
+      "17 °C",
+      "27 °C",
+      "17 000 °C"
+     ],
+     "answer": "C",
+     "setting": "Metal pot heated on a stove",
+     "quantities": [],
+     "expression": "",
+     "base": "1ccca7d87ef3",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "stem": "A solid brass ornament has a mass of 800 g and a specific heat capacity of 250 J/(kg °C). Sunshine falling on it over one afternoon delivers 5300 J of energy to the ornament, and all of this energy stays in the ornament.\n\nWhat is the temperature rise of the ornament?",
+     "options": [
+      "0.027 °C",
+      "17 °C",
+      "27 °C",
+      "17 000 °C"
+     ],
+     "answer": "C",
+     "setting": "Ornament warmed by afternoon sunshine",
+     "quantities": [],
+     "expression": "",
+     "base": "1ccca7d87ef3",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "stem": "In a workshop, an electric heater supplies 5300 J of energy to a block of material of mass 800 g. The block has a specific heat capacity of 250 J/(kg °C). Assume all of the energy goes into the block.\n\nCalculate the change in temperature of the block.",
+     "options": [
+      "0.027 °C",
+      "17 °C",
+      "27 °C",
+      "17 000 °C"
+     ],
+     "answer": "C",
+     "setting": "Electric heater warming a block in workshop",
+     "quantities": [],
+     "expression": "",
+     "base": "1ccca7d87ef3",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    }
+   ],
+   "control": null,
+   "base": "1ccca7d87ef3",
+   "calls": 2
+  },
+  {
+   "kind": "context",
+   "id": "q1540",
+   "original": {
+    "stem": "Which observation provides evidence for the nuclear atom?",
+    "options": [
+     "attraction of opposite charges",
+     "emission of γ-rays during the decay of a radioactive nuclide",
+     "scattering of α-particles by thin metal foils",
+     "scattering of γ-rays by a thin metal foil"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "The question tests recall of the specific alpha-particle scattering experiment; changing the context would remove or change the physics being tested.",
+   "variants": [],
+   "control": null,
+   "base": "263c78d90e33"
+  }
+ ],
+ "usd": 0.0396
+}
