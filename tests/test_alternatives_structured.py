@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from alternatives import structured_generate as sg  # noqa: E402
 from alternatives import structured_schema as ss  # noqa: E402
 from alternatives import structured_verify as sv  # noqa: E402
+import checks as gchecks  # noqa: E402
 
 ORIG = {
     "context": "All the sides of a plastic cube are 8.0 cm long. The mass of the cube is 0.44 kg.",
@@ -307,10 +308,18 @@ def test_wrong_mark_scheme_is_repaired_not_regenerated():
 
 def test_mark_scheme_still_wrong_after_repair_fails_the_variant():
     eng = FakeEngine([variant()])
-    eng.faults = 2
+    eng.faults = 3                                  # the audit still finds a fault after both repairs
     out = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)
     rec = out["variants"][0]
-    assert not rec["ok"] and any("still wrong after one repair" in p for p in rec["problems"])
+    assert not rec["ok"] and any("still wrong after 2 repairs" in p for p in rec["problems"])
+    assert eng.asked.count("SchemeFix") == 2
+
+
+def test_a_second_repair_rescues_a_scheme_one_repair_left_wrong():
+    eng = FakeEngine([variant()])
+    eng.faults = 2
+    rec = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)["variants"][0]
+    assert rec["ok"] and eng.asked.count("SchemeFix") == 2
 
 
 def test_zero_mark_lead_in_part_shows_no_mark_label():
@@ -413,3 +422,76 @@ def test_the_examiners_reason_is_kept_with_a_blind_solver_failure():
     eng = FakeEngine([variant()], lose={2})
     out = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)
     assert any("blind solver lost marks on calculation part (b)" in p for p in out["variants"][0]["problems"])
+
+
+# ---- fixes from the confirmation trial: mark-point count, worked lines, circuit meters, numbers that must change
+def test_extra_mark_points_are_merged_not_failed():
+    var = {"parts": [{"label": "(a)", "marks": 2, "mark_points": ["B1 uses v = d / t", "accept speed = distance / time", "A1 12 m/s"]},
+                     {"label": "(b)", "marks": 1, "mark_points": ["one"]},
+                     {"label": "(c)", "marks": 3, "mark_points": ["x", "y"]}]}
+    out = sv.merge_points(var)["parts"]
+    assert len(out[0]["mark_points"]) == 2 and out[0]["mark_points"][0].startswith("B1 uses v = d / t; accept")
+    assert out[0]["mark_points"][1] == "A1 12 m/s"
+    assert out[1]["mark_points"] == ["one"]
+    assert len(out[2]["mark_points"]) == 2                     # too few points are left alone: code cannot invent one
+
+
+def test_worked_lines_with_spaced_thousands_percent_and_floor_read():
+    assert sv.clean_working("efficiency = 100 × (300 × 12) / (960 000 / 60) = 100 × 3600 / 16 000 = 22.5 %", ["22.5 %"])[0] == 22.5
+    val, expr = sv.clean_working("floor(3.0e6*0.024/(1.0e5*0.014))", ["51"])
+    assert val == 51 and expr == "51"                          # the answer is then a plain number the generator's own check reads
+    assert sv.clean_working("P = E / t = 1 089 000 / (4.0 × 60) = 4537.5 W", ["4540 W"])[0] == 4537.5
+
+
+def test_a_voltmeter_across_a_named_component_gets_its_label():
+    fig = {"kind": "circuit", "supply": "battery", "series": ["switch", "thermistor TH", "resistor R1"], "parallel": [],
+           "voltmeters": ["thermistor", "R"]}
+    sv._fix_voltmeters(fig)
+    assert fig["voltmeters"] == ["TH", "R1"]
+    bare = {"kind": "circuit", "supply": "battery", "series": ["ldr", "resistor R1"], "parallel": [], "voltmeters": ["ldr"]}
+    sv._fix_voltmeters(bare)
+    assert bare["voltmeters"] == ["L1"] and "ldr L1" in bare["series"]
+    odd = {"kind": "circuit", "supply": "battery", "series": ["resistor R1"], "parallel": [], "voltmeters": ["motor"]}
+    sv._fix_voltmeters(odd)
+    assert odd["voltmeters"] == ["motor"]                      # unclear: left for the check to report
+
+
+def test_the_numbers_prompt_lists_what_must_change():
+    from alternatives import structured_prompts as sp
+    text = sp.change_these([5.0, 15.0, 5.0, 0.25])
+    assert "5, 15, 0.25" in text and "DIFFERENT" in text
+    assert sp.change_these([]) == ""
+
+
+# ---- second round of trial fixes: a straight line through scattered points, several grids, ellipses, answers that must differ
+def test_scattered_points_on_a_straight_line_are_snapped_or_drawn_as_a_curve():
+    near = {"kind": "graph", "line": "straight", "x_max": 10, "y_max": 20, "points": [[1, 2.0], [2, 4.3], [3, 5.8], [4, 8.2], [5, 9.9]]}
+    sv._fix_line(near)
+    assert near["line"] == "straight" and gchecks.fit_line(near["points"])[2] >= gchecks.STRAIGHT_R2
+    bent = {"kind": "graph", "line": "straight", "x_max": 10, "y_max": 20, "points": [[1, 1], [2, 4], [3, 9], [4, 16], [5, 19]]}
+    sv._fix_line(bent)
+    assert bent["line"] == "curve"
+    mess = {"kind": "graph", "line": "straight", "x_max": 10, "y_max": 20, "points": [[1, 5], [2, 1], [3, 9], [4, 2], [5, 8]]}
+    sv._fix_line(mess)
+    assert mess["line"] == "none"
+
+
+def test_with_several_grids_each_plot_part_gets_one():
+    var = {"figures": [{"kind": "grid"}, {"kind": "grid"}],
+           "parts": [{"answer": "grid", "figure": 0, "text": "Plot on Fig. 2 the points."}, {"answer": "grid", "figure": 0, "text": "Plot more."}]}
+    sv.fix_figures(var)
+    assert [p["figure"] for p in var["parts"]] == [2, 1]
+
+
+def test_an_ellipsis_in_a_mark_point_is_dropped_before_the_check():
+    var = variant()
+    var["parts"][1]["mark_points"][0] = "C1: volume = 0.080^3 ... = 5.12 x 10^{-4} m^{3}"
+    problems, fixed = sv.check_structure(ORIG, var)
+    assert not any("..." in p for p in problems) and "..." not in fixed["parts"][1]["mark_points"][0]
+
+
+def test_the_prompt_lists_the_original_answers_that_must_differ():
+    from alternatives import structured_prompts as sp
+    text = sp.change_answers(ORIG, sv.verify.numbers_in)
+    assert "860" in text and "10%" in text
+    assert sp.change_answers({"scheme": []}, sv.verify.numbers_in) == ""

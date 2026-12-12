@@ -55,6 +55,8 @@ def _contents(rules, rest):
 
 def ask_variants(engine, kind, orig, n, subject, extra=""):
     rules = sp.rules(kind, subject, bool(orig.get("figures")))
+    if kind in ("numbers", "both"):
+        extra = ((extra + "\n") if extra else "") + sp.change_these(sv._numbers(orig)) + "\n" + sp.change_answers(orig, sv.verify.numbers_in)
     return engine.ask(_contents(rules, [sp.generate_prompt(orig, n, extra)]), ss.SBatch)
 
 
@@ -184,16 +186,23 @@ def _blind(engine, orig, batch, out, subject):
             rec["notes"].append("check: examiner said: " + _clip(mine, 200))
 
 
+MAX_REPAIRS = 2
+
+
 def _audit(engine, orig, recs, subject, out=None):
     """Equivalence audit. A variant whose mark scheme is wrong is not thrown away: only its scheme is rewritten
-    (the question text stays), then the scheme is checked again; it fails only if the second check still finds a fault."""
+    (the question text stays), then the scheme is checked again, up to MAX_REPAIRS times; it fails only if the last check still finds a fault.
+    (The trial showed a second repair, shown the second fault, rescues schemes that one repair left half-wrong.)"""
     faulty = _audit_once(engine, orig, recs, subject, out)
-    if faulty:
-        for rec, fault in faulty:
+    for _ in range(MAX_REPAIRS):
+        live = [(r, f) for r, f in faulty if not r["problems"]]
+        if not live:
+            break
+        for rec, fault in live:
             _repair_scheme(engine, orig, rec, fault, subject, out)
-        again = _audit_once(engine, orig, [r for r, _ in faulty if not r["problems"]], subject, out, quiet=True)
-        for rec, fault in again:
-            rec["problems"].append("the mark scheme is still wrong after one repair: " + _clip(fault, 160))
+        faulty = _audit_once(engine, orig, [r for r, _ in live if not r["problems"]], subject, out, quiet=True)
+    for rec, fault in faulty:
+        rec["problems"].append(f"the mark scheme is still wrong after {MAX_REPAIRS} repairs: " + _clip(fault, 160))
 
 
 FAULT_WORDS = re.compile(r"wrong|incorrect|should be|should read|error|mistake|inconsisten|contradict|does not match|doesn't match|not equal|"
