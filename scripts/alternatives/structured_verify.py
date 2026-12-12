@@ -93,7 +93,7 @@ def clean_working(w, mark_points):
     except (ValueError, KeyError, ZeroDivisionError, OverflowError):
         if "=" not in w:
             raise
-    first_error = None
+    first_error, first_ok = None, None
     for seg in w.split("="):
         seg = seg.strip()
         try:
@@ -103,6 +103,9 @@ def clean_working(w, mark_points):
             continue
         if has_value(val, mark_points):
             return val, seg
+        first_ok = first_ok or (val, seg)
+    if first_ok:
+        return first_ok            # a real expression whose value no mark point shows: the caller reports that clearly
     raise ValueError(str(first_error or "no expression"))
 
 
