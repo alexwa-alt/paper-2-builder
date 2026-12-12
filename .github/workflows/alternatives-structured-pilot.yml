@@ -38,6 +38,11 @@ on:
         type: choice
         options: [none, redrawable, only, pictures, mixed, new, all]
         default: "none"
+      chains:
+        description: "Part-by-part rewriting (new numbers only): none = whole question; plain = only calculation chains that use no figure, graph or table; all = every chain the code can handle"
+        type: choice
+        options: [none, plain, all]
+        default: "none"
       e2e:
         description: "Questions for the end-to-end test of the website job (run twice; the second run must be free). 0 = skip"
         default: "0"
@@ -115,6 +120,7 @@ jobs:
           MAX_USD: ${{ inputs.max_usd }}
           E2E: ${{ inputs.e2e }}
           FIGURES: ${{ inputs.figures }}
+          CHAINS: ${{ inputs.chains }}
           BENCH: ${{ inputs.bench }}
           WORKERS: ${{ inputs.workers }}
           OFFSET: ${{ inputs.offset }}
@@ -125,7 +131,7 @@ jobs:
           NAME: ${{ inputs.name }}
         run: |
           python scripts/alternatives_structured_pilot.py --bank "$BANK" --both "$BOTH" --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
-            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --e2e "$E2E" --bench "$BENCH" --workers "$WORKERS" --offset "$OFFSET" --ids "$IDS" $([ "$STORE" = yes ] && echo --store-out pilot-store.json) $([ "$COMPACT" = yes ] && echo --compact) --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
+            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --chains "$CHAINS" --e2e "$E2E" --bench "$BENCH" --workers "$WORKERS" --offset "$OFFSET" --ids "$IDS" $([ "$STORE" = yes ] && echo --store-out pilot-store.json) $([ "$COMPACT" = yes ] && echo --compact) --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
       - name: Show the report
         if: ${{ inputs.merge_from == '' }}
         run: |

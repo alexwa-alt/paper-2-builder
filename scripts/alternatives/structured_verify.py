@@ -5,6 +5,7 @@ equivalence audit) are in structured_generate.py.
 Everything here works on plain dicts shaped like structured_schema.SVariant, and on `prep` dicts (see prepare in
 structured_generate.py): {context, tables: [rows], figures: [text], parts: [{label, marks, text}], scheme: [{label, marks, points}]}."""
 import copy
+import json
 import re
 
 from . import structured_schema  # noqa: F401  (puts scripts/generator on sys.path)
@@ -513,10 +514,73 @@ def calc_values(var):
     return out
 
 
+FIG_REF = re.compile(r"\bfig(?:ure|\.)?\s*\d+(?:\.\d+)?", re.I)
+
+
+def scoped(q):
+    """For a part-by-part question (q["scope"] = labels): only the parts that are rewritten, with no opening text, so that numbers
+    in the parts that stay are not counted. A table counts only if a rewritten part names it. Any other question is returned as it is."""
+    scope = q.get("scope")
+    if not scope:
+        return q
+    keep = {l.replace(" ", "") for l in scope}
+    parts = [p for p in q.get("parts") or [] if p["label"].replace(" ", "") in keep]
+    uses_table = any(re.search(r"\btable\b", p.get("text", ""), re.I) for p in parts)
+    return {**q, "context": "", "parts": parts, "tables": q.get("tables") if uses_table else [],
+            "scheme": [x for x in q.get("scheme") or [] if x["label"].replace(" ", "") in keep]}
+
+
+def _same_words(a, b):
+    """Equal apart from spacing, punctuation, capitals and figure numbers (the variant numbers its figures its own way)."""
+    f = lambda t: re.sub(r"[^a-z0-9]", "", FIG_REF.sub("", unicodeize(str(t))).lower())  # noqa: E731
+    return f(a) == f(b)
+
+
+def check_unchanged(orig, var):
+    """Part-by-part questions: everything outside the rewritten parts must be as in the original. A part, the opening text or the table
+    that differs is put back from the original when that is safe (it names no figure); otherwise it is reported as a problem."""
+    scope = {l.replace(" ", "") for l in orig.get("scope") or []}
+    problems = []
+    if not scope:
+        return problems, var
+    var = copy.deepcopy(var)
+    if not _same_words(var.get("context") or "", orig.get("context") or ""):
+        if FIG_REF.search(orig.get("context") or ""):
+            problems.append("the opening text must stay as in the original (only the parts named may change)")
+        else:
+            var["context"] = orig.get("context") or ""
+    old_t = (orig.get("tables") or [[]])[0]
+    if not any(re.search(r"\btable\b", p.get("text", ""), re.I) for p in orig["parts"] if p["label"].replace(" ", "") in scope):
+        if old_t and not _same_words(json.dumps(var.get("table") or []), json.dumps(old_t)):
+            var["table"] = [list(r) for r in old_t]
+    scheme = {x["label"].replace(" ", ""): x for x in orig["scheme"]}
+    mine = {p["label"].replace(" ", ""): p for p in var.get("parts") or []}
+    for op in orig["parts"]:
+        key = op["label"].replace(" ", "")
+        if key in scope or key not in mine:
+            continue
+        vp, bad = mine[key], []
+        if not _same_words(vp.get("text", ""), op["text"]):
+            if FIG_REF.search(op["text"]):
+                bad.append("wording")
+            else:
+                vp["text"] = op["text"]
+        pts = scheme.get(key, {}).get("points") or []
+        if pts and not _same_words(" ".join(vp.get("mark_points") or []), " ".join(pts)):
+            if FIG_REF.search(" ".join(pts)):
+                bad.append("mark scheme")
+            elif len(pts) == op["marks"]:
+                vp["mark_points"] = list(pts)
+        if bad:
+            problems.append(f"part {op['label']} must stay as in the original ({' and '.join(bad)} changed): only parts {', '.join(sorted(orig['scope']))} may be rewritten")
+    return problems, var
+
+
 def check_numbers(orig, var):
     """Did the numbers really change? orig: prep of the original; var: the variant dict (clean-ups applied)."""
     problems = []
-    mine = prep_of(var)
+    mine = scoped({**prep_of(var), "scope": orig.get("scope")})
+    orig = scoped(orig)
     # compared to 6 significant figures (not 6 decimal places: 6.6e-7 m and 4.5e-9 m must not both round to 0)
     before = {float(f"{n:.6g}") for n in _inputs(orig)}
     after = {float(f"{n:.6g}") for n in _inputs(mine)}
@@ -532,6 +596,9 @@ def check_numbers(orig, var):
     # every calculation answer of the original must be gone from the variant's mark scheme (as a value of the matching part)
     old_scheme = {s["label"]: s["points"] for s in orig["scheme"]}
     values = calc_values(var)
+    if orig is not None and mine.get("scope"):
+        keep = {p["label"] for p in mine["parts"]}
+        values = {k: v for k, v in values.items() if k in keep}
     if values:
         same = [lab for lab, v in values.items() if has_value(v, old_scheme.get(lab, []), rel=0.02)]
         if len(same) == len(values):
@@ -556,6 +623,10 @@ def check_variant(kind, orig, var):
         have = len([f for f in var.get("figures") or [] if f.get("kind") != "keep"])
         if have != want:
             return [f"`figures` must hold exactly {want} drawing{'s' if want != 1 else ''} (the figures to redraw), not {have}: the pictures that are kept are added by code"], [], var
+    if orig.get("scope"):
+        first, var = check_unchanged(orig, var)
+        if first:
+            return first, [], var
     problems, var = check_structure(orig, var)
     if problems:
         return problems, [], var

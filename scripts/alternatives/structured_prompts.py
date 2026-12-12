@@ -181,6 +181,14 @@ def mixed_note(orig):
             f"version). `figures` must hold exactly {n} drawing{'s' if n != 1 else ''}:\n" + "\n".join(lines))
 
 
+def chain_note(orig):
+    """Part-by-part rewriting: which parts the AI may change."""
+    labels = ", ".join(orig.get("scope") or [])
+    return (f"PART BY PART. Change the numbers of ONLY these parts: {labels} (and the table or figures they use). Give every other part, the "
+            "opening text and their mark schemes exactly as in the original: same wording, same values, same mark points (only the figure "
+            "numbers may change, to match yours). The changed parts must not quote or depend on any part that stays. Still return every part.")
+
+
 def mixed_summary(orig):
     modes = orig.get("fig_modes") or []
     bits = [f"{modes.count(m)} {w}" for m, w in (("draw", "redrawn"), ("keep", "kept unchanged"), ("words", "described in words")) if modes.count(m)]

@@ -122,3 +122,57 @@ def chains(prep):
             kind = "words"
         out.append({"parts": [parts[i]["label"] for i in idx], "marks": sum(parts[i].get("marks") or 0 for i in idx), "kind": kind})
     return out
+
+
+# ------------------------------------------------------------------ part-by-part preparation ("chain mode")
+SCOPE_MIN, SCOPE_MAX = 0.15, 0.85      # share of the marks that is rewritten: less is not worth it, more is the whole question
+
+
+def natural_modes(prep):
+    """What the whole-question rewrite would do with each figure: draw, keep or words."""
+    n = len(prep.get("figures") or [])
+    if prep.get("fig_modes"):
+        return list(prep["fig_modes"])
+    return [{"B": "draw", "K": "keep", "W": "words"}.get(prep.get("class"), "draw")] * n
+
+
+def choose(prep, which):
+    """Labels of the parts to rewrite. which='plain': calculation chains that use no figure, graph or table; 'all': every chain that has
+    numbers and whose pictures the code can redraw or put into words."""
+    parts = {p["label"]: p for p in prep.get("parts") or []}
+    out = []
+    for c in chains(prep):
+        if c["kind"] != "rewritable":
+            continue
+        text = " ".join(parts[l]["text"] for l in c["parts"])
+        if which == "plain" and (FIG.search(text) or GRAPH.search(text) or TABLE.search(text) or not CALC.search(text)):
+            continue
+        out += c["parts"]
+    return [p["label"] for p in prep["parts"] if p["label"] in out]
+
+
+def chain_prep(prep, which):
+    """A copy of `prep` for part-by-part rewriting: prep["scope"] = the labels to rewrite, every figure the chains do not use is kept
+    unchanged (cut out of the page), and the others are redrawn or put into words as for the whole question. None if there is no
+    worthwhile chain (under SCOPE_MIN of the marks, or the whole question)."""
+    import copy
+    scope = choose(prep, which)
+    parts = prep["parts"]
+    total = sum(p.get("marks") or 0 for p in parts) or 1
+    share = sum(p.get("marks") or 0 for p in parts if p["label"] in scope) / total
+    if not scope or share < SCOPE_MIN or share > SCOPE_MAX:
+        return None
+    new = copy.deepcopy(prep)
+    nfig = len(prep.get("figures") or [])
+    used = set().union(*[_figs(p["text"], nfig) for p in parts if p["label"] in scope]) if scope else set()
+    nat = natural_modes(prep)
+    modes = [nat[k] if k in used else "keep" for k in range(nfig)]
+    if any(nat[k] == "keep" for k in used):
+        return None                    # a chain that reads a kept picture cannot change
+    new["scope"] = scope
+    new["class"] = "P"
+    new.pop("mode", None)
+    new.pop("fig_modes", None)
+    if nfig:
+        new["mode"], new["fig_modes"] = "mixed", modes
+    return new
