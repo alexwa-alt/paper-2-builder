@@ -181,9 +181,9 @@ def _audit(engine, orig, recs, subject):
 
 
 # ---------------------------------------------------------------- drawing
-def render(var):
+def render(var, dpi=200):
     """Question pages and mark scheme pages for a variant: {"pages": [(png, w_mm, h_mm)], "ms": [...]} (needs pymupdf)."""
     import render as grender            # scripts/generator/render.py
     var = sv.unicodeize_all(var)
     q = {"context": var["context"], "table": var.get("table") or [], "figures": var.get("figures") or [], "parts": var["parts"]}
-    return {"pages": grender.structured_pages(q), "ms": grender.mark_scheme_pages(q)}
+    return {"pages": grender.structured_pages(q, dpi), "ms": grender.mark_scheme_pages(q, dpi)}
