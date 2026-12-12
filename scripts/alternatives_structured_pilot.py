@@ -37,7 +37,8 @@ def candidates(cfg, bank, figures="none"):
     for qid in sorted(rec, key=lambda i: (len(i), i)):
         r = rec[qid]
         prep = sg.prepare(r)
-        if not prep or (figures == "none" and classify(r)[0] != "A"):
+        cls = classify(r)[0]
+        if not prep or (figures == "none" and cls != "A") or (figures == "only" and cls != "B"):
             continue
         (calc if has_calculation(r) else other).append((qid, prep))
     return calc, other
@@ -77,7 +78,7 @@ def main():
     ap.add_argument("--effort", default="medium", choices=["low", "medium", "high"])
     ap.add_argument("--max-usd", type=float, default=2.5)
     ap.add_argument("--images", type=int, default=6, help="draw this many passing variants into the report folder")
-    ap.add_argument("--figures", default="none", choices=["none", "redrawable"])
+    ap.add_argument("--figures", default="none", choices=["none", "redrawable", "only"])
     ap.add_argument("--e2e", type=int, default=0, help="also run the real website job (alternatives/run.py) on this many questions, twice "
                                                        "(the second run must be free), and export the variants and their pictures decrypted into "
                                                        "pilot-reports/<name>-e2e/ for testing the review screen")

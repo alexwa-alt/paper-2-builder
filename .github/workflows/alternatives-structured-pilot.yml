@@ -34,9 +34,9 @@ on:
         description: "Spending cap in US dollars (it stops starting new questions once this is spent)"
         default: "2.5"
       figures:
-        description: "none = questions without a figure; redrawable = also graphs, scales and circuits"
+        description: "none = no figure; redrawable = also graphs, scales and circuits; only = just the graph/scale/circuit questions"
         type: choice
-        options: [none, redrawable]
+        options: [none, redrawable, only]
         default: "none"
       e2e:
         description: "Questions for the end-to-end test of the website job (run twice; the second run must be free). 0 = skip"
