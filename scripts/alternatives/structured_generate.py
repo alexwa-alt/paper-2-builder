@@ -231,26 +231,42 @@ def _about_sheet(problem, n):
     return problem.strip() if named == {n} else ""
 
 
+def _control_answers(engine, orig, out, subject):
+    """(answers, problem) of the blind solve of the ORIGINAL (the control). It depends only on the question, so it is solved once and
+    kept in orig["_control"] (the live job saves it in the variant bank): the numbers, context and both kinds, and every repair
+    round, share one solve instead of paying for it again."""
+    fp = fingerprint(orig)
+    ctrl = orig.get("_control")
+    if ctrl and ctrl.get("base") == fp:
+        return ctrl["answers"], ctrl["problem"]
+    a = solve_one(engine, orig, subject)
+    out["calls"] += 1
+    answers = [{"label": x.label, "answer": x.answer} for x in a.answers]
+    orig["_control"] = {"base": fp, "answers": answers, "problem": a.problem.strip()}
+    return answers, a.problem.strip()
+
+
 def _blind(engine, orig, batch, out, subject):
     """Solve the original (control) and every variant blind, mark them all, and set rec['solve'] / problems."""
     sheets = [orig] + [sv.prep_of(r["variant"]) for r in batch]
-    answers, solved = [], []
-    for s in sheets:
+    c_answers, c_problem = _control_answers(engine, orig, out, subject)
+    answers, concerns = [c_answers], [c_problem]
+    for s in sheets[1:]:
         a = solve_one(engine, s, subject)
-        solved.append(a)
+        out["calls"] += 1
         answers.append([{"label": x.label, "answer": x.answer} for x in a.answers])
-    out["calls"] += len(sheets)
+        concerns.append(a.problem.strip())
     marks, mark_problem = mark_all(engine, list(zip(sheets, answers)), subject)
     out["calls"] += 1
     c_tot, c_max, c_per = _score(orig, marks.get(1, {}))
-    out["control"] = bool(c_max and c_tot >= c_max - 1 and not solved[0].problem.strip())
+    out["control"] = bool(c_max and c_tot >= c_max - 1 and not concerns[0])
     out["_ctrl"] = (c_tot, c_max)
     for i, rec in enumerate(batch, 2):
         prep = sheets[i - 1]
         tot, mx, per = _score(prep, marks.get(i, {}))
         rec["score"] = [tot, mx]
-        concern = solved[i - 1].problem.strip()
-        if concern and not solved[0].problem.strip():
+        concern = concerns[i - 1]
+        if concern and not concerns[0]:
             rec["notes"].append(f"check: the solver raised a concern: {_clip(concern, 200)}")     # for the teacher, not a failure
         calc = {p["label"] for p in rec["variant"]["parts"] if (p.get("working") or "").strip()}
         short = [lab for lab in calc if per.get(lab, (0, 1))[0] < per[lab][1]]
@@ -269,7 +285,7 @@ def _blind(engine, orig, batch, out, subject):
         elif also:
             rec["solve"] = "uncertain"
         else:
-            rec["solve"] = "concern" if concern and not solved[0].problem.strip() else ("agree" if out["control"] else "uncertain")
+            rec["solve"] = "concern" if concern and not concerns[0] else ("agree" if out["control"] else "uncertain")
         mine = _about_sheet(mark_problem, i)
         if mine and rec["solve"] == "agree":
             rec["notes"].append("check: examiner said: " + _clip(mine, 200))

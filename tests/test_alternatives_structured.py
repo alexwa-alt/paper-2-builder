@@ -92,6 +92,13 @@ def test_context_needs_a_new_setting():
     assert any("too close" in p for p in sv.check_variant("context", ORIG, v)[0])
 
 
+@pytest.fixture(autouse=True)
+def _no_saved_control():
+    ORIG.pop("_control", None)          # the pipeline keeps the original's blind solve on the dict: each test starts without one
+    yield
+    ORIG.pop("_control", None)
+
+
 # ---------------------------------------------------------------- the pipeline with a fake AI
 class FakeEngine:
     """Answers by schema: variants from a queue; the solver gets full marks unless `lose` names a sheet; the marker follows."""
@@ -541,3 +548,32 @@ def test_the_solver_losing_marks_on_the_original_too_is_not_held_against_the_var
     out = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)
     rec = out["variants"][0]
     assert rec["ok"] and rec["solve"] == "uncertain" and any("ORIGINAL" in n for n in rec["notes"])
+
+
+# ---------------------------------------------------------------- the original is solved only once
+def test_the_original_is_solved_once_for_every_kind_and_retry():
+    orig = copy.deepcopy(ORIG)
+    eng = FakeEngine([variant()], per_call=1)
+    sg.make_variants(eng, "numbers", orig, 1, retry=False)
+    assert eng.asked.count("SolveSheet") == 2 and orig["_control"]["answers"]          # the control and the variant
+    eng2 = FakeEngine([variant(context="Cube sides are 6.0 cm and its mass is 0.61 kg.")], per_call=1)
+    sg.make_variants(eng2, "numbers", orig, 1, retry=False)
+    assert eng2.asked.count("SolveSheet") == 1                                         # the variant only: the control came from the cache
+    other = {**orig, "context": "A different question entirely, with a 9.0 kg mass."}  # the question changed: solved again
+    eng3 = FakeEngine([variant()], per_call=1)
+    sg.make_variants(eng3, "numbers", other, 1, retry=False)
+    assert eng3.asked.count("SolveSheet") == 2
+
+
+def test_the_saved_control_is_for_this_question_and_these_prompts():
+    from alternatives import cache
+    book = cache.empty()
+    base = sg.fingerprint(ORIG)
+    ctrl = {"base": base, "answers": [{"label": "(a)", "answer": "x"}], "problem": ""}
+    assert cache.control(book, "p4-1", base, structured=True) is None
+    assert cache.set_control(book, "p4-1", base, ctrl, structured=True) is True
+    assert cache.control(book, "p4-1", base, structured=True)["answers"] == ctrl["answers"]
+    assert cache.set_control(book, "p4-1", base, ctrl, structured=True) is False        # nothing new to save
+    assert cache.control(book, "p4-1", "other-fingerprint", structured=True) is None    # the question was edited
+    book["questions"]["p4-1"]["control"]["prompt_v"] = "old"
+    assert cache.control(book, "p4-1", base, structured=True) is None                   # written with older prompts

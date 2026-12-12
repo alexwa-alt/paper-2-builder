@@ -80,6 +80,22 @@ def mark_not_applicable(book, qid, base, kind, reason, structured=False):
         "base": base, "reason": str(reason)[:200], "prompt_v": current(structured)}
 
 
+def control(book, qid, base, structured=False):
+    """The saved blind solve of the ORIGINAL question (answers, problem) if it is for the question as it is now and was made with the
+    current prompts, else None. Saving it means no later request pays for solving the original again."""
+    e = book["questions"].get(qid, {}).get("control")
+    return {"base": e["base"], "answers": e["answers"], "problem": e.get("problem", "")} if e and e.get("base") == base and e.get("prompt_v") == current(structured) else None
+
+
+def set_control(book, qid, base, ctrl, structured=False):
+    """Keep a blind solve of the original (ctrl = {base, answers, problem}) in the book. Returns True if the book changed."""
+    if not ctrl or ctrl.get("base") != base or control(book, qid, base, structured) == {"base": base, "answers": ctrl["answers"], "problem": ctrl.get("problem", "")}:
+        return False
+    book["questions"].setdefault(qid, {"variants": []})["control"] = {
+        "base": base, "answers": ctrl["answers"], "problem": ctrl.get("problem", ""), "prompt_v": current(structured)}
+    return True
+
+
 def pick(book, qid, base, kind, n, exclude=(), structured=False):
     """Up to n usable variants of this kind for the question as it is now, best first: written with the current prompts,
     approved by a teacher, never used with students, least recently used, oldest."""

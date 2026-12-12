@@ -12,9 +12,9 @@
 window.AltAI = (() => {
   "use strict";
 
-  const BANKS = ["physics-p2", "physics-p4"];            // banks the job accepts (config.yaml: alternatives.banks)
+  const BANKS = ["physics-p2", "physics-p4", "chemistry-p4"];            // banks the job accepts (config.yaml: alternatives.banks)
   const POOL = 3;                          // the job writes at least this many at a time, so spares wait in the bank
-  const USD_STRUCT = 0.025;                // structured questions (measured about US$0.05 a question, two variants)
+  const USD_STRUCT = 0.07;                 // structured questions (measured about US$0.07 per variant that passes)
   const USD_EACH = 0.012;                  // rough cost of one new variant (measured: about 0.006 context, 0.017 numbers)
   const KINDS = { numbers: "New numbers", context: "New context", both: "New numbers and context" };
 
