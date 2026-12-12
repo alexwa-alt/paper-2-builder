@@ -403,13 +403,34 @@ FIG_TABLE_REF = re.compile(r"\b(Fig(ure|\.)?|Table)\s*\d+(\.\d+)?", re.I)
 CONSTANTS = (3e8, 1.6e-19, 9.8, 9.81, 10.0, 6.63e-34, 8.31, 6.02e23, 4200.0, 4180.0, 3.34e5, 2.26e6, 340.0, 330.0, 1.0e5, 1.01e5)
 
 
+# Chemistry: relative atomic masses (the data sheet gives them), the molar gas volume (24 dm3 at room conditions, 22.4 at s.t.p.), the
+# Avogadro constant and the Faraday constant stay the same in every variant, so they are not inputs that must change.
+CHEM_CONSTANTS = (1.0, 7.0, 9.0, 11.0, 12.0, 14.0, 16.0, 19.0, 23.0, 24.0, 27.0, 28.0, 31.0, 32.0, 35.5, 39.0, 40.0, 52.0, 55.0, 56.0, 63.5, 64.0,
+                  65.0, 80.0, 108.0, 127.0, 137.0, 207.0, 22.4, 24000.0, 22400.0, 6.02e23, 6.0e23, 96500.0, 273.0, 298.0)
+
+# a chemical formula or equation term: its subscripts and coefficients (H2SO4, Ca(OH)2, 2H2, Cu2+) are not data to change
+FORMULA = re.compile(r"(?<![\w.])\d*(?:[A-Z][a-z]?\d*|\((?:[A-Z][a-z]?\d*)+\)\d*)+(?:\^?\{?\d*[+\u2212-]\}?)?(?!\w)(?!\.\d)")
+
+
+RELATIVE_MASS = re.compile(r"\b[MA]_?\{?r\}?\s*(?:of [^=]{1,20})?(?:=|is)?\s*\d+(?:\.\d+)?")   # "M_r = 98", "A_r of Cu = 63.5": data-sheet values that stay
+
+
+def strip_formulas(text):
+    """A text with the chemical formulas that contain digits taken out (H2SO4, C4H10, 2H2O, Cu2+)."""
+    text = RELATIVE_MASS.sub(" ", text)
+    return FORMULA.sub(lambda m: " " if re.search(r"\d", m.group(0)) and re.search(r"[A-Z]", m.group(0)) else m.group(0), text)
+
+
 def _numbers(q):
     # the first column of a table is usually the independent variable (time, current ...): its steps may stay
     cells = [c for rows in q.get("tables") or [] for r in rows[1:] for c in r[1:]]
     text = " ".join([q.get("context", ""), *cells, *[p["text"] for p in q["parts"]]])
     text = FIG_TABLE_REF.sub(" ", text)                         # "Fig. 1.1" and "Table 1" are labels, not data
+    keep = CONSTANTS
+    if str(q.get("subject", "")).lower() == "chemistry":
+        text, keep = strip_formulas(text), CONSTANTS + CHEM_CONSTANTS
     return [n for n in verify.numbers_in(text)
-            if not (n == int(n) and 0 <= n <= 3) and not any(abs(n - c) <= 1e-9 * max(1.0, abs(c)) for c in CONSTANTS)]
+            if not (n == int(n) and 0 <= n <= 3) and not any(abs(n - c) <= 1e-9 * max(1.0, abs(c)) for c in keep)]
 
 
 def calc_values(var):
