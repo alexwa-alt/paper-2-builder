@@ -1,0 +1,550 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 7,
+   "applicable": 7,
+   "not_applicable": {},
+   "got_enough": 7,
+   "variants": 15,
+   "ok": 14,
+   "agree": 6,
+   "uncertain": 8,
+   "control_wrong": 4,
+   "usd": 4.319,
+   "calls": 67,
+   "repaired": 6,
+   "reasons": [
+    [
+     "the blind solver lost marks on calculation part (c)(i) ((c)(i): Method correct, but 212.5 is not rounded to 2 s.f. as 21",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 3,
+   "applicable": 3,
+   "not_applicable": {},
+   "got_enough": 3,
+   "variants": 7,
+   "ok": 6,
+   "agree": 0,
+   "uncertain": 7,
+   "control_wrong": 3,
+   "usd": 1.939,
+   "calls": 35,
+   "repaired": 4,
+   "reasons": [
+    [
+     "the mark scheme is still wrong after 2 repairs: The scheme says 'allow 1.6 s gap at 5.1 to 6.7 s as the transition, igno",
+     1
+    ]
+   ]
+  },
+  "both": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "repaired": 0,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p4-32",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 23,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (c)(i) ((c)(i): Method correct, but 212.5 is not rounded to 2 s.f. as 210 in the final answer line... actually student gave...)"
+     ],
+     "solve": "disagree",
+     "score": [
+      14,
+      15
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (c)(i) ((c)(i): Method is correct, but the scheme's final answer of 180 does not match the calculation: 177.8..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Zone labels changed to P, Q, R and the figures are described in words rather than shown. The skills, command words and steps are the same. The new data give a different answer to the calculation.",
+      "check: the mark scheme was corrected after review ((c)(i) The worked answer is wrong. (245 - 80)/80 × 100 = 206.25%, which is 210% to two significant figures, so the...)",
+      "check: the mark scheme was corrected after review ((c)(i) the scheme's working is wrong. (245 - 80)/80 × 100 = 206.25%, which is 210 to 2 s.f., so the final answer is...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      14,
+      15
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (c)(i) ((c)(i): Method correct and 140% shown, but the scheme's answer is wrong: (240-100)/100 x 100 = 140, and...",
+      "check: Fig. 3.1 and 3.2 are replaced by text descriptions, and the zones are relabelled A/B/C. The skills and steps are unchanged.",
+      "check: the mark scheme was corrected after review ((c)(i) The scheme gives 73 (%), but (190 - 110)/110 × 100 = 72.7, which is 73 to 2 s.f., so this is correct. The stray...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "agree",
+     "score": [
+      14,
+      15
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Fig. 3.1 and 3.2 are replaced by text descriptions, and the zones are relabelled P/Q/R. The calculation now gives 133.3, so 2 s.f. rounding (130) is needed, which is the same skill as the original."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-48",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: The ECG is now plotted as crosses on a graph, so students read peak spacing directly instead of from an unclear grid trace. Figure numbers are swapped (Fig. 1 is the athlete, Fig. 2 the single beat)...."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: The ECG is now plotted as crosses on a graph, so peak spacing is read directly. Figure numbers are swapped. The answer is 75 bpm (0.8 s between peaks), which is not a whole-number-of-seconds..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-104",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      18,
+      18
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      18,
+      18
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-243",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading '1992' as 'quantity / unit' (numbers only in the cells)",
+      "check: Part (b) now gives 12.5%, which needs a rounding step at the half. The original 15.38% did not. Rounding 12.5 to 13 is a mild extra demand. The mark scheme also has a stray '(c) [0]' line, and its..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading '1985' as 'quantity / unit' (numbers only in the cells)",
+      "check: Part (b) gives 37.5%, which sits exactly on a rounding boundary (to 38). The original did not. The mark scheme has a stray '(c) [0]' line, and its merged mark points make the marking less precise..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-357",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 9,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (b)(iv): the working gives -81.82, which no mark point shows: check the science and the arithmetic",
+      "the original's picture is left out and described in words",
+      "check: Fig. 1 and Fig. 2 are replaced by a text description, so students no longer read a labelled diagram. The mark scheme also merges the 'root hair cells' and 'cell membrane' points into one mark point..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (b)(iv): the working gives -77.42, which no mark point shows: check the science and the arithmetic",
+      "the original's picture is left out and described in words",
+      "check: The diagrams are replaced by a text description. The (a)(ii) mark points are merged, so the marking differs slightly from the original."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-414",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The bar chart is replaced by a list of exact values, so students no longer read values from a graph scale. This makes (b)(i)-(b)(iii)...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The bar chart is replaced by a list of exact values, so students no longer read values from a graph scale. This makes (b)(i)-(b)(iii)...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-624",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 9,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The data is now for 150 g and the person eats 300 g, so students must scale by a factor of 2 from 150 g rather than the original 100 g to...)",
+      "check: the mark scheme was corrected after review ((b)(i) Protein in 300 g of yoghurt is 9.0 × 2 = 18 g, which is correct, but the additional protein should be 65 − 18 =...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The data is for 50 g and the person eats 400 g, so students must scale up by a factor of 8 instead of the original 2. Fibre is 0.2 g, so...)",
+      "check: the mark scheme was corrected after review ((b)(i) Protein in 400 g of yoghurt should be 2.5 × 8 = 20 g, which is correct; additional protein 32 − 20 = 12 g is...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-48",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 20,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Part (a) now says 'from the brain to the heart', which hints at the answer slightly. The original ECG gave only approximate peak positions, so the variant's explicit crosses make the reading easier.",
+      "check: the mark scheme was corrected after review ((c)(ii) Comparative data '1.2 s between peaks before and 0.8 s during exercise / 50 and 75 bpm' is wrong for the...)",
+      "check: the mark scheme was corrected after review (Peaks are at 0.6, 1.8, 3.0, 4.2 and 5.6 s, so the gaps are 1.2 s before the run starts at 5 s. That gives 60/1.2 = 50...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: The scheme says 'allow 1.6 s gap at 5.1 to 6.7 s as the transition, ignore', which is contradictory. Also the 'during' peaks (6.7, 7.7, 8.7...) are 1.0 s..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Part (a) now says 'from the brain to the heart', which hints at the answer slightly. Part (b)(ii) uses 'State what heart valves do' in place of 'State the function', which is an equivalent command....",
+      "check: the mark scheme was corrected after review ((c)(ii) 'during exercise 1.0 s between peaks / 60 bpm' does not match the plotted data. Exercise starts at 6 s, but the...)",
+      "check: the mark scheme was corrected after review (Peaks are at 0.6, 2.1, 3.6, 5.1 and 6.7 s, so the gaps before 6 s are 1.5 s. That gives 60/1.5 = 40 bpm, which is...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: The ECG in Fig. 1 is now a graph of R-peak heights, so (c)(i) and (c)(ii) are read from plotted crosses rather than an ECG trace. The original's unclear peak positions are replaced with exact data....",
+      "check: the mark scheme was corrected after review ((c)(i): the peaks before 5 s are at 0.6, 1.8, 3.0 and 4.2 s, so the interval is 1.2 s (3.6 s for 3 beats) and the rate...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: corrected after the checks found: the wording is too close to the original: change the setting more",
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Fig. 1 is now a graph of R-peak heights, so (c)(i) and (c)(ii) are read from plotted crosses. In (a) the wording changes to 'carries electrical impulses from the brain to the heart', which hints at a...",
+      "check: the mark scheme was corrected after review ((c)(i): the pre-exercise peaks at 0.4, 1.65, 2.9 and 4.15 s are 1.25 s apart, so 60/1.25 = 48 bpm, which is correct....)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-243",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (b) ((b): Method mark earned, but the student gave 10.87% and then rounded to 11%; per the scheme's note, 10.87...",
+      "check: skills or steps differ from the original (Part (a) names carbon dioxide and water as given, so only light and chlorophyll remain; the original gave only water, which let students...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: Part (c)(i) is reworded as 'Explain why drier air...', dropping 'Describe and explain', so the describe element is lost. Part (d) is reworded but still tests the same thing."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-414",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 7,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: corrected after the checks found: the picture's values (7.3, 8, 8.2, 8.9) are missing from the text: state every value the picture showed in words",
+      "the original's picture is left out and described in words",
+      "check: The figure is replaced by a text list of work types. The reading and calculation steps are unchanged, and the data now come from a short list instead of a bar chart. The pregnancy item becomes..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: corrected after the checks found: the picture's values (7.3, 8, 8.2, 8.9) are missing from the text: state every value the picture showed in words",
+      "the original's picture is left out and described in words",
+      "check: The bar chart is replaced by a text list of data. Part (b)(iv) changes from a recall of pregnancy to applying the idea of more exercise needing more energy, which is a slightly easier inference...."
+     ],
+     "kind": "context"
+    }
+   ]
+  }
+ ],
+ "usd": 1.8099
+}
