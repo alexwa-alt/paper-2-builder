@@ -86,7 +86,7 @@ def _all_text(q):
 def clean_working(w, mark_points):
     """(value, expression). The AI sometimes writes a worked line ('V = 9.0*2.0/6.0 = 3.0 V') where an expression is wanted. Read
     × ÷ − as * / -, and if there are '=' signs take the first piece that is an expression whose value a mark point shows."""
-    norm = lambda s: s.replace("×", "*").replace("÷", "/").replace("−", "-").replace("·", "*").replace(",", "").strip()
+    norm = lambda s: s.replace("×", "*").replace("÷", "/").replace("−", "-").replace("–", "-").replace("—", "-").replace("·", "*").replace(",", "").strip()
     w = norm(w)
     try:
         return verify.evaluate(w, {}), w
@@ -127,6 +127,13 @@ def fix_figures(var):
 def check_structure(orig, var):
     """(problems, var) where var is the variant with the generator's quiet clean-ups applied. orig: the `prep` of the original."""
     q = fix_figures(copy.deepcopy(var))
+    for p in q.get("parts") or []:                 # a worked line becomes its expression before the generator's own check reads it
+        w = (p.get("working") or "").strip()
+        if w:
+            try:
+                p["working"] = clean_working(w, plain_points(p.get("mark_points") or []))[1]
+            except (ValueError, KeyError, ZeroDivisionError, OverflowError):
+                pass
     shown = unicodeize_all(q)                      # the generator's checks read powers as printed: 10⁻⁴, not 10^{-4}
     shown.update(subpoints=["x"], skills=["x"], difficulty=2, summary="x")
     for p in shown["parts"]:
@@ -178,9 +185,17 @@ def check_structure(orig, var):
 FIG_TABLE_REF = re.compile(r"\b(Fig(ure|\.)?|Table)\s*\d+(\.\d+)?", re.I)
 
 
+# Physical constants and standard values stay the same in every variant, so they are not inputs that must change.
+CONSTANTS = (3e8, 1.6e-19, 9.8, 9.81, 10.0, 6.63e-34, 8.31, 6.02e23, 4200.0, 4180.0, 3.34e5, 2.26e6, 340.0, 330.0, 1.0e5, 1.01e5)
+
+
 def _numbers(q):
-    text = FIG_TABLE_REF.sub(" ", _all_text(q))                # "Fig. 1.1" and "Table 1" are labels, not data
-    return [n for n in verify.numbers_in(text) if not (n == int(n) and 0 <= n <= 3)]
+    # the first column of a table is usually the independent variable (time, current ...): its steps may stay
+    cells = [c for rows in q.get("tables") or [] for r in rows[1:] for c in r[1:]]
+    text = " ".join([q.get("context", ""), *cells, *[p["text"] for p in q["parts"]]])
+    text = FIG_TABLE_REF.sub(" ", text)                         # "Fig. 1.1" and "Table 1" are labels, not data
+    return [n for n in verify.numbers_in(text)
+            if not (n == int(n) and 0 <= n <= 3) and not any(abs(n - c) <= 1e-9 * max(1.0, abs(c)) for c in CONSTANTS)]
 
 
 def calc_values(var):

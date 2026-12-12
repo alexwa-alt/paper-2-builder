@@ -11,6 +11,7 @@ in these banks' text files. Needs CLAUDE_API_KEY. --dry-run only lists the sampl
 """
 import argparse
 import json
+import re
 import sys
 import time
 from collections import Counter
@@ -85,6 +86,8 @@ def main():
     ap.add_argument("--bench", type=int, default=0, help="speed test of the real website job: this many questions (numbers) written with "
                     "1 worker and then with --parallel workers, each into an empty variant bank; reports the time of each")
     ap.add_argument("--parallel", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=1, help="questions written at the same time in the main trial")
+    ap.add_argument("--compact", action="store_true", help="large trial: no question text in the report, an error taxonomy instead")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--name", default="alternatives-structured-pilot")
     ap.add_argument("--request", help="a JSON file with any of these options (used when started by a push to the development branch)")
@@ -118,18 +121,36 @@ def main():
     prices = ab["prices"]
     rows, started, drawn = [], time.time(), 0
     img_dir = OUT / f"{args.name}-images"
-    for kind, qid, prep in plan:
-        spent = engine.cost(prices)
-        if spent >= args.max_usd:
-            print(f"::warning::Stopped at US${spent:.2f} (cap {args.max_usd:.2f}) after {len(rows)} of {len(plan)} questions.")
-            break
-        before = engine.cost(prices)
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    lock = threading.Lock()
+
+    def work(item):
+        kind, qid, prep = item
+        with lock:
+            if engine.cost(prices) >= args.max_usd:
+                return None                                   # the cap: nothing new is started
+            before = engine.cost(prices)
         try:
             res = sg.make_variants(engine, kind, prep, args.variants, subject)
         except Exception as e:  # noqa: BLE001 - report it and go on
             res = {"applicable": None, "reason": f"error: {type(e).__name__}: {str(e)[:150]}", "variants": [], "control": None, "calls": 0}
+        # with several workers the cost between two readings includes other questions' calls, so this is only an estimate
         row = {"kind": kind, "id": qid, "prep": prep, "usd": round(engine.cost(prices) - before, 4), **res}
-        for k, v in enumerate(res["variants"], 1):
+        ok = sum(1 for v in res["variants"] if v["ok"])
+        print(f"{kind:8} {qid:8} applicable={res['applicable']} ok {ok}/{args.variants} control={res['control']} calls={res.get('calls')}", flush=True)
+        return row
+
+    if args.workers > 1:
+        with ThreadPoolExecutor(max_workers=args.workers) as pool_:
+            done = list(pool_.map(work, plan))
+    else:
+        done = [work(i) for i in plan]
+    rows = [r for r in done if r]
+    if len(rows) < len(plan):
+        print(f"::warning::Stopped at the cap (US${args.max_usd:.2f}) after {len(rows)} of {len(plan)} questions.")
+    for row in rows:                                       # drawing is done here, one at a time
+        for k, v in enumerate(row["variants"], 1):
             if v["ok"] and drawn < args.images:
                 try:
                     pics = sg.render(v["variant"], dpi=110)
@@ -137,15 +158,12 @@ def main():
                     v["images"] = []
                     for tag, pages in (("q", pics["pages"]), ("ms", pics["ms"])):
                         for n, (png, _, _) in enumerate(pages, 1):
-                            name = f"{args.bank}-{qid}-{kind}-{k}-{tag}{n}.png"
+                            name = f"{args.bank}-{row['id']}-{row['kind']}-{k}-{tag}{n}.png"
                             (img_dir / name).write_bytes(png)
                             v["images"].append(f"{args.name}-images/{name}")
                     drawn += 1
                 except Exception as e:  # noqa: BLE001
                     v["notes"].append(f"check: drawing failed: {type(e).__name__}: {str(e)[:100]}")
-        rows.append(row)
-        ok = sum(1 for v in res["variants"] if v["ok"])
-        print(f"{kind:8} {qid:8} applicable={res['applicable']} ok {ok}/{args.variants} control={res['control']} calls={res.get('calls')} ${row['usd']:.3f}", flush=True)
     if rows:
         report(args, rows, engine, prices, time.time() - started, ab)
     if args.e2e:
@@ -244,6 +262,57 @@ def stats(rows, kind):
             "reasons": Counter(p[:120] for v in vs for p in v["problems"]).most_common(12)}
 
 
+def reason_key(reason):
+    """A failure reason with the particulars removed, so the same kind of failure counts together."""
+    r = re.sub(r"'[^']*'", "'_'", reason)
+    r = re.sub(r"\(\w+\)(\(\w+\))?\d?", "(P)", r)            # part labels
+    r = re.sub(r"Fig\. \d+", "Fig. N", r)
+    r = re.sub(r"-?\d+(\.\d+)?(e-?\d+)?", "N", r)
+    r = re.sub(r"(N[ ,]*)+", "N ", r)
+    return r.strip()[:110]
+
+
+def taxonomy(rows):
+    """Markdown tables: failure kinds by frequency, pass rate by class and kind, and the questions that never got a good variant."""
+    import collections
+    fails = collections.Counter()
+    by_q = collections.defaultdict(set)
+    cells = collections.defaultdict(lambda: [0, 0, 0, 0])        # (class, kind) -> variants, ok, questions, questions with a good one
+    for r in rows:
+        key = (r["prep"].get("class", "?"), r["kind"])
+        if r["applicable"]:
+            cells[key][2] += 1
+            cells[key][3] += any(v["ok"] for v in r["variants"])
+        for v in r["variants"]:
+            if v["problems"] == [sg.SPARE]:
+                continue
+            cells[key][0] += 1
+            cells[key][1] += v["ok"]
+            for p in v["problems"]:
+                k = reason_key(p)
+                fails[k] += 1
+                by_q[k].add(r["id"])
+    md = ["## Pass rate by class and kind (A = no figure, B = redrawable figure)", "",
+          "| class | kind | questions | with a good variant | variants | passed | pass rate |", "|---|---|---|---|---|---|---|"]
+    for (c, k), (nv, ok, nq, good) in sorted(cells.items()):
+        md.append(f"| {c} | {k} | {nq} | {good} | {nv} | {ok} | {ok / max(1, nv):.0%} |")
+    md += ["", "## Failure reasons (particulars removed), most frequent first", "", "| times | questions | reason |", "|---|---|---|"]
+    md += [f"| {n} | {len(by_q[k])} | {k} |" for k, n in fails.most_common(40)]
+    never = [f"{r['kind']} {r['id']}" for r in rows if r["applicable"] and not any(v["ok"] for v in r["variants"])]
+    na = collections.Counter(reason_key(r["reason"]) for r in rows if r["applicable"] is False)
+    md += ["", f"## Questions that never got a good variant ({len(never)}): " + (", ".join(never) or "none"), "",
+           "## Judged not applicable by the AI", ""] + [f"- {n} x {k}" for k, n in na.most_common(15)] + [""]
+    return md
+
+
+def compact_rows(rows):
+    """The rows without question text: what the JSON keeps for a large trial."""
+    return [{"kind": r["kind"], "id": r["id"], "class": r["prep"].get("class"), "figures": len(r["prep"].get("figures") or []),
+             "applicable": r["applicable"], "reason": r.get("reason", ""), "control": r.get("control"), "calls": r.get("calls", 0),
+             "variants": [{"ok": v["ok"], "problems": v["problems"], "solve": v["solve"], "score": v.get("score"), "notes": v["notes"],
+                           "kind": v["kind"]} for v in r["variants"]]} for r in rows]
+
+
 def report(args, rows, engine, prices, secs, ab):
     OUT.mkdir(exist_ok=True)
     total = engine.cost(prices)
@@ -258,8 +327,16 @@ def report(args, rows, engine, prices, secs, ab):
                f"- Variants written: {s['variants']}; passed every check: **{s['ok']}**; blind solver agreed: {s['agree']}; "
                f"uncertain (it lost marks on the original): {s['uncertain']}; questions where it did: {s['control_wrong']}.",
                f"- Questions with at least one good variant: {s['got_enough']} of {s['applicable']}.",
-               f"- Cost US${s['usd']:.3f} for {s['calls']} calls (about US${s['usd'] / max(1, s['questions']):.3f} per question).",
+               (f"- {s['calls']} calls (about US${total * s['calls'] / max(1, sum(x['calls'] for x in st.values())) / max(1, s['questions']):.3f} per question; "
+                "with several workers the cost is split by calls)." if args.workers > 1 else
+                f"- Cost US${s['usd']:.3f} for {s['calls']} calls (about US${s['usd'] / max(1, s['questions']):.3f} per question)."),
                "- Why variants failed:"] + [f"  - {n} x {r}" for r, n in s["reasons"]] + [""]
+    md += taxonomy(rows)
+    if args.compact:
+        (OUT / f"{args.name}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+        (OUT / f"{args.name}.json").write_text(json.dumps({"stats": st, "rows": compact_rows(rows), "usd": round(total, 4)}, ensure_ascii=False, indent=1, default=dict), encoding="utf-8")
+        print(f"Real cost US${total:.2f}. Report: pilot-reports/{args.name}.md")
+        return
     md.append("## Every question")
     for r in rows:
         md += ["", f"### {r['kind']} {r['id']} (applicable: {r['applicable']}, control right: {r['control']}, {r.get('calls', 0)} calls, ${r['usd']:.3f})"]

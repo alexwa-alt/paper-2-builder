@@ -41,6 +41,14 @@ on:
       e2e:
         description: "Questions for the end-to-end test of the website job (run twice; the second run must be free). 0 = skip"
         default: "0"
+      workers:
+        description: "Questions written at the same time in the main trial"
+        default: "1"
+      compact:
+        description: "Large trial: report without question text, with an error taxonomy"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
       bench:
         description: "Speed test of the real job: questions written with 1 worker and then with N (0 = skip)"
         default: "0"
@@ -85,11 +93,13 @@ jobs:
           E2E: ${{ inputs.e2e }}
           FIGURES: ${{ inputs.figures }}
           BENCH: ${{ inputs.bench }}
+          WORKERS: ${{ inputs.workers }}
+          COMPACT: ${{ inputs.compact }}
           PARALLEL: ${{ inputs.parallel }}
           NAME: ${{ inputs.name }}
         run: |
           python scripts/alternatives_structured_pilot.py --bank "$BANK" --both "$BOTH" --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
-            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --e2e "$E2E" --bench "$BENCH" --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
+            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --e2e "$E2E" --bench "$BENCH" --workers "$WORKERS" $([ "$COMPACT" = yes ] && echo --compact) --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
       - name: Show the report
         run: |
           f=$(grep -o 'pilot-reports/[A-Za-z0-9_-]*\.md' pilot.log | tail -1)
