@@ -63,18 +63,20 @@ window.AltTests = (() => {
     && !q.tag.skills.some((k) => NOT_METHOD.includes(k)) && q.tag.marks && q.pages && q.pages.length && q.ms && q.ms.length);
   /* Other questions of the same bank that could stand in for q: also method questions, within one mark of it, not already in the test.
      Same marks first. Returns them in a fixed order (sorted by id) so a seeded shuffle is repeatable. */
-  function methodPool(q, all, inTest) {
+  const unitOf = (q) => String(q.effSection || q.section || q.chapter || "").split(".")[0];
+  function methodPool(q, all, inTest, no = new Set()) {
     const m = q.tag.marks;
-    return all.filter((c) => c.id !== q.id && !inTest.has(c.id) && isMethod(c) && Math.abs(c.tag.marks - m) <= 1)
+    return all.filter((c) => c.id !== q.id && !inTest.has(c.id) && !no.has(c.id) && isMethod(c) && Math.abs(c.tag.marks - m) <= 1)
       .sort((a, b) => (Math.abs(a.tag.marks - m) - Math.abs(b.tag.marks - m)) || (a.id < b.id ? -1 : 1));
   }
   /* rows: [{key, q, pool}]. For each one picks up to MAX_ALT different stand-ins (none used twice in the test), the same marks first,
      shuffled within each mark total by the seeded random function. Returns Map key -> [question, ...] (index 0 is for Version B). */
-  function assignSwaps(rows, rng) {
+  function assignSwaps(rows, rng, sameUnit = false) {
     const taken = new Set(), out = new Map();
     for (const r of rows) {
       const groups = new Map();
-      for (const c of r.pool) { const d = Math.abs(c.tag.marks - r.q.tag.marks); if (!groups.has(d)) groups.set(d, []); groups.get(d).push(c); }
+      // with sameUnit, questions from the same unit (the first number of the syllabus section) come before the rest
+      for (const c of r.pool) { const d = (sameUnit && unitOf(c) !== unitOf(r.q) ? 100 : 0) + Math.abs(c.tag.marks - r.q.tag.marks); if (!groups.has(d)) groups.set(d, []); groups.get(d).push(c); }
       const ordered = [...groups.keys()].sort((a, b) => a - b).flatMap((d) => { const g = groups.get(d); for (let i = g.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [g[i], g[j]] = [g[j], g[i]]; } return g; });
       const picks = [];
       for (const c of ordered) { if (picks.length >= MAX_ALT) break; if (!taken.has(c.id)) { taken.add(c.id); picks.push(c); } }
@@ -86,7 +88,7 @@ window.AltTests = (() => {
   // ---------------------------------------------------------------- the view
   let host = null, cfg = null, token = 0, curAlts = 1;
   /* The method questions in the test: rows [{key, q, s, pool}] and how many alternatives the stand-ins can cover (cap). */
-  const sw = { rows: [], cap: 0 };
+  const sw = { rows: [], cap: 0, no: new Set() };           // no: stand-ins the teacher sent back ("Use a different one")
   /* The AI part's state. It lives as long as the page, so reopening the view keeps the review. rows: one per question that can
      be rewritten (checked text, not fixed): {id, key, base, no (number in the test)}. use / no: variant ids the teacher accepted /
      rejected. book: the variant bank as last read (null until read). */
@@ -105,11 +107,11 @@ window.AltTests = (() => {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* none saved */ }
     return { shuffle: saved.shuffle !== false, alternatives: saved.alternatives || 1, seed: saved.seed || newSeed(),
-             pinned: new Set(saved.pinned || []), numbers: !!saved.numbers, context: !!saved.context, methods: saved.methods !== false };
+             pinned: new Set(saved.pinned || []), numbers: !!saved.numbers, context: !!saved.context, methods: saved.methods !== false, sameUnit: saved.sameUnit !== false };
   }
   function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ shuffle: cfg.shuffle, alternatives: cfg.alternatives, seed: cfg.seed, pinned: [...cfg.pinned], numbers: cfg.numbers, context: cfg.context, methods: cfg.methods }));
+      localStorage.setItem(KEY, JSON.stringify({ shuffle: cfg.shuffle, alternatives: cfg.alternatives, seed: cfg.seed, pinned: [...cfg.pinned], numbers: cfg.numbers, context: cfg.context, methods: cfg.methods, sameUnit: cfg.sameUnit }));
     } catch { /* storage unavailable: the choices just won't persist */ }
   }
 
@@ -133,11 +135,16 @@ window.AltTests = (() => {
         <label class="check alt-off"><input type="checkbox" disabled aria-describedby="alt-soon-data">
           <span>${esc(DATA_OPTION[0])} <span class="alt-soon" id="alt-soon-data">Not built yet</span> ${help(DATA_OPTION[1] + "\n\nThis will use AI, so it will be staff only and will show a cost estimate first.", DATA_OPTION[0])}</span></label>
       </fieldset>
+      <label class="check alt-sub" id="alt-sameunit-row" hidden><input type="checkbox" id="alt-sameunit"> <span>Prefer questions from the same unit as the one they replace</span></label>
       <p class="muted small" id="alt-ai-note"></p>
     </section>
     <section class="alt-card" id="alt-ai-card" aria-labelledby="alt-h-ai" hidden>
       <h3 id="alt-h-ai"><span class="step-n">AI</span> Rewritten questions</h3>
       <div id="alt-ai"></div>
+    </section>
+    <section class="alt-card" id="alt-swap-card" aria-labelledby="alt-h-swap" hidden>
+      <h3 id="alt-h-swap"><span class="step-n">⇄</span> Swapped-in method questions</h3>
+      <div id="alt-swap"></div>
     </section>
     <section class="alt-card" aria-labelledby="alt-h-count">
       <h3 id="alt-h-count"><span class="step-n">2</span> How many alternatives?</h3>
@@ -165,6 +172,7 @@ window.AltTests = (() => {
     $("#alt-body").innerHTML = shell();
     $("#alt-shuffle").checked = cfg.shuffle;
     $("#alt-methods").checked = cfg.methods;
+    $("#alt-sameunit").checked = cfg.sameUnit;
     const staff = host.staff();
     for (const id of ["numbers", "context"]) {
       const box = $(`#alt-${id}`);
@@ -198,6 +206,7 @@ window.AltTests = (() => {
     }
     if (e.target.id === "alt-shuffle") cfg.shuffle = e.target.checked;
     else if (e.target.id === "alt-methods") cfg.methods = e.target.checked;
+    else if (e.target.id === "alt-sameunit") cfg.sameUnit = e.target.checked;
     else if (e.target.id === "alt-numbers" || e.target.id === "alt-context") cfg[e.target.id.slice(4)] = e.target.checked;
     else if (e.target.dataset && e.target.dataset.use !== undefined) {
       if (e.target.checked) ai.use.add(e.target.dataset.use); else ai.use.delete(e.target.dataset.use);
@@ -219,6 +228,8 @@ window.AltTests = (() => {
     if (e.target.id === "alt-reshuffle") { cfg.seed = newSeed(); save(); refresh(); return; }
     const b = e.target.closest ? e.target.closest("button") : null;
     if (!b) return;
+    if (b.dataset.swapno) { sw.no.add(b.dataset.swapno); refresh(); return; }
+    if (b.id === "alt-swap-reset") { sw.no.clear(); refresh(); return; }
     if (b.id === "alt-ai-write") generate(ai.need, false);
     else if (b.dataset.regen) { const [bank, id] = b.dataset.regen.split("/"); generate([{ bank, id }], true); }
     else if (b.id === "alt-ai-accept") {
@@ -267,6 +278,7 @@ window.AltTests = (() => {
 
     renderQuestions(sections);
     renderAI(kinds, alts);
+    renderSwapReview(alts);
     if (!ready) { $("#alt-plan").innerHTML = `<p class="muted">Nothing to show yet.</p>`; return; }
     const plan = await buildPlan(sections, { ...cfg, alternatives: alts, variantFor: kinds.length && accepted ? makeVariantFor(alts) : null, swapFor: makeSwapFor() }, host.hookFor);
     if (mine !== token) return;                               // a newer change has replaced this one
@@ -283,7 +295,7 @@ window.AltTests = (() => {
       const inTest = new Set(sections.filter((x) => x.bank === s.bank).flatMap((x) => x.questions.map((q) => q.id)));
       for (const q of s.questions) {
         if (!isMethod(q) || cfg.pinned.has(pinKey(s, q))) continue;
-        const pool = methodPool(q, cache[s.bank], inTest);
+        const pool = methodPool(q, cache[s.bank], inTest, sw.no);
         if (pool.length) sw.rows.push({ key: pinKey(s, q), q, s, pool });
       }
     }
@@ -291,13 +303,15 @@ window.AltTests = (() => {
     const row = $("#alt-methods-row");
     if (row) {
       row.hidden = !sw.rows.length;
+      $("#alt-sameunit-row").hidden = !sw.rows.length || !cfg.methods;
       $("#alt-methods-n").textContent = sw.rows.length ? `(${plural(sw.rows.length, "question")} in this test)` : "";
     }
   }
   // (question, version, section) -> the stand-in question for that version, or null. The same seed always gives the same picks.
+  const swapPicks = () => assignSwaps(sw.rows, window.PaperPDF.seededRng((cfg.seed ^ 0x9e3779b9) >>> 0), cfg.sameUnit);
   function makeSwapFor() {
     if (!cfg.methods || !sw.rows.length) return null;
-    const picks = assignSwaps(sw.rows, window.PaperPDF.seededRng((cfg.seed ^ 0x9e3779b9) >>> 0));
+    const picks = swapPicks();
     return (q, v, s) => ((picks.get(pinKey(s, q)) || [])[v - 1]) || null;
   }
 
@@ -495,6 +509,37 @@ window.AltTests = (() => {
     });
   }
 
+  /* The side-by-side review of the swapped-in method questions (for everyone, no AI): the original on the left, what each version
+     gets on the right, with its mark scheme on request. "Use a different one" sends a stand-in back and the next candidate replaces it. */
+  function renderSwapReview(alts) {
+    const card = $("#alt-swap-card"), box = $("#alt-swap");
+    card.hidden = !cfg.methods || !sw.rows.length;
+    if (card.hidden) return;
+    const picks = swapPicks(), ref = window.PaperPDF.refOf;
+    const where = (q) => `${ref(q)}, ${q.tag.marks} marks, unit ${esc(unitOf(q) || "?")}`;
+    const open = new Set([...box.querySelectorAll("details[data-q][open]")].map((d) => d.dataset.q));
+    const first = !box.querySelector("details");
+    const no = (r) => { let n = 0; for (const s of host.sections()) { for (const q of s.questions) { n++; if (pinKey(s, q) === r.key) return n; } } return n; };
+    box.innerHTML = `<p class="muted small">Another past-paper question of the same kind replaces this one in each alternative, so students are asked to write a method for a different practical.
+      ${cfg.sameUnit ? "Questions from the same unit are picked first." : ""} Each version prints the new question's own mark scheme.
+      ${sw.no.size ? `<button type="button" class="ghost" id="alt-swap-reset">Forget the ones I sent back</button>` : ""}</p>` +
+      sw.rows.map((r) => {
+        const list = (picks.get(r.key) || []).slice(0, alts);
+        return `<details class="alt-aiq" data-q="${esc(r.key)}" ${first || open.has(r.key) ? "open" : ""}>
+          <summary>Question ${no(r)} (${esc(ref(r.q))}): ${plural(list.length, "stand-in")} for ${plural(alts, "alternative")}</summary>
+          <label class="check alt-mstoggle"><input type="checkbox" data-ms="${esc(r.key)}" ${ai.ms.has(r.key) ? "checked" : ""}> <span>Show mark schemes</span></label>
+          <div class="alt-side${ai.ms.has(r.key) ? " show-ms" : ""}">
+            <div class="alt-left"><div class="alt-orig"><p class="muted small"><b>Original</b> (Version A): ${where(r.q)}</p><div class="alt-pics">${imgs(r.q.pages, false)}</div>
+              <div class="alt-ms"><p class="muted small">Original mark scheme</p><div class="alt-pics">${imgs(r.q.ms, false)}</div></div></div></div>
+            <div class="alt-right">${list.length ? list.map((c, i) => `<div class="alt-variant accepted"><p class="muted small"><b>Version ${letter(i + 1)}</b>: ${where(c)}</p>
+                <div class="alt-pics">${imgs(c.pages, false)}</div>
+                <div class="alt-ms"><p class="muted small">Mark scheme for this version</p><div class="alt-pics">${imgs(c.ms, false)}</div></div>
+                <button type="button" class="ghost" data-swapno="${esc(c.id)}">Use a different one</button></div>`).join("")
+              : `<p class="muted">No other suitable question, so the original is used in every version.</p>`}</div>
+          </div></details>`;
+      }).join("");
+  }
+
   // Which question number each section starts at (numbering runs straight through the sections).
   const starts = (sections) => { let n = 1; return sections.map((s) => { const at = n; n += s.questions.length; return at; }); };
 
@@ -523,7 +568,7 @@ window.AltTests = (() => {
           ? `<p class="muted small">Only one question in this section, so it can't move and keeps its number in every version. If classes could share it, rewrite it with the AI options above so each version has different numbers or wording.</p>` : "";
         const swaps = plan.versions.slice(1).some((secs) => secs[si].questions.some((q) => q.swap))
           ? `<p class="muted small">⇄ a different method-writing question is swapped in: ${plan.versions.slice(1).map((secs, vi) => {
-              const l = secs[si].questions.filter((q) => q.swap).map((q) => `question ${start[si] + plan.moves[vi + 1][si][secs[si].questions.indexOf(q)] - 1} is ${esc(window.PaperPDF.refOf(q))}`);
+              const l = secs[si].questions.filter((q) => q.swap).map((q) => `${esc(window.PaperPDF.refOf(q))} replaces question ${start[si] + plan.moves[vi + 1][si][secs[si].questions.indexOf(q)] - 1}`);
               return l.length ? `Version ${letter(vi + 1)}: ${l.join(", ")}` : "";
             }).filter(Boolean).join("; ")}.</p>` : "";
         return `${head}<div class="alt-scroll"><table class="alt-table"><thead><tr><th scope="col">Number</th>${cols}</tr></thead><tbody>${rows}</tbody></table></div>${swaps}${alone}`;

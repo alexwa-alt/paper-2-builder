@@ -221,6 +221,13 @@ check(m3.doc.getNumberOfPages() > m1.doc.getNumberOfPages() * 2, `mixed, 3 versi
   check(pool.map((q) => q.id).join() === "m2,m6,m3,m4", `pool should be same marks first then within one mark: ${pool.map((q) => q.id)}`);
   const picks = T.assignSwaps([{ key: "b:m1", q: test[0], pool }], P.seededRng(1)).get("b:m1");
   check(picks.length === 3 && new Set(picks.map((q) => q.id)).size === 3 && picks[0].tag.marks === 7 && picks[1].tag.marks === 7, "stand-ins: all different, same marks first");
+  // same unit first (the first number of the syllabus section), then the rest; a question sent back is not offered again
+  const inUnit = (id, sec, marks) => ({ ...mq(id, marks), effSection: sec });
+  const t2 = [inUnit("u1", "3.1", 7)], p2 = [inUnit("a", "1.2", 7), inUnit("b", "3.4", 6), inUnit("c", "3.2", 7), inUnit("d", "2.1", 7)];
+  t2[0].tag.marks = 7;
+  const pl2 = T.methodPool(t2[0], [...t2, ...p2], new Set(["u1"]));
+  check(T.assignSwaps([{ key: "k", q: t2[0], pool: pl2 }], P.seededRng(1), true).get("k").map((q) => q.id).slice(0, 2).join() === "c,b", "same-unit questions first, then the rest");
+  check(!T.methodPool(t2[0], [...t2, ...p2], new Set(["u1"]), new Set(["c"])).some((q) => q.id === "c"), "a question sent back is not offered again");
   const s = [{ kind: "structured", bank: "b", name: "s", questions: test }];
   const swapFor = (q, v) => (q.id === "m1" ? picks[v - 1] : null);
   const out = await P.makeVersions(s, 3, { random: P.seededRng(2), shuffleStructured: true, keepOrder: true, swapFor });
