@@ -321,6 +321,34 @@ def _fix_voltmeters(fig):
     fig["voltmeters"] = out
 
 
+def _fix_readings(var):
+    """A scale figure whose pointer reading is not the value the mark scheme of the part using it gives: the picture is redrawn to show
+    the mark scheme's value (the downstream arithmetic is built on that number), when it lies on a division the student can read."""
+    import figures as figs
+    parts = var.get("parts") or []
+    for k, f in enumerate(var.get("figures") or [], 1):
+        if f.get("kind") != "scale":
+            continue
+        try:
+            lo, hi, major, minor = figs.scale_values(f)
+            r = float(f["reading"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        users = [p for p in parts if p.get("figure") == k]
+        points = [m for p in users for m in plain_points(p.get("mark_points") or [])]
+        if not users or any(has_value(r, [m], rel=1e-9) or (has_value(r - minor, [m], rel=1e-9) and has_value(r + minor, [m], rel=1e-9)) for m in points):
+            continue
+        first = next((verify.numbers_in(m) for m in points if verify.numbers_in(m)), [])
+        if not first:
+            continue
+        n = first[0]
+        half = minor / 2
+        snapped = lo + round((n - lo) / half) * half
+        if lo <= snapped <= hi and abs(snapped - n) <= 1e-6 * max(1.0, abs(n)):
+            f["reading"] = float(f"{snapped:.10g}")
+            var.setdefault("autofixed", []).append(f"Fig. {k} reading drawn as {snapped:g} to match the mark scheme")
+
+
 def fix_figures(var, orig=None):
     """Mechanical slips in figure use that code can put right without asking the AI again: a circuit with no supply kind, and a
     plotting part that is not tied to the (only) grid figure."""
@@ -344,6 +372,7 @@ def fix_figures(var, orig=None):
     elif mode == "words":
         var["figures"] = []
     figs = var.get("figures") or []
+    _fix_readings(var)
     for f in figs:
         if f.get("kind") == "circuit" and f.get("supply") not in ("cell", "battery", "dc", "ac"):
             f["supply"] = "battery" if any("battery" in str(c).lower() for c in (var.get("context") or "").split()) else "dc"
@@ -439,7 +468,9 @@ def check_structure(orig, var):
             continue                                           # the original's own table has blank cells (the student fills them or they are not applicable)
         keep.append(e)
     problems = keep
+    carried = {}                       # old answer text -> new answer text, passed to the parts that use it (chain recalculation)
     for p in q["parts"]:
+        _carry(p, carried)
         w = (p.get("working") or "").strip()
         if w:
             try:
@@ -449,6 +480,8 @@ def check_structure(orig, var):
                 problems.append(f"part {p['label']}: the working '{w}' is not a plain arithmetic expression")
                 continue
             if not has_value(val, p["mark_points"]):
+                if _write_answer(q, p, val, carried):
+                    continue
                 problems.append(f"part {p['label']}: the working gives {val:.4g}, which no mark point shows: check the science and the arithmetic")
     labels = [p["label"] for p in q["parts"]]
     want = [p["label"].replace(" ", "") for p in orig["parts"]]
@@ -542,6 +575,29 @@ def context_changed(orig, var):
     return not _same_words(var.get("context") or "", orig.get("context") or "")
 
 
+def _remap_figs(text, orig):
+    """The original's text with its figure numbers ('Fig. 1.2') changed to the variant's own numbering (drawn figures first, then the
+    kept pictures). None if it names a figure that is left out (put into words) in the variant."""
+    modes = orig.get("fig_modes") or []
+    if not modes:
+        return text
+    from . import structured_prompts as sp
+    mine = {i: m for i, _, m in sp._mixed_plan(orig)}
+    bad = []
+
+    def sub(m):
+        k = int(m.group(2) or m.group(1))
+        if mine.get(k) is None:
+            bad.append(k)
+            return m.group(0)
+        return f"Fig. {mine[k]}"
+    out = FIG_REF_FULL.sub(sub, text)
+    return None if bad else out
+
+
+FIG_REF_FULL = re.compile(r"\bfig(?:ure|\.)?\s*(\d+)(?:\.(\d+))?", re.I)
+
+
 def check_unchanged(orig, var):
     """Part-by-part questions: everything outside the rewritten parts must be as in the original. A part, the opening text or the table
     that differs is put back from the original when that is safe (it names no figure); otherwise it is reported as a problem."""
@@ -570,18 +626,79 @@ def check_unchanged(orig, var):
         vp, bad = mine[key], []
         if not _same_words(vp.get("text", ""), op["text"]):
             if FIG_REF.search(op["text"]):
-                bad.append("wording")
+                again = _remap_figs(op["text"], orig)          # same wording, the figure numbers in the variant's numbering
+                if again is None:
+                    bad.append("wording")
+                else:
+                    vp["text"] = again
             else:
                 vp["text"] = op["text"]
         pts = scheme.get(key, {}).get("points") or []
         if pts and not _same_words(" ".join(vp.get("mark_points") or []), " ".join(pts)):
-            if FIG_REF.search(" ".join(pts)):
+            fixed_pts = [_remap_figs(x, orig) if FIG_REF.search(x) else x for x in pts]
+            if None in fixed_pts:
                 bad.append("mark scheme")
             elif len(pts) == op["marks"]:
-                vp["mark_points"] = list(pts)
+                vp["mark_points"] = fixed_pts
         if bad:
             problems.append(f"part {op['label']} must stay as in the original ({' and '.join(bad)} changed): only parts {', '.join(sorted(orig['scope']))} may be rewritten")
     return problems, var
+
+
+NUM_TOKEN = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?![\w.]*\d)")
+
+
+def _fmt_like(val, old):
+    """val written with the same decimal places (or significant figures) as the old answer text `old`."""
+    dec = len(old.split(".")[1]) if "." in old else 0
+    if dec or abs(val) < 1e4:
+        out = f"{val:.{dec}f}"
+        if float(out) != 0 or val == 0:
+            return out
+    return f"{val:.3g}"
+
+
+def _carry(part, carried):
+    """Chain recalculation: a part that quotes an earlier answer that code has corrected gets the corrected value in its working and
+    its mark points (only numbers of at least 2 significant digits are replaced, so a 2 or a 10 is never touched)."""
+    for old, new in carried.items():
+        pat = re.compile(r"(?<![\w.])" + re.escape(old) + r"(?![\d])")
+        if part.get("working"):
+            part["working"] = pat.sub(new, part["working"])
+        part["mark_points"] = [pat.sub(new, m) for m in part.get("mark_points") or []]
+
+
+def _write_answer(q, p, val, carried):
+    """The part's working gives `val` but no mark point shows it. When every number in the working is one the question or this part's mark
+    scheme already states (so the inputs are anchored), the final answer in the last mark point that has a number is rewritten to `val`
+    and the change is passed to later parts. Returns True when it did."""
+    w = (p.get("working") or "").strip()
+    ops = verify.numbers_in(w)
+    if not ops or not isinstance(val, (int, float)):
+        return False
+    known = verify.numbers_in(" ".join([q.get("context", ""), *[c for r in q.get("table") or [] for c in r], p.get("text", ""),
+                                         *[m for m in plain_points(p.get("mark_points") or [])]]))
+    if not all(any(abs(o - k) <= 1e-9 * max(1.0, abs(k)) for k in known) or o in (1, 2, 3, 10, 100, 1000) for o in ops):
+        return False
+    pts = p.get("mark_points") or []
+    for i in range(len(pts) - 1, -1, -1):
+        toks = [m for m in NUM_TOKEN.finditer(pts[i])]
+        if not toks:
+            continue
+        last = toks[-1]
+        if "10" in pts[i][last.end():last.end() + 6] or "^" in pts[i][last.end():last.end() + 2]:
+            return False                                   # a power of ten follows: leave it to the AI
+        old = last.group(0)
+        new = _fmt_like(val, old)
+        if float(old) == float(new) or abs(val - float(old)) > 0.5 * max(abs(float(old)), 1e-300):
+            return False            # not a slip of arithmetic or rounding: the working or the scheme is wrong in the science, for the AI to fix
+        pts[i] = pts[i][:last.start()] + new + pts[i][last.end():]
+        if len(re.sub(r"\D", "", old)) >= 2:
+            carried[old] = new
+        p["mark_points"] = pts
+        q.setdefault("autofixed", []).append(f"answer of part {p['label']} written as {new} from its working")
+        return True
+    return False
 
 
 def check_numbers(orig, var):
@@ -643,7 +760,7 @@ def check_variant(kind, orig, var):
         problems += check_numbers(orig, var)
     if kind in ("context", "both"):
         problems += check_context(orig, var)
-    notes = []
+    notes = ["check: " + x for x in var.pop("autofixed", [])]
     if not any((p.get("working") or "").strip() for p in var["parts"]) and any(
             re.search(r"\b(calculate|determine)\b", p["text"], re.I) for p in var["parts"]):
         notes.append("check: a calculation part has no `working`, so its arithmetic was not re-run by code")

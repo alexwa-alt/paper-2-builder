@@ -110,7 +110,7 @@ class FakeEngine:
         self.calls = 0
         self.faults = 0          # how many Audit calls report a wrong mark scheme for variant 1
 
-    def ask(self, contents, schema, light=False):
+    def ask(self, contents, schema, light=False, **kw):
         self.calls += 1
         name = schema.__name__
         self.asked.append(name)
@@ -289,7 +289,7 @@ def test_zero_mark_parts_are_not_shown_with_a_mark():
 
 def test_a_solver_concern_is_a_note_not_a_failure():
     class Eng(FakeEngine):
-        def ask(self, contents, schema, light=False):
+        def ask(self, contents, schema, light=False, **kw):
             r = super().ask(contents, schema, light)
             if schema.__name__ == "SolveSheet":
                 self.solves = getattr(self, "solves", 0) + 1
@@ -577,3 +577,61 @@ def test_the_saved_control_is_for_this_question_and_these_prompts():
     assert cache.control(book, "p4-1", "other-fingerprint", structured=True) is None    # the question was edited
     book["questions"]["p4-1"]["control"]["prompt_v"] = "old"
     assert cache.control(book, "p4-1", base, structured=True) is None                   # written with older prompts
+
+
+# ---------------------------------------------------------------- code writes the answers (answers, chains, scale readings)
+def _calc_var(working, points, extra=None):
+    v = variant()
+    v["parts"][1]["working"], v["parts"][1]["mark_points"] = working, points
+    return v
+
+
+def test_a_slip_in_the_final_answer_is_rewritten_from_the_working_with_a_note():
+    ctx = ORIG["context"]
+    v = variant(context=ctx + " The mass is 12 kg and the height is 3.5 m.")
+    v["parts"][1]["text"] = "Calculate the energy using the mass 12 kg and height 3.5 m."
+    v["parts"][1]["working"], v["parts"][1]["mark_points"] = "12 * 3.5", ["12 x 3.5", "36 J"]     # 12 x 3.5 = 42 (more than the 5% rounding the check allows)
+    problems, notes, fixed = sv.check_variant("numbers", ORIG, v)
+    assert not any("no mark point shows" in p for p in problems)
+    assert fixed["parts"][1]["mark_points"][-1] == "42 J" and any("written as 42" in n for n in notes)
+
+
+def test_a_correction_is_carried_to_a_later_part_that_quotes_it():
+    q = {"context": "a mass of 12 and a height of 3.5", "table": [], "parts": [
+        {"label": "(a)", "text": "Use 12 and 3.5", "working": "12 * 3.5", "mark_points": ["12 x 3.5", "40 J"]},
+        {"label": "(b)", "text": "Use your answer.", "working": "40 / 2", "mark_points": ["40 / 2", "20 W"]}]}
+    carried = {}
+    sv._carry(q["parts"][0], carried)
+    assert sv._write_answer(q, q["parts"][0], 42.0, carried) and carried == {"40": "42"}
+    sv._carry(q["parts"][1], carried)
+    assert q["parts"][1]["working"] == "42 / 2" and q["parts"][1]["mark_points"][-1] == "20 W"
+    val = 21.0
+    assert sv._write_answer(q, q["parts"][1], val, carried) and q["parts"][1]["mark_points"][-1] == "21 W"
+
+
+def test_an_answer_far_from_the_working_is_left_for_the_ai():
+    q = {"context": "12 and 3.5", "table": [], "parts": [{"label": "(a)", "text": "Use 12 and 3.5", "working": "12 * 3.5", "mark_points": ["420 J"]}]}
+    assert not sv._write_answer(q, q["parts"][0], 42.0, {})
+
+
+def test_a_scale_figure_is_redrawn_to_show_the_mark_schemes_reading():
+    fig = {"kind": "scale", "instrument": "ruler", "scale_min": 0, "scale_max": 10, "major_step": 1, "minor_per_major": 10, "reading": 4.0}
+    var = {"figures": [fig], "parts": [{"figure": 1, "mark_points": ["V1 = 6.5 (cm3)"], "text": "Record the reading in Fig. 1."}]}
+    try:
+        sv.fix_figures(var)
+    except Exception:       # noqa: BLE001 - an instrument name outside the generator's list is not what this test is about
+        raise
+    assert var["figures"][0]["reading"] == 6.5 and var["autofixed"]
+
+
+def test_a_question_that_has_used_its_calls_gets_no_second_attempt():
+    bad = variant()
+    bad["parts"][1]["working"] = "0.31/0.06^2"
+    eng = FakeEngine([bad, bad], per_call=2)
+    sg_cap = sg.RETRY_CAP
+    sg.RETRY_CAP = 1                         # one call is spent by the first attempt, so no retry follows
+    try:
+        out = sg.make_variants(eng, "numbers", ORIG, 2)
+    finally:
+        sg.RETRY_CAP = sg_cap
+    assert eng.asked.count("SBatch") == 1 and out["calls"] >= 1

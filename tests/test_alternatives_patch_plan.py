@@ -88,16 +88,15 @@ def test_parts_that_should_stay_are_put_back_or_reported():
     assert sv.check_unchanged(c, v)[1]["context"] == ORIG["context"]
 
 
-def test_a_part_that_names_a_figure_is_reported_not_overwritten():
+def test_a_part_that_names_a_figure_is_put_back_with_the_variants_figure_numbers():
     o = copy.deepcopy(ORIG)
-    o["parts"][0]["text"] = "State what Fig. 1.1 shows."
+    o["parts"][0]["text"] = "State what Fig. 1.2 shows."
+    o["figures"], o["fig_modes"] = ["a", "b"], ["draw", "keep"]       # original Fig. 2 becomes the kept picture, which is the variant's Fig. 2
     c = patch_plan.chain_prep(o, "plain")
     v = variant()
     v["parts"][0]["text"] = "Describe something else entirely."
-    problems, _ = sv.check_unchanged(c, v)
-    assert problems and "(a)" in problems[0]
-    v["parts"][0]["text"] = "State what Fig. 2 shows."               # only the figure number differs: fine
-    assert sv.check_unchanged(c, v)[0] == []
+    problems, fixed = sv.check_unchanged(c, v)
+    assert problems == [] and fixed["parts"][0]["text"] == "State what Fig. 2 shows."
 
 
 def test_the_score_counts_only_the_rewritten_parts():

@@ -77,8 +77,6 @@ def keep_idx(prep):
 
 def attach(prep, bank_dir, qid, question):
     """Say where a question's page images and its crop folder are (relative to the repository), so ensure() can find them."""
-    if not keep_idx(prep):
-        return prep
     prep["_src"] = {"qid": qid, "dir": str(Path(bank_dir).resolve().relative_to(ROOT)),
                     "pages": [{"image": p["image"], "w_mm": p.get("w_mm", 0), "h_mm": p.get("h_mm", 0)} for p in (question or {}).get("pages") or []]}
     return prep

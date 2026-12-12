@@ -19,6 +19,8 @@ from . import structured_verify as sv
 from .generate import fixed
 
 PROMPT_VERSION = 2
+CALL_CAP = 18         # AI calls one kind of one question may use: a hard question stops here instead of looping through repairs
+RETRY_CAP = 11        # a second attempt at writing variants is not started once this many calls are spent
 SPARE = "not needed (enough variants already)"
 GOOD_FIG = {"graph", "grid", "circuit", "scale"}
 ELIGIBLE = ("A", "B", "K", "W", "M")     # A no figure; B figures code redraws; K the original picture is kept; W the picture is put into words
@@ -75,14 +77,19 @@ def ask_variants(engine, kind, orig, n, subject, extra=""):
     return engine.ask(_contents(rules, [sp.generate_prompt(orig, n, extra)]), ss.SBatch)
 
 
-def solve_one(engine, prep, subject):
+def solve_one(engine, prep, subject, control=False):
     """Solve one sheet blind. A question whose original picture is kept is solved with that picture in view (the description alone left
     the solver short of what the picture shows)."""
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent.parent
     pics = [engine.upload(str(root / f["image"]), "image/png") for f in prep.get("pictures") or []]
     rest = [sp.solve_prompt(prep)] + ([*pics, "The image(s) above are the figure(s) of the question."] if pics else [])
-    return engine.ask(_contents(sp.SOLVE_RULES.format(subject=subject), rest), ss.SolveSheet)
+    if control and prep.get("_src", {}).get("pages") and prep.get("figures"):
+        # the original is solved once (then kept), so it gets the printed question pages and the highest effort: a control that
+        # cannot read the pictures would make every variant look uncertain
+        pages = [engine.upload(str(root / "site" / p["image"]), "image/png") for p in prep["_src"]["pages"][:3]]
+        rest += [*pages, "The image(s) above are the question as printed, with its pictures: read values from them."]
+    return engine.ask(_contents(sp.SOLVE_RULES.format(subject=subject), rest), ss.SolveSheet, **({"effort": "high"} if control else {}))
 
 
 def mark_all(engine, items, subject):
@@ -135,7 +142,7 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
             return out
     for attempt in range(2 if retry else 1):
         want = n - len(good)
-        if want <= 0:
+        if want <= 0 or (attempt and out["calls"] >= RETRY_CAP):
             break
         got = ask_variants(engine, kind, orig, want if attempt == 0 else want + 1, subject, extra)
         out["calls"] += 1
@@ -146,7 +153,7 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
         for v in got.variants[: want + 1]:
             rec = _record(kind, v.model_dump(), base)
             rec["problems"], rec["notes"], rec["variant"] = sv.check_variant(kind, orig, rec["variant"])
-            if repairable(rec["problems"]):
+            if repairable(rec["problems"]) and out["calls"] < CALL_CAP:
                 _repair_variant(engine, orig, rec, subject, out)
             if orig.get("scope"):
                 rec["notes"].append("part by part: only " + ", ".join(orig["scope"]) + " rewritten; everything else is as in the original")
@@ -164,7 +171,7 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
                 batch.append(rec)
         if batch:
             _blind(engine, orig, batch, out, subject)
-            fixable = [r for r in batch if repairable(r["problems"])]
+            fixable = [r for r in batch if repairable(r["problems"])] if out["calls"] < CALL_CAP else []
             for r in fixable:                                      # the solver lost marks: one repair, then the solver looks again
                 _repair_variant(engine, orig, r, subject, out, rounds=1)
             again = [r for r in fixable if not r["problems"]]
@@ -250,7 +257,7 @@ def _control_answers(engine, orig, out, subject):
     ctrl = orig.get("_control")
     if ctrl and ctrl.get("base") == fp:
         return ctrl["answers"], ctrl["problem"]
-    a = solve_one(engine, orig, subject)
+    a = solve_one(engine, orig, subject, control=True)
     out["calls"] += 1
     answers = [{"label": x.label, "answer": x.answer} for x in a.answers]
     orig["_control"] = {"base": fp, "answers": answers, "problem": a.problem.strip()}
