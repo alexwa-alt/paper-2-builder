@@ -437,7 +437,7 @@ window.AltTests = (() => {
     const start = starts(sections);
     $("#alt-plan").innerHTML = `
       <p class="muted small">Each row is a version. The number in each box is that question's number in Version A (your test as it is now).
-      Every column has a different number in every row. ✎ marks a question whose wording was rewritten by the AI.</p>
+      Every column has a different number in every row${sections.some((s) => s.questions.length === 1) ? " (except a section with only one question, which cannot move)" : ""}. ✎ marks a question whose wording was rewritten by the AI.</p>
       ${sections.map((s, si) => {
         const head = sections.length > 1 ? `<h4>${esc(s.name)}</h4>` : "";
         const cols = s.questions.map((_, i) => `<th scope="col">${start[si] + i}</th>`).join("");
@@ -445,13 +445,18 @@ window.AltTests = (() => {
           const cells = plan.moves[vi][si].map((from, i) => {
             const q = secs[si].questions[i];
             const fixed = cfg.pinned.has(pinKey(s, q));
-            return `<td class="${vi && !fixed && from === i + 1 && !q.variant ? "same" : ""}${fixed ? " fixed" : ""}${q.variant ? " ai" : ""}"${q.variant ? ` title="AI-rewritten wording (${esc(AltAI.KINDS[q.variant.kind] || "")})"` : ""}>${start[si] + from - 1}${q.variant ? " ✎" : ""}</td>`;
+            const unchanged = vi && !fixed && from === i + 1 && !q.variant;
+            return `<td class="${unchanged ? (s.questions.length < 2 ? "single" : "same") : ""}${fixed ? " fixed" : ""}${q.variant ? " ai" : ""}"${q.variant ? ` title="AI-rewritten wording (${esc(AltAI.KINDS[q.variant.kind] || "")})"` : ""}>${start[si] + from - 1}${q.variant ? " ✎" : ""}</td>`;
           }).join("");
           const ans = s.kind === "mcq"
             ? `<tr class="alt-ans"><th scope="row">${letter(vi)} answers</th>${secs[si].questions.map((q) => `<td>${esc(q.answer || "?")}</td>`).join("")}</tr>` : "";
           return `<tr><th scope="row">${vi ? `Version ${letter(vi)}` : "Version A"}</th>${cells}</tr>${ans}`;
         }).join("");
-        return `${head}<div class="alt-scroll"><table class="alt-table"><thead><tr><th scope="col">Number</th>${cols}</tr></thead><tbody>${rows}</tbody></table></div>`;
+        // one question can't be moved, so a grey outline (not a red warning) and a note on what would help
+        const alone = s.questions.length === 1 && !cfg.pinned.has(pinKey(s, s.questions[0])) && plan.versions.length > 1
+          && plan.versions.slice(1).some((secs) => !secs[si].questions[0].variant)
+          ? `<p class="muted small">Only one question in this section, so it can't move and keeps its number in every version. If classes could share it, rewrite it with the AI options above so each version has different numbers or wording.</p>` : "";
+        return `${head}<div class="alt-scroll"><table class="alt-table"><thead><tr><th scope="col">Number</th>${cols}</tr></thead><tbody>${rows}</tbody></table></div>${alone}`;
       }).join("")}`;
   }
 
@@ -522,5 +527,5 @@ window.AltTests = (() => {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#alt").hidden) close(); });
   }
 
-  return { init, limits, buildPlan, pinKey, MAX_ALT };
+  return { init, limits, buildPlan, pinKey, MAX_ALT, renderPlan };
 })();
