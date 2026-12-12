@@ -1,0 +1,4352 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 6,
+   "applicable": 5,
+   "not_applicable": {
+    "The question contains no numerical values or data that can be changed (the period of about": 1
+   },
+   "got_enough": 3,
+   "variants": 17,
+   "ok": 6,
+   "agree": 5,
+   "uncertain": 1,
+   "control_wrong": 0,
+   "usd": 0.339,
+   "calls": 25,
+   "reasons": [
+    [
+     "every calculated answer is the same as the original's: the values did not change",
+     5
+    ],
+    [
+     "label parts (a), (b), (b)(i) ...; '(b)(iii)(1)' is not a part label",
+     3
+    ],
+    [
+     "the parts must be exactly (a), (b), (b)(i), (b)(ii), (b)(iii), (b)(iii)1, (b)(iii)2 in that order, not (a), (b), (b)(i),",
+     3
+    ],
+    [
+     "label parts (a), (b), (b)(i) ...; '(b)(iii)1' is not a part label",
+     2
+    ],
+    [
+     "most of the original's numbers are still there (-230, 0, 88, 142): change the inputs",
+     2
+    ],
+    [
+     "solver: The speed of sound in air is given as 320 m/s, but it is normally about 330-340 m/s; this value is slightly low ",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 3,
+   "applicable": 2,
+   "not_applicable": {
+    "The question is a recall item about energy resources, and its setting (generating electric": 1
+   },
+   "got_enough": 1,
+   "variants": 9,
+   "ok": 1,
+   "agree": 0,
+   "uncertain": 1,
+   "control_wrong": 2,
+   "usd": 0.229,
+   "calls": 21,
+   "reasons": [
+    [
+     "solver: The question contains a stray mark allocation '[0]' after the isotope information, which is unusual but does not",
+     1
+    ],
+    [
+     "solver: The question is fine, though part (b) is labelled [0] marks and the \"two sheets of thin card\" is a little unusua",
+     1
+    ],
+    [
+     "solver: The marks for part (b) are given as [0] although it has sub-parts with marks, and the paper stage mentions two s",
+     1
+    ],
+    [
+     "solver: The ethanol is stated to be at its boiling point (78 °C) but is poured into a beaker and cools; this is fine. Ho",
+     1
+    ],
+    [
+     "the wording is too close to the original: change the setting more",
+     1
+    ],
+    [
+     "solver: Inconsistent: the water starts at its boiling point (100 °C) yet the final temperature is 94 °C, which is fine, ",
+     1
+    ],
+    [
+     "solver: The acetone is said to start at its boiling point of 56 °C, and the final temperature is 50 °C; it is assumed th",
+     1
+    ],
+    [
+     "solver: The question says the methanol starts at its boiling point (65 °C), yet it is also said to evaporate and cool sl",
+     1
+    ]
+   ]
+  },
+  "both": {
+   "questions": 2,
+   "applicable": 2,
+   "not_applicable": {},
+   "got_enough": 2,
+   "variants": 5,
+   "ok": 4,
+   "agree": 2,
+   "uncertain": 2,
+   "control_wrong": 1,
+   "usd": 0.179,
+   "calls": 15,
+   "reasons": [
+    [
+     "solver: The question is inconsistent in (b): a firework display on a star-like flare in space is unrealistic, and firewo",
+     1
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p4-1",
+   "prep": {
+    "context": "",
+    "tables": [
+     [
+      [
+       "quantity",
+       "device"
+      ],
+      [
+       "volume of water in a glass",
+       ""
+      ],
+      [
+       "width of a small swimming pool",
+       ""
+      ],
+      [
+       "thickness of a piece of aluminium foil",
+       ""
+      ]
+     ]
+    ],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "A pendulum swings with a time period of approximately one second.\n\nDescribe how to use a stop-watch to determine the time period of the pendulum."
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "text": "Complete Table 2.1 by writing in each space of the right-hand column which one of the following devices is used to measure the quantity in the left-hand column.\n\ndigital balance, measuring cylinder, metre rule, micrometer screw gauge, stop-watch, thermocouple"
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "(use stop-watch to) time oscillations",
+       "(use of fiduciary) aid to determine a complete cycle",
+       "(use of) multiple oscillations AND division (to determine period)"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "points": [
+       "volume of water in a glass: measuring cylinder",
+       "width of a small swimming pool: metre rule",
+       "thickness of a piece of aluminium foil: micrometer screw gauge",
+       "1 mark for each correct response"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0129,
+   "applicable": false,
+   "reason": "The question contains no numerical values or data that can be changed (the period of about one second is only descriptive, and the rest is recall of methods and instruments), so a different-numbers re",
+   "variants": [],
+   "control": null,
+   "base": "cd7ec30df494",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-125",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "text": "The velocity of an object of mass m increases from u to v. State, in terms of m, u and v, the change of momentum of the object."
+     },
+     {
+      "label": "(b)",
+      "marks": 0,
+      "text": "In a game of tennis, a player hits a stationary ball with his racquet."
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "text": "The racquet is in contact with the ball for 6.0 ms. The average force on the ball during this time is 400 N. Calculate the impulse on the tennis ball."
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "text": "The mass of the ball is 0.056 kg. Calculate the speed with which the ball leaves the racquet."
+     },
+     {
+      "label": "(b)(iii)",
+      "marks": 0,
+      "text": "State the energy transfer that takes place:"
+     },
+     {
+      "label": "(b)(iii)1",
+      "marks": 1,
+      "text": "1. as the ball changes shape during the contact between the racquet and the ball"
+     },
+     {
+      "label": "(b)(iii)2",
+      "marks": 1,
+      "text": "2. as the ball leaves the racquet."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "points": [
+       "mv – mu or mu – mv in any form"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "points": [
+       "(impulse =) Ft in any form",
+       "(impulse =) 2.4 N s"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "points": [
+       "Ft = mv – mu in any form OR (v – u =) Ft / m",
+       "43 m / s"
+      ]
+     },
+     {
+      "label": "(b)(iii)1",
+      "marks": 1,
+      "points": [
+       "kinetic energy (of racquet) to elastic / strain energy (in ball or strings)"
+      ]
+     },
+     {
+      "label": "(b)(iii)2",
+      "marks": 1,
+      "points": [
+       "elastic / strain energy (in ball or strings) to kinetic energy (of ball)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0617,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The velocity of an object of mass m increases from u to v. State, in terms of m, u and v, the change of momentum of the object.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "mv – mu or mu – mv in any form"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "In a game of tennis, a player hits a stationary ball with his racquet.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The racquet is in contact with the ball for 8.0 ms. The average force on the ball during this time is 350 N. Calculate the impulse on the tennis ball.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "impulse =",
+        "unit": "N s",
+        "figure": 0,
+        "working": "350*0.008",
+        "mark_points": [
+         "C1: (impulse =) Ft in any form",
+         "A1: (impulse =) 2.8 N s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "The mass of the ball is 0.058 kg. Calculate the speed with which the ball leaves the racquet.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "v =",
+        "unit": "m / s",
+        "figure": 0,
+        "working": "350*0.008/0.058",
+        "mark_points": [
+         "C1: Ft = mv – mu in any form OR (v – u =) Ft / m",
+         "A1: 48 m / s (48.3) (ecf from (b)(i))"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "State the energy transfer that takes place:",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(iii)1",
+        "text": "1. as the ball changes shape during the contact between the racquet and the ball",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "kinetic energy (of racquet) to elastic / strain energy (in ball or strings)"
+        ]
+       },
+       {
+        "label": "(b)(iii)2",
+        "text": "2. as the ball leaves the racquet.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "elastic / strain energy (in ball or strings) to kinetic energy (of ball)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "contact time 6.0 ms -> 8.0 ms",
+       "force 400 N -> 350 N",
+       "mass 0.056 kg -> 0.058 kg",
+       "impulse 2.4 N s -> 2.8 N s",
+       "speed 43 m/s -> 48 m/s"
+      ]
+     },
+     "base": "6646a55a7c31",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "label parts (a), (b), (b)(i) ...; '(b)(iii)1' is not a part label"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The velocity of an object of mass m increases from u to v. State, in terms of m, u and v, the change of momentum of the object.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "mv – mu or mu – mv in any form"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "In a game of tennis, a player hits a stationary ball with his racquet.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The racquet is in contact with the ball for 5.0 ms. The average force on the ball during this time is 500 N. Calculate the impulse on the tennis ball.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "impulse =",
+        "unit": "N s",
+        "figure": 0,
+        "working": "500*0.005",
+        "mark_points": [
+         "C1: (impulse =) Ft in any form",
+         "A1: (impulse =) 2.5 N s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "The mass of the ball is 0.050 kg. Calculate the speed with which the ball leaves the racquet.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "v =",
+        "unit": "m / s",
+        "figure": 0,
+        "working": "500*0.005/0.050",
+        "mark_points": [
+         "C1: Ft = mv – mu in any form OR (v – u =) Ft / m",
+         "A1: 50 m / s (ecf from (b)(i))"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "State the energy transfer that takes place:",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(iii)1",
+        "text": "1. as the ball changes shape during the contact between the racquet and the ball",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "kinetic energy (of racquet) to elastic / strain energy (in ball or strings)"
+        ]
+       },
+       {
+        "label": "(b)(iii)2",
+        "text": "2. as the ball leaves the racquet.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "elastic / strain energy (in ball or strings) to kinetic energy (of ball)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "contact time 6.0 ms -> 5.0 ms",
+       "force 400 N -> 500 N",
+       "mass 0.056 kg -> 0.050 kg",
+       "impulse 2.4 N s -> 2.5 N s",
+       "speed 43 m/s -> 50 m/s"
+      ]
+     },
+     "base": "6646a55a7c31",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "label parts (a), (b), (b)(i) ...; '(b)(iii)1' is not a part label"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The velocity of an object of mass m increases from u to v. State, in terms of m, u and v, the change of momentum of the object.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "mv – mu or mu – mv in any form"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "In a game of tennis, a player hits a stationary ball with his racquet.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The racquet is in contact with the ball for 8.0 ms. The average force on the ball during this time is 350 N. Calculate the impulse on the tennis ball.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "impulse =",
+        "unit": "N s",
+        "figure": 0,
+        "working": "350*0.008",
+        "mark_points": [
+         "C1: (impulse =) Ft in any form",
+         "A1: (impulse =) 2.8 N s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "The mass of the ball is 0.050 kg. Calculate the speed with which the ball leaves the racquet.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "v =",
+        "unit": "m / s",
+        "figure": 0,
+        "working": "350*0.008/0.050",
+        "mark_points": [
+         "C1: Ft = mv – mu in any form OR (v – u =) Ft / m",
+         "A1: 56 m / s (ecf from (b)(i))"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "State the energy transfer that takes place:",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(iii)(1)",
+        "text": "1. as the ball changes shape during the contact between the racquet and the ball",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: kinetic energy (of racquet) to elastic / strain energy (in ball or strings)"
+        ]
+       },
+       {
+        "label": "(b)(iii)(2)",
+        "text": "2. as the ball leaves the racquet.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: elastic / strain energy (in ball or strings) to kinetic energy (of ball)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "contact time 6.0 ms -> 8.0 ms",
+       "force 400 N -> 350 N",
+       "mass 0.056 kg -> 0.050 kg",
+       "impulse 2.4 N s -> 2.8 N s",
+       "speed 43 m/s -> 56 m/s"
+      ]
+     },
+     "base": "6646a55a7c31",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "label parts (a), (b), (b)(i) ...; '(b)(iii)(1)' is not a part label",
+      "the parts must be exactly (a), (b), (b)(i), (b)(ii), (b)(iii), (b)(iii)1, (b)(iii)2 in that order, not (a), (b), (b)(i), (b)(ii), (b)(iii), (b)(iii)(1), (b)(iii)(2)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The velocity of an object of mass m increases from u to v. State, in terms of m, u and v, the change of momentum of the object.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "mv – mu or mu – mv in any form"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "In a game of tennis, a player hits a stationary ball with his racquet.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The racquet is in contact with the ball for 5.0 ms. The average force on the ball during this time is 520 N. Calculate the impulse on the tennis ball.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "impulse =",
+        "unit": "N s",
+        "figure": 0,
+        "working": "520*0.005",
+        "mark_points": [
+         "C1: (impulse =) Ft in any form",
+         "A1: (impulse =) 2.6 N s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "The mass of the ball is 0.065 kg. Calculate the speed with which the ball leaves the racquet.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "v =",
+        "unit": "m / s",
+        "figure": 0,
+        "working": "520*0.005/0.065",
+        "mark_points": [
+         "C1: Ft = mv – mu in any form OR (v – u =) Ft / m",
+         "A1: 40 m / s (ecf from (b)(i))"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "State the energy transfer that takes place:",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(iii)(1)",
+        "text": "1. as the ball changes shape during the contact between the racquet and the ball",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: kinetic energy (of racquet) to elastic / strain energy (in ball or strings)"
+        ]
+       },
+       {
+        "label": "(b)(iii)(2)",
+        "text": "2. as the ball leaves the racquet.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: elastic / strain energy (in ball or strings) to kinetic energy (of ball)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "contact time 6.0 ms -> 5.0 ms",
+       "force 400 N -> 520 N",
+       "mass 0.056 kg -> 0.065 kg",
+       "impulse 2.4 N s -> 2.6 N s",
+       "speed 43 m/s -> 40 m/s"
+      ]
+     },
+     "base": "6646a55a7c31",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "label parts (a), (b), (b)(i) ...; '(b)(iii)(1)' is not a part label",
+      "the parts must be exactly (a), (b), (b)(i), (b)(ii), (b)(iii), (b)(iii)1, (b)(iii)2 in that order, not (a), (b), (b)(i), (b)(ii), (b)(iii), (b)(iii)(1), (b)(iii)(2)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The velocity of an object of mass m increases from u to v. State, in terms of m, u and v, the change of momentum of the object.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "mv – mu or mu – mv in any form"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "In a game of tennis, a player hits a stationary ball with his racquet.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The racquet is in contact with the ball for 7.0 ms. The average force on the ball during this time is 300 N. Calculate the impulse on the tennis ball.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "impulse =",
+        "unit": "N s",
+        "figure": 0,
+        "working": "300*0.007",
+        "mark_points": [
+         "C1: (impulse =) Ft in any form",
+         "A1: (impulse =) 2.1 N s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "The mass of the ball is 0.070 kg. Calculate the speed with which the ball leaves the racquet.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "v =",
+        "unit": "m / s",
+        "figure": 0,
+        "working": "300*0.007/0.070",
+        "mark_points": [
+         "C1: Ft = mv – mu in any form OR (v – u =) Ft / m",
+         "A1: 30 m / s (ecf from (b)(i))"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "State the energy transfer that takes place:",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(iii)(1)",
+        "text": "1. as the ball changes shape during the contact between the racquet and the ball",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: kinetic energy (of racquet) to elastic / strain energy (in ball or strings)"
+        ]
+       },
+       {
+        "label": "(b)(iii)(2)",
+        "text": "2. as the ball leaves the racquet.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: elastic / strain energy (in ball or strings) to kinetic energy (of ball)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "contact time 6.0 ms -> 7.0 ms",
+       "force 400 N -> 300 N",
+       "mass 0.056 kg -> 0.070 kg",
+       "impulse 2.4 N s -> 2.1 N s",
+       "speed 43 m/s -> 30 m/s"
+      ]
+     },
+     "base": "6646a55a7c31",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "label parts (a), (b), (b)(i) ...; '(b)(iii)(1)' is not a part label",
+      "the parts must be exactly (a), (b), (b)(i), (b)(ii), (b)(iii), (b)(iii)1, (b)(iii)2 in that order, not (a), (b), (b)(i), (b)(ii), (b)(iii), (b)(iii)(1), (b)(iii)(2)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    }
+   ],
+   "control": null,
+   "base": "6646a55a7c31",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-210",
+   "prep": {
+    "context": "A large test-tube contains a liquid at room temperature. An electric heater is immersed in the liquid and is switched on. Thermal energy is supplied to the liquid by the heater. The temperature of the liquid increases until it reaches its boiling point. The liquid then starts to change into gas.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "Describe, in terms of molecules and their motion, how a liquid differs from a gas."
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "text": "Describe what happens to molecules of the liquid as its temperature begins to increase."
+     },
+     {
+      "label": "(c)(i)",
+      "marks": 1,
+      "text": "Explain, in terms of molecules, why a supply of thermal energy is needed to change the liquid into a gas."
+     },
+     {
+      "label": "(c)(ii)",
+      "marks": 3,
+      "text": "The density of the liquid in the test-tube is 0.86 g/cm3. The volume of liquid in the test-tube is 50 cm3.\n\nThe liquid reaches its boiling point. It now absorbs 18 000 J of thermal energy and all of the liquid changes into a gas.\n\nCalculate the specific latent heat of vaporisation of this liquid."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "molecules close(r)",
+       "molecules move only small distances (between collisions) or do not move freely",
+       "molecules move in clusters or slide past each other"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "points": [
+       "molecules (in liquid) move faster or gain energy",
+       "molecules move apart (on average)"
+      ]
+     },
+     {
+      "label": "(c)(i)",
+      "marks": 1,
+      "points": [
+       "molecules overcome forces / gain potential energy as the liquid boils"
+      ]
+     },
+     {
+      "label": "(c)(ii)",
+      "marks": 3,
+      "points": [
+       "(m =) pV (in any form) or 0.86 × 50 or 43 (g)",
+       "(l_v =) Q ÷ m (in any form) or 18 000 / 43 or 18 000 / (0.86 × 50)",
+       "420 J / g or 4.2 × 10^5 J / kg"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0556,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A large test-tube contains a liquid at room temperature. An electric heater is immersed in the liquid and is switched on. Thermal energy is supplied to the liquid by the heater. The temperature of the liquid increases until it reaches its boiling point. The liquid then starts to change into gas.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Describe, in terms of molecules and their motion, how a liquid differs from a gas.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: molecules in a liquid are closer together (than in a gas)",
+         "B1: molecules in a liquid move only small distances between collisions / do not move freely / slide past each other",
+         "B1: molecules in a gas are far apart and move freely / randomly (accept: in clusters for liquid)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Describe what happens to molecules of the liquid as its temperature begins to increase.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: molecules move faster / gain (kinetic) energy",
+         "B1: molecules move apart (on average) / liquid expands"
+        ]
+       },
+       {
+        "label": "(c)(i)",
+        "text": "Explain, in terms of molecules, why a supply of thermal energy is needed to change the liquid into a gas.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: molecules overcome the forces between them / gain potential energy as the liquid boils"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "The density of the liquid in the test-tube is 0.80 g/cm^{3}. The volume of liquid in the test-tube is 60 cm^{3}.\n\nThe liquid reaches its boiling point. It now absorbs 24 000 J of thermal energy and all of the liquid changes into a gas.\n\nCalculate the specific latent heat of vaporisation of this liquid.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "l_{v} =",
+        "unit": "J / g",
+        "figure": 0,
+        "working": "24000/(0.80*60)",
+        "mark_points": [
+         "C1: m = ρV (in any form) or 0.80 × 60 or 48 (g)",
+         "C1: l_{v} = Q ÷ m (in any form) or 24 000 / 48",
+         "A1: 500 J / g or 5.0 × 10^{5} J / kg"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "density 0.86 -> 0.80 g/cm^3",
+       "volume 50 -> 60 cm^3",
+       "energy 18 000 -> 24 000 J",
+       "answer 420 J/g -> 500 J/g"
+      ]
+     },
+     "base": "340bb6834c0a",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "score": [
+      8,
+      9
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot2-images/physics-p4-p4-210-numbers-1-q1.png",
+      "alternatives-structured-pilot2-images/physics-p4-p4-210-numbers-1-ms1.png"
+     ]
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A large test-tube contains a liquid at room temperature. An electric heater is immersed in the liquid and is switched on. Thermal energy is supplied to the liquid by the heater. The temperature of the liquid increases until it reaches its boiling point. The liquid then starts to change into gas.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Describe, in terms of molecules and their motion, how a liquid differs from a gas.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: molecules in a liquid are close(r) together (than in a gas)",
+         "B1: molecules in a liquid move only small distances between collisions / do not move freely / slide past each other",
+         "B1: molecules in a gas are far apart and move freely / randomly (accept: in clusters for liquid)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Describe what happens to molecules of the liquid as its temperature begins to increase.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: molecules move faster / gain (kinetic) energy",
+         "B1: molecules move apart (on average) / liquid expands"
+        ]
+       },
+       {
+        "label": "(c)(i)",
+        "text": "Explain, in terms of molecules, why a supply of thermal energy is needed to change the liquid into a gas.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: molecules overcome the forces between them / gain potential energy as the liquid boils"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "The density of the liquid in the test-tube is 0.92 g/cm^{3}. The volume of liquid in the test-tube is 40 cm^{3}.\n\nThe liquid reaches its boiling point. It now absorbs 14 720 J of thermal energy and all of the liquid changes into a gas.\n\nCalculate the specific latent heat of vaporisation of this liquid.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "l_{v} =",
+        "unit": "J / g",
+        "figure": 0,
+        "working": "14720/(0.92*40)",
+        "mark_points": [
+         "C1: m = ρV (in any form) or 0.92 × 40 or 36.8 (g)",
+         "C1: l_{v} = Q ÷ m (in any form) or 14 720 / 36.8",
+         "A1: 400 J / g or 4.0 × 10^{5} J / kg"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "density 0.86 -> 0.92 g/cm^3",
+       "volume 50 -> 40 cm^3",
+       "energy 18 000 -> 14 720 J",
+       "answer 420 J/g -> 400 J/g"
+      ]
+     },
+     "base": "340bb6834c0a",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: Parts (a) to (c)(i) are unchanged. In (c)(ii), 0.92 × 40 = 36.8 g and 14 720 / 36.8 = 400 J/g, so the answer is exact. The mass is a decimal"
+     ],
+     "solve": "agree",
+     "score": [
+      8,
+      9
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot2-images/physics-p4-p4-210-numbers-2-q1.png",
+      "alternatives-structured-pilot2-images/physics-p4-p4-210-numbers-2-ms1.png"
+     ]
+    }
+   ],
+   "control": true,
+   "base": "340bb6834c0a",
+   "calls": 5
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-357",
+   "prep": {
+    "context": "A vibrating source on a ship produces a sound wave that travels through the ocean. The wave produced is a longitudinal wave.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "Explain what is meant by the term longitudinal wave."
+     },
+     {
+      "label": "(b)",
+      "marks": 0,
+      "text": "The frequency of the sound wave is 800 Hz."
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 1,
+      "text": "The speed of sound in air is 330 m / s.\n\nState a typical value for the speed of sound in a liquid."
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "text": "Using your value from (b)(i), calculate the wavelength of the sound wave in the ocean."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "Particles / molecules / water / medium vibrate",
+       "Vibration is in the direction travel of the wave",
+       "Has compressions and rarefactions"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 1,
+      "points": [
+       "Value in range from 900 m / s to 2000 m / s"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "points": [
+       "v = fλ in any form OR (λ =) v / f OR answer to (b)(i) / 800",
+       "correct evaluation with unit (m)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0684,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A vibrating source on a research vessel produces a sound wave that travels through the sea. The wave produced is a longitudinal wave.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Explain what is meant by the term longitudinal wave.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Particles / molecules / water / medium vibrate",
+         "Vibration is in the direction of travel of the wave (parallel to the direction of energy transfer)",
+         "Has compressions and rarefactions"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "The frequency of the sound wave is 600 Hz.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The speed of sound in air is 340 m / s.\n\nState a typical value for the speed of sound in a liquid.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "speed =",
+        "unit": "m / s",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 Value in range from 900 m / s to 2000 m / s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Using your value from (b)(i), calculate the wavelength of the sound wave in the sea.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "wavelength =",
+        "unit": "m",
+        "figure": 0,
+        "working": "1500/600",
+        "mark_points": [
+         "C1 v = fλ in any form OR (λ =) v / f",
+         "A1 answer to (b)(i) / 600, correct evaluation with unit (m); e.g. 1500 / 600 = 2.5 m (ecf from (b)(i))"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "frequency 800 Hz -> 600 Hz",
+       "speed of sound in air 330 m / s -> 340 m / s",
+       "ship -> research vessel, ocean -> sea (wording only)"
+      ]
+     },
+     "base": "c738a8ce6fa0",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot2-images/physics-p4-p4-357-numbers-1-q1.png",
+      "alternatives-structured-pilot2-images/physics-p4-p4-357-numbers-1-ms1.png"
+     ]
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A vibrating source on a fishing boat produces a sound wave that travels through the water of a lake. The wave produced is a longitudinal wave.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Explain what is meant by the term longitudinal wave.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Particles / molecules / water / medium vibrate",
+         "Vibration is in the direction of travel of the wave (parallel to the direction of energy transfer)",
+         "Has compressions and rarefactions"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "The frequency of the sound wave is 1200 Hz.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The speed of sound in air is 320 m / s.\n\nState a typical value for the speed of sound in a liquid.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "speed =",
+        "unit": "m / s",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 Value in range from 900 m / s to 2000 m / s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Using your value from (b)(i), calculate the wavelength of the sound wave in the water.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "wavelength =",
+        "unit": "m",
+        "figure": 0,
+        "working": "1440/1200",
+        "mark_points": [
+         "C1 v = fλ in any form OR (λ =) v / f",
+         "A1 answer to (b)(i) / 1200, correct evaluation with unit (m); e.g. 1440 / 1200 = 1.2 m (ecf from (b)(i))"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "frequency 800 Hz -> 1200 Hz",
+       "speed of sound in air 330 m / s -> 320 m / s",
+       "ship -> fishing boat, ocean -> lake (wording only)"
+      ]
+     },
+     "base": "c738a8ce6fa0",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "solver: The speed of sound in air is given as 320 m/s, but it is normally about 330-340 m/s; this value is slightly low but does not affect the answer. Also, part (b) i"
+     ],
+     "notes": [],
+     "solve": "problem",
+     "score": [
+      6,
+      6
+     ],
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A vibrating source on a research boat produces a sound wave that travels through the sea. The wave produced is a longitudinal wave.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Explain what is meant by the term longitudinal wave.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Particles / molecules / water / medium vibrate",
+         "Vibration is in the same direction as / parallel to the direction of travel of the wave",
+         "Has compressions and rarefactions"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "The frequency of the sound wave is 500 Hz.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The speed of sound in air is 340 m/s.\n\nState a typical value for the speed of sound in a liquid.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "speed =",
+        "unit": "m/s",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: value in range from 900 m/s to 2000 m/s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Using your value from (b)(i), calculate the wavelength of the sound wave in the sea.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "wavelength =",
+        "unit": "m",
+        "figure": 0,
+        "working": "1500/500",
+        "mark_points": [
+         "C1: v = fλ in any form OR λ = v / f OR answer to (b)(i) / 500",
+         "A1: correct evaluation with unit (m), e.g. 1500 / 500 = 3.0 m (ecf from (b)(i))"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "frequency 800 Hz -> 500 Hz",
+       "speed of sound in air 330 m/s -> 340 m/s",
+       "ship -> research boat, ocean -> sea (wording only)"
+      ]
+     },
+     "base": "c738a8ce6fa0",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot2-images/physics-p4-p4-357-numbers-3-q1.png",
+      "alternatives-structured-pilot2-images/physics-p4-p4-357-numbers-3-ms1.png"
+     ]
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A vibrating source on a fishing vessel produces a sound wave that travels through the water. The wave produced is a longitudinal wave.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Explain what is meant by the term longitudinal wave.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "Particles / molecules / water / medium vibrate",
+         "Vibration is in the same direction as / parallel to the direction of travel of the wave",
+         "Has compressions and rarefactions"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "The frequency of the sound wave is 1200 Hz.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The speed of sound in air is 330 m/s.\n\nState a typical value for the speed of sound in a liquid.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "speed =",
+        "unit": "m/s",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: value in range from 900 m/s to 2000 m/s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Using your value from (b)(i), calculate the wavelength of the sound wave in the water.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "wavelength =",
+        "unit": "m",
+        "figure": 0,
+        "working": "1500/1200",
+        "mark_points": [
+         "C1: v = fλ in any form OR λ = v / f OR answer to (b)(i) / 1200",
+         "A1: correct evaluation with unit (m), e.g. 1500 / 1200 = 1.25 m (ecf from (b)(i))"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "frequency 800 Hz -> 1200 Hz",
+       "ship -> fishing vessel, ocean -> water (wording only)"
+      ]
+     },
+     "base": "c738a8ce6fa0",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [
+      "check: Frequency of 1200 Hz is slightly harder to divide by than 800 Hz, and gives a non-terminating or awkward decimal for some values in range (e"
+     ],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "c738a8ce6fa0",
+   "calls": 10
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-515",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 0,
+      "text": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^-19 C."
+     },
+     {
+      "label": "(a)(i)",
+      "marks": 2,
+      "text": "State the proton number and nucleon number of an α (alpha)-particle."
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 1,
+      "text": "Determine the magnitude of the charge of an α (alpha)-particle."
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "text": "A nucleus of radium-230 consists of 88 protons and 142 neutrons. Radium-230 is radioactive and decays by β (beta)-emission to an isotope of actinium. The symbol for radium is Ra and the symbol for actinium is Ac.\n\nWrite down the nuclide equation for this decay."
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "text": "The half-life of radium-230 is 93 min. A sample contains 9.6 × 10^-12 g of radium-230.\n\nCalculate the mass of radium in the sample after 279 min."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)(i)",
+      "marks": 2,
+      "points": [
+       "(proton number) 2",
+       "(nucleon number) 4"
+      ]
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 1,
+      "points": [
+       "3.2 × 10^-19 (C)"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "points": [
+       "230/88 Ra → 230/89 Ac + 0/-1 β (A3)",
+       "any two from: nucleon numbers 230 on left AND 230 on right",
+       "Ra and proton number 88 on left AND Ac and proton number 89 on right",
+       "0/-1 β"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "points": [
+       "(mass =) 1.2 × 10^-12 g",
+       "3 half-lives OR 9.6 × 10^-12 / 8 OR 9.6 × 10^-12 / 2^3"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0714,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "State the proton number and nucleon number of an α (alpha)-particle.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 proton number = 2",
+         "B1 nucleon number = 4"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Determine the magnitude of the charge of an α (alpha)-particle.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "charge =",
+        "unit": "C",
+        "figure": 0,
+        "working": "2*1.6*10^-19",
+        "mark_points": [
+         "B1 3.2 × 10^{-19} (C)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of radium-230 consists of 88 protons and 142 neutrons. Radium-230 is radioactive and decays by β (beta)-emission to an isotope of actinium. The symbol for radium is Ra and the symbol for actinium is Ac.\n\nWrite down the nuclide equation for this decay.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 nucleon numbers 230 on the left AND 230 on the right",
+         "B1 Ra with proton number 88 on the left AND Ac with proton number 89 on the right",
+         "B1 β-particle written as 0/-1 β (full equation: 230/88 Ra → 230/89 Ac + 0/-1 β); any two of these points give 2 marks, all three give 3 marks"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The half-life of radium-230 is 62 min. A sample contains 7.2 × 10^{-12} g of radium-230.\n\nCalculate the mass of radium in the sample after 248 min.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "mass =",
+        "unit": "g",
+        "figure": 0,
+        "working": "7.2*10^-12/2^4",
+        "mark_points": [
+         "C1 4 half-lives OR 7.2 × 10^{-12} / 16 OR 7.2 × 10^{-12} / 2^{4}",
+         "A1 4.5 × 10^{-13} (g)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "half-life 93 min -> 62 min",
+       "initial mass 9.6 × 10^{-12} g -> 7.2 × 10^{-12} g",
+       "time 279 min -> 248 min (4 half-lives)",
+       "answer to (c): 1.2 × 10^{-12} g -> 4.5 × 10^{-13} g"
+      ]
+     },
+     "base": "d4217fe0aeda",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "most of the original's numbers are still there (-230, 0, 88, 142): change the inputs",
+      "every calculated answer is the same as the original's: the values did not change"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "State the proton number and nucleon number of an α (alpha)-particle.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 proton number = 2",
+         "B1 nucleon number = 4"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Determine the magnitude of the charge of an α (alpha)-particle.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "charge =",
+        "unit": "C",
+        "figure": 0,
+        "working": "2*1.6*10^-19",
+        "mark_points": [
+         "B1 3.2 × 10^{-19} (C)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of radium-230 consists of 88 protons and 142 neutrons. Radium-230 is radioactive and decays by β (beta)-emission to an isotope of actinium. The symbol for radium is Ra and the symbol for actinium is Ac.\n\nWrite down the nuclide equation for this decay.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 nucleon numbers 230 on the left AND 230 on the right",
+         "B1 Ra with proton number 88 on the left AND Ac with proton number 89 on the right",
+         "B1 β-particle written as 0/-1 β (full equation: 230/88 Ra → 230/89 Ac + 0/-1 β); any two of these points give 2 marks, all three give 3 marks"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The half-life of radium-230 is 54 min. A sample contains 6.4 × 10^{-12} g of radium-230.\n\nCalculate the mass of radium in the sample after 270 min.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "mass =",
+        "unit": "g",
+        "figure": 0,
+        "working": "6.4*10^-12/2^5",
+        "mark_points": [
+         "C1 5 half-lives OR 6.4 × 10^{-12} / 32 OR 6.4 × 10^{-12} / 2^{5}",
+         "A1 2.0 × 10^{-13} (g)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "half-life 93 min -> 54 min",
+       "initial mass 9.6 × 10^{-12} g -> 6.4 × 10^{-12} g",
+       "time 279 min -> 270 min (5 half-lives)",
+       "answer to (c): 1.2 × 10^{-12} g -> 2.0 × 10^{-13} g"
+      ]
+     },
+     "base": "d4217fe0aeda",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "most of the original's numbers are still there (-230, 0, 88, 142): change the inputs",
+      "every calculated answer is the same as the original's: the values did not change"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "State the proton number and nucleon number of an α (alpha)-particle.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "(proton number) 2",
+         "(nucleon number) 4"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Determine the magnitude of the charge of an α (alpha)-particle.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "charge =",
+        "unit": "C",
+        "figure": 0,
+        "working": "2*1.6*10^-19",
+        "mark_points": [
+         "3.2 × 10^{-19} (C)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of bismuth-210 consists of 83 protons and 127 neutrons. Bismuth-210 is radioactive and decays by β (beta)-emission to an isotope of polonium. The symbol for bismuth is Bi and the symbol for polonium is Po.\n\nWrite down the nuclide equation for this decay.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "210/83 Bi → 210/84 Po + 0/-1 β (A3) OR any two from the next points for 2 marks:",
+         "nucleon numbers 210 on left AND 210 on right / Bi and proton number 83 on left AND Po and proton number 84 on right",
+         "0/-1 β (accept e for β)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The half-life of bismuth-210 is 5.0 days. A sample contains 7.6 × 10^{-12} g of bismuth-210.\n\nCalculate the mass of bismuth in the sample after 10 days.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "mass =",
+        "unit": "g",
+        "figure": 0,
+        "working": "7.6*10^-12/2^2",
+        "mark_points": [
+         "2 half-lives OR 7.6 × 10^{-12} / 4 OR 7.6 × 10^{-12} / 2^{2}",
+         "(mass =) 1.9 × 10^{-12} g"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "nuclide radium-230 (88 p, 142 n) -> bismuth-210 (83 p, 127 n), daughter actinium -> polonium",
+       "half-life 93 min -> 5.0 days",
+       "initial mass 9.6 × 10^-12 g -> 7.6 × 10^-12 g",
+       "time 279 min -> 10 days (2 half-lives)"
+      ]
+     },
+     "base": "d4217fe0aeda",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "every calculated answer is the same as the original's: the values did not change"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "State the proton number and nucleon number of an α (alpha)-particle.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "(proton number) 2",
+         "(nucleon number) 4"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Determine the magnitude of the charge of an α (alpha)-particle.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "charge =",
+        "unit": "C",
+        "figure": 0,
+        "working": "2*1.6*10^-19",
+        "mark_points": [
+         "3.2 × 10^{-19} (C)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of lead-210 consists of 82 protons and 128 neutrons. Lead-210 is radioactive and decays by β (beta)-emission to an isotope of bismuth. The symbol for lead is Pb and the symbol for bismuth is Bi.\n\nWrite down the nuclide equation for this decay.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "210/82 Pb → 210/83 Bi + 0/-1 β (A3) OR any two from the next points for 2 marks:",
+         "nucleon numbers 210 on left AND 210 on right / Pb and proton number 82 on left AND Bi and proton number 83 on right",
+         "0/-1 β (accept e for β)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The half-life of lead-210 is 22 years. A sample contains 7.2 × 10^{-12} g of lead-210.\n\nCalculate the mass of lead in the sample after 88 years.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "mass =",
+        "unit": "g",
+        "figure": 0,
+        "working": "7.2*10^-12/2^4",
+        "mark_points": [
+         "4 half-lives OR 7.2 × 10^{-12} / 16 OR 7.2 × 10^{-12} / 2^{4}",
+         "(mass =) 4.5 × 10^{-13} g"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "nuclide radium-230 (88 p, 142 n) -> lead-210 (82 p, 128 n), daughter actinium -> bismuth",
+       "half-life 93 min -> 22 years",
+       "initial mass 9.6 × 10^-12 g -> 7.2 × 10^-12 g",
+       "time 279 min -> 88 years (4 half-lives)"
+      ]
+     },
+     "base": "d4217fe0aeda",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "every calculated answer is the same as the original's: the values did not change"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "State the proton number and nucleon number of an α (alpha)-particle.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "(proton number) 2",
+         "(nucleon number) 4"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Determine the magnitude of the charge of an α (alpha)-particle.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "charge =",
+        "unit": "C",
+        "figure": 0,
+        "working": "2*1.6*10^-19",
+        "mark_points": [
+         "3.2 × 10^{-19} (C)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of thorium-234 consists of 90 protons and 144 neutrons. Thorium-234 is radioactive and decays by β (beta)-emission to an isotope of protactinium. The symbol for thorium is Th and the symbol for protactinium is Pa.\n\nWrite down the nuclide equation for this decay.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "234/90 Th → 234/91 Pa + 0/-1 β (A3) OR any two from the next points for 2 marks:",
+         "nucleon numbers 234 on left AND 234 on right / Th and proton number 90 on left AND Pa and proton number 91 on right",
+         "0/-1 β (accept e for β)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The half-life of thorium-234 is 24 days. A sample contains 8.0 × 10^{-12} g of thorium-234.\n\nCalculate the mass of thorium in the sample after 120 days.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "mass =",
+        "unit": "g",
+        "figure": 0,
+        "working": "8.0*10^-12/2^5",
+        "mark_points": [
+         "5 half-lives OR 8.0 × 10^{-12} / 32 OR 8.0 × 10^{-12} / 2^{5}",
+         "(mass =) 2.5 × 10^{-13} g"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "nuclide radium-230 (88 p, 142 n) -> thorium-234 (90 p, 144 n), daughter actinium -> protactinium",
+       "half-life 93 min -> 24 days",
+       "initial mass 9.6 × 10^-12 g -> 8.0 × 10^-12 g",
+       "time 279 min -> 120 days (5 half-lives)"
+      ]
+     },
+     "base": "d4217fe0aeda",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "every calculated answer is the same as the original's: the values did not change"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    }
+   ],
+   "control": null,
+   "base": "d4217fe0aeda",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-564",
+   "prep": {
+    "context": "The Milky Way is one of many billions of galaxies. Each galaxy contains many billions of stable stars.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "Stable stars transfer energy into space by emitting electromagnetic radiation from their surfaces.\n\nDescribe what happens in the core of a stable star to release energy that is eventually transferred into space."
+     },
+     {
+      "label": "(b)",
+      "marks": 0,
+      "text": "On the Earth, light from a distant galaxy is observed and analysed by astronomers. This information is used to determine the speed at which the galaxy is moving away from the Earth."
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "text": "Describe how the observed light is different from when it was emitted."
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 1,
+      "text": "State the quantity that astronomers use to determine the speed at which the galaxy is moving away."
+     },
+     {
+      "label": "(c)",
+      "marks": 0,
+      "text": "The Hubble constant H0 is equal to 2.2 × 10^-18 per second."
+     },
+     {
+      "label": "(c)(i)",
+      "marks": 2,
+      "text": "Calculate the distance from the Earth of a galaxy that is moving away at a speed of 1.3 × 10^7 m/s."
+     },
+     {
+      "label": "(c)(ii)",
+      "marks": 2,
+      "text": "Calculate an estimate for the age of the Universe. Give your answer in years."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "hydrogen nuclei fuse to become helium nuclei",
+       "nuclear reactions OR (nuclear) fusion",
+       "hydrogen fuses into helium"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "points": [
+       "(observed) wavelength is longer / wavelength is shifted towards the red end of the spectrum",
+       "(light from galaxy) redshifted / shifted towards red (end of spectrum)"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 1,
+      "points": [
+       "change in wavelength (or starlight due to redshift)"
+      ]
+     },
+     {
+      "label": "(c)(i)",
+      "marks": 2,
+      "points": [
+       "5.9 × 10^24 m",
+       "H0 = v/d OR (d =) v / H0 OR 1.3 × 10^7 / 2.2 × 10^-18 OR 5.9 × 10^N (m)"
+      ]
+     },
+     {
+      "label": "(c)(ii)",
+      "marks": 2,
+      "points": [
+       "1.4 × 10^10 (years)",
+       "(age =) 1 / H0 or 1 / 2.2 × 10^-18 or 4.5 × 10^17"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0689,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "The Milky Way is one of many billions of galaxies. Each galaxy contains many billions of stable stars.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Stable stars transfer energy into space by emitting electromagnetic radiation from their surfaces.\n\nDescribe what happens in the core of a stable star to release energy that is eventually transferred into space.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "hydrogen nuclei (are involved)",
+         "nuclear fusion / nuclei fuse / join together",
+         "to form helium nuclei (and release energy)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "On the Earth, light from a distant galaxy is observed and analysed by astronomers. This information is used to determine the speed at which the galaxy is moving away from the Earth.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Describe how the observed light is different from when it was emitted.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "(observed) wavelength is longer / wavelengths increased",
+         "light is redshifted / shifted towards the red end of the spectrum"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "State the quantity that astronomers use to determine the speed at which the galaxy is moving away.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "change in wavelength (or in frequency) of the light due to redshift"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The Hubble constant H_{0} is equal to 2.5 × 10^{-18} per second.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(c)(i)",
+        "text": "Calculate the distance from the Earth of a galaxy that is moving away at a speed of 1.5 × 10^{7} m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "d =",
+        "unit": "m",
+        "figure": 0,
+        "working": "1.5e7/2.5e-18",
+        "mark_points": [
+         "C1: H_{0} = v / d OR d = v / H_{0} OR 1.5 × 10^{7} / 2.5 × 10^{-18}",
+         "A1: 6.0 × 10^{24} (m)"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "Calculate an estimate for the age of the Universe. Give your answer in years.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "age =",
+        "unit": "years",
+        "figure": 0,
+        "working": "1/2.5e-18/(365*24*3600)",
+        "mark_points": [
+         "C1: age = 1 / H_{0} OR 1 / 2.5 × 10^{-18} OR 4.0 × 10^{17} (s)",
+         "A1: 1.3 × 10^{10} (years)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "H_{0} 2.2 × 10^{-18} per s -> 2.5 × 10^{-18} per s",
+       "speed of galaxy 1.3 × 10^{7} m/s -> 1.5 × 10^{7} m/s",
+       "answers recalculated: d = 6.0 × 10^{24} m; age = 4.0 × 10^{17} s = 1.3 × 10^{10} years"
+      ]
+     },
+     "base": "da2051f5dcb2",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (a) is worth 3 marks but its mark scheme lists only one or two alternative points (hydrogen fuses into helium), so it cannot be spli"
+     ],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot2-images/physics-p4-p4-564-numbers-1-q1.png",
+      "alternatives-structured-pilot2-images/physics-p4-p4-564-numbers-1-ms1.png"
+     ]
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "The Milky Way is one of many billions of galaxies. Each galaxy contains many billions of stable stars.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Stable stars transfer energy into space by emitting electromagnetic radiation from their surfaces.\n\nDescribe what happens in the core of a stable star to release energy that is eventually transferred into space.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "hydrogen nuclei (are involved)",
+         "nuclear fusion / nuclei fuse / join together",
+         "to form helium nuclei (and release energy)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "On the Earth, light from a distant galaxy is observed and analysed by astronomers. This information is used to determine the speed at which the galaxy is moving away from the Earth.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Describe how the observed light is different from when it was emitted.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "(observed) wavelength is longer / wavelengths increased",
+         "light is redshifted / shifted towards the red end of the spectrum"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "State the quantity that astronomers use to determine the speed at which the galaxy is moving away.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "change in wavelength (or in frequency) of the light due to redshift"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The Hubble constant H_{0} is equal to 1.9 × 10^{-18} per second.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(c)(i)",
+        "text": "Calculate the distance from the Earth of a galaxy that is moving away at a speed of 9.5 × 10^{6} m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "d =",
+        "unit": "m",
+        "figure": 0,
+        "working": "9.5e6/1.9e-18",
+        "mark_points": [
+         "C1: H_{0} = v / d OR d = v / H_{0} OR 9.5 × 10^{6} / 1.9 × 10^{-18}",
+         "A1: 5.0 × 10^{24} (m)"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "Calculate an estimate for the age of the Universe. Give your answer in years.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "age =",
+        "unit": "years",
+        "figure": 0,
+        "working": "1/1.9e-18/(365*24*3600)",
+        "mark_points": [
+         "C1: age = 1 / H_{0} OR 1 / 1.9 × 10^{-18} OR 5.3 × 10^{17} (s)",
+         "A1: 1.7 × 10^{10} (years)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "H_{0} 2.2 × 10^{-18} per s -> 1.9 × 10^{-18} per s",
+       "speed of galaxy 1.3 × 10^{7} m/s -> 9.5 × 10^{6} m/s",
+       "answers recalculated: d = 5.0 × 10^{24} m; age = 5.3 × 10^{17} s = 1.7 × 10^{10} years"
+      ]
+     },
+     "base": "da2051f5dcb2",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 1 (a) is worth 3 marks but its mark scheme lists only one or two alternative points (hydrogen fuses into helium), so it cannot be spli"
+     ],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot2-images/physics-p4-p4-564-numbers-2-q1.png",
+      "alternatives-structured-pilot2-images/physics-p4-p4-564-numbers-2-ms1.png"
+     ]
+    }
+   ],
+   "control": true,
+   "base": "da2051f5dcb2",
+   "calls": 5
+  },
+  {
+   "kind": "context",
+   "id": "p4-91",
+   "prep": {
+    "context": "Many methods of generating electrical power involve the use of water.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "Describe one method of generating electrical power from energy stored in water."
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "text": "For the method you chose in (a), state one advantage and one disadvantage of generating electricity this way."
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "text": "State two methods of generating electrical power for which the main source of energy is not the Sun."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "Any three from:",
+       "description of how the (energy from) water is released",
+       "mention of transfers between energy stores",
+       "(moving) water turns turbine",
+       "turbine turns / drives generator",
+       "name of method to match description"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "points": [
+       "advantage of generating electricity from energy stored in water",
+       "disadvantage of generating electricity from energy stored in water"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "points": [
+       "any two from:",
+       "geothermal (energy / power)",
+       "tidal (energy / power)",
+       "nuclear (energy / power)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0147,
+   "applicable": false,
+   "reason": "The question is a recall item about energy resources, and its setting (generating electricity from energy stored in water) is the thing being tested, so changing the setting would change the science a",
+   "variants": [],
+   "control": null,
+   "base": "35b100555563",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "p4-526",
+   "prep": {
+    "context": "A radiation detector is placed on the bench in a laboratory. It detects a background count rate of 40 counts/minute.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 2,
+      "text": "State what is meant by background radiation. Suggest one source for it."
+     },
+     {
+      "label": "(b)",
+      "marks": 0,
+      "text": "A sample containing atoms of the radioactive isotope polonium-208 is removed from a lead container and brought close to the detector. The average count rate increases to 890 counts/minute.\n\nWhen two sheets of paper are inserted between the sample and the detector, the average count rate returns to 40 counts/minute.\n\nPolonium-208 is represented by the symbol 208/84 Po. It decays to an isotope of lead (Pb)."
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "text": "Deduce the type of radiation emitted by polonium-208. Explain your answer."
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 3,
+      "text": "Write down the nuclide equation for the decay of polonium-208."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 2,
+      "points": [
+       "radiation that is always present or due to environment or in everyday life",
+       "soil / rocks / earth / cosmic rays / space / Sun / weapons testing / radon / nuclear waste"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "points": [
+       "alpha-emission (only)",
+       "alpha-particles do not penetrate (two sheets of) paper or β-particles and γ-rays pass through (two sheets of) paper"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 3,
+      "points": [
+       "208/84 Po → 4/2 α / 4/2 He (B1)",
+       "204 Pb... or 82 Pb (C1)",
+       "204/82 Pb (A1)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0893,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "variant": {
+      "context": "A radiation detector is placed on a bench in a school science room. With no source nearby, it detects a background count rate of 40 counts/minute.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by background radiation. Suggest one source for it.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: radiation that is always present / in the environment / in everyday life",
+         "B1: one source from: soil / rocks / earth / cosmic rays / space / Sun / weapons testing / radon / nuclear waste / accept food or buildings"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A technician takes a sealed sample of the radioactive isotope radium-224 from its storage box and holds it close to the detector. The average count rate increases to 760 counts/minute.\n\nWhen two sheets of notebook paper are placed between the sample and the detector, the average count rate falls back to 40 counts/minute.\n\nRadium-224 is represented by the symbol 224/88 Ra. It decays to an isotope of radon (Rn).",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Deduce the type of radiation emitted by radium-224. Explain your answer.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: alpha-emission (only)",
+         "B1: alpha-particles do not penetrate (two sheets of) paper OR beta-particles and gamma-rays pass through (two sheets of) paper"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Write down the nuclide equation for the decay of radium-224.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: 224/88 Ra → 4/2 α / 4/2 He as one product",
+         "C1: radon with proton number 86 (Rn-220 / 86 Rn)",
+         "A1: 224/88 Ra → 220/86 Rn + 4/2 He (nucleon number 220, proton number 86)"
+        ]
+       }
+      ],
+      "setting": "School science room, radium-224 sample",
+      "changed": [
+       "polonium-208 -> radium-224 (88 protons, 224 nucleons)",
+       "daughter lead -> radon-220 (86 protons)",
+       "source count rate 890 -> 760 counts/minute",
+       "laboratory -> school science room",
+       "lead container -> storage box",
+       "paper -> notebook paper"
+      ]
+     },
+     "base": "aa6636a15106",
+     "prompt_v": 1,
+     "setting": "School science room, radium-224 sample",
+     "problems": [],
+     "notes": [
+      "check: Parts (a), (b)(i) and (b)(ii) keep the same command words and mark allocations. Radium-224 does decay by alpha emission to radon-220 (Z=86),"
+     ],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot2-images/physics-p4-p4-526-context-1-q1.png",
+      "alternatives-structured-pilot2-images/physics-p4-p4-526-context-1-ms1.png"
+     ]
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "A Geiger counter is placed on a table in a university teaching lab. With no source nearby, it records a background count rate of 40 counts/minute.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by background radiation. Suggest one source for it.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: radiation that is always present / in the environment / in everyday life",
+         "B1: one source from: soil / rocks / earth / cosmic rays / space / Sun / weapons testing / radon / nuclear waste"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A student takes a sealed sample of the radioactive isotope americium-241 from a shielded cabinet and holds it close to the counter. The average count rate rises to 1250 counts/minute.\n\nWhen two sheets of printer paper are placed between the sample and the counter, the average count rate drops to 40 counts/minute.\n\nAmericium-241 is represented by the symbol 241/95 Am. It decays to an isotope of neptunium (Np).",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Deduce the type of radiation emitted by americium-241. Explain your answer.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: alpha-emission (only)",
+         "B1: alpha-particles do not penetrate (two sheets of) paper OR beta-particles and gamma-rays pass through (two sheets of) paper"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Write down the nuclide equation for the decay of americium-241.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: 241/95 Am → 4/2 α / 4/2 He as one product",
+         "C1: neptunium with proton number 93 (Np-237 / 93 Np)",
+         "A1: 241/95 Am → 237/93 Np + 4/2 He (nucleon number 237, proton number 93)"
+        ]
+       }
+      ],
+      "setting": "University teaching lab, americium-241 sample",
+      "changed": [
+       "polonium-208 -> americium-241 (95 protons, 241 nucleons)",
+       "daughter lead -> neptunium-237 (93 protons)",
+       "source count rate 890 -> 1250 counts/minute",
+       "laboratory bench -> teaching lab table",
+       "detector -> Geiger counter",
+       "lead container -> shielded cabinet",
+       "paper -> printer paper"
+      ]
+     },
+     "base": "aa6636a15106",
+     "prompt_v": 1,
+     "setting": "University teaching lab, americium-241 sample",
+     "problems": [
+      "solver: The question contains a stray mark allocation '[0]' after the isotope information, which is unusual but does not affect the answers; also the sample is said to "
+     ],
+     "notes": [],
+     "solve": "problem",
+     "score": [
+      7,
+      7
+     ],
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "A Geiger-Müller counter is set up on a table in a school science room. With no source nearby, it records a background count rate of 40 counts/minute.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by background radiation. Suggest one source of it.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: radiation that is always present / radiation from the environment / in everyday life",
+         "B1: any one source: soil / rocks / the ground / cosmic rays / space / the Sun / radon gas / nuclear weapons testing / nuclear waste / food (accept buildings / medical sources)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A sealed dish containing atoms of the radioactive isotope radium-224 is taken from a storage box and held close to the counter. The average count rate rises to 1250 counts/minute. When two sheets of thin card are placed between the dish and the counter, the average count rate falls back to 40 counts/minute. Radium-224 is represented by the symbol 224/88 Ra. It decays to an isotope of radon (Rn).",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Deduce the type of radiation emitted by radium-224. Explain your answer.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: alpha-emission (only)",
+         "B1: alpha-particles do not penetrate (two sheets of) card OR beta-particles and gamma-rays would pass through (two sheets of) card"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Write down the nuclide equation for the decay of radium-224.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: 224/88 Ra → 4/2 α (or 4/2 He) as a product",
+         "C1: radon with nucleon number 220 or proton number 86",
+         "A1: 224/88 Ra → 220/86 Rn + 4/2 α (or 4/2 He)"
+        ]
+       }
+      ],
+      "setting": "School science room with a Geiger-Müller counter and radium-224 dish",
+      "changed": [
+       "bench radiation detector -> Geiger-Müller counter on a table",
+       "polonium-208 -> radium-224 (Ra, Z = 88)",
+       "daughter lead-204 -> radon-220 (Rn, Z = 86)",
+       "count rate with source 890 -> 1250 counts/minute",
+       "paper -> thin card",
+       "lead container -> storage box"
+      ]
+     },
+     "base": "aa6636a15106",
+     "prompt_v": 1,
+     "setting": "School science room with a Geiger-Müller counter and radium-224 dish",
+     "problems": [
+      "solver: The question is fine, though part (b) is labelled [0] marks and the \"two sheets of thin card\" is a little unusual; it does not stop the question being answered."
+     ],
+     "notes": [],
+     "solve": "problem",
+     "score": [
+      7,
+      7
+     ],
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "A student is investigating radioactivity in a physics classroom. A ratemeter connected to a detector tube shows a background count rate of 40 counts/minute when no source is present.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by background radiation. Suggest one source of it.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: radiation that is always present / radiation from the surroundings / in everyday life",
+         "B1: any one source: rocks / soil / the ground / cosmic rays / space / the Sun / radon gas / nuclear weapons testing / nuclear waste (accept food / building materials)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A teacher takes a small sample of the radioactive isotope thorium-228 from a shielded storage case and holds it near the detector tube. The average count rate increases to 760 counts/minute. When a single sheet of writing paper and a second sheet of paper are placed between the sample and the tube, the average count rate returns to 40 counts/minute. Thorium-228 is represented by the symbol 228/90 Th. It decays to an isotope of radium (Ra).",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Deduce the type of radiation emitted by thorium-228. Explain your answer.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: alpha-emission (only)",
+         "B1: alpha-particles are stopped by (two sheets of) paper OR beta-particles and gamma-rays would pass through (two sheets of) paper"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Write down the nuclide equation for the decay of thorium-228.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: 228/90 Th → 4/2 α (or 4/2 He) as a product",
+         "C1: radium with nucleon number 224 or proton number 88",
+         "A1: 228/90 Th → 224/88 Ra + 4/2 α (or 4/2 He)"
+        ]
+       }
+      ],
+      "setting": "Physics classroom with ratemeter and thorium-228 sample",
+      "changed": [
+       "laboratory bench detector -> ratemeter with detector tube in classroom",
+       "polonium-208 -> thorium-228 (Th, Z = 90)",
+       "daughter lead-204 -> radium-224 (Ra, Z = 88)",
+       "count rate with source 890 -> 760 counts/minute",
+       "lead container -> shielded storage case",
+       "two sheets of paper kept, described as writing paper"
+      ]
+     },
+     "base": "aa6636a15106",
+     "prompt_v": 1,
+     "setting": "Physics classroom with ratemeter and thorium-228 sample",
+     "problems": [
+      "solver: The marks for part (b) are given as [0] although it has sub-parts with marks, and the paper stage mentions two sheets whereas one sheet is enough to show alpha;"
+     ],
+     "notes": [],
+     "solve": "problem",
+     "score": [
+      7,
+      7
+     ],
+     "ok": false
+    }
+   ],
+   "control": false,
+   "base": "aa6636a15106",
+   "calls": 10
+  },
+  {
+   "kind": "context",
+   "id": "p4-206",
+   "prep": {
+    "context": "Water has a specific heat capacity of 4200 J/(kg °C) and a boiling point of 100 °C.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "text": "State what is meant by boiling point."
+     },
+     {
+      "label": "(b)",
+      "marks": 0,
+      "text": "A mass of 0.30 kg of water at its boiling point is poured into a copper container which is initially at 11 °C. After a few seconds, the temperature of the container and the water are both 95 °C."
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "text": "Calculate the energy transferred from the water."
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "text": "Calculate the thermal capacity of the copper container."
+     },
+     {
+      "label": "(b)(iii)",
+      "marks": 3,
+      "text": "Water from the container evaporates and the temperature of the remaining water decreases slowly.\n\nExplain, in terms of molecules, why evaporation causes the temperature of the remaining water to decrease."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "points": [
+       "temperature at which liquid turns into gas"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "points": [
+       "(E =) mcΔT OR 0.30 × 4200 × (100 – 95)",
+       "6300 J"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "points": [
+       "(C =) E/ΔT OR 6300 / 84",
+       "75 J/°C"
+      ]
+     },
+     {
+      "label": "(b)(iii)",
+      "marks": 3,
+      "points": [
+       "molecules do work against attractive force as they evaporate",
+       "more energetic molecules more likely to escape",
+       "average energy of remaining molecules decreases"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.1252,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "variant": {
+      "context": "Ethanol has a specific heat capacity of 2400 J/(kg °C) and a boiling point of 78 °C.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by boiling point.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 temperature at which a liquid turns into a gas (throughout the liquid)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A mass of 0.25 kg of ethanol at its boiling point is poured into a steel beaker which is initially at 15 °C. After a few seconds, the temperature of the beaker and the ethanol are both 74 °C.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the energy transferred from the ethanol.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "E =",
+        "unit": "J",
+        "figure": 0,
+        "working": "0.25*2400*(78-74)",
+        "mark_points": [
+         "C1 (E =) mcΔT OR 0.25 × 2400 × (78 – 74)",
+         "A1 2400 J"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the thermal capacity of the steel beaker.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "C =",
+        "unit": "J/°C",
+        "figure": 0,
+        "working": "2400/(74-15)",
+        "mark_points": [
+         "C1 (C =) E/ΔT OR 2400 / (74 – 15) OR 2400 / 59 (ecf from (b)(i))",
+         "A1 41 J/°C (40.7 J/°C)"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "Ethanol from the beaker evaporates and the temperature of the remaining ethanol decreases slowly.\n\nExplain, in terms of molecules, why evaporation causes the temperature of the remaining ethanol to decrease.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 the more energetic molecules are more likely to escape from the surface",
+         "B1 molecules do work against the attractive forces of the other molecules as they leave",
+         "B1 the average kinetic energy of the remaining molecules decreases, so the temperature decreases"
+        ]
+       }
+      ],
+      "setting": "ethanol poured into a steel beaker",
+      "changed": [
+       "liquid water -> ethanol",
+       "specific heat capacity 4200 -> 2400 J/(kg °C)",
+       "boiling point 100 °C -> 78 °C",
+       "mass 0.30 kg -> 0.25 kg",
+       "copper container -> steel beaker",
+       "initial container temperature 11 °C -> 15 °C",
+       "final temperature 95 °C -> 74 °C",
+       "answers: energy 6300 J -> 2400 J; thermal capacity 75 -> 40.7 J/°C"
+      ]
+     },
+     "base": "22db30b4802f",
+     "prompt_v": 1,
+     "setting": "ethanol poured into a steel beaker",
+     "problems": [
+      "solver: The ethanol is stated to be at its boiling point (78 °C) but is poured into a beaker and cools; this is fine. However, the question is otherwise consistent, wit"
+     ],
+     "notes": [],
+     "solve": "problem",
+     "score": [
+      8,
+      8
+     ],
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "Water has a specific heat capacity of 4200 J/(kg °C) and a boiling point of 100 °C.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by boiling point.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 temperature at which a liquid turns into a gas (throughout the liquid)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "In a kitchen, 0.45 kg of water at its boiling point is poured into an iron frying pan which is initially at 18 °C. After a few seconds, the temperature of the pan and the water are both 92 °C.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the energy transferred from the water.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "E =",
+        "unit": "J",
+        "figure": 0,
+        "working": "0.45*4200*(100-92)",
+        "mark_points": [
+         "C1 (E =) mcΔT OR 0.45 × 4200 × (100 – 92)",
+         "A1 15 120 J (15 000 J)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the thermal capacity of the iron frying pan.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "C =",
+        "unit": "J/°C",
+        "figure": 0,
+        "working": "15120/(92-18)",
+        "mark_points": [
+         "C1 (C =) E/ΔT OR 15120 / (92 – 18) OR 15120 / 74 (ecf from (b)(i))",
+         "A1 204 J/°C (200 J/°C)"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "Water in the pan evaporates and the temperature of the remaining water decreases slowly.\n\nExplain, in terms of molecules, why evaporation causes the temperature of the remaining water to decrease.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 the more energetic molecules are more likely to escape from the surface",
+         "B1 molecules do work against the attractive forces of the other molecules as they leave",
+         "B1 the average kinetic energy of the remaining molecules decreases, so the temperature decreases"
+        ]
+       }
+      ],
+      "setting": "hot water poured into an iron frying pan in a kitchen",
+      "changed": [
+       "copper container -> iron frying pan",
+       "mass 0.30 kg -> 0.45 kg",
+       "initial pan temperature 11 °C -> 18 °C",
+       "final temperature 95 °C -> 92 °C",
+       "answers: energy 6300 J -> 15120 J; thermal capacity 75 -> 204 J/°C"
+      ]
+     },
+     "base": "22db30b4802f",
+     "prompt_v": 1,
+     "setting": "hot water poured into an iron frying pan in a kitchen",
+     "problems": [
+      "the wording is too close to the original: change the setting more"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "Water has a specific heat capacity of 4200 J/(kg °C) and a boiling point of 100 °C. A hiker is preparing a hot drink at a mountain camp.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by boiling point.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 temperature at which a liquid turns into a gas (throughout the liquid)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "The hiker pours 0.25 kg of water at its boiling point into a steel camping flask which is initially at 8 °C. After a few seconds, the temperature of the flask and the water are both 94 °C.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the energy transferred from the water.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "E =",
+        "unit": "J",
+        "figure": 0,
+        "working": "0.25*4200*(100-94)",
+        "mark_points": [
+         "C1 (E =) mcΔT OR 0.25 × 4200 × (100 – 94)",
+         "A1 6300 J"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the thermal capacity of the steel flask.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "thermal capacity =",
+        "unit": "J/°C",
+        "figure": 0,
+        "working": "0.25*4200*(100-94)/(94-8)",
+        "mark_points": [
+         "C1 (C =) E/ΔT OR 6300 / (94 – 8) OR 6300 / 86",
+         "A1 73 J/°C (73.3)"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "Some of the water in the flask evaporates and the temperature of the remaining water slowly decreases.\n\nExplain, in terms of molecules, why evaporation causes the temperature of the remaining water to decrease.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 the more energetic molecules are more likely to escape from the surface",
+         "B1 molecules do work against the attractive forces between molecules as they leave",
+         "B1 so the average (kinetic) energy of the remaining molecules decreases"
+        ]
+       }
+      ],
+      "setting": "Hiker with a steel camping flask",
+      "changed": [
+       "setting: hot drink at a mountain camp with steel flask instead of copper container",
+       "mass 0.30 kg -> 0.25 kg",
+       "initial container temperature 11 °C -> 8 °C",
+       "final temperature 95 °C -> 94 °C",
+       "answers recalculated: 6300 J, 73 J/°C"
+      ]
+     },
+     "base": "22db30b4802f",
+     "prompt_v": 1,
+     "setting": "Hiker with a steel camping flask",
+     "problems": [
+      "solver: Inconsistent: the water starts at its boiling point (100 °C) yet the final temperature is 94 °C, which is fine, but the question says water is at boiling point "
+     ],
+     "notes": [],
+     "solve": "problem",
+     "score": [
+      8,
+      8
+     ],
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "Acetone is a solvent used in a chemistry laboratory. It has a specific heat capacity of 2200 J/(kg °C) and a boiling point of 56 °C.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by boiling point.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 temperature at which a liquid turns into a gas (throughout the liquid)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A technician pours 0.40 kg of acetone at its boiling point into an aluminium dish which is initially at 11 °C. After a few seconds, the temperature of the dish and the acetone are both 50 °C.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the energy transferred from the acetone.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "E =",
+        "unit": "J",
+        "figure": 0,
+        "working": "0.40*2200*(56-50)",
+        "mark_points": [
+         "C1 (E =) mcΔT OR 0.40 × 2200 × (56 – 50)",
+         "A1 5280 J"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the thermal capacity of the aluminium dish.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "thermal capacity =",
+        "unit": "J/°C",
+        "figure": 0,
+        "working": "0.40*2200*(56-50)/(50-11)",
+        "mark_points": [
+         "C1 (C =) E/ΔT OR 5280 / (50 – 11) OR 5280 / 39",
+         "A1 135 J/°C (135.4)"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "Some of the acetone in the dish evaporates and the temperature of the remaining acetone slowly decreases.\n\nExplain, in terms of molecules, why evaporation causes the temperature of the remaining acetone to decrease.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 the more energetic molecules are more likely to escape from the surface",
+         "B1 molecules do work against the attractive forces between molecules as they leave",
+         "B1 so the average (kinetic) energy of the remaining molecules decreases"
+        ]
+       }
+      ],
+      "setting": "Laboratory acetone in an aluminium dish",
+      "changed": [
+       "substance: water -> acetone",
+       "specific heat capacity 4200 -> 2200 J/(kg °C)",
+       "boiling point 100 °C -> 56 °C",
+       "mass 0.30 kg -> 0.40 kg",
+       "container: copper -> aluminium",
+       "final temperature 95 °C -> 50 °C",
+       "answers recalculated: 5280 J, 135 J/°C"
+      ]
+     },
+     "base": "22db30b4802f",
+     "prompt_v": 1,
+     "setting": "Laboratory acetone in an aluminium dish",
+     "problems": [
+      "solver: The acetone is said to start at its boiling point of 56 °C, and the final temperature is 50 °C; it is assumed that no energy is lost to the surroundings and tha"
+     ],
+     "notes": [],
+     "solve": "problem",
+     "score": [
+      7,
+      8
+     ],
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "variant": {
+      "context": "Methanol is used as a fuel additive in a motor racing workshop. It has a specific heat capacity of 2500 J/(kg °C) and a boiling point of 65 °C.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by boiling point.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 temperature at which a liquid turns into a gas (throughout the liquid)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A mechanic pours 0.25 kg of methanol at its boiling point into a brass test canister which is initially at 12 °C. After a few seconds, the temperature of the canister and the methanol are both 60 °C.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the energy transferred from the methanol.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "E =",
+        "unit": "J",
+        "figure": 0,
+        "working": "0.25*2500*(65-60)",
+        "mark_points": [
+         "C1 (E =) mcΔT OR 0.25 × 2500 × (65 – 60)",
+         "A1 3125 J"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the thermal capacity of the brass canister.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "thermal capacity =",
+        "unit": "J/°C",
+        "figure": 0,
+        "working": "0.25*2500*(65-60)/(60-12)",
+        "mark_points": [
+         "C1 (C =) E/ΔT OR 3125 / (60 – 12) OR 3125 / 48",
+         "A1 65 J/°C (65.1)"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "Some of the methanol in the canister evaporates and the temperature of the remaining methanol slowly decreases.\n\nExplain, in terms of molecules, why evaporation causes the temperature of the remaining methanol to decrease.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 the more energetic molecules are more likely to escape from the surface",
+         "B1 molecules do work against the attractive forces between molecules as they leave",
+         "B1 so the average (kinetic) energy of the remaining molecules decreases"
+        ]
+       }
+      ],
+      "setting": "Methanol in a brass canister in a workshop",
+      "changed": [
+       "substance: water -> methanol",
+       "specific heat capacity 4200 -> 2500 J/(kg °C)",
+       "boiling point 100 °C -> 65 °C",
+       "mass 0.30 kg -> 0.25 kg",
+       "container: copper -> brass",
+       "initial container temperature 11 °C -> 12 °C",
+       "final temperature 95 °C -> 60 °C",
+       "answers recalculated: 3125 J, 65 J/°C"
+      ]
+     },
+     "base": "22db30b4802f",
+     "prompt_v": 1,
+     "setting": "Methanol in a brass canister in a workshop",
+     "problems": [
+      "solver: The question says the methanol starts at its boiling point (65 °C), yet it is also said to evaporate and cool slowly, and the energy transfer in (b)(ii) assumes"
+     ],
+     "notes": [],
+     "solve": "problem",
+     "score": [
+      7,
+      8
+     ],
+     "ok": false
+    }
+   ],
+   "control": false,
+   "base": "22db30b4802f",
+   "calls": 10
+  },
+  {
+   "kind": "both",
+   "id": "p4-3",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "text": "Define acceleration."
+     },
+     {
+      "label": "(b)",
+      "marks": 0,
+      "text": "A train has a total mass of 520 000 kg. The train accelerates at 1.1 m/s^2."
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "text": "Calculate the time taken for the train to increase its speed from 15 m/s to 28 m/s."
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "text": "Calculate the force required to produce an acceleration of 1.1 m/s^2 for this train."
+     },
+     {
+      "label": "(b)(iii)",
+      "marks": 1,
+      "text": "The train uses electric motors.\n\nExplain why the force on the train due to the motors is greater than the value calculated in (ii)."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "points": [
+       "change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "points": [
+       "12 s",
+       "(Δt =) Δv / a OR 13 / 1.1"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "points": [
+       "570 000 N",
+       "F = ma OR (F =) ma OR (F =) 520 000 × 1.1"
+      ]
+     },
+     {
+      "label": "(b)(iii)",
+      "marks": 1,
+      "points": [
+       "(additional force is needed to overcome) friction OR air resistance OR drag"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0629,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "both",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Define acceleration.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A cargo aircraft has a total mass of 240 000 kg. During take-off along a runway the aircraft accelerates at 2.4 m/s^{2}.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the time taken for the aircraft to increase its speed from 18 m/s to 55 m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "t =",
+        "unit": "s",
+        "figure": 0,
+        "working": "(55-18)/2.4",
+        "mark_points": [
+         "C1: (Δt =) Δv / a OR 37 / 2.4",
+         "A1: 15 s (15.4 s)"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the force required to produce an acceleration of 2.4 m/s^{2} for this aircraft.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "F =",
+        "unit": "N",
+        "figure": 0,
+        "working": "240000*2.4",
+        "mark_points": [
+         "C1: F = ma OR (F =) 240 000 × 2.4",
+         "A1: 580 000 N (576 000 N)"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "The aircraft is driven by jet engines.\n\nExplain why the force on the aircraft due to the engines is greater than the value calculated in (ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: (additional force is needed to overcome) friction OR air resistance OR drag"
+        ]
+       }
+      ],
+      "setting": "Cargo aircraft taking off with jet engines",
+      "changed": [
+       "train -> cargo aircraft",
+       "electric motors -> jet engines",
+       "mass 520 000 kg -> 240 000 kg",
+       "acceleration 1.1 m/s^2 -> 2.4 m/s^2",
+       "speeds 15 m/s to 28 m/s -> 18 m/s to 55 m/s",
+       "time 12 s -> 15 s",
+       "force 570 000 N -> 580 000 N"
+      ]
+     },
+     "base": "1714de40e095",
+     "prompt_v": 1,
+     "setting": "Cargo aircraft taking off with jet engines",
+     "problems": [],
+     "notes": [
+      "check: Every part keeps the same command word and number of steps. Check the mark scheme answers: 37/2.4 = 15.4 s and 240 000 × 2.4 = 576 000 N, so"
+     ],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "ok": true,
+     "images": [
+      "alternatives-structured-pilot2-images/physics-p4-p4-3-both-1-q1.png",
+      "alternatives-structured-pilot2-images/physics-p4-p4-3-both-1-ms1.png"
+     ]
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by acceleration.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "An electric passenger ferry has a total mass of 360 000 kg. When leaving a harbour the ferry accelerates at 0.75 m/s^{2}.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the time taken for the ferry to increase its speed from 2.5 m/s to 9.4 m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "t =",
+        "unit": "s",
+        "figure": 0,
+        "working": "(9.4-2.5)/0.75",
+        "mark_points": [
+         "C1: (Δt =) Δv / a OR 6.9 / 0.75",
+         "A1: 9.2 s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the force required to produce an acceleration of 0.75 m/s^{2} for this ferry.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "F =",
+        "unit": "N",
+        "figure": 0,
+        "working": "360000*0.75",
+        "mark_points": [
+         "C1: F = ma OR (F =) 360 000 × 0.75",
+         "A1: 270 000 N"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "The ferry is driven by electric motors turning propellers.\n\nExplain why the force on the ferry due to the propellers is greater than the value calculated in (ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: (additional force is needed to overcome) water resistance OR drag OR friction OR air resistance"
+        ]
+       }
+      ],
+      "setting": "Electric passenger ferry leaving a harbour",
+      "changed": [
+       "train -> electric ferry",
+       "mass 520 000 kg -> 360 000 kg",
+       "acceleration 1.1 m/s^2 -> 0.75 m/s^2",
+       "speeds 15 m/s to 28 m/s -> 2.5 m/s to 9.4 m/s",
+       "time 12 s -> 9.2 s",
+       "force 570 000 N -> 270 000 N",
+       "(iii) friction/air resistance wording -> water resistance, propellers"
+      ]
+     },
+     "base": "1714de40e095",
+     "prompt_v": 1,
+     "setting": "Electric passenger ferry leaving a harbour",
+     "problems": [],
+     "notes": [
+      "check: skills or steps differ from the original (Part (a) changes the command word from 'Define' to 'State what is meant by', which is a minor change)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "ok": true
+    }
+   ],
+   "control": false,
+   "base": "1714de40e095",
+   "calls": 5
+  },
+  {
+   "kind": "both",
+   "id": "p4-366",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 2,
+      "text": "Sound waves have compressions and rarefactions.\n\nExplain what is meant by compression and rarefaction.\n\ncompression\nrarefaction"
+     },
+     {
+      "label": "(b)",
+      "marks": 1,
+      "text": "We can see light from the Sun but we cannot hear any sound from it.\n\nState the reason for this."
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "text": "During a thunderstorm, an observer sees the lightning almost immediately but hears the sound of the thunder several seconds later. The thunder and lightning are produced at the same time.\n\nThe sound of the thunder is heard 9.0 s after the lightning is seen. The speed of sound in air is 340 m / s.\n\nCalculate the distance from the thunderstorm to the observer."
+     },
+     {
+      "label": "(d)",
+      "marks": 3,
+      "text": "In a lightning strike, there is a current of 3.0 × 10^4 A for 48 ms.\n\nCalculate the charge that flows."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 2,
+      "points": [
+       "(region where) particles are close(r) together (than normal) OR (region where) there is a great(er) pressure (than normal)",
+       "(region where) particles are further / far apart (than normal) OR (region where) there is a low(er) pressure (than normal)"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 1,
+      "points": [
+       "light does not need a medium to travel through OR sound needs a medium to travel through (and there is no medium between Sun and Earth)"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "points": [
+       "3100 m OR 3.1 km",
+       "v = s / t OR (s =) vt OR 340 × 9"
+      ]
+     },
+     {
+      "label": "(d)",
+      "marks": 3,
+      "points": [
+       "1400 C",
+       "I = Q / t OR (Q =) I t OR 3.0 × 10^4 × 48 × 10^-3",
+       "(t =) 48 × 10^-3 OR (t =) 4.8 × 10^-2 OR (t =) 0.048 SEEN"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.1157,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "both",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "A sound wave travelling through a metal rod consists of compressions and rarefactions.\n\nExplain what is meant by compression and rarefaction.\n\ncompression\n\nrarefaction",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "compression: (region where) particles are close(r) together (than normal) OR (region where) there is a great(er) pressure (than normal)",
+         "rarefaction: (region where) particles are further / far apart (than normal) OR (region where) there is a low(er) pressure (than normal)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A astronomer sees a firework display on a distant star-like flare in space through a telescope, but cannot hear any sound from it.\n\nState the reason for this.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "sound needs a medium to travel through (and there is no medium / there is a vacuum in space) OR light does not need a medium to travel through"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "A farmer in a field sees a flash of lightning almost immediately but hears the thunder several seconds later. The flash and the thunder are produced at the same time.\n\nThe thunder is heard 6.5 s after the flash is seen. The speed of sound in air is 340 m / s.\n\nCalculate the distance from the lightning to the farmer.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "distance =",
+        "unit": "m",
+        "figure": 0,
+        "working": "340*6.5",
+        "mark_points": [
+         "C1: v = s / t OR (s =) vt OR 340 × 6.5",
+         "A1: 2200 m OR 2.2 km (2210 m accept)"
+        ]
+       },
+       {
+        "label": "(d)",
+        "text": "In a lightning strike on a tall mast, there is a current of 2.4 × 10^{4} A for 65 ms.\n\nCalculate the charge that flows.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "Q =",
+        "unit": "C",
+        "figure": 0,
+        "working": "2.4*10^4*65*10^-3",
+        "mark_points": [
+         "C1: I = Q / t OR (Q =) I t",
+         "C1: (t =) 65 × 10^-3 OR 6.5 × 10^-2 OR 0.065 SEEN",
+         "A1: 1600 C (1560 C accept)"
+        ]
+       }
+      ],
+      "setting": "Farm field and metal rod; astronomer watching a flare in space",
+      "changed": [
+       "time delay 9.0 s -> 6.5 s",
+       "distance answer 3100 m -> 2210 m",
+       "current 3.0 × 10^4 A -> 2.4 × 10^4 A",
+       "time 48 ms -> 65 ms",
+       "charge 1400 C -> 1560 C",
+       "setting: sound in a metal rod, farmer in a field, mast struck, flare in space"
+      ]
+     },
+     "base": "a3bbc5800663",
+     "prompt_v": 1,
+     "setting": "Farm field and metal rod; astronomer watching a flare in space",
+     "problems": [
+      "solver: The question is inconsistent in (b): a firework display on a star-like flare in space is unrealistic, and fireworks are not seen from a distant star; also, (d) "
+     ],
+     "notes": [],
+     "solve": "problem",
+     "score": [
+      8,
+      8
+     ],
+     "ok": false
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "A sound wave travelling through the air from a loudspeaker consists of compressions and rarefactions.\n\nExplain what is meant by compression and rarefaction.\n\ncompression\n\nrarefaction",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "compression: (region where) particles are close(r) together (than normal) OR (region where) there is a great(er) pressure (than normal)",
+         "rarefaction: (region where) particles are further / far apart (than normal) OR (region where) there is a low(er) pressure (than normal)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Astronauts on the Moon can see the Earth, but they cannot hear any sound from it.\n\nState the reason for this.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "sound needs a medium to travel through (and there is no medium / there is a vacuum between Earth and Moon) OR light does not need a medium to travel through"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "A sailor on a ship sees a flash of lightning over the sea almost immediately but hears the thunder several seconds later. The flash and the thunder are produced at the same time.\n\nThe thunder is heard 12 s after the flash is seen. The speed of sound in air is 340 m / s.\n\nCalculate the distance from the lightning to the ship.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "distance =",
+        "unit": "m",
+        "figure": 0,
+        "working": "340*12",
+        "mark_points": [
+         "C1: v = s / t OR (s =) vt OR 340 × 12",
+         "A1: 4100 m OR 4.1 km (4080 m accept)"
+        ]
+       },
+       {
+        "label": "(d)",
+        "text": "In a lightning strike on a ship's mast, there is a current of 2.0 × 10^{4} A for 36 ms.\n\nCalculate the charge that flows.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "Q =",
+        "unit": "C",
+        "figure": 0,
+        "working": "2.0*10^4*36*10^-3",
+        "mark_points": [
+         "C1: I = Q / t OR (Q =) I t",
+         "C1: (t =) 36 × 10^-3 OR 3.6 × 10^-2 OR 0.036 SEEN",
+         "A1: 720 C"
+        ]
+       }
+      ],
+      "setting": "Loudspeaker, astronauts on the Moon, sailor at sea, ship's mast",
+      "changed": [
+       "time delay 9.0 s -> 12 s",
+       "distance answer 3100 m -> 4080 m",
+       "current 3.0 × 10^4 A -> 2.0 × 10^4 A",
+       "time 48 ms -> 36 ms",
+       "charge 1400 C -> 720 C",
+       "setting: loudspeaker, astronauts, ship at sea"
+      ]
+     },
+     "base": "a3bbc5800663",
+     "prompt_v": 1,
+     "setting": "Loudspeaker, astronauts on the Moon, sailor at sea, ship's mast",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 2 (b) contradicts its own question context: a star-like flare in space seen through a telescope is odd but the scheme still applies. S",
+      "check: Every part keeps the original's skills, command words and number of steps. The context is changed (Moon/Earth, ship), and the numbers are 12"
+     ],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "ok": true
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A fireworks display is watched from a field some distance away. An electrical test is also carried out on a nearby generator.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Sound waves travelling through air contain compressions and rarefactions.\n\nExplain what is meant by a compression and by a rarefaction.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "compression: (region where) particles are close(r) together (than normal) OR (region of) high(er) pressure",
+         "rarefaction: (region where) particles are further / far apart (than normal) OR (region of) low(er) pressure"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "We can see light from distant stars but we cannot hear any sound from them.\n\nState the reason for this.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "light does not need a medium to travel through OR sound needs a medium to travel through (and there is no medium / there is a vacuum between the stars and Earth)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "At the display, an observer sees the flash of a firework rocket exploding almost immediately but hears the bang several seconds later. The flash and the bang are produced at the same time.\n\nThe bang is heard 6.5 s after the flash is seen. The speed of sound in air is 340 m / s.\n\nCalculate the distance from the exploding rocket to the observer.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "distance =",
+        "unit": "m",
+        "figure": 0,
+        "working": "340*6.5",
+        "mark_points": [
+         "C1: v = s / t OR s = vt OR 340 × 6.5",
+         "A1: 2200 m OR 2.2 km (accept 2210 m)"
+        ]
+       },
+       {
+        "label": "(d)",
+        "text": "During a high-voltage test on the generator, an electrical discharge gives a current of 5.0 × 10^{3} A for 24 ms.\n\nCalculate the charge that flows.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "charge =",
+        "unit": "C",
+        "figure": 0,
+        "working": "5000*0.024",
+        "mark_points": [
+         "C1: I = Q / t OR Q = I t",
+         "C1: t = 24 × 10^{-3} OR 2.4 × 10^{-2} OR 0.024 SEEN (conversion of ms to s)",
+         "A1: 120 C"
+        ]
+       }
+      ],
+      "setting": "Fireworks display and a generator discharge test",
+      "changed": [
+       "setting: thunderstorm and lightning -> firework display and electrical discharge test",
+       "(b): Sun -> distant stars",
+       "time delay 9.0 s -> 6.5 s",
+       "distance answer 3100 m -> 2200 m",
+       "current 3.0 × 10^4 A -> 5.0 × 10^3 A",
+       "time 48 ms -> 24 ms",
+       "charge 1400 C -> 120 C",
+       "speed of sound 340 m/s kept as a physical constant"
+      ]
+     },
+     "base": "a3bbc5800663",
+     "prompt_v": 1,
+     "setting": "Fireworks display and a generator discharge test",
+     "problems": [],
+     "notes": [
+      "check: examiner said: Sheet 2(d): the mark scheme answer of 120 C is correct (5.0e3 x 0.024 = 120), so no error there. Sheet 3(d): the scheme's 650 C is a rounded"
+     ],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "ok": true
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "Blasting takes place in a quarry. Workers in a village see each blast and later hear it. In a nearby steel works an electric arc furnace is switched on.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "A sound wave passing through air is a series of compressions and rarefactions.\n\nState what each of these two terms describes.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "compression: (region where) particles are close(r) together (than normal) OR (region of) greater pressure",
+         "rarefaction: (region where) particles are further / far apart (than normal) OR (region of) lower pressure"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "An astronomer on Earth sees a star explode through a telescope but hears no sound from the explosion.\n\nState the reason for this.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "light does not need a medium to travel through OR sound needs a medium to travel through (and there is no medium / there is a vacuum between the star and Earth)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "A worker in the village sees the flash of a blast almost immediately but hears the bang much later. The flash and the bang are produced at the same time.\n\nThe bang is heard 12 s after the flash is seen. The speed of sound in air is 340 m / s.\n\nCalculate the distance from the quarry blast to the worker.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "distance =",
+        "unit": "m",
+        "figure": 0,
+        "working": "340*12",
+        "mark_points": [
+         "C1: v = s / t OR s = vt OR 340 × 12",
+         "A1: 4100 m OR 4.1 km (accept 4080 m)"
+        ]
+       },
+       {
+        "label": "(d)",
+        "text": "In the arc furnace, there is a current of 1.8 × 10^{4} A for 36 ms.\n\nCalculate the charge that flows.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "charge =",
+        "unit": "C",
+        "figure": 0,
+        "working": "18000*0.036",
+        "mark_points": [
+         "C1: I = Q / t OR Q = I t",
+         "C1: t = 36 × 10^{-3} OR 3.6 × 10^{-2} OR 0.036 SEEN (conversion of ms to s)",
+         "A1: 650 C (accept 648 C)"
+        ]
+       }
+      ],
+      "setting": "Quarry blasting and a steel works arc furnace",
+      "changed": [
+       "setting: thunderstorm and lightning -> quarry blast and arc furnace",
+       "(b): Sun -> exploding star seen through a telescope",
+       "time delay 9.0 s -> 12 s",
+       "distance answer 3100 m -> 4100 m",
+       "current 3.0 × 10^4 A -> 1.8 × 10^4 A",
+       "time 48 ms -> 36 ms",
+       "charge 1400 C -> 650 C",
+       "speed of sound 340 m/s kept as a physical constant"
+      ]
+     },
+     "base": "a3bbc5800663",
+     "prompt_v": 1,
+     "setting": "Quarry blasting and a steel works arc furnace",
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [
+      "check: examiner said: Sheet 2(d): the mark scheme answer of 120 C is correct (5.0e3 x 0.024 = 120), so no error there. Sheet 3(d): the scheme's 650 C is a rounded",
+      "check: skills or steps differ from the original (Part (a) changes the command word from 'Explain what is meant by' to 'State what each of these two t)"
+     ],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "a3bbc5800663",
+   "calls": 10
+  }
+ ],
+ "usd": 0.7467
+}
