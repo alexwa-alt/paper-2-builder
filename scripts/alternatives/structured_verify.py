@@ -93,7 +93,7 @@ def clean_working(w, mark_points):
     except (ValueError, KeyError, ZeroDivisionError, OverflowError):
         if "=" not in w:
             raise
-    first_error = None
+    first_error, first_ok = None, None
     for seg in w.split("="):
         seg = seg.strip()
         try:
@@ -103,12 +103,30 @@ def clean_working(w, mark_points):
             continue
         if has_value(val, mark_points):
             return val, seg
+        first_ok = first_ok or (val, seg)
+    if first_ok:
+        return first_ok            # a real expression whose value no mark point shows: the caller reports that clearly
     raise ValueError(str(first_error or "no expression"))
+
+
+def fix_figures(var):
+    """Mechanical slips in figure use that code can put right without asking the AI again: a circuit with no supply kind, and a
+    plotting part that is not tied to the (only) grid figure."""
+    figs = var.get("figures") or []
+    for f in figs:
+        if f.get("kind") == "circuit" and f.get("supply") not in ("cell", "battery", "dc", "ac"):
+            f["supply"] = "battery" if any("battery" in str(c).lower() for c in (var.get("context") or "").split()) else "dc"
+    grids = [k for k, f in enumerate(figs, 1) if f.get("kind") == "grid"]
+    if len(grids) == 1:
+        for p in var.get("parts") or []:
+            if p.get("answer") == "grid" and p.get("figure") != grids[0]:
+                p["figure"] = grids[0]
+    return var
 
 
 def check_structure(orig, var):
     """(problems, var) where var is the variant with the generator's quiet clean-ups applied. orig: the `prep` of the original."""
-    q = copy.deepcopy(var)
+    q = fix_figures(copy.deepcopy(var))
     shown = unicodeize_all(q)                      # the generator's checks read powers as printed: 10⁻⁴, not 10^{-4}
     shown.update(subpoints=["x"], skills=["x"], difficulty=2, summary="x")
     for p in shown["parts"]:
@@ -188,7 +206,10 @@ def check_numbers(orig, var):
         problems.append("the original has no numbers to change")
         return problems
     kept = before & after
-    if len(kept) > len(before) / 2:
+    # A question with a graph or circuit has fixed set-up values (time points, axis steps) that rightly stay, so there it is enough
+    # that most of the numbers changed and that every calculated answer changed (checked below).
+    limit = 0.75 if orig.get("figures") else 0.5
+    if len(kept) > len(before) * limit:
         problems.append(f"most of the original's numbers are still there ({', '.join(f'{k:g}' for k in sorted(kept)[:5])}): change the inputs")
     # every calculation answer of the original must be gone from the variant's mark scheme (as a value of the matching part)
     old_scheme = {s["label"]: s["points"] for s in orig["scheme"]}
