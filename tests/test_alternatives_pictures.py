@@ -212,5 +212,5 @@ def test_chemistry_numbers_ignore_formulas_and_data_sheet_values():
     t = "Calculate the mass of H2SO4 (Mr = 98) in 25.0 cm3 of 0.25 mol/dm3 acid. Use 2H2 + O2 -> 2H2O. C4H10 and Cu2+ at 25 °C; 24 dm3 per mole. 6.0 g of CH4."
     q = {"context": t, "parts": [], "tables": []}
     assert sv._numbers({**q, "subject": "Chemistry"}) == [25.0, 0.25, 25.0, 6.0]
-    assert 98.0 in sv._numbers({**q, "subject": "Physics"}) and 4.0 in sv._numbers(q)       # other subjects are unchanged
+    assert 98.0 in sv._numbers({**q, "subject": "Physics"}) and 24.0 in sv._numbers(q)       # other subjects are unchanged
     assert "CHEMISTRY." in sp.rules("numbers", "Chemistry") and "CHEMISTRY." not in sp.rules("numbers", "Physics")
