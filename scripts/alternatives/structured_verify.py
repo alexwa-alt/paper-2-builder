@@ -370,6 +370,9 @@ def check_structure(orig, var):
         if e.startswith("describe the investigation") and len(orig.get("context", "")) < 40:
             continue
         old = (orig.get("tables") or [[]])[0]
+        mh = re.match(r"write the Table 1 heading '(.*)' as 'quantity / unit'", e)
+        if mh and mh.group(1).strip().lower() in {str(h).strip().lower() for h in (old[0] if old else [])}:
+            continue                                           # the original names that column the same way (a year, a count): no unit to give
         if e.startswith("keep Table 1 to at most") and len(q.get("table") or []) <= len(old):
             continue                                           # a table as long as the original's is as long as it needs to be
         if e == "Table 1 has empty cells but no part asks the student to complete it" and any(c == "" for r in old[1:] for c in r):
@@ -396,7 +399,7 @@ def check_structure(orig, var):
             if p["marks"] != o["marks"]:
                 problems.append(f"part {p['label']} must be worth {o['marks']} marks like the original, not {p['marks']}")
     text = " ".join([q["context"], *[p["text"] for p in q["parts"]], *[m for p in q["parts"] for m in p["mark_points"]]])
-    if ELLIPSIS.search(text):
+    if ELLIPSIS.search(text) and not ELLIPSIS.search(_all_text(orig)):      # an original with "... mol/dm3" answer blanks keeps them
         problems.append("the text contains '...': write everything out in full")
     return problems, q
 

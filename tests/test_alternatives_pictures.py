@@ -226,3 +226,25 @@ def test_a_table_as_long_as_the_originals_and_its_blank_cells_are_allowed():
     assert not any("at most" in p for p in problems)
     var["table"] = [list(r) for r in rows] + [["m11", "11"]]
     assert any("at most" in p for p in sv.check_structure(orig, var)[0])      # only up to the original's length is allowed
+
+
+def test_dotted_answer_blanks_are_kept_when_the_original_has_them():
+    mk = lambda txt: {"context": "A solution.", "table": [], "figures": [], "setting": "x",
+                      "parts": [{"label": "(a)", "marks": 1, "text": txt, "mark_points": ["B1 5"], "answer": "lines", "lines": 1}]}
+    orig = {"context": "A solution.", "tables": [], "figures": [], "scheme": [{"label": "(a)", "marks": 1, "points": ["B1 5"]}],
+            "parts": [{"label": "(a)", "marks": 1, "text": "Concentration ... mol/dm3"}]}
+    assert not any("..." in p for p in sv.check_structure(orig, mk("Concentration ... mol/dm3"))[0])
+    plain = {**orig, "parts": [{"label": "(a)", "marks": 1, "text": "Concentration"}]}
+    out = sv.check_structure(plain, mk("Concentration ... mol/dm3"))
+    assert not any("..." in p for p in out[0]) and "..." not in out[1]["parts"][0]["text"]      # not in the original: quietly dropped
+
+
+def test_a_numeric_column_headed_as_in_the_original_needs_no_unit():
+    rows = [["year", "number of hydrocarbons"], ["1990", "4"], ["2000", "6"]]
+    orig = {"context": "c", "tables": [rows], "figures": [], "scheme": [{"label": "(a)", "marks": 1, "points": ["B1 5"]}],
+            "parts": [{"label": "(a)", "marks": 1, "text": "Explain."}]}
+    var = {"context": "c2", "table": [["year", "number of hydrocarbons"], ["1991", "5"], ["2001", "7"]], "figures": [], "setting": "x",
+           "parts": [{"label": "(a)", "marks": 1, "text": "Explain.", "mark_points": ["B1 5"], "answer": "lines", "lines": 1}]}
+    assert not any("heading" in p for p in sv.check_structure(orig, var)[0])
+    var["table"][0][0] = "decade"
+    assert any("heading 'decade'" in p for p in sv.check_structure(orig, var)[0])

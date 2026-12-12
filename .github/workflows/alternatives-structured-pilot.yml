@@ -49,6 +49,9 @@ on:
         type: choice
         options: ["no", "yes"]
         default: "no"
+      ids:
+        description: "Only these question ids, comma-separated (e.g. p4-141,p4-48); numbers and context are tested for each. Empty = the usual sample"
+        default: ""
       offset:
         description: "0 to 1: pick other questions than a run with 0"
         default: "0"
@@ -115,13 +118,14 @@ jobs:
           BENCH: ${{ inputs.bench }}
           WORKERS: ${{ inputs.workers }}
           OFFSET: ${{ inputs.offset }}
+          IDS: ${{ inputs.ids }}
           STORE: ${{ inputs.store }}
           COMPACT: ${{ inputs.compact }}
           PARALLEL: ${{ inputs.parallel }}
           NAME: ${{ inputs.name }}
         run: |
           python scripts/alternatives_structured_pilot.py --bank "$BANK" --both "$BOTH" --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
-            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --e2e "$E2E" --bench "$BENCH" --workers "$WORKERS" --offset "$OFFSET" $([ "$STORE" = yes ] && echo --store-out pilot-store.json) $([ "$COMPACT" = yes ] && echo --compact) --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
+            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --e2e "$E2E" --bench "$BENCH" --workers "$WORKERS" --offset "$OFFSET" --ids "$IDS" $([ "$STORE" = yes ] && echo --store-out pilot-store.json) $([ "$COMPACT" = yes ] && echo --compact) --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
       - name: Show the report
         if: ${{ inputs.merge_from == '' }}
         run: |

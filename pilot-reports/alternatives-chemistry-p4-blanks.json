@@ -1,0 +1,776 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 8,
+   "applicable": 8,
+   "not_applicable": {},
+   "got_enough": 8,
+   "variants": 22,
+   "ok": 16,
+   "agree": 9,
+   "uncertain": 5,
+   "control_wrong": 3,
+   "usd": 3.835,
+   "calls": 56,
+   "reasons": [
+    [
+     "every calculated answer is the same as the original's: the values did not change",
+     2
+    ],
+    [
+     "part (b)(iii) asks for a plot: give it a figure of kind 'grid' and its number",
+     2
+    ],
+    [
+     "part (d)(i) uses Fig. 1, which is not given",
+     2
+    ]
+   ]
+  },
+  "context": {
+   "questions": 5,
+   "applicable": 5,
+   "not_applicable": {},
+   "got_enough": 5,
+   "variants": 16,
+   "ok": 10,
+   "agree": 6,
+   "uncertain": 4,
+   "control_wrong": 2,
+   "usd": 3.457,
+   "calls": 47,
+   "reasons": [
+    [
+     "the picture's values (25) are missing from the text: state every value the picture showed in words",
+     2
+    ],
+    [
+     "part (b)(iii) asks for a plot: give it a figure of kind 'grid' and its number",
+     2
+    ],
+    [
+     "the wording is too close to the original: change the setting more",
+     1
+    ],
+    [
+     "the blind solver lost marks on calculation part (c)(iv)",
+     1
+    ]
+   ]
+  },
+  "both": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p4-48",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-141",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: The titre-agreement tolerance in (c)(iii) is 0.1 cm3 instead of the original 0.2 cm3. Both are acceptable, but the original mark scheme says 0.2."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      11,
+      12
+     ],
+     "notes": [
+      "check: the solver raised a concern: In (c)(ii), the answer is yellow to red (or orange); in (c)(i) a 30.0 cm3 pipette is unusual, since standard pipettes are 25.0 cm3, so the volume is slightly unrealistic.",
+      "check: The tolerance in (c)(iii) is 0.1 cm3 instead of 0.2 cm3. The melting point is changed to 880 °C, which is not realistic for NaCl (801 °C) but does not affect the answers."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-191",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "every calculated answer is the same as the original's: the values did not change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "every calculated answer is the same as the original's: the values did not change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: the solver raised a concern: Note: with x = 5 the sample is MgSO4•5H2O, but the common stable hydrate is MgSO4•7H2O; the data given are still self-consistent and give x = 5."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-198",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      17,
+      17
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      17,
+      17
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-259",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: The ammonia column header carries a stray '/ 1000 cm3' (minor formatting oddity). The 2014 lowest pollutant is ammonia (8.4), and the other values give the same answers as the original."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: The ammonia column header carries a stray '/ 1000 cm3' (minor formatting oddity). The lowest pollutant in 2008 is hydrocarbons, so the (a)(i) answer differs from the original's, which is fine.",
+      "check: the mark scheme was corrected after review ((a)(i) 'hydrocarbons' is wrong: 2008 values are ammonia 12.1, hydrocarbons 7.5, oxides of nitrogen 16.8, particulates...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-284",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(iii) asks for a plot: give it a figure of kind 'grid' and its number"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(iii) asks for a plot: give it a figure of kind 'grid' and its number"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: The graph is described in words and Fig. 1 is a blank grid, so students sketch on axes without seeing the original curve. This applies to all variants. The mark scheme also has a stray '(b) [0]' line."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: The graph is described in words and Fig. 1 is a blank grid, so students sketch on axes without seeing the original curve. The mark scheme also has a stray '(b) [0]' line."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "concern",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: the solver raised a concern: The graph in Fig. 1 is described only in words and is not shown, so the sketch in (b)(iii) is described rather than drawn.",
+      "check: The graph is described in words and Fig. 1 is a blank grid, so students sketch on axes without seeing the original curve. The mark scheme also has a stray '(b) [0]' line."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-308",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (d)(i) uses Fig. 1, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (d)(i) uses Fig. 1, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      16,
+      16
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      16,
+      16
+     ],
+     "notes": [
+      "check: Ethanoic acid pH changed to 5, which is not a realistic pH for a typical acid solution but does not affect any answer."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "agree",
+     "score": [
+      16,
+      16
+     ],
+     "notes": [
+      "check: Ethanoic acid pH is 2, only 1 above HNO3 at pH 1; the answer to (d)(i) is still HNO3 but the distinction is slightly finer."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-406",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The scaling is a simple halving (1200 to 600 cm3), which is slightly easier than the original's 1750/1000 scaling, but it is still a single-step calculation."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-176",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 12,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      5,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (Part (b)(iii) changes from drawing an X on a diagram to stating an outlet number from a text description, so the command word and skill...)",
+      "check: the mark scheme was corrected after review (The stray line '(b) [0]' has no corresponding question part and should be removed. The (a) working is correct (P = 3...)",
+      "check: the mark scheme was corrected after review (Fuel P gives 6/2 = 3 °C/g, which is correct, but the scheme also shows a stray '(b) [0]' line. That line is not a real...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      5,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (Part (b)(iii) changes from drawing an X on a diagram to stating an outlet number from a text description, so the command word and skill...)",
+      "check: the mark scheme was corrected after review (The stray line '(b) [0]' has no corresponding question part and should be removed. The (a) working is correct (C = 3...)",
+      "check: the mark scheme was corrected after review (The scheme includes a stray '(b) [0]' line, which is not a real answer and should be removed. All worked values are...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-141",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 11,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the wording is too close to the original: change the setting more"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (c)(iv)"
+     ],
+     "solve": "disagree",
+     "score": [
+      0,
+      12
+     ],
+     "notes": [],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      12
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (Part (a)(i) command word changed from 'Describe' to 'Explain' and asks for particles and forces, which is slightly more demanding....)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (Command words changed in (a)(ii) ('Explain' instead of 'Describe') and (b)(i)/(b)(ii) (wording changed from 'Name'/'Explain' to 'What...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-198",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 10,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      17,
+      17
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Only the context wording changes (fertiliser company, technician, table sugar); all values, command words and steps are unchanged. The mark scheme adds accepted alternatives, e.g. 400-450 °C, which..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the picture's values (25) are missing from the text: state every value the picture showed in words"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      17,
+      17
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Fig. 1 is replaced by a text description, and the sugar is changed to glucose. The barium ions are now described as 'acidified', which is a harmless addition. The mark scheme also accepts 400-500 °C..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the picture's values (25) are missing from the text: state every value the picture showed in words"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-284",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(iii) asks for a plot: give it a figure of kind 'grid' and its number"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(iii) asks for a plot: give it a figure of kind 'grid' and its number"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: Fig. 1 now has numerical data and a separate blank grid (Fig. 2) for the sketch, and t1 and t2 are given as 10 s and 90 s. The skills and number of steps are unchanged. The curve plateaus at about 72..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: The data and figures are now numerical, and the calculation uses 25 cm3 and 60 cm3. The steps are the same. The curve plateaus at about 60 cm3, consistent with part (c)."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: Numerical graph data are provided, with 50 cm3 and 96 cm3 in the calculation. The steps are the same and the number of marks is unchanged. The plateau of about 96 cm3 matches part (c)."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-406",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The scaling factor changes from 1.75 to 2.5, which is slightly easier to compute. Part (a)(i) uses 'Give' in place of 'State'; this is equivalent."
+     ],
+     "kind": "context"
+    }
+   ]
+  }
+ ],
+ "usd": 1.9625
+}
