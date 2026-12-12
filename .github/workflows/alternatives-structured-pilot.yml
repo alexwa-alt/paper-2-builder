@@ -34,9 +34,9 @@ on:
         description: "Spending cap in US dollars (it stops starting new questions once this is spent)"
         default: "2.5"
       figures:
-        description: "none = no figure; redrawable = also graphs, scales and circuits; only = just the graph/scale/circuit questions; pictures = questions whose original picture is kept or put into words; all = every kind"
+        description: "none = no figure; redrawable = also graphs, scales and circuits; only = just the graph/scale/circuit questions; pictures = questions whose original picture is kept or put into words; mixed = questions with a redrawn graph/circuit plus other pictures; new = only the questions the newer picture rules unlocked; all = every kind"
         type: choice
-        options: [none, redrawable, only, pictures, all]
+        options: [none, redrawable, only, pictures, mixed, new, all]
         default: "none"
       e2e:
         description: "Questions for the end-to-end test of the website job (run twice; the second run must be free). 0 = skip"

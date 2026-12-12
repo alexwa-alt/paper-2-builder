@@ -16,34 +16,68 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from .structured_audit import classify
+from .structured_audit import REDRAWABLE, classify
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 SITE = ROOT / "site"
-MAX_FIGURES = 2
+MAX_FIGURES = 4
 DIGIT = re.compile(r"\d")
 MEASURE = re.compile(r"\b(protractor|ruler|to scale|scale drawing|micrometer|vernier|squared paper|graph paper|axes|photograph|photo)\b", re.I)
 ON_PICTURE = re.compile(r"\b(draw|sketch|complete|add|label|mark|continue|construct|trace|extend|shade|show)\b[^.?]{0,80}\b(on|in|to) (the )?(Fig|diagram|picture|figure)", re.I)
 
 
+NOT_TO_SCALE = re.compile(r"\(?\bnot (?:drawn )?to scale\b\)?", re.I)
+INCOMPLETE = re.compile(r"\b(incomplete|unfinished)\b", re.I)
+
+
+def _measured(desc):
+    """True if a picture is something to be measured (a ruler, a protractor, a scale drawing ...). The caption "not to scale" says the
+    opposite (nothing is to be measured), so it does not count."""
+    return bool(MEASURE.search(NOT_TO_SCALE.sub(" ", desc)))
+
+
+def fig_modes(record):
+    """For a record with several kinds of picture: what is done with each figure, in order: "draw" (a graph, circuit or scale the AI
+    specifies and code redraws), "keep" (a picture with no numbers: printed unchanged) or "words" (a picture with numbers: left out and
+    put into words)."""
+    _, kinds = classify(record)
+    return ["draw" if k in REDRAWABLE else ("words" if DIGIT.search(f.get("description", "")) else "keep")
+            for k, f in zip(kinds, record.get("figures") or [])]
+
+
 def mode(record):
-    """"keep", "words" or None for an enriched.json record (see the module text)."""
+    """"keep", "words", "mixed" or None for an enriched.json record (see the module text). "mixed": some figures the code redraws and
+    some it cannot (each is drawn, kept or put into words, see fig_modes)."""
     cls, kinds = classify(record)
     figs = record.get("figures") or []
-    if cls != "C" or not figs or len(figs) > MAX_FIGURES or any(k != "other" for k in kinds):
+    if cls != "C" or not figs or len(figs) > MAX_FIGURES:
         return None
     descs = [f.get("description", "") for f in figs]
-    if any(MEASURE.search(d) for d in descs):
+    others = [d for d, k in zip(descs, kinds) if k not in REDRAWABLE]
+    if any(_measured(d) for d in others):
         return None
     on = any(ON_PICTURE.search(p.get("text", "")) for p in record.get("parts") or [])
+    if len(others) < len(descs):                 # mixed
+        if any(INCOMPLETE.search(d) for d, k in zip(descs, kinds) if k in REDRAWABLE):
+            return None                          # a part-built circuit for the student to finish cannot be redrawn from numbers
+        if on and any(DIGIT.search(d) for d in others):
+            return None
+        return "mixed"
     if any(DIGIT.search(d) for d in descs):
         return None if on else "words"          # a picture with numbers is left out: the student cannot draw on a picture that is not there
     return "keep"
 
 
+def keep_idx(prep):
+    """The 1-based numbers of the original's figures whose picture is cut out and printed unchanged."""
+    if prep.get("mode") == "keep":
+        return list(range(1, len(prep.get("figures") or []) + 1))
+    return [k for k, m in enumerate(prep.get("fig_modes") or [], 1) if m == "keep"]
+
+
 def attach(prep, bank_dir, qid, question):
     """Say where a question's page images and its crop folder are (relative to the repository), so ensure() can find them."""
-    if prep.get("mode") != "keep":
+    if not keep_idx(prep):
         return prep
     prep["_src"] = {"qid": qid, "dir": str(Path(bank_dir).resolve().relative_to(ROOT)),
                     "pages": [{"image": p["image"], "w_mm": p.get("w_mm", 0), "h_mm": p.get("h_mm", 0)} for p in (question or {}).get("pages") or []]}
@@ -112,13 +146,17 @@ def snap(img, box, margin=6):
 def ensure(engine, prep):
     """Crops of the original's pictures for a `keep` question (made once: files in the bank's figures folder), as figure specs in
     prep["pictures"]. Returns True when every picture is ready; False (and prep["picture_problem"]) when one could not be cropped."""
-    if prep.get("mode") != "keep" or "pictures" in prep:
-        return prep.get("mode") != "keep" or bool(prep.get("pictures"))
+    idx = keep_idx(prep)
+    if not idx:
+        prep.setdefault("pictures", [])
+        return True
+    if "pictures" in prep:
+        return bool(prep["pictures"])
     src, descs = prep.get("_src"), prep.get("figures") or []
     if not src or not src["pages"]:
         prep["picture_problem"] = "no page image for the question"
         return False
-    todo = [k for k in range(1, len(descs) + 1) if not all(p.exists() for p in _paths(src, k))]
+    todo = [k for k in idx if not all(p.exists() for p in _paths(src, k))]
     if todo:
         from PIL import Image
         pages = [Image.open(SITE / p["image"]) for p in src["pages"]]
@@ -142,6 +180,8 @@ def ensure(engine, prep):
             done.add(b.n)
     specs = []
     for k, d in enumerate(descs, 1):
+        if k not in idx:
+            continue
         png, js = _paths(src, k)
         if not (png.exists() and js.exists()):
             prep["picture_problem"] = f"the picture of Fig. {k} could not be cut out of the page"
