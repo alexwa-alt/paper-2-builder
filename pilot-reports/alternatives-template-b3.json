@@ -1,0 +1,849 @@
+{
+ "stats": {
+  "questions": 101,
+  "valid": 71,
+  "variants": 422,
+  "usd": 1.277,
+  "batch": true,
+  "outcomes": {
+   "not applicable": 4,
+   "valid": 71,
+   "could not make variants": 13,
+   "template rejected": 10,
+   "not solved (no answer)": 2,
+   "solver disagrees": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-1",
+   "status": "not applicable: The question is about describing a method and matching measuring devices to quantities. It has no nu",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-3",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-5",
+   "status": "could not make variants: Unsafe: only arithmetic is allowed",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-23",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-25",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-27",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-65",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-66",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-81",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-85",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-87",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-89",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-97",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-105",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-113",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-123",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-125",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-128",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-133",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [0.016, 4.0, 13000.0], the original ha",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [0.016, 4.0, 13000.0], the original had [0.0, 0.016, 4.0, 13.0]"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-145",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-155",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-157",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-159",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-176",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-178",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-182",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-190",
+   "status": "not applicable: The question is almost entirely recall and description. The only number is the 12 W heater power, an",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-195",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-196",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-203",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-205",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [0.0, 0.0, 0.35, 24.5, 35000.0, 330000",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [0.0, 0.0, 0.35, 24.5, 35000.0, 330000.0], the original had [0.0, 0.0, 0.0, 0.35, 24.5, 35.0]"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-206",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-207",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-210",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-218",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-219",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-221",
+   "status": "not applicable: The question is purely qualitative: it contains no numerical input values that can be varied, and it",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-241",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-245",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-247",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-258",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-264",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-307",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-321",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-332",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-338",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-344",
+   "status": "not applicable: The question is a descriptive experiment and a conceptual explanation with no input numbers that can",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-348",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-353",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-355",
+   "status": "could not make variants: the question refers to a picture or diagram, but only text, Table 1 and graphs can be printed: descr",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-357",
+   "status": "not solved (no answer)",
+   "rounds": 2,
+   "variants": 5,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-360",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-366",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-367",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-370",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-382",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-396",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-414",
+   "status": "could not make variants: Unsafe: only arithmetic is allowed",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-422",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-445",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-446",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-449",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-461",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-469",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [22000.0, 22000.0, 400000.0, 400000.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [22000.0, 22000.0, 400000.0, 400000.0], the original had [0.0, 0.0, 0.0, 0.0, 22.0, 22.0]"
+   ],
+   "params": 6
+  },
+  {
+   "id": "p4-500",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-505",
+   "status": "could not make variants: most of the original's numbers are still there (-14, -12, 6, 12, 14): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-508",
+   "status": "could not make variants: every calculated answer is the same as the original's: the values did not change",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-515",
+   "status": "could not make variants: most of the original's numbers are still there (-230, 88, 142): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-517",
+   "status": "could not make variants: most of the original's numbers are still there (-220, -90, 38, 52): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-520",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-521",
+   "status": "template rejected: with the original's values the opening text has the numbers [20.0, 24.0], the original had []: every",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values the opening text has the numbers [20.0, 24.0], the original had []: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 7
+  },
+  {
+   "id": "p4-528",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-529",
+   "status": "could not make variants: Unsafe: only arithmetic is allowed",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-535",
+   "status": "solver disagrees on (c)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-545",
+   "status": "could not make variants: most of the original's numbers are still there (-14, 6, 14): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-547",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-553",
+   "status": "could not make variants: the original has no numbers to change",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-554",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 2,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-556",
+   "status": "template rejected: part (b)(i): with the original's values the text has the numbers [0.0], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(i): with the original's values the text has the numbers [0.0], the original had []"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-557",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [100000.0], the original had [0.0, 100",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [100000.0], the original had [0.0, 100.0]",
+    "part (c)(iv): with the original's values the text has the numbers [0.0, 0.0], the original had [0.0]"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-558",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-560",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-561",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [], the original had [24.0, 690.0, 228",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [], the original had [24.0, 690.0, 228000000.0]",
+    "with the original's values the opening text has the numbers [24.0, 690.0, 228000000.0], the original had []: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-562",
+   "status": "template rejected: part (d): with the original's values the text has the numbers [0.0, 33000.0], the original had [0.0,",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (d): with the original's values the text has the numbers [0.0, 33000.0], the original had [0.0, 0.0, 33.0]"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-564",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-566",
+   "status": "could not make variants: the original has no numbers to change",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-571",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-592",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-594",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-597",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 12
+  },
+  {
+   "id": "p4-609",
+   "status": "template rejected: with the original's values the opening text has the numbers [56.0, 440000.0], the original had [0.0,",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values the opening text has the numbers [56.0, 440000.0], the original had [0.0, 56.0, 440.0]: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-613",
+   "status": "not solved (no answer)",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-619",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-625",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-628",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-630",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-637",
+   "status": "could not make variants: most of the original's numbers are still there (-140, -110, -65, 1.9, 12): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-651",
+   "status": "template rejected: part (b)(ii): with the original's values the working gives -45, which the original's mark scheme doe",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(ii): with the original's values the working gives -45, which the original's mark scheme does not show"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-653",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-663",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-671",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  }
+ ]
+}
