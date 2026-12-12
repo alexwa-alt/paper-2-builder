@@ -1,0 +1,1424 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 32,
+   "applicable": 27,
+   "not_applicable": {
+    "Part (a) requires the student to draw the distance x on the apparatus diagram, so the ques": 1,
+    "Parts (a)(i) and (a)(ii) are read from the unchanged rectangle outline, so x = 7.0 cm and ": 1,
+    "The answers to (a), (b)(i) and (b)(ii) (h_o, h_I and N) are measured from the printed pict": 1,
+    "Part (a)(i) is read from the test-tube diagram, which is kept and printed unchanged, so it": 1,
+    "Part (a) needs the student to read the pivot position from the magnified scale in the pict": 1
+   },
+   "got_enough": 24,
+   "variants": 58,
+   "ok": 41,
+   "agree": 18,
+   "uncertain": 19,
+   "control_wrong": 10,
+   "usd": 21.173,
+   "calls": 295,
+   "repaired": 18,
+   "reasons": [
+    [
+     "the mark scheme is still wrong after 2 repairs: (c)(i) F0 = 0.76 N and (c)(ii) W_R = 1.5 N are inconsistent with the tab",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (c)(i) F0 = 0.90 N and (c)(ii) W_R = 1.8 N are wrong for this setup. The",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (c)(ii) T^2 = 0.507 s^2 is correct. (c)(iii) k = 0.395×0.500/0.507 = 0.3",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (d)(ii) W = 0.9-1.1 N (1.0 N) is wrong. The graph gives l = 1.0 + 7L, so",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (b)(i) lists e = 15, 33, 46, 65, 79 mm, but with l0 = 42 mm the values s",
+     1
+    ],
+    [
+     "the blind solver lost marks on calculation part (b)(iii) ((b)(iii): Triangle method is correct but G = 7.1 is outside 6.",
+     1
+    ],
+    [
+     "the blind solver lost marks on calculation part (b)(iii) ((b)(iii): The points used are data points, not read from the l",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (c) θ_A = 60 °C is wrong for the question's data: (92 + 28)/2 = 60 is co",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (c) θA = (94 + 28)/2 = 61 °C is correct, but the scheme's (e)(ii) is inc",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (a) 'D must be greater than 4f = 48 cm' is fine but the range '50 to 150",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (a) The pointer is on the 2nd small division after 0.4 A, so the reading",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (e)(ii) says the correct answer is 0.058 Ω/cm, and the accepted range 0.",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "repaired": 0,
+   "reasons": []
+  },
+  "both": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "repaired": 0,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p6-1",
+   "class": "W",
+   "figures": 4,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 11,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The stopwatch reading and balance reading are now given in the question text instead of figures, so (b)(i) and (c) become copying/rounding...)",
+      "check: the mark scheme was corrected after review ((b)(ii) T1 = 17.85/15 = 1.19 s, which is correct, but the ecf is fine. No wrong item found, except that the stated T2 =...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The stopwatch reading and balance reading are given in the text instead of figures, so (b)(i) and (c) lose the instrument-reading skill....)",
+      "check: the mark scheme was corrected after review ((b)(ii) T1 = 19.44/12 = 1.62 s, correct. Nothing wrong found.)",
+      "check: the mark scheme was corrected after review ((b)(ii) T1 = 1.62 s is wrong: 19.44 ÷ 12 = 1.62 exactly, so this is correct; no fault. However the scheme's T2 check...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-7",
+   "class": "M",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      5,
+      6
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 2 kept unchanged",
+      "check: Graph data are idealised (perfectly linear, gradient 4 s²/m) which makes the read-off slightly easier than the original's scattered points, and the part (c) mark scheme ranges differ slightly (6-12...",
+      "check: the mark scheme was corrected after review ((a) T^2 = 1.6^2 = 2.56 s^2 is right, but with gradient 4 s^2/m the length is 2.56/4 = 0.64 m, which is correct; no...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      4,
+      6
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 2 kept unchanged",
+      "check: Graph data are idealised (perfectly linear, gradient 4 s²/m), so the read-off is slightly easier than with the original's scattered points. The mark scheme ranges in part (c) differ from the original..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-19",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-27",
+   "class": "W",
+   "figures": 4,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      10
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (Measurements, height and mass are given in the text instead of being read from Figs 1.2-1.4, so the practical skills of measuring with a...)",
+      "check: the mark scheme was corrected after review ((b) V = 312 cm^3 is wrong. With D = 6.8 cm, V = 0.785 x 6.8^2 x 8.6 = 312.2 (unrounded 312.16), which is fine, but the...)",
+      "check: the mark scheme was corrected after review ((c) the accepted '1090 kg/m^3 or 1100 kg/m^3' is correct, but the note '1.0897 if 312 is used' should be 340/312 =...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      10
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (Measurements, height and mass are given in the text instead of being read from the figures, so the practical measuring and reading skills...)",
+      "check: the mark scheme was corrected after review ((a)(ii) D = (4.3 + 6.4)/2 = 5.35, which is correct, but (b) is wrong: 0.785 x 5.35^2 x 9.2 = 206.7 (not 206.8), and...)",
+      "check: the mark scheme was corrected after review ((b) V = 207 is wrong for D = 5.35: 5.35^2 = 28.6225; x 9.2 = 263.3; x 0.785 = 206.7 is correct. However, the (c) range...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-37",
+   "class": "M",
+   "figures": 4,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c)(i) F0 = 0.76 N and (c)(ii) W_R = 1.5 N are inconsistent with the table. The data give F = 1.40 N at l = 15 cm with a gradient of 0.0425 N/cm, so the line..."
+     ],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "pictures: 2 redrawn, 2 described in words",
+      "check: skills or steps differ from the original (In (a)(i) the original needs a reading from a diagram, but here the position is given in words, so the diagram-reading skill is lost. The...)",
+      "check: the mark scheme was corrected after review ((a)(i) The weight covers 44 to 48 cm, so its centre is at 46 cm and l = 46 - 15 = 31.0 cm, which is correct. (c)(i)...)",
+      "check: the mark scheme was corrected after review ((a)(i) the scheme gives l = 31.0 cm, but the centre at 46.0 cm minus the 15.0 cm pivot position gives l = 31.0 cm...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c)(i) F0 = 0.90 N and (c)(ii) W_R = 1.8 N are wrong for this setup. The pivot is at 5 cm and the support at 95 cm, so the lever arm is 90 cm and the rule's..."
+     ],
+     "solve": "concern",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "pictures: 2 redrawn, 2 described in words",
+      "check: the solver raised a concern: Fig. 1 is only described as 'showing 2.9', so the exact reading cannot be checked. The question also does not say whether the thread loop at 95.0 cm affects the data. The F0 value is taken from the...",
+      "check: skills or steps differ from the original (In (a)(i) the position is given in words, so the diagram-reading skill is lost. The pivot at 5 cm and thread at 95 cm are symmetric about...)",
+      "check: the mark scheme was corrected after review ((c)(i) F0 is given as 0.90 N. The slope is (3.30 - 1.52)/40 = 0.0445 N/cm. Extrapolating from l = 14 gives F0 = 1.52 -...)",
+      "check: the mark scheme was corrected after review ((c)(i) F0 = 0.90 N is inconsistent with the table. The gradient is about 0.0445 N/cm, and extrapolating from (14.0...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-41",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 described in words",
+      "check: skills or steps differ from the original (The original data are not proportional (b/a rises from 1.44 to 1.54 to 1.69, and the line does not pass through the origin), so part (d)...)",
+      "check: the mark scheme was corrected after review ((c)(ii): with G = 1.8 and k = 100 g, M_U = 0.8 × 100 = 80 g, so the stated range 76 to 84 g is consistent with 80 g....)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 described in words",
+      "check: skills or steps differ from the original (The data are exactly proportional (b/a = 1.60), whereas the original data are not proportional, so the answer to (d) is reversed from 'no'...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-48",
+   "class": "W",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 15,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c)(ii) T^2 = 0.507 s^2 is correct. (c)(iii) k = 0.395×0.500/0.507 = 0.3896 is correct, but with m = 0.500 kg the unit conversion is wrong: it is not N/cm..."
+     ],
+     "solve": "concern",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: the solver raised a concern: Unit inconsistency: k = 0.395m/T^2 with m in kg gives N/m (0.39 N/m), but the question says N/cm, while method 1 gives 0.39 N/cm (39 N/m); also the 500 g mass with 12.8 cm extension and T = 0.712 s...",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (c)(iii) ((c)(iii): Student gives the final answer as 0.0039 N/cm, not 0.39 N/cm as the scheme requires.)",
+      "check: the solver raised a concern: The question says the 0.395 constant gives k directly in N/cm, but 4π²m/T² with m in kg gives N/m (0.395 would be 4π²/100 only if converting to N/cm, which is consistent only with that unit...",
+      "check: skills or steps differ from the original (Part (a) now just restates the given l0 instead of measuring it from a figure, and (b) and (c)(i) give the values in the text, so there is...)",
+      "check: the mark scheme was corrected after review ((c)(iii) k = 0.395×0.500/0.507 = 0.390 (N/cm), but the scheme gives 0.3896 (consistent only to 0.39, so fine); however...)",
+      "check: the mark scheme was corrected after review ((c)(iii): k = 0.395 × 0.500 / 0.507 = 0.3896, which is right, but the scheme gives 0.39 and states T^2 = 0.507...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: the solver raised a concern: The formula k = 0.395 m / T^2 gives k in N/cm only if the constant 0.395 already includes a conversion from N/m (4π² = 39.5 would give N/m), so the unit statement is slightly inconsistent but the...",
+      "check: skills or steps differ from the original (Part (a) now just restates the given l0 instead of measuring it from a figure, and (b) and (c)(i) give the values in the text, so there is...)",
+      "check: the mark scheme was corrected after review ((c)(iii) k = 0.395×0.200/0.3697 = 0.2137 (N/cm), which is correct. The wrong item is (c)(ii) T^2 = 0.608^2 = 0.3697...)",
+      "check: the mark scheme was corrected after review ((b)(ii): 2.0/9.4 = 0.2128, which is correct. (c)(iii): 0.395 × 0.200 / 0.3697 = 0.2137, which is correct. (d) says the...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-60",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Part (a) requires the student to draw the distance x on the apparatus diagram, so the question depends on drawing on the picture, which cannot be redrawn or replaced by a description.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-69",
+   "class": "M",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 11,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 2 kept unchanged",
+      "check: the solver raised a concern: The length in (d)(i) has to be measured from the printed figure, which has no stated scale, so the value of l (and hence W) depends on how the figure is printed.",
+      "check: judged easier than the original (The data are perfectly linear (2.0 cm per 0.5 N), so the best-fit line is easier to draw than the original's scattered points. The...)",
+      "check: the mark scheme was corrected after review ((d)(ii): l = 8.0 cm gives L = (8.0-3.2)/4.0 = 1.2 N, so the 1.1-1.3 N range is correct. The scheme's (b) lists four...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (d)(ii) W = 0.9-1.1 N (1.0 N) is wrong. The graph gives l = 1.0 + 7L, so at l = 8.0 cm L = 1.0 N. The data points are (0.3, 3.1), (0.6, 5.2), (0.9, 7.3), (1.2..."
+     ],
+     "solve": "concern",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 2 kept unchanged",
+      "check: the solver raised a concern: Fig. 3 has no scale given, so the measured l in (d)(i) depends on the printed size of the figure, so the answer to (d)(ii) is approximate.",
+      "check: The data are perfectly linear, and the load steps of 0.3 N are less round than the original's. The intercept of 1.0 cm is small and sits near the axis. The object's l = 8.0 cm is assumed to be read...",
+      "check: the mark scheme was corrected after review ((d)(ii): the gradient is 2.1 cm per 0.3 N = 7.0 cm/N, and l0 = 3.1 - 2.1 = 1.0 cm. At l = 8.0 cm, L = 7.0/7.0 = 1.0 N...)",
+      "check: the mark scheme was corrected after review ((d)(ii) W = 1.0 N is wrong. The line is l = 1.0 + 7L, so l = 8.0 cm gives L = 1.0 N, which is correct, but the stated...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-76",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 19,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b)(i) lists e = 15, 33, 46, 65, 79 mm, but with l0 = 42 mm the values should be 15, 33, 46, 65, 79. Checking each: 57-42=15, 75-42=33, 88-42=46, 107-42=65..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 described in words",
+      "check: Part (a) now gives ruler readings to subtract rather than asking for a measurement from a diagram, which is slightly easier. The data are also less linear than the original.",
+      "check: the mark scheme was corrected after review ((b)(i) The e values are wrong: with l0 = 42 mm, e = 15, 33, 46, 65, 79 is wrong; it should be 57-42=15, 75-42=33...)",
+      "check: the mark scheme was corrected after review (The (a) answer is wrong: l0 = 60 − 18 = 42 mm is correct, but the e values are calculated from l0 = 42 as 57−42=15...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 described in words",
+      "check: Part (a) now gives ruler readings to subtract rather than asking for a measurement from a diagram, which is slightly easier. The data are close to linear with a gradient of about 20 mm/N."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (b)(iii) ((b)(iii): Triangle method is correct but G = 7.1 is outside 6.5–7.5? No, it is within range, so A1 stands; deduct for...)"
+     ],
+     "solve": "disagree",
+     "score": [
+      8,
+      9
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 described in words",
+      "check: the solver raised a concern: The data points are not perfectly linear and the graph cannot be seen, so the gradient depends on the student's best-fit line. Also, the load stays on the bench, which may make the force readings not...",
+      "check: the solver also lost marks on part (a) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (b)(iii)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (b)(iii) ((b)(iii): The points used are data points, not read from the line, and G = 20.5 is within 19–22 but the triangle is not...)"
+     ],
+     "solve": "disagree",
+     "score": [
+      8,
+      9
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 described in words",
+      "check: the solver raised a concern: The question is physically odd: the spring is described as hanging from the forcemeter with the load on the bench, but the table is consistent. Also, the 0.5 N value is fine. Otherwise no real...",
+      "check: the solver also lost marks on part (a) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (b)(iii)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-91",
+   "class": "M",
+   "figures": 2,
+   "applicable": false,
+   "reason": "Parts (a)(i) and (a)(ii) are read from the unchanged rectangle outline, so x = 7.0 cm and y = 3.3 cm cannot change. They would stay equal to the original answers, which breaks the requirement that eve",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-106",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading '/' as 'quantity / unit' (numbers only in the cells)",
+      "check: the solver raised a concern: Table 1 data and Fig. 1 are given only in text form, so the table headings and the 18 °C reading rely on the stated description. The time values are implied as 0, 45, 90, 135, 180 s.",
+      "check: Table has only four time rows after 0 (rows 0, 45, 90, 135, 180 = 5 rows), consistent with the five temperatures. Thermometer has 5 small divisions per 10 °C (2 °C steps), so reading 18 is plausible."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading '/' as 'quantity / unit' (numbers only in the cells)",
+      "check: the solver raised a concern: Table 1 and the time column are incomplete in the question, and Fig. 1 is only described; the reading 29 °C is taken from the description. The last 50 s is assumed to be from 50 s to 100 s.",
+      "check: Table has five temperature rows with times 0, 25, 50, 75, 100, consistent. Thermometer with 10 divisions per 10 °C reads 29 °C to 1 °C precision, similar to the original."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-126",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: the solver raised a concern: In (d), the question says the improvements were made but θ_H = 70 and θ_C = 26 differ from the first run, so the comparison is not a fair test; also the Fig. 1 reading cannot be checked because the...",
+      "check: The thermometer reading is given in the text (72) rather than needing to be read from an image, and the scale is described as 5 small divisions per 10, so each division is 2 °C. 72 falls on a..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: the solver raised a concern: The thermometer description is inconsistent: the scale has 5 small divisions per 10 °C (2 °C each), so a reading of 64 °C is fine, but the (a)(i) reading depends on the figure. Also, (d) gives θ_H =...",
+      "check: The thermometer reading (64) falls on a 2 °C division, so it is readable. The scale description matches the original's style.",
+      "check: the mark scheme was corrected after review ((a)(ii) θAV = (64 + 14)/2 = 39 °C is correct, so there is no error here. However, in (d) the scheme says θM 'only...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-134",
+   "class": "M",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 20,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "pictures: 2 redrawn, 1 kept unchanged",
+      "check: Figure numbering is rearranged (apparatus is now Fig. 3), and the scale is described as 5 small divisions per 10, i.e. 2 units each, consistent with the 'every 2 cm3' mark scheme point. Skills and..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c) θ_A = 60 °C is wrong for the question's data: (92 + 28)/2 = 60 is correct arithmetically, so no fault there; however (e)(ii) is inconsistent: Student 2..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "pictures: 2 redrawn, 1 kept unchanged",
+      "check: Figure numbering is rearranged. Skills and steps are unchanged.",
+      "check: the mark scheme was corrected after review ((c) θA = 60 °C is wrong: (92 + 28)/2 = 60 is correct arithmetic, but check: 120/2 = 60, so this is fine. The real...)",
+      "check: the mark scheme was corrected after review ((c) θ_A = 60 is wrong: with θ_H = 92 and θ_C = 28, (92 + 28)/2 = 60, so this is correct. The real fault is in (e)(ii)...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "pictures: 2 redrawn, 1 kept unchanged",
+      "check: the solver raised a concern: Fig. 3 is referred to in the introduction, but the thermometer reading and cylinder reading are given as Fig. 1 and Fig. 2; the 16 °C reading must be taken from the description since the image is not...",
+      "check: the mark scheme was corrected after review ((c) θA = 44 is wrong: (72 + 16)/2 = 44. This is correct, so no fault there. The only error: (e)(ii) says divisions are...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c) θA = (94 + 28)/2 = 61 °C is correct, but the scheme's (e)(ii) is inconsistent with the stated scale: the cylinder has 5 small divisions per 10 cm3, so each..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "pictures: 2 redrawn, 1 kept unchanged",
+      "check: the mark scheme was corrected after review ((c) θA should be (94 + 28)/2 = 61, which matches, so no fault.)",
+      "check: the mark scheme was corrected after review ((c) θ_A = 61 °C is wrong. With θ_H = 94 and θ_C = 28, θ_A = (94 + 28)/2 = 61. This is correct, so there is no error.)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-160",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 13,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: Fig. 1 has no scale readable from the text, so d must be inferred (about 8.0 cm). Also, the (e)(ii) data with f ≈ 20.6 cm are inconsistent with the earlier f ≈ 12.6 cm, since a real lens has one..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: Fig. 1 has no printed scale, so d must be estimated and the 1/12 scaling is inconsistent with the table values only approximately; also in (e)(ii) u+v = 116.0 cm differs from D = 116.5 cm, and the f...",
+      "check: the solver also lost marks on part (c)(ii) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (a)(ii), (e)(ii), (c)(i), (e)(i), (b) ((a)(ii): Final D taken as 96.5 cm, not 96 cm.; (e)(ii): 24.9 cm, not...",
+      "check: the solver raised a concern: In (a)(i) the figure cannot be measured exactly, but part (a)(ii) tells us to take d = 8.0 cm. Also, for the new set-up in (e), u + v = 36.5 + 79.5 = 116 cm is consistent, but the f value of 25.0 cm...",
+      "check: the solver also lost marks on part (c)(ii) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: skills or steps differ from the original (The variant gives D = 96 cm explicitly in (b), (c)(i), (e)(i) and D = 116 cm in (e)(ii), and tells students to take d as exactly 8.0 cm, so...)",
+      "check: the mark scheme was corrected after review ((e)(ii) 36.5 x 79.5 / 116 = 2901.75/116 = 25.01, so 25.0 is correct; no arithmetic error. (b) 65.0 x 31.5 = 2047.5; /96...)",
+      "check: the mark scheme was corrected after review ((b) 65.0 x 31.5 = 2047.5, /96 = 21.328, so 21.3 is right. (c)(i) 31.0 x 65.5 = 2030.5, /96 = 21.151, fine. (c)(ii) the...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-164",
+   "class": "K",
+   "figures": 3,
+   "applicable": false,
+   "reason": "The answers to (a), (b)(i) and (b)(ii) (h_o, h_I and N) are measured from the printed pictures, which cannot be changed, so these answers cannot be made to differ from the original.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-171",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 11,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (a) 'D must be greater than 4f = 48 cm' is fine but the range '50 to 150 cm' is acceptable; however (c) says 'Ignore 13.85' and 'Do not accept 13.9' yet 13.846..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      7,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review ((c) 20.0 x 45.0/65.0 = 900/65 = 13.846, which to 3 s.f. is 13.8 cm and to 2 s.f. is 14 cm, so this is correct. However...)",
+      "check: the mark scheme was corrected after review ((c) 20.0 x 45.0/(65.0) = 900/65 = 13.846, which is correctly given, but the mark scheme accepts '13.8 cm or 14 cm'...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      5,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review ((c) 25.0 x 38.0/63.0 = 950/63 = 15.079, which is correct. However, the (e) scheme says to deduct a mark for each...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-178",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: In (c) the product m1 × m2 is 2.509 × 0.389 = 0.976, which rounds to 0.98, so the scheme is consistent."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-187",
+   "class": "K",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: Fig. 1 measurement of f cannot be read exactly from the figure and the stated 'D = 24.0 cm' with a 1/4 scale drawing is assumed; the value 3.0 cm is inferred from D = 2F.",
+      "check: The figure measurement of f is not visible, so the mark scheme's f = 3.1 cm is assumed. The values are neat and consistent with the original structure."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: Part (a)(i) depends on measuring the printed figure, which cannot be done exactly here, so f and F are estimates.",
+      "check: The figure measurement of f is not visible, so the mark scheme's f = 3.1 cm is assumed. The structure matches the original."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-206",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 7,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "check: Original has 15 spheres and rule 30 cm; variant uses 20 spheres, 20 cm rule, reading 44 cm^3. Same steps."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "check: corrected after the checks found: every calculated answer is the same as the original's: the values did not change",
+      "check: Reading 34 cm^3 and 12 spheres; the volume change is 18 cm^3, so 1.5 cm^3 each, and the numbers divide neatly. Same steps."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-221",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 13,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (a) The pointer is on the 2nd small division after 0.4 A, so the reading is 0.44 A, which is correct, but (b)(i) is wrong: 0.35/0.44 = 0.795 and the scheme..."
+     ],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: the question has 17 distinct numbers but the original (with its picture) had 19: state every value the picture showed, with its new value",
+      "pictures: 1 redrawn, 1 described in words",
+      "check: The ammeter reading is now stated exactly rather than read from a dial, which removes the original's uncertainty. The variant's table data are cleaner and the table is a single proportional set.",
+      "check: the mark scheme was corrected after review ((a) Pointer on the 2nd small division after 0.4 A gives 0.4 + 2×0.02 = 0.44 A, which is correct. (b)(i) 0.35/0.44 =...)",
+      "check: the mark scheme was corrected after review ((b)(i) The scheme gives 0.795 or 0.80 for 0.35/0.44. This is correct. However, (c)(ii) says 'about 0.04 ohm per cm'...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: the question has 15 distinct numbers but the original (with its picture) had 19: state every value the picture showed, with its new value",
+      "pictures: 1 redrawn, 1 described in words",
+      "check: the solver raised a concern: The circuit description is inconsistent: the voltmeter is said to be across W in the figure description, but across P and the sliding contact C in the text. The column headings and the 20.0 cm...",
+      "check: The ammeter reading is stated exactly rather than read from a dial. The table data are inconsistent with the reading and would give non-proportional R values.",
+      "check: the mark scheme was corrected after review ((a) 0.2 + 7×0.02 = 0.34 A is correct. (b)(i) 0.51/0.34 = 1.5, which is correct. But the table's R values (3.00, 4.56...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-224",
+   "class": "M",
+   "figures": 4,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 17,
+   "repaired": 3,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading '/' as 'quantity / unit' (numbers only in the cells); Fig. 1: the voltmeter is across 'resistor wire', which is not a labelled...",
+      "pictures: 2 redrawn, 2 described in words",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (e)(ii) ((e)(ii): R = 0.077 is within range, but the mark scheme's own unit mark: unit Ω/cm given, so check...",
+      "check: skills or steps differ from the original (The reading values are now given in the question text, so students no longer read the meters from a figure. Also the circuit has the...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (e)(ii) says the correct answer is 0.058 Ω/cm, and the accepted range 0.055 to 0.061 does not match 0.034 to 0.038 for G. 0.034/0.62 = 0.0548 and 0.038/0.62 =..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading '/' as 'quantity / unit' (numbers only in the cells); Fig. 1: the voltmeter is across 'resistor wire', which is not a labelled...",
+      "pictures: 2 redrawn, 2 described in words",
+      "check: skills or steps differ from the original (The meter readings are stated in the question text rather than read from a diagram, so the reading skill is not tested. The circuit has the...)",
+      "check: the mark scheme was corrected after review ((e)(ii) range: G = 0.036 gives R = 0.036/0.62 = 0.058, which is correct, but the gradient from the table is...)",
+      "check: the mark scheme was corrected after review ((e)(i) The data give G = 3.42/95 = 0.036 V/cm, and the points run from (15, 0.54) to (95, 3.42), so the gradient is...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-229",
+   "class": "M",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 11,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: the question has 6 distinct numbers but the original (with its picture) had 9: state every value the picture showed, with its new value",
+      "pictures: 2 redrawn, 1 described in words",
+      "check: the solver raised a concern: The ammeter scale has 0.02 A divisions, so the stated reading of 0.31 A cannot be read exactly from the dial (it would be estimated between divisions); also the question gives no graph grid scale and...",
+      "check: the mark scheme was corrected after review (Gradient: the data points (0.42,3.6),(0.54,3.3),(0.65,3.0),(0.77,2.7) give a gradient of about -2.6 (3.6-2.7=0.9 over...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: the question has 7 distinct numbers but the original (with its picture) had 9: state every value the picture showed, with its new value",
+      "pictures: 2 redrawn, 1 described in words",
+      "check: The (a)(ii) reading of 0.28 A and the table values are consistent with a straight line.",
+      "check: the mark scheme was corrected after review (M = 3.3 is wrong. The data points (0.41,4.6),(0.76,3.4) give 1.2/0.35 = 3.43, and the first point (0.28,5.0) to...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-237",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 12,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c) 40 cm: 1.3/0.12 = 10.83, so 10.8 is right, but the first value 4.8/0.32 = 15.0 and 3.6/0.27 = 13.3 are fine; no error there. In (b)(ii) the arrow should be..."
+     ],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: corrected after the checks found: the question has 13 distinct numbers but the original (with its picture) had 17: state every value the picture showed, with its new value",
+      "pictures: 1 redrawn, 1 described in words",
+      "check: Part (b)(ii) is reworded as 'State the reading... by drawing an arrow', and the voltmeter options are given as text ranges rather than drawn scales. The 6 V power supply with a 4.8 V reading is...",
+      "check: the mark scheme was corrected after review ((c) 4.8/0.32 = 15.0 and 3.6/0.27 = 13.3 are correct, but 1.3/0.12 = 10.83 is right. No error found in values; however...)",
+      "check: the mark scheme was corrected after review (The scale is marked in steps of 1 V with 5 small divisions between numbers, so each small division is 0.2 V and 3.6 V...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: corrected after the checks found: the question has 13 distinct numbers but the original (with its picture) had 17: state every value the picture showed, with its new value",
+      "pictures: 1 redrawn, 1 described in words",
+      "check: the solver raised a concern: The question is mostly consistent, but part (e) is unclear: a lamp that is only dim at 4.5 V cannot be made brighter with the same supply, so a higher supply voltage is needed.",
+      "check: Part (b)(ii) is reworded as 'State the reading... by drawing an arrow'. The 0-8 V scale has 0.1 V divisions, so the arrow at 2.7 V needs finer reading than the original's 1.5 V, which is slightly..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-241",
+   "class": "M",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      8
+     ],
+     "notes": [
+      "pictures: 2 redrawn, 1 described in words",
+      "check: skills or steps differ from the original (Meter readings are given in the text rather than read from a scale in a figure, so (a)(i) no longer tests reading analogue meters and...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "pictures: 2 redrawn, 1 described in words",
+      "check: skills or steps differ from the original (Readings are stated in the text, so (a)(i) no longer tests reading analogue scales. The graph is given with plotted points instead of a...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-248",
+   "class": "B",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "check: the solver raised a concern: Fig. 1 description is inconsistent with the question text (it mentions a resistance wire with points A-F, but shows a resistor R). Also the gradient is negative while the question says it is..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "check: the solver raised a concern: Fig. 1 description is inconsistent: it shows a power supply, resistor R and ammeter, but not the resistance wire with points A-F or the crocodile clip. The question also says the gradient is...",
+      "check: the mark scheme was corrected after review ((b)(ii) gradient magnitude 0.40 (accept 0.37 to 0.43) is wrong: the data give (1.78-1.32)/(1.45-0.30) = 0.46/1.15 =...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-252",
+   "class": "M",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 13,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c) R1 = 5.0, R2 = 1.4/0.46 = 3.04 → 3.0, R3 = 1.1/0.42 = 2.62 → 2.6. The sum 5.0 + 3.0 + 2.6 = 10.6, which to 2 s.f. is 11, so that is correct. The comment..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      10,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: Fig. 1: the voltmeter is across 'lamp L1', which is not a labelled component in the circuit",
+      "pictures: 1 redrawn, 2 described in words",
+      "check: Fig. 1 is given only in words, so students cannot read the dials themselves. The description also says the voltmeter pointer is between 2 and 3, yet gives 2.8 V, which is consistent. The ammeter...",
+      "check: the mark scheme was corrected after review ((c) The working is wrong. R1 = 5.0, R2 = 1.4/0.46 = 3.04 → 3.0, R3 = 1.1/0.42 = 2.62 → 2.6. Sum = 5.0 + 3.0 + 2.6 =...)",
+      "check: the mark scheme was corrected after review ((b) R2 = 1.4/0.46 = 3.04 → 3.0 Ω is correct, but R3 = 1.1/0.42 = 2.62 → 2.6 Ω is correct; however (c) 5.0 + 3.0 + 2.6 =...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 1: the voltmeter is across 'lamp L1', which is not a labelled component in the circuit"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "pictures: 1 redrawn, 2 described in words"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-264",
+   "class": "B",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: the mark scheme was corrected after review ((c) RS = 3.5/0.18 = 19.44, so '19 (19.4 accepted)' is correct to 2 s.f., but it is fine; (a)(ii) 1.8/0.46 = 3.91 is...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-278",
+   "class": "M",
+   "figures": 4,
+   "applicable": false,
+   "reason": "Part (a)(i) is read from the test-tube diagram, which is kept and printed unchanged, so its answer stays 3.4 cm. That value must differ from the original by at least 10%, and the unchanged picture mak",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-286",
+   "class": "K",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review (T^2 = 1.35 is correct, but the gradient range does not match the data: the gradient from the table is...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-292",
+   "class": "W",
+   "figures": 2,
+   "applicable": false,
+   "reason": "Part (a) needs the student to read the pivot position from the magnified scale in the picture, and part (d) needs a graph drawn on a grid. Neither can be set without a figure, so the question depends ",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-299",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 13,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c) 'B falls from 88.0 to 83.0 (5.0 °C)' is fine, but the 'over 240 s' claim 'B falls 10.5 °C' should be 88.0 − 77.5 = 10.5, which is correct. The real error..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The room temperature is stated in the text instead of being read from a thermometer diagram, so the scale-reading skill is lost in (a)(i)....)",
+      "check: the mark scheme was corrected after review ((d)(ii) x2 = 0.042 is wrong. The blank θB0 is 88.0 and θB120 is 83.0, so x2 = 5.0/120 = 0.0417, which does round to...)",
+      "check: the mark scheme was corrected after review ((c) 'over 240 s A falls 14.5 °C and B falls 10.5 °C' is wrong for B: B falls 88.0 to 77.5 = 10.5, so this is right, but...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c) 'over 300 s A falls by 21.0 °C and B falls by 11.5 °C' is wrong: A falls 95.0 − 74.0 = 21.0 °C (correct), but B falls 84.0 − 72.5 = 11.5 °C (correct). In..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: the question has 16 distinct numbers but the original (with its picture) had 18: state every value the picture showed, with its new value",
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The room temperature is given as a verbal description of the scale (3 small divisions above 20, with 10 divisions between marks) instead of...)",
+      "check: the mark scheme was corrected after review ((c) 'over 300 s A falls 21.0 °C and B falls 11.5 °C' is wrong for B. B goes from 84.0 to 72.5 = 11.5, which is correct...)",
+      "check: the mark scheme was corrected after review ((c) 'over 300 s A falls 21.0 °C and B falls 11.5 °C' is wrong for B: B falls from 84.0 to 72.5 = 11.5, which is right...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  }
+ ],
+ "usd": 5.5155
+}
