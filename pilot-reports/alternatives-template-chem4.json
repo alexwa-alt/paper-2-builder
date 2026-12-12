@@ -1,0 +1,646 @@
+{
+ "stats": {
+  "questions": 77,
+  "valid": 34,
+  "variants": 203,
+  "usd": 1.248,
+  "batch": true,
+  "outcomes": {
+   "template rejected": 5,
+   "could not make variants": 12,
+   "valid": 34,
+   "not solved (no answer)": 7,
+   "not applicable": 19
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-2",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [], the original had [3.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [], the original had [3.0]",
+    "part (c): with the original's values the text has the numbers [38.0, 87.0], the original had [38.0, 38.0, 87.0, 87.0]",
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 10
+  },
+  {
+   "id": "p4-3",
+   "status": "could not make variants: most of the original's numbers are still there (1.56, 3.12, 4.93, 59, 101): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-12",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-43",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-48",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-56",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-58",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 5,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-78",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 10
+  },
+  {
+   "id": "p4-89",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-97",
+   "status": "could not make variants: most of the original's numbers are still there (6, 13): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-103",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-111",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-113",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-116",
+   "status": "could not make variants: most of the original's numbers are still there (0.1, 0.2, 0.9, 1.2, 1.4): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-134",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-141",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-143",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-147",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-149",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 2,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-156",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-164",
+   "status": "not applicable: The question has no input numbers that can be varied; it is qualitative recall and the first part re",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-183",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-185",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-188",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 5,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-191",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-197",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-198",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-199",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-210",
+   "status": "not applicable: The only given number in the question is \u0394H = -92 kJ/mol, a fixed fact about the Haber process equat",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-211",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-215",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 12
+  },
+  {
+   "id": "p4-219",
+   "status": "not applicable: The question has no measured or given input values that can be varied. The molecular formulas, atomi",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-223",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 11
+  },
+  {
+   "id": "p4-231",
+   "status": "could not make variants: most of the original's numbers are still there (0.1, 0.4, 0.6, 2.2, 2.5): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-235",
+   "status": "not applicable: The question has no measured or given input values that can be varied. The only numbers are fixed by",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-238",
+   "status": "could not make variants: every calculated answer is the same as the original's: the values did not change",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-246",
+   "status": "not applicable: The question is about recall of the contact process, equilibrium and collision theory. The only numb",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-251",
+   "status": "could not make variants: every calculated answer is the same as the original's: the values did not change",
+   "rounds": 1,
+   "variants": 1,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-259",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 20
+  },
+  {
+   "id": "p4-267",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 20
+  },
+  {
+   "id": "p4-275",
+   "status": "not applicable: The answers to (a)(i) and (a)(ii) depend on reading and comparing the table values, and the table mu",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-279",
+   "status": "not applicable: The only calculation (relative molecular mass of C5H8O2) uses a fixed formula and atomic masses, so ",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-286",
+   "status": "not applicable: The question is recall of chemistry facts (conditions, names, definitions). The only numbers are the",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-294",
+   "status": "not applicable: The answers depend on the identity of the particles, such as which are atoms, ions or cations, and o",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-296",
+   "status": "could not make variants: most of the original's numbers are still there (4, 5, 18, 155): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-304",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-306",
+   "status": "not applicable: The question has no measured or given input quantities that can be varied. The percentage of iron in",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-308",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-310",
+   "status": "not applicable: The question is qualitative recall about organic chemistry (diffusion, combustion products, reaction",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-339",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-341",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 2,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-344",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-348",
+   "status": "not applicable: The question asks only for the names of processes. It has no input numbers that can be varied, and t",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-352",
+   "status": "could not make variants: most of the original's numbers are still there (4, 18, 161): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-354",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-358",
+   "status": "not applicable: The only numbers are the formula C6H12O3 and fixed relative atomic masses, and the answer 132 is fix",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-380",
+   "status": "could not make variants: most of the original's numbers are still there (17, 37, 38): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-383",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-388",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-396",
+   "status": "not applicable: The question has no measured input numbers that can be varied. The answers are fixed facts about hyd",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-403",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-404",
+   "status": "not applicable: The only number that could change is the pressure of 60 atm, a fixed process condition that no answe",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-433",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-434",
+   "status": "template rejected: part (d)(ii): with the original's values the working gives -7, which the original's mark scheme does",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (d)(ii): with the original's values the working gives -7, which the original's mark scheme does not show"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-438",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-439",
+   "status": "not applicable: Almost every part is recall of fixed facts, and parts (c) and (d)(ii) need the student to complete a",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-440",
+   "status": "could not make variants: part (d)(i) asks the student to complete Table 1, but the table has no empty cells",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-445",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-446",
+   "status": "template rejected: part (e)(iii): with the original's values the working gives -44, which the original's mark scheme do",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (e)(iii): with the original's values the working gives -44, which the original's mark scheme does not show"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-465",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 9
+  },
+  {
+   "id": "p4-472",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-473",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-475",
+   "status": "not applicable: The question has no measured or given input numbers that can be varied; every answer is fixed recall",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-478",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-479",
+   "status": "not applicable: The question is conceptual recall (formulae, definitions, names, colours). It has no measured or giv",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-481",
+   "status": "not applicable: The question has no measured or given numerical inputs that can be varied; it tests recall of organi",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-487",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  }
+ ]
+}
