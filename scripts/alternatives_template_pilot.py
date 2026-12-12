@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "generator"))
 
 from alternatives import batch as batchmod  # noqa: E402
-from alternatives import methods  # noqa: E402
+from alternatives import methods, pictures  # noqa: E402
 from alternatives import structured_generate as sg  # noqa: E402
 from alternatives import structured_prompts as sp  # noqa: E402
 from alternatives import structured_schema as ss  # noqa: E402
@@ -33,14 +33,16 @@ REPAIR = ("\n\nYour template had these problems when it was checked. Reply with 
           "changing only what the problems require:\n")
 
 
-def candidates(cfg, bank, subject):
+def candidates(cfg, bank, subject, classes="A"):
     paths = bank_paths(cfg, bank)
     swapped = methods.swap_ids(cfg, bank)
+    questions = {q["id"]: q for q in load_json(paths["questions"], {"questions": []})["questions"]}
     out = []
     for qid, rec in load_json(paths["data"] / "enriched.json", {}).items():
         prep = sg.prepare(rec)
-        if prep and prep["class"] == "A" and qid not in swapped and has_calculation(rec) and len(prep["tables"]) <= 1:
+        if prep and prep["class"] in classes.split(",") and qid not in swapped and has_calculation(rec) and len(prep["tables"]) <= 1:
             prep["subject"] = subject
+            pictures.attach(prep, paths["data"], qid, questions.get(qid))
             out.append((qid, prep))
     return sorted(out, key=lambda x: (len(x[0]), x[0]))
 
@@ -98,6 +100,7 @@ def main():
     ap.add_argument("--max-usd", type=float, default=3.0)
     ap.add_argument("--batch", action="store_true", help="Message Batches API (half price, slower)")
     ap.add_argument("--repairs", type=int, default=1, help="rounds in which a faulty template is sent back with its problems")
+    ap.add_argument("--classes", default="A", help="question classes: A no figure, W picture put into words, K picture kept (e.g. A,W,K)")
     ap.add_argument("--offset", type=float, default=0.0)
     ap.add_argument("--ids", default="")
     ap.add_argument("--store-out")
@@ -107,13 +110,13 @@ def main():
     cfg = load_config()
     ab = cfg["ai_build"]
     subject = SUBJECTS.get(get_bank(cfg, args.bank)["subject"], "Physics")
-    cand = candidates(cfg, args.bank, subject)
+    cand = candidates(cfg, args.bank, subject, args.classes)
     if args.ids:
         want = {i.strip() for i in args.ids.split(",") if i.strip()}
         chosen = [c for c in cand if c[0] in want]
     else:
         chosen = spread(cand, args.questions, args.offset)
-    print(f"{args.bank}: {len(cand)} class-A calculation questions; sample {len(chosen)}, {args.variants} variants each, "
+    print(f"{args.bank}: {len(cand)} calculation questions of classes {args.classes}; sample {len(chosen)}, {args.variants} variants each, "
           f"{'batch' if args.batch else 'live'}, effort {args.effort}, cap US${args.max_usd:.2f}.")
     if args.dry_run:
         print(" ".join(q for q, _ in chosen))
@@ -125,6 +128,14 @@ def main():
     prices = ab["prices"]
     runner = (batchmod.Batch if args.batch else batchmod.Live)(engine, prices)
     t0 = time.time()
+    for qid, prep in list(chosen):                    # a kept picture is cut out of the page first (once; cached in the repository)
+        if prep.get("mode") == "keep":
+            try:
+                if not pictures.ensure(engine, prep):
+                    chosen.remove((qid, prep))
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::{qid}: picture: {type(e).__name__}: {str(e)[:80]}")
+                chosen.remove((qid, prep))
     rows = {qid: {"id": qid, "prep": prep, "tpl": None, "status": "", "problems": [], "variants": [], "solve": [], "rounds": 0} for qid, prep in chosen}
 
     # ---- stage 1: the templates

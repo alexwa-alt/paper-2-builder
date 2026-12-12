@@ -60,3 +60,16 @@ def test_significant_figures_are_written_out_never_as_e_notation():
     assert tp._spec(".2g", 4494.0, None) == "4500" and tp._spec(".3g", 1735000.0, None) == "1740000"
     assert tp._spec(".3g", 0.0123456, None) == "0.0123" and tp._spec(".2g", 17.0, None) == "17"
     assert tp._spec(None, 12.3456, None) == "12.3"
+
+
+def test_constraints_may_join_clauses_and_use_not_equal():
+    env = {"a": 2.0, "b": 5.0}
+    assert tp.holds("a < b and b < 10", env) and tp.holds("a != b", env) and tp.holds("a < b <= 5", env)
+    assert not tp.holds("a > b", env) and not tp.holds("a < b and b > 10", env)
+
+
+def test_a_words_question_may_add_the_pictures_values_to_the_text():
+    o = dict(ORIG, mode="words", figures=["a block hanging 3.5 m above the floor"])
+    o["parts"] = [dict(p) for p in ORIG["parts"]]
+    t = template()
+    assert tp.roundtrip_problems(t, o) == []

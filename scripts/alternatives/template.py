@@ -110,6 +110,10 @@ or given quantities (masses, volumes, concentrations, times, temperatures, curre
 def prompt(orig, subject):
     """(fixed rules, question text) of the template request."""
     rules = RULES.format(subject=subject) + (CHEMISTRY if subject == "Chemistry" else "")
+    if orig.get("mode") == "words":
+        rules += sp.WORDS + "\nIn the template the picture's values are parameters printed in the text."
+    elif orig.get("mode") == "keep":
+        rules += sp.KEEP + "\nThe template has no figures; refer to the picture in the part texts as the original does."
     return rules, "ORIGINAL QUESTION AND MARK SCHEME\n\n" + sp.question_text(orig) + "\n\n" + sp.required_parts(orig)
 
 
@@ -172,10 +176,15 @@ def evaluate(tpl, values):
 
 
 def holds(constraint, env):
-    parts = re.split(r"(<=|>=|<|>)", constraint)
-    vals = [verify.evaluate(p.strip(), env) for p in parts[0::2]]
-    ops = parts[1::2]
-    return all({"<": a < b, ">": a > b, "<=": a <= b, ">=": a >= b}[op] for a, b, op in zip(vals, vals[1:], ops))
+    """A constraint such as 'v2 > v1', 'a < b <= c', 'x != 0' or several joined by 'and'."""
+    for clause in re.split(r"\s+and\s+|&&", constraint):
+        parts = re.split(r"(<=|>=|!=|==|<|>)", clause)
+        vals = [verify.evaluate(p.strip(), env) for p in parts[0::2]]
+        ops = parts[1::2]
+        for a, b, op in zip(vals, vals[1:], ops):
+            if not {"<": a < b, ">": a > b, "<=": a <= b, ">=": a >= b, "!=": a != b, "==": a == b}[op]:
+                return False
+    return True
 
 
 def instance(tpl, values):
@@ -248,7 +257,11 @@ def roundtrip_problems(tpl, orig):
         if op["marks"] != vp["marks"]:
             probs.append(f"part {vp['label']} must be worth {op['marks']} marks, not {vp['marks']}")
         a, b = verify.numbers_in(op["text"]), verify.numbers_in(vp["text"])
-        if not _same_numbers(a, b):
+        if orig.get("mode") == "words":          # the picture's values are added to the text: the original's own numbers must all be there
+            ok = all(any(_close(x, y) for y in b) for x in a)
+        else:
+            ok = _same_numbers(a, b)
+        if not ok:
             probs.append(f"part {vp['label']}: with the original's values the text has the numbers {[round(x, 4) for x in sorted(b)][:6]}, "
                          f"the original had {[round(x, 4) for x in sorted(a)][:6]}")
         if vp["working"].strip():
@@ -264,7 +277,7 @@ def roundtrip_problems(tpl, orig):
                              verify.numbers_in(" ".join(c for r in var["table"] for c in r))):
             probs.append("with the original's values Table 1 does not give the original's numbers")
     a, b = verify.numbers_in(orig.get("context", "")), verify.numbers_in(var["context"])
-    if not _same_numbers(a, b):
+    if not (all(any(_close(x, y) for y in b) for x in a) if orig.get("mode") == "words" else _same_numbers(a, b)):
         probs.append(f"with the original's values the opening text has the numbers {[round(x, 4) for x in sorted(b)][:8]}, the original had "
                      f"{[round(x, 4) for x in sorted(a)][:8]}: every number of the opening text is either the same plain number or a placeholder")
     return probs

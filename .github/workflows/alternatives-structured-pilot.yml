@@ -48,6 +48,9 @@ on:
         type: choice
         options: [no, live, batch]
         default: "no"
+      classes:
+        description: "Templates only: question classes (A = no figure, W = picture put into words, K = picture kept; e.g. A,W)"
+        default: "A"
       solve:
         description: "Templates only: variants per template that an independent solver answers"
         default: "2"
@@ -133,11 +136,12 @@ jobs:
           NAME: ${{ inputs.name }}
           MODE: ${{ inputs.template }}
           SOLVE: ${{ inputs.solve }}
+          CLASSES: ${{ inputs.classes }}
           REPAIRS: ${{ inputs.repairs }}
         run: |
           python -m pytest -q tests/test_alternatives_template.py
           python scripts/alternatives_template_pilot.py --bank "$BANK" --questions "$NUMBERS" --variants "$VARIANTS" --effort "$EFFORT" --max-usd "$MAX_USD" \
-            --offset "$OFFSET" --ids "$IDS" --solve "$SOLVE" --repairs "$REPAIRS" $([ "$MODE" = batch ] && echo --batch) \
+            --offset "$OFFSET" --ids "$IDS" --solve "$SOLVE" --repairs "$REPAIRS" --classes "$CLASSES" $([ "$MODE" = batch ] && echo --batch) \
             $([ "$STORE" = yes ] && echo --store-out pilot-store.json) --name "$NAME" | tee pilot.log
       - name: Run the pilot
         if: ${{ inputs.merge_from == '' && inputs.template == 'no' }}
