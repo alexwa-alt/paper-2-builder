@@ -255,6 +255,8 @@ def report(args, rows, runner, engine, prices, secs):
     md += ["", "## Why not valid", ""] + [f"- {v} x {k}" for k, v in reasons.most_common()]
     probs = Counter(p[:130] for r in rows.values() for p in r["problems"] if r["status"] != "valid")
     md += ["", "## Template problems found by the checks (first attempt of the questions that failed)", ""] + [f"- {v} x {k}" for k, v in probs.most_common(15)]
+    (OUT / f"{args.name}-templates.json").write_text(json.dumps({r["id"]: {"status": r["status"], "template": json.loads(r["tpl"].model_dump_json())}
+                                                                   for r in rows.values() if r["tpl"] is not None}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     (OUT / f"{args.name}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     js = {"stats": {"questions": n, "valid": len(valid), "variants": nv, "usd": round(usd, 3), "batch": batched, "outcomes": dict(tried)},
           "rows": [{"id": r["id"], "status": r["status"], "rounds": r["rounds"], "variants": len(r["variants"]), "problems": r["problems"][:4],

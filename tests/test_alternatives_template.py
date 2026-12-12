@@ -81,3 +81,11 @@ def test_a_working_with_a_function_is_written_as_its_value():
     var, env = tp.instance(t, tp.original_values(t))
     w = var["parts"][1]["working"]
     assert "sqrt" not in w and abs(float(w) - (68.6 ** 0.5) / 4.0) < 1e-6
+
+
+def test_a_parameter_that_cannot_move_does_not_block_the_others():
+    t = template()
+    t.params.append(tp.TParam(name="k", original=5.0, lo=5.0, hi=5.0, decimals=1))      # a fixed value that was listed as a parameter
+    t.parts[0].text += " The constant is {k}."
+    got, _ = tp.make_instances(t, ORIG, 2, seed=3)
+    assert len(got) == 2

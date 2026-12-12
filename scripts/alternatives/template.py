@@ -306,11 +306,13 @@ def make_instances(tpl, orig, n, seed=0, tries=1500):
     rng = random.Random(seed)
     got, seen, last = [], [], []
     why = {"too close to the original": 0, "too close to another variant": 0, "constraint": 0, "formula error": 0}
-    need = max(1, math.ceil(len(tpl.params) / 2))
+    # a parameter whose range is (nearly) a single value cannot change by MIN_CHANGE, so it does not count towards "half the parameters change"
+    movable = [p for p in tpl.params if p.hi - p.lo >= 1.5 * MIN_CHANGE * max(abs(p.original), 1e-300)]
+    need = max(1, math.ceil(len(movable) / 2))
     base = original_values(tpl)
 
     def far(a, b):
-        return sum(1 for p in tpl.params if abs(a[p.name] - b[p.name]) >= MIN_CHANGE * max(abs(b[p.name]), 1e-300) or (b[p.name] == 0 and a[p.name] != 0))
+        return sum(1 for p in movable if abs(a[p.name] - b[p.name]) >= MIN_CHANGE * max(abs(b[p.name]), 1e-300) or (b[p.name] == 0 and a[p.name] != 0))
     for _ in range(tries):
         if len(got) >= n:
             break
