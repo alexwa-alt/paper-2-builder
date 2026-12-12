@@ -72,7 +72,7 @@ For each question the AI returns one structured object, not free text:
   calculation as an expression** for each numeric part, like the multiple-choice `expression` field, so code can re-run it;
 - a `changed` list (what moved: "mass 0.44 kg to 0.62 kg") for the review screen.
 
-Kinds as in Phase 2: **numbers**, **context**, **both**, and now **data** (new table or graph values, answers re-derived).
+Kinds as in Phase 2: **numbers**, **context** and **both**. "Data regeneration" is part of **numbers** here: the values in a table or graph are inputs too, and the answers are re-derived.
 Parts that are recall or explanation ("explain what is meant by mass") are copied unchanged in a numbers-only variant. A
 question where nothing would change is reported "not applicable" and remembered (already built).
 
@@ -142,6 +142,13 @@ and nothing when its variants are reused. A pilot will give real numbers (as the
 measured second). **Pre-writing variants for whole banks is not recommended**: 2,444 questions at three variants each would be
 hundreds of dollars for questions that may never be set. Write on demand, per test, and let the bank fill up through use. The
 daily and per-run caps already in `config.yaml` apply, and I would add a separate, lower cap for structured work.
+
+## Built so far (code, not yet wired to the website or a workflow)
+
+`scripts/alternatives/structured_*.py`: the variant shape (reusing the generator's `Part` and `Figure`), the prompts, the code checks
+(`structured_verify.py`: marks, labels, arithmetic of every `working`, "did the numbers change", powers and subscripts printable), the
+pipeline with blind solve-and-mark and the equivalence audit (`structured_generate.py`), and drawing a variant as pages plus a mark scheme
+with the generator's renderer. 20 unit tests use a fake AI. Still to do: workflow/job wiring, the image bank, the review screen, a pilot.
 
 ## Phases
 

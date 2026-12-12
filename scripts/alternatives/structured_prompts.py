@@ -1,0 +1,140 @@
+"""Instructions for rewriting structured questions. The fixed rules come first so they can be cached (see generate.fixed)."""
+import json
+
+COMMON = """You rewrite Cambridge IGCSE {subject} structured (written) questions and their mark schemes so that students who \
+sit the same test on different days cannot pass answers on. You are given one question as text, with its mark scheme.
+
+The rewritten question must be a complete, ready-to-print question and mark scheme:
+- Keep EVERY part: the same labels, the same order, the same marks for each part, the same command words and the same skills.
+  A part that is recall or explanation stays as it is unless the new setting forces a rewording.
+- `marks` equals the number of `mark_points` for each part: one entry per mark, in Cambridge mark scheme style (C1 for a \
+  method mark, M1, A1, B1; 'OR' for alternatives; 'ecf' when an error carried forward is allowed; 'accept' / 'ignore').
+- For every part that is a calculation, put in `working` ONE plain arithmetic expression (numbers, + - * / ^ and brackets, \
+  sqrt, pi) that gives the correct final value, in the unit the mark scheme uses. The mark scheme must contain that value.
+  Where a later part uses an earlier answer, use the earlier answer's full unrounded value in `working`.
+- Choose `answer`, `lines`, `prefix` and `unit` for each part as an exam would: 'lines' (1-4 dotted lines, about one per \
+  mark) for explanations, 'value' (prefix such as 'm =' and the unit) for a single calculated value, 'table' to complete \
+  Table 1, 'grid' to plot on a grid figure, 'space' for a drawing, 'none' to tick or circle. Any part that refers to a figure \
+  gives that figure's number in `figure`.
+- Put a table in `table` (first row = headings 'quantity / unit', numbers only in the cells). At most one table, as 'Table 1'.
+- A figure may only be one of the kinds you are offered (graph, grid, circuit, scale); never describe a figure that cannot be \
+  drawn from numbers. If the original needs a picture you cannot give as such a figure, it is NOT applicable.
+- Write complete text. Never abbreviate with '...'. Use powers and subscripts with braces: m/s^{{2}}, 10^{{3}}, H_{{2}}O. No LaTeX.
+- `changed`: list each value or setting you changed, for the teacher.
+- First decide `applicable`: false if the task below cannot be done without breaking the physics/chemistry/biology or the marks. \
+  Say why in `reason`.
+- Reply only in the requested structure."""
+
+NUMBERS = """
+
+TASK: DIFFERENT NUMBERS, same situation. Change the input values wherever they occur (text, Table 1, graph points, scale \
+readings, circuit values) and recalculate every answer and every mark point.
+- Every value must be physically sensible and about as precise (same significant figures) as the original, with numbers a \
+  student can handle without a calculator beyond what the original needed.
+- Change each input quantity by at least 10%, and use different values in each variant. Do not leave the original's \
+  answers anywhere in the mark scheme.
+- Keep the difficulty the same: the same number of steps, the same kind of arithmetic, no part becoming trivial or impossible.
+- The data must keep the same shape: the same trend or pattern (a straight line stays a straight line through the origin \
+  if it was one, an anomaly stays an anomaly) so every part still makes sense. Re-derive any readings, gradients, means \
+  or conclusions the mark scheme relies on.
+- If the question has no numbers or data that can change, it is not applicable."""
+
+CONTEXT = """
+
+TASK: DIFFERENT CONTEXT, same science. Change the setting (objects, scenario, substances, organisms) substantially while the \
+science, the method, the marks and the difficulty stay the same. Reword at least half of the context and the part texts.
+- Keep numbers and units unless they become unrealistic for the new setting; if you change a number, recalculate every answer \
+  and mark point.
+- The science must stay true in the new setting (stated assumptions, conditions and safe procedures). Mark points must be \
+  correct for the new setting and must not mention the old one.
+- Set `setting` to the new setting in a few words.
+- If the setting is the point of the question (a named device, process or organism whose details are tested), it is NOT applicable."""
+
+BOTH = """
+
+TASK: DIFFERENT NUMBERS AND A DIFFERENT CONTEXT. Do both of the following, together.""" + NUMBERS.split("TASK: DIFFERENT NUMBERS, same situation.", 1)[1] + "\n\nAnd also:\n" + CONTEXT.split("TASK: DIFFERENT CONTEXT, same science.", 1)[1]
+
+SOLVE_RULES = """You are an able Cambridge IGCSE {subject} student. Answer the question below part by part, showing working for \
+calculations, as you would in the exam. You will not be given a mark scheme. If the question is ambiguous, inconsistent, lacks \
+information, or has an unrealistic value, say so in `problem` (and still answer it). Reply only in the requested structure."""
+
+MARK_RULES = """You are a careful Cambridge IGCSE {subject} examiner. You are given several question sheets. For each sheet you \
+get the question, its mark scheme and one student's answers. Mark each part strictly against ITS OWN mark scheme: award the \
+number of marks that the mark points support (allow error carried forward where the scheme says ecf). Do not use outside \
+knowledge to add or remove marks. If a mark scheme is wrong (it contradicts the question, its arithmetic is wrong, or it cannot \
+be applied), put that in `problem` and mark as best you can. Reply only in the requested structure."""
+
+AUDIT_RULES = """You compare rewritten versions of a Cambridge IGCSE {subject} structured question with the original. For each \
+variant judge whether every part tests the same skills with the same command words and the same number of steps, and whether \
+the whole question is as hard as the original. Report real differences only; `note` is for the teacher. Reply only in the \
+requested structure."""
+
+
+def rules(kind, subject):
+    body = {"numbers": NUMBERS, "context": CONTEXT, "both": BOTH}[kind]
+    return (COMMON + body).format(subject=subject)
+
+
+def figure_text(f):
+    """A figure spec (dict) in words the AI can use, since it cannot see the picture."""
+    k = f.get("kind")
+    if k == "graph":
+        pts = "; ".join(f"({x:g}, {y:g})" for x, y in f.get("points") or [])
+        return f"graph, x: {f.get('x_label')} (0 to {f.get('x_max'):g}), y: {f.get('y_label')} (0 to {f.get('y_max'):g}), crosses at {pts}, line: {f.get('line')}"
+    if k == "grid":
+        return "blank graph grid for the student to plot on"
+    if k == "circuit":
+        return (f"circuit: supply {f.get('supply')}, in series {', '.join(f.get('series') or []) or 'nothing'}"
+                + (f", parallel branches {f.get('parallel')}" if f.get("parallel") else "")
+                + (f", voltmeter across {', '.join(f.get('voltmeters'))}" if f.get("voltmeters") else ""))
+    if k == "scale":
+        return (f"{f.get('instrument')} scale {f.get('scale_min'):g} to {f.get('scale_max'):g} {f.get('unit', '')}, numbered every "
+                f"{f.get('major_step'):g}, {f.get('minor_per_major')} small divisions per numbered one, showing {f.get('reading'):g}")
+    return json.dumps(f)
+
+
+def table_text(rows):
+    return "\n".join(" | ".join(r) for r in rows)
+
+
+def question_text(q, with_scheme=True, with_marks=True):
+    """q: {context, tables: [rows], figures: [str], parts: [{label, marks, text}], scheme: [{label, marks, points}]}."""
+    out = []
+    if q.get("context"):
+        out.append(q["context"])
+    for k, rows in enumerate(q.get("tables") or [], 1):
+        out.append(f"Table {k}:\n{table_text(rows)}")
+    for k, d in enumerate(q.get("figures") or [], 1):
+        out.append(f"Fig. {k}: {d}")
+    for p in q["parts"]:
+        out.append(f"{p['label']} {p['text']}" + (f" [{p['marks']}]" if with_marks else ""))
+    if with_scheme:
+        out.append("MARK SCHEME")
+        for s in q.get("scheme") or []:
+            out.append(f"{s['label']} [{s['marks']}] " + " / ".join(s["points"]))
+    return "\n\n".join(out)
+
+
+def generate_prompt(orig, n, extra=""):
+    return (f"Write {n} different rewritten version{'s' if n != 1 else ''} of this question.\n"
+            + (extra + "\n" if extra else "") + "\nORIGINAL QUESTION\n\n" + question_text(orig))
+
+
+def solve_prompt(q):
+    return "QUESTION\n\n" + question_text(q, with_scheme=False)
+
+
+def mark_prompt(items):
+    """items: [(question dict with scheme, answers [{label, answer}])]."""
+    out = []
+    for n, (q, answers) in enumerate(items, 1):
+        out.append(f"=== SHEET {n} ===\n" + question_text(q) + "\n\nSTUDENT'S ANSWERS\n"
+                   + "\n".join(f"{a['label']} {a['answer']}" for a in answers))
+    return "\n\n".join(out)
+
+
+def audit_prompt(orig, variants):
+    out = ["ORIGINAL\n\n" + question_text(orig)]
+    for n, v in enumerate(variants, 1):
+        out.append(f"VARIANT {n}\n\n" + question_text(v))
+    return "\n\n".join(out)

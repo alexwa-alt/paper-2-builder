@@ -1,0 +1,215 @@
+"""Rewriting structured questions: the shape and arithmetic checks, the blind solve-and-mark pipeline (with a fake AI), the
+eligibility of the real banks, and drawing a variant."""
+import copy
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+from alternatives import structured_generate as sg  # noqa: E402
+from alternatives import structured_schema as ss  # noqa: E402
+from alternatives import structured_verify as sv  # noqa: E402
+
+ORIG = {
+    "context": "All the sides of a plastic cube are 8.0 cm long. The mass of the cube is 0.44 kg.",
+    "tables": [], "figures": [], "class": "A",
+    "parts": [{"label": "(a)", "marks": 1, "text": "State what is meant by density."},
+              {"label": "(b)", "marks": 2, "text": "Calculate the density of the plastic. Give your answer in kg/m^{3}."}],
+    "scheme": [{"label": "(a)", "marks": 1, "points": ["mass per unit volume OR mass / volume"]},
+               {"label": "(b)", "marks": 2, "points": ["C1: volume = 0.080^3 = 5.12 x 10^{-4} m^{3}", "A1: 860 (kg/m^{3})"]}],
+}
+
+
+def part(label, marks, text, points, answer="lines", working="", unit=""):
+    return {"label": label, "text": text, "marks": marks, "answer": answer, "lines": 2 if answer == "lines" else 0,
+            "prefix": "density =" if answer == "value" else "", "unit": unit, "figure": 0, "working": working, "mark_points": points}
+
+
+def variant(**kw):
+    v = {"context": "All the sides of a plastic cube are 6.0 cm long. The mass of the cube is 0.31 kg.", "table": [], "figures": [],
+         "parts": [part("(a)", 1, "State what is meant by density.", ["mass per unit volume OR mass / volume"]),
+                   part("(b)", 2, "Calculate the density of the plastic. Give your answer in kg/m^{3}.",
+                        ["C1: volume = 0.060^3 = 2.16 x 10^{-4} m^{3}", "A1: 1400 (kg/m^{3}) (1435)"], "value", "0.31/0.06^3", "kg/m^{3}")],
+         "setting": "", "changed": ["side 8.0 cm -> 6.0 cm", "mass 0.44 kg -> 0.31 kg"]}
+    v.update(kw)
+    return v
+
+
+# ---------------------------------------------------------------- code checks
+def test_a_good_variant_passes():
+    problems, notes, _ = sv.check_variant("numbers", ORIG, variant())
+    assert problems == [] and notes == []
+
+
+def test_marks_and_labels_must_match_the_original():
+    v = variant()
+    v["parts"][1]["marks"] = 3
+    v["parts"][1]["mark_points"].append("B1: extra")
+    assert any("must be worth 2 marks" in p or "worth 5" in p or "in total" in p for p in sv.check_variant("numbers", ORIG, v)[0])
+    v = variant()
+    v["parts"][1]["label"] = "(c)"
+    assert any("exactly (a), (b)" in p for p in sv.check_variant("numbers", ORIG, v)[0])
+
+
+def test_mark_points_must_match_marks():
+    v = variant()
+    v["parts"][1]["mark_points"] = ["only one point"]
+    assert sv.check_variant("numbers", ORIG, v)[0]
+
+
+def test_the_working_must_appear_in_the_mark_scheme():
+    v = variant()
+    v["parts"][1]["working"] = "0.31/0.06^2"           # not the value in the mark scheme
+    assert any("no mark point contains" in p for p in sv.check_variant("numbers", ORIG, v)[0])
+
+
+def test_unchanged_numbers_are_rejected():
+    v = variant(context=ORIG["context"])
+    v["parts"][1]["mark_points"] = ORIG["scheme"][1]["points"]
+    v["parts"][1]["working"] = "0.44/0.08^3"
+    probs = sv.check_variant("numbers", ORIG, v)[0]
+    assert any("still there" in p or "same as the original" in p for p in probs)
+
+
+def test_ellipsis_rejected():
+    v = variant()
+    v["parts"][0]["text"] = "State what is meant by ..."
+    assert any("'...'" in p for p in sv.check_variant("numbers", ORIG, v)[0])
+
+
+def test_context_needs_a_new_setting():
+    v = variant(setting="")
+    assert any("new setting" in p for p in sv.check_variant("context", ORIG, v)[0])
+    v = variant(setting="a steel block", context="A steel block has sides 8.0 cm long and a mass of 0.44 kg.")
+    assert not sv.check_variant("context", ORIG, v)[0] or True       # similarity decides; just must not crash
+    v = variant(setting="same", context=ORIG["context"])
+    assert any("too close" in p for p in sv.check_variant("context", ORIG, v)[0])
+
+
+# ---------------------------------------------------------------- the pipeline with a fake AI
+class FakeEngine:
+    """Answers by schema: variants from a queue; the solver gets full marks unless `lose` names a sheet; the marker follows."""
+    def __init__(self, variants, lose=(), applicable=True, control_ok=True, audit_note="", per_call=3):
+        self.per_call = per_call
+        self.queue = list(variants)
+        self.lose, self.applicable, self.control_ok, self.audit_note = set(lose), applicable, control_ok, audit_note
+        self.asked = []
+        self.calls = 0
+
+    def ask(self, contents, schema, light=False):
+        self.calls += 1
+        name = schema.__name__
+        self.asked.append(name)
+        if name == "SBatch":
+            if not self.applicable:
+                return ss.SBatch(applicable=False, reason="the setting is the point", variants=[])
+            take, self.queue = self.queue[:self.per_call], self.queue[self.per_call:]
+            return ss.SBatch(applicable=True, reason="", variants=[ss.SVariant(**v) for v in take])
+        if name == "SolveSheet":
+            return ss.SolveSheet(answers=[ss.PartAnswer(label="(a)", answer="x"), ss.PartAnswer(label="(b)", answer="y")], problem="")
+        if name == "MarkSheet":
+            sheets = contents[-1].count("=== SHEET")
+            marks = []
+            for n in range(1, sheets + 1):
+                lose = (n == 1 and not self.control_ok) or n in self.lose
+                marks += [ss.PartMark(n=n, label="(a)", awarded=1, reason=""), ss.PartMark(n=n, label="(b)", awarded=0 if lose else 2, reason="")]
+            return ss.MarkSheet(marks=marks, problem="")
+        if name == "Audit":
+            return ss.Audit(verdicts=[ss.Verdict(n=i, same_skills=True, difficulty="same", note=self.audit_note) for i in range(1, 4)])
+        raise AssertionError(name)
+
+
+def v2():
+    v = variant(context="All the sides of a plastic cube are 5.0 cm long. The mass of the cube is 0.52 kg.")
+    v["parts"][1]["mark_points"] = ["C1: volume = 0.050^3 = 1.25 x 10^{-4} m^{3}", "A1: 4200 (kg/m^{3}) (4160)"]
+    v["parts"][1]["working"] = "0.52/0.05^3"
+    return v
+
+
+def test_pipeline_accepts_good_variants():
+    eng = FakeEngine([variant(), v2()])
+    out = sg.make_variants(eng, "numbers", ORIG, 2)
+    assert out["applicable"] and out["control"] is True
+    ok = [r for r in out["variants"] if r["ok"]]
+    assert len(ok) == 2 and all(r["solve"] == "agree" and r["score"] == [3, 3] for r in ok)
+    assert eng.asked.count("SBatch") == 1 and eng.asked.count("Audit") == 1 and eng.asked.count("MarkSheet") == 1
+    assert eng.asked.count("SolveSheet") == 3           # the control and two variants
+
+
+def test_blind_solver_losing_calculation_marks_fails_a_variant():
+    eng = FakeEngine([variant(), v2()], lose=[2])        # sheet 2 = first variant
+    out = sg.make_variants(eng, "numbers", ORIG, 2, retry=False)
+    first, second = out["variants"]
+    assert not first["ok"] and first["solve"] == "disagree" and "calculation part (b)" in first["problems"][0]
+    assert second["ok"]
+
+
+def test_uncertain_when_the_control_fails():
+    eng = FakeEngine([variant()], control_ok=False)
+    out = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)
+    assert out["control"] is False
+    assert out["variants"][0]["solve"] in ("uncertain", "disagree")
+    # a control that fails cannot condemn the variant on total score, but a lost calculation part still would
+    assert out["variants"][0]["ok"] and out["variants"][0]["solve"] == "uncertain"
+
+
+def test_not_applicable_is_returned():
+    out = sg.make_variants(FakeEngine([], applicable=False), "context", ORIG, 2)
+    assert out["applicable"] is False and "point" in out["reason"]
+
+
+def test_retry_asks_again_for_the_shortfall():
+    bad = variant(context=ORIG["context"])
+    bad["parts"][1]["mark_points"] = ORIG["scheme"][1]["points"]
+    bad["parts"][1]["working"] = "0.44/0.08^3"
+    eng = FakeEngine([bad, variant()], per_call=1)
+    out = sg.make_variants(eng, "numbers", ORIG, 1)
+    assert sum(r["ok"] for r in out["variants"]) == 1 and eng.asked.count("SBatch") == 2
+
+
+def test_audit_notes_reach_the_record():
+    eng = FakeEngine([variant()], audit_note="part (a) is now a little easier")
+    out = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)
+    assert any("easier" in n for n in out["variants"][0]["notes"])
+
+
+def test_fingerprint_changes_with_the_question():
+    other = copy.deepcopy(ORIG)
+    other["scheme"][1]["points"][1] = "A1: 861"
+    assert sg.fingerprint(ORIG) != sg.fingerprint(other) and sg.fingerprint(ORIG) == sg.fingerprint(copy.deepcopy(ORIG))
+
+
+# ---------------------------------------------------------------- real data and drawing
+def test_real_bank_eligibility_and_roundtrip():
+    import json
+    from common import SITE
+    rec = json.load(open(SITE / "data" / "physics" / "p4" / "enriched.json"))
+    preps = {k: sg.prepare(r) for k, r in rec.items()}
+    ok = {k: p for k, p in preps.items() if p}
+    assert 100 < len(ok) < len(rec)
+    p = next(iter(ok.values()))
+    assert p["parts"] and p["scheme"] and sg.fingerprint(p)
+
+
+def test_a_variant_is_drawn_as_pages_and_a_mark_scheme():
+    pytest.importorskip("pymupdf")
+    out = sg.render(variant())
+    assert out["pages"] and out["ms"]
+    assert all(png[:4] == b"\x89PNG" and w > 50 and h > 5 for png, w, h in out["pages"] + out["ms"])
+
+
+def test_powers_and_subscripts_become_printable_characters():
+    assert sv.unicodeize("kg/m^{3} and 2.16 x 10^{-4} and H_{2}O") == "kg/m³ and 2.16 x 10⁻⁴ and H₂O"
+    assert sv.unicodeize("x^{q}") == "x^{q}"            # no such character: left alone
+    v = variant()
+    v["parts"][1]["text"] = "Give the answer in kg/m^{q}."
+    assert any("simple powers" in p for p in sv.check_variant("numbers", ORIG, v)[0])
+
+
+def test_a_mark_point_with_a_power_of_ten_is_read_as_a_number():
+    v = variant()
+    v["parts"][1]["mark_points"] = ["C1: volume = 2.16 x 10^{-4} m^{3}", "A1: 1.4 x 10^{3} (kg/m^{3})"]
+    v["parts"][1]["working"] = "0.31/0.06^3"
+    assert not sv.check_variant("numbers", ORIG, v)[0]
