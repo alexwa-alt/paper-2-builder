@@ -1,0 +1,865 @@
+{
+ "stats": {
+  "questions": 105,
+  "valid": 76,
+  "variants": 452,
+  "usd": 1.501,
+  "batch": true,
+  "outcomes": {
+   "valid": 76,
+   "could not make variants": 14,
+   "template rejected": 3,
+   "not solved (no answer)": 2,
+   "not applicable": 9,
+   "solver disagrees": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-6",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-29",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-30",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-31",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-36",
+   "status": "could not make variants: part ? must be worth at least 1 mark",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-37",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-39",
+   "status": "could not make variants: part (c)(ii): the working '485.1 / (1.2 * sin(radians(59)))' is not a plain arithmetic expression",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-41",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-43",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-49",
+   "status": "template rejected: part (b)(iii): with the original's values the working gives 0.2, which the original's mark scheme do",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(iii): with the original's values the working gives 0.2, which the original's mark scheme does not show"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-52",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-53",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-55",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-57",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-59",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-62",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-69",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-72",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-76",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-80",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-82",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-90",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-96",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-103",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-108",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-114",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-115",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-117",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-129",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-130",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-134",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-136",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-137",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-138",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-139",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 8
+  },
+  {
+   "id": "p4-141",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-143",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-144",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-146",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-147",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-148",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-149",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-150",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [0.0006, 0.0007, 500000.0, 500000.0], ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [0.0006, 0.0007, 500000.0, 500000.0], the original had [0.0, 0.0006, 0.0007, 500.0, 500000.0]"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-151",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-152",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-153",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-156",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-169",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-170",
+   "status": "could not make variants: the question has 2 distinct numbers but the original (with its picture) had 6: state every value the",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-185",
+   "status": "not applicable: The question is entirely descriptive (describe an experiment, explain heat transfer, particle behavi",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-204",
+   "status": "not applicable: Part (a) asks the student to complete and label a diagram, so the answer is a drawing. The only numb",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-211",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-212",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-222",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-260",
+   "status": "not applicable: Parts (a) and (b) require the student to draw reflected wave directions, wave crests and diffracted ",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-269",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 2,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-276",
+   "status": "could not make variants: the question refers to a picture or diagram, but only text, Table 1 and graphs can be printed: descr",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-278",
+   "status": "not applicable: Parts (a)(i), (a)(ii) and (a)(iv) require the student to draw on a figure (a ray diagram, marking an",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-281",
+   "status": "could not make variants: part (b)(ii): the working '3.0e8 * sin(radians(33))' is not a plain arithmetic expression",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-284",
+   "status": "not applicable: Part (a) requires the student to draw rays on a scale diagram and measure the image length from it, ",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-287",
+   "status": "could not make variants: most of the original's numbers are still there (4, 180): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-293",
+   "status": "could not make variants: part (a): the working 'degrees(asin(sin(radians(90 - 35)) / 2.57))' is not a plain arithmetic expres",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-294",
+   "status": "could not make variants: part (b)(ii): the working '0.38 * sin(radians(26)) / sin(radians(46))' is not a plain arithmetic exp",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-300",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-304",
+   "status": "not applicable: Parts (b)(i), (b)(ii) and (b)(iii) require the student to draw refracted wavefronts, a direction arr",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-305",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-308",
+   "status": "not applicable: Parts (a)(i) and (a)(ii) require the student to draw rays and the lens position on a grid figure. Th",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-313",
+   "status": "could not make variants: part (b)(ii): the working '1/sin(radians(43))' is not a plain arithmetic expression",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-315",
+   "status": "could not make variants: part (b)(i): the working 'degrees(asin(1.5*sin(radians(24))))' is not a plain arithmetic expression",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-320",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-322",
+   "status": "could not make variants: part (b)(i): the working '1/sin(radians(39))' is not a plain arithmetic expression",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-335",
+   "status": "template rejected: part (c)(i): with the original's values the working gives 1700, which the original's mark scheme doe",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c)(i): with the original's values the working gives 1700, which the original's mark scheme does not show"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-351",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-358",
+   "status": "not applicable: Parts (a)(i), (a)(ii) and (a)(iii) require the student to mark crosses and draw a double-headed arro",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-375",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-381",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-395",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-411",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-413",
+   "status": "solver disagrees on (b)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-425",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-444",
+   "status": "not applicable: The question has no numerical input values that can be varied. It is a qualitative question about a ",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-454",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-462",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-465",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-471",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-477",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-479",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-488",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-503",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-507",
+   "status": "could not make variants: most of the original's numbers are still there (20): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-536",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-539",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 10
+  },
+  {
+   "id": "p4-540",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-541",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-551",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-582",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-599",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-611",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-612",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-620",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-631",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-632",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-660",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-662",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-668",
+   "status": "could not make variants: most of the original's numbers are still there (100): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  }
+ ]
+}
