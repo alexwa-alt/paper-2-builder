@@ -1,0 +1,2462 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 35,
+   "applicable": 30,
+   "not_applicable": {
+    "the original has no numbers to change": 3,
+    "Part (b)(i) asks the student to draw the continued ray on the curved optical fibre picture": 1,
+    "Parts (a)(i), (a)(ii) and (a)(iii) need the student to mark crosses and draw an arrow on t": 1
+   },
+   "got_enough": 29,
+   "variants": 73,
+   "ok": 58,
+   "agree": 32,
+   "uncertain": 28,
+   "control_wrong": 12,
+   "usd": 13.088,
+   "calls": 296,
+   "repaired": 0,
+   "reasons": [
+    [
+     "the original has no numbers to change",
+     5
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (b)(ii) The expected acceleration is wrong. The data are v = 0.024t^2, s",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (a) 0.30 × 9.8 × 8.0 = 23.52 J, so the answer 24 J is fine, but 'accept ",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (a)(i) The line starts at (12 s, 80 m), which is wrong. The train accele",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: Accepted alternative '43 000 J, 4.3 × 10^4 J or 43 kJ' is fine at 2 s.f.",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: The worked answer in (b)(ii) is wrong: 0.52 × 4200 × 21 = 45 864 J, whic",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (b)(i) 39 000 / (0.50 × 18.0) = 4333 J/(kg °C), so '4 300' is only a rou",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (b)(iv) 1/120 + 1/50 = 0.02833, so RT = 35.29 ohm and 35.3 ohm is correc",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (b)(iii)2: if 13 A is used from (b)(i), the ecf total should be 13 + 6.5",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (b)(iii)2: the accepted range 'from 8 A up to but not including 12 A' an",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (b)(ii) scheme assigns the third blank 'relay coil' but the original ans",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 15,
+   "applicable": 11,
+   "not_applicable": {
+    "The picture is a fixed ray diagram of a lens and an object O, and the answers depend on it": 1,
+    "The question is about a named device, the electric bell, and its kept diagram (Fig. 2) is ": 1,
+    "Fig. 1 is fixed and shows a motorcyclist on a motorcycle on a bending track, so the settin": 1,
+    "the picture of Fig. 2 could not be cut out of the page": 1
+   },
+   "got_enough": 11,
+   "variants": 27,
+   "ok": 22,
+   "agree": 15,
+   "uncertain": 7,
+   "control_wrong": 3,
+   "usd": 4.723,
+   "calls": 117,
+   "repaired": 4,
+   "reasons": [
+    [
+     "the mark scheme is still wrong after 2 repairs: The (a) scheme is mis-structured. It lists 'B1' for the fuel plus 'B1' f",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: In (a) the mark scheme gives 'B1' for each description point but lists t",
+     1
+    ],
+    [
+     "the picture's values (-6) are missing from the text: state every value the picture showed in words",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (c) The 'accept 3.4 to 3.5 J, e.g. 3.41 J if 0.77 J used' is inconsisten",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: Part (c): the final change is 5.12 - 1.12 = 4.00 J, which is correct, so",
+     1
+    ]
+   ]
+  },
+  "both": {
+   "questions": 5,
+   "applicable": 5,
+   "not_applicable": {},
+   "got_enough": 5,
+   "variants": 10,
+   "ok": 10,
+   "agree": 7,
+   "uncertain": 2,
+   "control_wrong": 1,
+   "usd": 1.892,
+   "calls": 36,
+   "repaired": 2,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p4-4",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 16,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b)(ii) The expected acceleration is wrong. The data are v = 0.024t^2, so the gradient at 300 s is 2×0.024×300 = 14.4 m/s^2, which is right, but the quoted..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: The variant states g = 9.8 N/kg, which the original did not (original answer used g = 9.8 or 10 implicitly). Points A and B are not labelled on the variant's graph data, and the graph is now a...",
+      "check: the mark scheme was corrected after review ((b)(ii) The range 12–16 m/s² is wrong for the graph. The data fit v = 0.024t², so at 300 s the gradient is 2×0.024×300...)",
+      "check: the mark scheme was corrected after review (The mark scheme tangent method is internally inconsistent. Using the chord points (200 s, 960 m/s) and (400 s, 3840...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: The variant states g = 9.8 N/kg, which the original did not. The tangent is requested at 450 s, which is not a labelled grid time but is given as a plotted point, so it is fine."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: The data points show the curve reaching 7200 m/s at 600 s and then a straight line to 1500 s, so point A is at 600 s rather than 500 s. The labels A and B are not in the data. The original also gives..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      7,
+      8
+     ],
+     "notes": [
+      "check: The data show the curve to 400 s (4800 m/s), then a jump to 6400 m/s at 800 s, and a straight line from 800 to 1400 s. A is not clearly labelled and the graph is not clearly continuous between 400..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-20",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 11,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: the mark scheme was corrected after review ((b)(i) 1/2 x (9 + 4) x 5 = 32.5 m is correct for the stated graph, but (b)(ii) (4 - 9)/(7 - 2) = -1.0, so 1.0 m/s^2...)",
+      "check: the mark scheme was corrected after review (The area calculation is wrong: 1/2 x (9 + 4) x 5 = 32.5 m is correct, but the alternative (4 x 5) + (1/2 x 5 x 5) =...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: the mark scheme was corrected after review ((b)(i) uses 6 m/s at t = 9 s, which matches the graph, so 1/2 x (12 + 6) x 5 = 45 m is correct. (b)(ii) (6 - 12)/5 =...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-34",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 2,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-48",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 11,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: Fig. 1 does not reach terminal velocity until about 10 s and the stated linear section is 0-3 s, so the context matches the original. The graph and mark scheme are consistent.",
+      "check: the mark scheme was corrected after review ((c) alternative '(45 / 3 =) 15 m/s' is wrong: 45 is not the distance in the first 3.0 s. Distance = area = 0.5 × 3 × 30...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: The graph is consistent with the stated speeds, with terminal velocity of 70 m/s reached at about 14 s.",
+      "check: the mark scheme was corrected after review ((c) alternative '(20 / 2 =) 10 m/s' is wrong: the distance is 0.5 × 2 × 20 = 20 m, so it should read (20 / 2 =) 10 m/s...)",
+      "check: the mark scheme was corrected after review ((b) The mark scheme says 'for the first 14 s' and 'after (about) 14 s', but the graph reaches 70 m/s at about 14 s only...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-62",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: the mark scheme was corrected after review ((b)(iii) alternative 'T_{2} x 0.60 = 8000 x 0.90' is wrong: moments about C give T2 x 0.60 = T1 x 0.90 = 7200 N m...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-75",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-90",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 17,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (a) 0.30 × 9.8 × 8.0 = 23.52 J, so the answer 24 J is fine, but 'accept 23.5 J' is fine too. (b)(i) 12.15 J is correct and rounds to 12 J, so no fault. Only..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The original has g implied (0.2×9.8×10 gives 19.6, rounded to 20 J); this variant states g = 9.8 N/kg explicitly, which is a minor difference only.",
+      "check: the mark scheme was corrected after review ((a) 0.30 × 9.8 × 8.0 = 23.52 J, so the answer is 24 J (2 s.f.). The scheme's '(23.5 J)' is fine, but 'accept 23.52 J'...)",
+      "check: the mark scheme was corrected after review ((a) 0.30 × 9.8 × 8.0 = 23.52 J, which rounds to 24 J, so the 24 J answer is fine. The 'accept 23.5 J' alternative is...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The original has g implied; this variant states g = 9.8 N/kg. The numbers are smaller but the steps are identical.",
+      "check: the mark scheme was corrected after review ((b)(ii) 0.60 × (6.0 + 4.0) = 6.0 kg m/s is correct. (b)(iii) 6.0/0.15 = 40 N is correct. (a) 0.60 × 9.8 × 2.5 = 14.7 J...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The ball's mass is 0.15 kg and the answer to (a) is 22.05 J, so the scheme's 22 J is acceptable, although it is only a 2 s.f. rounding."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-106",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 18,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (a)(i) The line starts at (12 s, 80 m), which is wrong. The train accelerates uniformly from rest to 16 m/s in 12 s, so it moves 96 m (½ × 16 × 12), and the..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: the mark scheme was corrected after review (Graph data inconsistent with scheme: the acceleration phase covers 0.5×16×12 = 96 m, so the constant-speed line should...)",
+      "check: the mark scheme was corrected after review ((c)(ii) 280 m is wrong: the graph points run from (20, 208) to (55, 488), so the distance is 488 − 208 = 280 m, which...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: the mark scheme was corrected after review ((a)(i) start should be (20 s, 250 m), not 190 m: the acceleration phase covers 0.5×25×20 = 250 m, and the...)",
+      "check: the mark scheme was corrected after review ((a)(i) start point (20 s, 190 m) is wrong: uniform acceleration to 25 m/s in 20 s gives 1/2 × 25 × 20 = 250 m, and the...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: Fig. 1 is now a different graph shape (points plotted), and the original's one-graph-to-complete format is changed to a separate blank Fig. 2, which is a small format change."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: Fig. 1 is now a different graph shape (points plotted), and the original's one-graph-to-complete format is changed to a separate blank Fig. 2, which is a small format change."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-120",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 10,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: Part (c) asks for the engine's efficiency in raising only the passengers, ignoring the train's own mass, which is unrealistic, but the question is otherwise answerable."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: The question does not specify g (taken as 10 N/kg), and the efficiency only counts the passengers' g.p.e., ignoring the train's own mass, which is unrealistic and makes the efficiency very low.",
+      "check: the mark scheme was corrected after review ((c) Work input 2000×10^3×40×60 = 4.8×10^9 J is correct, but efficiency = 1.1×10^8 / 4.8×10^9 = 0.0229, i.e. 0.023 or...)",
+      "check: the mark scheme was corrected after review (Part (c): the efficiency should be 1.1×10^8 / 4.8×10^9 = 0.0229, so 0.023 or 2.3% is correct. The unlisted fault is the...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-136",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Variant gives g = 10 N/kg explicitly and changes the density to 1200 kg/m^3, which is not realistic for water. The steps and skills are unchanged."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Variant gives g = 10 N/kg explicitly and uses a density of 800 kg/m^3, which is not realistic for water. The steps and skills are unchanged."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-149",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-163",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Salt water density and depths are changed and the final answer is less tidy (0.41 cm^3 from 0.4108), but the skills and number of steps are the same.",
+      "check: the mark scheme was corrected after review (The pressure at 1.2 m is given as 1.132 × 10^5 Pa. It should be 1.132 × 10^5 Pa only if 1100×10×1.2 = 13200 is added to...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-183",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 21,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: Accepted alternative '43 000 J, 4.3 × 10^4 J or 43 kJ' is fine at 2 s.f. but the 'unit required' note is fine; no arithmetic errors found."
+     ],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review (Value is 0.45 × 4200 × 23 = 43470 J, so 4.3 × 10^4 J is correct; no error found.)",
+      "check: the mark scheme was corrected after review ((b)(ii) 0.45 × 4200 = 1890 and 1890 × 23 = 43 470 J, which is correct, but the accepted alternative '4.3 × 10^4 J OR 43...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review (0.22 × 4200 × 16 = 14784 J, so 1.5 × 10^4 J is correct; no error found.)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: The worked answer in (b)(ii) is wrong: 0.52 × 4200 × 21 = 45 864 J, which is 4.6 × 10^4 J to 2 s.f. This is correct, so no fault there."
+     ],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review ((b)(ii) 0.52 × 4200 × 21 = 45 864 J, which is 4.6 × 10^4 J to 2 s.f. This is correct, so there is no error.)",
+      "check: the mark scheme was corrected after review (The worked answer is wrong: 0.52 × 4200 × 21 = 45 864 J, which is 4.6 × 10^4 J to 2 s.f., so that value is correct. The...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-205",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 17,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b)(i) 39 000 / (0.50 × 18.0) = 4333 J/(kg °C), so '4 300' is only a rounded value; the scheme does accept 4 333, so this is acceptable. (b)(ii) 39 000 / 2.9 ×..."
+     ],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: the solver raised a concern: The value of the specific latent heat of fusion given (2.9 x 10^5 J/kg) is slightly lower than the real value for ice (3.3 x 10^5 J/kg), but this does not prevent the question being answered.",
+      "check: the mark scheme was corrected after review ((b)(ii) A1 says 0.13 kg (0.134 accept), but 39 000 / 2.9 × 10^5 = 0.1345 kg, which rounds to 0.13 kg (2 s.f.). The...)",
+      "check: the mark scheme was corrected after review ((b)(ii) The accepted alternatives are inconsistent with the stated answer. 39 000 / 2.9 × 10^5 = 0.1345 kg, which...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: the solver raised a concern: The given latent heat of fusion of ice (2.8 × 10^5 J/kg) is unrealistic; the real value is about 3.3 × 10^5 J/kg. The question is otherwise answerable.",
+      "check: the mark scheme was corrected after review ((b)(ii) A1: 42 000 / 2.8 × 10^5 = 0.15 kg exactly, which is correct, so no error here. (b)(i) 42 000 / (0.25 × 40.0) =...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: the solver raised a concern: The value of L given (2.9 × 10^5 J/kg) is lower than the real value (about 3.3 × 10^5 J/kg), but this does not affect the calculation. The question is otherwise consistent."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: the solver raised a concern: The value c = 4300 J/(kg °C) from the data is slightly higher than the accepted value of about 4200 J/(kg °C), but this is acceptable and not a real inconsistency.",
+      "check: The specific heat capacity of 4 300 J/(kg °C) is a little higher than the real value, but it is acceptable for the question."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-223",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: judged easier than the original (The numbers 120 and 500 give a round answer (60000), which makes the multiplication slightly easier than 85 × 460, though the skill tested...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-257",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-280",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-300",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      4,
+      4
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The figure is replaced by a text description. The ray is still given as an angle to the boundary, so the same two steps are needed."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      4,
+      4
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The figure is replaced by a text description. The refracted angle is about 70°, close to grazing, but the method is unchanged."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-320",
+   "class": "W",
+   "figures": 2,
+   "applicable": false,
+   "reason": "Part (b)(i) asks the student to draw the continued ray on the curved optical fibre picture, so the question depends on drawing on a figure that cannot be redrawn or described in words.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-341",
+   "class": "K",
+   "figures": 2,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-358",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Parts (a)(i), (a)(ii) and (a)(iii) need the student to mark crosses and draw an arrow on the wave diagram, and that diagram cannot be redrawn or replaced by words.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-377",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-395",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 17,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: the mark scheme was corrected after review ((b)(ii) lists 'OR 1300 J' twice, which is redundant but not wrong. Other values check out: I = 24/80 = 0.30 A, E = 24 x...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b)(iv) 1/120 + 1/50 = 0.02833, so RT = 35.29 ohm and 35.3 ohm is correct. All other values check: I = 10/50 = 0.20 A, E = 10 x 0.20 x 480 = 960 J. No errors..."
+     ],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: the mark scheme was corrected after review ((b)(iv) 1/120 + 1/50 = 0.00833 + 0.02 = 0.02833, so RT = 35.3 ohm; the scheme says 35 ohm (35.3 ohm), which is correct....)",
+      "check: the mark scheme was corrected after review ((b)(iv) 1/(1/120+1/50) = 120x50/170 = 35.29 ohm, so 35.3 is correct. No wrong value found.)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The variant text is repeated in the stem and in (a), and the mark scheme for (a)(i) and (a)(ii) is restructured with extra B1 marks, but the skills and steps are unchanged."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The stem is repeated in (a). Values are clean (I = 0.20 A, R = 18 ohm). The numbers are different but the skills and steps match the original."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-408",
+   "class": "B",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: Variant 1 asks for the resistance at 2.0 mA instead of 4.0 mA. The reading is at a clear grid value (6.0 V), so the difficulty is unchanged. Point X is not labelled in the Fig. 2 description, but..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: Variant 2 asks for the resistance at 5.0 mA, where the graph reads 9.6 V. The reading is slightly harder to take from the graph than the original's 9.2 V at 4.0 mA, but the skills and number of steps..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-422",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: Battery changed to four cells (4E), a trivial change; the rest is unchanged.",
+      "check: the mark scheme was corrected after review ((b)(ii) final answer: 1/10 + 1/40 = 5/40, so R = 8.0 Ω, which is correct, but the (b)(ii) 'ecf' wording is fine; no...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-436",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 21,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b)(iii)2: if 13 A is used from (b)(i), the ecf total should be 13 + 6.5 + 0.30 = 19.8 A (R2 current ecf is also 6.5 A), not 19.55 A. Also, 'any value from 20..."
+     ],
+     "solve": "concern",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "check: the solver raised a concern: The mains supply e.m.f. of 200 V is slightly unusual (mains is typically 230 V) and the supply is drawn as ac while currents are calculated as if the 200 V were the effective (r.m.s.) value...",
+      "check: the mark scheme was corrected after review ((b)(iii)2: total current is stated as 19.05 A but 12.5 + 6.25 + 0.30 = 19.05 A is correct; however the accepted range...)",
+      "check: the mark scheme was corrected after review (The 'accept 2600 W if 13 A used' ecf is wrong: 200 × 13 = 2600 W is correct arithmetic, but the (b)(iii)2 scheme says...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "check: the solver raised a concern: The 'mains supply of e.m.f. 110 V' is labelled ac, so the 110 V is presumably an r.m.s. value; otherwise the question is consistent."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b)(iii)2: the accepted range 'from 8 A up to but not including 12 A' and the examples 8 A, 10 A, 11 A are inconsistent with the total of 7.8 A only if a 7.8 A..."
+     ],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "check: the mark scheme was corrected after review (Total current is 5.0 + 2.5 + 0.30 = 7.8 A, which is correct. But (b)(ii) accepts 1200 W for 1150 W, which is fine. The...)",
+      "check: the mark scheme was corrected after review ((b)(iii)2: the total current is 5.0 + 2.5 + 0.30 = 7.8 A, which is correct, but the acceptable fuse range is wrong....)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "check: the solver raised a concern: The circuit is labelled as an ac supply but the e.m.f. of 210 V is treated as a steady value; 210 V is also an unusual mains value (but not impossible).",
+      "check: the mark scheme was corrected after review ((b)(iii)2 total current is stated as 9.4 A (6.0 + 3.0 + 0.40), but the sum is 9.4 A so this is correct; however the...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-455",
+   "class": "B",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-499",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-521",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (In (c), 20 mg to 2.5 mg is three half-lives (20→10→5→2.5), same as the original. However the half-life 5.2 days gives 15.6 days, a decimal...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-549",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-569",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-594",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-611",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The original answer 7 is rounded from 7400/(0.54×6×365)=6.26 (the original scheme's 7 rounds up). Variant 1 states rounding up explicitly, which is consistent."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Here the number of cells is 3.95, so 4 is both the nearest and the rounded-up value, so the 'round up' reasoning is not tested as it is in the original, where 6.26 must be rounded up to 7.",
+      "check: the mark scheme was corrected after review ((c)(iii) 0.78 × 4 × 365 = 1138.8, so '1139 kWh' is fine, but 4500 ÷ 1139 = 3.95 is correct; the stated rounding is...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-630",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-657",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 17,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b)(ii) scheme assigns the third blank 'relay coil' but the original answer for the p.d. blank is the thermistor's resistance decrease causing p.d. across the..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Figure numbering is swapped (circuit is Fig. 1, plates Fig. 2), and the question now says the relay switch is not shown, so the circuit is described differently from the original. The skills tested...",
+      "check: the mark scheme was corrected after review ((b)(ii) The second answer is given as '(relay) coil', but the blank follows 'the p.d. across the', so it should be...)",
+      "check: the mark scheme was corrected after review ((b)(iii): 2.5 × 90 = 225 C is correct, but the alternative 'accept 230 C' is an invented rounding and is not in the...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Figure numbering is swapped (circuit is Fig. 1, plates Fig. 2), and the relay switch is described as not shown. The skills tested are unchanged. The numbers (4.5 A, 160 s) make the calculation...",
+      "check: the mark scheme was corrected after review ((b)(ii) The second answer is given as '(relay) coil', but the blank follows 'the p.d. across the', so it should be...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      10
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Figure numbering is swapped relative to the original (circuit is now Fig. 1, plates Fig. 2); the circuit description also drops the lamp circuit, but the text says the lamp is in a separate circuit."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      9,
+      10
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Figure numbering is swapped relative to the original (circuit is now Fig. 1, plates Fig. 2); the circuit description also drops the lamp circuit, but the text says the lamp is in a separate circuit."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-131",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 22,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: Only a context (remote island) has been added; the parts, command words and steps are unchanged.",
+      "check: the mark scheme was corrected after review (The scheme is not consistent in its marking structure. It lists 'B1: any three from the following five points' and then...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: The (a) scheme is mis-structured. It lists 'B1' for the fuel plus 'B1' for the first point, 'B1' for the second, and 'B1' for a third group that bundles..."
+     ],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: The (c) wording is now a judgement on a manager's claim, but it still requires the same explanation of 'not renewable'. The desert setting does not change the task.",
+      "check: the mark scheme was corrected after review (The scheme for (a) lists 'B1: any three from the following five points' and then separate B1s for the steam and turbine...)",
+      "check: the mark scheme was corrected after review (Part (a) lists the process points inconsistently: it labels the five points as separate B1s, and the 'turbine' and...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: In (a) the mark scheme gives 'B1' for each description point but lists them so that 'steam / gas turns the turbine AND the turbine turns the generator' is one..."
+     ],
+     "solve": "agree",
+     "score": [
+      7,
+      8
+     ],
+     "notes": [
+      "check: Adds a coastal-town context sentence stating the fuel is extracted from underground, which hints at a fossil fuel. Otherwise equivalent.",
+      "check: the mark scheme was corrected after review (The (a) scheme is internally inconsistent. It lists B1 for fuel, B1 for heat, B1 for steam, and B1 for turbine AND...)",
+      "check: the mark scheme was corrected after review (The scheme awards B1 for 'steam turns the turbine AND turbine drives the generator' either statement, with the other...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      8
+     ],
+     "notes": [
+      "check: Island context is added. 'Name a fuel' replaces 'State the name', and the fuel is 'originally' from the Sun. The skills are unchanged. The delivery by ship detail is irrelevant.",
+      "check: the mark scheme was corrected after review (The (a) scheme is internally inconsistent. It lists B1 for fuel, B1 for heat, B1 for steam, and B1 for turbine AND...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-225",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-286",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The picture is a fixed ray diagram of a lens and an object O, and the answers depend on its unseen geometry (object distance versus focal length). Changing the setting to something other than a lens a",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-378",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Parts (a) and (b)(i) now ask students to sketch the sphere themselves rather than annotate a printed figure, which is a minor change in format."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The central sphere is now positive, so students must reverse the field direction (arrows pointing away), the induced charge distribution...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-483",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 18,
+   "repaired": 3,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: corrected after the checks found: the picture's values (-6, 5) are missing from the text: state every value the picture showed in words",
+      "the original's picture is left out and described in words",
+      "check: The figure is replaced by a text description and the magnet's N pole is explicitly stated to enter end Q. This is essentially the same question reworded. The mark scheme also has a stray empty '(b)..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the picture's values (-6) are missing from the text: state every value the picture showed in words"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: corrected after the checks found: the picture's values (-6) are missing from the text: state every value the picture showed in words",
+      "the original's picture is left out and described in words",
+      "check: Variant 1 gives an added description of the circuit, which does not change the skills. Its scheme includes an empty (b) [0] line and accepts iron, which is a reasonable addition. The original asks..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: corrected after the checks found: the picture's values (-6) are missing from the text: state every value the picture showed in words",
+      "the original's picture is left out and described in words",
+      "check: Variant 2 asks for a 'material' instead of a 'metal', which is a negligible change. Iron is accepted in the scheme even though it is a poor choice for a permanent magnet."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-526",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: Sets the context in a geology storeroom, which makes rocks and radon plausible background sources. The skills and number of steps are unchanged."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-616",
+   "class": "M",
+   "figures": 2,
+   "applicable": false,
+   "reason": "The question is about a named device, the electric bell, and its kept diagram (Fig. 2) is printed unchanged, so the setting cannot change; part (a) also needs a solenoid diagram to draw field lines on",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-32",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Fig. 1 is fixed and shows a motorcyclist on a motorcycle on a bending track, so the setting cannot be changed substantially without the picture no longer fitting.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-93",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 20,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c) The 'accept 3.4 to 3.5 J, e.g. 3.41 J if 0.77 J used' is inconsistent: 4.5 - (0.32 + 0.77) = 3.41 J, which is fine, but the stated 'loss of KE = 3.43 J' is..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review ((b) The answer 1.0 m/s is correct: 1.52/1.5 = 1.013. (c) Final KE of object: 1/2 × 1.5 × 1.0^2 = 0.75 J, not 0.77 J...)",
+      "check: the mark scheme was corrected after review ((c) Wrong final KE of object and loss: 1/2 × 1.5 × 1.0^2 = 0.75 J is correct, but the loss 4.5 - (0.32 + 0.75) = 3.43 J...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The ball's KE of 3.96 J matches 1/2 × 0.22 × 6.0^2 = 3.96 J, so the data are consistent. The after-collision KE of 0.22 J matches 1/2 × 0.22 × 1.4^2 = 0.2156 J."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: Part (c): the final change is 5.12 - 1.12 = 4.00 J, which is correct, so no error there. Part (a): 0.16 × 8.0 = 1.28 kg m/s, correct. Part (b): (1.28 +..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review ((a) 0.16 × 8.0 = 1.28, so 1.3 kg m/s is right. (c) The given KE values are inconsistent with the stated masses and...)",
+      "check: the mark scheme was corrected after review ((c) KE values are right (0.80 J) but 5.12 - (0.32 + 0.80) = 3.99... check: 5.12 - 1.12 = 4.00 J, so no error.)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Variant 2 gives the KE before as 4.5 J, which matches 1/2 × 0.25 × 6.0² = 4.5 J, and 0.50 J after matches 1/2 × 0.25 × 2.0² = 0.50 J. All consistent."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-155",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "check: the solver raised a concern: The data are inconsistent: the argon is said to go into a larger vessel, but its pressure rises from 9.0 × 10^4 Pa to 1.6 × 10^5 Pa at constant temperature, so Boyle's law gives a smaller volume (197..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "check: The part (c) pressure falls, so the volume increases (240 to 300 cm^3) rather than decreasing as in the original. The skill is the same, but this is a small difference in context."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-241",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: Specific heat capacities are given in J/(kg °C) (910, 390) rather than the original's incorrect-looking 0.91 and 0.50, which is more realistic. Context changed to a heat sink; the steps are the same.",
+      "check: the mark scheme was corrected after review ((a)(i) 8900×0.36/2600 = 1.232 kg, so 1.2 kg is fine. (a)(ii) 0.36×910 = 327.6, so 330 J/°C is fine. (a)(iii)...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: Realistic values used. Final answers carry more rounding than the original, but the steps are the same."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-341",
+   "class": "K",
+   "figures": 2,
+   "applicable": false,
+   "reason": "the picture of Fig. 2 could not be cut out of the page",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-411",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: the solver raised a concern: The p.d. in (b)(ii) is 4.1 V, less than the 7.5 V e.m.f., and I = 7.5/4.4 = 1.7 A, not 0.94 A, so the data are inconsistent unless the supply has a large internal resistance (about 3.5 Ω) which is..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: the solver raised a concern: The given current of 0.94 A with a total resistance of 4.4 Ω gives 4.1 V, which is not equal to the 7.5 V e.m.f., so the supply must have internal resistance (about 3.6 Ω), which the question does..."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-513",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: a calculation part has no `working`, so its arithmetic was not re-run by code",
+      "check: the solver raised a concern: Table 1 and the Fig. 1 plot are consistent only if background is 20 counts/min, which is not stated; also the question says the graph is the sample only, but the line is described as a curve with no...",
+      "check: Part (a) now states that the graph shows the sample only, which gives away part of the explanation. The background count is a constant 20 counts/min and is visible when comparing the table and graph."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: a calculation part has no `working`, so its arithmetic was not re-run by code",
+      "check: Part (a) now states that the graph shows the sample only, which gives away part of the explanation. The background count is a constant 15 counts/min."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-605",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 10,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: corrected after the checks found: the wording is too close to the original: change the setting more",
+      "the original's picture is printed unchanged",
+      "check: Context changes only (oil droplet, wind turbine tower, torch). 'Sketch' replaces 'draw' and 'Define' replaces 'State', which is a minor wording change. The mark scheme adds 'stationary', which is...",
+      "check: the mark scheme was corrected after review ((b) The scheme gives '1600 C (1552 C; ...)'. 4.5 × 10^11 ÷ 2.9 × 10^8 = 1551.7 C, so the bracket should read 1552 C...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Context changes only (charged metal sphere, tower, torch bulb). 'Define' replaces 'State' for (a)(i). The figure is referred to as Fig. 1 consistently.",
+      "check: the mark scheme was corrected after review ((b) The scheme gives '1600 C (1552 C; ...)'. 4.5 × 10^11 ÷ 2.9 × 10^8 = 1551.7 C, so the bracket should read 1552 C...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-33",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Variant states g = 9.8 N/kg in the question, whereas the original did not give g (the mark scheme implied it); this is slightly more supportive but trivial."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: g is given in the question, unlike the original. The 12 s time and 25.2 m distance make the arithmetic marginally less tidy but the steps are the same."
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-133",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "check: the mark scheme was corrected after review ((b) V2 = 3.0×10^6×0.040/1.0×10^5 = 1.2 m^3 is correct, but 1.2/0.022 = 54.5 so 54 is correct; no fault. Actually...)"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-276",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 10,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: corrected after the checks found: the question refers to a picture or diagram, but only text, Table 1 and graphs can be printed: describe the apparatus and readings in words",
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (Students must now construct the whole scale drawing themselves (lens, axis, F points, object) rather than complete a provided diagram...)",
+      "check: the mark scheme was corrected after review ((a)(ii) The image distance is 1/v = 1/24 - 1/40 giving v = 60 cm, so the value is right, but the mark scheme says 5.7...)"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: corrected after the checks found: the question refers to a picture or diagram, but only text, Table 1 and graphs can be printed: describe the apparatus and readings in words",
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (Students must now draw the whole scale diagram (lens, axis, F points, object) themselves instead of completing a given one, adding steps....)"
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-406",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: the solver raised a concern: The text calls the parallel resistor both '30 Ω resistor' and 'resistor R' in the figure description; this is a minor labelling inconsistency but does not affect the answers.",
+      "check: skills or steps differ from the original (Part (a) command word changed from 'Define' to 'State what is meant by', which is a minor change and does not alter the skill tested.)"
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-564",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: The variant states 1 year = 3.15 × 10^7 s, which the original does not; this slightly helps students."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (Part (a) command word changed from 'Describe' to 'Explain' while the mark scheme still only rewards a description of the process. The...)"
+     ],
+     "kind": "both"
+    }
+   ]
+  }
+ ],
+ "usd": 4.9974
+}
