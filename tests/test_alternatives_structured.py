@@ -311,3 +311,15 @@ def test_mark_scheme_still_wrong_after_repair_fails_the_variant():
     out = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)
     rec = out["variants"][0]
     assert not rec["ok"] and any("still wrong after one repair" in p for p in rec["problems"])
+
+
+def test_zero_mark_lead_in_part_shows_no_mark_label():
+    import render as grender
+    q = {"context": "", "table": [], "figures": [], "parts": [
+        {"label": "(b)", "text": "A nucleus emits a ray. State the effect on", "marks": 0, "answer": "none", "lines": 0, "prefix": "", "unit": "",
+         "figure": 0, "working": "", "mark_points": []},
+        {"label": "(b)(i)", "text": "the proton number", "marks": 1, "answer": "lines", "lines": 1, "prefix": "", "unit": "",
+         "figure": 0, "working": "", "mark_points": ["no change"]}]}
+    html = grender.structured_html(q, []) if hasattr(grender, "structured_html") else None
+    assert html is not None
+    assert "[0]" not in html and "[1]" in html
