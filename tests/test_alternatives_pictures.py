@@ -262,3 +262,27 @@ def test_a_plot_part_with_no_grid_is_fixed_in_code():
     var = {"figures": [{"kind": "grid", "x_label": "t", "y_label": "v", "x_max": 5, "y_max": 5}],
            "parts": [{"label": "(a)", "text": "Plot.", "marks": 1, "answer": "grid"}]}
     assert sv.fix_figures(var, {"mode": ""})["parts"][0] == {"label": "(a)", "text": "Plot.", "marks": 1, "answer": "grid", "figure": 1}
+
+
+def test_a_question_whose_numbers_are_all_in_its_picture_can_have_new_numbers():
+    orig = {"mode": "words", "context": "Energy needs are shown in a bar chart.", "tables": [], "class": "W",
+            "figures": ["Bar chart. Y axis: energy / MJ, scale 0.0 to 12.0 with labels at 0.0, 4.0, 8.0, 12.0. Bars: males about 8.2; females about 7.3."],
+            "parts": [{"label": "(a)", "marks": 1, "text": "Compare the males and the females."}],
+            "scheme": [{"label": "(a)", "marks": 1, "points": ["B1 males need more"]}]}
+    var = {"context": "Energy needs of two groups: males 9.1 MJ and females 6.4 MJ.", "table": [], "figures": [], "setting": "",
+           "parts": [{"label": "(a)", "marks": 1, "text": "Compare the males and the females.", "mark_points": ["B1 males need more"], "answer": "lines", "lines": 1}]}
+    assert "no numbers" not in " ".join(sv.check_numbers(orig, var))
+    assert sv._picture_numbers(orig) == [8.2, 7.3]               # the axis scale is not a value to restate
+
+
+def test_a_working_with_several_labelled_results_uses_the_one_the_scheme_shows():
+    assert sv.clean_working("dog: 126 / 90.0 = 1.40; hamster: 1.13 / 0.80 = 1.4125 (1.41)", ["dog 1.40"])[1] == "126 / 90.0"
+    val, expr = sv.clean_working("5.4/150*250; 60-(5.4/150*250)", ["51 g"])
+    assert round(val) == 51 and expr == "60-(5.4/150*250)"
+
+
+def test_two_row_table_headings_and_label_columns_are_as_in_the_original():
+    old = [["country", "hectares of forest per 1000 hectares", "", ""], ["", "1990", "2000", "2005"]]
+    assert sv._heading_as_original("1990", old, [["", "1990", "2000"], ["", "5", "6"]])
+    assert sv._heading_as_original("zone", [["zone in Fig. 3.2", "flow rate"]], [["zone", "flow"], ["1", "2"]]) and sv._heading_as_original("zone", [["x"]], [["zone", "f"], ["1", "2"], ["2", "3"]])
+    assert not sv._heading_as_original("decade", old, [["country", "decade"], ["x", "1"]])
