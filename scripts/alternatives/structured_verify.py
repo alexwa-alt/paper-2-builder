@@ -314,7 +314,15 @@ def fix_figures(var, orig=None):
             _fix_voltmeters(f)
         elif f.get("kind") == "graph":
             _fix_line(f)
+    for p in var.get("parts") or []:             # a part that names a figure that is not there names none
+        if p.get("figure") and not 1 <= p["figure"] <= len(figs):
+            p["figure"] = 0
     grids = [k for k, f in enumerate(figs, 1) if f.get("kind") == "grid"]
+    if not grids:
+        for p in var.get("parts") or []:         # "plot" with no grid to plot on: the student draws on the printed graph or picture, or in a blank box
+            if p.get("answer") == "grid":
+                on = figs[p["figure"] - 1].get("kind") if p.get("figure") else None
+                p["answer"] = "none" if on in ("graph", "keep") else "space"
     if len(grids) == 1:
         for p in var.get("parts") or []:
             if p.get("answer") == "grid" and p.get("figure") != grids[0]:
