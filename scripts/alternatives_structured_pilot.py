@@ -76,6 +76,9 @@ def main():
     ap.add_argument("--max-usd", type=float, default=2.5)
     ap.add_argument("--images", type=int, default=6, help="draw this many passing variants into the report folder")
     ap.add_argument("--figures", default="none", choices=["none", "redrawable"])
+    ap.add_argument("--e2e", type=int, default=0, help="also run the real website job (alternatives/run.py) on this many questions, twice "
+                                                       "(the second run must be free), and export the variants and their pictures decrypted into "
+                                                       "pilot-reports/<name>-e2e/ for testing the review screen")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--name", default="alternatives-structured-pilot")
     ap.add_argument("--request", help="a JSON file with any of these options (used when started by a push to the development branch)")
@@ -134,7 +137,54 @@ def main():
         rows.append(row)
         ok = sum(1 for v in res["variants"] if v["ok"])
         print(f"{kind:8} {qid:8} applicable={res['applicable']} ok {ok}/{args.variants} control={res['control']} calls={res.get('calls')} ${row['usd']:.3f}", flush=True)
-    report(args, rows, engine, prices, time.time() - started, ab)
+    if rows:
+        report(args, rows, engine, prices, time.time() - started, ab)
+    if args.e2e:
+        e2e(args, cfg, calc, other)
+
+
+def e2e(args, cfg, calc, other):
+    """Run the real job (what workflow 9 runs) with a throw-away staff key and folder: first run, then a second that must find
+    everything in the variant bank. Exports the bank and the decrypted pictures so the review screen can be tried on real variants."""
+    import shutil
+    import tempfile
+
+    import store
+    import vault
+    from alternatives import cache, run
+
+    key = vault.key_from_lock(vault.new_lock("pilot only password"), "pilot only password")
+    root = Path(tempfile.mkdtemp())
+    store.STAFF = root / "data" / "staff"
+    alt = run.settings(cfg)
+    ids = [i for i, _ in spread(calc, args.e2e)]
+    items = [{"id": i, "kinds": ["numbers"], "want": 2} for i in ids] + [{"id": spread(other, 1)[0][0], "kinds": ["context"], "want": 2}]
+    items += [{"id": ids[0], "kinds": ["both"], "want": 2}]
+    out = OUT / f"{args.name}-e2e"
+    for label in ("first run", "second run (should be free)"):
+        req = run.validate({"kind": "alternatives", "ticket": "e2etest1", "bank": args.bank, "items": items}, alt, cfg)
+        result, book = run.run(req, cfg, key)
+        cache.save(key, args.bank, run.merge_book(key, args.bank, book))
+        new = sum(s.get("generated", 0) for it in result["items"].values() for s in it.values() if isinstance(s, dict))
+        got = sum(s.get("cached", 0) for it in result["items"].values() for s in it.values() if isinstance(s, dict))
+        u = result["usage"]
+        print(f"E2E {label}: {len(items)} requests; from the bank {got}, new {new}; {u['calls']} calls, US${u['usd']:.3f}; error: {result.get('error') or 'none'}", flush=True)
+        with open(OUT / f"{args.name}-e2e.txt", "a", encoding="utf-8") as f:
+            f.write(f"{label}: from the bank {got}, new {new}; {u['calls']} calls, US${u['usd']:.3f}\n")
+    # export, decrypted: images next to a bank.json whose image paths point at them
+    book = cache.load(key, args.bank)
+    (out / "images").mkdir(parents=True, exist_ok=True)
+    for qid, entry in book["questions"].items():
+        for v in entry["variants"]:
+            for kind in ("pages", "ms"):
+                for pg in v.get(kind, []):
+                    src = store.STAFF.parent.parent / pg["image"]
+                    name = Path(pg["image"]).name.replace(".enc", ".png")
+                    (out / "images" / name).write_bytes(vault.unseal(key, src.read_bytes()))
+                    pg["file"] = f"pilot-reports/{args.name}-e2e/images/{name}"
+    (out / "bank.json").write_text(json.dumps(book, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Exported {sum(len(e['variants']) for e in book['questions'].values())} variants to pilot-reports/{args.name}-e2e/")
+    shutil.rmtree(root, ignore_errors=True)
 
 
 def stats(rows, kind):
