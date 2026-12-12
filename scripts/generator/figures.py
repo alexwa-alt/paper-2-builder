@@ -63,7 +63,11 @@ def problems(fig_spec):
 
 def draw_graph(fig_spec, dpi=200):
     """PNG bytes and (w_mm, h_mm) for a graph or grid spec."""
-    graph = fig_spec.get("kind") == "graph"
+    # A grid is blank graph paper, unless its spec gives axis labels and a scale (a question whose printed axes the student only
+    # plots on): then it is drawn with its labelled, numbered axes.
+    graph = fig_spec.get("kind") == "graph" or bool(
+        fig_spec.get("kind") == "grid" and (fig_spec.get("x_label") or "").strip() and (fig_spec.get("y_label") or "").strip()
+        and (fig_spec.get("x_max") or 0) > 0 and (fig_spec.get("y_max") or 0) > 0)
     left, bottom, right, top = (18, 14, 4, 4) if graph else (2, 2, 2, 2)     # margins in mm for axis labels
     w, h = GRID_W_MM + left + right, GRID_H_MM + bottom + top
     fig = plt.figure(figsize=(w * MM, h * MM), dpi=dpi)

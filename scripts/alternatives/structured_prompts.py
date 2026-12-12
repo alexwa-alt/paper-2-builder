@@ -95,7 +95,8 @@ drawable spec with the new values, in the same order and of the same kind of fig
 - graph (data to read from): label both axes 'quantity / unit'; at least 4 points, all between 0 and x_max, y_max (axes start at 0). \
   Use line 'straight' ONLY if you compute every point exactly on one straight line (for example y = m x + c); for a curve use \
   'curve', for scattered data use 'none'. Re-derive every reading, gradient and area that the mark scheme uses from your points.
-- grid (blank axes for the student to plot or sketch on): points []. EVERY part that asks the student to plot or sketch is \
+- grid (axes for the student to plot or sketch on): points []. If the original's axes are labelled and numbered, give x_label, \
+  y_label (as 'quantity / unit'), x_max and y_max so they are drawn labelled with a scale; leave them empty only for blank graph paper. EVERY part that asks the student to plot or sketch is \
   `answer` 'grid' with `figure` set to that grid's number. A blank set of axes in the original is a grid, never a graph.
 - circuit: supply, `series` and `parallel` hold components written as a kind plus an optional label, like 'resistor R1', 'lamp L', \
   'thermistor', 'ldr', 'ammeter', 'switch'. Use only the kinds in this list: {kinds}. Any other device (heater, fan, motor, pump, \

@@ -371,7 +371,7 @@ window.AltTests = (() => {
     const accepted = ai.rows.reduce((n, r) => n + acceptedFor(r).length, 0);
     const nS = ai.rows.filter((r) => r.structured).length;
     const parts = [];
-    parts.push(`<p><b>${esc(label)}</b>: ${plural(ai.rows.length, "question")} in this test can be rewritten${nS ? ` (${nS} structured)` : ""}: past-paper questions with a text version${nS ? " and, for structured questions, no figure" : ""}, not kept fixed.
+    parts.push(`<p><b>${esc(label)}</b>: ${plural(ai.rows.length, "question")} in this test can be rewritten${nS ? ` (${nS} structured)` : ""}: past-paper questions with a text version${nS ? " and, for structured questions, no figure or only a graph, scale or circuit the code can redraw" : ""}, not kept fixed.
       The bank already holds ${plural(est.have, "usable variant")} for them.</p>`);
     if (!ai.rows.length) parts.push(`<p class="muted">No question in this test qualifies.</p>`);
     else if (ai.busy) {

@@ -343,3 +343,10 @@ def test_figure_rules_are_added_only_for_questions_with_figures():
     assert "FIGURES" not in sp.rules("numbers", "Physics")
     text = sp.rules("numbers", "Physics", True)
     assert "FIGURES" in text and "thermistor" in text and "line 'straight' ONLY" in text
+
+
+def test_a_worked_line_in_working_is_read_as_its_expression():
+    assert sv.clean_working("100 × (45 + 20) ÷ 2 = 3250", ["A1: 3250 m"])[0] == 3250
+    assert sv.clean_working("V = 9.0 × 2.0 / (2.0 + 4.0) = 3.0 V", ["A1: 3.0 V"])[1] == "9.0 * 2.0 / (2.0 + 4.0)"
+    with pytest.raises(ValueError):
+        sv.clean_working("hello = world", ["A1: 3"])
