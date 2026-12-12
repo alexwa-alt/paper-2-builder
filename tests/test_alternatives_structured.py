@@ -375,3 +375,21 @@ def test_figure_questions_may_keep_their_set_up_numbers():
     assert sv.check_numbers(orig, var) == []
     orig2 = {**orig, "figures": []}
     assert any("most of the original's numbers" in p for p in sv.check_numbers(orig2, var))
+
+
+def test_trial_taxonomy_groups_failures_and_counts_pass_rates():
+    import alternatives_structured_pilot as pilot
+    assert pilot.reason_key("part (b)(ii): the working '2*3' gives 6.5, which no mark point shows") == \
+        pilot.reason_key("part (a)(i): the working '9/4' gives 2.25, which no mark point shows")
+    ok = {"ok": True, "problems": [], "solve": "agree", "notes": [], "kind": "numbers", "score": [3, 3]}
+    bad = {"ok": False, "problems": ["Fig. 1 is a graph: give at least 4 points"], "solve": "", "notes": [], "kind": "numbers", "score": None}
+    rows = [{"kind": "numbers", "id": "p4-1", "prep": {"class": "A", "figures": []}, "applicable": True, "reason": "", "control": True,
+             "calls": 5, "variants": [ok, bad]},
+            {"kind": "numbers", "id": "p4-2", "prep": {"class": "B", "figures": ["x"]}, "applicable": True, "reason": "", "control": True,
+             "calls": 5, "variants": [bad, bad]},
+            {"kind": "context", "id": "p4-3", "prep": {"class": "B", "figures": ["x"]}, "applicable": False, "reason": "needs a photo of 12 items",
+             "control": None, "calls": 1, "variants": []}]
+    md = "\n".join(pilot.taxonomy(rows))
+    assert "| A | numbers | 1 | 1 | 2 | 1 | 50% |" in md and "| B | numbers | 1 | 0 | 2 | 0 | 0% |" in md
+    assert "numbers p4-2" in md and "| 3 | 2 |" in md
+    assert pilot.compact_rows(rows)[0]["variants"][0]["ok"] is True and "prep" not in pilot.compact_rows(rows)[0]
