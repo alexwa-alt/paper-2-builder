@@ -33,6 +33,9 @@ on:
       max_usd:
         description: "Spending cap in US dollars (it stops starting new questions once this is spent)"
         default: "2.5"
+      e2e:
+        description: "Questions for the end-to-end test of the website job (run twice; the second run must be free). 0 = skip"
+        default: "0"
       name:
         description: "Report file name (without extension)"
         default: "alternatives-structured-pilot"
@@ -68,15 +71,11 @@ jobs:
           VARIANTS: ${{ inputs.variants }}
           EFFORT: ${{ inputs.effort }}
           MAX_USD: ${{ inputs.max_usd }}
+          E2E: ${{ inputs.e2e }}
           NAME: ${{ inputs.name }}
-          EVENT: ${{ github.event_name }}
         run: |
-          if [ "$EVENT" = "push" ]; then
-            python scripts/alternatives_structured_pilot.py --request pilot-requests/alternatives-structured.json | tee pilot.log
-          else
-            python scripts/alternatives_structured_pilot.py --bank "$BANK" --both "$BOTH" --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
-              --effort "$EFFORT" --max-usd "$MAX_USD" --name "$NAME" | tee pilot.log
-          fi
+          python scripts/alternatives_structured_pilot.py --bank "$BANK" --both "$BOTH" --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
+            --effort "$EFFORT" --max-usd "$MAX_USD" --e2e "$E2E" --name "$NAME" | tee pilot.log
       - name: Show the report
         run: |
           f=$(grep -o 'pilot-reports/[A-Za-z0-9_-]*\.md' pilot.log | tail -1)

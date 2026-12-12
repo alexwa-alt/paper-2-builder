@@ -319,6 +319,9 @@ window.AltTests = (() => {
   const imgs = (list, enc, cls = "alt-pic") => (list || []).map((p) =>
     `<img class="${cls}" alt="" ${enc ? `data-enc="${esc(p.image)}"` : `src="${esc(p.image)}"`} loading="lazy">`).join("");
 
+  const SUP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "-": "⁻" };
+  const sup = (s) => String(s).replace(/\^\{?(-?\d+)\}?/g, (_, d) => [...d].map((c) => SUP[c]).join(""));
+
   function variantCard(v, r) {
     const verdict = AltAI.verdict(v);
     const on = ai.use.has(v.id), off = ai.no.has(v.id);
@@ -326,7 +329,7 @@ window.AltTests = (() => {
         <span class="alt-verdict ${verdict.tone}">${esc(verdict.text)}</span>${v.older ? " (written by an older version of the prompt)" : ""}${(v.used || []).length ? ` Used in ${plural(v.used.length, "test")} before.` : ""}</p>`;
     const use = `<label class="check"><input type="checkbox" data-use="${esc(v.id)}" ${on ? "checked" : ""} aria-label="Use this wording for question ${r.no}"> <span>Use this wording</span></label>`;
     if (r.structured) {
-      const changed = (v.changed || []).length ? `<p class="small">Changed: ${(v.changed || []).map(esc).join("; ")}</p>` : "";
+      const changed = (v.changed || []).length ? `<p class="small">Changed: ${(v.changed || []).map((c) => esc(sup(c))).join("; ")}</p>` : "";
       const notes = (v.notes || []).length ? `<p class="small alt-notes">${(v.notes || []).map(esc).join("<br>")}</p>` : "";
       return `<div class="alt-variant${on ? " accepted" : ""}${off ? " rejected" : ""}">
         <div class="alt-pics">${imgs(v.pages, true)}</div>
