@@ -109,9 +109,33 @@ drawable spec with the new values, in the same order and of the same kind of fig
 - scale (an instrument showing a reading): the reading must agree with the mark scheme of the part that uses it."""
 
 
-def rules(kind, subject, figures=False):
+KEEP = """
+
+PICTURE. This question has a picture that is printed UNCHANGED (the original, added by code after your context); you cannot see it, but \
+its description is given. Refer to it as Fig. 1 (Fig. 2) exactly as the original does, and leave `figures` EMPTY.
+- Do not change anything the picture shows (objects, directions, labels, layout) and do not write anything that depends on a detail of it \
+  that the description does not confirm.
+- Change only the values and words that are in the text. The picture carries no numbers, so every number in the text may change.
+- If the question cannot be rewritten without the picture no longer fitting (a picture of a cliff must stay a cliff, a lens a lens), \
+  keep the setting as it is, or answer applicable = false if nothing useful can change."""
+
+WORDS = """
+
+NO PICTURE. The original has a picture, described below, that cannot be redrawn. Your version has NO figures: leave `figures` empty and \
+never write 'Fig.', 'the diagram', 'the picture' or 'shown below'. Put everything the picture showed that the student needs (what the \
+apparatus or situation is, every labelled value, directions, positions) into the context or the part text in words, with the NEW values \
+for your version; state each value the picture carried once, clearly. Do not make the question easier or harder than the original: \
+do not give away anything the student had to read or work out from the picture. If the question depends on the student studying the \
+picture itself (reading a shape, drawing on it), answer applicable = false."""
+
+
+def rules(kind, subject, figures=False, mode=""):
     body = {"numbers": NUMBERS, "context": CONTEXT, "both": BOTH}[kind]
     text = (COMMON + body).format(subject=subject)
+    if mode == "keep":
+        return text + KEEP
+    if mode == "words":
+        return text + WORDS
     if figures:
         import sys
         from pathlib import Path
@@ -138,6 +162,8 @@ def figure_text(f):
     if k == "scale":
         return (f"{f.get('instrument')} scale {f.get('scale_min'):g} to {f.get('scale_max'):g} {f.get('unit', '')}, numbered every "
                 f"{f.get('major_step'):g}, {f.get('minor_per_major')} small divisions per numbered one, showing {f.get('reading'):g}")
+    if k == "keep":
+        return f.get("description", "")
     return json.dumps(f)
 
 

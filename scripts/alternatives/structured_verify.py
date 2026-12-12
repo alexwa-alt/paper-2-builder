@@ -215,9 +215,22 @@ def _fix_voltmeters(fig):
     fig["voltmeters"] = out
 
 
-def fix_figures(var):
+def fix_figures(var, orig=None):
     """Mechanical slips in figure use that code can put right without asking the AI again: a circuit with no supply kind, and a
     plotting part that is not tied to the (only) grid figure."""
+    mode = (orig or {}).get("mode")
+    if mode == "keep" and (orig or {}).get("pictures"):
+        var["figures"] = copy.deepcopy(orig["pictures"])         # the original pictures, in order: the AI does not draw them
+        parts = var.get("parts") or []
+        for k in range(1, len(var["figures"]) + 1):                # each picture is printed with the first part that names it
+            if parts and not any(p.get("figure") == k for p in parts):
+                host = next((p for p in parts if re.search(rf"\bFig(?:ure|\.)?\s*{k}\b", p.get("text") or "")), None)
+                if host is None and re.search(rf"\bFig(?:ure|\.)?\s*{k}\b", var.get("context") or ""):
+                    host = parts[0]
+                if host is not None and not host.get("figure"):
+                    host["figure"] = k
+    elif mode == "words":
+        var["figures"] = []
     figs = var.get("figures") or []
     for f in figs:
         if f.get("kind") == "circuit" and f.get("supply") not in ("cell", "battery", "dc", "ac"):
@@ -247,7 +260,7 @@ def fix_figures(var):
 
 def check_structure(orig, var):
     """(problems, var) where var is the variant with the generator's quiet clean-ups applied. orig: the `prep` of the original."""
-    q = merge_points(fix_figures(copy.deepcopy(var)))
+    q = merge_points(fix_figures(copy.deepcopy(var), orig))
     for p in q.get("parts") or []:                 # an ellipsis in a mark point ("accept ... N") is just dropped (the original's own text is untouched)
         p["mark_points"] = [ELLIPSIS.sub(" ", m).replace("  ", " ").strip(" ;") if ELLIPSIS.search(m) else m for m in p.get("mark_points") or []]
     for p in q.get("parts") or []:                 # a worked line becomes its expression before the generator's own check reads it

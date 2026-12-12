@@ -352,7 +352,7 @@ def check_structured(q, valid_codes, valid_skills, existing=(), others=(), marks
         errors.append(f"the question is worth {total} marks in total; make it {lo} to {hi}")
 
     text = q["context"] + " " + " ".join(p["text"] for p in parts)
-    drawn = any(f.get("kind") in ("graph", "circuit", "scale") for f in figures)   # a blank grid is no diagram
+    drawn = any(f.get("kind") in ("graph", "circuit", "scale", "keep") for f in figures)   # a blank grid is no diagram
     if (REAL_PICTURE if drawn else PICTURE_WORDS).search(text):
         errors.append("the question refers to a picture or diagram, but only text, Table 1 and graphs can be "
                       "printed: describe the apparatus and readings in words")

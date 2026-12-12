@@ -20,6 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "generator"))
 
+from alternatives import pictures  # noqa: E402
 from alternatives import structured_generate as sg  # noqa: E402
 from alternatives import structured_prompts as sp  # noqa: E402
 from alternatives.structured_audit import classify, has_calculation  # noqa: E402
@@ -32,15 +33,22 @@ SUBJECTS = {"physics": "Physics", "chemistry": "Chemistry", "biology": "Biology"
 
 def candidates(cfg, bank, figures="none"):
     """(with a calculation, without) sorted question ids whose records can be rewritten. figures: 'none' = no figure at all,
-    'redrawable' = also questions whose figures the code can draw."""
-    rec = load_json(bank_paths(cfg, bank)["data"] / "enriched.json", {})
+    'redrawable' = also questions whose figures the code can draw, 'only' = only those, 'pictures' = only questions whose original picture is
+    kept (K) or put into words (W), 'all' = every kind."""
+    paths = bank_paths(cfg, bank)
+    rec = load_json(paths["data"] / "enriched.json", {})
+    questions = {q["id"]: q for q in load_json(paths["questions"], {"questions": []})["questions"]}
     calc, other = [], []
     for qid in sorted(rec, key=lambda i: (len(i), i)):
         r = rec[qid]
         prep = sg.prepare(r)
-        cls = classify(r)[0]
-        if not prep or (figures == "none" and cls != "A") or (figures == "only" and cls != "B"):
+        if not prep:
             continue
+        cls = prep["class"]
+        if (figures == "none" and cls != "A") or (figures == "only" and cls != "B") or (figures == "redrawable" and cls not in ("A", "B")) \
+                or (figures == "pictures" and cls not in ("K", "W")):
+            continue
+        pictures.attach(prep, paths["data"], qid, questions.get(qid))
         (calc if has_calculation(r) else other).append((qid, prep))
     return calc, other
 
@@ -80,7 +88,7 @@ def main():
     ap.add_argument("--effort", default="medium", choices=["low", "medium", "high"])
     ap.add_argument("--max-usd", type=float, default=2.5)
     ap.add_argument("--images", type=int, default=6, help="draw this many passing variants into the report folder")
-    ap.add_argument("--figures", default="none", choices=["none", "redrawable", "only"])
+    ap.add_argument("--figures", default="none", choices=["none", "redrawable", "only", "pictures", "all"])
     ap.add_argument("--e2e", type=int, default=0, help="also run the real website job (alternatives/run.py) on this many questions, twice "
                                                        "(the second run must be free), and export the variants and their pictures decrypted into "
                                                        "pilot-reports/<name>-e2e/ for testing the review screen")
