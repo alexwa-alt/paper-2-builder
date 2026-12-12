@@ -5,7 +5,7 @@ import { makeWindow, sampleQuestions } from "./site_env.mjs";
 
 const problems = [];
 const check = (ok, msg) => { if (!ok) problems.push(msg); };
-const { window } = makeWindow({ files: ["paper.js", "mcqtext.js", "altai.js"] });
+const { window } = makeWindow({ files: ["paper.js", "mcqtext.js", "altai.js", "alternatives.js"] });
 window.document = { createElement: () => ({}) };
 const P = window.PaperPDF;
 const base = { subject: "physics", subjectName: "Physics", code: "0625", minutes: 45, returnDoc: true };
@@ -208,6 +208,28 @@ check(m3.doc.getNumberOfPages() > m1.doc.getNumberOfPages() * 2, `mixed, 3 versi
       `version ${a}: a question moved into another paper's section`);
     check([...v[a][0].questions.map((q) => q.id)].sort().join() === [...s[0].questions.map((q) => q.id)].sort().join(), `version ${a}: section 1 lost a question`);
   }
+}
+
+{
+  // "write a method" questions: found from the tags, swapped for another one of about the same marks in each version
+  const T = window.AltTests;
+  const mq = (id, marks, skills = ["planning", "tables"]) => ({ id, tag: { skills, marks }, pages: [{ image: id }], ms: [{ image: id }], ms_status: "ok" });
+  const test = [mq("m1", 7), mq("n1", 7, ["readings", "planning"]), mq("x1", 7, ["calculations"])];
+  check(T.isMethod(test[0]) && !T.isMethod(test[1]) && !T.isMethod(test[2]), "only a question whose skills are planning (no readings, graphs or calculations) is a method question");
+  const all = [...test, mq("m2", 7), mq("m3", 8), mq("m4", 6), mq("m5", 11), mq("m6", 7)];
+  const pool = T.methodPool(test[0], all, new Set(test.map((q) => q.id)));
+  check(pool.map((q) => q.id).join() === "m2,m6,m3,m4", `pool should be same marks first then within one mark: ${pool.map((q) => q.id)}`);
+  const picks = T.assignSwaps([{ key: "b:m1", q: test[0], pool }], P.seededRng(1)).get("b:m1");
+  check(picks.length === 3 && new Set(picks.map((q) => q.id)).size === 3 && picks[0].tag.marks === 7 && picks[1].tag.marks === 7, "stand-ins: all different, same marks first");
+  const s = [{ kind: "structured", bank: "b", name: "s", questions: test }];
+  const swapFor = (q, v) => (q.id === "m1" ? picks[v - 1] : null);
+  const out = await P.makeVersions(s, 3, { random: P.seededRng(2), shuffleStructured: true, keepOrder: true, swapFor });
+  check(ids(out[0][0].questions) === "m1,n1,x1" && ids(out[1][0].questions) === `${picks[0].id},n1,x1` && out[2][0].questions[0].id === picks[1].id, "each version gets its own stand-in; Version A is untouched");
+  check(out[1][0].questions[0].swap.from === "m1" && !out[1][0].questions[1].swap, "a swapped question records what it replaced");
+  const pinned = await P.makeVersions(s, 2, { random: P.seededRng(2), shuffleStructured: true, keepOrder: true, swapFor, pinned: new Set(["b:m1"]) });
+  check(pinned[1][0].questions[0].id === "m1", "a fixed question is never swapped");
+  const plan = await T.buildPlan(s, { alternatives: 2, seed: 3, pinned: new Set(), shuffle: false, swapFor }, null);
+  check(plan.moves[1][0][0] === 1 && plan.moves[2][0][0] === 1, "the plan maps a stand-in back to the number it replaced");
 }
 console.log(JSON.stringify({ problems }, null, 1));
 process.exit(problems.length ? 1 : 0);

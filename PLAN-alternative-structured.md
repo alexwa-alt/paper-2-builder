@@ -216,3 +216,11 @@ Each phase ships on its own. Because every phase writes into the same variant ba
    the bank, for structured variants?
 4. Are you happy that rewritten questions look **typeset** rather than scanned (as the multiple-choice ones already do)?
 5. For questions that cannot be redrawn: is "keep original, shuffle only" acceptable, or should those be hidden from the list?
+
+## Parked ideas (revisit later)
+
+- **Questions with a labelled sketch (class C, figure kind "other").** Example: 0625_s21_qp_42 Q3 (`p4-103`, water falling 15 m over a cliff). The
+  numbers could change, but the printed label on the picture would then be wrong, so these questions are only shuffled today. Option 1: let the
+  AI replace a simple sketch whose only data are labelled values with a sentence ("a cliff 22 m high…"), then measure how many extra questions
+  that unlocks and how many variants pass the checks. Option 2: redraw simple sketches by code from a few templates (a height, a ramp, a trolley
+  on a slope). Start with option 1.

@@ -687,3 +687,4 @@ kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4p
 .alt-mstoggle { margin: .3rem 0; }
 .alt-variant mark { background: #fff2b3; padding: 0 1px; border-radius: 2px; }
 @media (max-width: 900px) { .alt-side { grid-template-columns: 1fr; } .alt-left { position: static; max-height: none; } }
+.alt-table td.swap { background: #e8f0fb; }

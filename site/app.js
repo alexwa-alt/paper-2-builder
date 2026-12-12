@@ -839,7 +839,7 @@
     const rng = PaperPDF.seededRng(alt.seed);
     // o.bank: lets a single paper's fixed questions be recognised (a mixed test's sections carry their own bank)
     Object.assign(o, { versions: alt.versions, shuffle: false, shuffleStructured: true, pinned: alt.pinned, random: rng, bank: state.bank.key,
-      keepOrder: !!alt.keepOrder, variantFor: alt.variantFor || undefined });
+      keepOrder: !!alt.keepOrder, variantFor: alt.variantFor || undefined, swapFor: alt.swapFor || undefined });
     if (hasMCQ) o.retypeset = await optionShuffler(rng, undefined, alt.keepOrder);
   }
   function wireAlternatives() {
@@ -851,6 +851,8 @@
       prepare: async () => { const bank = mcqBank(); altTexts = bank ? await MCQText.load(bank) : {}; },
       // A no-drawing version of the option shuffler: same random choices, no pictures made.
       hookFor: (rng, keepOptions) => optionShuffler(rng, async () => ({ url: "", w_mm: 0, h_mm: 0 }), keepOptions),
+      // The questions of a paper type (to find other "write a method" questions to swap in).
+      bankQuestions: async (key) => { const b = state.subject.banks.find((x) => x.key === key); const d = b ? await loadBank(b) : null; return d ? d.questions : []; },
       staff: () => !!(state.staff && window.Vault && Vault.unlocked && window.Staff),
       // The paper type the AI can rewrite (a bank key the job accepts), or "" when this subject has none.
       aiBanks: () => (state.subject ? state.subject.banks.filter((b) => AltAI.BANKS.includes(b.key)).map((b) => b.key) : []),

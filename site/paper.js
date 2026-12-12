@@ -104,7 +104,7 @@ window.PaperPDF = (() => {
         // Questions the teacher fixed ("bank:id" in opts.pinned) stay at their number, unchanged, in every version;
         // the rest are shuffled among the other numbers.
         const idx = s.questions.map((q, i) => i).filter((i) => !(opts.pinned && opts.pinned.has(`${s.bank || ""}:${s.questions[i].id}`)));
-        const variants = !!opts.variantFor;
+        const variants = !!opts.variantFor || !!opts.swapFor;
         if (idx.length < 2 && !variants) { out.push(s); continue; }
         const pick = (qs) => idx.map((i) => qs[i]);
         const earlier = all.map((secs) => pick(secs[si].questions));
@@ -114,6 +114,11 @@ window.PaperPDF = (() => {
         // A structured variant arrives as drawn pages: {id, kind, pages: [{image, w_mm, h_mm}], ms: [...]} (images may be .enc paths).
         if (variants) {
           sub = sub.map((q) => {
+            // A real question from the same bank swapped in (opts.swapFor(question, version, section) -> question or null),
+            // e.g. another "write a method" practical question; q.swap.from is the id of the question it replaced.
+            const sw = opts.swapFor ? opts.swapFor(q, v, s) : null;
+            if (sw) return { ...sw, swap: { from: q.id } };
+            if (!opts.variantFor) return q;
             const w = opts.variantFor(q, v, s);
             if (!w) return q;
             const tag = { id: w.id, kind: w.kind };
