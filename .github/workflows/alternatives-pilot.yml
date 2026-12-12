@@ -30,6 +30,12 @@ on:
         description: "Report file name (without extension)"
         default: "alternatives-pilot"
 
+  # DEVELOPMENT ONLY (remove before merging to main): a push to this branch that changes pilot-requests/alternatives.json runs
+  # the pilot with the options in that file, so it can be tried before the workflow exists on main.
+  push:
+    branches: [claude/gallant-edison-xgmh07]
+    paths: [pilot-requests/alternatives.json]
+
 permissions:
   contents: write
 
@@ -59,11 +65,18 @@ jobs:
           EFFORT: ${{ inputs.effort }}
           MAX_USD: ${{ inputs.max_usd }}
           NAME: ${{ inputs.name }}
+          EVENT: ${{ github.event_name }}
         run: |
-          python scripts/alternatives_pilot.py --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
-            --effort "$EFFORT" --max-usd "$MAX_USD" --name "$NAME" | tee pilot.log
+          if [ "$EVENT" = "push" ]; then
+            python scripts/alternatives_pilot.py --request pilot-requests/alternatives.json | tee pilot.log
+          else
+            python scripts/alternatives_pilot.py --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
+              --effort "$EFFORT" --max-usd "$MAX_USD" --name "$NAME" | tee pilot.log
+          fi
       - name: Show the report
-        run: head -c 60000 "pilot-reports/${{ inputs.name }}.md" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          f=$(grep -o 'pilot-reports/[A-Za-z0-9_-]*\.md' pilot.log | tail -1)
+          [ -n "$f" ] && head -c 60000 "$f" >> "$GITHUB_STEP_SUMMARY" || true
       - name: Commit the report
         run: |
           git config user.name "github-actions[bot]"

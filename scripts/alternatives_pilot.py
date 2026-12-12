@@ -22,6 +22,7 @@ from alternatives import generate, verify  # noqa: E402
 from common import SITE, load_config  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "pilot-reports"
+HARD_CAP_USD = 3.0       # no run may spend more than this, whatever was asked
 
 
 def candidates():
@@ -58,7 +59,14 @@ def main():
     ap.add_argument("--max-usd", type=float, default=2.0, help="stop starting new questions once this much is spent")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--name", default="alternatives-pilot", help="report file name (without extension)")
+    ap.add_argument("--request", help="a JSON file with any of these options (numbers, context, variants, effort, max_usd, "
+                                      "name); used when the workflow starts from a push to the development branch")
     args = ap.parse_args()
+    if args.request:
+        for k, v in json.loads(Path(args.request).read_text()).items():
+            if k in ("numbers", "context", "variants", "max_usd", "effort", "name"):
+                setattr(args, k, type(getattr(args, k))(v))
+    args.max_usd = min(args.max_usd, HARD_CAP_USD)
     cfg = load_config()
     ab = cfg["ai_build"]
     numeric, other = candidates()
