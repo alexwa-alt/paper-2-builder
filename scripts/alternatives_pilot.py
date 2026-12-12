@@ -58,13 +58,15 @@ def main():
     ap.add_argument("--effort", default="medium", choices=["low", "medium", "high"])
     ap.add_argument("--max-usd", type=float, default=2.0, help="stop starting new questions once this much is spent")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--e2e", type=int, default=0, help="also run the real job (scripts/alternatives/run.py) on this many "
+                                                       "questions twice, to check the variant bank saves paid-for work")
     ap.add_argument("--name", default="alternatives-pilot", help="report file name (without extension)")
     ap.add_argument("--request", help="a JSON file with any of these options (numbers, context, variants, effort, max_usd, "
                                       "name); used when the workflow starts from a push to the development branch")
     args = ap.parse_args()
     if args.request:
         for k, v in json.loads(Path(args.request).read_text()).items():
-            if k in ("numbers", "context", "variants", "max_usd", "effort", "name"):
+            if k in ("numbers", "context", "variants", "max_usd", "effort", "name", "e2e"):
                 setattr(args, k, type(getattr(args, k))(v))
     args.max_usd = min(args.max_usd, HARD_CAP_USD)
     cfg = load_config()
@@ -101,13 +103,46 @@ def main():
         print(f"{kind:8} {q['id']:6} applicable={res['applicable']} variants ok {ok}/{args.variants} "
               f"control={res['control']} ${rows[-1]['usd']:.3f}", flush=True)
     write_report(args, rows, engine, prices, time.time() - started, ab)
+    if args.e2e:
+        e2e(args, cfg, numeric)
+
+
+def e2e(args, cfg, numeric):
+    """Run the real job twice on a few questions with a throw-away staff key and folder: the second run must find everything in
+    the variant bank and call no AI. Then a third with `regenerate`. Prints counts and cost only."""
+    import tempfile
+
+    import store
+    import vault
+    from alternatives import cache, run
+
+    password = "pilot only password"
+    key = vault.key_from_lock(vault.new_lock(password), password)
+    store.STAFF = Path(tempfile.mkdtemp()) / "data" / "staff"
+    alt = run.settings(cfg)
+    ids = [q["id"] for q in spread(numeric, args.e2e)]
+    items = [{"id": i, "kinds": ["numbers", "context", "both"], "want": 2} for i in ids]
+    for label, extra in (("first run", {}), ("second run (should be free)", {}), ("regenerate one question", {"regenerate": ids[:1]})):
+        request = run.validate({"kind": "alternatives", "ticket": "e2etest1", "bank": "physics-p2", "items": items, **extra}, alt, cfg)
+        result, book = run.run(request, cfg, key)
+        cache.save(key, "physics-p2", run.merge_book(key, "physics-p2", book))
+        got = {k: sum(len(s.get("variants", [])) for it in result["items"].values() for kk, s in it.items() if kk == k)
+               for k in ("numbers", "context", "both")}
+        cached = sum(s.get("cached", 0) for it in result["items"].values() for s in it.values() if isinstance(s, dict))
+        new = sum(s.get("generated", 0) for it in result["items"].values() for s in it.values() if isinstance(s, dict))
+        u = result["usage"]
+        print(f"E2E {label}: {len(ids)} questions; variants returned {got}; from the bank {cached}, new {new}; "
+              f"{u['calls']} calls, US${u['usd']:.3f}; error: {result.get('error') or 'none'}", flush=True)
+        (OUT / f"{args.name}-e2e.txt").parent.mkdir(exist_ok=True)
+        with open(OUT / f"{args.name}-e2e.txt", "a", encoding="utf-8") as f:
+            f.write(f"{label}: variants {got}; from the bank {cached}, new {new}; {u['calls']} calls, US${u['usd']:.3f}\n")
 
 
 def stats(rows, kind):
     mine = [r for r in rows if r["kind"] == kind]
     ok_rows = [r for r in mine if r["applicable"]]
     vs = [v for r in ok_rows for v in r["variants"] if v["problems"] != [generate.SPARE]]
-    reasons = Counter(p.split(":")[0][:70] if p.startswith("solver") else p[:90] for v in vs for p in v["problems"])
+    reasons = Counter(p[:110] for v in vs for p in v["problems"])
     return {"questions": len(mine), "applicable": len(ok_rows),
             "not_applicable": Counter(r["reason"][:80] for r in mine if r["applicable"] is False),
             "got_enough": sum(1 for r in ok_rows if sum(v["ok"] for v in r["variants"]) >= 1),

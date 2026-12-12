@@ -114,8 +114,10 @@ def batch(*variants, applicable=True, reason=""):
     return schema.NumberBatch(applicable=applicable, reason=reason, variants=list(variants))
 
 
-def solved(*letters, problem=""):
-    return schema.SolveBatch(answers=[schema.Solved(n=i, working="w", answer=a, problem=problem if i == 1 and False else "")
+def solved(*letters, unrealistic=None):
+    """A blind-solve answer per letter. unrealistic: {item number: text} for items the solver flags."""
+    return schema.SolveBatch(answers=[schema.Solved(n=i, working="w", answer=a, problem="",
+                                                    unrealistic=(unrealistic or {}).get(i, ""))
                                       for i, a in enumerate(letters, 1)])
 
 
@@ -153,8 +155,8 @@ def test_uncertain_when_the_solver_fails_the_original():
 
 
 def test_solver_problem_report_fails_the_variant():
-    ans = schema.SolveBatch(answers=[schema.Solved(n=1, working="w", answer="C", problem=""),
-                                     schema.Solved(n=2, working="w", answer="C", problem="two options are correct")])
+    ans = schema.SolveBatch(answers=[schema.Solved(n=1, working="w", answer="C", problem="", unrealistic=""),
+                                     schema.Solved(n=2, working="w", answer="C", problem="two options are correct", unrealistic="")])
     out = generate.make_variants(FakeEngine(batch(GOOD), ans), "numbers", ORIG, 1, retry=False)
     assert not out["variants"][0]["ok"] and "two options" in out["variants"][0]["problems"][0]
 
@@ -193,3 +195,21 @@ def test_context_variants_may_share_options():
     eng = FakeEngine(schema.ContextBatch(applicable=True, reason="", variants=[a, b]), solved("C", "C", "C"))
     out = generate.make_variants(eng, "context", ORIG, 2, retry=False)
     assert [v["ok"] for v in out["variants"]] == [True, True]
+
+
+def test_unrealistic_values_are_a_note_for_the_teacher_not_a_failure():
+    out = generate.make_variants(FakeEngine(batch(GOOD), solved("C", "C", unrealistic={2: "a trolley at 4 m/s is fine but 5 kg is odd"})),
+                                 "numbers", ORIG, 1, retry=False)
+    v = out["variants"][0]
+    assert v["ok"] and any(n.startswith("check: ") for n in v["notes"])
+    # ...unless the solver says the same of the original (then it is the question's own style)
+    out = generate.make_variants(FakeEngine(batch(GOOD), solved("C", "C", unrealistic={1: "odd", 2: "odd"})), "numbers", ORIG, 1, retry=False)
+    assert not any(n.startswith("check: ") for n in out["variants"][0]["notes"])
+
+
+def test_small_changes_are_fine_when_one_quantity_changes_clearly_and_the_answer_moves():
+    slight = nv(2.0, 4.5, ["4.0 J", "9.0 J", "20 J", "40 J"], expr="0.5*m*v**2")      # mass unchanged: a real change is needed
+    assert any("did not change" in p for p in verify.check_numbers(ORIG, d(slight))[0])
+    ok = nv(2.1, 4.0, ["3.2 J", "6.4 J", "17 J", "34 J"], expr="0.5*m*v**2")           # 0.5*2.1*16 = 16.8 -> 17
+    problems = verify.check_numbers(ORIG, d(ok))[0]
+    assert problems == []

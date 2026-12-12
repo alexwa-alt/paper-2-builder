@@ -89,6 +89,8 @@ def make_variants(engine, kind, orig, n, retry=True):
             ctrl = solved[0]
             out["control"] = bool(ctrl and ctrl.answer == orig["answer"] and not ctrl.problem.strip())
             for rec, s in zip(batch, solved[1:]):
+                if s is not None and s.unrealistic.strip() and not (ctrl and ctrl.unrealistic.strip()):
+                    rec["notes"].append(f"check: {s.unrealistic.strip()[:120]}")      # for the teacher, not a failure
                 if s is None:
                     rec["problems"].append("the solver gave no answer")
                 elif s.problem.strip():

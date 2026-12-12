@@ -20,7 +20,8 @@ correct option stays at the original's letter. Build each wrong option the way t
 (the same mistake: forgot to halve, forgot to square, wrong unit conversion, added instead of multiplied), using the new \
 values, so the distractors still test the same misconceptions. All four numbers must be different.
 - `quantities`: list every input value you changed, with its old value (as in the original question) and new value. \
-`expression`: one arithmetic expression using those names that gives the correct option's number. Check it by hand: it \
+`expression`: one arithmetic expression using those names that gives the correct option's FULL number in the options' \
+unit (69000, not the 6.9 of an option written 6.9 x 10^{4}; include any unit conversion such as /1000). Check it by hand: it \
 must give the original's correct answer when old values are used, and your correct option when new values are used.
 - Write powers and subscripts exactly as the original does, with braces: m/s^{2}, cm^{3}, 2.5 x 10^{3}, H_{2}O. No LaTeX.
 - Write the complete question: every sentence in full, all four options in full. Never abbreviate with '...'.
@@ -39,8 +40,9 @@ Rules for every variant:
 - Change the setting substantially: different objects and scenario, not just synonyms; reword at least half of the stem.
 - Write the complete question: every sentence in full, all four options in full. Never abbreviate with '...'. Example: snooker balls colliding on a \
 frictionless table becomes steel balls colliding on ice. The variants must also differ from each other.
-- Keep the same numbers, units and symbols unless the new context makes them absurd; then change them and recalculate the \
-options so the correct option still comes at the same letter with a consistent value.
+- Keep the same numbers, units and symbols UNLESS they would be unrealistic for the new objects (a cyclist does not ride at \
+60 m/s; a book does not weigh 800 kg). Then choose a different, realistic context, or change the numbers and recalculate \
+every option so the correct option still comes at the same letter with a consistent value.
 - The assumptions must stay true in the new context (if the original says friction is negligible, the new scenario must make \
 that reasonable or say so; if air resistance is ignored, say so). Do not add information that makes another option correct.
 - Options must be rewritten so they fit the new context (they must not mention objects from the old one) and keep the same \
@@ -53,7 +55,7 @@ the question must be answerable from the text alone.
 SOLVE_RULES = """You are checking multiple-choice questions for Cambridge IGCSE Physics students. Solve each question \
 yourself from its text alone: work it out, then choose the option you judge correct. Be careful and exact. If a question is \
 ambiguous, has two correct options, has none, or lacks information, say so in `problem` (still give your best answer). \
-Reply only in the requested structure."""
+Also say in `unrealistic` if any quantity is unrealistic for the situation described. Reply only in the requested structure."""
 
 
 def question_text(stem, options):

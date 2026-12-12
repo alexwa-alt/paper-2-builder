@@ -151,7 +151,7 @@ def structure(stem, options, answer, original_stem=""):
     return problems
 
 
-def check_numbers(orig, var, min_change=0.08):
+def check_numbers(orig, var, min_change=0.1):
     """Problems with a numeric variant. orig: {stem, options, answer}; var: a NumberVariant as a dict.
     Returns (problems, notes). Problems fail the variant; notes are for the teacher (not failures)."""
     problems, notes = structure(var["stem"], var["options"], var["answer"], orig["stem"]), []
@@ -187,9 +187,11 @@ def check_numbers(orig, var, min_change=0.08):
     n_val, n_dec = shown[i]
     if not close(got_new, n_val, n_dec):
         problems.append(f"the expression gives {got_new:.4g} for the new values, but the correct option shows {n_val:g}")
-    changed = [q for q in qs if abs(q["new"] - q["old"]) >= min_change * max(abs(q["old"]), 1e-12)]
-    if len(changed) < len(qs):
-        problems.append("some listed quantities did not change by at least 8%")
+    big = [q for q in qs if abs(q["new"] - q["old"]) >= min_change * max(abs(q["old"]), 1e-12)]
+    if any(q["new"] == q["old"] for q in qs):
+        problems.append("a listed quantity did not change")
+    elif not big:
+        problems.append(f"no quantity changed by at least {min_change:.0%}")
     if abs(n_val - o_val) < 0.05 * max(abs(o_val), 1e-12):
         problems.append("the correct answer is (almost) the same number as the original's")
     text_nums = numbers_in(var["stem"] + " " + " ".join(var["options"]))

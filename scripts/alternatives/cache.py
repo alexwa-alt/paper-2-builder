@@ -1,0 +1,118 @@
+"""The variant bank: every alternative version ever written for a question, kept (encrypted, in this public repository) so
+that nothing is paid for twice. One file per question bank: site/data/staff/alternatives/<bank>.enc.
+
+  {"version": 1, "questions": {"<question id>": {"variants": [variant, ...]}}}
+  variant: {id, kind: "numbers" | "context" | "both", base: fingerprint of the question it was made from, prompt_v, model,
+            stem, options, answer, setting, quantities, expression, solve, source (both: the numbers variant it came from),
+            status: "unreviewed" | "approved" | "retired", created, used: [{test, group, date}]}
+
+A variant is only offered for the question text it was made from (base): if the question is edited, its old variants simply
+stop matching. Teachers approve, retire and record uses (so a variant students have seen is the last one to be reused).
+"""
+import hashlib
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "generator"))
+
+import store  # noqa: E402
+
+from . import generate  # noqa: E402
+
+KINDS = ("numbers", "context", "both")
+STATUSES = ("unreviewed", "approved", "retired")
+MAX_USED = 40
+
+
+def path(bank):
+    return store.STAFF / "alternatives" / f"{bank}.enc"
+
+
+def empty():
+    return {"version": 1, "questions": {}}
+
+
+def load(key, bank):
+    return store.read_sealed(key, path(bank), None) or empty()
+
+
+def save(key, bank, book):
+    return store.write_sealed(key, path(bank), book)
+
+
+def variant_id(kind, stem, options):
+    raw = "\x1f".join([kind, str(stem).strip(), *[str(o).strip() for o in options]])
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:10]
+
+
+def variants(book, qid):
+    return book["questions"].get(qid, {}).get("variants", [])
+
+
+def _last_used(v):
+    return max((u.get("date", "") for u in v.get("used", [])), default="")
+
+
+def pick(book, qid, base, kind, n, exclude=()):
+    """Up to n usable variants of this kind for the question as it is now, best first: written with the current prompts,
+    approved by a teacher, never used with students, least recently used, oldest."""
+    ok = [v for v in variants(book, qid)
+          if v["kind"] == kind and v["base"] == base and v["status"] != "retired" and v["id"] not in set(exclude)]
+    ok.sort(key=lambda v: (v.get("prompt_v") != generate.PROMPT_VERSION, v["status"] != "approved", len(v.get("used", [])),
+                           _last_used(v), v.get("created", ""), v["id"]))
+    return ok[:max(0, n)]
+
+
+def add(book, qid, records, model, now):
+    """Store newly written variants (records from generate.make_variants that passed every check). Returns the stored ones."""
+    entry = book["questions"].setdefault(qid, {"variants": []})
+    have = {v["id"] for v in entry["variants"]}
+    out = []
+    for r in records:
+        vid = variant_id(r["kind"], r["stem"], r["options"])
+        if vid in have:
+            continue
+        v = {"id": vid, "kind": r["kind"], "base": r["base"], "prompt_v": r["prompt_v"], "model": model,
+             "stem": r["stem"], "options": r["options"], "answer": r["answer"], "setting": r.get("setting", ""),
+             "quantities": r.get("quantities", []), "expression": r.get("expression", ""), "solve": r.get("solve", ""),
+             "source": r.get("source", ""), "status": "unreviewed", "created": now, "used": []}
+        entry["variants"].append(v)
+        have.add(vid)
+        out.append(v)
+    return out
+
+
+def decide(book, decisions):
+    """Apply teachers' decisions: [{qid, id, action: approve | retire | restore | used, test, group, date}].
+    Returns {"applied": n, "skipped": [reason]}."""
+    applied, skipped = 0, []
+    for d in decisions:
+        v = next((x for x in variants(book, str(d.get("qid"))) if x["id"] == d.get("id")), None)
+        act = d.get("action")
+        if v is None:
+            skipped.append("unknown variant")
+        elif act == "approve":
+            v["status"] = "approved"
+        elif act == "retire":
+            v["status"] = "retired"
+        elif act == "restore":
+            v["status"] = "unreviewed"
+        elif act == "used":
+            v["used"] = (v.get("used", []) + [{"test": str(d.get("test") or "")[:80], "group": str(d.get("group") or "")[:40],
+                                               "date": str(d.get("date") or "")[:10]}])[-MAX_USED:]
+        else:
+            skipped.append(f"unknown action {act!r}")
+            continue
+        if v is not None:
+            applied += 1
+    return {"applied": applied, "skipped": skipped}
+
+
+def public_view(v):
+    """What the website needs of a stored variant."""
+    keys = ("id", "kind", "stem", "options", "answer", "setting", "quantities", "expression", "solve", "status", "source", "created")
+    out = {k: v.get(k) for k in keys}
+    out["used"] = v.get("used", [])[-5:]
+    out["older"] = v.get("prompt_v") != generate.PROMPT_VERSION
+    return out

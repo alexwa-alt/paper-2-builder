@@ -45,6 +45,8 @@ class Solved(BaseModel):
     n: int = Field(description="Question number as given")
     working: str = Field(description="Your working, under 60 words")
     answer: Literal["A", "B", "C", "D"] = Field(description="The option you judge correct")
+    unrealistic: str = Field(description="'' unless a value is unrealistic for the situation described (e.g. 'a cyclist at "
+                                         "60 m/s'); then say which, in under 15 words")
     problem: str = Field(description="'' if the question is clear and has exactly one correct option; otherwise what is "
                                      "wrong (ambiguous, two correct options, none correct, not enough information)")
 
