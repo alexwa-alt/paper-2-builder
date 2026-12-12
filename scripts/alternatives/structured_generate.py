@@ -56,7 +56,7 @@ def _contents(rules, rest):
 def ask_variants(engine, kind, orig, n, subject, extra=""):
     rules = sp.rules(kind, subject, bool(orig.get("figures")))
     if kind in ("numbers", "both"):
-        extra = ((extra + "\n") if extra else "") + sp.change_these(sv._numbers(orig))
+        extra = ((extra + "\n") if extra else "") + sp.change_these(sv._numbers(orig)) + "\n" + sp.change_answers(orig, sv.verify.numbers_in)
     return engine.ask(_contents(rules, [sp.generate_prompt(orig, n, extra)]), ss.SBatch)
 
 

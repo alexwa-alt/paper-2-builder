@@ -182,6 +182,21 @@ def change_these(numbers):
             "not just swap two of them): " + ", ".join(seen[:30]) + ". Physical constants and fixed set-up values such as axis steps may stay.")
 
 
+def change_answers(orig, numbers_in):
+    """A line listing the original's final answers (the last number in the last mark point of each part): a variant whose answers come out
+    the same is no different (a ratio or a percentage that does not depend on the inputs gives the same answer every time)."""
+    answers = []
+    for part in orig.get("scheme") or []:
+        nums = numbers_in(" ".join(part["points"][-1:])) if part.get("points") else []
+        if nums and f"{nums[-1]:g}" not in answers and nums[-1] not in (0, 1, 2, 3):
+            answers.append(f"{nums[-1]:g}")
+    if not answers:
+        return ""
+    return ("The original's final answers are " + ", ".join(answers[:12]) + ". EVERY calculated answer of your question must differ from these "
+            "by at least 10%, so choose inputs that really change the result (a ratio, percentage or efficiency must come out differently too, "
+            "and a quantity that cancels out is not a changed input).")
+
+
 def generate_prompt(orig, n, extra=""):
     return (f"Write {n} different rewritten version{'s' if n != 1 else ''} of this question.\n" + required_parts(orig) + "\n"
             + (extra + "\n" if extra else "") + "\nORIGINAL QUESTION\n\n" + question_text(orig))

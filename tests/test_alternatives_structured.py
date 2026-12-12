@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from alternatives import structured_generate as sg  # noqa: E402
 from alternatives import structured_schema as ss  # noqa: E402
 from alternatives import structured_verify as sv  # noqa: E402
+import checks as gchecks  # noqa: E402
 
 ORIG = {
     "context": "All the sides of a plastic cube are 8.0 cm long. The mass of the cube is 0.44 kg.",
@@ -460,3 +461,37 @@ def test_the_numbers_prompt_lists_what_must_change():
     text = sp.change_these([5.0, 15.0, 5.0, 0.25])
     assert "5, 15, 0.25" in text and "DIFFERENT" in text
     assert sp.change_these([]) == ""
+
+
+# ---- second round of trial fixes: a straight line through scattered points, several grids, ellipses, answers that must differ
+def test_scattered_points_on_a_straight_line_are_snapped_or_drawn_as_a_curve():
+    near = {"kind": "graph", "line": "straight", "x_max": 10, "y_max": 20, "points": [[1, 2.0], [2, 4.3], [3, 5.8], [4, 8.2], [5, 9.9]]}
+    sv._fix_line(near)
+    assert near["line"] == "straight" and gchecks.fit_line(near["points"])[2] >= gchecks.STRAIGHT_R2
+    bent = {"kind": "graph", "line": "straight", "x_max": 10, "y_max": 20, "points": [[1, 1], [2, 4], [3, 9], [4, 16], [5, 19]]}
+    sv._fix_line(bent)
+    assert bent["line"] == "curve"
+    mess = {"kind": "graph", "line": "straight", "x_max": 10, "y_max": 20, "points": [[1, 5], [2, 1], [3, 9], [4, 2], [5, 8]]}
+    sv._fix_line(mess)
+    assert mess["line"] == "none"
+
+
+def test_with_several_grids_each_plot_part_gets_one():
+    var = {"figures": [{"kind": "grid"}, {"kind": "grid"}],
+           "parts": [{"answer": "grid", "figure": 0, "text": "Plot on Fig. 2 the points."}, {"answer": "grid", "figure": 0, "text": "Plot more."}]}
+    sv.fix_figures(var)
+    assert [p["figure"] for p in var["parts"]] == [2, 1]
+
+
+def test_an_ellipsis_in_a_mark_point_is_dropped_before_the_check():
+    var = variant()
+    var["parts"][1]["mark_points"][0] = "C1: volume = 0.080^3 ... = 5.12 x 10^{-4} m^{3}"
+    problems, fixed = sv.check_structure(ORIG, var)
+    assert not any("..." in p for p in problems) and "..." not in fixed["parts"][1]["mark_points"][0]
+
+
+def test_the_prompt_lists_the_original_answers_that_must_differ():
+    from alternatives import structured_prompts as sp
+    text = sp.change_answers(ORIG, sv.verify.numbers_in)
+    assert "860" in text and "10%" in text
+    assert sp.change_answers({"scheme": []}, sv.verify.numbers_in) == ""

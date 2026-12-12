@@ -67,6 +67,8 @@ def has_value(value, points, rel=0.05):
     return False
 
 
+
+
 ELLIPSIS = re.compile(r"(?<!\.)\.\.\.(?!\.)|…")
 
 
@@ -154,6 +156,26 @@ def merge_points(var):
     return var
 
 
+def _fix_line(fig):
+    """A graph marked 'straight' whose points are not on a line (the generator wants r² of 0.995): points that are nearly on the line are
+    moved onto it (a small change); points that clearly are not are shown as the smooth curve they follow, or as crosses only."""
+    pts = [list(p) for p in fig.get("points") or [] if len(p) == 2]
+    if fig.get("line") != "straight" or len(pts) < 4:
+        return
+    m, c, r2 = gchecks.fit_line(pts)
+    if r2 >= gchecks.STRAIGHT_R2:
+        return
+    if r2 >= 0.985:
+        y_max = fig.get("y_max") or 0
+        moved = [[x, round(m * x + c, 3)] for x, _ in pts]
+        if all(0 <= y <= y_max for _, y in moved):
+            fig["points"] = moved
+            return
+    ys = [y for _, y in sorted(pts)]
+    steps = [b - a for a, b in zip(ys, ys[1:])]
+    fig["line"] = "curve" if all(d >= 0 for d in steps) or all(d <= 0 for d in steps) else "none"
+
+
 def _fix_voltmeters(fig):
     """A voltmeter 'across the thermistor' when the component is labelled 'TH' (or 'R1'): use the label of the one component that matches
     by kind or by name; if the matching component has no label, give it one. Anything unclear is left for the check to report."""
@@ -203,17 +225,31 @@ def fix_figures(var):
     for f in figs:
         if f.get("kind") == "circuit":
             _fix_voltmeters(f)
+        elif f.get("kind") == "graph":
+            _fix_line(f)
     grids = [k for k, f in enumerate(figs, 1) if f.get("kind") == "grid"]
     if len(grids) == 1:
         for p in var.get("parts") or []:
             if p.get("answer") == "grid" and p.get("figure") != grids[0]:
                 p["figure"] = grids[0]
+    elif len(grids) > 1:                          # several grids: the one the part names ("Fig. 2"), else the first one nobody uses yet
+        used = {p.get("figure") for p in var.get("parts") or [] if p.get("answer") == "grid" and p.get("figure") in grids}
+        for p in var.get("parts") or []:
+            if p.get("answer") != "grid" or p.get("figure") in grids:
+                continue
+            named = [int(n) for n in re.findall(r"Fig(?:ure|\.)?\s*(\d+)", p.get("text") or "") if int(n) in grids]
+            free = [g for g in grids if g not in used]
+            pick = (named or free or grids)[0]
+            p["figure"] = pick
+            used.add(pick)
     return var
 
 
 def check_structure(orig, var):
     """(problems, var) where var is the variant with the generator's quiet clean-ups applied. orig: the `prep` of the original."""
     q = merge_points(fix_figures(copy.deepcopy(var)))
+    for p in q.get("parts") or []:                 # an ellipsis in a mark point ("accept ... N") is just dropped (the original's own text is untouched)
+        p["mark_points"] = [ELLIPSIS.sub(" ", m).replace("  ", " ").strip(" ;") if ELLIPSIS.search(m) else m for m in p.get("mark_points") or []]
     for p in q.get("parts") or []:                 # a worked line becomes its expression before the generator's own check reads it
         w = (p.get("working") or "").strip()
         if w:
