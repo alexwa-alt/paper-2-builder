@@ -30,11 +30,6 @@ on:
         description: "Report file name (without extension)"
         default: "alternatives-pilot"
 
-  # DEVELOPMENT ONLY (remove before merging to main): a push to this branch that changes pilot-requests/alternatives.json runs
-  # the pilot with the options in that file, so it can be tried before the workflow exists on main.
-  push:
-    branches: [claude/gallant-edison-xgmh07]
-    paths: [pilot-requests/alternatives.json]
 
 permissions:
   contents: write
