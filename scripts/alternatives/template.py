@@ -95,7 +95,9 @@ How to write the template:
   (log, exp, sin, cos ...) into a `derived` quantity and write its placeholder. Other parts have '' as `working`.
 - Choose `answer`, `lines`, `prefix` and `unit` for each part as an exam would ('value' for a single calculated value with a prefix such as 'E =' \
   and the unit, 'lines' for explanations, 'table' to complete the table, 'space' to draw, 'none' to tick or circle). Never 'grid'.
-- `constraints`: conditions that keep every variant sensible (an order between two values, a total, a physical limit such as a speed below c).
+- `constraints`: inequalities that keep every variant sensible (an order between two values, a physical limit such as a speed below c). Never an \
+  equality and never a demand that two independently chosen values match: when two quantities must be related (a mass and its moles, a \
+  volume and a concentration, a total), make one a `derived` quantity of the other instead. Choose ranges wide enough that most draws meet every constraint.
 - When the original has a table, put it in `table` with placeholders in the cells; at most 8 data rows.
 - Not applicable (say why): no input values that can change, an answer that does not depend on the inputs, a figure the student must read or \
   draw on, a question that needs a picture to be understood, or one that cannot be done without changing the science.
@@ -295,7 +297,7 @@ def roundtrip_problems(tpl, orig):
     return probs
 
 
-def make_instances(tpl, orig, n, seed=0, tries=400):
+def make_instances(tpl, orig, n, seed=0, tries=1500):
     """([(variant dict, notes, values)], last problem list): up to n variants with new random values, each already through the code checks. At
     least half of the parameters change by MIN_CHANGE or more, two variants differ in at least one parameter by that much, every constraint holds."""
     rng = random.Random(seed)
