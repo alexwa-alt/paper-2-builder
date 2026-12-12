@@ -214,3 +214,15 @@ def test_chemistry_numbers_ignore_formulas_and_data_sheet_values():
     assert sv._numbers({**q, "subject": "Chemistry"}) == [25.0, 0.25, 25.0, 6.0]
     assert 98.0 in sv._numbers({**q, "subject": "Physics"}) and 24.0 in sv._numbers(q)       # other subjects are unchanged
     assert "CHEMISTRY." in sp.rules("numbers", "Chemistry") and "CHEMISTRY." not in sp.rules("numbers", "Physics")
+
+
+def test_a_table_as_long_as_the_originals_and_its_blank_cells_are_allowed():
+    rows = [["metal", "mass / g"]] + [[f"m{i}", str(i)] for i in range(10)]
+    orig = {"mode": "", "context": "c", "tables": [rows], "figures": [], "scheme": [{"label": "(a)", "marks": 1, "points": ["B1 5"]}],
+            "parts": [{"label": "(a)", "marks": 1, "text": "Explain."}]}
+    var = {"context": "A longer table.", "table": [list(r) for r in rows], "figures": [], "setting": "x",
+           "parts": [{"label": "(a)", "marks": 1, "text": "Explain.", "mark_points": ["B1 5"], "answer": "lines", "lines": 2}]}
+    problems, _ = sv.check_structure(orig, var)
+    assert not any("at most" in p for p in problems)
+    var["table"] = [list(r) for r in rows] + [["m11", "11"]]
+    assert any("at most" in p for p in sv.check_structure(orig, var)[0])      # only up to the original's length is allowed
