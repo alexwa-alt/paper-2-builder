@@ -106,6 +106,7 @@ def main():
     ap.add_argument("--store-out", help="write every valid variant (with its question record) to this JSON file, to be stored in the real bank")
     ap.add_argument("--workers", type=int, default=1, help="questions written at the same time in the main trial")
     ap.add_argument("--compact", action="store_true", help="large trial: no question text in the report, an error taxonomy instead")
+    ap.add_argument("--ids", default="", help="comma-separated question ids: test only these (numbers and context for each; --numbers/--context are ignored)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--name", default="alternatives-structured-pilot")
     ap.add_argument("--request", help="a JSON file with any of these options (used when started by a push to the development branch)")
@@ -120,6 +121,10 @@ def main():
     bank = get_bank(cfg, args.bank)
     subject = SUBJECTS.get(bank["subject"], "Physics")
     calc, other = candidates(cfg, args.bank, args.figures)
+    if args.ids:
+        want = {i.strip() for i in args.ids.split(",") if i.strip()}
+        calc, other = [c for c in calc if c[0] in want], [c for c in other if c[0] in want]
+        args.numbers, args.context = len(calc), len(other) + len(calc)
     plan = ([("numbers", i, p) for i, p in spread(calc, args.numbers, args.offset)]
             + [("context", i, p) for i, p in spread(other + calc[1::2], args.context, args.offset)]
             + [("both", i, p) for i, p in spread(calc[1::3], args.both, args.offset)])
