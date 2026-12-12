@@ -128,6 +128,23 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
     return out
 
 
+def _clip(text, n):
+    """Cut at a word boundary and mark the cut, so a note never ends mid-sentence silently."""
+    text = " ".join(str(text).split())
+    if len(text) <= n:
+        return text
+    return text[:n].rsplit(" ", 1)[0].rstrip(",;: ") + "..."
+
+
+def _about_sheet(problem, n):
+    """The marking call returns one free-text problem for the whole batch. Keep it only when it
+    names this sheet (and not another one, such as the original, which is sheet 1)."""
+    if not problem or not problem.strip():
+        return ""
+    named = {int(x) for x in re.findall(r"[Ss]heets?\s*(\d+)", problem)}
+    return problem.strip() if named == {n} else ""
+
+
 def _blind(engine, orig, batch, out, subject):
     """Solve the original (control) and every variant blind, mark them all, and set rec['solve'] / problems."""
     sheets = [orig] + [sv.prep_of(r["variant"]) for r in batch]
@@ -148,7 +165,7 @@ def _blind(engine, orig, batch, out, subject):
         rec["score"] = [tot, mx]
         concern = solved[i - 1].problem.strip()
         if concern and not solved[0].problem.strip():
-            rec["notes"].append(f"check: the solver raised a concern: {concern[:160]}")     # for the teacher, not a failure
+            rec["notes"].append(f"check: the solver raised a concern: {_clip(concern, 200)}")     # for the teacher, not a failure
         calc = {p["label"] for p in rec["variant"]["parts"] if (p.get("working") or "").strip()}
         short = [lab for lab in calc if per.get(lab, (0, 1))[0] < per[lab][1]]
         if short:
@@ -159,8 +176,9 @@ def _blind(engine, orig, batch, out, subject):
             rec["solve"] = "disagree"
         else:
             rec["solve"] = "concern" if concern and not solved[0].problem.strip() else ("agree" if out["control"] else "uncertain")
-        if mark_problem and rec["solve"] == "agree":
-            rec["notes"].append(f"check: examiner said: {mark_problem[:140]}")
+        mine = _about_sheet(mark_problem, i)
+        if mine and rec["solve"] == "agree":
+            rec["notes"].append("check: examiner said: " + _clip(mine, 200))
 
 
 def _audit(engine, orig, recs, subject):
@@ -172,11 +190,11 @@ def _audit(engine, orig, recs, subject):
         if v is None:
             continue
         if not v.same_skills:
-            rec["notes"].append("check: skills or steps differ from the original" + (f" ({v.note.strip()[:100]})" if v.note.strip() else ""))
+            rec["notes"].append("check: skills or steps differ from the original" + (f" ({_clip(v.note, 140)})" if v.note.strip() else ""))
         elif v.difficulty.strip().lower() in ("easier", "harder"):
-            rec["notes"].append(f"check: judged {v.difficulty.strip().lower()} than the original" + (f" ({v.note.strip()[:100]})" if v.note.strip() else ""))
+            rec["notes"].append(f"check: judged {v.difficulty.strip().lower()} than the original" + (f" ({_clip(v.note, 140)})" if v.note.strip() else ""))
         elif v.note.strip():
-            rec["notes"].append(f"check: {v.note.strip()[:140]}")
+            rec["notes"].append(f"check: {_clip(v.note, 200)}")
 
 
 # ---------------------------------------------------------------- drawing

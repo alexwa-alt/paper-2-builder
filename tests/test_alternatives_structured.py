@@ -276,3 +276,13 @@ def test_a_solver_concern_is_a_note_not_a_failure():
     out = sg.make_variants(Eng([variant()]), "numbers", ORIG, 1, retry=False)
     rec = out["variants"][0]
     assert rec["ok"] and rec["solve"] == "concern" and any("concern" in n for n in rec["notes"])
+
+
+def test_examiner_note_only_for_its_own_sheet_and_clipped():
+    from scripts.alternatives import structured_generate as g
+    assert g._about_sheet("Sheet 1: the scheme is wrong", 2) == ""
+    assert g._about_sheet("", 2) == ""
+    assert g._about_sheet("Sheet 2: 3 marks too many", 2).startswith("Sheet 2")
+    assert g._about_sheet("Sheet 1 and Sheet 2 differ", 2) == ""
+    c = g._clip("word " * 100, 50)
+    assert c.endswith("...") and len(c) <= 54
