@@ -1,0 +1,2463 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 12,
+   "applicable": 10,
+   "not_applicable": {
+    "Options are statements combining a number with a qualitative trend, not single p": 1,
+    "Options are word statements combining size description and distance, not single ": 1
+   },
+   "got_enough": 10,
+   "variants_written": 40,
+   "variants_ok": 30,
+   "solver_agree": 30,
+   "solver_uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.234,
+   "reasons": [
+    [
+     "some listed quantities did not change by at least 8%",
+     5
+    ],
+    [
+     "the correct answer is (almost) the same number as the original's",
+     4
+    ],
+    [
+     "the expression gives 6.947 for the original values, but the original answer is 69000",
+     3
+    ],
+    [
+     "the expression gives 4.421 for the new values, but the correct option shows 44000",
+     1
+    ],
+    [
+     "the expression gives 9.263 for the new values, but the correct option shows 93000",
+     1
+    ],
+    [
+     "the expression gives 3.684 for the new values, but the correct option shows 37000",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 12,
+   "applicable": 6,
+   "not_applicable": {
+    "The question tests knowledge of which specific named instrument suits a measurem": 1,
+    "The question is specifically about the Sun's energy source; changing the context": 1,
+    "The question tests a specific fact about demagnetising a bar magnet (heating it)": 1,
+    "The question tests a specific named experiment (alpha-particle scattering by thi": 1,
+    "The question tests the definition of nuclear fission in a power station; changin": 1,
+    "Question tests specific facts about alpha and beta particles; changing context w": 1
+   },
+   "got_enough": 6,
+   "variants_written": 21,
+   "variants_ok": 18,
+   "solver_agree": 18,
+   "solver_uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.079,
+   "reasons": [
+    [
+     "solver",
+     3
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "q45",
+   "original": {
+    "stem": "The drag force on a car increases with speed. At 20 m/s, the total drag force is 400 N. The mass of the car is 1200 kg and the driving force is constant at 700 N.\n\nWhich statement about the acceleration of the car at 20 m/s is correct?",
+    "options": [
+     "The acceleration is 0.25 m/s^{2} but will decrease as time passes.",
+     "The acceleration is 0.25 m/s^{2} but will increase as time passes.",
+     "The acceleration is 0.58 m/s^{2} but will decrease as time passes.",
+     "The acceleration is 0.58 m/s^{2} but will increase as time passes."
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0059,
+   "applicable": false,
+   "reason": "Options are statements combining a number with a qualitative trend, not single plain numbers.",
+   "variants": [],
+   "control": null,
+   "base": "cf17a9bda10a"
+  },
+  {
+   "kind": "numbers",
+   "id": "q174",
+   "original": {
+    "stem": "The mass of an empty flask is 34 g.\n\nThe volume of liquid added to the flask is 20 cm^{3}.\n\nThe total mass of the flask and the liquid is 50 g.\n\nWhat is the density of the liquid?",
+    "options": [
+     "0.80 g/cm^{3}",
+     "1.25 g/cm^{3}",
+     "2.50 g/cm^{3}",
+     "4.20 g/cm^{3}"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0411,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The mass of an empty flask is 30 g.\n\nThe volume of liquid added to the flask is 25 cm^{3}.\n\nThe total mass of the flask and the liquid is 48 g.\n\nWhat is the density of the liquid?",
+     "options": [
+      "0.72 g/cm^{3}",
+      "1.39 g/cm^{3}",
+      "1.92 g/cm^{3}",
+      "3.12 g/cm^{3}"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "e",
+       "old": 34.0,
+       "new": 30.0,
+       "unit": "g"
+      },
+      {
+       "name": "V",
+       "old": 20.0,
+       "new": 25.0,
+       "unit": "cm^{3}"
+      },
+      {
+       "name": "t",
+       "old": 50.0,
+       "new": 48.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "(t-e)/V",
+     "base": "77c4a75d1f3d",
+     "prompt_v": 1,
+     "problems": [
+      "some listed quantities did not change by at least 8%"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The mass of an empty flask is 36 g.\n\nThe volume of liquid added to the flask is 30 cm^{3}.\n\nThe total mass of the flask and the liquid is 57 g.\n\nWhat is the density of the liquid?",
+     "options": [
+      "0.70 g/cm^{3}",
+      "1.43 g/cm^{3}",
+      "1.90 g/cm^{3}",
+      "3.10 g/cm^{3}"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "e",
+       "old": 34.0,
+       "new": 36.0,
+       "unit": "g"
+      },
+      {
+       "name": "V",
+       "old": 20.0,
+       "new": 30.0,
+       "unit": "cm^{3}"
+      },
+      {
+       "name": "t",
+       "old": 50.0,
+       "new": 57.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "(t-e)/V",
+     "base": "77c4a75d1f3d",
+     "prompt_v": 1,
+     "problems": [
+      "some listed quantities did not change by at least 8%"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The mass of an empty flask is 46 g.\n\nThe volume of liquid added to the flask is 32 cm^{3}.\n\nThe total mass of the flask and the liquid is 70 g.\n\nWhat is the density of the liquid?",
+     "options": [
+      "0.75 g/cm^{3}",
+      "1.33 g/cm^{3}",
+      "2.19 g/cm^{3}",
+      "3.63 g/cm^{3}"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "e",
+       "old": 34.0,
+       "new": 46.0,
+       "unit": "g"
+      },
+      {
+       "name": "V",
+       "old": 20.0,
+       "new": 32.0,
+       "unit": "cm^{3}"
+      },
+      {
+       "name": "t",
+       "old": 50.0,
+       "new": 70.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "(t-e)/V",
+     "base": "77c4a75d1f3d",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The mass of an empty flask is 42 g.\n\nThe volume of liquid added to the flask is 25 cm^{3}.\n\nThe total mass of the flask and the liquid is 72 g.\n\nWhat is the density of the liquid?",
+     "options": [
+      "1.20 g/cm^{3}",
+      "0.83 g/cm^{3}",
+      "2.88 g/cm^{3}",
+      "4.56 g/cm^{3}"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "mf",
+       "old": 34.0,
+       "new": 42.0,
+       "unit": "g"
+      },
+      {
+       "name": "V",
+       "old": 20.0,
+       "new": 25.0,
+       "unit": "cm^{3}"
+      },
+      {
+       "name": "mt",
+       "old": 50.0,
+       "new": 72.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "(mt-mf)/V",
+     "base": "77c4a75d1f3d",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The mass of an empty flask is 28 g.\n\nThe volume of liquid added to the flask is 40 cm^{3}.\n\nThe total mass of the flask and the liquid is 64 g.\n\nWhat is the density of the liquid?",
+     "options": [
+      "0.90 g/cm^{3}",
+      "1.11 g/cm^{3}",
+      "1.60 g/cm^{3}",
+      "2.30 g/cm^{3}"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "mf",
+       "old": 34.0,
+       "new": 28.0,
+       "unit": "g"
+      },
+      {
+       "name": "V",
+       "old": 20.0,
+       "new": 40.0,
+       "unit": "cm^{3}"
+      },
+      {
+       "name": "mt",
+       "old": 50.0,
+       "new": 64.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "(mt-mf)/V",
+     "base": "77c4a75d1f3d",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The mass of an empty flask is 55 g.\n\nThe volume of liquid added to the flask is 15 cm^{3}.\n\nThe total mass of the flask and the liquid is 79 g.\n\nWhat is the density of the liquid?",
+     "options": [
+      "1.60 g/cm^{3}",
+      "0.63 g/cm^{3}",
+      "5.27 g/cm^{3}",
+      "8.93 g/cm^{3}"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "mf",
+       "old": 34.0,
+       "new": 55.0,
+       "unit": "g"
+      },
+      {
+       "name": "V",
+       "old": 20.0,
+       "new": 15.0,
+       "unit": "cm^{3}"
+      },
+      {
+       "name": "mt",
+       "old": 50.0,
+       "new": 79.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "(mt-mf)/V",
+     "base": "77c4a75d1f3d",
+     "prompt_v": 1,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [],
+     "solve": "agree",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "77c4a75d1f3d",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q341",
+   "original": {
+    "stem": "An object of mass 4.0 kg is moving with a velocity of 3.0 m/s in a straight line.\n\nWhat is the momentum of the object?",
+    "options": [
+     "0.75 kg m/s",
+     "1.3 kg m/s",
+     "12 kg m/s",
+     "24 kg m/s"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0089,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "An object of mass 5.0 kg is moving with a velocity of 2.0 m/s in a straight line.\n\nWhat is the momentum of the object?",
+     "options": [
+      "0.40 kg m/s",
+      "2.5 kg m/s",
+      "10 kg m/s",
+      "20 kg m/s"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 4.0,
+       "new": 5.0,
+       "unit": "kg"
+      },
+      {
+       "name": "v",
+       "old": 3.0,
+       "new": 2.0,
+       "unit": "m/s"
+      }
+     ],
+     "expression": "m*v",
+     "base": "820ead2d0c1f",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An object of mass 6.0 kg is moving with a velocity of 5.0 m/s in a straight line.\n\nWhat is the momentum of the object?",
+     "options": [
+      "0.83 kg m/s",
+      "1.2 kg m/s",
+      "30 kg m/s",
+      "150 kg m/s"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 4.0,
+       "new": 6.0,
+       "unit": "kg"
+      },
+      {
+       "name": "v",
+       "old": 3.0,
+       "new": 5.0,
+       "unit": "m/s"
+      }
+     ],
+     "expression": "m*v",
+     "base": "820ead2d0c1f",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An object of mass 2.5 kg is moving with a velocity of 8.0 m/s in a straight line.\n\nWhat is the momentum of the object?",
+     "options": [
+      "0.31 kg m/s",
+      "3.2 kg m/s",
+      "20 kg m/s",
+      "160 kg m/s"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 4.0,
+       "new": 2.5,
+       "unit": "kg"
+      },
+      {
+       "name": "v",
+       "old": 3.0,
+       "new": 8.0,
+       "unit": "m/s"
+      }
+     ],
+     "expression": "m*v",
+     "base": "820ead2d0c1f",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "820ead2d0c1f",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q454",
+   "original": {
+    "stem": "An aircraft with a mass of 300 000 kg is flying at an altitude of 2000 m with a speed of 100 m/s.\n\nWhat is the kinetic energy of the aircraft?",
+    "options": [
+     "1.5 × 10^{4} kJ",
+     "1.5 × 10^{6} kJ",
+     "3.0 × 10^{6} kJ",
+     "6.0 × 10^{6} kJ"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.023,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "An aircraft with a mass of 200 000 kg is flying at an altitude of 2500 m with a speed of 60 m/s.\n\nWhat is the kinetic energy of the aircraft?",
+     "options": [
+      "6.0 × 10^{3} kJ",
+      "3.6 × 10^{5} kJ",
+      "7.2 × 10^{5} kJ",
+      "5.0 × 10^{6} kJ"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 300000.0,
+       "new": 200000.0,
+       "unit": "kg"
+      },
+      {
+       "name": "v",
+       "old": 100.0,
+       "new": 60.0,
+       "unit": "m/s"
+      },
+      {
+       "name": "h",
+       "old": 2000.0,
+       "new": 2500.0,
+       "unit": "m"
+      }
+     ],
+     "expression": "0.5*m*v**2/1000",
+     "base": "2e2737f3a301",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "m = 200000 does not appear in the new question text"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An aircraft with a mass of 400 000 kg is flying at an altitude of 2500 m with a speed of 50 m/s.\n\nWhat is the kinetic energy of the aircraft?",
+     "options": [
+      "1.0 × 10^{4} kJ",
+      "5.0 × 10^{5} kJ",
+      "1.0 × 10^{6} kJ",
+      "1.0 × 10^{7} kJ"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 300000.0,
+       "new": 400000.0,
+       "unit": "kg"
+      },
+      {
+       "name": "v",
+       "old": 100.0,
+       "new": 50.0,
+       "unit": "m/s"
+      },
+      {
+       "name": "h",
+       "old": 2000.0,
+       "new": 2500.0,
+       "unit": "m"
+      }
+     ],
+     "expression": "0.5*m*v**2/1000",
+     "base": "2e2737f3a301",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "m = 400000 does not appear in the new question text"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "An aircraft with a mass of 250 000 kg is flying at an altitude of 4000 m with a speed of 80 m/s.\n\nWhat is the kinetic energy of the aircraft?",
+     "options": [
+      "1.0 × 10^{4} kJ",
+      "8.0 × 10^{5} kJ",
+      "1.6 × 10^{6} kJ",
+      "1.0 × 10^{7} kJ"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 300000.0,
+       "new": 250000.0,
+       "unit": "kg"
+      },
+      {
+       "name": "v",
+       "old": 100.0,
+       "new": 80.0,
+       "unit": "m/s"
+      },
+      {
+       "name": "h",
+       "old": 2000.0,
+       "new": 4000.0,
+       "unit": "m"
+      }
+     ],
+     "expression": "0.5*m*v**2/1000",
+     "base": "2e2737f3a301",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "m = 250000 does not appear in the new question text"
+     ],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "2e2737f3a301",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q510",
+   "original": {
+    "stem": "The pressure due to the liquid on an object immersed in that liquid is 4500 Pa.\n\nThe density of the liquid is 900 kg/m^{3}.\n\nWhat is the depth of the object below the surface of the liquid?",
+    "options": [
+     "0.5 cm",
+     "2.0 cm",
+     "50 cm",
+     "200 cm"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.01,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The pressure due to the liquid on an object immersed in that liquid is 6000 Pa.\n\nThe density of the liquid is 800 kg/m^{3}.\n\nWhat is the depth of the object below the surface of the liquid?",
+     "options": [
+      "0.75 cm",
+      "1.3 cm",
+      "75 cm",
+      "130 cm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 4500.0,
+       "new": 6000.0,
+       "unit": "Pa"
+      },
+      {
+       "name": "rho",
+       "old": 900.0,
+       "new": 800.0,
+       "unit": "kg/m^{3}"
+      }
+     ],
+     "expression": "p/(rho*10)*100",
+     "base": "64f09c5f7177",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The pressure due to the liquid on an object immersed in that liquid is 3600 Pa.\n\nThe density of the liquid is 1200 kg/m^{3}.\n\nWhat is the depth of the object below the surface of the liquid?",
+     "options": [
+      "0.30 cm",
+      "3.3 cm",
+      "30 cm",
+      "330 cm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 4500.0,
+       "new": 3600.0,
+       "unit": "Pa"
+      },
+      {
+       "name": "rho",
+       "old": 900.0,
+       "new": 1200.0,
+       "unit": "kg/m^{3}"
+      }
+     ],
+     "expression": "p/(rho*10)*100",
+     "base": "64f09c5f7177",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The pressure due to the liquid on an object immersed in that liquid is 9000 Pa.\n\nThe density of the liquid is 1000 kg/m^{3}.\n\nWhat is the depth of the object below the surface of the liquid?",
+     "options": [
+      "0.9 cm",
+      "1.1 cm",
+      "90 cm",
+      "110 cm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 4500.0,
+       "new": 9000.0,
+       "unit": "Pa"
+      },
+      {
+       "name": "rho",
+       "old": 900.0,
+       "new": 1000.0,
+       "unit": "kg/m^{3}"
+      }
+     ],
+     "expression": "p/(rho*10)*100",
+     "base": "64f09c5f7177",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "64f09c5f7177",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q680",
+   "original": {
+    "stem": "The temperature of the water at the bottom of a waterfall is greater than the temperature of the water at the top.\n\nThe gravitational potential energy of the water at the top is transferred to thermal energy at the bottom.\n\nThe specific heat capacity of water is 4200 J/(kg °C).\n\nWhat is the temperature difference for a waterfall of height 21 m?",
+    "options": [
+     "0.005 °C",
+     "0.05 °C",
+     "20 °C",
+     "200 °C"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0106,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The temperature of the water at the bottom of a waterfall is greater than the temperature of the water at the top.\n\nThe gravitational potential energy of the water at the top is transferred to thermal energy at the bottom.\n\nThe specific heat capacity of water is 4200 J/(kg °C).\n\nWhat is the temperature difference for a waterfall of height 42 m?",
+     "options": [
+      "0.01 °C",
+      "0.1 °C",
+      "10 °C",
+      "100 °C"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "h",
+       "old": 21.0,
+       "new": 42.0,
+       "unit": "m"
+      }
+     ],
+     "expression": "10*h/4200",
+     "base": "72528d77d4cd",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The temperature of the water at the bottom of a waterfall is greater than the temperature of the water at the top.\n\nThe gravitational potential energy of the water at the top is transferred to thermal energy at the bottom.\n\nThe specific heat capacity of water is 4200 J/(kg °C).\n\nWhat is the temperature difference for a waterfall of height 84 m?",
+     "options": [
+      "0.02 °C",
+      "0.2 °C",
+      "80 °C",
+      "800 °C"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "h",
+       "old": 21.0,
+       "new": 84.0,
+       "unit": "m"
+      }
+     ],
+     "expression": "10*h/4200",
+     "base": "72528d77d4cd",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The temperature of the water at the bottom of a waterfall is greater than the temperature of the water at the top.\n\nThe gravitational potential energy of the water at the top is transferred to thermal energy at the bottom.\n\nThe specific heat capacity of water is 4200 J/(kg °C).\n\nWhat is the temperature difference for a waterfall of height 126 m?",
+     "options": [
+      "0.03 °C",
+      "0.3 °C",
+      "120 °C",
+      "1200 °C"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "h",
+       "old": 21.0,
+       "new": 126.0,
+       "unit": "m"
+      }
+     ],
+     "expression": "10*h/4200",
+     "base": "72528d77d4cd",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "72528d77d4cd",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q848",
+   "original": {
+    "stem": "An object is placed 30 cm in front of a plane mirror.\n\nWhich statement describes the image of the object?",
+    "options": [
+     "The image is the same size and 30 cm from the object.",
+     "The image is the same size and 60 cm from the object.",
+     "The image is smaller and 30 cm from the object.",
+     "The image is smaller and 60 cm from the object."
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Options are word statements combining size description and distance, not single plain numbers.",
+   "variants": [],
+   "control": null,
+   "base": "7319233a1415"
+  },
+  {
+   "kind": "numbers",
+   "id": "q950",
+   "original": {
+    "stem": "The wavelength of blue light changes from 4.7 × 10^{-7} m to 3.5 × 10^{-7} m as it passes from air to water.\n\nWhat is the speed of this light in water?",
+    "options": [
+     "7.4 × 10^{7} m/s",
+     "1.3 × 10^{8} m/s",
+     "2.2 × 10^{8} m/s",
+     "3.0 × 10^{8} m/s"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0488,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The wavelength of blue light changes from 6.1 × 10^{-7} m to 4.6 × 10^{-7} m as it passes from air to water.\n\nWhat is the speed of this light in water?",
+     "options": [
+      "7.5 × 10^{7} m/s",
+      "1.3 × 10^{8} m/s",
+      "2.3 × 10^{8} m/s",
+      "3.0 × 10^{8} m/s"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "la",
+       "old": 4.7e-07,
+       "new": 6.1e-07,
+       "unit": "m"
+      },
+      {
+       "name": "lw",
+       "old": 3.5e-07,
+       "new": 4.6e-07,
+       "unit": "m"
+      }
+     ],
+     "expression": "3e8*lw/la",
+     "base": "fe021101b6c9",
+     "prompt_v": 1,
+     "problems": [
+      "the correct answer is (almost) the same number as the original's"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The wavelength of blue light changes from 5.8 × 10^{-7} m to 4.1 × 10^{-7} m as it passes from air to water.\n\nWhat is the speed of this light in water?",
+     "options": [
+      "7.1 × 10^{7} m/s",
+      "1.4 × 10^{8} m/s",
+      "2.1 × 10^{8} m/s",
+      "3.0 × 10^{8} m/s"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "la",
+       "old": 4.7e-07,
+       "new": 5.8e-07,
+       "unit": "m"
+      },
+      {
+       "name": "lw",
+       "old": 3.5e-07,
+       "new": 4.1e-07,
+       "unit": "m"
+      }
+     ],
+     "expression": "3e8*lw/la",
+     "base": "fe021101b6c9",
+     "prompt_v": 1,
+     "problems": [
+      "the correct answer is (almost) the same number as the original's"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The wavelength of blue light changes from 6.6 × 10^{-7} m to 4.4 × 10^{-7} m as it passes from air to water.\n\nWhat is the speed of this light in water?",
+     "options": [
+      "6.7 × 10^{7} m/s",
+      "1.5 × 10^{8} m/s",
+      "2.0 × 10^{8} m/s",
+      "3.0 × 10^{8} m/s"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "la",
+       "old": 4.7e-07,
+       "new": 6.6e-07,
+       "unit": "m"
+      },
+      {
+       "name": "lw",
+       "old": 3.5e-07,
+       "new": 4.4e-07,
+       "unit": "m"
+      }
+     ],
+     "expression": "3e8*lw/la",
+     "base": "fe021101b6c9",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The wavelength of blue light changes from 6.0 × 10^{-7} m to 3.6 × 10^{-7} m as it passes from air to water.\n\nWhat is the speed of this light in water?",
+     "options": [
+      "6.0 × 10^{7} m/s",
+      "1.7 × 10^{8} m/s",
+      "1.8 × 10^{8} m/s",
+      "3.0 × 10^{8} m/s"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "la",
+       "old": 4.7,
+       "new": 6.0,
+       "unit": "10^{-7} m"
+      },
+      {
+       "name": "lw",
+       "old": 3.5,
+       "new": 3.6,
+       "unit": "10^{-7} m"
+      }
+     ],
+     "expression": "3.0*lw/la*10**8",
+     "base": "fe021101b6c9",
+     "prompt_v": 1,
+     "problems": [
+      "some listed quantities did not change by at least 8%"
+     ],
+     "notes": [
+      "la = 6 does not appear in the new question text",
+      "lw = 3.6 does not appear in the new question text"
+     ],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The wavelength of blue light changes from 6.0 × 10^{-7} m to 5.4 × 10^{-7} m as it passes from air to water.\n\nWhat is the speed of this light in water?",
+     "options": [
+      "9.0 × 10^{7} m/s",
+      "1.1 × 10^{8} m/s",
+      "2.7 × 10^{8} m/s",
+      "3.0 × 10^{8} m/s"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "la",
+       "old": 4.7,
+       "new": 6.0,
+       "unit": "10^{-7} m"
+      },
+      {
+       "name": "lw",
+       "old": 3.5,
+       "new": 5.4,
+       "unit": "10^{-7} m"
+      }
+     ],
+     "expression": "3.0*lw/la*10**8",
+     "base": "fe021101b6c9",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "la = 6 does not appear in the new question text",
+      "lw = 5.4 does not appear in the new question text"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The wavelength of blue light changes from 6.0 × 10^{-7} m to 3.9 × 10^{-7} m as it passes from air to water.\n\nWhat is the speed of this light in water?",
+     "options": [
+      "6.5 × 10^{7} m/s",
+      "1.5 × 10^{8} m/s",
+      "1.95 × 10^{8} m/s",
+      "3.0 × 10^{8} m/s"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "la",
+       "old": 4.7,
+       "new": 6.0,
+       "unit": "10^{-7} m"
+      },
+      {
+       "name": "lw",
+       "old": 3.5,
+       "new": 3.9,
+       "unit": "10^{-7} m"
+      }
+     ],
+     "expression": "3.0*lw/la*10**8",
+     "base": "fe021101b6c9",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "la = 6 does not appear in the new question text",
+      "lw = 3.9 does not appear in the new question text"
+     ],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "fe021101b6c9",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q1571",
+   "original": {
+    "stem": "The nuclide notation for an isotope of silver is ^{109}_{47}Ag.\n\nHow many nucleons are in a nucleus of this isotope?",
+    "options": [
+     "47",
+     "62",
+     "109",
+     "156"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.007,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The nuclide notation for an isotope of copper is ^{63}_{29}Cu.\n\nHow many nucleons are in a nucleus of this isotope?",
+     "options": [
+      "29",
+      "34",
+      "63",
+      "92"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 109.0,
+       "new": 63.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 47.0,
+       "new": 29.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A",
+     "base": "21a28bf6bbe2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The nuclide notation for an isotope of iron is ^{56}_{26}Fe.\n\nHow many nucleons are in a nucleus of this isotope?",
+     "options": [
+      "26",
+      "30",
+      "56",
+      "82"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 109.0,
+       "new": 56.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 47.0,
+       "new": 26.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A",
+     "base": "21a28bf6bbe2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The nuclide notation for an isotope of lead is ^{207}_{82}Pb.\n\nHow many nucleons are in a nucleus of this isotope?",
+     "options": [
+      "82",
+      "125",
+      "207",
+      "289"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "A",
+       "old": 109.0,
+       "new": 207.0,
+       "unit": ""
+      },
+      {
+       "name": "Z",
+       "old": 47.0,
+       "new": 82.0,
+       "unit": ""
+      }
+     ],
+     "expression": "A",
+     "base": "21a28bf6bbe2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "21a28bf6bbe2",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1801",
+   "original": {
+    "stem": "The notation represents the nucleus of a gold atom.\n\n^{197}_{79}Au\n\nThe relative charge on a proton is +1.\n\nWhat is the relative charge on the gold nucleus?",
+    "options": [
+     "+79",
+     "+118",
+     "+197",
+     "+276"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0135,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The notation represents the nucleus of a silver atom.\n\n^{107}_{47}Ag\n\nThe relative charge on a proton is +1.\n\nWhat is the relative charge on the silver nucleus?",
+     "options": [
+      "+47",
+      "+60",
+      "+107",
+      "+154"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "Z",
+       "old": 79.0,
+       "new": 47.0,
+       "unit": ""
+      },
+      {
+       "name": "A",
+       "old": 197.0,
+       "new": 107.0,
+       "unit": ""
+      }
+     ],
+     "expression": "Z",
+     "base": "2fbe1d41afd9",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The notation represents the nucleus of a copper atom.\n\n^{63}_{29}Cu\n\nThe relative charge on a proton is +1.\n\nWhat is the relative charge on the copper nucleus?",
+     "options": [
+      "+29",
+      "+34",
+      "+63",
+      "+92"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "Z",
+       "old": 79.0,
+       "new": 29.0,
+       "unit": ""
+      },
+      {
+       "name": "A",
+       "old": 197.0,
+       "new": 63.0,
+       "unit": ""
+      }
+     ],
+     "expression": "Z",
+     "base": "2fbe1d41afd9",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The notation represents the nucleus of a lead atom.\n\n^{208}_{82}Pb\n\nThe relative charge on a proton is +1.\n\nWhat is the relative charge on the lead nucleus?",
+     "options": [
+      "+82",
+      "+126",
+      "+208",
+      "+290"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "Z",
+       "old": 79.0,
+       "new": 82.0,
+       "unit": ""
+      },
+      {
+       "name": "A",
+       "old": 197.0,
+       "new": 208.0,
+       "unit": ""
+      }
+     ],
+     "expression": "Z",
+     "base": "2fbe1d41afd9",
+     "prompt_v": 1,
+     "problems": [
+      "some listed quantities did not change by at least 8%",
+      "the correct answer is (almost) the same number as the original's"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The notation represents the nucleus of a silver atom.\n\n^{108}_{47}Ag\n\nThe relative charge on a proton is +1.\n\nWhat is the relative charge on the silver nucleus?",
+     "options": [
+      "+47",
+      "+61",
+      "+108",
+      "+155"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "Z",
+       "old": 79.0,
+       "new": 47.0,
+       "unit": ""
+      },
+      {
+       "name": "A",
+       "old": 197.0,
+       "new": 108.0,
+       "unit": ""
+      }
+     ],
+     "expression": "Z",
+     "base": "2fbe1d41afd9",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The notation represents the nucleus of a lead atom.\n\n^{207}_{82}Pb\n\nThe relative charge on a proton is +1.\n\nWhat is the relative charge on the lead nucleus?",
+     "options": [
+      "+82",
+      "+125",
+      "+207",
+      "+289"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "Z",
+       "old": 79.0,
+       "new": 82.0,
+       "unit": ""
+      },
+      {
+       "name": "A",
+       "old": 197.0,
+       "new": 207.0,
+       "unit": ""
+      }
+     ],
+     "expression": "Z",
+     "base": "2fbe1d41afd9",
+     "prompt_v": 1,
+     "problems": [
+      "some listed quantities did not change by at least 8%",
+      "the correct answer is (almost) the same number as the original's"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "2fbe1d41afd9",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q1886",
+   "original": {
+    "stem": "The average distance from the Earth to the Sun is 1.5 × 10^{11} m.\n\nWhat is the orbital speed of the Earth?",
+    "options": [
+     "4.0 × 10^{5} km/day",
+     "1.3 × 10^{6} km/day",
+     "2.6 × 10^{6} km/day",
+     "1.9 × 10^{14} km/day"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0257,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The average distance from a planet to the Sun is 2.3 × 10^{11} m. The planet takes 687 days to orbit the Sun once.\n\nWhat is the orbital speed of the planet?",
+     "options": [
+      "3.3 × 10^{5} km/day",
+      "1.1 × 10^{6} km/day",
+      "2.1 × 10^{6} km/day",
+      "1.6 × 10^{14} km/day"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "r",
+       "old": 150000000000.0,
+       "new": 230000000000.0,
+       "unit": "m"
+      },
+      {
+       "name": "T",
+       "old": 365.0,
+       "new": 687.0,
+       "unit": "days"
+      }
+     ],
+     "expression": "2*pi*r/1000/T",
+     "base": "d7c8591c2422",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The average distance from a planet to the Sun is 1.1 × 10^{11} m. The planet takes 225 days to orbit the Sun once.\n\nWhat is the orbital speed of the planet?",
+     "options": [
+      "4.9 × 10^{5} km/day",
+      "1.5 × 10^{6} km/day",
+      "3.1 × 10^{6} km/day",
+      "2.3 × 10^{14} km/day"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "r",
+       "old": 150000000000.0,
+       "new": 110000000000.0,
+       "unit": "m"
+      },
+      {
+       "name": "T",
+       "old": 365.0,
+       "new": 225.0,
+       "unit": "days"
+      }
+     ],
+     "expression": "2*pi*r/1000/T",
+     "base": "d7c8591c2422",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The average distance from a planet to the Sun is 5.8 × 10^{10} m. The planet takes 88 days to orbit the Sun once.\n\nWhat is the orbital speed of the planet?",
+     "options": [
+      "6.6 × 10^{5} km/day",
+      "2.1 × 10^{6} km/day",
+      "4.1 × 10^{6} km/day",
+      "3.1 × 10^{14} km/day"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "r",
+       "old": 150000000000.0,
+       "new": 58000000000.0,
+       "unit": "m"
+      },
+      {
+       "name": "T",
+       "old": 365.0,
+       "new": 88.0,
+       "unit": "days"
+      }
+     ],
+     "expression": "2*pi*r/1000/T",
+     "base": "d7c8591c2422",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "d7c8591c2422",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q2127",
+   "original": {
+    "stem": "The galaxy Draco II is a distance of 6.6 × 10^{20} m from Earth.\n\nWhat is this distance in light-years?",
+    "options": [
+     "1.4 × 10^{4} light-years",
+     "6.9 × 10^{4} light-years",
+     "1.4 × 10^{6} light-years",
+     "6.9 × 10^{6} light-years"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0383,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The galaxy Draco II is a distance of 4.2 × 10^{20} m from Earth.\n\nWhat is this distance in light-years?",
+     "options": [
+      "2.3 × 10^{4} light-years",
+      "4.4 × 10^{4} light-years",
+      "2.3 × 10^{6} light-years",
+      "4.4 × 10^{6} light-years"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 6.6,
+       "new": 4.2,
+       "unit": "10^{20} m"
+      }
+     ],
+     "expression": "d/0.95",
+     "base": "9cf9754bb327",
+     "prompt_v": 1,
+     "problems": [
+      "the expression gives 6.947 for the original values, but the original answer is 69000",
+      "the expression gives 4.421 for the new values, but the correct option shows 44000"
+     ],
+     "notes": [
+      "d = 4.2 does not appear in the new question text"
+     ],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The galaxy Draco II is a distance of 8.8 × 10^{20} m from Earth.\n\nWhat is this distance in light-years?",
+     "options": [
+      "1.1 × 10^{4} light-years",
+      "9.3 × 10^{4} light-years",
+      "1.1 × 10^{6} light-years",
+      "9.3 × 10^{6} light-years"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 6.6,
+       "new": 8.8,
+       "unit": "10^{20} m"
+      }
+     ],
+     "expression": "d/0.95",
+     "base": "9cf9754bb327",
+     "prompt_v": 1,
+     "problems": [
+      "the expression gives 6.947 for the original values, but the original answer is 69000",
+      "the expression gives 9.263 for the new values, but the correct option shows 93000"
+     ],
+     "notes": [
+      "d = 8.8 does not appear in the new question text"
+     ],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The galaxy Draco II is a distance of 3.5 × 10^{20} m from Earth.\n\nWhat is this distance in light-years?",
+     "options": [
+      "2.7 × 10^{4} light-years",
+      "3.7 × 10^{4} light-years",
+      "2.7 × 10^{6} light-years",
+      "3.7 × 10^{6} light-years"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 6.6,
+       "new": 3.5,
+       "unit": "10^{20} m"
+      }
+     ],
+     "expression": "d/0.95",
+     "base": "9cf9754bb327",
+     "prompt_v": 1,
+     "problems": [
+      "the expression gives 6.947 for the original values, but the original answer is 69000",
+      "the expression gives 3.684 for the new values, but the correct option shows 37000"
+     ],
+     "notes": [
+      "d = 3.5 does not appear in the new question text"
+     ],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The galaxy Draco II is a distance of 4.5 × 10^{20} m from Earth.\n\nWhat is this distance in light-years?",
+     "options": [
+      "2.1 × 10^{4} light-years",
+      "4.7 × 10^{4} light-years",
+      "2.1 × 10^{6} light-years",
+      "4.7 × 10^{6} light-years"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 6.6e+20,
+       "new": 4.5e+20,
+       "unit": "m"
+      }
+     ],
+     "expression": "d/9.5e15",
+     "base": "9cf9754bb327",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The galaxy Draco II is a distance of 8.4 × 10^{20} m from Earth.\n\nWhat is this distance in light-years?",
+     "options": [
+      "1.1 × 10^{4} light-years",
+      "8.8 × 10^{4} light-years",
+      "1.1 × 10^{6} light-years",
+      "8.8 × 10^{6} light-years"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 6.6e+20,
+       "new": 8.4e+20,
+       "unit": "m"
+      }
+     ],
+     "expression": "d/9.5e15",
+     "base": "9cf9754bb327",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The galaxy Draco II is a distance of 3.8 × 10^{20} m from Earth.\n\nWhat is this distance in light-years?",
+     "options": [
+      "2.5 × 10^{4} light-years",
+      "4.0 × 10^{4} light-years",
+      "2.5 × 10^{6} light-years",
+      "4.0 × 10^{6} light-years"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 6.6e+20,
+       "new": 3.8e+20,
+       "unit": "m"
+      }
+     ],
+     "expression": "d/9.5e15",
+     "base": "9cf9754bb327",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The galaxy Draco II is a distance of 5.7 × 10^{20} m from Earth.\n\nWhat is this distance in light-years?",
+     "options": [
+      "1.7 × 10^{4} light-years",
+      "6.0 × 10^{4} light-years",
+      "1.7 × 10^{6} light-years",
+      "6.0 × 10^{6} light-years"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 6.6e+20,
+       "new": 5.7e+20,
+       "unit": "m"
+      }
+     ],
+     "expression": "d/9.5e15",
+     "base": "9cf9754bb327",
+     "prompt_v": 1,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [],
+     "solve": "agree",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "9cf9754bb327",
+   "calls": 2
+  },
+  {
+   "kind": "context",
+   "id": "q52",
+   "original": {
+    "stem": "An aircraft is moving at 60 m/s in a northerly direction when a cross-wind from the east starts to blow. The speed of the wind is 13 m/s.\n\nWhat is the magnitude of the aircraft's velocity when the wind is blowing?",
+    "options": [
+     "47 m/s",
+     "59 m/s",
+     "61 m/s",
+     "73 m/s"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0127,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A boat is travelling at 60 m/s in a northerly direction across still water when a river current from the east begins to push it sideways. The speed of the current is 13 m/s.\n\nWhat is the magnitude of the boat's velocity when the current is acting?",
+     "options": [
+      "47 m/s",
+      "59 m/s",
+      "61 m/s",
+      "73 m/s"
+     ],
+     "answer": "C",
+     "setting": "Boat crossing water with a side current",
+     "quantities": [],
+     "expression": "",
+     "base": "39f953344622",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A model rocket is flying upwards at 60 m/s when a horizontal gust of wind from one side starts to blow. The gust gives the rocket a sideways speed of 13 m/s.\n\nWhat is the magnitude of the rocket's velocity when the gust is acting?",
+     "options": [
+      "47 m/s",
+      "59 m/s",
+      "61 m/s",
+      "73 m/s"
+     ],
+     "answer": "C",
+     "setting": "Model rocket hit by sideways gust",
+     "quantities": [],
+     "expression": "",
+     "base": "39f953344622",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A cyclist is riding at 60 m/s in a straight line due north on a long flat track. A moving walkway at right angles to the track, travelling east to west, carries the cyclist sideways at 13 m/s as well. Treat the speeds as constant.\n\nWhat is the magnitude of the cyclist's resultant velocity?",
+     "options": [
+      "47 m/s",
+      "59 m/s",
+      "61 m/s",
+      "73 m/s"
+     ],
+     "answer": "C",
+     "setting": "Cyclist carried sideways by a moving walkway",
+     "quantities": [],
+     "expression": "",
+     "base": "39f953344622",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "39f953344622",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "q9",
+   "original": {
+    "stem": "Which measuring instrument is used to measure the diameter of a thin metal wire?",
+    "options": [
+     "30 cm rule",
+     "measuring tape",
+     "metre rule",
+     "micrometre screw gauge"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "The question tests knowledge of which specific named instrument suits a measurement; changing the context would change what is being tested.",
+   "variants": [],
+   "control": null,
+   "base": "5f9e6c5752e3"
+  },
+  {
+   "kind": "context",
+   "id": "q168",
+   "original": {
+    "stem": "Which two quantities must be known to determine the density of a material?",
+    "options": [
+     "mass and area",
+     "mass and volume",
+     "weight and area",
+     "weight and volume"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0182,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A jeweller wants to find out whether a small metal ring is made of pure gold. Which two quantities must the jeweller know to determine the density of the metal?",
+     "options": [
+      "mass and surface area",
+      "mass and volume",
+      "weight and surface area",
+      "weight and volume"
+     ],
+     "answer": "B",
+     "setting": "Jeweller testing a metal ring",
+     "quantities": [],
+     "expression": "",
+     "base": "42c9c6b80736",
+     "prompt_v": 1,
+     "problems": [
+      "solver: Option D is arguably also valid because weight/g gives mass, but B is the intended answer."
+     ],
+     "notes": [],
+     "solve": "problem",
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "stem": "A builder is comparing different types of stone for a garden wall. Which two quantities must be known to determine the density of a piece of stone?",
+     "options": [
+      "mass and area of one face",
+      "mass and volume",
+      "weight and area of one face",
+      "weight and volume"
+     ],
+     "answer": "B",
+     "setting": "Builder comparing stones for a wall",
+     "quantities": [],
+     "expression": "",
+     "base": "42c9c6b80736",
+     "prompt_v": 1,
+     "problems": [
+      "solver: Option D could also work if g is known, but B is the intended answer."
+     ],
+     "notes": [],
+     "solve": "problem",
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "stem": "A student in a science club is given an unknown liquid in a beaker and asked to identify it by its density. Which two quantities must the student know about the liquid to determine its density?",
+     "options": [
+      "mass and area of the liquid surface",
+      "mass and volume",
+      "weight and area of the liquid surface",
+      "weight and volume"
+     ],
+     "answer": "B",
+     "setting": "Student identifying an unknown liquid",
+     "quantities": [],
+     "expression": "",
+     "base": "42c9c6b80736",
+     "prompt_v": 1,
+     "problems": [
+      "solver: Option D could also work if g is known, but B is the intended answer."
+     ],
+     "notes": [],
+     "solve": "problem",
+     "ok": false
+    },
+    {
+     "kind": "context",
+     "stem": "A student wants to find the density of a smooth pebble collected from a river. Which two quantities must the student measure directly to calculate its density?",
+     "options": [
+      "mass and surface area",
+      "mass and volume",
+      "weight and surface area",
+      "weight and volume"
+     ],
+     "answer": "B",
+     "setting": "River pebble density",
+     "quantities": [],
+     "expression": "",
+     "base": "42c9c6b80736",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A jeweller wants to find the density of a small gold bar. Which two quantities must be known to calculate the density of the gold?",
+     "options": [
+      "mass and area of the largest face",
+      "mass and volume",
+      "weight and area of the largest face",
+      "weight and volume"
+     ],
+     "answer": "B",
+     "setting": "Jeweller testing a gold bar",
+     "quantities": [],
+     "expression": "",
+     "base": "42c9c6b80736",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A cook wants to work out the density of cooking oil in a bottle. Which two quantities must be known to calculate the density of the oil?",
+     "options": [
+      "mass and area of the surface",
+      "mass and volume",
+      "weight and area of the surface",
+      "weight and volume"
+     ],
+     "answer": "B",
+     "setting": "Kitchen cooking oil",
+     "quantities": [],
+     "expression": "",
+     "base": "42c9c6b80736",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A builder is comparing different types of wood for a shelf. Which two quantities must be known to calculate the density of a block of wood?",
+     "options": [
+      "mass and area of one side",
+      "mass and volume",
+      "weight and area of one side",
+      "weight and volume"
+     ],
+     "answer": "B",
+     "setting": "Builder comparing wood blocks",
+     "quantities": [],
+     "expression": "",
+     "base": "42c9c6b80736",
+     "prompt_v": 1,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [],
+     "solve": "agree",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "42c9c6b80736",
+   "calls": 2
+  },
+  {
+   "kind": "context",
+   "id": "q465",
+   "original": {
+    "stem": "What is the main process by which energy is produced in the Sun?",
+    "options": [
+     "combustion",
+     "nuclear fission",
+     "nuclear fusion",
+     "radioactive decay"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0008,
+   "applicable": false,
+   "reason": "The question is specifically about the Sun's energy source; changing the context would change the physics being tested.",
+   "variants": [],
+   "control": null,
+   "base": "d785a82f0db3"
+  },
+  {
+   "kind": "context",
+   "id": "q674",
+   "original": {
+    "stem": "An object of mass 800 g and specific heat capacity 250 J/(kg °C) is heated. It absorbs 5300 J of energy.\n\nWhat is the increase in temperature of the object?",
+    "options": [
+     "0.027 °C",
+     "17 °C",
+     "27 °C",
+     "17 000 °C"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0131,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A metal block in a school workshop has a mass of 800 g and a specific heat capacity of 250 J/(kg °C). A heater supplies it with 5300 J of energy, and the block absorbs all of it.\n\nWhat is the increase in temperature of the block?",
+     "options": [
+      "0.027 °C",
+      "17 °C",
+      "27 °C",
+      "17 000 °C"
+     ],
+     "answer": "C",
+     "setting": "Metal block heated in a workshop",
+     "quantities": [],
+     "expression": "",
+     "base": "1ccca7d87ef3",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A solid metal cooking pot of mass 800 g has a specific heat capacity of 250 J/(kg °C). It is placed on a hot stove and takes in 5300 J of thermal energy.\n\nBy how much does the temperature of the pot rise?",
+     "options": [
+      "0.027 °C",
+      "17 °C",
+      "27 °C",
+      "17 000 °C"
+     ],
+     "answer": "C",
+     "setting": "Empty pot heated on a stove",
+     "quantities": [],
+     "expression": "",
+     "base": "1ccca7d87ef3",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A decorative metal statue has a mass of 800 g and a specific heat capacity of 250 J/(kg °C). Sunlight shining on it delivers 5300 J of energy, all of which is absorbed by the statue.\n\nWhat is the temperature rise of the statue?",
+     "options": [
+      "0.027 °C",
+      "17 °C",
+      "27 °C",
+      "17 000 °C"
+     ],
+     "answer": "C",
+     "setting": "Metal statue warmed by sunlight",
+     "quantities": [],
+     "expression": "",
+     "base": "1ccca7d87ef3",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "1ccca7d87ef3",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "q858",
+   "original": {
+    "stem": "What causes the change in direction when light travels from air into glass?",
+    "options": [
+     "The amplitude of the light changes.",
+     "The colour of the light changes.",
+     "The frequency of the light changes.",
+     "The speed of the light changes."
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0136,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A torch beam shines from the air into the water of a swimming pool, and the beam changes direction at the surface. What causes this change in direction?",
+     "options": [
+      "The amplitude of the light changes.",
+      "The colour of the light changes.",
+      "The frequency of the light changes.",
+      "The speed of the light changes."
+     ],
+     "answer": "D",
+     "setting": "Torch beam entering swimming pool water",
+     "quantities": [],
+     "expression": "",
+     "base": "a426e174246c",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A student shines a laser pen from the air into a clear plastic block. The beam bends as it enters the block. What is the cause of the beam changing direction?",
+     "options": [
+      "The amplitude of the laser light changes.",
+      "The colour of the laser light changes.",
+      "The frequency of the laser light changes.",
+      "The speed of the laser light changes."
+     ],
+     "answer": "D",
+     "setting": "Laser pen entering clear plastic block",
+     "quantities": [],
+     "expression": "",
+     "base": "a426e174246c",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "Sunlight passes from the air into a diamond in a ring and changes direction at the surface of the diamond. Which change in the light causes this change in direction?",
+     "options": [
+      "The amplitude of the sunlight changes.",
+      "The colour of the sunlight changes.",
+      "The frequency of the sunlight changes.",
+      "The speed of the sunlight changes."
+     ],
+     "answer": "D",
+     "setting": "Sunlight entering a diamond ring",
+     "quantities": [],
+     "expression": "",
+     "base": "a426e174246c",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "a426e174246c",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "q1050",
+   "original": {
+    "stem": "Which method is used to demagnetise a bar magnet?",
+    "options": [
+     "lower it into water",
+     "heat it with a Bunsen burner",
+     "place it in a metal box",
+     "suspend it in a sling"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "The question tests a specific fact about demagnetising a bar magnet (heating it); changing the object would change the physics being tested.",
+   "variants": [],
+   "control": null,
+   "base": "eefdd50ae3d1"
+  },
+  {
+   "kind": "context",
+   "id": "q1312",
+   "original": {
+    "stem": "Where must a fuse be connected in a mains electric circuit?",
+    "options": [
+     "the earth wire only",
+     "the live wire only",
+     "the neutral wire only",
+     "the live wire and the earth wire"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0075,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A fuse is to be fitted inside a plug for a hair dryer. Which wire in the mains cable should the fuse be connected to?",
+     "options": [
+      "the earth wire only",
+      "the live wire only",
+      "the neutral wire only",
+      "the live wire and the earth wire"
+     ],
+     "answer": "B",
+     "setting": "Hair dryer mains plug",
+     "quantities": [],
+     "expression": "",
+     "base": "d6dcb27fb0bf",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "An electrician installs a new electric oven in a kitchen. To protect the oven from too much current, where must the fuse be placed in the mains wiring?",
+     "options": [
+      "in the earth wire only",
+      "in the live wire only",
+      "in the neutral wire only",
+      "in both the live wire and the earth wire"
+     ],
+     "answer": "B",
+     "setting": "Electrician wiring a kitchen oven",
+     "quantities": [],
+     "expression": "",
+     "base": "d6dcb27fb0bf",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A school workshop has a mains-powered electric drill with a fuse built into its cable. Which part of the mains supply wiring to the drill must contain the fuse so that the drill is disconnected from the high voltage when the fuse blows?",
+     "options": [
+      "the earth wire only",
+      "the live wire only",
+      "the neutral wire only",
+      "the live wire and the earth wire"
+     ],
+     "answer": "B",
+     "setting": "Workshop electric drill wiring",
+     "quantities": [],
+     "expression": "",
+     "base": "d6dcb27fb0bf",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "d6dcb27fb0bf",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "q1540",
+   "original": {
+    "stem": "Which observation provides evidence for the nuclear atom?",
+    "options": [
+     "attraction of opposite charges",
+     "emission of γ-rays during the decay of a radioactive nuclide",
+     "scattering of α-particles by thin metal foils",
+     "scattering of γ-rays by a thin metal foil"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "The question tests a specific named experiment (alpha-particle scattering by thin metal foil); changing the context would change the physics being tested.",
+   "variants": [],
+   "control": null,
+   "base": "263c78d90e33"
+  },
+  {
+   "kind": "context",
+   "id": "q1726",
+   "original": {
+    "stem": "Which statement describes how nuclear energy is released by fission in a nuclear power station?",
+    "options": [
+     "Atoms join together to make molecules.",
+     "Heavy nuclei split into lighter nuclei.",
+     "Light nuclei join together to form heavier nuclei.",
+     "Molecules break down into atoms."
+    ],
+    "answer": "B"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "The question tests the definition of nuclear fission in a power station; changing the context would alter or remove the physics being tested.",
+   "variants": [],
+   "control": null,
+   "base": "2f579b137362"
+  },
+  {
+   "kind": "context",
+   "id": "q1907",
+   "original": {
+    "stem": "The frequency of a wave is doubled. The speed of the wave does not change.\n\nWhat happens to the wavelength of the wave?",
+    "options": [
+     "It becomes four times as large.",
+     "It does not change.",
+     "It doubles.",
+     "It halves."
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0077,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A student shakes one end of a long rope more quickly so that the frequency of the waves on the rope is doubled. The speed of the waves along the rope does not change.\n\nWhat happens to the wavelength of the waves on the rope?",
+     "options": [
+      "It becomes four times as large.",
+      "It does not change.",
+      "It doubles.",
+      "It halves."
+     ],
+     "answer": "D",
+     "setting": "Waves on a long rope",
+     "quantities": [],
+     "expression": "",
+     "base": "2704e54ccedd",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A loudspeaker produces a sound note. The frequency of the note is then doubled. The speed of sound in the air in the room does not change.\n\nWhat happens to the wavelength of the sound waves?",
+     "options": [
+      "It becomes four times as large.",
+      "It does not change.",
+      "It doubles.",
+      "It halves."
+     ],
+     "answer": "D",
+     "setting": "Sound from a loudspeaker in a room",
+     "quantities": [],
+     "expression": "",
+     "base": "2704e54ccedd",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A paddle moves up and down in a swimming pool, making ripples on the surface. The paddle is moved so that the frequency of the ripples is doubled. The speed of the ripples across the water stays the same.\n\nWhat happens to the distance between neighbouring crests of the ripples?",
+     "options": [
+      "It becomes four times as large.",
+      "It does not change.",
+      "It doubles.",
+      "It halves."
+     ],
+     "answer": "D",
+     "setting": "Ripples made by a paddle in a pool",
+     "quantities": [],
+     "expression": "",
+     "base": "2704e54ccedd",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "2704e54ccedd",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "q2082",
+   "original": {
+    "stem": "Three statements about alpha (α) particles and beta (β) particles are listed.\n\n1 The magnitude of the charge on an α-particle is twice the charge on a β-particle.\n2 The mass of an α-particle is large compared with the mass of a β-particle.\n3 The kinetic energy of an α-particle is small compared to the kinetic energy of a β-particle.\n\nWhich statements help to explain the different ionising effects of α-particles and β-particles?",
+    "options": [
+     "1, 2 and 3",
+     "1 and 2 only",
+     "1 and 3 only",
+     "2 and 3 only"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Question tests specific facts about alpha and beta particles; changing context would alter the physics being tested.",
+   "variants": [],
+   "control": null,
+   "base": "ef5621b79948"
+  }
+ ],
+ "usd": 0.3122
+}
