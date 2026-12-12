@@ -197,9 +197,13 @@ def instance(tpl, values):
 
     def fl(t):
         return fill(t, env, dec)
+    def working(p):
+        w = fill(p.working, env, dec, plain=True) if p.working.strip() else ""
+        if re.search(r"[A-Za-z_]", w.replace("e-", "").replace("e+", "").replace("e", "")):     # sin(), log() ...: the checks read plain arithmetic only
+            w = f"{verify.evaluate(w, {}):.10g}"
+        return w
     parts = [{"label": p.label, "text": fl(p.text), "marks": p.marks, "answer": p.answer, "lines": p.lines, "prefix": p.prefix, "unit": p.unit,
-              "figure": 0, "working": fill(p.working, env, dec, plain=True) if p.working.strip() else "",
-              "mark_points": [fl(m) for m in p.mark_points]} for p in tpl.parts]
+              "figure": 0, "working": working(p), "mark_points": [fl(m) for m in p.mark_points]} for p in tpl.parts]
     changed = [f"{p.name} {p.original:.{p.decimals}f} -> {values[p.name]:.{p.decimals}f}" for p in tpl.params if abs(values[p.name] - p.original) > 1e-12]
     return {"context": fl(tpl.context), "table": [[fl(c) for c in r] for r in tpl.table], "figures": [], "parts": parts, "setting": "",
             "changed": changed}, env

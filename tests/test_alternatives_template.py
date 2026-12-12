@@ -73,3 +73,11 @@ def test_a_words_question_may_add_the_pictures_values_to_the_text():
     o["parts"] = [dict(p) for p in ORIG["parts"]]
     t = template()
     assert tp.roundtrip_problems(t, o) == []
+
+
+def test_a_working_with_a_function_is_written_as_its_value():
+    t = template()
+    t.parts[1].working = "sqrt({E}) / {t}"
+    var, env = tp.instance(t, tp.original_values(t))
+    w = var["parts"][1]["working"]
+    assert "sqrt" not in w and abs(float(w) - (68.6 ** 0.5) / 4.0) < 1e-6
