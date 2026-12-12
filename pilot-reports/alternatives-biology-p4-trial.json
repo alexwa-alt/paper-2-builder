@@ -1,0 +1,2181 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 15,
+   "applicable": 12,
+   "not_applicable": {
+    "the picture of Fig. 2 could not be cut out of the page": 1,
+    "the original has no numbers to change": 1,
+    "The question depends on a bar chart (Fig. 1) with categorical countries on the x-axis, and": 1
+   },
+   "got_enough": 10,
+   "variants": 33,
+   "ok": 20,
+   "agree": 4,
+   "uncertain": 15,
+   "control_wrong": 7,
+   "usd": 7.338,
+   "calls": 113,
+   "repaired": 4,
+   "reasons": [
+    [
+     "the original has no numbers to change",
+     10
+    ],
+    [
+     "the question has 7 distinct numbers but the original (with its picture) had 9: state every value the picture showed, wit",
+     4
+    ],
+    [
+     "part (b)(i): the working '5.4/150*250; 60-(5.4/150*250)' is not a plain arithmetic expression",
+     2
+    ],
+    [
+     "write the Table 1 heading '1990' as 'quantity / unit' (numbers only in the cells)",
+     1
+    ],
+    [
+     "the question has 6 distinct numbers but the original (with its picture) had 9: state every value the picture showed, wit",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (b) The calculation is wrong: (13.6 - 4.2) / 4.2 x 100 = 9.4/4.2 x 100 =",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 35,
+   "applicable": 18,
+   "not_applicable": {
+    "The question tests the details of the human alimentary canal and relies on a labelled diag": 1,
+    "The question is about the organism in the unchanged picture (H. pylori, a curved rod with ": 1,
+    "The question tests the named parts and functions of the human gas exchange system and the ": 1,
+    "The question tests the named human circulatory vessels shown in a fixed picture, and the p": 1,
+    "The picture is a fixed labelled diagram of an insect-pollinated flower, and the whole ques": 1,
+    "The question tests insulin, the pancreas and protein synthesis, and the unchanged Fig. 1 l": 1,
+    "Fig. 1 shows labelled Galápagos finch heads, and part (a) asks for the genus read from tho": 1,
+    "The question tests the human menstrual cycle hormones and human fertility treatments, and ": 1,
+    "The question only tests labelled parts of the human alimentary canal in an unchanged diagr": 1,
+    "The question tests human embryo development and birth, and Fig. 1 shows human stages, so t": 1,
+    "The picture is a fixed list of eight statement boxes about respiration (yeast, alcohol, re": 1,
+    "The unchanged picture shows wrinkled and smooth pea seeds, and part (b) refers to it direc": 1,
+    "The question tests recall about named diseases (HIV, AIDS and specific STIs and their caus": 1,
+    "The question tests blood components and their functions, and the printed pictures (a match": 1,
+    "The question tests details specific to human reproduction (egg cell, fertilisation, zygote": 1,
+    "The setting is the cladogram of named organisms (sharks, bony fish, apes, rodents, crocodi": 1,
+    "the picture of Fig. 2 could not be cut out of the page": 1
+   },
+   "got_enough": 18,
+   "variants": 41,
+   "ok": 36,
+   "agree": 22,
+   "uncertain": 16,
+   "control_wrong": 7,
+   "usd": 10.577,
+   "calls": 182,
+   "repaired": 8,
+   "reasons": [
+    [
+     "the mark scheme is still wrong after 2 repairs: (c)(ii) 'accept an increase of 0.3 mmol per dm^3, from 4.45 to 4.75' is ",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (c)(ii) and (c) text: group B is said to fall 'from 4.6 to 3.8 mmol per ",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: In (c) the accepted data quote for C, '680 to 690 (30 to 45 h)', is corr",
+     1
+    ],
+    [
+     "write the Table 1 heading 'zone' as 'quantity / unit' (numbers only in the cells)",
+     1
+    ],
+    [
+     "write the Table 1 heading 'location' as 'quantity / unit' (numbers only in the cells)",
+     1
+    ]
+   ]
+  },
+  "both": {
+   "questions": 5,
+   "applicable": 4,
+   "not_applicable": {
+    "Parts (a)(i), (a)(ii) and (c)(i) depend on the student studying the pictures (aphid featur": 1
+   },
+   "got_enough": 3,
+   "variants": 13,
+   "ok": 6,
+   "agree": 3,
+   "uncertain": 4,
+   "control_wrong": 2,
+   "usd": 3.211,
+   "calls": 47,
+   "repaired": 7,
+   "reasons": [
+    [
+     "the original has no numbers to change",
+     5
+    ],
+    [
+     "the question has 7 distinct numbers but the original (with its picture) had 9: state every value the picture showed, wit",
+     3
+    ],
+    [
+     "part (d)(ii): the working 'dog: 126 / 90.0 = 1.40; hamster: 1.13 / 0.80 = 1.4125 (1.41)' is not a plain arithmetic expre",
+     2
+    ],
+    [
+     "part (d)(ii): the working 'sheep: 792 ÷ 240 = 3.3 g salt per day per g kidney; rat: 5.94 ÷ 1.8 = 3.3 g salt per day per ",
+     2
+    ],
+    [
+     "the question has 6 distinct numbers but the original (with its picture) had 9: state every value the picture showed, wit",
+     2
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p4-3",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      4,
+      4
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      4,
+      4
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-48",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 2,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-71",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: Data values are changed but the trend is the same as the original. The mark scheme has some placeholder text, such as 'similarity 2 (from the list above)' and an empty '(b) [0]'."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: In this variant 1998 (1680) is slightly higher than 1996 (1650), whereas the original had a slight fall. This does not change the answer to (b)(ii). The mark scheme has some placeholder text and an..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-105",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      21,
+      23
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: the solver raised a concern: The question text says Fig. 2 but the image labels it Fig. 3.1, and the figure for part (d) is Fig. 1 whose graph data is only described; otherwise the question is answerable.",
+      "check: The graph changes from a bar chart to a scatter of crosses at x positions, so reading the values is slightly different. The y-axis starts at 0 rather than 15, so values are a little harder to read..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      21,
+      23
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: The graph changes from a bar chart to a scatter of crosses at x positions, with a y-axis from 0 to 20 that makes values harder to read exactly. Group 2 rises by 0.5 kPa, which is correct. The figure..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-164",
+   "class": "M",
+   "figures": 2,
+   "applicable": false,
+   "reason": "the picture of Fig. 2 could not be cut out of the page",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-214",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-243",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 14,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading '1990' as 'quantity / unit' (numbers only in the cells)",
+      "check: Only the Nigeria data changed (20 to 16); the calculation has the same number of steps. The table header says 'hectares' where the original column heading is a ratio, which is slightly odd but..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "write the Table 1 heading '1990' as 'quantity / unit' (numbers only in the cells)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: The three years are spaced unevenly (1985, 1998, 2012), unlike the original. This does not affect the calculation."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-291",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 described in words",
+      "check: the solver raised a concern: The graph is described only by data points; the dashed and solid lines are not distinguished in the data (all crosses given), so the sugar-solution values were assumed. Also, (c)(i) says the 10-15...",
+      "check: The apparatus is described in words rather than shown as a diagram, and the graph is given as crosses only, with no dashed or solid lines. The question refers to dashed and solid lines that are not..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 described in words",
+      "check: the solver raised a concern: Fig. 1 as given shows only one set of crosses (the sugar solution); the water line and dashed/solid lines mentioned are not shown, but this does not affect the answers.",
+      "check: The apparatus is described in words rather than shown as a diagram, and the graph is given as crosses only, with no dashed or solid lines. The question refers to dashed and solid lines that are not..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-369",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Only the data values and concentrations were changed; the mass of apple changed from 5 g to 8 g, which does not affect the task.",
+      "check: the mark scheme was corrected after review ((a)(i) range 'between 5.4 and 7.0' is wrong: the 12% value must lie between the neighbouring values 5.3 and 7.1, so it...)",
+      "check: the mark scheme was corrected after review ((a)(ii) 43.75 / 43.8 / 44 (%) is wrong. (4.6 - 3.2) / 3.2 x 100 = 43.75, so 43.75 and 43.8 are correct, but 44 is...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Only the data values and concentrations were changed; the mass of apple changed from 5 g to 12 g, which does not affect the task.",
+      "check: the mark scheme was corrected after review ((a)(ii) 27.9 / 28 (%) is wrong: (7.8-6.1)/6.1 x 100 = 27.87%, which rounds to 27.9 or 28, so this is correct. (a)(i)...)",
+      "check: the mark scheme was corrected after review ((a)(ii) 27.9 / 28 (%) is wrong. (7.8 - 6.1) / 6.1 x 100 = 27.87, which rounds to 27.9 and 28, so it is correct. No...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-414",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 2,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the question has 6 distinct numbers but the original (with its picture) had 9: state every value the picture showed, with its new value",
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the question has 7 distinct numbers but the original (with its picture) had 9: state every value the picture showed, with its new value",
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the question has 7 distinct numbers but the original (with its picture) had 9: state every value the picture showed, with its new value",
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the question has 7 distinct numbers but the original (with its picture) had 9: state every value the picture showed, with its new value",
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the question has 7 distinct numbers but the original (with its picture) had 9: state every value the picture showed, with its new value",
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-469",
+   "class": "B",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question depends on a bar chart (Fig. 1) with categorical countries on the x-axis, and the available figure kinds (graph, grid, circuit, scale) cannot draw bars, so the figure cannot be reproduced",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-517",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 10,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (c) ((c): 1/70 is correctly calculated, but the rounding is wrong: 0.0142857 rounds to 0.01, which the student..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-547",
+   "class": "W",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 19,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The figures are replaced by text descriptions, so students no longer interpret the images themselves. This is a small change in skill but affects every variant equally.",
+      "check: the mark scheme was corrected after review ((b) (15.3-5.4)/5.4 = 9.9/5.4 = 183.33...%, so 183 is correct. No fault found, but the stray '(c) [0]' line is a...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b) The calculation is wrong: (13.6 - 4.2) / 4.2 x 100 = 9.4/4.2 x 100 = 223.8095..., so 224% is correct, but the original's phrase is fine. No arithmetic..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The figures are replaced by text descriptions, so students no longer interpret the images themselves. Aphid-feeding and stem-region identification are now read from text.",
+      "check: the mark scheme was corrected after review ((b) (13.6-4.2)/4.2 = 9.4/4.2 = 223.81...%, which rounds to 224. The scheme's unrounded value '223.80' should be 223.81...)",
+      "check: the mark scheme was corrected after review ((b) The scheme gives 224 (%) with 223.8095 unrounded. (13.6-4.2)/4.2 = 9.4/4.2 = 223.81%, so it should be correct. No...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: corrected after the checks found: the question has 5 distinct numbers but the original (with its picture) had 7: state every value the picture showed, with its new value",
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The figures are replaced by text descriptions, so students cannot identify features from an image. The added magnification (x30) and 66 mm...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The figures are replaced by text descriptions, so (a)(i) loses the image-based observation. The question also has no feature to observe for...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-574",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 12,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (b)(ii) ((b)(ii): Scheme answer of 72 is wrong; student's 72 matches the scheme, but the correct value is 16%...",
+      "check: skills or steps differ from the original (Fig. 2 (the bacterium diagram) is replaced by verbal descriptions, so part (e) becomes recall of names from descriptions instead of...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (Fig. 2 (the bacterium diagram) is replaced by verbal descriptions, so part (e) becomes recall of names from descriptions instead of...)",
+      "check: the mark scheme was corrected after review ((b)(i) says 32 (%) but 100 - (35+21+12) = 32 is correct; (b)(ii) says 42, which is correct (21% of 200 = 42). No error.)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-624",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 17,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working '5.4/150*250; 60-(5.4/150*250)' is not a plain arithmetic expression",
+      "part (b)(i): the working '5.4/150*250; 60-(5.4/150*250)' is not a plain arithmetic expression"
+     ],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: judged harder than the original (The data are given per 150 g rather than per 100 g, so students must scale from 150 g to 250 g (an extra step, with a non-unit ratio). The...)",
+      "check: the mark scheme was corrected after review ((b)(i) Protein in 250 g is 5.4/150 x 250 = 9.0 g, so 9 g is correct. The additional protein is 60 - 9 = 51 g, which is...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: judged harder than the original (The data are given per 250 g rather than per 100 g, so students must scale from 250 g to 400 g (a non-unit ratio). The original was per 100...)",
+      "check: the mark scheme was corrected after review ((b)(i) Protein in 400 g is 9.0/250 x 400 = 14.4 g, which is correct. The additional protein is 70 - 14.4 = 55.6 g...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: a calculation part has no `working`, so its arithmetic was not re-run by code",
+      "the original's picture is left out and described in words",
+      "check: the mark scheme was corrected after review ((b)(i) The scheme gives 15 g and 45 g, but protein in 250 g of yoghurt is 6.0 × 2.5 = 15 g, so the additional protein...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: a calculation part has no `working`, so its arithmetic was not re-run by code",
+      "the original's picture is left out and described in words",
+      "check: judged easier than the original (The numbers are simpler and the answer to both parts of (b)(i) is 15 g, which could confuse students. Otherwise the question is the same.)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-4",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: corrected after the checks found: the picture's values (7) are missing from the text: state every value the picture showed in words",
+      "the original's picture is left out and described in words",
+      "check: Figures are replaced by text descriptions, and the plant is a lettuce seedling (described as having flowers, which is odd). The skills, command words and steps are otherwise the same."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: corrected after the checks found: the picture's values (7) are missing from the text: state every value the picture showed in words",
+      "the original's picture is left out and described in words",
+      "check: Figures are replaced by text descriptions. The cell is a root hair cell, which has no leaf-like chloroplasts or mesophyll context, but the skills tested are the same. Part (c) asks about leaves of..."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-22",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question tests the details of the human alimentary canal and relies on a labelled diagram to identify organs by number, so changing the setting would break the biology and the marks.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-39",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (Command word in (a)(ii) changes from 'State' to 'Explain', which suggests a slightly different demand, though the 2 marks and the answer...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (Command words change: (a)(ii) 'State' becomes 'Give the reason why', which is equivalent. (b) 'Explain' becomes 'Describe and explain', a...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-62",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Only the context changes (racehorse leg muscle). The (d)(ii) wording 'when the horse is infected by a pathogen' is slightly more directive but the skill is unchanged."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (Part (a)(ii) changes the command word from 'Describe' to 'Explain'. Part (c) now says the lacteals are in the small intestine, which gives...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-80",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question is about the organism in the unchanged picture (H. pylori, a curved rod with flagella), and part (a) tests its genus, so any new organism or setting would no longer match Fig. 1.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-100",
+   "class": "B",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question tests the named parts and functions of the human gas exchange system and the human breathing response to carbon dioxide, so the organism is the point and changing the setting would change",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-117",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 21,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c)(ii) 'accept an increase of 0.3 mmol per dm^3, from 4.45 to 4.75' is correct. The scheme says the fall is 'steeply at first to 4.4 mmol per dm^3 at 1.5..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (The original graph shows both groups A and B, so students compare the two lines. Here group B is only described in words, which removes...)",
+      "check: the mark scheme was corrected after review ((e) says 'any one from' but the question asks for two effects and carries 2 marks; it should be 'any two from'. (c)...)",
+      "check: the mark scheme was corrected after review ((c)(ii) 'accept an increase of 0.3 mmol per dm^3' is wrong. The rise is from 4.45 to 4.75, which is 0.3, so it holds...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c)(ii) and (c) text: group B is said to fall 'from 4.6 to 3.8 mmol per dm^3 over the 4 hours', which matches group A's final value of 4.0 at 3.5 h and 3.8 at..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (Group B is described in words rather than plotted, so there is no direct comparison with group A on the graph. Timings and values are...)",
+      "check: the mark scheme was corrected after review ((e) says 'any one from' but the question asks for two effects and carries 2 marks; it should be 'any two from'. (c)...)",
+      "check: the mark scheme was corrected after review ((c)(ii) says 'falling to 3.8 mmol per dm^3 at 4.0 hours (below the starting value)'. This matches the data point (4...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: Group B's results are now given in text and Fig. 1 shows group A only, so students no longer compare the two lines. The prediction is sketched on a separate blank grid (Fig. 2), which must be given...",
+      "check: the mark scheme was corrected after review (Mark scheme (c)(ii): 'a less steep / gradual decrease to 3.9 ... below the starting value' is correct, but 'an increase...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: judged easier than the original (Group B's results are given in text and the prediction goes on a separate blank grid. Part (c)(i) now says 'Explain why' rather than...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: Group B's results are given in text and the prediction goes on a separate blank grid (Fig. 2). Part (c)(ii) now starts 'Use Fig. 1 to', which adds a small amount of guidance."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-132",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question tests the named human circulatory vessels shown in a fixed picture, and the picture must stay unchanged, so the setting cannot be substantially changed without breaking the science or the",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-148",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The picture is a fixed labelled diagram of an insect-pollinated flower, and the whole question tests the structures and reproduction of flowering plants, so the setting is the point and cannot change ",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-169",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question tests insulin, the pancreas and protein synthesis, and the unchanged Fig. 1 labels insulin in a pancreatic cell, so the setting cannot change without breaking the picture or the mark sche",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-190",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: the solver raised a concern: Part (b)(i) is worth 3 marks but only two genotypes are requested, so the mark allocation is slightly inconsistent. Also, individual 1 and 2 were normal, so the h allele in individual 3 must come...",
+      "check: skills or steps differ from the original (The pedigree diagram is replaced by a verbal description, and the stem now states that the allele is recessive and X-linked. The original...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (The context is changed to cats and the pedigree diagram is replaced by a verbal description. The stem now states that the allele is...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-211",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Fig. 1 shows labelled Galápagos finch heads, and part (a) asks for the genus read from those labels, so the organisms are the point of the question and cannot change without the unchanged picture no l",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-245",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The flowchart is now a numbered list of stages, but the six blanks and the recall required are unchanged. The mark scheme gives '[0]' for the (b) stem, which is harmless."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The flowchart is now a numbered list of stages, but the six blanks and the recall required are unchanged. 'Name' and 'Give' replace 'State', which is equivalent. The mark scheme gives '[0]' for the..."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-278",
+   "class": "M",
+   "figures": 2,
+   "applicable": false,
+   "reason": "The question tests the human menstrual cycle hormones and human fertility treatments, and the kept Fig. 2 shows the human female reproductive system, so the setting cannot be changed without contradic",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-301",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 26,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: In (c) the accepted data quote for C, '680 to 690 (30 to 45 h)', is correct, but the 'increase of 655' for B is fine; the one error is 'A: level / very slow..."
+     ],
+     "solve": "agree",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "check: corrected after the checks found: describe the investigation in the context before part (a)",
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: skills or steps differ from the original (Part (a) now says 'features of plant cells and animal cells' not found in bacteria, which changes the wording and could allow cell...)",
+      "check: the mark scheme was corrected after review (Quoted data example 'e.g. 25 to 680 million per cm^{3} in B' is wrong: the graph has 25 million at 10 h and 680 million...)",
+      "check: the mark scheme was corrected after review (Data quote in (c): 'increases from 25 at 10 h to 680 at 30 h / increase of 655' is correct. The accepted alternative...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "check: corrected after the checks found: describe the investigation in the context before part (a)",
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Stage boundaries are supplied in hours rather than labelled on the graph, which slightly simplifies reading the graph; otherwise parts are equivalent.",
+      "check: the mark scheme was corrected after review (Stage A is given as 'level / very slow increase' but data rise 40 to 60, fine; however the data quote 'e.g. 60 to 930...)",
+      "check: the mark scheme was corrected after review (In (c), the data example '60 to 930 million per cm^3 in B' is wrong. Stage B is 8 to 24 h, and the data give 60 at 8 h...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Only the organism changes (Lactobacillus); the graph is described by data points rather than labelled stages A-D, but all parts and command words match.",
+      "check: the mark scheme was corrected after review (Variant 1's (c) data quote 'B: increase from 35 to 690 (10 to 30 h)' is consistent with the plotted data (35 at 10 h...)",
+      "check: the mark scheme was corrected after review ((c) 'B: increase from 35 to 690 (10 to 30 h)' is consistent with the data points, but the scheme says stage A is 'level...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "concern",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: the solver raised a concern: Stages A, B, C and D are not marked on the Fig. 1 description given, so the boundaries had to be assumed from the data.",
+      "check: Part (a) now says 'Name two structures' instead of 'State two features', a minor command word change; the rest is the same apart from context (E. coli in a bioreactor). Stages A-D are not labelled on...",
+      "check: the mark scheme was corrected after review (Variant 2's (c) data quote 'D: decrease from 700 to 100 (45 to 60 h)' is consistent with the data (700 at 45 h, 100 at...)",
+      "check: the mark scheme was corrected after review ((c) 'D: decrease from 700 to 100 (45 to 60 h)' is wrong in a small way: the data show 700 at 45 h and 100 at 60 h, so...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-323",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question only tests labelled parts of the human alimentary canal in an unchanged diagram, so the setting is the point and cannot change without breaking the picture or the science.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-341",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question tests human embryo development and birth, and Fig. 1 shows human stages, so the setting cannot change without breaking the picture or the science.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-359",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The picture is a fixed list of eight statement boxes about respiration (yeast, alcohol, reaction times) that is printed unchanged, so the setting cannot change without the statements no longer matchin",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-379",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The unchanged picture shows wrinkled and smooth pea seeds, and part (b) refers to it directly, so the setting cannot change without the picture no longer fitting; the question also depends on a line-m",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-400",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "check: Part (a) now asks for 'the symptom of diarrhoea that these people may have had' rather than 'describe diarrhoea', which is a minor wording change. The Salmonella context does not change the demand."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "check: Part (b) names the stall owners and local health officers as the people taking the actions. This slightly narrows the context but the answers needed are the same. The cholera context is also a..."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-424",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "check: judged harder than the original (Palisade mesophyll is a tissue, which is correct. However, yeast is a unicellular organism, so students may be unsure whether to tick cell...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-443",
+   "class": "M",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Context changed to dishwasher tablets; the graph is now a smooth curve with minimum at 40 °C rather than straight segments with minimum at 35 °C. Mark scheme (c)(ii) merges the original's mark...",
+      "check: the mark scheme was corrected after review ((d)(ii) accepts 69 / 70 / 71 minutes, but the graph line at 20 °C is at 70, so the range should be centred on 70 (e.g....)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Context changed to restaurant laundry detergent; the graph has its minimum at 35 °C like the original and is a smooth curve. The skills and steps are unchanged."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-463",
+   "class": "A",
+   "figures": 0,
+   "applicable": false,
+   "reason": "The question tests recall about named diseases (HIV, AIDS and specific STIs and their causes), so the setting is the science being tested and cannot be changed without altering what is assessed.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-481",
+   "class": "K",
+   "figures": 2,
+   "applicable": false,
+   "reason": "The question tests blood components and their functions, and the printed pictures (a matching diagram of blood components and a white blood cell photomicrograph) cannot change, so the setting cannot b",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-503",
+   "class": "K",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Context changed to a rock-pool animal; 'net' added to arrow instruction and 'may burst' replaces 'will burst'. Figure references corrected to Fig. 2. Skills and steps unchanged."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Context changed to a medical student and human body cells; 'Name' replaces 'State the name of' in (b)(iii) and (c), which is the same demand. Skills and steps unchanged."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-525",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: examiner said: Sheets 2 and 3 each contain an empty '(a) [0]' entry in the mark scheme, which has no matching marked part. It does not affect the marking of the other parts.",
+      "check: Context changed to fish gills; the gills are a gas exchange surface in the respiratory system, so the answers remain valid. 'Good ventilation' is credited via water flowing over the gills."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: Context changed to a cheetah; it is still mammalian alveoli, so the content is essentially unchanged and the original answers still apply."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-543",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Only the context changes (tomato flowers, water lilies); the command words and steps are the same. The mark scheme for (b) lists the points as three separate marks, so it is a little less clear than..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Only the context changes (sweet pea, floating pond plant). (a)(iii) now says 'Name the function' instead of 'State the function', a trivial change that does not alter the demand."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-571",
+   "class": "W",
+   "figures": 2,
+   "applicable": false,
+   "reason": "The question tests details specific to human reproduction (egg cell, fertilisation, zygote, implantation, placenta, umbilical cord, amniotic fluid), so the human setting is the point of the question a",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-590",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The setting is the cladogram of named organisms (sharks, bony fish, apes, rodents, crocodiles, birds), and the picture must stay unchanged, so the context cannot be changed without the picture no long",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-606",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (The (a)(i) prompts are rewritten as functional descriptions (jelly-like material, where proteins are made), which gives more clues than the...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-622",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Context changed to a bull and calves; the sperm diagram is replaced by a text description, and part (b)(iii) wording 'male cow (bull)' is slightly clumsy. Cattle also use XY, so the content still..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Context changed to mice; the diagram is replaced by a text description. Content (XY, 0.5, testes, acrosome, flagellum) remains valid for mice."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-32",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 14,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading 'zone' as 'quantity / unit' (numbers only in the cells)",
+      "the original's picture is left out and described in words",
+      "check: examiner said: Sheet 2's mark scheme includes a '(c) [0]' entry with no content, which is a stray empty part and cannot be applied to anything. It does not affect the marking of the other parts.",
+      "check: The variant replaces the figures with text descriptions and changes the plant to maize. The data and questions are unchanged. The (c)(ii) mark scheme adds 'the narrower the vessels' to the first..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "write the Table 1 heading 'zone' as 'quantity / unit' (numbers only in the cells)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Figure replaced by a text description and the numbers are unchanged, so the answers are identical to the original. Zone 3 is described as nearest the seed, and the scheme adds a transpiration-pull..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Context changed to a hyacinth bulb and the data are changed. The (c)(i) answer is 79% to 2 s.f., the same method as the original. Figure replaced by a text description."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-164",
+   "class": "M",
+   "figures": 2,
+   "applicable": false,
+   "reason": "the picture of Fig. 2 could not be cut out of the page",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-357",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 17,
+   "repaired": 3,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "check: corrected after the checks found: the text refers to Table 1, but no table is given",
+      "the original's picture is left out and described in words",
+      "check: Fig. 1 is replaced by a text description of the water cycle processes. This is slightly different but the skills are unchanged. Mayfly nymph becomes stonefly nymph and sewage becomes slurry, with the..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "write the Table 1 heading 'location' as 'quantity / unit' (numbers only in the cells)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (b)(iv): the working gives -83.82, which no mark point shows: check the science and the arithmetic",
+      "the original's picture is left out and described in words",
+      "check: Part (b)(iv) now says 'percentage decrease' rather than 'percentage change', which tells students the direction of change. The mark scheme for (a)(ii) also lists only three marking points, dropping..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (b)(iv): the working gives -86.89, which no mark point shows: check the science and the arithmetic",
+      "the original's picture is left out and described in words",
+      "check: (a)(i) uses 'Name' instead of 'Identify', which is a trivial change. The (b)(iv) mark scheme uses the water louse, which is a different species but the same skill. Scheme formatting is slightly messy..."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-530",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: In (a)(iii) the statement 'doubled between 0 and 5 seconds' is false here (1.2 to 1.4), so it remains a distractor. The original curve is also false for that statement, so this is consistent. Only..."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: In (a)(iii) the correct statement changes to 'constant between 25 and 40 seconds' and a 'decreased' distractor replaces the 'increased' one; the skill is unchanged. The 'doubled between 0 and 5 s'..."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-7",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      16,
+      16
+     ],
+     "notes": [
+      "check: The table's percentage values for the 0.15, 0.30 and 0.45 rows are internally slightly inconsistent with the masses (e.g. 0.15: 0.15/2.06 = 7.28 is correct; 0.30: 0.03/2.12 = 1.42 correct; 0.45..."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      16,
+      16
+     ],
+     "notes": [
+      "check: Table values for 0.10, 0.25, 0.35 and 0.50 rows do not all match the masses given (0.10: 0.14/1.80 = 7.78 correct; 0.25: 0.02/1.76 = 1.14 correct; 0.35: -0.03/1.82 = -1.65 correct; 0.50: -0.10/1.78 =..."
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-104",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 28,
+   "repaired": 6,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      18,
+      18
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading 'sheep' as 'quantity / unit' (numbers only in the cells)",
+      "the original's picture is printed unchanged",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (d)(ii) ((d)(ii): Units (g per day per g kidney) not stated in the working.)",
+      "check: skills or steps differ from the original (Part (d)(ii) adds 'include the unit of your calculated values', which is an extra requirement. Parts (a) and (c)(i)/(c)(ii) have reworded...)"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (d)(ii): the working 'dog: 126 / 90.0 = 1.40; hamster: 1.13 / 0.80 = 1.4125 (1.41)' is not a plain arithmetic expression",
+      "part (d)(ii): the working 'dog: 126 / 90.0 = 1.40; hamster: 1.13 / 0.80 = 1.4125 (1.41)' is not a plain arithmetic expression"
+     ],
+     "solve": "concern",
+     "score": [
+      18,
+      18
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading 'dog' as 'quantity / unit' (numbers only in the cells)",
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: Table 1 has unrealistic data: the dog's water reabsorption (48.0 dm3 per day) and the hamster's (0.045 dm3 per day vs 0.012 intake) are much greater than water intake, which is possible (as...",
+      "check: skills or steps differ from the original (Part (a) is now 'Give two reasons', and (d)(ii) uses 'Decide' instead of 'Determine'. The data table is condensed to two rows, but the...)",
+      "check: the mark scheme was corrected after review ((d)(ii) The hamster value is wrong: 1.13 ÷ 0.80 = 1.4125, which rounds to 1.41 or 1.4, so it is correct as written. The...)"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      18,
+      18
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading 'dog' as 'quantity / unit' (numbers only in the cells)",
+      "the original's picture is printed unchanged",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (d)(ii) ((d)(ii): Hamster 1.38 ÷ 0.37 = 3.73 and dog 336 ÷ 90 = 3.73 are correct, but the scheme's own figures...",
+      "check: Part (a) is reworded as 'why animals need to carry out excretion' and (b) uses 'Draw' instead of 'Sketch'. Neither changes the skill tested. The mark scheme no longer lists the AVP line in (c)(ii)..."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (d)(ii): the working 'sheep: 792 ÷ 240 = 3.3 g salt per day per g kidney; rat: 5.94 ÷ 1.8 = 3.3 g salt per day per g kidney' is not a plain arithmetic expression",
+      "part (d)(ii): the working 'sheep: 792 ÷ 240 = 3.3 g salt per day per g kidney; rat: 5.94 ÷ 1.8 = 3.3 g salt per day per g kidney' is not a plain arithmetic expression"
+     ],
+     "solve": "uncertain",
+     "score": [
+      18,
+      18
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading 'sheep' as 'quantity / unit' (numbers only in the cells)",
+      "the original's picture is printed unchanged",
+      "check: The rat's water reabsorption (0.85 dm3) is much greater than its water intake and is out of proportion to the other data. This does not affect any part of the question. The scheme drops the AVP line...",
+      "check: the mark scheme was corrected after review ((d)(ii) Rat: 5.94 ÷ 1.8 = 3.3 is correct, but the sheep calculation 792 ÷ 240 = 3.3 is correct too. No error found, so...)"
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-238",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 10,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: The (b)(iii) mark scheme now awards 3 marks for three bundled points rather than 'any three from', which is a slight change to how marks are awarded. It also leaves a stray '(b) [0]' line."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (b)(i) ((b)(i): Calculation correct, but 130.30 to 2 s.f. is 130, and the student wrote 130% so rounding is...",
+      "check: examiner said: Sheet 2 mark scheme has a stray '(b) [0]' entry, which is harmless and was ignored. Sheet 2's (b)(iii) scheme lists three marks, but the first mark point combines two ideas (enzymes involved AND...",
+      "check: The (b)(iii) mark scheme now bundles points instead of 'any three from'. It also leaves a stray '(b) [0]' line."
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-414",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 2,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the question has 7 distinct numbers but the original (with its picture) had 9: state every value the picture showed, with its new value",
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the question has 7 distinct numbers but the original (with its picture) had 9: state every value the picture showed, with its new value",
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the question has 7 distinct numbers but the original (with its picture) had 9: state every value the picture showed, with its new value",
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the question has 6 distinct numbers but the original (with its picture) had 9: state every value the picture showed, with its new value",
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the question has 6 distinct numbers but the original (with its picture) had 9: state every value the picture showed, with its new value",
+      "the original has no numbers to change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is left out and described in words"
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-547",
+   "class": "W",
+   "figures": 3,
+   "applicable": false,
+   "reason": "Parts (a)(i), (a)(ii) and (c)(i) depend on the student studying the pictures (aphid features, the lettered stem cross-section, the spring and summer potato photographs), and describing them in words w",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  }
+ ],
+ "usd": 5.6389
+}
