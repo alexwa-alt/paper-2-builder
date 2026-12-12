@@ -110,8 +110,11 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
     Never raises for a bad AI answer (those become failed records)."""
     orig.setdefault("subject", subject)          # the number checks depend on the subject (chemistry constants and formulas)
     base = fingerprint(orig)
-    out = {"applicable": True, "reason": "", "variants": [], "control": None, "base": base, "calls": 0}
+    out = {"applicable": True, "reason": "", "variants": [], "control": None, "base": base, "calls": 0, "repaired": 0}
     good, extra = [], ""
+    if kind in ("numbers", "both") and not sv._numbers(orig) and not sv._numbers({"context": " ".join(orig.get("figures") or []), "parts": [], "subject": orig.get("subject")}):
+        out.update(applicable=False, reason="the original has no numbers to change")      # asked for new numbers: nothing to change, nothing to pay for
+        return out
     if orig.get("mode") in ("keep", "mixed"):            # the original picture is printed unchanged: cut it out of the page first (once, then cached)
         from . import pictures
         try:
@@ -134,6 +137,8 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
         for v in got.variants[: want + 1]:
             rec = _record(kind, v.model_dump(), base)
             rec["problems"], rec["notes"], rec["variant"] = sv.check_variant(kind, orig, rec["variant"])
+            if repairable(rec["problems"]):
+                _repair_variant(engine, orig, rec, subject, out)
             if orig.get("mode") == "words":
                 rec["notes"].append("the original's picture is left out and described in words")
             elif orig.get("mode") == "keep":
@@ -148,6 +153,12 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
                 batch.append(rec)
         if batch:
             _blind(engine, orig, batch, out, subject)
+            fixable = [r for r in batch if repairable(r["problems"])]
+            for r in fixable:                                      # the solver lost marks: one repair, then the solver looks again
+                _repair_variant(engine, orig, r, subject, out, rounds=1)
+            again = [r for r in fixable if not r["problems"]]
+            if again:
+                _blind(engine, orig, again, out, subject)
             passed = [r for r in batch if not r["problems"]]
             if passed:
                 _audit(engine, orig, passed, subject, out)
@@ -163,6 +174,44 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
                  + "; ".join(sorted({p for r in failed for p in r["problems"]}))[:700]) if failed else ""
     out.pop("_ctrl", None)
     return out
+
+
+NOT_REPAIRABLE = ("the original has no numbers", "duplicate of another variant")
+
+
+def repairable(problems):
+    """True if the problems of a variant can be put right by asking the AI to correct it (not: nothing to change, or a copy of another)."""
+    return bool(problems) and problems != [SPARE] and not any(p.startswith(NOT_REPAIRABLE) for p in problems)
+
+
+def _repair_variant(engine, orig, rec, subject, out, rounds=2):
+    """Ask the AI to correct a variant that failed the code checks (or whose solve failed), shown the reasons, then check it again.
+    Cheaper than writing a new variant, and it keeps what was already right. Up to `rounds` tries; the problems of the last try stay."""
+    first = list(rec["problems"])
+    for _ in range(rounds):
+        problems = rec["problems"]
+        extra = []
+        if any("same as the original" in p or "numbers are still there" in p for p in problems):
+            extra += [sp.change_these(sv._numbers(orig)), sp.change_answers(orig, sv.verify.numbers_in)]
+        rules = sp.rules(rec["kind"], subject, bool(orig.get("figures")), orig.get("mode", "")) + sp.REPAIR
+        note = sp.mixed_note(orig) if orig.get("mode") == "mixed" else ""
+        try:
+            got = engine.ask(_contents(rules, [sp.repair_prompt(orig, json.dumps(rec["variant"], ensure_ascii=False), problems,
+                                                                "\n".join(x for x in [*extra, note] if x))]), ss.SFixed)
+        except Exception as e:                  # noqa: BLE001 - a failed repair leaves the variant as it was
+            rec["notes"].append("check: repair failed: " + _clip(str(e), 80))
+            return
+        out["calls"] += 1
+        if not got.applicable:
+            return
+        problems_now, notes, var = sv.check_variant(rec["kind"], orig, got.variant.model_dump())
+        rec["variant"], rec["problems"] = var, problems_now
+        rec["notes"] = [n for n in rec["notes"] if n not in notes] + notes
+        if not problems_now:
+            break
+    if not rec["problems"]:
+        out["repaired"] = out.get("repaired", 0) + 1
+        rec["notes"].append("check: corrected after the checks found: " + _clip("; ".join(first), 160))
 
 
 def _clip(text, n):
@@ -193,7 +242,7 @@ def _blind(engine, orig, batch, out, subject):
     out["calls"] += len(sheets)
     marks, mark_problem = mark_all(engine, list(zip(sheets, answers)), subject)
     out["calls"] += 1
-    c_tot, c_max, _ = _score(orig, marks.get(1, {}))
+    c_tot, c_max, c_per = _score(orig, marks.get(1, {}))
     out["control"] = bool(c_max and c_tot >= c_max - 1 and not solved[0].problem.strip())
     out["_ctrl"] = (c_tot, c_max)
     for i, rec in enumerate(batch, 2):
@@ -205,6 +254,10 @@ def _blind(engine, orig, batch, out, subject):
             rec["notes"].append(f"check: the solver raised a concern: {_clip(concern, 200)}")     # for the teacher, not a failure
         calc = {p["label"] for p in rec["variant"]["parts"] if (p.get("working") or "").strip()}
         short = [lab for lab in calc if per.get(lab, (0, 1))[0] < per[lab][1]]
+        also = [lab for lab in short if lab in c_per and c_per[lab][0] < c_per[lab][1]]       # the solver lost marks on the ORIGINAL's part too
+        if also:
+            rec["notes"].append(f"check: the solver also lost marks on part {', '.join(also)} of the ORIGINAL, so this is not held against the variant: please check that part")
+        short = [lab for lab in short if lab not in also]
         if short:
             why = "; ".join(f"{lab}: {_clip(marks.get(i, {}).get(lab.replace(' ', '')).reason, 110)}" for lab in short
                             if marks.get(i, {}).get(sv.lab(lab)) is not None and marks[i][sv.lab(lab)].reason.strip())
@@ -213,6 +266,8 @@ def _blind(engine, orig, batch, out, subject):
         elif tot < c_tot - 1 and out["control"]:
             rec["problems"].append(f"the blind solver scored {tot}/{mx}, well below the original's {c_tot}/{c_max}")
             rec["solve"] = "disagree"
+        elif also:
+            rec["solve"] = "uncertain"
         else:
             rec["solve"] = "concern" if concern and not solved[0].problem.strip() else ("agree" if out["control"] else "uncertain")
         mine = _about_sheet(mark_problem, i)

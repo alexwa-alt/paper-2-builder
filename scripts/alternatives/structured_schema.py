@@ -31,6 +31,14 @@ class SBatch(BaseModel):
     variants: list[SVariant] = Field(description="The requested number of different variants; [] if not applicable")
 
 
+class SFixed(BaseModel):
+    """A rewritten question corrected after it failed automatic checks."""
+    model_config = ALL_REQUIRED
+    applicable: bool = Field(description="False only if the checks cannot be satisfied without changing the question's science or marks")
+    reason: str = Field(description="Why not (one sentence); '' if corrected")
+    variant: SVariant = Field(description="The corrected question: the same as the one given except for what the problems require")
+
+
 class PartAnswer(BaseModel):
     model_config = ALL_REQUIRED
     label: str

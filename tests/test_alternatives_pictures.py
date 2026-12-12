@@ -248,3 +248,17 @@ def test_a_numeric_column_headed_as_in_the_original_needs_no_unit():
     assert not any("heading" in p for p in sv.check_structure(orig, var)[0])
     var["table"][0][0] = "decade"
     assert any("heading 'decade'" in p for p in sv.check_structure(orig, var)[0])
+
+
+def test_a_plot_part_with_no_grid_is_fixed_in_code():
+    var = {"figures": [{"kind": "graph", "x_label": "t"}],
+           "parts": [{"label": "(a)", "text": "On Fig. 1 sketch the graph.", "marks": 1, "answer": "grid", "figure": 1},
+                     {"label": "(b)", "text": "Plot the points.", "marks": 1, "answer": "grid"},
+                     {"label": "(c)", "text": "Explain.", "marks": 1, "answer": "lines", "figure": 5}]}
+    out = sv.fix_figures(var, {"mode": ""})
+    assert out["parts"][0]["answer"] == "none" and out["parts"][0]["figure"] == 1      # sketches on the printed graph
+    assert out["parts"][1]["answer"] == "space"                                         # nothing to draw on: a blank box
+    assert out["parts"][2]["figure"] == 0                                               # a figure that is not there
+    var = {"figures": [{"kind": "grid", "x_label": "t", "y_label": "v", "x_max": 5, "y_max": 5}],
+           "parts": [{"label": "(a)", "text": "Plot.", "marks": 1, "answer": "grid"}]}
+    assert sv.fix_figures(var, {"mode": ""})["parts"][0] == {"label": "(a)", "text": "Plot.", "marks": 1, "answer": "grid", "figure": 1}
