@@ -1,0 +1,3468 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 60,
+   "applicable": 42,
+   "not_applicable": {
+    "The required changes include the relative formula masses 142 (Na_{2}SO_{4}) and 18 (H_{2}O": 1,
+    "The required changes include the relative formula masses 208 (BaCl_{2}) and 18 (H_{2}O), w": 1,
+    "The calculated answers (Mr of PbCO3 = 267, 86.6% lead in PbS and 77.5% lead in PbCO3) are ": 1,
+    "The only numbers in the question are the atom counts in C_{3}H_{6}Cl_{2} (and the fixed ba": 1,
+    "the original has no numbers to change": 5,
+    "The question depends on a partly completed dot-and-cross diagram that the student must fin": 1,
+    "Part (b) requires the student to complete a dot-and-cross diagram by drawing electrons on ": 1,
+    "The only given value that can change is the enthalpy change of -92 kJ/mol, which is the re": 1,
+    "Part (a)(i) requires the student to draw a circle on the displayed formula, and (a)(ii) de": 1,
+    "The numbers 46 and 6 come from fixed chemistry (2 × 23 from the formula Na_{2}Cr_{2}C_{10}": 1,
+    "The numbers are fixed by the chemistry: 46 is 2 × 23 from the formula Na_{2}S_{2}O_{7}, an": 1,
+    "The required inputs include the relative formula masses 155 (CoSO_{4}) and 18 (H_{2}O), wh": 1,
+    "Part (c) needs the student to complete a printed electron-shell diagram, which cannot be r": 1
+   },
+   "got_enough": 41,
+   "variants": 90,
+   "ok": 82,
+   "agree": 48,
+   "uncertain": 24,
+   "control_wrong": 11,
+   "usd": 23.986,
+   "calls": 367,
+   "repaired": 14,
+   "reasons": [
+    [
+     "most of the original's numbers are still there (4, 18, 161): change the inputs",
+     4
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (a) Data: 22 cm3 at 20 s and 28 cm3 at 30 s, so 24 cm3 is reached at abo",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (a)(i) 'oxides of nitrogen / nitrogen oxides / NOx' is wrong: the questi",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (d)(ii) M1: 0.403 ÷ 161 = 0.002503, which rounds to 0.0025, so that is f",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (a)(i) 16FeS2 + 44O2 → 32SO2 + 8Fe2O3 is not balanced: oxygen on the lef",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 25,
+   "applicable": 14,
+   "not_applicable": {
+    "The question tests recall of one named industrial process (the Haber process, its conditio": 1,
+    "The question tests the electrolysis of aqueous sodium chloride, which is shown and labelle": 1,
+    "The question tests the blast furnace extraction of iron, iron ore, rusting and iron(II) ch": 1,
+    "The pictures fix the substances (a methane dot-and-cross outline and a sulfur dioxide gas ": 1,
+    "The question tests recall of the named Haber process and the manufacture of nitric acid (s": 1,
+    "This is a recall question whose setting (the blast furnace, photosynthesis, acid-base indi": 1,
+    "The question tests recall about named substances and processes (glucose, photosynthesis, f": 1,
+    "The question is a recall task on a fixed list of named substances, so the substances are t": 1,
+    "The question tests named details of aluminium extraction (bauxite, cryolite, carbon electr": 1,
+    "Every part tests specific substances (the sulfur-34 atom, sulfur dioxide, the compound S_{": 1,
+    "The question is about specific substances (the alkali metals, rubidium isotopes, Na_{2}S),": 1
+   },
+   "got_enough": 14,
+   "variants": 30,
+   "ok": 28,
+   "agree": 17,
+   "uncertain": 11,
+   "control_wrong": 6,
+   "usd": 5.736,
+   "calls": 114,
+   "repaired": 2,
+   "reasons": [
+    [
+     "the mark scheme is still wrong after 2 repairs: (f) The order calcium, magnesium, zinc, copper, silver is wrong. Calcium",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: In (f), the 1-mark alternative 'sodium, aluminium, copper, iron, gold' i",
+     1
+    ]
+   ]
+  },
+  "both": {
+   "questions": 15,
+   "applicable": 12,
+   "not_applicable": {
+    "the original has no numbers to change": 2,
+    "Part (b) has a fixed answer of 14 (the CH2 difference between C2H4 and C3H6), which cannot": 1
+   },
+   "got_enough": 12,
+   "variants": 27,
+   "ok": 24,
+   "agree": 11,
+   "uncertain": 10,
+   "control_wrong": 4,
+   "usd": 7.074,
+   "calls": 100,
+   "repaired": 0,
+   "reasons": [
+    [
+     "the mark scheme is still wrong after 2 repairs: (e) The scheme is contradictory: 'reverse order scores 0' conflicts with",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (d) 0.125 g is wrong. 30/72 × 0.30 = 0.125 g, which is arithmetically co",
+     1
+    ],
+    [
+     "every calculated answer is the same as the original's: the values did not change",
+     1
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p4-3",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: Part (a)(iii) is now solid at 90 °C, so the explanation compares only with the melting point, whereas the original needed both melting and boiling points. This makes it slightly easier and removes..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-16",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 12,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Volume changed to 500 cm3 in the table with a 300 cm3 calculation, so the scaling step needs a different ratio, but the demand is the same. Highest negative ion is chloride (150) as before.",
+      "check: the mark scheme was corrected after review ((a)(iii) 57 mg is wrong. Sodium is 95 mg in 500 cm3, so 300 cm3 contains 95 × 300/500 = 57 mg. This is correct, so no...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (a)(iii) ((a)(iii): Student used sodium mass 150 mg as if for 250 cm3, which is correct per the table; 150 x..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-24",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      13
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Fig. 1 is now referred to in (d) and (e) asks for 'missing numbers', but these are trivial changes. 125 cm3 is 500/4, so the scaling is the same as the original's 250 from 1000."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Volume in table is 2000 cm3 and the calculation uses 500 cm3 (a quarter), matching the original's scaling step. Fig. 1 is now referenced in (d)."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-43",
+   "class": "A",
+   "figures": 0,
+   "applicable": false,
+   "reason": "The required changes include the relative formula masses 142 (Na_{2}SO_{4}) and 18 (H_{2}O), which are fixed by the Periodic Table, so changing them would make the chemistry wrong.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-48",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: Mass 6.72 g gives less round numbers than the original (0.080 mol, 0.96 dm3), but the steps and skills are unchanged."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-56",
+   "class": "A",
+   "figures": 0,
+   "applicable": false,
+   "reason": "The required changes include the relative formula masses 208 (BaCl_{2}) and 18 (H_{2}O), which are fixed by the Periodic Table and cannot be changed without making the chemistry wrong.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-74",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: The graph is changed from mass of mixture (198-200 g) to decrease in mass (0-1.4 g), so the 1.0 g reading is simpler, and part (b) now has a separate blank grid (Fig. 2). The mark scheme also drops..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: The graph is changed to decrease in mass, the target change is 0.6 g, and part (b) uses a separate blank grid (Fig. 2). The mark scheme omits the (1) allocations in (c). Difficulty is otherwise the..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-82",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 22,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (a) Data: 22 cm3 at 20 s and 28 cm3 at 30 s, so 24 cm3 is reached at about 23 s, which fits. (d) 72/19.2 = 3.75, and 0.052 x 3.75 = 0.195 g, which is correct...."
+     ],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (The original graph levels off at 35 cm3, but the variant's data levels off at about 40 cm3 and gives a different final volume. The scheme's...)",
+      "check: the mark scheme was corrected after review ((a) Reading 24 cm3 from the data: at 20 s the volume is 22 and at 30 s it is 28, so 24 cm3 is reached at about 23.3 s...)",
+      "check: the mark scheme was corrected after review ((a) Fig. 1 reads 22 cm3 at 20 s and 28 cm3 at 30 s, so 24 cm3 is at about 23 s, which is correct. (d) 0.052 g gives...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      8
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (The plateau is now 50 cm3 rather than 35 cm3 and the variant tells students in (b) where the curve levels off, which the original did not....)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: The (d) ratio is 48/28.8, which is not a whole-number multiple, so the scaling is slightly harder than the original's 4x. The graph is given as plotted crosses instead of a smooth curve.",
+      "check: the mark scheme was corrected after review ((a) 44 s is wrong. Reading the given points, 36 cm3 falls between (40, 35) and (50, 37.5), so the time is about 42 s...)",
+      "check: the mark scheme was corrected after review ((a) The mark scheme gives 42 s, but the data points give 36 cm3 between (30 s, 31) and (40 s, 35)? No: 35 is at 40 s...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: the solver raised a concern: Fig. 2 is blank and the figure for the higher-concentration experiment is not given, so the line in (b) can only be described. Also, 0.13 g of zinc (0.002 mol) would give about 48 cm3 of H2, but the...",
+      "check: The (d) scaling factor is 1.5, which is simpler than the original's 4x. The graph is given as plotted crosses instead of a smooth curve.",
+      "check: the mark scheme was corrected after review ((d) 0.195 g is correct, so that part is fine. (a) is wrong: 20 cm3 falls between (20, 17) and (30, 21), so the time is...)",
+      "check: the mark scheme was corrected after review ((a) 20 cm3 lies between (20 s, 17) and (30 s, 21), at about 27.5 s. The mark scheme gives 26 s (accept 25 to 27); it...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-96",
+   "class": "K",
+   "figures": 2,
+   "applicable": false,
+   "reason": "The calculated answers (Mr of PbCO3 = 267, 86.6% lead in PbS and 77.5% lead in PbCO3) are fixed by the relative atomic masses of the same compounds, so they cannot differ by 10% without changing the s",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-108",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The only numbers in the question are the atom counts in C_{3}H_{6}Cl_{2} (and the fixed balancing coefficients), so changing them would mean using a different compound or reaction, which the chemistry",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-111",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      0,
+      15
+     ],
+     "notes": [
+      "check: the solver also lost marks on part (e) of the ORIGINAL, so this is not held against the variant: please check that part"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      0,
+      15
+     ],
+     "notes": [
+      "check: the solver raised a concern: Part (d)(i) gives 12H2O as a fixed coefficient, which is consistent with the balanced equation 6NO2 + 8NH3 → 7N2 + 12H2O. Part (c)(ii) says one molecule of urea gives one molecule of ammonia plus one...",
+      "check: the solver also lost marks on part (e) of the ORIGINAL, so this is not held against the variant: please check that part"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-114",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-121",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-124",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review ((a)(iii) 8.0 g is wrong: sodium in 500 cm3 is 40.0 g, so 100 cm3 contains 40.0 × 100/500 = 8.0 g. This is correct, so...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The scaling factor changes from 200/1000 (a fifth) to 500/2000 (a quarter); this is a similar difficulty."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-130",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: Part (a) asks for the volume at 30 s, which is a plotted point, so no interpolation is needed. The original asked for 35 s, which sits between plotted points. This makes (a) slightly easier. Part (d)..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: the solver raised a concern: Fig. 1 shows the final volume as 55 cm3, but part (d) says 48 cm3 of CO2 is produced from 0.20 g, which is inconsistent with the graph (and with the 0.20 g giving about 48 cm3 at room conditions)...",
+      "check: Part (a) asks for the volume at 40 s, which is a plotted point, so no interpolation is needed. The original asked for 35 s, between plotted points. In (d) the factor 90/48 is not a whole number, so..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-134",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The energy level diagram is described in words rather than shown as a figure, which is acceptable. The ratio calculation is the same type as the original."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The energy level diagram is described in words rather than shown as a figure. The scale-up (0.40 g to 1.5 g) is a slightly different ratio but still a single-step proportion."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-141",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 11,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      12
+     ],
+     "notes": [
+      "check: The melting point value (801 °C) was replaced by 'high melting point'; this is a minor wording change. The titration-consistency tolerance is changed to 0.1 cm3, though the accepted standard is 0.2...",
+      "check: the mark scheme was corrected after review ((c)(iv): 20.0 cm3 of 0.150 mol/dm3 NaOH = 0.0200 × 0.150 = 0.003 mol (correct); H2SO4 = 0.0015 mol (correct)...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      12
+     ],
+     "notes": [
+      "check: The melting point value was replaced by 'high melting point'. The titration-consistency tolerance is changed to 0.3 cm3 (original 0.2 cm3).",
+      "check: the mark scheme was corrected after review ((c)(iii): the tolerance 0.3 cm3 differs from the standard 0.2 cm3 used in the original; it should be 0.2 cm3 or less....)",
+      "check: the mark scheme was corrected after review ((c)(iv) 0.0018 mol H2SO4 is correct, but the final concentration is wrong. 0.0018 mol / 0.0400 dm3 = 0.045 mol/dm3...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-147",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      0,
+      21
+     ],
+     "notes": [
+      "check: the solver also lost marks on part (d)(iv) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: Only the numbers in part (d)(iv) change. The final step's prompt no longer shows a 'g/dm3' unit line, but the skills and number of steps are unchanged."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      0,
+      21
+     ],
+     "notes": [
+      "check: the solver also lost marks on part (d)(iv) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: Only the numbers in part (d)(iv) change. The final step's prompt no longer shows a 'g/dm3' unit line, but the skills and number of steps are unchanged."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-155",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 10,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      18,
+      18
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      18,
+      18
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (Part (c)(iii) uses four-carbon alcohols (butan-2-ol), so there are more isomers; the task is the same but slightly wider. Part (e) gives...)",
+      "check: the mark scheme was corrected after review ((f) Empirical formula C4H8O has mass 72, 144/72 = 2, so C8H16O2 is right. (e) The ratio 4.55 : 9.09 : 2.27 divides by...)",
+      "check: the mark scheme was corrected after review ((f) The empirical formula C4H8O has Mr = 48+8+16 = 72, so 144/72 = 2 and C8H16O2 is correct. (e) 54.55/12 = 4.55...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-164",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-183",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question depends on a partly completed dot-and-cross diagram that the student must finish by drawing on it, and the diagram's electron numbers (2, 8, 6) are fixed by the chemistry of K and S, so t",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-188",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      0,
+      8
+     ],
+     "notes": [
+      "check: the solver also lost marks on part (f) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: Only part (f) changes: it uses a generic fullerene with Mr 840 instead of Buckminsterfullerene (720). The calculation is the same single division by 12, and 840/12 = 70 is whole."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      0,
+      8
+     ],
+     "notes": [
+      "check: the solver also lost marks on part (f) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: Only part (f) changes: it uses a generic larger fullerene with Mr 960 instead of Buckminsterfullerene (720). The calculation is the same single division by 12, and 960/12 = 80 is whole."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-191",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: corrected after the checks found: every calculated answer is the same as the original's: the values did not change"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: corrected after the checks found: every calculated answer is the same as the original's: the values did not change"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-197",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Part (b) requires the student to complete a dot-and-cross diagram by drawing electrons on a printed figure. That figure cannot be redrawn from the available figure kinds or replaced by words, so the q",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-199",
+   "class": "W",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      18,
+      18
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The figures are replaced by text descriptions, and the bond counts are stated in the stem, which makes the bond-breaking and bond-forming steps slightly easier to set out. The skills tested are...",
+      "check: the mark scheme was corrected after review ((a)(i) The bond energies give the wrong totals. Breaking: C–C 390 + 2×C–Cl 380 (760) + 4×C–H 460 (1840) = 2990, which...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      18,
+      18
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The figures are replaced by text descriptions, and the bond counts are stated in the stem, which makes the bond-breaking and bond-forming steps slightly easier to set out. The skills tested are..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-210",
+   "class": "A",
+   "figures": 0,
+   "applicable": false,
+   "reason": "The only given value that can change is the enthalpy change of -92 kJ/mol, which is the real value for this reaction, so a different value would be wrong chemistry. The other numbers (450 °C, 20 000 k",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-219",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Part (a)(i) requires the student to draw a circle on the displayed formula, and (a)(ii) depends on reading that structure, so the question relies on the picture itself and cannot be rewritten without ",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-227",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-235",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading 'total' as 'quantity / unit' (numbers only in the cells)",
+      "the original's picture is left out and described in words",
+      "check: skills or steps differ from the original (Part (a)(i) changes from drawing a circle on the diagram to stating the functional group in words, and the displayed formula is given only...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading 'total' as 'quantity / unit' (numbers only in the cells)",
+      "the original's picture is left out and described in words",
+      "check: the solver raised a concern: Table 1 appears to be for C5H10O2 but the question text does not make this link clear. Also, ethanol (C2) reacting to give a C5 compound is not possible from ethanol alone (the ester would need...",
+      "check: skills or steps differ from the original (Part (a)(i) changes from drawing a circle on the diagram to stating the functional group in words, and the displayed formula is given only...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-240",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 9,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review (80.0 × 0.150 ÷ 1000 = 0.012 mol H2O2 is correct, but the O2 moles and mass are wrong: 0.012 ÷ 2 = 0.006 mol is correct...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: corrected after the checks found: every calculated answer is the same as the original's: the values did not change",
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-251",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 7,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: every calculated answer is the same as the original's: the values did not change",
+      "check: Part (b)(ii) now uses chlorine isotopes (35, 37) instead of magnesium, and part (c) uses fluoride (9 protons) instead of aluminium. Both are still the same skill and number of steps."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: Only the isotope abundances change (60/40 instead of 85/15). The skills and steps are unchanged, and the answer is 24.8."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-259",
+   "class": "A",
+   "figures": 0,
+   "applicable": null,
+   "reason": "error: ValidationError: 1 validation error for Audit\n  Invalid JSON: EOF while parsing a string at line 1 column 25355 [type=json_invalid, input_value='{\"verdicts\":[{\"n\":1,\"s",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-267",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 18,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (a)(i) 'oxides of nitrogen / nitrogen oxides / NOx' is wrong: the question asks for the oxide pollutant with the highest concentration in 2017 and names a..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (In (a)(i) the 'oxide pollutant' with the highest concentration in 2017 is not clear-cut: sulfur dioxide (15.6) is also an oxide, but oxides...)",
+      "check: the mark scheme was corrected after review ((a)(iii) 20.4 is wrong. Concentration is 34.0 ng per 500 cm3, so 300 cm3 gives 34.0 x 300/500 = 20.4. This is correct...)",
+      "check: the mark scheme was corrected after review ((a)(iii) 20.4 is wrong. Particulates in 2015 are 34.0 ng/500 cm3, so for 300 cm3 the answer is 34.0 x 300/500 = 20.4...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: In (a)(iii) the scaling is 400 to 120 cm3, which is slightly less simple than the original's 1000 to 250 but needs the same single step. Sulfur dioxide as the answer to (a)(i) matches the original."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: the solver raised a concern: In (a)(i), 'the oxide pollutant' is ambiguous because three listed pollutants are oxides (carbon monoxide, oxides of nitrogen, sulfur dioxide); the answer assumes sulfur dioxide as the highest.",
+      "check: Sulfur dioxide is the only oxide that is the highest in 2017 among oxides listed? Carbon monoxide, nitrogen oxides and sulfur dioxide are all oxides, and sulfur dioxide (29.5) is highest, as in the...",
+      "check: the mark scheme was corrected after review ((a)(iii) says 12.0 but 40.0 × 150/500 = 12.0 is correct; no fault. However (a)(ii) is fine. No wrong item found except...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: Answer to (a)(i) is oxides of nitrogen rather than sulfur dioxide, which changes the answer but not the skill. The scale-down factor in (a)(iii) is 60/200 = 0.3, which is a simpler number than the..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-275",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: The hydrocarbon concentration (28.0 ng per 250 cm3) is scaled to 100 cm3, giving 11.2 ng. This is a slightly less straightforward ratio than the original but is still one step."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-284",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: The graph now has numerical data, but the plateau is about 60 cm3 and the part (c) total volume is 60 cm3, so the two are consistent; the t2 and t1 values are specified. The sketch in (b)(iii) is a..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: The graph now has numerical data. The plateau is about 90 cm3, which matches the 90 cm3 in part (c). The question is otherwise unchanged."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-294",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: the solver raised a concern: Table caption says Table 2.1 but the table is labelled Table 1; minor labelling inconsistency only. Also, E (9 protons, 10 neutrons) is correctly an atom.",
+      "check: Variant 1 has all four atoms (A, B, E, F) in (a)(i) versus three in the original, and part (d) is simpler (2,8 rather than 2,8,8). Parts (e) and (f) use elements in period 3 rather than period 2 or 3...",
+      "check: the mark scheme was corrected after review ((a)(i) answer is wrong: E has 9 electrons and 9 protons so it is an atom, but D (10 electrons, 8 protons) is an ion, so...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: the solver raised a concern: Table 2.1 is mentioned in the question, but the table is labelled Table 1; otherwise the question is consistent.",
+      "check: In the Variant 2 table, particle C has 10 electrons and 12 protons, so it is a 2+ ion, and the question still has only one cation, so it works. Part (d) is easier (2,8 versus 2,8,8)."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-304",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: judged easier than the original (The (d)(ii) calculation is a simple doubling (12.8 g to 25.6 g), whereas the original needed a threefold scaling (6.4 g to 19.2 g), so it...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: the solver raised a concern: The data in (d)(ii) are inconsistent with the equation: 3.2 g S (0.1 mol) should give 6.75 g S2Cl2 only if 0.05 mol S2Cl2 (M = 135) forms, which it does, so it is consistent; no real problem except...",
+      "check: (d)(ii) scales by a factor of 4 (3.2 g to 12.8 g) instead of 3 in the original; this is the same single-step proportion skill. The 'mass = ... g' answer line is also missing."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-308",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      16,
+      16
+     ],
+     "notes": [
+      "check: Only the pH values and the volumes and concentrations in (g) are changed. Thymolphthalein is colourless below about pH 9.3 and blue above about pH 10.5, so the colours in (c) still hold, because NaOH..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      16,
+      16
+     ],
+     "notes": [
+      "check: Only the numbers are changed. HNO3 at pH 0 is still the lowest pH, and thymolphthalein is still blue in NaOH (pH 12) and colourless in CH3COOH (pH 3)."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-315",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The numbers 46 and 6 come from fixed chemistry (2 × 23 from the formula Na_{2}Cr_{2}C_{10}O_{10}, and 6 as the atomic number of carbon and the six CO groups in the unchanged Fig. 1), so changing them ",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-323",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The numbers are fixed by the chemistry: 46 is 2 × 23 from the formula Na_{2}S_{2}O_{7}, and 112 is 7 × 16, so neither can change without using a different compound. The mass number 34 can only become ",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-339",
+   "class": "A",
+   "figures": 0,
+   "applicable": false,
+   "reason": "The required inputs include the relative formula masses 155 (CoSO_{4}) and 18 (H_{2}O), which are fixed by the Periodic Table and cannot be changed without making the chemistry wrong.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-344",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 10,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      14,
+      15
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: Bond data is now given in the stem rather than a table/figure; the (c) and (d) schemes also add accepted alternatives. Neither changes the demand."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: judged harder than the original (The 0.70 g of CaO gives 0.0125 mol, a non-terminating-style value that is less clean than the original 0.02 mol, so (f)(iii) is slightly...)",
+      "check: the mark scheme was corrected after review ((e) M3: 2070 / 6 = 345 is correct, but the (f)(iii) answer is fine too; no error found.)",
+      "check: the mark scheme was corrected after review ((d) accepts 'use a catalyst/iron' as a way of increasing rate, but the original scheme and the question context (iron...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-352",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 18,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "most of the original's numbers are still there (4, 18, 161): change the inputs"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (d)(ii) M1: 0.403 ÷ 161 = 0.002503, which rounds to 0.0025, so that is fine. M3: 0.225 ÷ 18 = 0.0125, fine. M4: 0.0125 ÷ 0.0025 = 5 is correct, but with the..."
+     ],
+     "solve": "agree",
+     "score": [
+      17,
+      17
+     ],
+     "notes": [
+      "check: corrected after the checks found: most of the original's numbers are still there (4, 18, 161): change the inputs",
+      "check: skills or steps differ from the original (Mr values are no longer given; students must work out Mr of ZnSO4 and H2O from Ar values, adding a step. Numbers are otherwise consistent...)",
+      "check: the mark scheme was corrected after review (M1 gives 0.403 ÷ 161 = 0.00250 (0.403/161 = 0.002503), which is correct to 3 s.f.; no wrong value found, but M2/M3 are...)",
+      "check: the mark scheme was corrected after review (M1 accepted alternatives \"0.00250 or 0.002503\": 0.403 ÷ 161 = 0.002503, so 0.0025 is fine, but the scheme should not...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "most of the original's numbers are still there (4, 18, 161): change the inputs"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "most of the original's numbers are still there (4, 18, 161): change the inputs"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "most of the original's numbers are still there (4, 18, 161): change the inputs"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-358",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 10,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: the solver raised a concern: Part (a)(iii) is fine, but Table 1 gives 4 carbon atoms for C4H8O3 as stated; there is no actual inconsistency apart from the question not specifying that ozone reaction product formula is realistic...",
+      "check: Compound A is now described in words rather than shown as a figure. The description gives C2 two H and C5 three H, which is correct for C5H10 (3+2+1+1+3=10). The original figure's displayed formula...",
+      "check: the mark scheme was corrected after review ((c)(ii) The mark scheme gives 104 for C4H8O3 with 48 for C. The correct Mr is 48+8+48 = 104, so the arithmetic is...)",
+      "check: the mark scheme was corrected after review ((a)(iii) C5H10 is wrong for the described structure: H count is 3+2+1+1+3 = 10, so C5H10 is actually correct; however...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: the solver raised a concern: The question statement gives a table with carbon as 3 atoms, which fits part (c)(ii), but the earlier stem describes a pentene; otherwise no real problem.",
+      "check: Compound A is now described in words rather than shown as a figure. The 3-carbon alkene and C3H6O3 are a consistent change of numbers, and the calculation involves the same steps."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-373",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 11,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: Mass of ions is given rather than concentration, so 'lowest concentration' in (c)(i) is judged by mass in the same 500 cm3 volume; this is acceptable but slightly loose. Also, the values of mass (mg)...",
+      "check: Table is now for 500 cm3 and the question asks about 200 cm3, so the scaling is the same one-step proportion as the original.",
+      "check: the mark scheme was corrected after review ((c)(iii) is wrong: 7.5 mg in 500 cm3 gives 7.5 × 200/500 = 3.0 mg, so 3.0 is correct. No fault in (c)(iii). However...)",
+      "check: the mark scheme was corrected after review ((c)(iii) 3.0 mg is wrong. Potassium is 7.5 mg in 500 cm3, so 200 cm3 contains 7.5 × 200/500 = 3.0 mg. This is correct...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: Table 1 gives masses not concentrations, but since all samples are 2000 cm3 the lowest mass corresponds to the lowest concentration, so no real problem. The masses given (mg in 2000 cm3) are...",
+      "check: Table is for 2000 cm3 and asks for 500 cm3, so the scaling is a one-step proportion as in the original.",
+      "check: the mark scheme was corrected after review ((c)(i) is wrong: the lowest positive ion in this table is mercury at 0.6 mg, which is correct, so no fault there....)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-382",
+   "class": "K",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      12
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Only the mass changes (7.40 g to 3.70 g). Fig. references are corrected from 4.1/4.2 to Fig. 1/Fig. 2, and the answer-line prompts are dropped from the steps."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      12
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Only the mass changes (7.40 g to 11.1 g). The numbers stay clean (0.0750 mol), and the Fig. references are corrected."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-388",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      14,
+      14
+     ],
+     "notes": [
+      "check: The (e) answer 1.128 g does not round as neatly, but the scheme accepts 1.13 g, so the difficulty is essentially unchanged."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-395",
+   "class": "M",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "check: a calculation part has no `working`, so its arithmetic was not re-run by code",
+      "pictures: 1 redrawn, 1 kept unchanged, 1 described in words",
+      "check: Only the data values and ΔH change. Fig. 3 is now described in words, and the figure numbers are renumbered. All parts and mark allocations are unchanged."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "check: a calculation part has no `working`, so its arithmetic was not re-run by code",
+      "pictures: 1 redrawn, 1 kept unchanged, 1 described in words",
+      "check: Only the data values and ΔH change. Fig. 3 is now described in words, and the figure numbers are renumbered. All parts and mark allocations are unchanged."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-403",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: Part (b) now scales water up to a larger volume rather than down (500 to 200 cm3 is still a reduction, fine); the numbers are tidy and the step count is unchanged."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: the solver raised a concern: Part (a)(ii) is slightly ambiguous: the incomplete combustion product could be particulates (carbon), but carbon monoxide would also fit if it were listed; from the given list only particulates fits.",
+      "check: judged easier than the original (Part (b) gives 2.25 mg, which is not a tidy one-decimal answer. The calculation is still one step, so difficulty is essentially the same...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-406",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: corrected after the checks found: the text refers to Table 1, but no table is given",
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: corrected after the checks found: the text refers to Table 1, but no table is given",
+      "the original's picture is printed unchanged",
+      "check: Part (a)(ii) scales the mass down (1200 to 500 cm3) rather than up as in the original; the proportion skill is the same and the answer is a clean 10.0 g."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-422",
+   "class": "K",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: (a)(ii) The stated total of 32.0 g does not match the sum of the masses in Table 1 (24.0+4.5+2.0+1.5 = 32.0, which is consistent), but the name of MgSO4 is blank in the table, which is fine as it is..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-434",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 10,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (d)(ii): the working gives -20, which no mark point shows: check the science and the arithmetic",
+      "check: Only the bond energy values have changed; every part and step matches the original.",
+      "check: the mark scheme was corrected after review ((d)(ii) M1 should be 170 + 220 = 390, which is correct. M2 is 2 × 205 = 410, which is also correct. M3 should be 390 −...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (d)(ii): the working gives -15, which no mark point shows: check the science and the arithmetic",
+      "check: Only the bond energy values have changed; every part and step matches the original."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-439",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Part (c) needs the student to complete a printed electron-shell diagram, which cannot be redrawn or replaced by words. The numbers 2 and 8 are electron-shell capacities, which are fixed chemistry and ",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-444",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 16,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: The equation in (a)(i) is given with 12FeS2, which is not the simplest ratio (gives 33, 24 and 6, which is fine but unusual); otherwise nothing is wrong.",
+      "check: The balancing coefficient is changed from 4 to 12 (a multiple), so the balancing is a little less natural than the original, though the steps are the same. In (d) the mass is 6.30 g, giving 0.075 mol..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (a)(i) 16FeS2 + 44O2 → 32SO2 + 8Fe2O3 is not balanced: oxygen on the left is 88 atoms but on the right is 64 + 24 = 88, so oxygen balances, but Fe on the left..."
+     ],
+     "solve": "agree",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The starting coefficient is 16 instead of 4, so the balancing involves larger numbers, though the steps are the same. The (d) mass of 2.52 g gives 0.030 mol and 720 cm3.",
+      "check: the mark scheme was corrected after review ((a)(i) '16FeS_{2} + 44O_{2} → 32SO_{2} + 8Fe_{2}O_{3}' is wrong: oxygen atoms on the right are 64+24=88, so O_{2}...)",
+      "check: the mark scheme was corrected after review ((a)(i) 16FeS2 + 44O2 → 32SO2 + 8Fe2O3 is wrong: with 8Fe2O3 there are 16 Fe, which matches 16FeS2, but the O atoms on...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The coefficient of FeS2 is changed from 4 to 12, so the balancing is scaled up threefold but is no harder in method. The mass is changed to 6.72 g and still gives a tidy 0.08 mol."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "concern",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: In part (a)(i) the equation starts with '20FeS2', which appears to be a typo for 4FeS2; the usual balanced equation is 4FeS2 + 11O2 → 8SO2 + 2Fe2O3.",
+      "check: The coefficient of FeS2 is changed from 4 to 20, so the balancing is scaled up fivefold but is no harder in method. The mass is changed to 2.52 g and still gives a tidy 0.03 mol."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-446",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 9,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (c)(i) is worth 2 marks but has 1 mark points: give one mark point per mark; part (e)(iii): the working gives -10, which no mark point shows: check the...",
+      "check: Only the bond energy values change. The enthalpy change is now -10 kJ/mol, so the sign is still negative like the original (exothermic)."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (c)(i) is worth 2 marks but has 1 mark points: give one mark point per mark",
+      "check: The bond energies change so that ΔH is positive (+70, endothermic), whereas the original answer was negative (exothermic). This tests the sign more fully but does not alter the steps. The values are..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-457",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (In (a)(i) the highest-concentration negative ion is now hydrogencarbonate (9.0 mg). In the original it was nitrate, so the answer differs...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-465",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: the mark scheme was corrected after review ((a)(iv) 1.5 mg is wrong: 4.5 mg in 300 cm3 gives 4.5 × 100/300 = 1.5 mg, which is correct, so no fault. Highest...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: The 250 cm3 from 800 cm3 gives a less simple ratio (250/800) than the original, though the answer is a clean 2.0 mg."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-473",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      12,
+      14
+     ],
+     "notes": [
+      "check: the solver raised a concern: Step 1 is inconsistent: 0.00800 mol of NaOH in 25.0 cm3 gives 0.320 mol/dm3, but the acid volume of 40.0 cm3 is a lot for a 0.100 mol/dm3 acid; this is still consistent though. Also, part (g) wording...",
+      "check: Mark scheme has a stray empty '(h) [0]' line, which is harmless. Numbers are less round (0.320 mol/dm3, 40 cm3), but the steps are the same."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      13,
+      14
+     ],
+     "notes": [
+      "check: Mark scheme has a stray empty '(h) [0]' line, which is harmless. The steps are the same as in the original."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-478",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      13,
+      13
+     ],
+     "notes": [],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-481",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-11",
+   "class": "A",
+   "figures": 0,
+   "applicable": false,
+   "reason": "The question tests recall of one named industrial process (the Haber process, its conditions and iron catalyst) and a fixed reaction, so changing the setting or substances would make it a different qu",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-31",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The electron diagrams are replaced by text cards giving shell occupancies. This is equivalent, but students no longer interpret a drawn diagram."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The electron diagrams are replaced by a text description of shell occupancies, and the letters are reordered. The content is equivalent, but students no longer interpret a drawn diagram."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-49",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question tests the electrolysis of aqueous sodium chloride, which is shown and labelled in the unchanged Fig. 1, and it has no numbers to change, so a new setting would need different substances a",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-67",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: (a)(iv) is ambiguous: the question says a charge of 1–, but several formulae contain ions with 1– charge (e.g. Cl– in NaCl); CaCO3, CuSO4 and oxides have 2– ions. Also (a)(ii) and (a)(iii) both have...",
+      "check: Part (b) now asks for outer-shell electrons only, which matches the mark scheme. Part (c) adds context about acidic soil that hints at the answer, which makes it slightly easier."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Part (c) adds context about neutralising acidic waste that hints at the answer, which makes it marginally easier. Part (a)(iv) says 'negative ion with a single charge', which is equivalent to the..."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-88",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: the solver raised a concern: The graph in Fig. 1 is a blank grid that cannot be plotted in text, so part (c) is described in words rather than drawn.",
+      "check: skills or steps differ from the original (Part (c) gives numerical temperatures (240, 218, 80, 60 °C), so students no longer interpret the labels A, X, Y, B. The original also...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (Part (c) uses numerical temperatures (130, 118, 17, 5 °C) in place of the labels A, X, Y, B, and the part of the graph already drawn in the...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-109",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (Added clues give away answers: 11 electrons (sodium), 'found in sand' (silicon), 'blown through ... converter' (oxygen), 'blue anhydrous...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (Mild extra hints: 'one electron in outer shell', 'blast furnace', 'carbon and sulfur' impurities, 'the metal'. Part (i) 'carbon and sulfur'...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-136",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The original mark scheme gives D for (a)(ii) (propene), which is wrong because propene is unsaturated. Variant 1 correctly gives C. The original scheme's error is not carried into the variant."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The table rows are reordered and the compound labels are shuffled, which is harmless. The 'laboratory solvent' wording in (b) adds no new demand."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-160",
+   "class": "W",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 9,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: the mark scheme was corrected after review (Part (b): Q is 7 °C/g, but the others are P 5.5, R 5, S 4.5 °C/g, which matches the scheme. No error.)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "the original's picture is left out and described in words",
+      "check: The can is aluminium rather than copper, and the mat is heat-proof; neither affects the skills tested.",
+      "check: the mark scheme was corrected after review (Part (b): Y is 13/3 = 4.33 °C/g, which the scheme gives as 4.3, so this is fine. The others are W 4, X 5.5 and Z 4, so...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-178",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      7
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (Part (b)(i) changes the command word from 'Give the meaning' to 'Explain what the symbol means', though the one-mark answer is the same, so...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-206",
+   "class": "A",
+   "figures": 0,
+   "applicable": false,
+   "reason": "The question tests the blast furnace extraction of iron, iron ore, rusting and iron(II) chloride, so the setting is the science itself and cannot be changed without making it a different question.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-228",
+   "class": "K",
+   "figures": 2,
+   "applicable": false,
+   "reason": "The pictures fix the substances (a methane dot-and-cross outline and a sulfur dioxide gas jar with acidified potassium manganate(VII) filter paper), and the question has no numbers, so the setting can",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-255",
+   "class": "A",
+   "figures": 0,
+   "applicable": false,
+   "reason": "The question tests recall of the named Haber process and the manufacture of nitric acid (sources, conditions, catalyst), so the setting is the point and cannot be changed without changing the question",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-276",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      9
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Part (a) command word changed from 'State' to 'Give', which is equivalent in demand."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-299",
+   "class": "A",
+   "figures": 0,
+   "applicable": false,
+   "reason": "This is a recall question whose setting (the blast furnace, photosynthesis, acid-base indicators) is the content being tested, so changing the context would change the question rather than rewrite it.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-325",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 22,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (Part (c) changes the context to cooking pans, and the stem now gives thermal conductivity, so the answer is no longer the same (ductile)....)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (f) The order calcium, magnesium, zinc, copper, silver is wrong. Calcium is more reactive than magnesium, so it should be calcium, magnesium, zinc, copper..."
+     ],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (Part (e) changes the command word from 'Describe' to 'Explain'. Part (c) is a different context (water pipes), and its stem gives 'does not...)",
+      "check: the mark scheme was corrected after review ((c) accepts 'malleable', but the stem already says copper is malleable, so this should not be credited. 'does not...)",
+      "check: the mark scheme was corrected after review ((c) lists 'good thermal conductor is NOT accepted' and 'unreactive with air or oxygen (accept does not react with...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (f) is worth 2 marks but has 1 mark points: give one mark point per mark",
+      "the original's picture is printed unchanged",
+      "check: Part (f) uses a different set of metals (calcium, copper, magnesium, silver, zinc) but still tests the reactivity series at the same level. Part (a) says 'any one of' for each mark, which is fine."
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: In (f), the 1-mark alternative 'sodium, aluminium, copper, iron, gold' is not a single adjacent swap error, but it is, so that is fine; however the mark scheme..."
+     ],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (f) is worth 2 marks but has 1 mark points: give one mark point per mark",
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (Part (e) changes the command word from 'Describe' to 'Explain, using the equation', and (a) and (c) use 'Give' instead of 'State'. Part (f)...)",
+      "check: the mark scheme was corrected after review (Part (f) order is correct (sodium, aluminium, iron, copper, gold). However, the part (a) scheme gives 'high melting...)",
+      "check: the mark scheme was corrected after review ((f) Partial credit is wrong: 'award 1 mark if only one metal is in the wrong position or two neighbouring metals are...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-347",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question tests recall about named substances and processes (glucose, photosynthesis, fermentation, ethanol from ethene) and the unchanged Fig. 1 shows ethanol, so the setting cannot be changed wit",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-370",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: The table times are reordered (16, 32, 64), so the concentrations run 2.0, 1.0, 0.5 rather than the original order. The question still has the same task and the same one-mark answer."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-392",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: The rows of Table 1 are in reverse order, and (c)(iii) asks about the colour of the solution rather than its appearance. This does not change the demand."
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-417",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: skills or steps differ from the original (Part (a)(iii) changes the command word from 'Describe' to 'Explain', and (b)(ii) from 'Name' to 'Suggest'. The mark scheme still only...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-441",
+   "class": "A",
+   "figures": 0,
+   "applicable": false,
+   "reason": "The question is a recall task on a fixed list of named substances, so the substances are the setting; changing the context would mean changing the substances and therefore the science being tested.",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-484",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question tests named details of aluminium extraction (bauxite, cryolite, carbon electrodes, the Fig. 1 cell) and fixed substances, so changing the setting would change the chemistry or break the u",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-122",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (The graph is changed from mass of reaction mixture to loss in mass, so students read a loss and the new line starts at 0 and rises. This...)"
+     ],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (The graph is changed from mass of the mixture to loss in mass, so the sketch starts at 0 and rises. Part (c) uses 'State' rather than...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-215",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [],
+     "kind": "context"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: skills or steps differ from the original ((b)(ii) command word changed from 'State' to 'Explain', although the mark scheme still awards 1 mark for a simple statement. In (c)(i)...)"
+     ],
+     "kind": "context"
+    }
+   ]
+  },
+  {
+   "kind": "context",
+   "id": "p4-323",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Every part tests specific substances (the sulfur-34 atom, sulfur dioxide, the compound S_{2}F_{2}O_{5} shown in the fixed picture, and Na_{2}S_{2}O_{7}), so the setting cannot change substantially wit",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "context",
+   "id": "p4-439",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question is about specific substances (the alkali metals, rubidium isotopes, Na_{2}S), so changing the setting would change the chemistry, and part (c) needs the student to complete a printed elec",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "both",
+   "id": "p4-20",
+   "class": "K",
+   "figures": 1,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "both",
+   "id": "p4-74",
+   "class": "B",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 20,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (e) The scheme is contradictory: 'reverse order scores 0' conflicts with the original's allowance, and 'silver first and magnesium last' with 'accept one mark..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: The graph now plots total decrease in mass rather than mass of mixture, so the 1.0 g reading is simpler. The answer 44 s is consistent with the data.",
+      "check: the mark scheme was corrected after review ((e) The 'reverse order' alternative (magnesium < iron < nickel < silver) is wrongly written as scoring 1 mark; this...)",
+      "check: the mark scheme was corrected after review ((d) 0.30 g is wrong. 72/120 × 0.50 = 0.30 g is correct, so no fault there. In (e), the scheme's 'reverse order scores...)"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (Part (b) uses a lower concentration (a less steep line) and part (c) reverses the effects (cooling lowers rate, powder raises rate). The...)"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (d) 0.125 g is wrong. 30/72 × 0.30 = 0.125 g, which is arithmetically correct, so this is fine. (e) says 'iron then zinc' and the order copper, iron, zinc..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: Variant changes the graph to a decrease-in-mass plot with a blank Fig. 2 for part (b), which is a presentation change only. In (c) the command word is 'State' rather than 'Describe'.",
+      "check: the mark scheme was corrected after review ((e) The order is wrong for the observations in this variant's table. Iron (bubbles produced slowly) is less reactive...)",
+      "check: the mark scheme was corrected after review ((d) 30/72 × 0.30 = 0.125 g is correct, so no error. The (b) mark scheme is fine. In (e) the mark scheme omits the...)"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: Graph reframed as decrease in mass, with a blank Fig. 2 provided for (b). Otherwise the same skills."
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-111",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "check: The 'nitrogen loses oxygen' answer in (d)(ii) and the balancing are inherited from the original. Note that 12H2O needs 6NO2 + 8NH3 → 7N2, which balances (O: 12=12, H: 24=24, N: 14=14)."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      15,
+      15
+     ],
+     "notes": [
+      "check: (d)(ii) now says 'Explain, using the equation', and (c)(iii) says 'Describe' instead of 'State', which are slight command word changes, though the mark scheme and demand are essentially unchanged."
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-124",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the mark scheme was corrected after review ((a)(iii) 12.0 g is wrong: sodium in 150 cm3 = 40.0 × 150/500 = 12.0 g. This is correct, so no fault here.)"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: The figure's displayed structure for glycerol is not described exactly as the text states, but it is consistent enough to answer. The table also omits the name of Mg²⁺ and the formula SO4²⁻ name..."
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-147",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      21,
+      21
+     ],
+     "notes": [
+      "check: The final step no longer shows a '... g/dm3' answer line, but this is a formatting difference only. The pH range accepted is 8 to 11, a slightly narrower upper bound than the original (up to 12)..."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      21,
+      21
+     ],
+     "notes": [
+      "check: the solver raised a concern: The question says calcium hydroxide forms a weakly alkaline solution, but it is a strong base in the sense that it fully dissociates; this is minor. Also the 0.666 g/dm3 result is lower than typical...",
+      "check: Same structure as the original with different numbers; the 0.666 g/dm3 answer is fine. Context is changed to a museum workshop."
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-189",
+   "class": "K",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 13,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "every calculated answer is the same as the original's: the values did not change"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      22,
+      22
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: the solver raised a concern: The Fig. 1 diagram is ambiguous: the Na and O circles show only two electrons each, so the outer shells to be completed are not drawn.",
+      "check: The (b)(iii) question now asks for a 'balanced' equation, which slightly cues students. The mark scheme also adds an accepted range (12, 13 or 14) for (c)(ii) that the original did not give."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      22,
+      22
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Mark scheme accepts pH 12 to 14, a slight widening from the original's pH 14. Fine as a strong alkali range, though the original is stricter. The (c)(iv) numbers change (0.575 g, 200 cm3) but the..."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "agree",
+     "score": [
+      21,
+      22
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: Mark scheme accepts pH 12 to 14, wider than the original's pH 14. The (c)(iv) numbers change (0.805 g, 250 cm3) but the steps are the same."
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-215",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (Part (d)(i) command word changed from 'State' to 'Explain' (still a 1-mark recall answer). The scheme's (c)(iii) working is not shown and...)",
+      "check: the mark scheme was corrected after review ((c)(iii) 1.08 mg is wrong: 3.6 mg per 500 cm3 gives 3.6 x 150/500 = 1.08 mg. This is correct, so no fault; the scheme...)"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (Part (d) context is changed to a liquid fuel, which is slightly odd but does not change the skill tested. Part (c)(iii) uses a 100 cm3...)"
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-251",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: Part (c) uses oxide ion (8 protons, 10 electrons), a negative ion rather than the original's positive ion, but the skills and steps are unchanged. The (b)(ii) question refers to 'Table 1' while the..."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: Bromine is not a Period 3 element but it is used only in the isotope calculation, so this is fine. Part (c) uses a sodium ion, as in the original it is a positive ion; the skills and steps are..."
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-275",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "check: The (b)(iii) stem now gives a description of a neutral solution, which makes the question slightly more scaffolded. The distractor pH values are also more widely spaced.",
+      "check: the mark scheme was corrected after review ((a)(iii) 16.8 ng is wrong. 28.0 × 150/250 = 16.8 is correct only if 250 cm3 is the base, which it is, so 16.8 is right....)"
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-308",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      16,
+      16
+     ],
+     "notes": [],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      16,
+      16
+     ],
+     "notes": [
+      "check: skills or steps differ from the original (Part (b) command word changed from 'State' to 'Explain' for a 1-mark recall item, and (d)(ii) now asks which indicator shows the 'most...)"
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-348",
+   "class": "A",
+   "figures": 0,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "both",
+   "id": "p4-383",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      17,
+      17
+     ],
+     "notes": [
+      "check: the solver raised a concern: The question in (d) is slightly ambiguous: there are several valid answers, for example ethane, propene, ethanol, propanoic acid."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      17,
+      17
+     ],
+     "notes": [],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-422",
+   "class": "K",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is printed unchanged"
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      12,
+      12
+     ],
+     "notes": [
+      "the original's picture is printed unchanged",
+      "check: The table masses sum to 33.0+4.8+3.1+1.6 = 42.5 g, which matches the stated total. 42.5/2500 x 1500 = 25.5 g, so this is consistent."
+     ],
+     "kind": "both"
+    }
+   ]
+  },
+  {
+   "kind": "both",
+   "id": "p4-440",
+   "class": "W",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Part (b) has a fixed answer of 14 (the CH2 difference between C2H4 and C3H6), which cannot change by 10% without changing the chemistry. The setting is also the substances themselves (ethene, its hydr",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "both",
+   "id": "p4-473",
+   "class": "A",
+   "figures": 0,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      13,
+      14
+     ],
+     "notes": [
+      "check: the solver raised a concern: Part (g) is ambiguous: the question implies the colour is due to the indicator but the mark scheme answer is not stated; also methyl orange colour change direction is not given in the question."
+     ],
+     "kind": "both"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      13,
+      14
+     ],
+     "notes": [],
+     "kind": "both"
+    }
+   ]
+  }
+ ],
+ "usd": 9.323
+}
