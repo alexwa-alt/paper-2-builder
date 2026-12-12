@@ -677,3 +677,11 @@ kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4p
 .alt-pics { display: flex; flex-direction: column; gap: .4rem; margin: .3rem 0; }
 .alt-pic { display: block; max-width: min(100%, 560px); height: auto; border: 1px solid #d0d5dd; background: #fff; }
 .alt-notes { color: #8a5a00; }
+/* Side-by-side review: the original stays in view on the left while the rewrites scroll on the right (stacked on a narrow screen). */
+.alt-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin: .5rem 0; }
+.alt-left { position: sticky; top: .5rem; align-self: start; max-height: calc(100vh - 1rem); overflow: auto; }
+.alt-side .alt-pic { max-width: 100%; }
+.alt-side:not(.show-ms) .alt-ms { display: none; }
+.alt-mstoggle { margin: .3rem 0; }
+.alt-variant mark { background: #fff2b3; padding: 0 1px; border-radius: 2px; }
+@media (max-width: 900px) { .alt-side { grid-template-columns: 1fr; } .alt-left { position: static; max-height: none; } }

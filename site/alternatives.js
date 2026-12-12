@@ -59,8 +59,13 @@ window.AltTests = (() => {
      be rewritten (checked text, not fixed): {id, key, base, no (number in the test)}. use / no: variant ids the teacher accepted /
      rejected. book: the variant bank as last read (null until read). */
   const ai = { kind: "", rows: [], books: {}, idx: {}, bases: new Map(), est: null, need: [], busy: false, status: "", error: "", usage: null,
-               use: new Set(), no: new Set(), abort: null,
+               use: new Set(), no: new Set(), abort: null, ms: new Set(),
                listOf(r) { return AltAI.stored(ai.books[r.bank], r.id, r.base, ai.kind); } };
+  /* The text with every word that is not in the original wrapped in <mark>, so the changes stand out (numbers, new objects). */
+  function hl(text, ref) {
+    const known = new Set(String(ref || "").toLowerCase().split(/\s+/).map((w) => w.replace(/[.,;:()]+$/, "")));
+    return String(text).split(/(\s+)/).map((w) => (/^\s*$/.test(w) || known.has(w.toLowerCase().replace(/[.,;:()]+$/, "")) ? markup(w) : `<mark>${markup(w)}</mark>`)).join("");
+  }
   const markup = (t) => esc(t).replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>");
   const $ = (sel) => document.querySelector(sel);
 
@@ -151,6 +156,12 @@ window.AltTests = (() => {
   }
 
   function onInput(e) {
+    if (e.target.dataset && e.target.dataset.ms !== undefined) {          // show or hide the mark schemes, no redraw needed
+      if (e.target.checked) ai.ms.add(e.target.dataset.ms); else ai.ms.delete(e.target.dataset.ms);
+      const side = e.target.closest(".alt-aiq").querySelector(".alt-side");
+      side.classList.toggle("show-ms", e.target.checked);
+      return;
+    }
     if (e.target.id === "alt-shuffle") cfg.shuffle = e.target.checked;
     else if (e.target.id === "alt-numbers" || e.target.id === "alt-context") cfg[e.target.id.slice(4)] = e.target.checked;
     else if (e.target.dataset && e.target.dataset.use !== undefined) {
@@ -319,22 +330,22 @@ window.AltTests = (() => {
       const notes = (v.notes || []).length ? `<p class="small alt-notes">${(v.notes || []).map(esc).join("<br>")}</p>` : "";
       return `<div class="alt-variant${on ? " accepted" : ""}${off ? " rejected" : ""}">
         <div class="alt-pics">${imgs(v.pages, true)}</div>
-        <details><summary>Mark scheme for this version</summary><div class="alt-pics">${imgs(v.ms, true)}</div></details>
+        <div class="alt-ms"><p class="muted small">Mark scheme for this version</p><div class="alt-pics">${imgs(v.ms, true)}</div></div>
         ${changed}${notes}${head}${use}</div>`;
     }
     const q = (v.quantities || []).map((x) => `${esc(x.name)}: ${esc(x.old)} → ${esc(x.new)} ${esc(x.unit || "")}`).join("; ");
     return `<div class="alt-variant${on ? " accepted" : ""}${off ? " rejected" : ""}">
-      <p class="alt-vstem">${markup(v.stem)}</p>
-      <ol class="alt-vopts" type="A">${v.options.map((o, k) => `<li${"ABCD"[k] === v.answer ? ' class="right"' : ""}>${markup(o)}</li>`).join("")}</ol>
+      <p class="alt-vstem">${hl(v.stem, r.rec.stem)}</p>
+      <ol class="alt-vopts" type="A">${v.options.map((o, k) => `<li${"ABCD"[k] === v.answer ? ' class="right"' : ""}>${hl(o, r.rec.options.join(" "))}</li>`).join("")}</ol>
       <p class="muted small">${q ? `Values: ${q}. ` : ""}Answer ${esc(v.answer)}.</p>${head}${use}</div>`;
   }
 
   function originalCard(r) {
     if (r.structured) {
-      return `<div class="alt-orig"><p class="muted small">Original</p><div class="alt-pics">${imgs(r.q.pages, false)}</div>
-        <details><summary>Original mark scheme</summary><div class="alt-pics">${imgs(r.q.ms, false)}</div></details></div>`;
+      return `<div class="alt-orig"><p class="muted small"><b>Original</b></p><div class="alt-pics">${imgs(r.q.pages, false)}</div>
+        <div class="alt-ms"><p class="muted small">Original mark scheme</p><div class="alt-pics">${imgs(r.q.ms, false)}</div></div></div>`;
     }
-    return `<div class="alt-orig"><p class="muted small">Original</p><p class="alt-vstem">${markup(r.rec.stem)}</p>
+    return `<div class="alt-orig"><p class="muted small"><b>Original</b></p><p class="alt-vstem">${markup(r.rec.stem)}</p>
       <ol class="alt-vopts" type="A">${r.rec.options.map((o, k) => `<li${"ABCD"[k] === r.q.answer ? ' class="right"' : ""}>${markup(o)}</li>`).join("")}</ol></div>`;
   }
 
@@ -365,8 +376,11 @@ window.AltTests = (() => {
         <button type="button" id="alt-ai-accept">Accept all that the second AI confirmed</button></p>`);
       parts.push(withVariants.map((r) => `<details class="alt-aiq" data-q="${esc(r.key)}" ${acceptedFor(r).length ? "" : "open"}>
         <summary>Question ${r.no} (${esc(window.PaperPDF.refOf(r.q))}): ${plural(ai.listOf(r).length, "variant")}, ${acceptedFor(r).length} accepted</summary>
-        ${originalCard(r)}
-        ${ai.listOf(r).map((v) => variantCard(v, r)).join("")}
+        ${r.structured ? `<label class="check alt-mstoggle"><input type="checkbox" data-ms="${esc(r.key)}" ${ai.ms.has(r.key) ? "checked" : ""}> <span>Show mark schemes</span></label>` : ""}
+        <div class="alt-side${ai.ms.has(r.key) ? " show-ms" : ""}">
+          <div class="alt-left">${originalCard(r)}</div>
+          <div class="alt-right"><p class="muted small"><b>Rewritten</b>${r.structured ? "" : " (new words are highlighted)"}</p>${ai.listOf(r).map((v) => variantCard(v, r)).join("")}</div>
+        </div>
         <button type="button" class="ghost" data-regen="${esc(r.bank)}/${esc(r.id)}" ${ai.busy ? "disabled" : ""}>Write new variants for this question</button></details>`).join(""));
     }
     const nothing = ai.rows.filter((r) => !ai.listOf(r).length && AltAI.notApplicable(ai.books[r.bank], r.id, r.base, ai.kind));
