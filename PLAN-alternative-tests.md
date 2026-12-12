@@ -7,6 +7,14 @@ in the normal way, a **Make Alternatives** button (under **Preview paper**) open
 alternative versions that are equally hard, cover the same syllabus points and carry the same marks, but cannot be
 beaten by "what did you get for question 4?".
 
+## Decisions so far
+
+- **Start with Phase 1** (shuffle only, no AI), then add the AI options after a trial with two colleagues.
+- **Internal assessment only.** Alternatives are never published on the site.
+- **AI engine: Claude** (the site's existing Claude job setup and `CLAUDE_API_KEY` secret).
+- **Daily cost cap: to be confirmed.** Build the cap in as a setting in `config.yaml`; the value is still to decide.
+- **Regenerate data for graph and table questions is in scope** as its own option (see below).
+
 ## What the existing code tells us (these drive the design)
 
 1. **It is a static website** (GitHub Pages, plain JavaScript in `site/`), not a Moodle plugin. The output is a PDF or
@@ -33,7 +41,8 @@ beaten by "what did you get for question 4?".
 | MCQ with checked text (no diagram) | Yes; options shuffle too (exists) | Yes, as text | Yes, as text |
 | MCQ, picture only | Order only (options are locked in the picture) | Phase 3 (AI reads picture first) | Phase 3 |
 | Structured (Paper 4/6), text only | Order within a section | Yes, new mark scheme written | Yes |
-| Any question with a diagram, graph or table | Order only | **Not in v1.** Numbers are drawn into the picture | **Not in v1** (picture would no longer match) |
+| Table of data (text-only), no drawing | Yes (order) | Yes, as text | Yes | 
+| Graph, or any question with a diagram | Order only | **Not in v1.** Numbers are drawn into the picture | **Not in v1** (picture would no longer match) |
 
 The view must say plainly, per question, what happened ("rewritten", "kept as original: contains a diagram") so
 teachers are never surprised. Diagram questions are the biggest gap; Phase 4 addresses them.
@@ -46,7 +55,9 @@ Make Alternatives opens a full-page view (same pattern as `#preview`), top to bo
    - Shuffle question order
    - AI numerical rewriting
    - AI context shifting
-   - Later, as the ideas below are built: swap which quantity is unknown; new distractors; new data set.
+   - AI data regeneration (questions built on a table or graph get a new, similar data set, and the answer is
+     re-worked from it)
+   - Later, as the ideas below are built: swap which quantity is unknown; new distractors.
 2. **How many alternatives** (number spinner, min 1, max 3). Versions are labelled B, C, D; the original is A.
 3. **Which questions** (a list with one row per question, each showing what will be possible, from the table
    above, and a tick to exclude a question, for example one that must stay identical for an exam board reason).
@@ -77,6 +88,8 @@ New files (names follow the existing layout):
 | `site/alternatives.js` | The view: options, estimate, sending the job, polling, review screen, export hand-off |
 | `site/alternatives.css` rules in `styles.css` | Layout |
 | `site/typeset.js` (generalised from `mcqtext.js`) | Draw a text question (stem, parts (a)(i), tables of text, marks, answer lines) in the exam look. Needed because rewritten questions have no picture |
+| `site/chartdraw.js` | Draw an exam-style graph from data (Phase 4) |
+| `scripts/alternatives/datagen.py` | Run the AI's data-generating function and compute answers from the data |
 | `scripts/alternatives/run.py` | Reads the request, loops over questions and versions, calls AI, runs checks, writes the encrypted result |
 | `scripts/alternatives/prompts.py` | The AI instructions (numerical, context) and the JSON answer shape |
 | `scripts/alternatives/verify.py` | The checks below |
@@ -116,6 +129,24 @@ suitable for the age group, avoids culturally narrow references (this is an inte
 blind-solve check above confirms the same method gets the same marks. For explain-type questions the mark scheme
 is rewritten and flagged "needs close checking".
 
+### Data regeneration (tables and graphs)
+Typical targets: Paper 6 practical questions and Paper 4 data-handling questions ("plot the graph", "find the
+gradient", "which reading is anomalous", "state the relationship").
+1. The AI describes the **relationship** the original data shows (directly proportional, linear with a positive
+   intercept, inverse square, exponential decay, with one anomalous point, and so on) and proposes new constants.
+2. A **Python function written by the AI generates the new data** from those constants. We run it ourselves, so the
+   numbers come from code, not from the AI typing them. Noise is seeded, so a version can be reproduced exactly.
+3. The answer is **computed from the data**, not typed by the AI: gradient by least squares, value read off the
+   line, the anomalous point's position, the percentage uncertainty, and so on.
+4. Checks: the same relationship still holds (fit the data and compare the form), the same number of readings,
+   the same units and decimal places, similar scatter (so it is not suddenly easier to draw a line of best fit),
+   the anomaly (if any) is still clearly an anomaly, the final answer differs from the original, and a blind
+   second-AI solve agrees with the computed answer.
+5. **Drawing:** a table of numbers is typeset as text (Phase 3). A graph question shows a drawn graph, so the site
+   needs a small chart drawer (axes, ticks, points, optional line of best fit, in the exam style, black and white).
+   Where the question asks students to draw their own graph, only the data table needs to change (easy). Where the
+   graph is given and students read from it, the new graph is drawn by the site (Phase 4).
+
 ### Equivalence audit (AI, one call per version)
 After all versions exist, one AI pass compares them: same syllabus points, same total marks, similar difficulty,
 and no question that accidentally became easier or harder. It reports a table the teacher sees on the review screen.
@@ -131,12 +162,13 @@ before sending; a daily cap in `config.yaml` (like the existing `max_runs_per_da
    Absorb the old "MCQ shuffled copy" checkbox.
 2. **Text questions with AI.** New workflow and scripts; numerical rewriting and context shifting for questions
    that already have text (checked MCQ text first); verification checks; review screen; generalised typesetter.
-3. **Picture-only questions.** The AI reads the picture (vision) into text with two independent readings that must
+3. **Picture-only questions and data tables.** The AI reads the picture (vision) into text with two independent readings that must
    agree, as `scripts/mcq_transcribe.py` already does for Paper 2; then the Phase 2 pipeline. Extends coverage to
-   Paper 4 and Paper 6 text-only questions.
-4. **Diagrams and data.** Re-draw simple diagrams from a description (the circuit code in
-   `scripts/generator/circuits.py` is a start), regenerate graphs and tables from changed data, keep a variant
-   as "original" if it cannot be drawn.
+   Paper 4 and Paper 6 text-only questions. **Data regeneration for table questions** (no drawn graph) lands here,
+   because it needs the picture-reading step and the generalised typesetter.
+4. **Graphs and diagrams.** The chart drawer, so **data regeneration also covers questions with a given graph**;
+   re-draw simple diagrams from a description (the circuit code in `scripts/generator/circuits.py` is a start);
+   keep a question as "original" if it cannot be drawn.
 5. **Extras from the ideas list** (below), chosen after teachers have used 1 to 3.
 
 Each phase ships on its own and is useful on its own. A pilot on one real unit test with two colleagues (as the
@@ -148,17 +180,19 @@ repo's other features have done) should come before Phase 3.
   checking fast or teachers will skip it. This is the main thing to test with real users.
 - **Equal difficulty is a judgement.** "Same marks" is easy to check; "same difficulty" is not. Expect to tune.
 - **Past-paper copyright and exam-board rules.** The bank is Cambridge past-paper material. Alternatives derived
-  from it are for internal school assessment only; do not publish them on the site.
+  from it are for internal school assessment only (agreed); do not publish them on the site, and keep results
+  encrypted and out of the public repository's readable files.
 - **Moodle.** The site cannot write into Moodle. Files are uploaded by hand, or later the Moodle quiz import
   formats (GIFT/XML) could be added to `PLAN-export-formats.md`.
-- **Decisions needed from you** (see end of the chat reply).
+- **Still to decide:** the daily cost cap.
+- **Data questions are the hardest to keep equal in difficulty** (scatter, anomalies, line-of-best-fit judgement),
+  so expect Phase 3/4 data regeneration to need a real-class pilot.
 
 ## Suggested extra AI features (for discussion, ranked by value for effort)
 
 1. **Swap the unknown** ("given v, find p" becomes "given p, find v"): same physics, different working and answer.
 2. **New wrong answers for MCQ**: rewrite the three distractors around the same misconceptions so "it was C" and
    "it was the one about doubling" stop transferring.
-3. **Regenerate data for graph and table questions**: different measurements for the same experiment.
 4. **Leak test (red team)**: give an AI a student's "recollection" of version A (the answer, a rough description) and
    ask it to answer the same question in version B. If the hint helps a lot, the variant is too similar and is redone.
 5. **Similarity score between versions**, shown on the review screen so teachers see how different they really are.
