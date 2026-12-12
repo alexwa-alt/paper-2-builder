@@ -323,3 +323,30 @@ def test_zero_mark_lead_in_part_shows_no_mark_label():
     html = grender.structured_html(q, []) if hasattr(grender, "structured_html") else None
     assert html is not None
     assert "[0]" not in html and "[1]" in html
+
+
+def test_powers_of_ten_are_accepted_in_working():
+    from alternatives import verify
+    assert verify.evaluate("13/(1.6*10^(-19))", {}) == pytest.approx(8.125e19)
+    assert verify.evaluate("3*10^8", {}) == 3e8
+    with pytest.raises(verify.Unsafe):
+        verify.evaluate("9^9999", {})
+
+
+def test_figure_labels_are_not_numbers_to_change():
+    orig = {"context": "On Fig. 1.1, sketch the graph. See Table 1.", "tables": [], "parts": [{"label": "(a)", "marks": 1, "text": "Use Fig. 1.2."}]}
+    assert sv._numbers(orig) == []
+
+
+def test_figure_rules_are_added_only_for_questions_with_figures():
+    from alternatives import structured_prompts as sp
+    assert "FIGURES" not in sp.rules("numbers", "Physics")
+    text = sp.rules("numbers", "Physics", True)
+    assert "FIGURES" in text and "thermistor" in text and "line 'straight' ONLY" in text
+
+
+def test_a_worked_line_in_working_is_read_as_its_expression():
+    assert sv.clean_working("100 × (45 + 20) ÷ 2 = 3250", ["A1: 3250 m"])[0] == 3250
+    assert sv.clean_working("V = 9.0 × 2.0 / (2.0 + 4.0) = 3.0 V", ["A1: 3.0 V"])[1] == "9.0 * 2.0 / (2.0 + 4.0)"
+    with pytest.raises(ValueError):
+        sv.clean_working("hello = world", ["A1: 3"])

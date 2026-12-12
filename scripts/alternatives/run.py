@@ -109,13 +109,13 @@ def base_of(q):
 
 
 def load_structured(cfg, bank):
-    """{id: prep} for structured past-paper questions with a text version and no figure (class A of structured_audit.py)."""
+    """{id: prep} for structured past-paper questions with a text version and no figure or only figures the code can redraw (classes A and B of structured_audit.py)."""
     paths = bank_paths(cfg, bank)
     reserved = {q["id"] for q in load_json(paths["questions"], {"questions": []})["questions"] if q.get("reserved") or q.get("generated")}
     out = {}
     for qid, rec in load_json(paths["data"] / "enriched.json", {}).items():
         prep = sgen.prepare(rec)
-        if prep and prep["class"] == "A" and qid not in reserved:
+        if prep and prep["class"] in ("A", "B") and qid not in reserved:
             out[qid] = {**prep, "id": qid, "structured": True, "base": sgen.fingerprint(prep)}
     return out
 

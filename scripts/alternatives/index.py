@@ -18,7 +18,7 @@ def build(cfg, bank):
     out = {}
     for qid, rec in load_json(paths["data"] / "enriched.json", {}).items():
         prep = sg.prepare(rec)
-        if prep and prep["class"] == "A" and qid not in skip:
+        if prep and prep["class"] in ("A", "B") and qid not in skip:
             out[qid] = sg.fingerprint(prep)
     return {"version": 1, "questions": dict(sorted(out.items()))}
 

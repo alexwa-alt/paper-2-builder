@@ -14,7 +14,8 @@ The rewritten question must be a complete, ready-to-print question and mark sche
   point worth two marks into two entries). One entry per mark, in Cambridge mark scheme style (C1 for a \
   method mark, M1, A1, B1; 'OR' for alternatives; 'ecf' when an error carried forward is allowed; 'accept' / 'ignore').
 - For every part that is a calculation, put in `working` ONE plain arithmetic expression (numbers, + - * / ^ and brackets, \
-  sqrt, pi) that gives the correct final value, in the unit the mark scheme uses. The mark scheme must contain that value.
+  sqrt, pi) that gives the correct final value, in the unit the mark scheme uses. It is only an expression: no '=' sign, no \
+  units, no words, no second step. Write powers of ten as 1.6e-19 or 3e8. The mark scheme must contain that value.
   Where a later part uses an earlier answer, use the earlier answer's full unrounded value in `working`.
 - Choose `answer`, `lines`, `prefix` and `unit` for each part as an exam would: 'lines' (1-4 dotted lines, about one per \
   mark) for explanations, 'value' (prefix such as 'm =' and the unit) for a single calculated value, 'table' to complete \
@@ -85,9 +86,38 @@ def fix_prompt(q, fault):
     return "THE QUESTION AND ITS CURRENT MARK SCHEME\n\n" + question_text(q) + "\n\nWHAT IS WRONG\n" + fault
 
 
-def rules(kind, subject):
+FIGURES = """
+
+FIGURES. This question has figure(s). You cannot see them; their descriptions are given. Give every figure again in `figures` as a \
+drawable spec with the new values, in the same order and of the same kind of figure:
+- Refer to figures only as Fig. 1, Fig. 2 ... in the order you give them (even if the original says Fig. 8.1), and never mention a \
+  figure that you do not give.
+- graph (data to read from): label both axes 'quantity / unit'; at least 4 points, all between 0 and x_max, y_max (axes start at 0). \
+  Use line 'straight' ONLY if you compute every point exactly on one straight line (for example y = m x + c); for a curve use \
+  'curve', for scattered data use 'none'. Re-derive every reading, gradient and area that the mark scheme uses from your points.
+- grid (axes for the student to plot or sketch on): points []. If the original's axes are labelled and numbered, give x_label, \
+  y_label (as 'quantity / unit'), x_max and y_max so they are drawn labelled with a scale; leave them empty only for blank graph paper. EVERY part that asks the student to plot or sketch is \
+  `answer` 'grid' with `figure` set to that grid's number. A blank set of axes in the original is a grid, never a graph.
+- circuit: supply, `series` and `parallel` hold components written as a kind plus an optional label, like 'resistor R1', 'lamp L', \
+  'thermistor', 'ldr', 'ammeter', 'switch'. Use only the kinds in this list: {kinds}. Any other device (heater, fan, motor, pump, \
+  wire) must be drawn as a 'resistor' or 'lamp' and named in the text. Give at least one component. A voltmeter in `voltmeters` \
+  must use exactly the label of a component in the circuit (voltmeters ['R1'] needs 'resistor R1'); values such as 6.0 V or \
+  1.2 kΩ go in the question text, not in the component name.
+- scale (an instrument showing a reading): the reading must agree with the mark scheme of the part that uses it."""
+
+
+def rules(kind, subject, figures=False):
     body = {"numbers": NUMBERS, "context": CONTEXT, "both": BOTH}[kind]
-    return (COMMON + body).format(subject=subject)
+    text = (COMMON + body).format(subject=subject)
+    if figures:
+        import sys
+        from pathlib import Path
+        gen = str(Path(__file__).resolve().parent.parent / "generator")
+        if gen not in sys.path:
+            sys.path.append(gen)
+        import circuits                        # scripts/generator/circuits.py
+        text += FIGURES.replace("{kinds}", ", ".join(circuits.COMPONENTS))
+    return text
 
 
 def figure_text(f):

@@ -83,6 +83,29 @@ def _all_text(q):
     return " ".join([q.get("context", ""), *cells, *[p["text"] for p in q["parts"]]])
 
 
+def clean_working(w, mark_points):
+    """(value, expression). The AI sometimes writes a worked line ('V = 9.0*2.0/6.0 = 3.0 V') where an expression is wanted. Read
+    × ÷ − as * / -, and if there are '=' signs take the first piece that is an expression whose value a mark point shows."""
+    norm = lambda s: s.replace("×", "*").replace("÷", "/").replace("−", "-").replace("·", "*").replace(",", "").strip()
+    w = norm(w)
+    try:
+        return verify.evaluate(w, {}), w
+    except (ValueError, KeyError, ZeroDivisionError, OverflowError):
+        if "=" not in w:
+            raise
+    first_error = None
+    for seg in w.split("="):
+        seg = seg.strip()
+        try:
+            val = verify.evaluate(seg, {})
+        except (ValueError, KeyError, ZeroDivisionError, OverflowError) as e:
+            first_error = first_error or e
+            continue
+        if has_value(val, mark_points):
+            return val, seg
+    raise ValueError(str(first_error or "no expression"))
+
+
 def check_structure(orig, var):
     """(problems, var) where var is the variant with the generator's quiet clean-ups applied. orig: the `prep` of the original."""
     q = copy.deepcopy(var)
@@ -113,7 +136,8 @@ def check_structure(orig, var):
         w = (p.get("working") or "").strip()
         if w:
             try:
-                val = verify.evaluate(w, {})
+                val, w = clean_working(w, p["mark_points"])
+                p["working"] = w
             except (ValueError, KeyError, ZeroDivisionError, OverflowError):
                 problems.append(f"part {p['label']}: the working '{w}' is not a plain arithmetic expression")
                 continue
@@ -133,8 +157,12 @@ def check_structure(orig, var):
     return problems, q
 
 
+FIG_TABLE_REF = re.compile(r"\b(Fig(ure|\.)?|Table)\s*\d+(\.\d+)?", re.I)
+
+
 def _numbers(q):
-    return [n for n in verify.numbers_in(_all_text(q)) if not (n == int(n) and 0 <= n <= 3)]
+    text = FIG_TABLE_REF.sub(" ", _all_text(q))                # "Fig. 1.1" and "Table 1" are labels, not data
+    return [n for n in verify.numbers_in(text) if not (n == int(n) and 0 <= n <= 3)]
 
 
 def calc_values(var):
