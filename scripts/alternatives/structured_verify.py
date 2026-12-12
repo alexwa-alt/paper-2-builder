@@ -165,9 +165,46 @@ def words_descs(orig):
     return []
 
 
-def _picture_numbers(orig):
-    return [n for n in verify.numbers_in(FIG_TABLE_REF.sub(" ", " ".join(words_descs(orig))))
+AXIS_SENTENCE = re.compile(r"\b(axis|axes)\b", re.I)
+AXIS_SCALE = re.compile(r"\b(scale|labels?|labelled at|ticks?|steps?|marked at)\b", re.I)
+
+
+def _values_in(descs):
+    """The data numbers in picture descriptions: the numbers that the scale of an axis is labelled with (0, 2, 4 ... 12) are the
+    drawing's frame, not values the picture shows, so sentences that only describe an axis scale are left out."""
+    sentences = [x for d in descs for x in re.split(r"(?<=[.;])\s+", FIG_TABLE_REF.sub(" ", d))
+                 if not (AXIS_SENTENCE.search(x) and AXIS_SCALE.search(x))]
+    return [n for n in verify.numbers_in(" ".join(sentences))
             if not (n == int(n) and 0 <= n <= 3) and not any(abs(n - c) <= 1e-9 * max(1.0, abs(c)) for c in CONSTANTS)]
+
+
+def _picture_numbers(orig):
+    return _values_in(words_descs(orig))
+
+
+def _inputs(q):
+    """The numbers a variant must change: those in the text and tables; when there are none there (the question's numbers are all in a
+    figure: a bar chart put into words, a graph that is redrawn) the numbers its figures show, axis scales included."""
+    return _numbers(q) or [n for d in q.get("figures") or [] for n in _scale_and_values(d)]
+
+
+def _scale_and_values(desc):
+    return [n for n in verify.numbers_in(FIG_TABLE_REF.sub(" ", desc)) if not (n == int(n) and 0 <= n <= 3)]
+
+
+LABEL = re.compile(r"^\s*[A-Za-z][A-Za-z ()/'-]{0,30}:\s*")
+
+
+def _segments(w):
+    """The pieces of a worked line to try as an expression: for 'dog: 126 / 90 = 1.4; hamster: 1.13 / 0.8 = 1.41' the pieces of each
+    ;-separated step with its 'label:' dropped, then each side of its '=' signs."""
+    for step in re.split(r"[;\n]", w):
+        step = LABEL.sub("", step).strip()
+        if not step:
+            continue
+        yield step
+        if "=" in step:
+            yield from step.split("=")
 
 
 def clean_working(w, mark_points):
@@ -187,10 +224,10 @@ def clean_working(w, mark_points):
     try:
         return read(w)
     except (ValueError, KeyError, ZeroDivisionError, OverflowError):
-        if "=" not in w:
+        if not re.search(r"[=;:\n]", w):
             raise
     first_error, first_ok = None, None
-    for seg in w.split("="):
+    for seg in _segments(w):
         seg = seg.strip()
         try:
             val, expr = read(seg)
@@ -340,6 +377,20 @@ def fix_figures(var, orig=None):
     return var
 
 
+def _heading_as_original(head, old, table):
+    """True if a column heading without a unit is one the original's table has too: a heading of its first two rows (a two-row heading
+    such as 'hectares of forest' over '1990 | 2000'), the same or part of the same wording ('zone' for 'zone in Fig. 3.2'), or the label
+    column of the table (its first column, whose numbers only name the rows)."""
+    h = str(head).strip().lower()
+    cells = [str(c).strip().lower() for r in old[:2] for c in r if str(c).strip()]
+    if any(h == c or (len(h) >= 4 and (h in c or c in h)) for c in cells):
+        return True
+    if not (table and table[0] and str(table[0][0]).strip().lower() == h):
+        return False
+    col = [str(r[0]).strip() for r in table[1:] if r]
+    return bool(col) and all(c.isdigit() for c in col) and [int(c) for c in col] in (list(range(1, len(col) + 1)), list(range(len(col))))   # 1, 2, 3 ...: row labels
+
+
 def check_structure(orig, var):
     """(problems, var) where var is the variant with the generator's quiet clean-ups applied. orig: the `prep` of the original."""
     q = fix_table_headings(merge_points(fix_figures(copy.deepcopy(var), orig)), orig)
@@ -379,8 +430,8 @@ def check_structure(orig, var):
             continue
         old = (orig.get("tables") or [[]])[0]
         mh = re.match(r"write the Table 1 heading '(.*)' as 'quantity / unit'", e)
-        if mh and mh.group(1).strip().lower() in {str(h).strip().lower() for h in (old[0] if old else [])}:
-            continue                                           # the original names that column the same way (a year, a count): no unit to give
+        if mh and _heading_as_original(mh.group(1), old, q.get("table") or []):
+            continue                                           # the original names that column the same way (a year, a count, a zone): no unit to give
         if e.startswith("keep Table 1 to at most") and len(q.get("table") or []) <= len(old):
             continue                                           # a table as long as the original's is as long as it needs to be
         if e == "Table 1 has empty cells but no part asks the student to complete it" and any(c == "" for r in old[1:] for c in r):
@@ -467,8 +518,8 @@ def check_numbers(orig, var):
     problems = []
     mine = prep_of(var)
     # compared to 6 significant figures (not 6 decimal places: 6.6e-7 m and 4.5e-9 m must not both round to 0)
-    before = {float(f"{n:.6g}") for n in _numbers(orig)}
-    after = {float(f"{n:.6g}") for n in _numbers(mine)}
+    before = {float(f"{n:.6g}") for n in _inputs(orig)}
+    after = {float(f"{n:.6g}") for n in _inputs(mine)}
     if not before:
         problems.append("the original has no numbers to change")
         return problems
