@@ -61,3 +61,16 @@ def test_mcq_variants_are_stored(staff):
     stored, _ = importer.store_variants(KEY, cfg, "physics-p2", rows, "m")
     assert stored > 10
     assert all(v["status"] == "unreviewed" for e in cache.load(KEY, "physics-p2")["questions"].values() for v in e["variants"])
+
+
+def test_merging_another_bank_adds_only_the_variants_this_one_lacks(staff):
+    book = {"version": 1, "questions": {"q1": {"variants": [{"id": "a", "status": "approved"}]}}}
+    cache.save(KEY, "physics-p4", book)
+    other = {"version": 1, "questions": {"q1": {"variants": [{"id": "a", "status": "unreviewed"}, {"id": "b"}], "na": {"numbers": "x"}},
+                                         "q2": {"variants": [{"id": "c"}]}}}
+    assert importer.merge_book(KEY, "physics-p4", other) == 2
+    got = cache.load(KEY, "physics-p4")["questions"]
+    assert [v["id"] for v in got["q1"]["variants"]] == ["a", "b"]
+    assert got["q1"]["variants"][0]["status"] == "approved"          # this bank's own record wins
+    assert got["q1"]["na"] == {"numbers": "x"} and [v["id"] for v in got["q2"]["variants"]] == ["c"]
+    assert importer.merge_book(KEY, "physics-p4", other) == 0         # again: nothing new

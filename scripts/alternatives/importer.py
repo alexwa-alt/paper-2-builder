@@ -112,3 +112,23 @@ def store_variants(key, cfg, bank, rows, model, stamp=None):
         stored += len(mine)
     cache.save(key, bank, book)
     return stored, skipped
+
+
+def merge_book(key, bank, other):
+    """Add every variant of `other` (a bank read elsewhere, e.g. from another branch) that this bank lacks, matched by variant id.
+    Returns the number added. Used when two branches both changed the encrypted bank file, which git cannot merge."""
+    book = cache.load(key, bank)
+    added = 0
+    for qid, entry in (other.get("questions") or {}).items():
+        mine = book["questions"].setdefault(qid, {"variants": []})
+        have = {v["id"] for v in mine.get("variants", [])}
+        for v in entry.get("variants", []):
+            if v["id"] not in have:
+                mine.setdefault("variants", []).append(v)
+                have.add(v["id"])
+                added += 1
+        for k, val in entry.items():
+            if k != "variants" and k not in mine:
+                mine[k] = val                       # e.g. "na": notes that a question cannot be rewritten
+    cache.save(key, bank, book)
+    return added
