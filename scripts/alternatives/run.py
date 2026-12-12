@@ -220,6 +220,9 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
                     if engine is None:
                         engine = (engine_factory or make_engine)(alt)
                 need = max(pool, it["want"] - len(have))
+                if structured:
+                    with lock:
+                        q["_control"] = cache.control(book, it["id"], base, structured=True)       # the original's blind solve, if already paid for
                 try:
                     write_kind(engine, kind, it["id"], q, base, need, book, slot, made, subject=subject, bank=bank, key=key)
                 except Exception as e:  # noqa: BLE001 - a quota or network problem is reported, finished work is kept
@@ -229,6 +232,8 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
                 slot["reason"] = ("only cached variants were asked for" if request["cache_only"]
                                   else "the AI stopped early" if stopped else "the spending limit was reached")
             with lock:
+                if structured and q.get("_control"):
+                    cache.set_control(book, it["id"], base, q["_control"], structured=True)
                 if slot["applicable"] is False and not made and not known:
                     cache.mark_not_applicable(book, it["id"], base, kind, slot["reason"], structured=structured)
                 stored = cache.add(book, it["id"], made, alt["model"], stamp) if made else []
