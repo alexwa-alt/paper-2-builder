@@ -173,9 +173,24 @@ def mixed_summary(orig):
     return "pictures: " + ", ".join(bits)
 
 
+CHEMISTRY = """
+
+CHEMISTRY. Keep the chemistry correct and the same level:
+- Use the same substances, formulas and reactions (a rewritten question about a different compound or reaction is a different question), \
+  so relative formula masses, relative atomic masses, molar ratios and equations stay as in the original; change only measured or given \
+  quantities (masses, volumes, concentrations, times, temperatures, currents). Atomic masses come from the Periodic Table, not the text.
+- Write formulas and equations with subscripts and charges as in the original (H_{{2}}SO_{{4}}, Cu^{{2+}}); balance every equation you write \
+  and keep the state symbols the original has. Never invent a reaction, a colour change or a test result that is not standard IGCSE chemistry.
+- Moles, masses and volumes must be consistent: recompute each step of every mole calculation, including limiting reagents and percentage yield. \
+  A gas volume uses 24 dm^{{3}} per mole at room temperature and pressure (22.4 at s.t.p.) as the original does.
+- Keep concentrations, volumes and masses to the precision of the original (the same significant figures) and realistic for a school laboratory."""
+
+
 def rules(kind, subject, figures=False, mode=""):
     body = {"numbers": NUMBERS, "context": CONTEXT, "both": BOTH}[kind]
     text = (COMMON + body).format(subject=subject)
+    if subject == "Chemistry":
+        text += CHEMISTRY.format()
     if mode == "keep":
         return text + KEEP
     if mode == "words":

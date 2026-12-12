@@ -105,6 +105,7 @@ def _record(kind, var, base):
 def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
     """orig: a `prep` dict. Returns {"applicable", "reason", "variants": [record], "control": bool|None, "base", "calls"}.
     Never raises for a bad AI answer (those become failed records)."""
+    orig.setdefault("subject", subject)          # the number checks depend on the subject (chemistry constants and formulas)
     base = fingerprint(orig)
     out = {"applicable": True, "reason": "", "variants": [], "control": None, "base": base, "calls": 0}
     good, extra = [], ""
