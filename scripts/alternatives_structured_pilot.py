@@ -44,6 +44,8 @@ def candidates(cfg, bank, figures="none"):
 
 
 def spread(items, k):
+    if k <= 0:
+        return []
     if k >= len(items):
         return items
     step = len(items) / k
