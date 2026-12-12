@@ -140,6 +140,11 @@ def test_not_applicable_is_reported_and_nothing_is_stored(staff):
     slot = result["items"]["q1"]["numbers"]
     assert slot["applicable"] is False and slot["reason"] == "options are words" and slot["variants"] == []
     assert cache.variants(cache.load(KEY, "physics-p2"), "q1") == []
+    # ...and the verdict is remembered: asking again calls no AI, and regenerate asks again
+    again, _ = go(request(), factory=no_ai)
+    assert again["items"]["q1"]["numbers"]["applicable"] is False and again["items"]["q1"]["numbers"]["reason"] == "options are words"
+    fresh, eng = go(request(regenerate=["q1"]), numbers(A, B), solves(3))
+    assert fresh["items"]["q1"]["numbers"]["generated"] == 2 and eng.calls == 2
 
 
 # ---------------------------------------------------------------- spending

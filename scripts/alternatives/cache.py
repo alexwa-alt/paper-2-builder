@@ -54,6 +54,17 @@ def _last_used(v):
     return max((u.get("date", "") for u in v.get("used", [])), default="")
 
 
+def not_applicable(book, qid, base, kind):
+    """The reason this kind can't be made for the question as it is now (remembered, so the AI is not asked again), or None."""
+    e = book["questions"].get(qid, {}).get("na", {}).get(kind)
+    return e["reason"] if e and e["base"] == base and e.get("prompt_v") == generate.PROMPT_VERSION else None
+
+
+def mark_not_applicable(book, qid, base, kind, reason):
+    book["questions"].setdefault(qid, {"variants": []}).setdefault("na", {})[kind] = {
+        "base": base, "reason": str(reason)[:200], "prompt_v": generate.PROMPT_VERSION}
+
+
 def pick(book, qid, base, kind, n, exclude=()):
     """Up to n usable variants of this kind for the question as it is now, best first: written with the current prompts,
     approved by a teacher, never used with students, least recently used, oldest."""

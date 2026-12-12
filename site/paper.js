@@ -94,6 +94,7 @@ window.PaperPDF = (() => {
      text version also have their A-D options shuffled, avoiding the letters used by every earlier version. */
   async function makeVersions(sections, count, opts = {}) {
     const rt = opts.retypeset;
+    if (opts.variantFor && !rt) throw new Error("AI variants need the text typesetter (opts.retypeset)");
     const all = [sections];
     for (let v = 1; v < count; v++) {
       const out = [];
@@ -104,10 +105,19 @@ window.PaperPDF = (() => {
         // Questions the teacher fixed ("bank:id" in opts.pinned) stay at their number, unchanged, in every version;
         // the rest are shuffled among the other numbers.
         const idx = s.questions.map((q, i) => i).filter((i) => !(opts.pinned && opts.pinned.has(`${s.bank || ""}:${s.questions[i].id}`)));
-        if (idx.length < 2) { out.push(s); continue; }
+        const variants = mcq && opts.variantFor;
+        if (idx.length < 2 && !variants) { out.push(s); continue; }
         const pick = (qs) => idx.map((i) => qs[i]);
         const earlier = all.map((secs) => pick(secs[si].questions));
-        let sub = shuffleOrder(pick(s.questions), opts.random, 2000, mcq && rt ? rt.safe : undefined, earlier);
+        let sub = opts.keepOrder || idx.length < 2 ? pick(s.questions) : shuffleOrder(pick(s.questions), opts.random, 2000, mcq && rt ? rt.safe : undefined, earlier);
+        // An AI variant (opts.variantFor(question, version, section) -> {id, kind, stem, options, answer} or null) replaces the
+        // question's wording; the typesetter then draws it. opts.keepOrder leaves every question at its number.
+        if (variants) {
+          sub = sub.map((q) => {
+            const w = opts.variantFor(q, v, s);
+            return w ? { ...q, answer: w.answer, textRec: { stem: w.stem, options: w.options }, variant: { id: w.id, kind: w.kind } } : q;
+          });
+        }
         if (mcq && rt) sub = await rt.apply(sub, sub.map((_, k) => earlier.map((e) => e[k].answer || "").join("")));
         const qs = s.questions.slice();
         idx.forEach((i, k) => { qs[i] = sub[k]; });

@@ -21,6 +21,7 @@ export function makeWindow({ siteDir = join(HERE, "..", "site"), files = ["paper
   if (docx) window.docx = require("docx");
   const sandbox = {
     window, console, Date, Math, JSON, Promise, Uint8Array, ArrayBuffer, Blob, URL, setTimeout, atob, btoa,
+    crypto: globalThis.crypto, TextEncoder,
     document: { createElement: () => ({}) },
     fetch: async (url) => {
       fetched.push(url);

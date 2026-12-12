@@ -194,6 +194,18 @@ window.Vault = (() => {
       return fetchJSON(`data/staff/builds/${ticket}.enc`);
     },
 
+    // The result of a Make alternatives job (workflow 9), or null while it isn't published yet.
+    async altResult(ticket) {
+      if (!key || !/^[A-Za-z0-9_-]{6,64}$/.test(ticket)) return null;
+      return fetchJSON(`data/staff/alternatives/results/${ticket}.enc`);
+    },
+
+    // The variant bank of a paper type: {version, questions: {id: {variants, na}}}, or null when nothing is stored yet.
+    async altBank(bank) {
+      if (!key || !/^[a-z0-9-]{1,40}$/.test(bank)) return null;
+      return fetchJSON(`data/staff/alternatives/${bank}.enc`);
+    },
+
     // The clash list (scripts/aibuild/clashes.py): {version, pairs: {key: record}}, or null when nothing is saved yet.
     async clashes() {
       if (!key) return null;

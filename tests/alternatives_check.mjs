@@ -5,7 +5,7 @@ import { makeWindow, sampleQuestions } from "./site_env.mjs";
 
 const problems = [];
 const check = (ok, msg) => { if (!ok) problems.push(msg); };
-const { window } = makeWindow({ files: ["paper.js", "mcqtext.js"] });
+const { window } = makeWindow({ files: ["paper.js", "mcqtext.js", "altai.js"] });
 window.document = { createElement: () => ({}) };
 const P = window.PaperPDF;
 const base = { subject: "physics", subjectName: "Physics", code: "0625", minutes: 45, returnDoc: true };
@@ -148,5 +148,36 @@ check(m3.doc.getNumberOfPages() > m1.doc.getNumberOfPages() * 2, `mixed, 3 versi
   if (text) for (const name of ["Version A", "Version B", "Version C", "Version D", "Mark schemes: Version D"]) check(text.includes(name) || name.startsWith("Mark") , `Word file has no "${name}"`);
 }
 
+
+// ---- AI variants (staff only): the same fingerprint as the Python side, bank lookups, estimates, and variants in the versions
+{
+  const A = window.AltAI;
+  check(await A.fingerprint("A car  ", ["1", "2", "3", "4"], "B") === "db3e6e8f77f9", "fingerprint differs from scripts/alternatives/generate.py");
+  check(A.kindsFor(true, true)[0] === "both" && A.kindsFor(true, false)[0] === "numbers" && A.kindsFor(false, false).length === 0, "kindsFor");
+  const v = (id, o = {}) => ({ id, kind: "numbers", base: "b1", status: "unreviewed", prompt_v: 1, used: [], stem: "s" + id, options: ["1", "2", "3", "4"], answer: "A", ...o });
+  const book = { questions: { q1: { variants: [v("a", { used: [{}] }), v("b", { status: "approved" }), v("c", { status: "retired" }), v("d", { base: "other" }), v("e")] },
+                              q2: { variants: [], na: { numbers: { base: "b2", reason: "conceptual" } } } } };
+  check(A.stored(book, "q1", "b1", "numbers").map((x) => x.id).join() === "b,e,a", "stored order: approved first, then least used; retired and other wording excluded");
+  check(A.notApplicable(book, "q2", "b2", "numbers") === "conceptual" && A.notApplicable(book, "q2", "zz", "numbers") === "", "not-applicable memory");
+  const est = A.estimate(book, [{ id: "q1", base: "b1" }, { id: "q2", base: "b2" }, { id: "q3", base: "b3" }], ["numbers"], 2);
+  check(est.have === 2 && est.need === A.POOL && est.questions.join() === "q3", `estimate ${JSON.stringify(est)}`);
+  check(Object.keys(A.assign([v("a"), v("b")], 4)).join() === "1,2", "assign gives Version B the first variant");
+
+  // variants replace the wording in versions B.. while the order stays (keepOrder) and Version A is untouched
+  const s = [sec("mcq", 6)];
+  const seen = [];
+  const rt = { safe: () => true, apply: async (qs) => qs };
+  const variantFor = (q, ver) => (q.id === s[0].questions[2].id ? { id: "v" + ver, kind: "numbers", stem: "new", options: ["a", "b", "c", "d"], answer: "C" } : null);
+  const out = await P.makeVersions(s, 3, { random: P.seededRng(3), retypeset: rt, keepOrder: true, variantFor });
+  check(ids(out[1][0].questions) === ids(s[0].questions) && ids(out[2][0].questions) === ids(s[0].questions), "keepOrder must leave the order alone");
+  check(!out[0][0].questions[2].textRec && out[1][0].questions[2].textRec.stem === "new" && out[1][0].questions[2].answer === "C", "Version B carries the variant");
+  check(out[1][0].questions[2].variant.id === "v1" && out[2][0].questions[2].variant.id === "v2", "each version gets its own variant");
+  check(out[1][0].questions.filter((q) => q.variant).length === 1, "only the rewritten question changes");
+  // with shuffling on, a pinned question gets no variant
+  const pinned = new Set([`b:${s[0].questions[2].id}`]);
+  const out2 = await P.makeVersions(s, 2, { random: P.seededRng(4), retypeset: rt, pinned, variantFor });
+  check(!out2[1][0].questions.some((q) => q.variant), "a fixed question must not be rewritten");
+  void seen;
+}
 console.log(JSON.stringify({ problems }, null, 1));
 process.exit(problems.length ? 1 : 0);

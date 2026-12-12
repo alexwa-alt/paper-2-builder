@@ -847,9 +847,9 @@
     note.hidden = false;
   }
   // The hook that makes Version B shuffle options too (site/mcqtext.js); its pictures are drawn in the browser.
-  async function optionShuffler(rng, draw) {
+  async function optionShuffler(rng, draw, keepOptions) {
     const bank = mcqBank();
-    return MCQText.hook({ [bank.key]: await MCQText.load(bank) }, () => bank.key, rng ? { rng, draw } : {});
+    return MCQText.hook({ [bank.key]: await MCQText.load(bank) }, () => bank.key, rng ? { rng, draw, keepOptions: !!keepOptions } : {});
   }
 
   // ------------------------------------------------------------ Make alternatives (site/alternatives.js)
@@ -867,8 +867,9 @@
   async function applyAlt(o, alt, hasMCQ) {
     const rng = PaperPDF.seededRng(alt.seed);
     // o.bank: lets a single paper's fixed questions be recognised (a mixed test's sections carry their own bank)
-    Object.assign(o, { versions: alt.versions, shuffle: false, shuffleStructured: true, pinned: alt.pinned, random: rng, bank: state.bank.key });
-    if (hasMCQ) o.retypeset = await optionShuffler(rng);
+    Object.assign(o, { versions: alt.versions, shuffle: false, shuffleStructured: !alt.keepOrder, pinned: alt.pinned, random: rng, bank: state.bank.key,
+      keepOrder: !!alt.keepOrder, variantFor: alt.variantFor || undefined });
+    if (hasMCQ) o.retypeset = await optionShuffler(rng, undefined, alt.keepOrder);
   }
   function wireAlternatives() {
     AltTests.init({
@@ -878,7 +879,12 @@
       // Load the checked texts (which questions can have their A-D options shuffled) before the screen is drawn.
       prepare: async () => { const bank = mcqBank(); altTexts = bank ? await MCQText.load(bank) : {}; },
       // A no-drawing version of the option shuffler: same random choices, no pictures made.
-      hookFor: (rng) => optionShuffler(rng, async () => ({ url: "", w_mm: 0, h_mm: 0 })),
+      hookFor: (rng, keepOptions) => optionShuffler(rng, async () => ({ url: "", w_mm: 0, h_mm: 0 }), keepOptions),
+      staff: () => !!(state.staff && window.Vault && Vault.unlocked && window.Staff),
+      // The paper type the AI can rewrite (a bank key the job accepts), or "" when this subject has none.
+      aiBank: () => { const b = state.subject && mcqBank(); return b && AltAI.BANKS.includes(b.key) ? b.key : ""; },
+      textRec: (q, s) => (s.bank === (mcqBank() || {}).key ? altTexts[q.id] : null),
+      title: () => $("#p-title").value.trim() || "Alternative test",
       download: (btn, format, alt) => downloadPaper(btn, format, alt),
       beforeOpen: () => {
         document.querySelectorAll(".panel.open").forEach((p) => p.classList.remove("open"));

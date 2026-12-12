@@ -171,7 +171,10 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
             have = [] if skip else cache.pick(book, it["id"], base, kind, it["want"])
             slot = {"cached": len(have), "generated": 0, "applicable": True, "reason": "", "variants": []}
             made = []                      # filled in as variants pass, so work finished before an error is kept
-            if len(have) < it["want"] and can_spend():
+            known = None if skip else cache.not_applicable(book, it["id"], base, kind)
+            if known and not have:
+                slot.update(applicable=False, reason=known)          # the AI already said so: not asked again
+            elif len(have) < it["want"] and can_spend():
                 if engine is None:
                     engine = (engine_factory or make_engine)(alt)
                 need = max(pool, it["want"] - len(have))
@@ -183,6 +186,8 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
             elif len(have) < it["want"] and not slot["reason"]:
                 slot["reason"] = ("only cached variants were asked for" if request["cache_only"]
                                   else "the spending limit was reached")
+            if slot["applicable"] is False and not made and not known:
+                cache.mark_not_applicable(book, it["id"], base, kind, slot["reason"])
             stored = cache.add(book, it["id"], made, alt["model"], stamp) if made else []
             slot["generated"] = len(stored)
             mine = stored if skip else have + stored          # regenerate: only the fresh ones
@@ -267,6 +272,8 @@ def merge_book(key, bank, mine):
         for v in entry["variants"]:
             if v["id"] not in have:
                 book["questions"].setdefault(qid, {"variants": []})["variants"].append(v)
+        for kind, na in (entry.get("na") or {}).items():
+            book["questions"].setdefault(qid, {"variants": []}).setdefault("na", {}).setdefault(kind, na)
     return book
 
 
