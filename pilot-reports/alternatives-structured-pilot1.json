@@ -1,0 +1,1893 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 3,
+   "applicable": 2,
+   "not_applicable": {
+    "The question has no numerical values or data that can be changed (only a pendulum period o": 1
+   },
+   "got_enough": 0,
+   "variants": 10,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.158,
+   "calls": 5,
+   "reasons": [
+    [
+     "use only simple powers and subscripts (digits, + and - and a few letters) inside ^{ } and _{ }",
+     5
+    ],
+    [
+     "the parts must be exactly (a), (a)(i), (a)(ii), (b), (c) in that order, not (a)(i), (a)(ii), (b), (c)",
+     3
+    ],
+    [
+     "part (a) must be worth at least 1 mark",
+     2
+    ],
+    [
+     "part (b) is worth 3 marks but has 4 mark points: give one mark point per mark",
+     2
+    ]
+   ]
+  },
+  "context": {
+   "questions": 2,
+   "applicable": 0,
+   "not_applicable": {
+    "This is a recall question about named energy resources (hydroelectric, tidal and wave sche": 1,
+    "The question tests recall of nuclear fission and a nuclear power station (a named process ": 1
+   },
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.017,
+   "calls": 2,
+   "reasons": []
+  },
+  "both": {
+   "questions": 1,
+   "applicable": 1,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 5,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.068,
+   "calls": 2,
+   "reasons": [
+    [
+     "the parts must be exactly (a), (b), (b)(i), (b)(ii), (b)(iii) in that order, not (a), (b)(i), (b)(ii), (b)(iii)",
+     3
+    ],
+    [
+     "part (b) must be worth at least 1 mark",
+     2
+    ],
+    [
+     "part (b)(ii): the working gives 1.2e+05, which no mark point contains: check the science and the arithmetic, then fix th",
+     1
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p4-1",
+   "prep": {
+    "context": "",
+    "tables": [
+     [
+      [
+       "quantity",
+       "device"
+      ],
+      [
+       "volume of water in a glass",
+       ""
+      ],
+      [
+       "width of a small swimming pool",
+       ""
+      ],
+      [
+       "thickness of a piece of aluminium foil",
+       ""
+      ]
+     ]
+    ],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "A pendulum swings with a time period of approximately one second.\n\nDescribe how to use a stop-watch to determine the time period of the pendulum."
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "text": "Complete Table 2.1 by writing in each space of the right-hand column which one of the following devices is used to measure the quantity in the left-hand column.\n\ndigital balance, measuring cylinder, metre rule, micrometer screw gauge, stop-watch, thermocouple"
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "(use stop-watch to) time oscillations",
+       "(use of fiduciary) aid to determine a complete cycle",
+       "(use of) multiple oscillations AND division (to determine period)"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "points": [
+       "volume of water in a glass: measuring cylinder",
+       "width of a small swimming pool: metre rule",
+       "thickness of a piece of aluminium foil: micrometer screw gauge",
+       "1 mark for each correct response"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0126,
+   "applicable": false,
+   "reason": "The question has no numerical values or data that can be changed (only a pendulum period of 'about one second' and a recall table of devices), so a numbers-only rewrite is not possible without changin",
+   "variants": [],
+   "control": null,
+   "base": "cd7ec30df494",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-210",
+   "prep": {
+    "context": "A large test-tube contains a liquid at room temperature. An electric heater is immersed in the liquid and is switched on. Thermal energy is supplied to the liquid by the heater. The temperature of the liquid increases until it reaches its boiling point. The liquid then starts to change into gas.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "Describe, in terms of molecules and their motion, how a liquid differs from a gas."
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "text": "Describe what happens to molecules of the liquid as its temperature begins to increase."
+     },
+     {
+      "label": "(c)(i)",
+      "marks": 1,
+      "text": "Explain, in terms of molecules, why a supply of thermal energy is needed to change the liquid into a gas."
+     },
+     {
+      "label": "(c)(ii)",
+      "marks": 3,
+      "text": "The density of the liquid in the test-tube is 0.86 g/cm3. The volume of liquid in the test-tube is 50 cm3.\n\nThe liquid reaches its boiling point. It now absorbs 18 000 J of thermal energy and all of the liquid changes into a gas.\n\nCalculate the specific latent heat of vaporisation of this liquid."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "molecules close(r)",
+       "molecules move only small distances (between collisions) or do not move freely",
+       "molecules move in clusters or slide past each other"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "points": [
+       "molecules (in liquid) move faster or gain energy",
+       "molecules move apart (on average)"
+      ]
+     },
+     {
+      "label": "(c)(i)",
+      "marks": 1,
+      "points": [
+       "molecules overcome forces / gain potential energy as the liquid boils"
+      ]
+     },
+     {
+      "label": "(c)(ii)",
+      "marks": 3,
+      "points": [
+       "(m =) pV (in any form) or 0.86 × 50 or 43 (g)",
+       "(l_v =) Q ÷ m (in any form) or 18 000 / 43 or 18 000 / (0.86 × 50)",
+       "420 J / g or 4.2 × 10^5 J / kg"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0705,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A large test-tube contains a liquid at room temperature. An electric heater is immersed in the liquid and is switched on. Thermal energy is supplied to the liquid by the heater. The temperature of the liquid increases until it reaches its boiling point. The liquid then starts to change into gas.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Describe, in terms of molecules and their motion, how a liquid differs from a gas.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: molecules in a liquid are close(r) together (than in a gas)",
+         "B1: molecules in a liquid move only small distances (between collisions) / do not move freely / slide past each other",
+         "B1: molecules in a gas are far apart and move freely / randomly (accept: move in clusters for liquid)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Describe what happens to molecules of the liquid as its temperature begins to increase.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: molecules (in the liquid) move faster / gain (kinetic) energy",
+         "B1: molecules move apart (on average)"
+        ]
+       },
+       {
+        "label": "(c)(i)",
+        "text": "Explain, in terms of molecules, why a supply of thermal energy is needed to change the liquid into a gas.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: molecules overcome the forces between them / gain potential energy as the liquid boils"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "The density of the liquid in the test-tube is 0.72 g/cm^{3}. The volume of liquid in the test-tube is 65 cm^{3}.\n\nThe liquid reaches its boiling point. It now absorbs 21 000 J of thermal energy and all of the liquid changes into a gas.\n\nCalculate the specific latent heat of vaporisation of this liquid.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "l_{v} =",
+        "unit": "J/g",
+        "figure": 0,
+        "working": "21000/(0.72*65)",
+        "mark_points": [
+         "C1: (m =) density × volume (in any form) or 0.72 × 65 or 46.8 (g)",
+         "C1: (l_{v} =) Q ÷ m (in any form) or 21 000 / 46.8 or 21 000 / (0.72 × 65)",
+         "A1: 450 J/g (448.7 J/g) or 4.5 × 10^{5} J/kg (accept 449 J/g)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "density 0.86 g/cm^3 -> 0.72 g/cm^3",
+       "volume 50 cm^3 -> 65 cm^3",
+       "thermal energy 18 000 J -> 21 000 J",
+       "answer 420 J/g -> 450 J/g"
+      ]
+     },
+     "base": "340bb6834c0a",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "use only simple powers and subscripts (digits, + and - and a few letters) inside ^{ } and _{ }"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A large test-tube contains a liquid at room temperature. An electric heater is immersed in the liquid and is switched on. Thermal energy is supplied to the liquid by the heater. The temperature of the liquid increases until it reaches its boiling point. The liquid then starts to change into gas.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Describe, in terms of molecules and their motion, how a liquid differs from a gas.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 4,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: molecules in a liquid are close(r) together (than in a gas)",
+         "B1: molecules in a liquid move only small distances (between collisions) / do not move freely / slide past each other",
+         "B1: molecules in a gas are far apart and move freely / randomly (accept: move in clusters for liquid)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Describe what happens to molecules of the liquid as its temperature begins to increase.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: molecules (in the liquid) move faster / gain (kinetic) energy",
+         "B1: molecules move apart (on average)"
+        ]
+       },
+       {
+        "label": "(c)(i)",
+        "text": "Explain, in terms of molecules, why a supply of thermal energy is needed to change the liquid into a gas.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: molecules overcome the forces between them / gain potential energy as the liquid boils"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "The density of the liquid in the test-tube is 0.95 g/cm^{3}. The volume of liquid in the test-tube is 40 cm^{3}.\n\nThe liquid reaches its boiling point. It now absorbs 15 000 J of thermal energy and all of the liquid changes into a gas.\n\nCalculate the specific latent heat of vaporisation of this liquid.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "l_{v} =",
+        "unit": "J/g",
+        "figure": 0,
+        "working": "15000/(0.95*40)",
+        "mark_points": [
+         "C1: (m =) density × volume (in any form) or 0.95 × 40 or 38 (g)",
+         "C1: (l_{v} =) Q ÷ m (in any form) or 15 000 / 38 or 15 000 / (0.95 × 40)",
+         "A1: 390 J/g (394.7 J/g) or 3.9 × 10^{5} J/kg (accept 395 J/g)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "density 0.86 g/cm^3 -> 0.95 g/cm^3",
+       "volume 50 cm^3 -> 40 cm^3",
+       "thermal energy 18 000 J -> 15 000 J",
+       "answer 420 J/g -> 390 J/g"
+      ]
+     },
+     "base": "340bb6834c0a",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "use only simple powers and subscripts (digits, + and - and a few letters) inside ^{ } and _{ }"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A large test-tube contains a liquid at room temperature. An electric heater is immersed in the liquid and is switched on. Thermal energy is supplied to the liquid by the heater. The temperature of the liquid increases until it reaches its boiling point. The liquid then starts to change into gas.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Describe, in terms of molecules and their motion, how a liquid differs from a gas.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 molecules in a liquid are close(r) together (than in a gas)",
+         "B1 molecules in a liquid move only small distances between collisions / do not move freely / slide past each other",
+         "B1 molecules in a gas are far apart and move freely / randomly at high speed"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Describe what happens to molecules of the liquid as its temperature begins to increase.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 molecules (in liquid) move faster / gain (kinetic) energy",
+         "B1 molecules move apart (on average)"
+        ]
+       },
+       {
+        "label": "(c)(i)",
+        "text": "Explain, in terms of molecules, why a supply of thermal energy is needed to change the liquid into a gas.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 molecules overcome the forces between them / gain potential energy as the liquid boils"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "The density of the liquid in the test-tube is 0.75 g/cm^{3}. The volume of liquid in the test-tube is 40 cm^{3}.\n\nThe liquid reaches its boiling point. It now absorbs 12 000 J of thermal energy and all of the liquid changes into a gas.\n\nCalculate the specific latent heat of vaporisation of this liquid.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "l_{v} =",
+        "unit": "J/kg",
+        "figure": 0,
+        "working": "12000/(0.75*40/1000)",
+        "mark_points": [
+         "C1 m = density × V (in any form) or 0.75 × 40 or 30 (g) or 0.030 (kg)",
+         "C1 l_{v} = Q ÷ m (in any form) or 12 000 / 30 or 12 000 / (0.75 × 40)",
+         "A1 400 J/g or 4.0 × 10^{5} J/kg (accept 400 000 J/kg)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "density 0.86 g/cm^{3} -> 0.75 g/cm^{3}",
+       "volume 50 cm^{3} -> 40 cm^{3}",
+       "thermal energy 18 000 J -> 12 000 J"
+      ]
+     },
+     "base": "340bb6834c0a",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "use only simple powers and subscripts (digits, + and - and a few letters) inside ^{ } and _{ }"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A large test-tube contains a liquid at room temperature. An electric heater is immersed in the liquid and is switched on. Thermal energy is supplied to the liquid by the heater. The temperature of the liquid increases until it reaches its boiling point. The liquid then starts to change into gas.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Describe, in terms of molecules and their motion, how a liquid differs from a gas.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 molecules in a liquid are close(r) together (than in a gas)",
+         "B1 molecules in a liquid move only small distances between collisions / do not move freely / slide past each other",
+         "B1 molecules in a gas are far apart and move freely / randomly at high speed"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Describe what happens to molecules of the liquid as its temperature begins to increase.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 molecules (in liquid) move faster / gain (kinetic) energy",
+         "B1 molecules move apart (on average)"
+        ]
+       },
+       {
+        "label": "(c)(i)",
+        "text": "Explain, in terms of molecules, why a supply of thermal energy is needed to change the liquid into a gas.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 molecules overcome the forces between them / gain potential energy as the liquid boils"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "The density of the liquid in the test-tube is 0.65 g/cm^{3}. The volume of liquid in the test-tube is 60 cm^{3}.\n\nThe liquid reaches its boiling point. It now absorbs 23 000 J of thermal energy and all of the liquid changes into a gas.\n\nCalculate the specific latent heat of vaporisation of this liquid.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "l_{v} =",
+        "unit": "J/kg",
+        "figure": 0,
+        "working": "23000/(0.65*60/1000)",
+        "mark_points": [
+         "C1 m = density × V (in any form) or 0.65 × 60 or 39 (g) or 0.039 (kg)",
+         "C1 l_{v} = Q ÷ m (in any form) or 23 000 / 39 or 23 000 / (0.65 × 60)",
+         "A1 590 J/g or 5.9 × 10^{5} J/kg (accept 589.7 J/g or 5.9 × 10^{5} to 2 s.f. or more)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "density 0.86 g/cm^{3} -> 0.65 g/cm^{3}",
+       "volume 50 cm^{3} -> 60 cm^{3}",
+       "thermal energy 18 000 J -> 23 000 J"
+      ]
+     },
+     "base": "340bb6834c0a",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "use only simple powers and subscripts (digits, + and - and a few letters) inside ^{ } and _{ }"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "A large test-tube contains a liquid at room temperature. An electric heater is immersed in the liquid and is switched on. Thermal energy is supplied to the liquid by the heater. The temperature of the liquid increases until it reaches its boiling point. The liquid then starts to change into gas.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Describe, in terms of molecules and their motion, how a liquid differs from a gas.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 3,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 molecules in a liquid are close(r) together (than in a gas)",
+         "B1 molecules in a liquid move only small distances between collisions / do not move freely / slide past each other",
+         "B1 molecules in a gas are far apart and move freely / randomly at high speed"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "Describe what happens to molecules of the liquid as its temperature begins to increase.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 molecules (in liquid) move faster / gain (kinetic) energy",
+         "B1 molecules move apart (on average)"
+        ]
+       },
+       {
+        "label": "(c)(i)",
+        "text": "Explain, in terms of molecules, why a supply of thermal energy is needed to change the liquid into a gas.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 molecules overcome the forces between them / gain potential energy as the liquid boils"
+        ]
+       },
+       {
+        "label": "(c)(ii)",
+        "text": "The density of the liquid in the test-tube is 1.1 g/cm^{3}. The volume of liquid in the test-tube is 35 cm^{3}.\n\nThe liquid reaches its boiling point. It now absorbs 27 000 J of thermal energy and all of the liquid changes into a gas.\n\nCalculate the specific latent heat of vaporisation of this liquid.",
+        "marks": 3,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "l_{v} =",
+        "unit": "J/kg",
+        "figure": 0,
+        "working": "27000/(1.1*35/1000)",
+        "mark_points": [
+         "C1 m = density × V (in any form) or 1.1 × 35 or 38.5 (g) or 0.0385 (kg)",
+         "C1 l_{v} = Q ÷ m (in any form) or 27 000 / 38.5 or 27 000 / (1.1 × 35)",
+         "A1 700 J/g or 7.0 × 10^{5} J/kg (accept 701 J/g or 7.01 × 10^{5} J/kg)"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "density 0.86 g/cm^{3} -> 1.1 g/cm^{3}",
+       "volume 50 cm^{3} -> 35 cm^{3}",
+       "thermal energy 18 000 J -> 27 000 J"
+      ]
+     },
+     "base": "340bb6834c0a",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "use only simple powers and subscripts (digits, + and - and a few letters) inside ^{ } and _{ }"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    }
+   ],
+   "control": null,
+   "base": "340bb6834c0a",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "p4-515",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 0,
+      "text": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^-19 C."
+     },
+     {
+      "label": "(a)(i)",
+      "marks": 2,
+      "text": "State the proton number and nucleon number of an α (alpha)-particle."
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 1,
+      "text": "Determine the magnitude of the charge of an α (alpha)-particle."
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "text": "A nucleus of radium-230 consists of 88 protons and 142 neutrons. Radium-230 is radioactive and decays by β (beta)-emission to an isotope of actinium. The symbol for radium is Ra and the symbol for actinium is Ac.\n\nWrite down the nuclide equation for this decay."
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "text": "The half-life of radium-230 is 93 min. A sample contains 9.6 × 10^-12 g of radium-230.\n\nCalculate the mass of radium in the sample after 279 min."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)(i)",
+      "marks": 2,
+      "points": [
+       "(proton number) 2",
+       "(nucleon number) 4"
+      ]
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 1,
+      "points": [
+       "3.2 × 10^-19 (C)"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 3,
+      "points": [
+       "230/88 Ra → 230/89 Ac + 0/-1 β (A3)",
+       "any two from: nucleon numbers 230 on left AND 230 on right",
+       "Ra and proton number 88 on left AND Ac and proton number 89 on right",
+       "0/-1 β"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "points": [
+       "(mass =) 1.2 × 10^-12 g",
+       "3 half-lives OR 9.6 × 10^-12 / 8 OR 9.6 × 10^-12 / 2^3"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0751,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "State the proton number and nucleon number of an α (alpha)-particle.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 (proton number) 2",
+         "B1 (nucleon number) 4"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Determine the magnitude of the charge of an α (alpha)-particle.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "charge =",
+        "unit": "C",
+        "figure": 0,
+        "working": "2*1.6*10^(-19)",
+        "mark_points": [
+         "B1 3.2 × 10^{-19} (C)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of thorium-234 consists of 90 protons and 144 neutrons. Thorium-234 is radioactive and decays by β (beta)-emission to an isotope of protactinium. The symbol for thorium is Th and the symbol for protactinium is Pa.\n\nWrite down the nuclide equation for this decay.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "234/90 Th → 234/91 Pa + 0/-1 β (A3) OR any two from the following for 2 marks, all three for 3 marks:",
+         "B1 nucleon numbers 234 on left AND 234 on right",
+         "B1 Th and proton number 90 on left AND Pa and proton number 91 on right",
+         "B1 0/-1 β (for the beta-particle)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The half-life of thorium-234 is 24 days. A sample contains 7.2 × 10^{-12} g of thorium-234.\n\nCalculate the mass of thorium in the sample after 72 days.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "mass =",
+        "unit": "g",
+        "figure": 0,
+        "working": "7.2*10^(-12)/8",
+        "mark_points": [
+         "C1 3 half-lives OR 7.2 × 10^{-12} / 8 OR 7.2 × 10^{-12} / 2^{3}",
+         "A1 (mass =) 9.0 × 10^{-13} g"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "nuclide radium-230 → thorium-234 (90 protons, 144 neutrons, decays to protactinium Pa, proton number 91)",
+       "half-life 93 min → 24 days",
+       "initial mass 9.6 × 10^-12 g → 7.2 × 10^-12 g",
+       "time 279 min → 72 days (still 3 half-lives)",
+       "final answer 1.2 × 10^-12 g → 9.0 × 10^-13 g"
+      ]
+     },
+     "base": "d4217fe0aeda",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "part (a) must be worth at least 1 mark",
+      "part (b) is worth 3 marks but has 4 mark points: give one mark point per mark"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(a)(i)",
+        "text": "State the proton number and nucleon number of an α (alpha)-particle.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 (proton number) 2",
+         "B1 (nucleon number) 4"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Determine the magnitude of the charge of an α (alpha)-particle.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "charge =",
+        "unit": "C",
+        "figure": 0,
+        "working": "2*1.6*10^(-19)",
+        "mark_points": [
+         "B1 3.2 × 10^{-19} (C)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of lead-210 consists of 82 protons and 128 neutrons. Lead-210 is radioactive and decays by β (beta)-emission to an isotope of bismuth. The symbol for lead is Pb and the symbol for bismuth is Bi.\n\nWrite down the nuclide equation for this decay.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "210/82 Pb → 210/83 Bi + 0/-1 β (A3) OR any two from the following for 2 marks, all three for 3 marks:",
+         "B1 nucleon numbers 210 on left AND 210 on right",
+         "B1 Pb and proton number 82 on left AND Bi and proton number 83 on right",
+         "B1 0/-1 β (for the beta-particle)"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The half-life of lead-210 is 22 years. A sample contains 8.0 × 10^{-12} g of lead-210.\n\nCalculate the mass of lead in the sample after 88 years.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "mass =",
+        "unit": "g",
+        "figure": 0,
+        "working": "8.0*10^(-12)/16",
+        "mark_points": [
+         "C1 4 half-lives OR 8.0 × 10^{-12} / 16 OR 8.0 × 10^{-12} / 2^{4}",
+         "A1 (mass =) 5.0 × 10^{-13} g"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "nuclide radium-230 → lead-210 (82 protons, 128 neutrons, decays to bismuth Bi, proton number 83)",
+       "half-life 93 min → 22 years",
+       "initial mass 9.6 × 10^-12 g → 8.0 × 10^-12 g",
+       "time 279 min → 88 years (4 half-lives instead of 3)",
+       "final answer 1.2 × 10^-12 g → 5.0 × 10^-13 g"
+      ]
+     },
+     "base": "d4217fe0aeda",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "part (a) must be worth at least 1 mark",
+      "part (b) is worth 3 marks but has 4 mark points: give one mark point per mark"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)(i)",
+        "text": "State the proton number and nucleon number of an α (alpha)-particle.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 proton number = 2",
+         "B1 nucleon number = 4"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Determine the magnitude of the charge of an α (alpha)-particle.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "charge =",
+        "unit": "C",
+        "figure": 0,
+        "working": "2*1.6*10^(-19)",
+        "mark_points": [
+         "A1 3.2 × 10^{-19} (C)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of thorium-234 consists of 90 protons and 144 neutrons. Thorium-234 is radioactive and decays by β (beta)-emission to an isotope of protactinium. The symbol for thorium is Th and the symbol for protactinium is Pa.\n\nWrite down the nuclide equation for this decay.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 nucleon number 234 on left AND 234 on right",
+         "B1 Th and proton number 90 on left AND Pa and proton number 91 on right",
+         "B1 0/-1 β (as the emitted particle). Full equation: 234/90 Th → 234/91 Pa + 0/-1 β"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The half-life of thorium-234 is 24 days. A sample contains 7.2 × 10^{-12} g of thorium-234.\n\nCalculate the mass of thorium in the sample after 72 days.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "mass =",
+        "unit": "g",
+        "figure": 0,
+        "working": "7.2*10^(-12)/2^3",
+        "mark_points": [
+         "C1 3 half-lives OR 7.2 × 10^{-12} / 8 OR 7.2 × 10^{-12} / 2^3",
+         "A1 (mass =) 9.0 × 10^{-13} g"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "nuclide radium-230 (88 p, 142 n) -> thorium-234 (90 p, 144 n), daughter actinium -> protactinium",
+       "half-life 93 min -> 24 days",
+       "initial mass 9.6 × 10^-12 g -> 7.2 × 10^-12 g",
+       "time 279 min -> 72 days (still 3 half-lives)",
+       "answer 1.2 × 10^-12 g -> 9.0 × 10^-13 g"
+      ]
+     },
+     "base": "d4217fe0aeda",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "the parts must be exactly (a), (a)(i), (a)(ii), (b), (c) in that order, not (a)(i), (a)(ii), (b), (c)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)(i)",
+        "text": "State the proton number and nucleon number of an α (alpha)-particle.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 proton number = 2",
+         "B1 nucleon number = 4"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Determine the magnitude of the charge of an α (alpha)-particle.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "charge =",
+        "unit": "C",
+        "figure": 0,
+        "working": "2*1.6*10^(-19)",
+        "mark_points": [
+         "A1 3.2 × 10^{-19} (C)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of lead-210 consists of 82 protons and 128 neutrons. Lead-210 is radioactive and decays by β (beta)-emission to an isotope of bismuth. The symbol for lead is Pb and the symbol for bismuth is Bi.\n\nWrite down the nuclide equation for this decay.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 nucleon number 210 on left AND 210 on right",
+         "B1 Pb and proton number 82 on left AND Bi and proton number 83 on right",
+         "B1 0/-1 β (as the emitted particle). Full equation: 210/82 Pb → 210/83 Bi + 0/-1 β"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The half-life of lead-210 is 22 years. A sample contains 4.8 × 10^{-12} g of lead-210.\n\nCalculate the mass of lead in the sample after 66 years.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "mass =",
+        "unit": "g",
+        "figure": 0,
+        "working": "4.8*10^(-12)/2^3",
+        "mark_points": [
+         "C1 3 half-lives OR 4.8 × 10^{-12} / 8 OR 4.8 × 10^{-12} / 2^3",
+         "A1 (mass =) 6.0 × 10^{-13} g"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "nuclide radium-230 -> lead-210 (82 p, 128 n), daughter actinium -> bismuth",
+       "half-life 93 min -> 22 years",
+       "initial mass 9.6 × 10^-12 g -> 4.8 × 10^-12 g",
+       "time 279 min -> 66 years (still 3 half-lives)",
+       "answer 1.2 × 10^-12 g -> 6.0 × 10^-13 g"
+      ]
+     },
+     "base": "d4217fe0aeda",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "the parts must be exactly (a), (a)(i), (a)(ii), (b), (c) in that order, not (a)(i), (a)(ii), (b), (c)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "variant": {
+      "context": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)(i)",
+        "text": "State the proton number and nucleon number of an α (alpha)-particle.",
+        "marks": 2,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 proton number = 2",
+         "B1 nucleon number = 4"
+        ]
+       },
+       {
+        "label": "(a)(ii)",
+        "text": "Determine the magnitude of the charge of an α (alpha)-particle.",
+        "marks": 1,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "charge =",
+        "unit": "C",
+        "figure": 0,
+        "working": "2*1.6*10^(-19)",
+        "mark_points": [
+         "A1 3.2 × 10^{-19} (C)"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A nucleus of caesium-137 consists of 55 protons and 82 neutrons. Caesium-137 is radioactive and decays by β (beta)-emission to an isotope of barium. The symbol for caesium is Cs and the symbol for barium is Ba.\n\nWrite down the nuclide equation for this decay.",
+        "marks": 3,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 nucleon number 137 on left AND 137 on right",
+         "B1 Cs and proton number 55 on left AND Ba and proton number 56 on right",
+         "B1 0/-1 β (as the emitted particle). Full equation: 137/55 Cs → 137/56 Ba + 0/-1 β"
+        ]
+       },
+       {
+        "label": "(c)",
+        "text": "The half-life of caesium-137 is 30 years. A sample contains 1.2 × 10^{-11} g of caesium-137.\n\nCalculate the mass of caesium in the sample after 90 years.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "mass =",
+        "unit": "g",
+        "figure": 0,
+        "working": "1.2*10^(-11)/2^3",
+        "mark_points": [
+         "C1 3 half-lives OR 1.2 × 10^{-11} / 8 OR 1.2 × 10^{-11} / 2^3",
+         "A1 (mass =) 1.5 × 10^{-12} g"
+        ]
+       }
+      ],
+      "setting": "",
+      "changed": [
+       "nuclide radium-230 -> caesium-137 (55 p, 82 n), daughter actinium -> barium",
+       "half-life 93 min -> 30 years",
+       "initial mass 9.6 × 10^-12 g -> 1.2 × 10^-11 g",
+       "time 279 min -> 90 years (still 3 half-lives)",
+       "answer 1.2 × 10^-12 g -> 1.5 × 10^-12 g"
+      ]
+     },
+     "base": "d4217fe0aeda",
+     "prompt_v": 1,
+     "setting": "",
+     "problems": [
+      "the parts must be exactly (a), (a)(i), (a)(ii), (b), (c) in that order, not (a)(i), (a)(ii), (b), (c)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    }
+   ],
+   "control": null,
+   "base": "d4217fe0aeda",
+   "calls": 2
+  },
+  {
+   "kind": "context",
+   "id": "p4-91",
+   "prep": {
+    "context": "Many methods of generating electrical power involve the use of water.",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "text": "Describe one method of generating electrical power from energy stored in water."
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "text": "For the method you chose in (a), state one advantage and one disadvantage of generating electricity this way."
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "text": "State two methods of generating electrical power for which the main source of energy is not the Sun."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 3,
+      "points": [
+       "Any three from:",
+       "description of how the (energy from) water is released",
+       "mention of transfers between energy stores",
+       "(moving) water turns turbine",
+       "turbine turns / drives generator",
+       "name of method to match description"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 2,
+      "points": [
+       "advantage of generating electricity from energy stored in water",
+       "disadvantage of generating electricity from energy stored in water"
+      ]
+     },
+     {
+      "label": "(c)",
+      "marks": 2,
+      "points": [
+       "any two from:",
+       "geothermal (energy / power)",
+       "tidal (energy / power)",
+       "nuclear (energy / power)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0142,
+   "applicable": false,
+   "reason": "This is a recall question about named energy resources (hydroelectric, tidal and wave schemes), so the setting is the content being tested and changing it would change the science and the mark scheme.",
+   "variants": [],
+   "control": null,
+   "base": "35b100555563",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "p4-659",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 0,
+      "text": "Nuclear fission is the process used to transfer energy in a nuclear reactor in a power station."
+     },
+     {
+      "label": "(a)(i)",
+      "marks": 3,
+      "text": "Describe the process which occurs when heavy nuclei undergo fission in a power station."
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 2,
+      "text": "Complete the sentences to describe how energy is used to generate electricity in a nuclear power station.\n\nThermal energy is used to heat ........................................ to produce\n\n........................................ at high pressure. This drives a ........................................\n\nconnected to a generator."
+     },
+     {
+      "label": "(a)(iii)",
+      "marks": 2,
+      "text": "State one advantage and one disadvantage of the use of nuclear energy to generate electricity compared with the use of light from the Sun (solar cells).\n\nadvantage\n\ndisadvantage"
+     },
+     {
+      "label": "(b)",
+      "marks": 1,
+      "text": "Radiation from the Sun is not the source of energy for nuclear energy.\n\nState one other energy resource which does not have the Sun as its main source of energy."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)(i)",
+      "marks": 3,
+      "points": [
+       "neutron bombards / is absorbed by a (heavy) nucleus",
+       "(heavy) nucleus splits (into smaller daughter nuclei) owtte",
+       "large amounts of energy (and radioactive products) are released owtte (CON energy is created)"
+      ]
+     },
+     {
+      "label": "(a)(ii)",
+      "marks": 2,
+      "points": [
+       "water; steam (TV water vapour for steam)",
+       "turbine"
+      ]
+     },
+     {
+      "label": "(a)(iii)",
+      "marks": 2,
+      "points": [
+       "advantage - any one from: is available 24 hours per day; is not dependent on the Sun shining (A more reliable; A higher energy yield; A not affected by the weather; TV greater efficiency)",
+       "disadvantage - any one from: danger if any leak of radiation; produces hazardous / dangerous waste; difficulty of storage of used radioactive material; nuclear waste must be stored for a long time; not renewable (I releases dangerous radiation; TV produces radioactive waste; A expensive to build / decommission nuclear power plant; TV cost unqualified; I severe consequences if accident or meltdown occurs)"
+      ]
+     },
+     {
+      "label": "(b)",
+      "marks": 1,
+      "points": [
+       "tidal OR geothermal (CON tidal waves)"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0025,
+   "applicable": false,
+   "reason": "The question tests recall of nuclear fission and a nuclear power station (a named process and device), so the setting is the point and cannot be changed without breaking the science and marks.",
+   "variants": [],
+   "control": null,
+   "base": "02c716a490db",
+   "calls": 1
+  },
+  {
+   "kind": "both",
+   "id": "p4-3",
+   "prep": {
+    "context": "",
+    "tables": [],
+    "figures": [],
+    "parts": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "text": "Define acceleration."
+     },
+     {
+      "label": "(b)",
+      "marks": 0,
+      "text": "A train has a total mass of 520 000 kg. The train accelerates at 1.1 m/s^2."
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "text": "Calculate the time taken for the train to increase its speed from 15 m/s to 28 m/s."
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "text": "Calculate the force required to produce an acceleration of 1.1 m/s^2 for this train."
+     },
+     {
+      "label": "(b)(iii)",
+      "marks": 1,
+      "text": "The train uses electric motors.\n\nExplain why the force on the train due to the motors is greater than the value calculated in (ii)."
+     }
+    ],
+    "scheme": [
+     {
+      "label": "(a)",
+      "marks": 1,
+      "points": [
+       "change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+      ]
+     },
+     {
+      "label": "(b)(i)",
+      "marks": 2,
+      "points": [
+       "12 s",
+       "(Δt =) Δv / a OR 13 / 1.1"
+      ]
+     },
+     {
+      "label": "(b)(ii)",
+      "marks": 2,
+      "points": [
+       "570 000 N",
+       "F = ma OR (F =) ma OR (F =) 520 000 × 1.1"
+      ]
+     },
+     {
+      "label": "(b)(iii)",
+      "marks": 1,
+      "points": [
+       "(additional force is needed to overcome) friction OR air resistance OR drag"
+      ]
+     }
+    ],
+    "class": "A"
+   },
+   "usd": 0.0676,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A cargo ship pulls away from a harbour. The ship has a total mass of 380 000 kg and its engines accelerate it at 0.80 m/s^{2}.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Define acceleration.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A cargo ship has a total mass of 380 000 kg. The ship accelerates at 0.80 m/s^{2}.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the time taken for the ship to increase its speed from 3.0 m/s to 11 m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "t =",
+        "unit": "s",
+        "figure": 0,
+        "working": "(11-3.0)/0.80",
+        "mark_points": [
+         "C1: (t =) Δv / a OR 8.0 / 0.80",
+         "A1: 10 s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the resultant force required to produce an acceleration of 0.80 m/s^{2} for this ship.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "F =",
+        "unit": "N",
+        "figure": 0,
+        "working": "380000*0.80",
+        "mark_points": [
+         "C1: F = ma OR 380 000 × 0.80",
+         "A1: 304 000 N (accept 3.0 × 10^{5} N or 3.04 × 10^{5} N)"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "The ship is driven by diesel engines turning propellers.\n\nExplain why the forwards force on the ship due to the propellers is greater than the value calculated in (ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: (additional force is needed to overcome) water resistance OR drag OR friction OR air resistance"
+        ]
+       }
+      ],
+      "setting": "Cargo ship leaving a harbour",
+      "changed": [
+       "mass 520 000 kg -> 380 000 kg",
+       "acceleration 1.1 m/s^2 -> 0.80 m/s^2",
+       "initial speed 15 m/s -> 3.0 m/s",
+       "final speed 28 m/s -> 11 m/s",
+       "train with electric motors -> ship with diesel engines and propellers",
+       "time answer 12 s -> 10 s",
+       "force answer 570 000 N -> 304 000 N"
+      ]
+     },
+     "base": "1714de40e095",
+     "prompt_v": 1,
+     "setting": "Cargo ship leaving a harbour",
+     "problems": [
+      "part (b) must be worth at least 1 mark"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "A lorry carrying a load of gravel is travelling along a straight road. The lorry has a total mass of 24 000 kg and its engine accelerates it at 1.6 m/s^{2}.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by acceleration.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+        ]
+       },
+       {
+        "label": "(b)",
+        "text": "A lorry has a total mass of 24 000 kg. The lorry accelerates at 1.6 m/s^{2}.",
+        "marks": 0,
+        "answer": "none",
+        "lines": 0,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": []
+       },
+       {
+        "label": "(b)(i)",
+        "text": "Calculate the time taken for the lorry to increase its speed from 8.0 m/s to 20 m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "t =",
+        "unit": "s",
+        "figure": 0,
+        "working": "(20-8.0)/1.6",
+        "mark_points": [
+         "C1: (t =) Δv / a OR 12 / 1.6",
+         "A1: 7.5 s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the resultant force required to produce an acceleration of 1.6 m/s^{2} for this lorry.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "F =",
+        "unit": "N",
+        "figure": 0,
+        "working": "24000*1.6",
+        "mark_points": [
+         "C1: F = ma OR 24 000 × 1.6",
+         "A1: 38 400 N (accept 38 000 N or 3.8 × 10^{4} N)"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "The lorry is driven by a diesel engine through its wheels.\n\nExplain why the forwards force on the lorry from the engine is greater than the value calculated in (ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1: (additional force is needed to overcome) friction OR air resistance OR drag"
+        ]
+       }
+      ],
+      "setting": "Gravel lorry on a road",
+      "changed": [
+       "mass 520 000 kg -> 24 000 kg",
+       "acceleration 1.1 m/s^2 -> 1.6 m/s^2",
+       "initial speed 15 m/s -> 8.0 m/s",
+       "final speed 28 m/s -> 20 m/s",
+       "train with electric motors -> lorry with diesel engine",
+       "time answer 12 s -> 7.5 s",
+       "force answer 570 000 N -> 38 400 N"
+      ]
+     },
+     "base": "1714de40e095",
+     "prompt_v": 1,
+     "setting": "Gravel lorry on a road",
+     "problems": [
+      "part (b) must be worth at least 1 mark"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "An electric ferry has a total mass of 84 000 kg. The ferry accelerates at 0.80 m/s^{2} while leaving a harbour.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "State what is meant by acceleration.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+        ]
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The ferry accelerates at 0.80 m/s^{2}. Calculate the time taken for the speed of the ferry to increase from 3.0 m/s to 7.0 m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "t =",
+        "unit": "s",
+        "figure": 0,
+        "working": "(7.0-3.0)/0.8",
+        "mark_points": [
+         "C1 (t =) Δv / a OR 4.0 / 0.80",
+         "A1 5.0 s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the resultant force needed to produce an acceleration of 0.80 m/s^{2} for this ferry.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "F =",
+        "unit": "N",
+        "figure": 0,
+        "working": "84000*0.8",
+        "mark_points": [
+         "C1 F = ma OR (F =) 84 000 × 0.80",
+         "A1 67 200 N (accept 67 000 N)"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "The ferry is driven by electric motors that turn propellers.\n\nExplain why the force produced by the propellers is greater than the value calculated in (b)(ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 (additional force is needed to overcome) water resistance OR drag OR friction (with the water) OR air resistance"
+        ]
+       }
+      ],
+      "setting": "Electric ferry leaving a harbour",
+      "changed": [
+       "mass 520 000 kg -> 84 000 kg",
+       "acceleration 1.1 m/s^2 -> 0.80 m/s^2",
+       "initial speed 15 m/s -> 3.0 m/s",
+       "final speed 28 m/s -> 7.0 m/s",
+       "vehicle: train -> ferry; answers recalculated (5.0 s, 67 200 N); (b) stem placed in the context so that every numbered part carries marks"
+      ]
+     },
+     "base": "1714de40e095",
+     "prompt_v": 1,
+     "setting": "Electric ferry leaving a harbour",
+     "problems": [
+      "the parts must be exactly (a), (b), (b)(i), (b)(ii), (b)(iii) in that order, not (a), (b)(i), (b)(ii), (b)(iii)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "An electric bus has a total mass of 18 000 kg, including passengers. The bus accelerates at 1.5 m/s^{2} along a straight, level road.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Define the term acceleration.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+        ]
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The bus accelerates at 1.5 m/s^{2}. Calculate the time taken for the speed of the bus to increase from 4.0 m/s to 13 m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "t =",
+        "unit": "s",
+        "figure": 0,
+        "working": "(13-4.0)/1.5",
+        "mark_points": [
+         "C1 (t =) Δv / a OR 9.0 / 1.5",
+         "A1 6.0 s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the resultant force needed to give the bus an acceleration of 1.5 m/s^{2}.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "F =",
+        "unit": "N",
+        "figure": 0,
+        "working": "18000*1.5",
+        "mark_points": [
+         "C1 F = ma OR (F =) 18 000 × 1.5",
+         "A1 27 000 N"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "The bus is driven by an electric motor.\n\nExplain why the driving force from the motor is greater than the value calculated in (b)(ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 (additional force is needed to overcome) friction OR air resistance OR drag OR rolling resistance"
+        ]
+       }
+      ],
+      "setting": "Electric bus on a level road",
+      "changed": [
+       "mass 520 000 kg -> 18 000 kg",
+       "acceleration 1.1 m/s^2 -> 1.5 m/s^2",
+       "initial speed 15 m/s -> 4.0 m/s",
+       "final speed 28 m/s -> 13 m/s",
+       "vehicle: train -> bus; answers recalculated (6.0 s, 27 000 N); (b) stem placed in the context so that every numbered part carries marks"
+      ]
+     },
+     "base": "1714de40e095",
+     "prompt_v": 1,
+     "setting": "Electric bus on a level road",
+     "problems": [
+      "the parts must be exactly (a), (b), (b)(i), (b)(ii), (b)(iii) in that order, not (a), (b)(i), (b)(ii), (b)(iii)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    },
+    {
+     "kind": "both",
+     "variant": {
+      "context": "An electric locomotive in an underground mine pulls wagons so that the total mass moved is 240 000 kg. The locomotive accelerates at 0.50 m/s^{2} along a straight, level tunnel.",
+      "table": [],
+      "figures": [],
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Write down the definition of acceleration.",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 1,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 change in velocity per unit time OR rate of change of velocity OR (a =) Δv / Δt"
+        ]
+       },
+       {
+        "label": "(b)(i)",
+        "text": "The locomotive and wagons accelerate at 0.50 m/s^{2}. Calculate the time taken for their speed to increase from 2.0 m/s to 5.5 m/s.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "t =",
+        "unit": "s",
+        "figure": 0,
+        "working": "(5.5-2.0)/0.5",
+        "mark_points": [
+         "C1 (t =) Δv / a OR 3.5 / 0.50",
+         "A1 7.0 s"
+        ]
+       },
+       {
+        "label": "(b)(ii)",
+        "text": "Calculate the resultant force required to produce an acceleration of 0.50 m/s^{2} for the locomotive and wagons.",
+        "marks": 2,
+        "answer": "value",
+        "lines": 0,
+        "prefix": "F =",
+        "unit": "N",
+        "figure": 0,
+        "working": "240000*0.5",
+        "mark_points": [
+         "C1 F = ma OR (F =) 240 000 × 0.50",
+         "A1 120 000 N"
+        ]
+       },
+       {
+        "label": "(b)(iii)",
+        "text": "The locomotive is pulled forward by electric motors.\n\nExplain why the force on the locomotive from the motors is greater than the value calculated in (b)(ii).",
+        "marks": 1,
+        "answer": "lines",
+        "lines": 2,
+        "prefix": "",
+        "unit": "",
+        "figure": 0,
+        "working": "",
+        "mark_points": [
+         "B1 (additional force is needed to overcome) friction OR rolling resistance OR air resistance OR drag"
+        ]
+       }
+      ],
+      "setting": "Electric mine locomotive pulling wagons",
+      "changed": [
+       "mass 520 000 kg -> 240 000 kg",
+       "acceleration 1.1 m/s^2 -> 0.50 m/s^2",
+       "initial speed 15 m/s -> 2.0 m/s",
+       "final speed 28 m/s -> 5.5 m/s",
+       "vehicle: train -> mine locomotive with wagons; answers recalculated (7.0 s, 120 000 N); (b) stem placed in the context so that every numbered part carries marks"
+      ]
+     },
+     "base": "1714de40e095",
+     "prompt_v": 1,
+     "setting": "Electric mine locomotive pulling wagons",
+     "problems": [
+      "part (b)(ii): the working gives 1.2e+05, which no mark point contains: check the science and the arithmetic, then fix the mark points or the working",
+      "the parts must be exactly (a), (b), (b)(i), (b)(ii), (b)(iii) in that order, not (a), (b)(i), (b)(ii), (b)(iii)"
+     ],
+     "notes": [],
+     "solve": "",
+     "score": null,
+     "ok": false
+    }
+   ],
+   "control": null,
+   "base": "1714de40e095",
+   "calls": 2
+  }
+ ],
+ "usd": 0.2425
+}
