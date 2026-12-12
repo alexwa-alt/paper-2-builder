@@ -114,7 +114,8 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
             _blind(engine, orig, batch, out, subject)
             passed = [r for r in batch if not r["problems"]]
             if passed:
-                _audit(engine, orig, passed, subject)
+                _audit(engine, orig, passed, subject, out)
+                passed = [r for r in passed if not r["problems"]]
             for rec in passed:
                 if len(good) >= n:
                     rec["problems"].append(SPARE)
@@ -181,13 +182,39 @@ def _blind(engine, orig, batch, out, subject):
             rec["notes"].append("check: examiner said: " + _clip(mine, 200))
 
 
-def _audit(engine, orig, recs, subject):
+def _audit(engine, orig, recs, subject, out=None):
+    """Equivalence audit. A variant whose mark scheme is wrong is not thrown away: only its scheme is rewritten
+    (the question text stays), then the scheme is checked again; it fails only if the second check still finds a fault."""
+    faulty = _audit_once(engine, orig, recs, subject, out)
+    if faulty:
+        for rec, fault in faulty:
+            _repair_scheme(engine, orig, rec, fault, subject, out)
+        again = _audit_once(engine, orig, [r for r, _ in faulty if not r["problems"]], subject, out, quiet=True)
+        for rec, fault in again:
+            rec["problems"].append("the mark scheme is still wrong after one repair: " + _clip(fault, 160))
+
+
+def _tick(out):
+    if out is not None:
+        out["calls"] += 1
+
+
+def _audit_once(engine, orig, recs, subject, out=None, quiet=False):
+    """Adds notes to each rec; returns [(rec, fault text)] for variants whose mark scheme is wrong."""
+    if not recs:
+        return []
     got = engine.ask(_contents(sp.AUDIT_RULES.format(subject=subject),
                                [sp.audit_prompt(orig, [sv.prep_of(r["variant"]) for r in recs])]), ss.Audit)
+    _tick(out)
     by = {v.n: v for v in got.verdicts}
+    faulty = []
     for i, rec in enumerate(recs, 1):
         v = by.get(i)
         if v is None:
+            continue
+        if v.scheme_fault.strip():
+            faulty.append((rec, v.scheme_fault.strip()))
+        if quiet:
             continue
         if not v.same_skills:
             rec["notes"].append("check: skills or steps differ from the original" + (f" ({_clip(v.note, 140)})" if v.note.strip() else ""))
@@ -195,6 +222,28 @@ def _audit(engine, orig, recs, subject):
             rec["notes"].append(f"check: judged {v.difficulty.strip().lower()} than the original" + (f" ({_clip(v.note, 140)})" if v.note.strip() else ""))
         elif v.note.strip():
             rec["notes"].append(f"check: {_clip(v.note, 200)}")
+    return faulty
+
+
+def _repair_scheme(engine, orig, rec, fault, subject, out=None):
+    """Rewrite only the wrong mark points of one variant, keeping the question as it is."""
+    var = rec["variant"]
+    try:
+        fix = engine.ask(_contents(sp.FIX_RULES.format(subject=subject), [sp.fix_prompt(sv.prep_of(var), fault)]), ss.SchemeFix)
+    except Exception as e:                      # a failed repair just leaves the fault in place; the second audit will reject it
+        rec["notes"].append("check: mark scheme repair failed: " + _clip(str(e), 80))
+        return
+    _tick(out)
+    by = {f.label.replace(" ", ""): f for f in fix.parts}
+    for part in var["parts"]:
+        f = by.get(part["label"].replace(" ", ""))
+        if f and len(f.mark_points) == part["marks"]:
+            part["mark_points"] = [m.strip() for m in f.mark_points]
+            if f.working.strip() and (part.get("working") or "").strip():
+                part["working"] = f.working.strip()
+    problems, notes, rec["variant"] = sv.check_variant(rec["kind"], orig, var)
+    rec["problems"] += problems
+    rec["notes"].append("check: the mark scheme was corrected after review (" + _clip(fault, 120) + ")")
 
 
 # ---------------------------------------------------------------- drawing

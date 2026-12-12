@@ -64,8 +64,23 @@ class Verdict(BaseModel):
     same_skills: bool = Field(description="Same skills, command words and steps for every part as the original")
     difficulty: str = Field(description="'same', 'easier' or 'harder' than the original")
     note: str = Field(description="One sentence for the teacher if anything is different or odd; '' if fine")
+    scheme_fault: str = Field(description="Check this variant's mark scheme against its own question: every worked answer, accepted "
+                                          "alternative and unit. '' if it is right; otherwise name the part(s) and what is wrong")
 
 
 class Audit(BaseModel):
     model_config = ALL_REQUIRED
     verdicts: list[Verdict]
+
+
+class PartFix(BaseModel):
+    model_config = ALL_REQUIRED
+    label: str
+    working: str = Field(description="The part's `working` expression, corrected if it was wrong; '' if the part is not a calculation")
+    mark_points: list[str] = Field(description="The corrected mark points: exactly as many entries as the part has marks")
+
+
+class SchemeFix(BaseModel):
+    """Corrected mark scheme entries for the parts that were wrong (the question text is NOT changed)."""
+    model_config = ALL_REQUIRED
+    parts: list[PartFix]

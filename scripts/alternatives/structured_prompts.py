@@ -70,8 +70,19 @@ be applied), put that in `problem` and mark as best you can. Reply only in the r
 
 AUDIT_RULES = """You compare rewritten versions of a Cambridge IGCSE {subject} structured question with the original. For each \
 variant judge whether every part tests the same skills with the same command words and the same number of steps, and whether \
-the whole question is as hard as the original. Report real differences only; `note` is for the teacher. Reply only in the \
-requested structure."""
+the whole question is as hard as the original. Report real differences only; `note` is for the teacher. Separately, check each \
+variant's mark scheme against that variant's own question, redoing the arithmetic of every worked answer and every accepted \
+alternative: put any error in `scheme_fault` (leave `note` for other remarks). Reply only in the requested structure."""
+
+
+FIX_RULES = """You correct the MARK SCHEME of a Cambridge IGCSE {subject} structured question. The question text is fixed and must not \
+change. You are told which parts of the scheme are wrong. For each affected part give corrected mark points (one entry per mark, \
+Cambridge style, accept/ignore/ecf notes inside the entry), recalculating every value, accepted alternative and unit from the numbers \
+in the question. Return only the parts that needed changing. Reply only in the requested structure."""
+
+
+def fix_prompt(q, fault):
+    return "THE QUESTION AND ITS CURRENT MARK SCHEME\n\n" + question_text(q) + "\n\nWHAT IS WRONG\n" + fault
 
 
 def rules(kind, subject):
