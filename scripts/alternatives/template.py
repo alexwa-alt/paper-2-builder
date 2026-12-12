@@ -38,7 +38,7 @@ class TParam(BaseModel):
 class TDerived(BaseModel):
     model_config = ALL_REQUIRED
     name: str = Field(description="Name of a calculated quantity (an answer or a value used by a later part)")
-    expr: str = Field(description="Arithmetic over parameters and EARLIER derived names: + - * / ** ( ) sqrt sin cos tan asin acos atan log log10 exp radians degrees abs pi. "
+    expr: str = Field(description="Arithmetic over parameters and EARLIER derived names: + - * / ** ( ) sqrt sin cos tan asin acos atan log log10 exp radians degrees abs floor ceil round pi (no % operator, min, max or conditions). "
                                   "Written with the quantity's full precision (no rounding)")
 
 
@@ -179,7 +179,10 @@ def holds(constraint, env):
     """A constraint such as 'v2 > v1', 'a < b <= c', 'x != 0' or several joined by 'and'."""
     for clause in re.split(r"\s+and\s+|&&", constraint):
         parts = re.split(r"(<=|>=|!=|==|<|>)", clause)
-        vals = [verify.evaluate(p.strip(), env) for p in parts[0::2]]
+        try:
+            vals = [verify.evaluate(p.strip(), env) for p in parts[0::2]]
+        except verify.Unsafe as e:
+            raise verify.Unsafe(f"{e} in the constraint '{constraint[:70]}'") from e
         ops = parts[1::2]
         for a, b, op in zip(vals, vals[1:], ops):
             if not {"<": a < b, ">": a > b, "<=": a <= b, ">=": a >= b, "!=": a != b, "==": a == b}[op]:
@@ -232,6 +235,11 @@ def static_problems(tpl):
     return probs
 
 
+def _nums(text):
+    """The numbers of a text, not counting figure and table labels ('Fig. 2.1', 'Table 1')."""
+    return verify.numbers_in(sv.FIG_TABLE_REF.sub(" ", str(text)))
+
+
 def _close(a, b, rel=0.02):
     return abs(a - b) <= rel * max(abs(a), abs(b), 1e-300)
 
@@ -256,7 +264,7 @@ def roundtrip_problems(tpl, orig):
     for op, vp in zip(orig["parts"], var["parts"]):
         if op["marks"] != vp["marks"]:
             probs.append(f"part {vp['label']} must be worth {op['marks']} marks, not {vp['marks']}")
-        a, b = verify.numbers_in(op["text"]), verify.numbers_in(vp["text"])
+        a, b = _nums(op["text"]), _nums(vp["text"])
         if orig.get("mode") == "words":          # the picture's values are added to the text: the original's own numbers must all be there
             ok = all(any(_close(x, y) for y in b) for x in a)
         else:
@@ -276,7 +284,7 @@ def roundtrip_problems(tpl, orig):
         if not _same_numbers(verify.numbers_in(" ".join(c for r in orig["tables"][0] for c in r)),
                              verify.numbers_in(" ".join(c for r in var["table"] for c in r))):
             probs.append("with the original's values Table 1 does not give the original's numbers")
-    a, b = verify.numbers_in(orig.get("context", "")), verify.numbers_in(var["context"])
+    a, b = _nums(orig.get("context", "")), _nums(var["context"])
     if not (all(any(_close(x, y) for y in b) for x in a) if orig.get("mode") == "words" else _same_numbers(a, b)):
         probs.append(f"with the original's values the opening text has the numbers {[round(x, 4) for x in sorted(b)][:8]}, the original had "
                      f"{[round(x, 4) for x in sorted(a)][:8]}: every number of the opening text is either the same plain number or a placeholder")
