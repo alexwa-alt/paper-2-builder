@@ -32,7 +32,8 @@ def test_pictures_to_measure_or_draw_on_are_left_alone():
     assert pic.mode(rec([fig("Photograph of a ruler beside a spring.")])) is None
     assert pic.mode(rec([fig("A lens with a ray arriving at it.")], [{"label": "(a)", "marks": 2, "text": "Draw the ray on Fig. 1."}])) == "keep"
     assert pic.mode(rec([fig("A block of 2.0 kg on a slope.")], [{"label": "(a)", "marks": 2, "text": "Draw an arrow on the diagram."}])) is None
-    assert pic.mode(rec([fig("a"), fig("b"), fig("c")])) is None          # too many pictures
+    assert pic.mode(rec([fig("a"), fig("b"), fig("c"), fig("d"), fig("e")])) is None          # too many pictures (the limit is four)
+    assert pic.mode(rec([fig("a"), fig("b"), fig("c")])) == "keep"
 
 
 def test_the_ai_box_is_snapped_to_the_drawing_and_cached(tmp_path, monkeypatch):
@@ -166,3 +167,42 @@ def test_a_words_variant_must_keep_every_value_the_picture_showed():
     new = {"context": "Water falls 22 m into a pool 5.5 m deep.", "table": [], "figures": [], "parts": [{"label": "(a)", "marks": 1, "text": "Calculate."}]}
     assert sv.check_picture_words("numbers", orig, new) == [] and sv.check_picture_words("numbers", orig, lose)
     assert sv.check_picture_words("numbers", {**orig, "mode": "keep"}, lose) == []
+
+
+def test_a_not_to_scale_caption_is_not_an_instruction_to_measure():
+    assert pic.mode(rec([fig("A balloon on a string. Not to scale.")])) == "keep"
+    assert pic.mode(rec([fig("A balloon, not to scale, with a 0.40 N arrow.")])) == "words"
+    assert pic.mode(rec([fig("Scale drawing of light waves at a slit.")])) is None
+    assert pic.mode(rec([fig("A ruler placed to scale beside a spring.")])) is None
+
+
+MIXED = [fig("Speed-time graph. y-axis: speed / m/s, 0 to 10. x-axis: time / s, 0 to 5. A straight line from the origin."),
+         fig("A drag car with a parachute trailing behind it."),
+         fig("A balloon with a 0.40 N force arrow to the right.")]
+
+
+def test_a_question_with_a_graph_and_other_pictures_is_mixed():
+    r = rec(MIXED)
+    assert pic.mode(r) == "mixed" and pic.fig_modes(r) == ["draw", "keep", "words"]
+    prep = sg.prepare(r)
+    assert prep["class"] == "M" and prep["fig_modes"] == ["draw", "keep", "words"]
+    assert pic.keep_idx(prep) == [2]
+    assert pic.mode(rec(MIXED, [{"label": "(a)", "marks": 2, "text": "Draw an arrow on the diagram."}])) is None   # draws on a picture that is left out
+
+
+def test_mixed_variant_gets_its_own_drawing_then_the_kept_pictures():
+    orig = {"mode": "mixed", "fig_modes": ["draw", "keep", "words"],
+            "pictures": [{"kind": "keep", "source": 2, "image": "x.png", "w_mm": 50, "h_mm": 40, "description": "car"}]}
+    var = {"figures": [{"kind": "graph", "x_label": "t"}], "parts": [{"label": "(a)", "text": "Use Fig. 1 and Fig. 2.", "marks": 1}]}
+    out = sv.fix_figures(var, orig)
+    assert [f["kind"] for f in out["figures"]] == ["graph", "keep"] and out["parts"][0].get("figure") == 2
+    bad, _, _ = sv.check_variant("numbers", orig, {"figures": [], "parts": []})
+    assert bad and "exactly 1 drawing" in bad[0]
+
+
+def test_mixed_prompt_names_every_figure_and_its_role():
+    orig = {"mode": "mixed", "fig_modes": ["draw", "keep", "words"], "figures": ["graph", "car", "balloon 0.40 N"]}
+    note = sp.mixed_note(orig)
+    assert "REDRAW it as your Fig. 1" in note and "printed by code as your Fig. 2" in note and "LEFT OUT" in note and "exactly 1 drawing" in note
+    assert "PICTURES." in sp.rules("numbers", "Physics", True, "mixed") and "circuit:" in sp.rules("numbers", "Physics", True, "mixed")
+    assert sv.words_descs(orig) == ["balloon 0.40 N"]

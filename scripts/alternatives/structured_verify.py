@@ -140,7 +140,7 @@ def fix_table_headings(var, orig=None):
 
 def check_picture_words(kind, orig, var):
     """A picture left out and put into words must keep every value it showed (a new value when the numbers change)."""
-    if orig.get("mode") != "words":
+    if orig.get("mode") not in ("words", "mixed"):
         return []
     pic = {float(f"{n:.6g}") for n in _picture_numbers(orig)}
     if not pic:
@@ -155,8 +155,18 @@ def check_picture_words(kind, orig, var):
     return []
 
 
+def words_descs(orig):
+    """The descriptions of the original's pictures that are left out and put into words: all of them (words), or the "words" ones (mixed)."""
+    figs = orig.get("figures") or []
+    if orig.get("mode") == "words":
+        return list(figs)
+    if orig.get("mode") == "mixed":
+        return [d for d, m in zip(figs, orig.get("fig_modes") or []) if m == "words"]
+    return []
+
+
 def _picture_numbers(orig):
-    return [n for n in verify.numbers_in(FIG_TABLE_REF.sub(" ", " ".join(orig.get("figures") or [])))
+    return [n for n in verify.numbers_in(FIG_TABLE_REF.sub(" ", " ".join(words_descs(orig))))
             if not (n == int(n) and 0 <= n <= 3) and not any(abs(n - c) <= 1e-9 * max(1.0, abs(c)) for c in CONSTANTS)]
 
 
@@ -277,10 +287,16 @@ def fix_figures(var, orig=None):
     """Mechanical slips in figure use that code can put right without asking the AI again: a circuit with no supply kind, and a
     plotting part that is not tied to the (only) grid figure."""
     mode = (orig or {}).get("mode")
+    first = 1
     if mode == "keep" and (orig or {}).get("pictures"):
         var["figures"] = copy.deepcopy(orig["pictures"])         # the original pictures, in order: the AI does not draw them
+    elif mode == "mixed":                                        # the AI's own drawings (Fig. 1 ...) then the kept pictures
+        drawn = [f for f in var.get("figures") or [] if f.get("kind") != "keep"][:(orig.get("fig_modes") or []).count("draw")]
+        first = len(drawn) + 1
+        var["figures"] = drawn + copy.deepcopy(orig.get("pictures") or [])
+    if mode in ("keep", "mixed") and (orig or {}).get("pictures"):
         parts = var.get("parts") or []
-        for k in range(1, len(var["figures"]) + 1):                # each picture is printed with the first part that names it
+        for k in range(first, len(var["figures"]) + 1):                # each picture is printed with the first part that names it
             if parts and not any(p.get("figure") == k for p in parts):
                 host = next((p for p in parts if re.search(rf"\bFig(?:ure|\.)?\s*{k}\b", p.get("text") or "")), None)
                 if host is None and re.search(rf"\bFig(?:ure|\.)?\s*{k}\b", var.get("context") or ""):
@@ -447,6 +463,11 @@ def check_context(orig, var, max_similarity=0.8):
 
 def check_variant(kind, orig, var):
     """(problems, notes, cleaned variant) for one variant of the given kind."""
+    if orig.get("mode") == "mixed":
+        want = (orig.get("fig_modes") or []).count("draw")
+        have = len([f for f in var.get("figures") or [] if f.get("kind") != "keep"])
+        if have != want:
+            return [f"`figures` must hold exactly {want} drawing{'s' if want != 1 else ''} (the figures to redraw), not {have}: the pictures that are kept are added by code"], [], var
     problems, var = check_structure(orig, var)
     if problems:
         return problems, [], var

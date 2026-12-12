@@ -31,10 +31,17 @@ HARD_CAP_USD = 12.0
 SUBJECTS = {"physics": "Physics", "chemistry": "Chemistry", "biology": "Biology"}
 
 
+def _is_new(prep):
+    """A question that only the newer picture rules allow: mixed pictures, three or four pictures, or a 'not to scale' caption."""
+    import re
+    figs = prep.get("figures") or []
+    return prep["class"] == "M" or (prep["class"] in ("K", "W") and (len(figs) > 2 or any(re.search(r"not (drawn )?to scale", d, re.I) for d in figs)))
+
+
 def candidates(cfg, bank, figures="none"):
     """(with a calculation, without) sorted question ids whose records can be rewritten. figures: 'none' = no figure at all,
     'redrawable' = also questions whose figures the code can draw, 'only' = only those, 'pictures' = only questions whose original picture is
-    kept (K) or put into words (W), 'all' = every kind."""
+    kept (K), put into words (W) or mixed (M), 'all' = every kind."""
     paths = bank_paths(cfg, bank)
     rec = load_json(paths["data"] / "enriched.json", {})
     questions = {q["id"]: q for q in load_json(paths["questions"], {"questions": []})["questions"]}
@@ -46,7 +53,7 @@ def candidates(cfg, bank, figures="none"):
             continue
         cls = prep["class"]
         if (figures == "none" and cls != "A") or (figures == "only" and cls != "B") or (figures == "redrawable" and cls not in ("A", "B")) \
-                or (figures == "pictures" and cls not in ("K", "W")):
+                or (figures == "pictures" and cls not in ("K", "W", "M")) or (figures == "mixed" and cls != "M") or (figures == "new" and not _is_new(prep)):
             continue
         pictures.attach(prep, paths["data"], qid, questions.get(qid))
         (calc if has_calculation(r) else other).append((qid, prep))
@@ -88,7 +95,7 @@ def main():
     ap.add_argument("--effort", default="medium", choices=["low", "medium", "high"])
     ap.add_argument("--max-usd", type=float, default=2.5)
     ap.add_argument("--images", type=int, default=6, help="draw this many passing variants into the report folder")
-    ap.add_argument("--figures", default="none", choices=["none", "redrawable", "only", "pictures", "all"])
+    ap.add_argument("--figures", default="none", choices=["none", "redrawable", "only", "pictures", "mixed", "new", "all"])
     ap.add_argument("--e2e", type=int, default=0, help="also run the real website job (alternatives/run.py) on this many questions, twice "
                                                        "(the second run must be free), and export the variants and their pictures decrypted into "
                                                        "pilot-reports/<name>-e2e/ for testing the review screen")

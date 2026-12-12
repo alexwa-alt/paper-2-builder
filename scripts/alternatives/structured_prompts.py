@@ -129,6 +129,50 @@ do not give away anything the student had to read or work out from the picture. 
 picture itself (reading a shape, drawing on it), answer applicable = false."""
 
 
+MIXED = """
+
+PICTURES. This question has several figures and they are handled differently (the list for this question follows the rules). The \
+figures you draw go in `figures` (as specified above) and are Fig. 1, Fig. 2 ...; pictures that are kept are printed UNCHANGED by code \
+after yours, so you cannot see them (their descriptions are given): refer to them by the numbers given in the list and never change \
+anything they show. A figure that is put into words is left out: never call it a figure, and state in the text, in words, everything it \
+showed, with the new values."""
+
+
+def _mixed_plan(orig):
+    """[(original figure number, role, your figure number or None)] for a mixed question."""
+    modes, out, d, k = orig.get("fig_modes") or [], [], 0, 0
+    total_draw = modes.count("draw")
+    for i, m in enumerate(modes, 1):
+        if m == "draw":
+            d += 1
+            out.append((i, m, d))
+        elif m == "keep":
+            k += 1
+            out.append((i, m, total_draw + k))
+        else:
+            out.append((i, m, None))
+    return out
+
+
+def mixed_note(orig):
+    descs = orig.get("figures") or []
+    lines = []
+    for i, m, mine in _mixed_plan(orig):
+        d = (descs[i - 1] if i <= len(descs) else "")[:140]
+        lines.append({"draw": f"- original Fig. {i} ({d}): REDRAW it as your Fig. {mine} (a drawable `figures` entry with the values you use).",
+                      "keep": f"- original Fig. {i} ({d}): KEPT unchanged, printed by code as your Fig. {mine}; do not put it in `figures`.",
+                      "words": f"- original Fig. {i} ({d}): LEFT OUT; put what it showed into the text in words, with the new values."}[m])
+    n = sum(1 for _, m, _ in _mixed_plan(orig) if m == "draw")
+    return ("FIGURES OF THIS QUESTION (the 'Fig.' numbers in the original text below are the ORIGINAL numbers; use YOUR numbers in your "
+            f"version). `figures` must hold exactly {n} drawing{'s' if n != 1 else ''}:\n" + "\n".join(lines))
+
+
+def mixed_summary(orig):
+    modes = orig.get("fig_modes") or []
+    bits = [f"{modes.count(m)} {w}" for m, w in (("draw", "redrawn"), ("keep", "kept unchanged"), ("words", "described in words")) if modes.count(m)]
+    return "pictures: " + ", ".join(bits)
+
+
 def rules(kind, subject, figures=False, mode=""):
     body = {"numbers": NUMBERS, "context": CONTEXT, "both": BOTH}[kind]
     text = (COMMON + body).format(subject=subject)
@@ -144,6 +188,8 @@ def rules(kind, subject, figures=False, mode=""):
             sys.path.append(gen)
         import circuits                        # scripts/generator/circuits.py
         text += FIGURES.replace("{kinds}", ", ".join(circuits.COMPONENTS))
+    if mode == "mixed":
+        text += MIXED
     return text
 
 
