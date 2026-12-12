@@ -1,0 +1,4266 @@
+{
+"p4-5": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [],
+"params": [
+{
+"name": "vb",
+"original": 3.5,
+"lo": 2.0,
+"hi": 6.0,
+"decimals": 1
+},
+{
+"name": "vc",
+"original": 2.5,
+"lo": 1.0,
+"hi": 4.5,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "speed",
+"expr": "sqrt(vb**2 + vc**2)"
+},
+{
+"name": "angle",
+"expr": "degrees(atan(vb/vc))"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "A boat crosses a river. The boat points at right angles to the river bank and it travels at a speed of {vb} m/s relative to the water.\n\nA river current acts at right angles to the direction the boat points. The river current has a speed of {vc} m/s.\n\nBy drawing a scale diagram or by calculation, determine the speed and direction of the boat relative to the river bank.",
+"marks": 4,
+"answer": "value",
+"lines": 4,
+"prefix": "speed =",
+"unit": "m/s",
+"working": "sqrt({vb}**2 + {vc}**2)",
+"mark_points": [
+"C1 correct vector triangle or rectangle drawn OR use of Pythagoras' theorem e.g. a^2 + b^2 = c^2 OR (speed =) sqrt({vc}^2 + {vb}^2)",
+"A1 speed = {speed:.2g} m/s",
+"C1 resultant velocity vector (including arrow) OR use of trigonometry to find angle e.g. tan(theta) = {vb} / {vc}",
+"A1 direction = {angle:.2g} degrees to the river bank (accept 1 degree either side)"
+]
+},
+{
+"label": "(b)",
+"text": "Speed is a scalar quantity and velocity is a vector quantity.\n\nState the names of one other scalar quantity and one other vector quantity.\n\nscalar quantity\nvector quantity",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1 a scalar quantity: distance, time, mass, energy, temperature",
+"B1 a vector quantity: force, weight, acceleration, momentum, electric field strength, gravitational field strength"
+]
+}
+]
+}
+},
+"p4-29": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A tall rectangular block of stone stands at rest on a horizontal surface. Its width is {w} m, as seen from the side. The centre of gravity G is at the centre of the block. Corner X is the bottom right corner of the block, where it meets the horizontal surface.",
+"table": [],
+"params": [
+{
+"name": "w",
+"original": 3.4,
+"lo": 2.2,
+"hi": 4.8,
+"decimals": 1
+},
+{
+"name": "W",
+"original": 13000000.0,
+"lo": 8000000.0,
+"hi": 25000000.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "d",
+"expr": "w/2"
+},
+{
+"name": "M",
+"expr": "W*w/2"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Define the moment of a force and describe the effect that it measures.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"A2: force × perpendicular distance (from pivot)",
+"C1: Any one from: force × distance from pivot; reference to perpendicular distance (from pivot); reference to perpendicular force",
+"B1: (it measures the) turning effect (of a force)"
+]
+},
+{
+"label": "(b)",
+"text": "A large rectangular block of stone has a square base of side {w} m. The block is at rest on a horizontal surface. The block is of uniform density and the centre of gravity G is at its centre.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Explain what is meant by centre of gravity.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: point where (all) the weight (of an object) seems to act"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "The weight of the block is {W:sci2} N.\n\nCalculate the moment of the weight of the block about corner X.",
+"marks": 2,
+"answer": "value",
+"lines": 3,
+"prefix": "moment =",
+"unit": "N m",
+"working": "{W} * {w} / 2",
+"mark_points": [
+"C1: {d:.3g} (m) OR {w} / 2 seen",
+"A2: {M:sci2} N m"
+]
+},
+{
+"label": "(c)",
+"text": "The block is in equilibrium.\n\nState the two different conditions that apply when an object is in equilibrium.\n1\n2",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: resultant force = 0 OR (all) forces cancel out owtte",
+"B1: resultant moment = 0 OR moments balance owtte"
+]
+}
+]
+}
+},
+"p4-39": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A rock climber, of total mass {m} kg, holds herself in horizontal equilibrium against a vertical cliff. She pulls on a rope that is fixed at the top of the cliff and presses her feet against the cliff. She leans out horizontally from the cliff with her feet pressed against it. The rope runs from the top of the cliff down to her hands, slanting down away from the cliff, and meets the horizontal line through her centre of mass at {theta} degrees to the horizontal. The line of the rope meets the horizontal line through her centre of mass at a distance of {d2} m from the cliff.",
+"table": [],
+"params": [
+{
+"name": "m",
+"original": 62.0,
+"lo": 50.0,
+"hi": 90.0,
+"decimals": 0
+},
+{
+"name": "d1",
+"original": 0.9,
+"lo": 0.6,
+"hi": 1.1,
+"decimals": 2
+},
+{
+"name": "d2",
+"original": 1.2,
+"lo": 1.2,
+"hi": 1.8,
+"decimals": 1
+},
+{
+"name": "theta",
+"original": 60.0,
+"lo": 40.0,
+"hi": 70.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "W",
+"expr": "m*10"
+},
+{
+"name": "M",
+"expr": "m*10*d1"
+},
+{
+"name": "T",
+"expr": "m*10*d1/(d2*sin(radians(theta)))"
+}
+],
+"constraints": [
+"d2 > d1"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Calculate the total weight of the climber.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "weight =",
+"unit": "N",
+"working": "{m} * 10",
+"mark_points": [
+"{W:.3g} N"
+]
+},
+{
+"label": "(b)",
+"text": "State the two conditions needed for equilibrium.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"no resultant force (on object in equilibrium)",
+"no resultant moment (on object in equilibrium)"
+]
+},
+{
+"label": "(c)",
+"text": "The climber's centre of mass is {d1} m from the cliff.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Calculate the moment about her feet due to her weight.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "moment =",
+"unit": "N m",
+"working": "{W} * {d1}",
+"mark_points": [
+"moment = F x perpendicular distance, or {W:.3g} x {d1}",
+"{M:.3g} N m"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "The line of the rope meets the horizontal line through her centre of mass at a distance of {d2} m from the cliff. The rope is at an angle of {theta} degrees to the horizontal. Determine the tension in the rope.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "T =",
+"unit": "N",
+"working": "{M} / ({d2} * sin(radians({theta})))",
+"mark_points": [
+"use of any moment",
+"T x {d2} sin {theta} (= {M:.3g}) or T = {M:.3g} / ({d2} x sin {theta})",
+"{T:.3g} N"
+]
+}
+]
+}
+},
+"p4-55": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A uniform metre rule PQ is held horizontally, with P at the left end and Q at the right end. A pivot is placed under the rule {d} cm from P. The centre of the rule is the 50 cm mark, which is {dc} cm from the pivot. A weight of {w} N hangs from P, acting downwards. An upward force F acts at Q.",
+"table": [],
+"params": [
+{
+"name": "d",
+"original": 10.0,
+"lo": 5.0,
+"hi": 20.0,
+"decimals": 0
+},
+{
+"name": "w",
+"original": 0.5,
+"lo": 0.3,
+"hi": 0.8,
+"decimals": 2
+},
+{
+"name": "m",
+"original": 0.12,
+"lo": 0.1,
+"hi": 0.2,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "W",
+"expr": "m*10"
+},
+{
+"name": "dc",
+"expr": "50-d"
+},
+{
+"name": "dq",
+"expr": "100-d"
+},
+{
+"name": "m1",
+"expr": "w*d"
+},
+{
+"name": "m2",
+"expr": "W*dc"
+},
+{
+"name": "rhs",
+"expr": "W*dc-w*d"
+},
+{
+"name": "F",
+"expr": "(W*dc-w*d)/dq"
+},
+{
+"name": "R",
+"expr": "W+w-F"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "State the two conditions which must be true for an object to be in equilibrium. condition 1 ... condition 2 ...",
+"marks": 2,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"no resultant force OR forces are balanced OR all forces in opposite directions are equal OR forces cancel",
+"no resultant {moment / torque / turning effect} OR (sum of) clockwise moment(s) = (sum of) anticlockwise moment(s)"
+]
+},
+{
+"label": "(b)",
+"text": "The metre rule PQ described above is in equilibrium. The distance PQ is 100 cm. The mass of the metre rule is {m} kg and its weight is W.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Sketch the metre rule PQ and its pivot. On your sketch, draw and label: 1. an arrow to show the force W acting on PQ at the centre of mass 2. an arrow to show the force R acting on PQ at the pivot.",
+"marks": 2,
+"answer": "space",
+"lines": 6,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"down arrow labelled W at the centre of the rule, on the 50 cm mark",
+"up arrow labelled R at the pivot"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "By taking moments about the pivot, calculate F.",
+"marks": 4,
+"answer": "value",
+"lines": 5,
+"prefix": "F =",
+"unit": "N",
+"working": "({W}*{dc}-{w}*{d})/{dq}",
+"mark_points": [
+"expression / evaluation for one correct moment seen",
+"expressions / evaluation for all correct moments seen",
+"equation seen relating correct expressions / evaluations for moments: moment of {w} N + moment of F = moment of W, i.e. {m1:.3g} + {dq} F = {m2:.3g}, so {dq} F = {rhs:.3g}",
+"F = {rhs:.3g} / {dq} = {F:.2f} N"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Calculate R.",
+"marks": 2,
+"answer": "value",
+"lines": 3,
+"prefix": "R =",
+"unit": "N",
+"working": "{W}+{w}-{F}",
+"mark_points": [
+"upwards force = downwards force, so R + F = W + {w}",
+"R = {R:.2g} N"
+]
+}
+]
+}
+},
+"p4-66": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A truck accelerates uniformly along a straight, horizontal road. The mass of the truck is {m:sci2} kg.",
+"table": [],
+"params": [
+{
+"name": "m",
+"original": 20000.0,
+"lo": 10000.0,
+"hi": 30000.0,
+"decimals": 0
+},
+{
+"name": "v",
+"original": 12.0,
+"lo": 6.0,
+"hi": 20.0,
+"decimals": 0
+},
+{
+"name": "t",
+"original": 30.0,
+"lo": 15.0,
+"hi": 50.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "x",
+"expr": "0.5*v*t"
+},
+{
+"name": "a",
+"expr": "v/t"
+},
+{
+"name": "F",
+"expr": "m*v/t"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "The speed of the truck increases from rest to {v} m/s in {t} s.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Calculate the distance travelled by the truck during this time.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "distance =",
+"unit": "m",
+"working": "0.5 * {v} * {t}",
+"mark_points": [
+"C1: (x =) 1/2 v_t t or 1/2 x {v} x {t} or (x =) 1/2 at^2 or 1/2 x {a:.3g} x {t}^2",
+"A1: {x:.3g} m"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Calculate the resultant force on the truck.",
+"marks": 4,
+"answer": "value",
+"lines": 0,
+"prefix": "F =",
+"unit": "N",
+"working": "{m} * {v} / {t}",
+"mark_points": [
+"C1: (a =) change in v / t or {v}/{t}",
+"C1: {a:.3g} (m/s^2) or {v}/{t}",
+"C1: (F =) ma or {m:sci2} x {a:.3g} or {m:sci2} x {v}/{t}",
+"A1: {F:.3g} N"
+]
+},
+{
+"label": "(b)",
+"text": "To maintain a uniform acceleration, the forward force on the truck must change.\nExplain why.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"C1: drag / friction / air resistance mentioned",
+"A1: drag / friction / air resistance increases (as speed increases)"
+]
+}
+]
+}
+},
+"p4-81": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student drops a heavy ball from a vertical height of {h} m above the ground. The ball then falls to the ground. It does not bounce after hitting the ground.",
+"table": [],
+"params": [
+{
+"name": "h",
+"original": 1.8,
+"lo": 1.2,
+"hi": 4.5,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "v2",
+"expr": "2*9.8*h"
+},
+{
+"name": "v",
+"expr": "sqrt(2*9.8*h)"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Describe the transfers of energy of the ball between stores from when the ball begins to fall to when it reaches the ground.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: gravitational (potential) energy (store before / as the ball falls)",
+"B1: kinetic energy (store) increases (as the ball falls) OR energy transferred to kinetic energy (store as the ball falls)",
+"B1: (energy transferred from) kinetic energy (store) to internal / thermal energy (store)"
+]
+},
+{
+"label": "(b)",
+"text": "Calculate the maximum speed of the ball. Ignore air resistance.\n\nShow your working.",
+"marks": 3,
+"answer": "value",
+"lines": 3,
+"prefix": "speed =",
+"unit": "m/s",
+"working": "sqrt(2 * 9.8 * {h})",
+"mark_points": [
+"A1: {v:.2g} m/s",
+"C1: (Δ)Ep = (Δ)Ek OR Ep lost = Ek gained OR gravitational potential energy lost = kinetic energy gained OR mg(Δ)h = 1/2mv^2",
+"C1: v^2 = 2g(Δ)h OR v^2 = 2 × 9.8 × {h} OR v^2 = {v2:.4g}"
+]
+}
+]
+}
+},
+"p4-90": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A girl holds a rubber ball out of a window of a tall building. The mass of the ball is {m} kg. The ball is at rest {h} m above a concrete path.",
+"table": [],
+"params": [
+{
+"name": "m",
+"original": 0.2,
+"lo": 0.1,
+"hi": 0.5,
+"decimals": 2
+},
+{
+"name": "h",
+"original": 10.0,
+"lo": 6.0,
+"hi": 20.0,
+"decimals": 0
+},
+{
+"name": "v1",
+"original": 14.0,
+"lo": 8.0,
+"hi": 20.0,
+"decimals": 0
+},
+{
+"name": "v2",
+"original": 12.0,
+"lo": 5.0,
+"hi": 18.0,
+"decimals": 0
+},
+{
+"name": "t",
+"original": 0.25,
+"lo": 0.1,
+"hi": 0.5,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "Ep",
+"expr": "m*9.8*h"
+},
+{
+"name": "Ek",
+"expr": "0.5*m*v2**2"
+},
+{
+"name": "p1",
+"expr": "m*v1"
+},
+{
+"name": "p2",
+"expr": "m*v2"
+},
+{
+"name": "dp",
+"expr": "m*(v1+v2)"
+},
+{
+"name": "F",
+"expr": "m*(v1+v2)/t"
+}
+],
+"constraints": [
+"v2 < v1"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Calculate the gravitational potential energy of the ball relative to the concrete path.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "gravitational potential energy =",
+"unit": "J",
+"working": "{m} * 9.8 * {h}",
+"mark_points": [
+"(ΔEp =) mgΔh OR {m} x 9.8 x {h} (C1)",
+"{Ep:.3g} J (A1)"
+]
+},
+{
+"label": "(b)",
+"text": "The girl releases the ball and it falls towards the path. The ball strikes the path and bounces vertically upwards.\n\nThe speed of the ball immediately before it strikes the path is {v1} m/s.\n\nThe speed of the ball immediately after it strikes the path is {v2} m/s.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Calculate the kinetic energy of the ball immediately after it strikes the concrete path.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "kinetic energy =",
+"unit": "J",
+"working": "0.5 * {m} * {v2}**2",
+"mark_points": [
+"(Ek =) 1/2 mv^2 OR 1/2 x {m} x {v2}^2 (C1)",
+"{Ek:.3g} J (A1)"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Show that the change in momentum of the ball when it bounces off the path is {dp:.2g} kg m/s.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"p = mv OR (Δp =) mv - mu",
+"p before = {m} x {v1} = {p1:.3g} AND p after = -{m} x {v2} = -{p2:.3g}",
+"(Δp =) {p1:.3g} - (-{p2:.3g}) = {dp:.3g} kg m/s"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "The ball is in contact with the path for {t} s.\n\nCalculate the average resultant force on the ball when it is in contact with the path.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "F =",
+"unit": "N",
+"working": "{dp} / {t}",
+"mark_points": [
+"(F =) Δp/Δt OR {dp:.3g}/{t} (C1)",
+"{F:.3g} N (A1)"
+]
+}
+]
+}
+},
+"p4-108": {
+"status": "could not make variants: Unsafe: only arithmetic is allowed in the constraint 'P_out < {P_in}'",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A simplified 'gravity lamp' is used to light a light-emitting diode (LED) without mains electricity. A generator is attached to the ceiling and is connected to the LED. A strap loops over the generator and carries a load of {m} kg at its lower end. The load is raised to a height of {h} m above the ground and is connected to a pulley system. The time taken for the load to fall to the ground is {t} seconds. The load falls at constant speed.",
+"table": [],
+"params": [
+{
+"name": "m",
+"original": 12.0,
+"lo": 8.0,
+"hi": 20.0,
+"decimals": 0
+},
+{
+"name": "h",
+"original": 1.7,
+"lo": 1.2,
+"hi": 2.5,
+"decimals": 1
+},
+{
+"name": "t",
+"original": 1200.0,
+"lo": 800.0,
+"hi": 2000.0,
+"decimals": 0
+},
+{
+"name": "P_out",
+"original": 0.1,
+"lo": 0.05,
+"hi": 0.15,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "E",
+"expr": "m*10*h"
+},
+{
+"name": "P_in",
+"expr": "m*10*h/t"
+},
+{
+"name": "eff",
+"expr": "P_out/(m*10*h/t)*100"
+}
+],
+"constraints": [
+"P_out < {P_in}"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Calculate the rate of transfer of gravitational potential energy as the load falls to the ground. (Use g = 10 N/kg.)",
+"marks": 4,
+"answer": "value",
+"lines": 4,
+"prefix": "rate =",
+"unit": "W",
+"working": "{m} * 10 * {h} / {t}",
+"mark_points": [
+"(rate of transfer of gravitational potential energy =) {P_in:.2g} W",
+"(gravitational PE lost =) mgh in any form OR {m} x 10 x {h}",
+"(gravitational PE lost =) {E:.3g} (J)",
+"(gravitational PE lost / s =) {E:.3g} / {t}"
+]
+},
+{
+"label": "(b)",
+"text": "The light output of the LED is {P_out} W.\nCalculate the efficiency of the 'gravity lamp'.",
+"marks": 2,
+"answer": "value",
+"lines": 3,
+"prefix": "efficiency =",
+"unit": "%",
+"working": "{P_out} / {P_in} * 100",
+"mark_points": [
+"{eff:.2g}% OR {eff:.2g} per cent value as a decimal fraction of 100",
+"efficiency = useful power output / power input (x 100%) in any form OR {P_out} / {P_in:.2g} x 100%"
+]
+},
+{
+"label": "(c)",
+"text": "Suggest a social or environmental advantage of using a 'gravity lamp'.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"any sensible advantage, e.g. no use of (fossil) fuel, no cost to run, can be used in remote areas, no CO2 / air pollution, no greenhouse gases, does not contribute to global warming"
+]
+}
+]
+}
+},
+"p4-123": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A rifle fires a bullet of mass {m} kg vertically upwards through the air. As it leaves the rifle, the speed of the bullet is {v} m/s.",
+"table": [],
+"params": [
+{
+"name": "m",
+"original": 0.02,
+"lo": 0.01,
+"hi": 0.04,
+"decimals": 3
+},
+{
+"name": "v",
+"original": 350.0,
+"lo": 250.0,
+"hi": 450.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "KE",
+"expr": "0.5*m*v**2"
+},
+{
+"name": "h",
+"expr": "KE/(m*10)"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Calculate",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "the kinetic energy of the bullet as it leaves the rifle,",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "kinetic energy =",
+"unit": "J",
+"working": "0.5*{m}*{v}**2",
+"mark_points": [
+"(KE =) 1/2 x m x v^{2}",
+"1/2 x {m} x {v}^{2}",
+"{KE:.3g} J"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "the maximum possible height that the bullet can reach.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "height =",
+"unit": "m",
+"working": "{KE}/({m}*10)",
+"mark_points": [
+"(h =) KE / mg OR {KE:.3g} / ({m} x 10)",
+"{h:.3g} m"
+]
+},
+{
+"label": "(b)",
+"text": "The actual height reached by the bullet is less than the value calculated in (a)(ii).",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Explain, in terms of the forces acting on the bullet, why this is so.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"(force of) air resistance acts downwards",
+"adds to gravitational force / resultant force increases / deceleration increases / deceleration > g"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "As the bullet rises through the air, its kinetic energy decreases.\n\nState what happens to this energy.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"(kinetic energy) to gravitational potential energy",
+"(kinetic energy) to thermal / internal energy"
+]
+}
+]
+}
+},
+"p4-133": {
+"status": "template rejected: part (a): with the original's values the text has the numbers [0.016, 4.0, 13000.0], the original ha",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [],
+"params": [
+{
+"name": "W",
+"original": 13000.0,
+"lo": 9000.0,
+"hi": 18000.0,
+"decimals": 0
+},
+{
+"name": "A",
+"original": 0.016,
+"lo": 0.012,
+"hi": 0.022,
+"decimals": 3
+},
+{
+"name": "p1",
+"original": 2000000.0,
+"lo": 1500000.0,
+"hi": 3000000.0,
+"decimals": 0
+},
+{
+"name": "V1",
+"original": 0.026,
+"lo": 0.018,
+"hi": 0.04,
+"decimals": 3
+},
+{
+"name": "Vb",
+"original": 0.015,
+"lo": 0.01,
+"hi": 0.022,
+"decimals": 3
+}
+],
+"derived": [
+{
+"name": "P",
+"expr": "W/(4*A)"
+},
+{
+"name": "V2",
+"expr": "p1*V1/1.0e5"
+},
+{
+"name": "N",
+"expr": "floor(p1*V1/(1.0e5*Vb))"
+},
+{
+"name": "Nexact",
+"expr": "p1*V1/(1.0e5*Vb)"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "A car has a weight of {W} N. The car is supported by 4 tyres. The area of each tyre in contact with the road is {A} m^{2}.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Calculate the pressure on the road due to the weight of the car.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "pressure =",
+"unit": "Pa",
+"working": "{W}/(4*{A})",
+"mark_points": [
+"(P =) F / A OR {W} / ({A} x 4)",
+"{P:.3g} Pa"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Explain, in terms of particles, why the air pressure in the tyres increases when the car travels along the road.",
+"marks": 4,
+"answer": "lines",
+"lines": 6,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"Any four from: friction between road and tyre, so temperature of air in tyre increases",
+"particles (of air in tyre) move faster",
+"particles (of air) collide harder with the walls (of the tyre) OR collide more frequently with the walls (of the tyre)",
+"force (on the tyre wall) increases, AND area (of tyre) is constant (so tyre pressure increases)"
+]
+},
+{
+"label": "(b)",
+"text": "A gas cylinder contains helium gas at a pressure of {p1:sci2} Pa. A volume of {V1} m^{3} of the compressed gas is released from the cylinder into balloons. Each balloon contains {Vb} m^{3} of helium at atmospheric pressure (1.0 x 10^{5} Pa). The temperature remains constant. Calculate the maximum number of balloons that can be filled.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "maximum number =",
+"unit": "",
+"working": "{p1}*{V1}/(1.0e5*{Vb})",
+"mark_points": [
+"pV = constant OR {p1:sci2} x {V1} = 1.0 x 10^{5} x V2",
+"V2 = {V2:.3g} (m^{3}) OR (number of balloons =) {p1:sci2} x {V1} / (1.0 x 10^{5} x {Vb}) = {Nexact:.3g}",
+"maximum number = {N:.0f}"
+]
+}
+]
+}
+},
+"p4-141": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A U-shaped tube of constant cross-sectional area contains water of density 1000 kg/m^{3}. Both sides of the U-tube are open to the atmosphere and the water levels in the two sides are equal. The atmospheric pressure is {patm:sci2} Pa. The left-hand side of the tube is now connected to a gas supply using a length of rubber tubing. This causes the level of the water in the left-hand side of the tube to drop by {d} m. The water level in the right-hand side rises above the original level.",
+"table": [],
+"params": [
+{
+"name": "d",
+"original": 0.2,
+"lo": 0.1,
+"hi": 0.35,
+"decimals": 3
+},
+{
+"name": "patm",
+"original": 100000.0,
+"lo": 95000.0,
+"hi": 105000.0,
+"decimals": 0
+},
+{
+"name": "A",
+"original": 0.025,
+"lo": 0.015,
+"hi": 0.05,
+"decimals": 3
+},
+{
+"name": "x",
+"original": 0.5,
+"lo": 0.2,
+"hi": 1.2,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "h",
+"expr": "2*d"
+},
+{
+"name": "dp",
+"expr": "h*1000*10"
+},
+{
+"name": "p",
+"expr": "patm+h*1000*10"
+},
+{
+"name": "F",
+"expr": "dp*A"
+},
+{
+"name": "W",
+"expr": "p*A*x"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Calculate the pressure of the gas supply. Give your answer to 3 significant figures.",
+"marks": 3,
+"answer": "value",
+"lines": 3,
+"prefix": "p =",
+"unit": "Pa",
+"working": "{patm}+{h}*1000*10",
+"mark_points": [
+"C1: (p_liq =) hρg (in any form) or {h:.3f} x 1000 x 10 or {dp:.0f} (Pa)",
+"C1: (p =) p_atm + hρg (in any form) or {patm:.0f} + {h:.3f} x 1000 x 10 or {p:.0f} (Pa)",
+"A1: {p:.3g} Pa"
+]
+},
+{
+"label": "(b)",
+"text": "The gas supply is now connected to a cylinder that contains a piston. The cylinder is horizontal, the end of the cylinder on the far side of the piston is open to the atmosphere, and the pressure of the gas moves the piston to the right.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "The area of the piston in contact with the gas is {A} m^{2}. Calculate the resultant force on the piston.",
+"marks": 2,
+"answer": "value",
+"lines": 3,
+"prefix": "F =",
+"unit": "N",
+"working": "{dp}*{A}",
+"mark_points": [
+"C1: (F =) pA (in any form) or {dp:.0f} x {A}",
+"A1: {F:.3g} N"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "The pressure of the gas causes the piston to move a distance of {x} m to the right. Calculate the work done by the gas from the supply on the piston.",
+"marks": 2,
+"answer": "value",
+"lines": 3,
+"prefix": "W =",
+"unit": "J",
+"working": "{p}*{A}*{x}",
+"mark_points": [
+"C1: (W.D. =) F x d (in any form) or {p:.0f} x {A} x {x}",
+"A1: {W:.3g} J"
+]
+}
+]
+}
+},
+"p4-147": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [],
+"params": [
+{
+"name": "d",
+"original": 10.0,
+"lo": 8.0,
+"hi": 15.0,
+"decimals": 0
+},
+{
+"name": "r",
+"original": 3.0,
+"lo": 2.0,
+"hi": 4.0,
+"decimals": 1
+},
+{
+"name": "W",
+"original": 2.5,
+"lo": 1.5,
+"hi": 4.0,
+"decimals": 1
+},
+{
+"name": "h",
+"original": 2.0,
+"lo": 1.0,
+"hi": 4.0,
+"decimals": 1
+},
+{
+"name": "rho2",
+"original": 800.0,
+"lo": 600.0,
+"hi": 1000.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "mass",
+"expr": "W/10"
+},
+{
+"name": "vol",
+"expr": "pi*(r/100)**2*(d/100)"
+},
+{
+"name": "density",
+"expr": "W/10/(pi*(r/100)**2*(d/100))"
+},
+{
+"name": "P",
+"expr": "(h/100)*rho2*10"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "A tall cylinder is filled almost to the top with a liquid. The depth of the liquid is {d} cm and the radius of the cylinder is {r} cm. The weight of the liquid in the cylinder is {W} N. Calculate the density of the liquid.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "density =",
+"unit": "kg/m^{3}",
+"working": "{W}/10/(pi*({r}/100)**2*({d}/100))",
+"mark_points": [
+"C1: mass = {mass:.3g} kg OR rho = m/V",
+"C1: volume = pi x ({r}/100)^{2} x ({d}/100) = {vol:sci2} m^{3}",
+"A1: density = {mass:.3g} / {vol:sci2} = {density:.2g} kg/m^{3}"
+]
+},
+{
+"label": "(b)",
+"text": "A device measures the pressure of a gas supply. The gas supply is connected to the left limb of a U-shaped tube containing liquid. The right limb is open at the top. The liquid level in the right limb is higher than in the left limb.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "State the name of the device.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: manometer"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "The difference h between the two liquid levels is {h} cm. The density of the liquid is {rho2} kg/m^{3}. Calculate the difference between the pressure of the gas and atmospheric pressure.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "pressure difference =",
+"unit": "Pa",
+"working": "({h}/100)*{rho2}*10",
+"mark_points": [
+"C1: P = hdg OR ({h}/100) x {rho2} x 10",
+"A1: {P:.3g} Pa"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "A similar device with a tube of smaller cross-sectional area is connected to a gas supply at the same pressure. State and explain any effect on the value of h.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"M1: Value of h stays the same",
+"A1: Difference in height not dependent on cross-sectional area of tube OR pressure of a liquid column depends only on values of h, d and g"
+]
+}
+]
+}
+},
+"p4-152": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "All the sides of a plastic cube are {L} cm long. The mass of the cube is {m} kg.",
+"table": [],
+"params": [
+{
+"name": "L",
+"original": 8.0,
+"lo": 5.0,
+"hi": 12.0,
+"decimals": 1
+},
+{
+"name": "m",
+"original": 0.44,
+"lo": 0.3,
+"hi": 0.9,
+"decimals": 2
+},
+{
+"name": "rho_oil",
+"original": 850.0,
+"lo": 700.0,
+"hi": 1200.0,
+"decimals": 0
+},
+{
+"name": "W_moon",
+"original": 0.7,
+"lo": 0.4,
+"hi": 1.2,
+"decimals": 2
+},
+{
+"name": "h",
+"original": 3.0,
+"lo": 1.5,
+"hi": 4.5,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "V",
+"expr": "({L}/100)**3"
+},
+{
+"name": "d",
+"expr": "m/(L/100)**3"
+},
+{
+"name": "g_moon",
+"expr": "W_moon/m"
+},
+{
+"name": "P",
+"expr": "(h/100)*rho_oil*(W_moon/m)"
+}
+],
+"constraints": [
+"m/(L/100)**3 > rho_oil"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Explain what is meant by mass.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: (Measure of) quantity / amount of matter OR (property) that resists change in motion / speed / momentum OR measure of a body's inertia"
+]
+},
+{
+"label": "(b)(i)",
+"text": "Calculate the density of the plastic from which the cube is made.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "density =",
+"unit": "kg/m^{3}",
+"working": "{m} / ({L}/100)**3",
+"mark_points": [
+"C1: d = m/V OR in words OR {m} / ({L}/100)^3",
+"A1: {d:.3g} kg/m^{3}"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "The density of one type of oil is {rho_oil} kg/m^{3}.\n\nState and explain whether the cube floats or sinks when placed in a container of this oil.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: Sinks OR does not float AND (cube) denser (than oil)"
+]
+},
+{
+"label": "(c)",
+"text": "On the Moon, the weight of the cube is {W_moon} N.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Calculate the gravitational field strength on the Moon.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "g =",
+"unit": "N/kg",
+"working": "{W_moon} / {m}",
+"mark_points": [
+"C1: W = mg OR (g =) W/m OR {W_moon} / {m}",
+"A1: {g_moon:.2g} N/kg"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "In a laboratory on the Moon, the plastic cube is held stationary, using a clamp, in a beaker of the oil of density {rho_oil} kg/m^{3}. The cube is partly submerged in the oil with its lower face {h} cm below the surface of the oil.\n\nUse your answer to (c)(i) to calculate the pressure due to the oil on the lower face of the cube.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "pressure =",
+"unit": "Pa",
+"working": "({h}/100) * {rho_oil} * {g_moon}",
+"mark_points": [
+"C1: (P =) hdg OR ({h}/100) x {rho_oil} x {g_moon:.2g}",
+"A1: {P:.2g} Pa"
+]
+}
+]
+}
+},
+"p4-159": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [],
+"params": [
+{
+"name": "V1",
+"original": 170.0,
+"lo": 120.0,
+"hi": 250.0,
+"decimals": 0
+},
+{
+"name": "p1",
+"original": 9.0,
+"lo": 6.0,
+"hi": 12.0,
+"decimals": 1
+},
+{
+"name": "dV",
+"original": 70.0,
+"lo": 30.0,
+"hi": 100.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "V2",
+"expr": "V1 - dV"
+},
+{
+"name": "p2",
+"expr": "p1 * 10**4 * V1 / (V1 - dV)"
+}
+],
+"constraints": [
+"dV < V1 - 40"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Explain, in terms of the momentum of particles, how a gas exerts a pressure.",
+"marks": 3,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"moving particles have momentum OR particles hit walls",
+"momentum changes when particles hit walls",
+"force exerted (by particles) due to (rate of) change of momentum OR pressure is (total) force (of particles) per unit area (of wall) (any three from the four points)"
+]
+},
+{
+"label": "(b)",
+"text": "The temperature of a sample of gas is increased at constant volume.\n\nState and explain any change in the pressure of the gas.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"pressure increases",
+"(there is a) greater change of momentum OR (particles exert) greater force (on same area) OR particles move faster OR particles have more KE"
+]
+},
+{
+"label": "(c)",
+"text": "Another sample of gas is in a sealed container of volume {V1} cm^{3} and exerts a pressure of {p1} × 10^{4} Pa. The volume of the container decreases by {dV} cm^{3} at constant temperature.\n\nCalculate the new pressure of the gas.",
+"marks": 3,
+"answer": "value",
+"lines": 3,
+"prefix": "pressure =",
+"unit": "Pa",
+"working": "{p1} * 10**4 * {V1} / {V2}",
+"mark_points": [
+"p1 V1 = p2 V2 OR p2 = p1 V1 / V2 OR pV = constant (for fixed m, fixed T)",
+"p2 = {p1} × 10^{4} × {V1} / {V2}",
+"p2 = {p2:.3g} Pa"
+]
+}
+]
+}
+},
+"p4-182": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [],
+"params": [
+{
+"name": "V",
+"original": 0.0024,
+"lo": 0.0015,
+"hi": 0.004,
+"decimals": 4
+},
+{
+"name": "t",
+"original": 7.0,
+"lo": 4.0,
+"hi": 12.0,
+"decimals": 1
+},
+{
+"name": "T1",
+"original": 20.0,
+"lo": 10.0,
+"hi": 30.0,
+"decimals": 0
+},
+{
+"name": "T2",
+"original": 180.0,
+"lo": 120.0,
+"hi": 220.0,
+"decimals": 0
+},
+{
+"name": "rho",
+"original": 910.0,
+"lo": 800.0,
+"hi": 950.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "m",
+"expr": "rho*V"
+},
+{
+"name": "dT",
+"expr": "T2-T1"
+},
+{
+"name": "E",
+"expr": "m*2000*dT"
+},
+{
+"name": "P",
+"expr": "E/(t*60)"
+}
+],
+"constraints": [
+"T2 > T1 + 80"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Define specific heat capacity.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"energy transferred per unit mass per unit temperature change / (thermal) energy (transferred) per unit temperature change (C1)",
+"(C1) for the second correct idea: energy per unit mass per unit temperature change, or energy needed to raise the temperature of 1 kg by 1 °C"
+]
+},
+{
+"label": "(b)",
+"text": "A volume of {V} m^{3} of oil is heated in a pan for {t} min. The temperature of the oil increases from {T1} °C to {T2} °C.\n\nThe density of the oil is {rho} kg/m^{3}. The specific heat capacity of the oil is 2000 J/(kg °C).",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Calculate the mass of oil in the pan.",
+"marks": 2,
+"answer": "value",
+"lines": 2,
+"prefix": "mass =",
+"unit": "kg",
+"working": "{rho} * {V}",
+"mark_points": [
+"m = ρV in any form OR {rho} × {V} (C1)",
+"(m =) {m:.2g} kg (A1)"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Calculate the energy required to increase the temperature of the oil.",
+"marks": 2,
+"answer": "value",
+"lines": 3,
+"prefix": "energy =",
+"unit": "J",
+"working": "{m} * 2000 * {dT}",
+"mark_points": [
+"(ΔE =) mcΔθ OR {m:.2g} × 2000 × {dT} OR {m:.4g} × 2000 × {dT} (C1)",
+"{E:.2g} J (A1)"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Calculate the power required to supply the energy calculated in (b)(ii).",
+"marks": 2,
+"answer": "value",
+"lines": 3,
+"prefix": "power =",
+"unit": "W",
+"working": "{E} / ({t} * 60)",
+"mark_points": [
+"(P =) E / t OR {E:.3g} / ({t} × 60) (C1)",
+"{P:.2g} W (A1)"
+]
+}
+]
+}
+},
+"p4-203": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student carries out an experiment using a plastic beaker that contains {m} kg of water at {T} °C. The thermal capacity (heat capacity) of the beaker is negligible.",
+"table": [],
+"params": [
+{
+"name": "m",
+"original": 0.24,
+"lo": 0.15,
+"hi": 0.45,
+"decimals": 2
+},
+{
+"name": "T",
+"original": 17.0,
+"lo": 12.0,
+"hi": 28.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "dE",
+"expr": "m*4200*T"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Define thermal capacity.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"C1: (quantity of thermal) energy or energy (to increase temperature) or energy (transferred by heating)",
+"A1: energy to increase temperature (of an object) per degree Celsius 1 °C"
+]
+},
+{
+"label": "(b)",
+"text": "Several ice cubes are at a temperature of 0 °C. The ice cubes are dropped into the water and the internal energy of the water decreases.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Give a simple molecular account of this decrease in internal energy.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: (internal energy) depends on kinetic energy (of molecules)",
+"B1: kinetic energy (of molecules) decreases or potential energy (of molecules) decreases"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "The specific heat capacity of water is 4200 J / (kg °C). Calculate the decrease in the internal energy of the water as its temperature decreases from {T} °C to 0 °C.",
+"marks": 2,
+"answer": "value",
+"lines": 2,
+"prefix": "decrease =",
+"unit": "J",
+"working": "{m} * 4200 * {T}",
+"mark_points": [
+"C1: (ΔE =) mcΔT in any form or {m} × 4200 × {T}",
+"A1: {dE:.2g} J"
+]
+},
+{
+"label": "(c)",
+"text": "As the temperature of the water decreases, some of the ice melts.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Explain why this ice melts.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: k.e. of molecules / (thermal) energy absorbed (from water / surroundings) or energy absorbed from (cooling) water",
+"B1: supplies latent heat or energy used to overcome intermolecular forces / to break bonds"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Describe how to determine the specific latent heat of fusion of ice using this experiment. State any other measurements that the student needs to make.",
+"marks": 3,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: any determination of mass",
+"B1: determine change in mass (of ice) / increase in mass of water or dry the ice or ensure water is at 0 °C / equilibrium is established or insulate the beaker",
+"B1: use (l_f =) E / m in any form"
+]
+}
+]
+}
+},
+"p4-210": {
+"status": "template rejected: part (c)(ii): with the original's values the text has the numbers [0.86, 50.0, 18000.0], the origina",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A large test-tube contains a liquid at room temperature. An electric heater is immersed in the liquid and is switched on. Thermal energy is supplied to the liquid by the heater. The temperature of the liquid increases until it reaches its boiling point. The liquid then starts to change into gas.",
+"table": [],
+"params": [
+{
+"name": "rho",
+"original": 0.86,
+"lo": 0.7,
+"hi": 1.2,
+"decimals": 2
+},
+{
+"name": "V",
+"original": 50.0,
+"lo": 30.0,
+"hi": 90.0,
+"decimals": 0
+},
+{
+"name": "Q",
+"original": 18000.0,
+"lo": 10000.0,
+"hi": 30000.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "m",
+"expr": "rho*V"
+},
+{
+"name": "lv_g",
+"expr": "Q/(rho*V)"
+},
+{
+"name": "lv_kg",
+"expr": "Q/(rho*V)*1000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Describe, in terms of molecules and their motion, how a liquid differs from a gas.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"molecules close(r) in a liquid than in a gas",
+"molecules move only small distances (between collisions) or do not move freely / molecules move in clusters or slide past each other",
+"molecules in a gas are far apart and move freely / randomly over large distances"
+]
+},
+{
+"label": "(b)",
+"text": "Describe what happens to molecules of the liquid as its temperature begins to increase.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"molecules (in liquid) move faster or gain (kinetic) energy",
+"molecules move apart (on average)"
+]
+},
+{
+"label": "(c)(i)",
+"text": "Explain, in terms of molecules, why a supply of thermal energy is needed to change the liquid into a gas.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"molecules overcome forces (between them) / gain potential energy as the liquid boils"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "The density of the liquid in the test-tube is {rho} g/cm3. The volume of liquid in the test-tube is {V} cm3.\n\nThe liquid reaches its boiling point. It now absorbs {Q} J of thermal energy and all of the liquid changes into a gas.\n\nCalculate the specific latent heat of vaporisation of this liquid.",
+"marks": 3,
+"answer": "value",
+"lines": 3,
+"prefix": "l_v =",
+"unit": "J/kg",
+"working": "{Q} / ({rho} * {V}) * 1000",
+"mark_points": [
+"(m =) density x volume (in any form) or {rho} x {V} or {m:.3g} (g)",
+"(l_v =) Q / m (in any form) or {Q} / {m:.3g} or {Q} / ({rho} x {V})",
+"{lv_g:.3g} J/g or {lv_kg:sci2} J/kg"
+]
+}
+]
+}
+},
+"p4-222": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student uses an iron block to measure the specific heat capacity of iron. The block has two vertical holes. An electric heater is placed in one hole and a thermometer in the other.",
+"table": [],
+"params": [
+{
+"name": "I",
+"original": 3.8,
+"lo": 2.5,
+"hi": 5.0,
+"decimals": 1
+},
+{
+"name": "V",
+"original": 12.0,
+"lo": 8.0,
+"hi": 24.0,
+"decimals": 0
+},
+{
+"name": "m",
+"original": 2.0,
+"lo": 1.0,
+"hi": 4.0,
+"decimals": 1
+},
+{
+"name": "t_min",
+"original": 10.0,
+"lo": 5.0,
+"hi": 20.0,
+"decimals": 0
+},
+{
+"name": "T1",
+"original": 25.0,
+"lo": 15.0,
+"hi": 30.0,
+"decimals": 0
+},
+{
+"name": "T2",
+"original": 55.0,
+"lo": 40.0,
+"hi": 80.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "t_s",
+"expr": "t_min*60"
+},
+{
+"name": "E",
+"expr": "V*I*t_min*60"
+},
+{
+"name": "dT",
+"expr": "T2-T1"
+},
+{
+"name": "c",
+"expr": "V*I*t_min*60/(m*(T2-T1))"
+}
+],
+"constraints": [
+"T2 > T1 + 10"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "The student improves the accuracy of the experiment by placing material around the sides and underneath the block. The top of the block is uncovered.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Suggest the name of a possible material the student could use and explain how it improves the accuracy of the experiment.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"any feasible named insulating material (e.g. polystyrene, foam, wool)",
+"reduces thermal energy / heat loss or transfer to surroundings",
+"more (calculated electrical) energy (transferred) into block, or it is an insulator / poor conductor"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "State how the student could further improve the accuracy of the experiment by using more of the material.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"insulation on top of block"
+]
+},
+{
+"label": "(b)",
+"text": "The current in the heater is {I} A and the potential difference (p.d.) across it is {V} V. The iron block has a mass of {m} kg. When the heater is switched on for {t_min} minutes, the temperature of the block rises from {T1} °C to {T2} °C.\n\nCalculate the specific heat capacity of iron.",
+"marks": 4,
+"answer": "value",
+"lines": 4,
+"prefix": "specific heat capacity =",
+"unit": "J/(kg °C)",
+"working": "{V} * {I} * {t_min} * 60 / ({m} * ({T2} - {T1}))",
+"mark_points": [
+"energy input = VIt = {V} x {I} x {t_s:.0f} = {E:.3g} J",
+"specific heat capacity = E / (m x change in temperature), in any form",
+"temperature change = {T2} - {T1} = {dT:.0f} °C",
+"specific heat capacity = {E:.3g} / ({m} x {dT:.0f}) = {c:.3g} J/(kg °C)"
+]
+}
+]
+}
+},
+"p4-281": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The red light produced by a laser is monochromatic. A laser sends red light towards a semicircular block of transparent plastic. The block has its straight edge at the bottom and its curved surface above. The red light hits the curved surface at point P along a radius, so it passes into the plastic without changing direction. It travels in the plastic to the midpoint M of the straight edge. The normal to the straight edge at M is vertical. Some of the light is reflected at M and leaves through the curved surface, and some light travels in the air along the straight edge of the block, to the right of M.",
+"table": [],
+"params": [
+{
+"name": "theta",
+"original": 37.0,
+"lo": 30.0,
+"hi": 44.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "n",
+"expr": "1/sin(radians(theta))"
+},
+{
+"name": "v",
+"expr": "3.0e8*sin(radians(theta))"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "State what is meant by monochromatic.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"light of a single frequency (accept single wavelength / single colour)"
+]
+},
+{
+"label": "(b)",
+"text": "The red light from the laser hits the curved surface of the semicircular transparent plastic block at point P and passes into the plastic. The red light travels through the plastic and hits the straight edge of the block at its midpoint M. Some of the light is reflected and some light travels in the air along the straight edge of the plastic block. The speed of light in air is 3.0 x 10^{8} m/s.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Explain why the red light does not change direction as it enters the plastic block.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"angle of incidence is 0° and (hence) angle of refraction is 0°",
+"or all the wavefront hits the plastic at the same time / all slows down at the same time"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "At M, the angle between the red light in the plastic and the normal is {theta}°.\n\nCalculate the speed of the red light in the plastic.",
+"marks": 4,
+"answer": "value",
+"lines": 4,
+"prefix": "speed =",
+"unit": "m/s",
+"working": "3.0e8*sin(radians({theta}))",
+"mark_points": [
+"n = 1 / sin c in any form or n = 1 / sin {theta}°",
+"n = {n:.2f}",
+"v_pl = v_0 / n in any form or 3.0 x 10^{8} / {n:.2f} or 3.0 x 10^{8} x sin {theta}°",
+"{v:sci2} m/s"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "In the plastic, blue light travels slightly slower than red light and so the critical angle for blue light is smaller than the critical angle for red light.\n\nThe laser that emits red light is replaced by one that emits blue light. Now blue light enters the block at P and hits the straight edge at M.\n\nExplain what happens to the blue light after it hits the straight edge at M.",
+"marks": 3,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"critical angle for blue light < {theta}° or critical angle for red light is {theta}°",
+"angle of incidence of blue light is greater than its critical angle in the plastic",
+"total internal reflection: all the blue light is reflected and no blue light leaves the plastic / refracts / travels in air along the straight edge"
+]
+}
+]
+}
+},
+"p4-300": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Light approaches a horizontal boundary between two materials at speed v. The ray strikes the boundary and the angle between the ray and the boundary is {theta:.0f}°. The speed of the light after crossing the boundary is {k} v.",
+"table": [],
+"params": [
+{
+"name": "theta",
+"original": 50.0,
+"lo": 30.0,
+"hi": 65.0,
+"decimals": 0
+},
+{
+"name": "k",
+"original": 1.3,
+"lo": 1.1,
+"hi": 1.4,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "i",
+"expr": "90 - theta"
+},
+{
+"name": "r",
+"expr": "degrees(asin(k * sin(radians(90 - theta))))"
+}
+],
+"constraints": [
+"k * sin(radians(90 - theta)) < 0.95"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Determine the angle of incidence.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "angle of incidence =",
+"unit": "°",
+"working": "90 - {theta}",
+"mark_points": [
+"{i:.0f}°"
+]
+},
+{
+"label": "(b)",
+"text": "Calculate the angle of refraction.",
+"marks": 3,
+"answer": "value",
+"lines": 3,
+"prefix": "angle of refraction =",
+"unit": "°",
+"working": "degrees(asin({k} * sin(radians({i}))))",
+"mark_points": [
+"n = {k} OR seen in calculation",
+"sin i / sin r = n in any form OR sin {i:.0f} / sin r = n OR sin i / sin r = 1 / n OR sin r = {k} x sin {i:.0f}°",
+"(r =) {r:.3g}°"
+]
+}
+]
+}
+},
+"p4-313": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A rectangular glass block stands in air. A ray of light comes from the lower left and strikes the vertical left-hand face at point A. Inside the glass the ray travels upward to the right and reaches point B on the horizontal top face. At B the angle between the ray and the top face is {theta}°. The right-hand face of the block is vertical.",
+"table": [],
+"params": [
+{
+"name": "theta",
+"original": 30.0,
+"lo": 20.0,
+"hi": 40.0,
+"decimals": 0
+},
+{
+"name": "c",
+"original": 41.0,
+"lo": 38.0,
+"hi": 44.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "n",
+"expr": "1/sin(radians(c))"
+}
+],
+"constraints": [
+"c < 90 - theta + 20",
+"c > 90 - theta - 0.5 - 50"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "A ray of light in glass is incident on a boundary with air. State what happens to the ray when the angle of incidence of the ray is",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "less than the critical angle of the glass,",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"(Ray passes into the air and) refracts / changes direction / bends"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "greater than the critical angle of the glass.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"Total internal reflection (takes place)"
+]
+},
+{
+"label": "(b)",
+"text": "The ray of light described above is incident on the glass block at A. The critical angle of the glass is {c}°.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Without calculation, describe the path of the ray from point B until it leaves the glass block.",
+"marks": 2,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"Total internal reflection at B with angle of incidence equal to angle of reflection",
+"Refraction into air at the right-hand face with angle of refraction greater than angle of incidence"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Calculate the refractive index of the glass.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "n =",
+"unit": "",
+"working": "1/sin(radians({c}))",
+"mark_points": [
+"n = 1/sin c or 1/sin {c}",
+"{n:.2g}"
+]
+}
+]
+}
+},
+"p4-332": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Visible light is one component of the electromagnetic spectrum.",
+"table": [
+[
+"speed / m/s",
+"tick"
+],
+[
+"3.0 × 10^10",
+""
+],
+[
+"3.0 × 10^8",
+""
+],
+[
+"3.0 × 10^6",
+""
+],
+[
+"3.0 × 10^4",
+""
+],
+[
+"3.0 × 10^2",
+""
+]
+],
+"params": [
+{
+"name": "f",
+"original": 4.8,
+"lo": 4.0,
+"hi": 7.5,
+"decimals": 1
+},
+{
+"name": "n",
+"original": 1.5,
+"lo": 1.3,
+"hi": 1.9,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "lam",
+"expr": "3.0e8/({f}*1e14)"
+},
+{
+"name": "v",
+"expr": "3.0e8/{n}"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)(i)",
+"text": "In the table, place a tick in the box next to the approximate value of the speed of light in air.",
+"marks": 1,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"box next to 3.0 × 10^8 (second box down) ticked"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "The frequency of a light wave is {f} × 10^14 Hz.\n\nCalculate the wavelength of this light in air.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "wavelength =",
+"unit": "m",
+"working": "3.0e8/({f}*1e14)",
+"mark_points": [
+"(λ =) c/f or 3.0 × 10^8/{f} × 10^14",
+"{lam:sci2} m"
+]
+},
+{
+"label": "(b)",
+"text": "Light is travelling in an optical fibre that is made of glass.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "The glass has a refractive index of {n}.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)1",
+"text": "Explain why the quantity refractive index does not have a unit.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"sines have no unit or sines are ratio of two lengths or ratio of two speeds (whose units cancel) or units cancel"
+]
+},
+{
+"label": "(b)(i)2",
+"text": "Calculate the speed of light in the glass.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "speed =",
+"unit": "m/s",
+"working": "3.0e8/{n}",
+"mark_points": [
+"(v =) c/n or 3.0 × 10^8/{n}",
+"{v:sci2} m/s"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Describe one use of optical fibres in communication technology.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"information/message/music/sound/signal/data (encoded as pulses of light) sent",
+"light (travels along fibre) or infra-red (radiation)",
+"light detected (at far end) or message decoded or total internal reflection mentioned"
+]
+}
+]
+}
+},
+"p4-353": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [],
+"params": [
+{
+"name": "f_kHz",
+"original": 0.12,
+"lo": 0.05,
+"hi": 0.9,
+"decimals": 3
+},
+{
+"name": "v",
+"original": 3500.0,
+"lo": 2500.0,
+"hi": 6000.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "f_Hz",
+"expr": "f_kHz*1000"
+},
+{
+"name": "wl",
+"expr": "v/(f_kHz*1000)"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "One difference between a longitudinal wave and a transverse wave is that a longitudinal wave consists of compressions and rarefactions.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Explain the terms compression and rarefaction using ideas about particles.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"compression: region where particles are closer together",
+"rarefaction: region where particles are further apart"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Describe one other way in which longitudinal wave motion differs from transverse wave motion.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"longitudinal: oscillations / vibrations parallel to direction of wave motion / energy transfer OR medium is required OR cannot be polarised",
+"transverse: oscillations / vibrations perpendicular to direction of wave motion / energy transfer OR medium not required OR can be polarised"
+]
+},
+{
+"label": "(b)(i)",
+"text": "A sound wave of frequency {f_kHz} kHz travels through a rock at a speed of {v} m/s.\n\nCalculate the wavelength of the wave.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "wavelength =",
+"unit": "m",
+"working": "{v} / ({f_kHz} * 1000)",
+"mark_points": [
+"v = fλ in any form OR λ = v / f",
+"λ = {v} / {f_Hz:.3g}",
+"λ = {wl:.2g} m"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "The wave travels from the rock into the air.\n\nState and explain whether the wave will be audible to a healthy human ear.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"frequency not changed (in different medium) / audible / yes",
+"audible range 20 Hz – 20 kHz"
+]
+}
+]
+}
+},
+"p4-366": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [],
+"params": [
+{
+"name": "t",
+"original": 9.0,
+"lo": 4.0,
+"hi": 15.0,
+"decimals": 1
+},
+{
+"name": "I",
+"original": 30000.0,
+"lo": 10000.0,
+"hi": 50000.0,
+"decimals": 0
+},
+{
+"name": "t_ms",
+"original": 48.0,
+"lo": 20.0,
+"hi": 90.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "s",
+"expr": "340*t"
+},
+{
+"name": "t_s",
+"expr": "t_ms/1000"
+},
+{
+"name": "Q",
+"expr": "I*t_ms/1000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Sound waves have compressions and rarefactions.\n\nExplain what is meant by compression and rarefaction.\n\ncompression\n\nrarefaction",
+"marks": 2,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"compression: (region where) particles are close(r) together (than normal) OR (region where) there is a great(er) pressure (than normal)",
+"rarefaction: (region where) particles are further / far apart (than normal) OR (region where) there is a low(er) pressure (than normal)"
+]
+},
+{
+"label": "(b)",
+"text": "We can see light from the Sun but we cannot hear any sound from it.\n\nState the reason for this.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"light does not need a medium to travel through OR sound needs a medium to travel through (and there is no medium between Sun and Earth)"
+]
+},
+{
+"label": "(c)",
+"text": "During a thunderstorm, an observer sees the lightning almost immediately but hears the sound of the thunder several seconds later. The thunder and lightning are produced at the same time.\n\nThe sound of the thunder is heard {t} s after the lightning is seen. The speed of sound in air is 340 m / s.\n\nCalculate the distance from the thunderstorm to the observer.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "distance =",
+"unit": "m",
+"working": "340 * {t}",
+"mark_points": [
+"v = s / t OR (s =) vt OR 340 × {t}",
+"{s:.3g} m"
+]
+},
+{
+"label": "(d)",
+"text": "In a lightning strike, there is a current of {I} A for {t_ms} ms.\n\nCalculate the charge that flows.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "charge =",
+"unit": "C",
+"working": "{I} * {t_ms} / 1000",
+"mark_points": [
+"I = Q / t OR (Q =) I t",
+"(t =) {t_s} s SEEN OR {I} × {t_ms} × 10^-3",
+"{Q:.3g} C"
+]
+}
+]
+}
+},
+"p4-382": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [],
+"params": [
+{
+"name": "V",
+"original": 12.0,
+"lo": 6.0,
+"hi": 24.0,
+"decimals": 0
+},
+{
+"name": "P",
+"original": 50.0,
+"lo": 30.0,
+"hi": 80.0,
+"decimals": 0
+},
+{
+"name": "Q",
+"original": 270.0,
+"lo": 150.0,
+"hi": 400.0,
+"decimals": 0
+},
+{
+"name": "F",
+"original": 3.6,
+"lo": 3.0,
+"hi": 4.5,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "I",
+"expr": "P/V"
+},
+{
+"name": "E",
+"expr": "Q*1000*V"
+},
+{
+"name": "Ek",
+"expr": "E/1000"
+},
+{
+"name": "Vol",
+"expr": "E/(F*10**4)"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "The lamp of a car headlight is rated at {V} V, {P} W. Calculate the current in the lamp when operating normally.",
+"marks": 2,
+"answer": "value",
+"lines": 3,
+"prefix": "current =",
+"unit": "A",
+"working": "{P} / {V}",
+"mark_points": [
+"C1: P = IV OR (I =) {P} / {V}",
+"A1: {I:.2g} A"
+]
+},
+{
+"label": "(b)",
+"text": "A car is driven at night. In a journey, the total charge that passes through the {V} V battery is {Q} kC.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Calculate the electrical energy transferred.",
+"marks": 3,
+"answer": "value",
+"lines": 3,
+"prefix": "E =",
+"unit": "J",
+"working": "{Q} * 1000 * {V}",
+"mark_points": [
+"C1: (E =) QV",
+"C1: (E =) {Q} × 10^{3} × {V}",
+"A1: {E:sci2} J / {Ek:.3g} kJ"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "The fuel used by the car provides {F} × 10^{4} J/cm^{3}. Calculate the volume of fuel used to provide the energy calculated in (b)(i).",
+"marks": 2,
+"answer": "value",
+"lines": 3,
+"prefix": "volume =",
+"unit": "cm^{3}",
+"working": "{E} / ({F} * 10**4)",
+"mark_points": [
+"C1: Volume of fuel used = {E:sci2} / {F} × 10^{4}",
+"A1: {Vol:.2g} cm^{3}"
+]
+}
+]
+}
+},
+"p4-414": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The power supply used in an electric vehicle contains {N} rechargeable cells each of electromotive force (e.m.f.) {emf} V.\n\nThe cells are contained in packs in which all the cells are in series with each other. The e.m.f. of each pack is {Ep} V.",
+"table": [],
+"params": [
+{
+"name": "N",
+"original": 990.0,
+"lo": 600.0,
+"hi": 1500.0,
+"decimals": 0
+},
+{
+"name": "emf",
+"original": 1.2,
+"lo": 1.2,
+"hi": 1.5,
+"decimals": 1
+},
+{
+"name": "Ep",
+"original": 54.0,
+"lo": 30.0,
+"hi": 90.0,
+"decimals": 0
+},
+{
+"name": "I",
+"original": 3.5,
+"lo": 2.0,
+"hi": 6.0,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "ncell",
+"expr": "{Ep}/{emf}"
+},
+{
+"name": "npacks",
+"expr": "{N}/({Ep}/{emf})"
+},
+{
+"name": "P",
+"expr": "{emf}*{I}"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Calculate the number of packs in the power supply.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "number of packs =",
+"unit": "",
+"working": "{N} / ({Ep} / {emf})",
+"mark_points": [
+"C1: {N} / ({Ep} / {emf}) OR {N} / {ncell:.3g} OR (number of cells in pack =) {Ep} / {emf} OR {ncell:.3g}",
+"A1: {npacks:.3g}"
+]
+},
+{
+"label": "(b)",
+"text": "When in use, each pack supplies a current of {I} A.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Calculate the rate at which each cell is transferring chemical energy to electrical energy.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "rate =",
+"unit": "W",
+"working": "{emf} * {I}",
+"mark_points": [
+"C1: (P =) EI OR {emf} × {I}",
+"A1: {P:.2g} W OR {P:.2g} J / s"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "The packs are connected in parallel to supply a large current to drive the electric vehicle.\n\nExplain why it is necessary to use thick wires to carry this current.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: thick wires have a smaller resistance",
+"B1: less thermal energy generated in wires",
+"B1: more efficient OR less risk of fire / insulation melting"
+]
+}
+]
+}
+},
+"p4-446": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The voltage across the primary coil of a 100% efficient transformer is {Vp} V and the voltage across the secondary coil is {Vs} V.",
+"table": [],
+"params": [
+{
+"name": "Vp",
+"original": 220.0,
+"lo": 100.0,
+"hi": 250.0,
+"decimals": 0
+},
+{
+"name": "Vs",
+"original": 12.0,
+"lo": 6.0,
+"hi": 24.0,
+"decimals": 0
+},
+{
+"name": "Is",
+"original": 2.5,
+"lo": 1.0,
+"hi": 5.0,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "Ip",
+"expr": "Vs*Is/Vp"
+},
+{
+"name": "ratio",
+"expr": "Vp/Vs"
+}
+],
+"constraints": [
+"Vp > Vs"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "The current in the secondary coil is {Is} A.\n\nCalculate the current in the primary coil.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "current =",
+"unit": "A",
+"working": "{Vs} * {Is} / {Vp}",
+"mark_points": [
+"Vp Ip = Vs Is (or Ip = Vs Is / Vp)",
+"Ip = {Vs} x {Is} / {Vp}",
+"Ip = {Ip:.2g} A"
+]
+},
+{
+"label": "(b)",
+"text": "Calculate the ratio of the number of turns on the primary coil to the number of turns on the secondary coil of the transformer.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "ratio =",
+"unit": "",
+"working": "{Vp} / {Vs}",
+"mark_points": [
+"Np / Ns = Vp / Vs",
+"turns ratio = {Vp} / {Vs} = {ratio:.3g} (: 1)"
+]
+}
+]
+}
+},
+"p4-488": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A transformer consists of two coils P and Q wound on an iron core. There are {Np} turns on coil P and {Ns} turns on coil Q. A {Vp} V a.c. power supply is connected to coil P. Each coil has two terminals.",
+"table": [],
+"params": [
+{
+"name": "Np",
+"original": 200.0,
+"lo": 100.0,
+"hi": 400.0,
+"decimals": 0
+},
+{
+"name": "Ns",
+"original": 340.0,
+"lo": 150.0,
+"hi": 800.0,
+"decimals": 0
+},
+{
+"name": "Vp",
+"original": 4.0,
+"lo": 2.0,
+"hi": 12.0,
+"decimals": 1
+},
+{
+"name": "Is",
+"original": 3.5,
+"lo": 1.5,
+"hi": 6.0,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "Vs",
+"expr": "Vp * Ns / Np"
+},
+{
+"name": "Ip",
+"expr": "Is * Vs / Vp"
+}
+],
+"constraints": [
+"Ns > Np"
+],
+"parts": [
+{
+"label": "(a)(i)",
+"text": "Explain why there is a voltage between the two terminals of coil Q.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"magnetic field mentioned",
+"changing (magnetic) field in the core / in Q",
+"induction in Q (changing field cuts the turns of Q, inducing a voltage)"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Explain why the core of the transformer is made of soft iron.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"iron is magnetic and temporarily magnetic (easily magnetised and demagnetised)"
+]
+},
+{
+"label": "(b)(i)",
+"text": "Calculate the voltage between the two terminals of coil Q.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "voltage =",
+"unit": "V",
+"working": "{Vp} * {Ns} / {Np}",
+"mark_points": [
+"(Vs =) Vp x Ns / Np or {Vp} x {Ns} / {Np}",
+"{Vs:.2g} V"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "A heater is connected to coil Q. The current in the heater is {Is} A. The transformer is 100% efficient.\n\nCalculate the current in coil P.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "current =",
+"unit": "A",
+"working": "{Is} * {Vs} / {Vp}",
+"mark_points": [
+"(Ip =) Is Vs / Vp or {Is} x {Vs:.2g} / {Vp}",
+"{Ip:.2g} A"
+]
+},
+{
+"label": "(c)",
+"text": "A transformer is used to step up the voltage before electrical energy is transmitted over long distances.\n\nState and explain one economic effect of transmitting electrical energy at a high voltage.",
+"marks": 2,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"less energy wasted (in cables) / cheaper",
+"one from: thinner cables; fewer pylons; fewer power stations / less fuel required"
+]
+}
+]
+}
+},
+"p4-515": {
+"status": "could not make variants: most of the original's numbers are still there (-230, 88, 142): change the inputs",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [],
+"params": [
+{
+"name": "mass0",
+"original": 9.6,
+"lo": 2.0,
+"hi": 9.9,
+"decimals": 1
+},
+{
+"name": "t_half",
+"original": 93.0,
+"lo": 30.0,
+"hi": 120.0,
+"decimals": 0
+},
+{
+"name": "n",
+"original": 3.0,
+"lo": 2.0,
+"hi": 5.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "t",
+"expr": "n*t_half"
+},
+{
+"name": "m_final",
+"expr": "mass0/2**n"
+},
+{
+"name": "factor",
+"expr": "2**n"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "The magnitude of the charge on a β (beta)-particle is 1.6 × 10^{-19} C.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State the proton number and nucleon number of an α (alpha)-particle.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: proton number 2",
+"B1: nucleon number 4"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Determine the magnitude of the charge of an α (alpha)-particle.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "charge =",
+"unit": "C",
+"working": "",
+"mark_points": [
+"B1: 3.2 × 10^{-19} C"
+]
+},
+{
+"label": "(b)",
+"text": "A nucleus of radium-230 consists of 88 protons and 142 neutrons. Radium-230 is radioactive and decays by β (beta)-emission to an isotope of actinium. The symbol for radium is Ra and the symbol for actinium is Ac.\n\nWrite down the nuclide equation for this decay.",
+"marks": 3,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: nucleon numbers 230 on left AND 230 on right",
+"B1: Ra and proton number 88 on left AND Ac and proton number 89 on right",
+"B1: β particle written as 0/-1 β; full equation 230/88 Ra → 230/89 Ac + 0/-1 β"
+]
+},
+{
+"label": "(c)",
+"text": "The half-life of radium-230 is {t_half} min. A sample contains {mass0} × 10^{-12} g of radium-230.\n\nCalculate the mass of radium in the sample after {t:.0f} min.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "g",
+"working": "{mass0} * 10**(-12) / 2**{n}",
+"mark_points": [
+"C1: {n} half-lives, so mass0 divided by {factor:.0f}: {mass0} × 10^{-12} / {factor:.0f}",
+"A1: mass = {m_final:.3g} × 10^{-12} g"
+]
+}
+]
+}
+},
+"p4-529": {
+"status": "could not make variants: most of the original's numbers are still there (-222, -14, 86, 136): change the inputs",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [],
+"params": [
+{
+"name": "T",
+"original": 5700.0,
+"lo": 3000.0,
+"hi": 9000.0,
+"decimals": 0
+},
+{
+"name": "pct",
+"original": 25.0,
+"lo": 12.5,
+"hi": 50.0,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "n",
+"expr": "log(100/pct)/log(2)"
+},
+{
+"name": "t",
+"expr": "T*log(100/pct)/log(2)"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "A radon-222 nucleus contains 86 protons and 136 neutrons. It decays by emitting an α-particle and becomes a nucleus of an isotope of polonium. The symbol for radon is Rn and the symbol for polonium is Po.\n\nWrite down the nuclide equation for this decay.",
+"marks": 3,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: 222/86 Rn on left side of equation",
+"B1: 218/84 Po on right side of equation",
+"B1: 4/2 α on right side of equation"
+]
+},
+{
+"label": "(b)",
+"text": "Carbon-14 is radioactive with a half-life of {T} years. An animal bone is dug up in an archaeological excavation. The quantity of carbon-14 in the bone is {pct}% of what it was when the bone was buried.\n\nCalculate the time that has elapsed since it was buried.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "time =",
+"unit": "years",
+"working": "{T} * log({pct}/100) / log(0.5)",
+"mark_points": [
+"C1: mention of {n:.3g} half-lives OR mention or use of halvings of 100% down to {pct}%",
+"A1: {t:.3g} years"
+]
+}
+]
+}
+},
+"p4-541": {
+"status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A radioactive source is placed {d} mm from a radiation detector. A narrow beam of radiation from the source passes through a gap in a block of lead to the detector. The initial count rate recorded by the detector is {c0} counts/s.\n\nA sheet of paper is placed between the source and the detector. The count rate recorded by the detector falls to {c1} counts/s.\n\nWith the paper still in place, a magnetic field is set up perpendicular to the direction of the radiation. The count rate recorded by the detector falls to {c2} counts/s.\n\nThe count rates have not been corrected for background. The background count is measured as {bg} counts/s.",
+"table": [],
+"params": [
+{
+"name": "d",
+"original": 20.0,
+"lo": 10.0,
+"hi": 40.0,
+"decimals": 0
+},
+{
+"name": "c0",
+"original": 150.0,
+"lo": 120.0,
+"hi": 200.0,
+"decimals": 0
+},
+{
+"name": "c1",
+"original": 60.0,
+"lo": 45.0,
+"hi": 100.0,
+"decimals": 0
+},
+{
+"name": "c2",
+"original": 20.0,
+"lo": 20.0,
+"hi": 20.0,
+"decimals": 0
+},
+{
+"name": "bg",
+"original": 20.0,
+"lo": 20.0,
+"hi": 20.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "alpha",
+"expr": "c0 - c1"
+},
+{
+"name": "beta",
+"expr": "c1 - c2"
+},
+{
+"name": "gamma",
+"expr": "c2 - bg"
+}
+],
+"constraints": [
+"c1 < c0",
+"c2 <= c1",
+"bg <= c2"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "State the evidence that each type of radiation is present in, or absent from, the radiation emitted by the source.\n\nα-particles\n\nβ-particles\n\nγ-rays",
+"marks": 5,
+"answer": "lines",
+"lines": 8,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"α-particles and β-particles are both present, stated or implied",
+"α-particles: stopped by/absorbed by paper",
+"β-particles: deflected by (magnetic) field",
+"γ-rays: absent",
+"with paper and magnetic field the count falls to background/{bg} counts/s"
+]
+},
+{
+"label": "(b)",
+"text": "Determine how much of the original count rate of {c0} counts/s, if any, is due to each type of radiation.\n\nα-particles ... counts/s\nβ-particles ... counts/s\nγ-rays ... counts/s",
+"marks": 2,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"α-particles: ({c0} – {c1} =) {alpha:.3g} counts/s; β-particles: ({c1} – {c2} =) {beta:.3g} counts/s; γ-rays: zero",
+"All 3 correct = 2 marks; 1 or 2 correct = 1 mark"
+]
+}
+]
+}
+},
+"p4-554": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The Sun is one of many billions of stars in the Milky Way. The Sun emits a very large quantity of energy as electromagnetic radiation.",
+"table": [],
+"params": [
+{
+"name": "t",
+"original": 500.0,
+"lo": 400.0,
+"hi": 600.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "d",
+"expr": "3.0e8 * t"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "State the three regions of the electromagnetic spectrum in which the Sun emits the most energy.\n1\n2\n3",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"ultraviolet AND visible light AND infrared only (A2)",
+"any two from: ultraviolet; visible light; infrared and no more than one incorrect addition (C1)"
+]
+},
+{
+"label": "(b)",
+"text": "Electromagnetic radiation from the Sun travels at a speed of 3.0 x 10^{8} m/s. The radiation takes {t} s to reach the Earth.\n\nCalculate the distance from the Sun to the Earth.",
+"marks": 2,
+"answer": "value",
+"lines": 1,
+"prefix": "distance =",
+"unit": "m",
+"working": "3.0e8 * {t}",
+"mark_points": [
+"v = s / t OR (s =) vt OR 3.0 x 10^{8} x {t} (C1)",
+"{d:sci2} m (A1)"
+]
+},
+{
+"label": "(c)",
+"text": "Approximately 4.6 billion years ago, the Sun formed from an interstellar cloud of gas and became a stable star.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Describe and explain what happens as an interstellar cloud of gas forms a protostar.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"any two from: cloud / nebula / it collapses; due to (internal) gravitational attraction; (internal) temperature increases",
+"any two from: cloud / nebula / it collapses; due to (internal) gravitational attraction; (internal) temperature increases"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Describe and explain what happens as a protostar becomes a stable star.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"any three from: (nuclear) fusion / nuclear reactions (in the star); forces are balanced; gravitational force is inwards; outwards force is due to high temperature",
+"any three from: (nuclear) fusion / nuclear reactions (in the star); forces are balanced; gravitational force is inwards; outwards force is due to high temperature",
+"any three from: (nuclear) fusion / nuclear reactions (in the star); forces are balanced; gravitational force is inwards; outwards force is due to high temperature"
+]
+}
+]
+}
+},
+"p4-561": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [],
+"params": [
+{
+"name": "T_days",
+"original": 690.0,
+"lo": 300.0,
+"hi": 1000.0,
+"decimals": 0
+},
+{
+"name": "r",
+"original": 2.28,
+"lo": 1.0,
+"hi": 5.0,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "T_s",
+"expr": "T_days * 24 * 60 * 60"
+},
+{
+"name": "v",
+"expr": "2 * pi * r * 10**8 / (T_days * 24 * 60 * 60)"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "The time taken for Mars to orbit the Sun is {T_days} Earth days. The average orbital radius of Mars is {r} × 10^{8} km. An Earth day is 24 h.\n\nCalculate the average orbital speed of Mars in km/s.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "speed =",
+"unit": "km/s",
+"working": "2 * pi * {r} * 10**8 / ({T_days} * 24 * 60 * 60)",
+"mark_points": [
+"v = 2πr / T (C1)",
+"(2π × {r} × 10^{8}) / ({T_days} × 24 × 60 × 60), with T = {T_s:.3g} s (C1)",
+"{v:.2g} km/s (A1)"
+]
+},
+{
+"label": "(b)",
+"text": "State the shape of the orbits of the planets.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"elliptical / ellipse"
+]
+},
+{
+"label": "(c)",
+"text": "Light from a distant galaxy is redshifted.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Explain what is meant by redshift.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"wavelength (of light from distant galaxies) increases",
+"occurs when galaxies are moving away (from Earth)"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "State the quantity that the redshift of a galaxy is used to calculate.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"speed / velocity (that galaxy is moving away from Earth)"
+]
+}
+]
+}
+},
+"p4-582": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A ray of light in air is incident on a soap film. The film has two parallel horizontal surfaces, with air above and below it. The ray travels downwards and meets the upper surface so that the angle between the ray and the surface is {theta:.0f} degrees. No normal is drawn. The ray of light is refracted as it enters the soap film. The refractive index of the soap film is {n}.",
+"table": [],
+"params": [
+{
+"name": "n",
+"original": 1.28,
+"lo": 1.2,
+"hi": 1.45,
+"decimals": 2
+},
+{
+"name": "theta",
+"original": 30.0,
+"lo": 20.0,
+"hi": 45.0,
+"decimals": 0
+},
+{
+"name": "wl",
+"original": 680.0,
+"lo": 620.0,
+"hi": 750.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "inc",
+"expr": "90-theta"
+},
+{
+"name": "r",
+"expr": "degrees(asin(sin(radians(90-theta))/n))"
+},
+{
+"name": "f",
+"expr": "3.0e8/(wl*1e-9)"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Define refractive index in terms of the speed of light.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: (refractive index is) the ratio of the speed of light in two different regions owtte OR (refractive index =) speed of light in air / speed of light in (soap) film"
+]
+},
+{
+"label": "(b)(i)",
+"text": "Show that the angle of refraction as the light enters the soap film is approximately {r:.0f} degrees.",
+"marks": 2,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"C1: n = sin i / sin r OR r = sin^{-1}(sin i / n)",
+"A1: {n} = sin {inc:.0f} / sin r, with i = {inc:.0f} degrees, giving r = {r:.3g} degrees"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Draw a sketch of the surface of the film with the incident ray meeting it at {theta:.0f} degrees to the surface. Carefully draw the refracted light ray in the soap film and label the angle of refraction.",
+"marks": 2,
+"answer": "space",
+"lines": 6,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: normal drawn (at the point the incident ray meets the film)",
+"B1: refracted ray drawn (refraction towards the normal in the film) and angle of refraction labelled"
+]
+},
+{
+"label": "(c)",
+"text": "The ray of light is monochromatic red light with a wavelength of {wl} nm in air.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Define monochromatic.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: (light of) a single frequency"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Calculate the frequency of the light.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "frequency =",
+"unit": "Hz",
+"working": "3.0e8/({wl}*1e-9)",
+"mark_points": [
+"B1: speed of light in air is approximately 3.0 x 10^8 m/s",
+"C1: v = f lambda OR f = 3.0 x 10^8 / ({wl} x 10^-9)",
+"A1: f = {f:.3g} Hz"
+]
+}
+]
+}
+},
+"p4-609": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A train travels with a constant velocity of {v} m/s on a horizontal track. The mass of the train is {mt} 000 kg.",
+"table": [],
+"params": [
+{
+"name": "v",
+"original": 56.0,
+"lo": 30.0,
+"hi": 80.0,
+"decimals": 0
+},
+{
+"name": "mt",
+"original": 440.0,
+"lo": 200.0,
+"hi": 600.0,
+"decimals": 0
+},
+{
+"name": "a",
+"original": 1.2,
+"lo": 0.8,
+"hi": 2.0,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "m",
+"expr": "mt*1000"
+},
+{
+"name": "KE",
+"expr": "0.5*m*v**2"
+},
+{
+"name": "F",
+"expr": "m*a"
+},
+{
+"name": "t",
+"expr": "v/a"
+},
+{
+"name": "d",
+"expr": "KE/F"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "State the difference between the velocity of the train and its speed.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"velocity is the speed in a particular direction OR velocity has a direction OR velocity is {v} m/s in a certain direction OR velocity is a vector OR speed is a scalar"
+]
+},
+{
+"label": "(b)",
+"text": "Calculate the kinetic energy stored in the moving train.",
+"marks": 2,
+"answer": "value",
+"lines": 3,
+"prefix": "kinetic energy =",
+"unit": "J",
+"working": "0.5 * {mt} * 1000 * {v} ** 2",
+"mark_points": [
+"(KE =) 1/2 mv^2 OR 0.5 x {mt} 000 x ({v})^2",
+"{KE:.3g} J"
+]
+},
+{
+"label": "(c)(i)",
+"text": "The train has a uniform deceleration of {a} m/s^{2}.\n\nCalculate the constant braking force which brings the train to rest.",
+"marks": 2,
+"answer": "value",
+"lines": 3,
+"prefix": "force =",
+"unit": "N",
+"working": "{mt} * 1000 * {a}",
+"mark_points": [
+"(F =) ma OR {mt} 000 x {a}",
+"{F:.3g} N"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Calculate the distance travelled by the train as it comes to rest.",
+"marks": 3,
+"answer": "value",
+"lines": 4,
+"prefix": "distance =",
+"unit": "m",
+"working": "{KE} / {F}",
+"mark_points": [
+"(d =) W/F OR (delta)t = delta v / a OR {v} / {a} = {t:.3g} s",
+"(distance =) {KE:.3g} / {F:.3g} OR average velocity x time taken",
+"{d:.3g} m"
+]
+}
+]
+}
+},
+"p4-625": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A circuit consists of an a.c. supply and two lamps. The lamps are connected in parallel.",
+"table": [],
+"params": [
+{
+"name": "V",
+"original": 230.0,
+"lo": 110.0,
+"hi": 250.0,
+"decimals": 0
+},
+{
+"name": "R1",
+"original": 1200.0,
+"lo": 900.0,
+"hi": 1800.0,
+"decimals": 0
+},
+{
+"name": "R2",
+"original": 800.0,
+"lo": 400.0,
+"hi": 890.0,
+"decimals": 0
+},
+{
+"name": "t",
+"original": 5.0,
+"lo": 2.0,
+"hi": 9.0,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "I",
+"expr": "V/R2"
+},
+{
+"name": "E",
+"expr": "V*(V/R2)*t/1000"
+},
+{
+"name": "R",
+"expr": "R1*R2/(R1+R2)"
+}
+],
+"constraints": [
+"R1 > R2"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Draw the circuit diagram.",
+"marks": 2,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1 correct symbols for a.c supply and lamps",
+"B1 components all connected in parallel"
+]
+},
+{
+"label": "(b)",
+"text": "The electromotive force (e.m.f.) of the a.c. supply is {V} V. When connected to the {V} V supply, the resistance of one lamp is {R1} Ω and the resistance of the other lamp is {R2} Ω.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Calculate the current in the {R2} Ω lamp.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "I =",
+"unit": "A",
+"working": "{V}/{R2}",
+"mark_points": [
+"C1 I = V / R or I = {V} / {R2}",
+"A1 I = {I:.2g} A"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Calculate the energy used by the {R2} Ω lamp in {t} hours.\n\nGive your answer in kWh.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "E =",
+"unit": "kWh",
+"working": "{V}*{I}*{t}/1000",
+"mark_points": [
+"C1 E = VIt or E = {V} x {I:.2g} x {t} / 1000",
+"C1 conversion from W to kW seen i.e. division by 1000",
+"A1 {E:.2g} kWh"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Calculate the combined resistance of the two lamps in this circuit.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "R =",
+"unit": "Ω",
+"working": "{R1}*{R2}/({R1}+{R2})",
+"mark_points": [
+"C1 1 / R = 1 / R1 + 1 / R2 or 1 / R = 1 / {R2} + 1 / {R1} or R = {R1} x {R2} / ({R1} + {R2})",
+"A1 {R:.3g} Ω"
+]
+}
+]
+}
+},
+"p4-637": {
+"status": "could not make variants: most of the original's numbers are still there (-140, -110, -65, 1.9, 12): change the inputs",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [
+[
+"planet",
+"average radius of orbit around the Sun / 10^6 km",
+"time for one orbit / Earth years",
+"average surface temperature / °C"
+],
+[
+"Venus",
+"{rV}",
+"{tV}",
+"460"
+],
+[
+"Earth",
+"150",
+"1.00",
+"15"
+],
+[
+"Mars",
+"228",
+"1.90",
+"-65"
+],
+[
+"Jupiter",
+"778",
+"12.00",
+"-110"
+],
+[
+"Saturn",
+"1430",
+"29.00",
+"-140"
+]
+],
+"params": [
+{
+"name": "rV",
+"original": 108.0,
+"lo": 90.0,
+"hi": 130.0,
+"decimals": 0
+},
+{
+"name": "tV",
+"original": 0.62,
+"lo": 0.45,
+"hi": 0.9,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "T",
+"expr": "tV*365*24"
+},
+{
+"name": "v",
+"expr": "2*pi*rV*1000000/(tV*365*24)"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Cosmic microwave background radiation (CMBR) can be observed in every direction in space around us.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State when CMBR was produced.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"(shortly after) Big Bang OR when Universe was formed"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "State and explain how the wavelength of this radiation has changed since it was formed.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"Increased",
+"Universe has expanded OR Universe accelerated outwards"
+]
+},
+{
+"label": "(b)",
+"text": "Table 9.1 shows data about planets in our solar system.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "The orbit of Venus is approximately circular.\n\nCalculate the average orbital speed v of Venus. Give your answer in km/h.",
+"marks": 3,
+"answer": "value",
+"lines": 3,
+"prefix": "v =",
+"unit": "km/h",
+"working": "2*pi*{rV}*1000000/({tV}*365*24)",
+"mark_points": [
+"{v:.2g} (km/h)",
+"(v =) 2πr / T = 2 × π × {rV} (× 10^6) / ({tV} × 365 × 24)",
+"(T =) {tV} × 365 × 24 = {T:.0f} (h)"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "State how the average surface temperature of a planet changes as its distance from the Sun increases.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"decreases"
+]
+}
+]
+}
+},
+"p4-663": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A balloon contains helium gas.",
+"table": [],
+"params": [
+{
+"name": "V1",
+"original": 12.0,
+"lo": 8.0,
+"hi": 20.0,
+"decimals": 0
+},
+{
+"name": "p1",
+"original": 110.0,
+"lo": 95.0,
+"hi": 130.0,
+"decimals": 0
+},
+{
+"name": "p2",
+"original": 52.0,
+"lo": 30.0,
+"hi": 80.0,
+"decimals": 0
+},
+{
+"name": "E",
+"original": 120.0,
+"lo": 80.0,
+"hi": 200.0,
+"decimals": 0
+},
+{
+"name": "m",
+"original": 2.5,
+"lo": 1.5,
+"hi": 4.5,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "V2",
+"expr": "p1*V1/p2"
+},
+{
+"name": "h",
+"expr": "E*1000/(9.8*m)"
+}
+],
+"constraints": [
+"p2 < p1"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Explain how the particles of helium gas in the balloon exert a pressure on the inside of the balloon.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": [
+"B1: any two from: particles move (fast) OR particles have (high) kinetic energy OR particles have (large) momentum",
+"B1: particles collide with the walls of the balloon OR pressure is (total) force (due to collisions) per unit area",
+"B1: collisions cause force on walls of the balloon OR particles have change of momentum on collision with walls"
+]
+},
+{
+"label": "(b)",
+"text": "The balloon contains a volume of {V1} m^{3} of helium gas at a pressure of {p1} kPa.\n\nThe balloon is released and rises to a height h where the pressure of the gas is {p2} kPa.\n\nThe temperature and the mass of helium gas remain constant.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Calculate the volume of the helium gas at height h.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "V =",
+"unit": "m^{3}",
+"working": "{p1} * {V1} / {p2}",
+"mark_points": [
+"C1: pV = constant OR p1V1 = p2V2, so V2 = ({p1} x {V1}) / {p2}",
+"A1: {V2:.3g} (m^{3})"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "At height h, the balloon has gained {E} kJ of energy in the gravitational potential store.\n\nThe mass of the balloon is {m} kg.\n\nCalculate the height h.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "h =",
+"unit": "m",
+"working": "{E} * 1000 / (9.8 * {m})",
+"mark_points": [
+"C1: conversion of {E} (kJ) to {E}000 (J)",
+"C1: (delta h =) Ep / mg OR {E}000 / (9.8 x {m})",
+"A1: {h:.3g} (m)"
+]
+}
+]
+}
+}
+}
