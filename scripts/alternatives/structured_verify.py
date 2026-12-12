@@ -107,6 +107,59 @@ def _eval_piece(seg):
         raise
 
 
+def lab(label):
+    """A part label as it is compared: '(a)(ii)1.' and '(a)(ii)1' are the same part (the marker and the solver often drop the full stop)."""
+    return str(label).replace(" ", "").rstrip(".:").lower()
+
+
+HEADING_PAREN = re.compile(r"^(.*?)\s*[\(\[]\s*([^()\[\]]+?)\s*[\)\]]\s*$|^(.*?)\s+in\s+([A-Za-z°µμΩ/^0-9\-]+)$")
+
+
+def fix_table_headings(var, orig=None):
+    """Table column headings must read 'quantity / unit' when the column holds numbers: 'speed (m/s)' and 'speed in m/s' become
+    'speed / m/s'; a bare 'speed' takes the unit of the original's heading in the same column when that has one."""
+    rows = var.get("table") or []
+    if len(rows) < 2:
+        return var
+    before = ((orig or {}).get("tables") or [[]])[0]
+    old_heads = before[0] if before else []
+    for j, head in enumerate(rows[0]):
+        col = [r[j] for r in rows[1:] if j < len(r) and r[j]]
+        if not col or not all(gchecks.is_number(c) for c in col) or gchecks.HEADING_UNIT.search(head) or gchecks.NO_UNIT.search(head):
+            continue
+        m = HEADING_PAREN.match(head.strip())
+        if m:
+            name, unit = (m.group(1), m.group(2)) if m.group(1) is not None else (m.group(3), m.group(4))
+            if name.strip() and unit.strip():
+                rows[0][j] = f"{name.strip()} / {unit.strip()}"
+                continue
+        if j < len(old_heads) and "/" in old_heads[j]:
+            rows[0][j] = f"{head.strip()} / {old_heads[j].split('/', 1)[1].strip()}"
+    return var
+
+
+def check_picture_words(kind, orig, var):
+    """A picture left out and put into words must keep every value it showed (a new value when the numbers change)."""
+    if orig.get("mode") != "words":
+        return []
+    pic = {float(f"{n:.6g}") for n in _picture_numbers(orig)}
+    if not pic:
+        return []
+    mine = {float(f"{n:.6g}") for n in _numbers(prep_of(var))}
+    if kind == "context":
+        missing = sorted(n for n in pic if n not in mine)
+        return [f"the picture's values ({', '.join(f'{n:g}' for n in missing[:4])}) are missing from the text: state every value the picture showed in words"] if missing else []
+    had = {float(f"{n:.6g}") for n in _numbers(orig)} | pic
+    if len(mine) < len(had) - 1:
+        return [f"the question has {len(mine)} distinct numbers but the original (with its picture) had {len(had)}: state every value the picture showed, with its new value"]
+    return []
+
+
+def _picture_numbers(orig):
+    return [n for n in verify.numbers_in(FIG_TABLE_REF.sub(" ", " ".join(orig.get("figures") or [])))
+            if not (n == int(n) and 0 <= n <= 3) and not any(abs(n - c) <= 1e-9 * max(1.0, abs(c)) for c in CONSTANTS)]
+
+
 def clean_working(w, mark_points):
     """(value, expression). The AI sometimes writes a worked line ('V = 9.0*2.0/6.0 = 3.0 V', 'floor(a/b)', '100 × 3600 / 16 000 = 22.5 %') where
     an expression is wanted. Read × ÷ − as * / -, join digit groups ('16 000'), drop a trailing unit or %, and if there are '=' signs take the
@@ -265,7 +318,7 @@ def fix_figures(var, orig=None):
 
 def check_structure(orig, var):
     """(problems, var) where var is the variant with the generator's quiet clean-ups applied. orig: the `prep` of the original."""
-    q = merge_points(fix_figures(copy.deepcopy(var), orig))
+    q = fix_table_headings(merge_points(fix_figures(copy.deepcopy(var), orig)), orig)
     if not ELLIPSIS.search(_all_text(orig)):          # an ellipsis the original does not have is dropped from the wording too
         q["context"] = _unellipse(q.get("context") or "")
         for p in q.get("parts") or []:
@@ -397,7 +450,7 @@ def check_variant(kind, orig, var):
     problems, var = check_structure(orig, var)
     if problems:
         return problems, [], var
-    problems = []
+    problems = check_picture_words(kind, orig, var)
     if kind in ("numbers", "both"):
         problems += check_numbers(orig, var)
     if kind in ("context", "both"):
