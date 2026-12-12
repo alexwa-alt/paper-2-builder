@@ -37,7 +37,7 @@ import numpy as np
 import pymupdf
 from PIL import Image
 
-from common import (ROOT, bank_paths, get_bank, load_config, norm, parse_paper,
+from common import (ROOT, fix_ligatures, ligature_suspects, bank_paths, get_bank, load_config, norm, parse_paper,
                     save_json, section_ranges, to_16_grey, write_manifest)
 
 SECTION_RE = re.compile(r"^(\d{1,2})\.(\d{1,2})\s+([A-Za-z].*)$")
@@ -93,7 +93,7 @@ def digits(s):
 
 
 def sentence_case(title):
-    t = re.sub(r"\s+", " ", title).strip(" .,")
+    t = fix_ligatures(re.sub(r"\s+", " ", title).strip(" .,"))
     return t[:1].upper() + t[1:].lower() if t.isupper() else t
 
 
@@ -708,6 +708,15 @@ def main():
         chapters = [{"num": n, "title": stats["chapters"].get(n, f"Topic {n}")} for n in nums]
         if codes:
             print(f"Sections read from the page headings: {', '.join(codes)}")
+    for sec in sections:
+        sec["title"] = fix_ligatures(sec["title"])
+    for ch in chapters:
+        ch["title"] = fix_ligatures(ch["title"])
+    # Whatever fix_ligatures could not repair is listed in the review file (and the log) for a human.
+    for label, title in ([("section " + s["code"], s["title"]) for s in sections]
+                         + [("chapter " + str(c.get("num")), c["title"]) for c in chapters]):
+        for bit in ligature_suspects(title):
+            review["possible_ligature_loss"].append(f"{label}: {title!r} (look at {bit!r})")
     save_json(paths["questions"], {
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "bank": bank["id"], "subject": bank["subject"], "label": bank["label"],

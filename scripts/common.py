@@ -212,3 +212,59 @@ if __name__ == "__main__":
         print(f"Wrote {MANIFEST_FILE.relative_to(ROOT)}")
     else:
         sys.exit(__doc__)
+
+
+# --- Dropped ligatures -----------------------------------------------------------------------
+# Some PDF fonts draw "ff", "fi", "fl", "ffi" and "ffl" as one joined glyph (a ligature) with no
+# text behind it, so extraction silently loses it: "Diffusion" arrives as "Di usion", "flow" as "ow".
+# The lost letters cannot be recovered in general, so fix_ligatures() repairs the words that turn up
+# in science syllabuses and ligature_suspects() flags anything else that looks damaged for a human.
+_LIGATURE_FIXES = {  # word with the gap -> repaired word (matched as a whole word, ignoring case)
+    "di usion": "diffusion", "di use": "diffuse", "di uses": "diffuses", "di erent": "different",
+    "di erence": "difference", "di erences": "differences", "di erentiation": "differentiation",
+    "di cult": "difficult", "e ect": "effect", "e ects": "effects", "e ective": "effective",
+    "e ector": "effector", "e ciency": "efficiency", "e cient": "efficient", "e uent": "effluent",
+    "a ect": "affect", "a ects": "affects", "a ected": "affected", "su er": "suffer",
+    "su cient": "sufficient", "insu cient": "insufficient", "o spring": "offspring",
+    "tra c": "traffic", "classi cation": "classification", "classi ed": "classified",
+    "modi cation": "modification", "modi ed": "modified", "speci c": "specific",
+    "speci cally": "specifically", "identi cation": "identification", "identi ed": "identified",
+    "signi cant": "significant", "puri cation": "purification", "bene t": "benefit",
+    "bene ts": "benefits", "bene cial": "beneficial", "arti cial": "artificial",
+    "in uence": "influence", "in uenza": "influenza", "in ammation": "inflammation",
+    "re ex": "reflex", "re ect": "reflect", "re ected": "reflected", "re ection": "reflection",
+    "con ict": "conflict", "exible": "flexible", "uorescent": "fluorescent",
+    "uorine": "fluorine", "uoride": "fluoride",
+}
+# Tails that are never a word on their own, so "<word> ow" is safely rejoined as "<word> flow".
+_FL_TAILS = {"ow": "flow", "ows": "flows", "owing": "flowing", "uid": "fluid", "uids": "fluids",
+             "ower": "flower", "owers": "flowers", "owering": "flowering"}
+_SHORT_WORDS = {"a", "an", "as", "at", "be", "by", "do", "go", "he", "i", "if", "in", "is", "it", "me", "my",
+                "no", "of", "on", "or", "so", "to", "up", "us", "we", "am", "ph", "dna", "rna", "co", "de"}
+
+
+def _keep_case(original, repaired):
+    return repaired[:1].upper() + repaired[1:] if original[:1].isupper() else repaired
+
+
+def fix_ligatures(text):
+    """Repair the dropped-ligature words listed above, wherever they sit in `text`."""
+    for broken, good in _LIGATURE_FIXES.items():
+        pat = r"(?<![A-Za-z])" + re.escape(broken).replace(r"\ ", " ") + r"(?![A-Za-z])"
+        text = re.sub(pat, lambda m, g=good: _keep_case(m.group(0), g), text, flags=re.I)
+    # "Energy ow" -> "Energy flow": the tail is not a word, so only a preceding word is needed.
+    # The first letter of the repaired word is in the tail's slot, so its case never changes.
+    tails = "|".join(sorted(_FL_TAILS, key=len, reverse=True))
+    return re.sub(r"(?<=[A-Za-z]) (" + tails + r")(?![A-Za-z])", lambda m: " " + _FL_TAILS[m.group(1)], text)
+
+
+def ligature_suspects(text):
+    """Pieces of `text` that still look like a dropped ligature, for the extraction report."""
+    found = []
+    for m in re.finditer(r"(?<![A-Za-z])([A-Za-z]+)(?= ([a-z]+)(?![A-Za-z]))", text):
+        a, b = m.group(1), m.group(2)
+        if len(a) <= 2 and a.islower() and a not in _SHORT_WORDS:
+            found.append(f"{a} {b}")          # e.g. "e ects": a lone fragment before the gap
+        elif b in _FL_TAILS or b in ("ects", "ect", "erent", "erence", "cult", "cient", "ciency"):
+            found.append(f"{a} {b}")          # e.g. "modi cation": a fragment that is no word after it
+    return found
