@@ -1,0 +1,1488 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 27,
+   "applicable": 21,
+   "not_applicable": {
+    "The only number is the 50.0 cm pivot mark, which is the rule's centre of mass, so changing": 1,
+    "The kept Fig. 1 is printed unchanged and shows the mass at the 95.0 cm mark and the 50.0 c": 1,
+    "the original has no numbers to change": 2,
+    "The question depends on a printed ray-trace sheet with measured angles and pin positions; ": 1,
+    "Part (a)(i) asks the student to measure f on the unchanged printed Fig. 1, so f stays 3.1 ": 1
+   },
+   "got_enough": 13,
+   "variants": 69,
+   "ok": 25,
+   "agree": 7,
+   "uncertain": 17,
+   "control_wrong": 9,
+   "usd": 22.538,
+   "calls": 218,
+   "repaired": 9,
+   "reasons": [
+    [
+     "the opening text must stay as in the original (only the parts named may change)",
+     23
+    ],
+    [
+     "part (b) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten",
+     5
+    ],
+    [
+     "duplicate of another variant",
+     4
+    ],
+    [
+     "part (b)(i): the working gives 42, which no mark point shows: check the science and the arithmetic",
+     2
+    ],
+    [
+     "part (b)(i): the working gives 43, which no mark point shows: check the science and the arithmetic",
+     2
+    ],
+    [
+     "part (b)(ii): the working gives 1.79, which no mark point shows: check the science and the arithmetic",
+     1
+    ],
+    [
+     "part (b)(ii): the working gives 1.1, which no mark point shows: check the science and the arithmetic",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (b)(ii): T = 1.42 s is wrong; 21.30 / 15 = 1.42 is correct, so this is f",
+     1
+    ],
+    [
+     "part (b)(ii): the working gives 1.55, which no mark point shows: check the science and the arithmetic",
+     1
+    ],
+    [
+     "part (b)(ii): the working gives 1.674, which no mark point shows: check the science and the arithmetic",
+     1
+    ],
+    [
+     "part (b)(iii): the working gives 1.62, which no mark point shows: check the science and the arithmetic",
+     1
+    ],
+    [
+     "part (b)(iii): the working gives 2.471, which no mark point shows: check the science and the arithmetic",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "repaired": 0,
+   "reasons": []
+  },
+  "both": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "repaired": 0,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p6-1",
+   "class": "P",
+   "figures": 4,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 9,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "check: corrected after the checks found: the opening text must stay as in the original (only the parts named may change)",
+      "part by part: only (b), (b)(i), (b)(ii), (c), (d)(i), (d)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 3 described in words",
+      "check: The stopwatch and balance readings are given as text instead of figures, and the number of oscillations is 25 rather than 20. The skills and number of steps are unchanged."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "check: corrected after the checks found: the opening text must stay as in the original (only the parts named may change)",
+      "part by part: only (b), (b)(i), (b)(ii), (c), (d)(i), (d)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 3 described in words",
+      "check: The stopwatch and balance readings are given as text instead of figures, and the number of oscillations is 30 rather than 20. The skills and number of steps are unchanged."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-8",
+   "class": "P",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 19,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(ii): the working gives 1.79, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(i), (b)(iii), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(ii): the working gives 1.1, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(i), (b)(iii), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b)(ii): T = 1.42 s is wrong; 21.30 / 15 = 1.42 is correct, so this is fine. In (c), 'T only increases from 1.42 s to 1.90 s, not to 2.84 s' is correct for l =..."
+     ],
+     "solve": "concern",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (b)(ii): the working gives 1.27, which no mark point shows: check the science and the arithmetic",
+      "part by part: only (a), (b), (b)(i), (b)(iii), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words",
+      "check: the solver raised a concern: The actual value in (b)(i) is fine, but the question says 'one complete oscillation' is centre to one side, back through the centre to the other side and back to the centre, which is correct, so the...",
+      "check: skills or steps differ from the original (The stopwatch is no longer shown as a figure; the time is given in words (21 s and 30 hundredths), so reading a digital display is replaced...)",
+      "check: the mark scheme was corrected after review ((b)(ii) T = 1.42 s is wrong: 21.30 / 15 = 1.42 s is correct, so this is fine; however the (c) justification says T only...)",
+      "check: the mark scheme was corrected after review ((b)(ii) T = 1.42 s is wrong. With t = 21.30 s for 15 oscillations, T = 21.30/15 = 1.42 s. This is actually correct, so...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(ii): the working gives 1.55, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(i), (b)(iii), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(ii): the working gives 1.674, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(i), (b)(iii), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-21",
+   "class": "P",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(ii), (b)(iv), (b)(v), (c), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(ii), (b)(iv), (b)(v), (c), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(ii), (b)(iv), (b)(v), (c), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(iii): the working gives 1.62, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(ii), (b)(iv), (b)(v), (c), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(ii), (b)(iv), (b)(v), (c), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-27",
+   "class": "P",
+   "figures": 4,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: corrected after the checks found: the opening text must stay as in the original (only the parts named may change)",
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 3 described in words",
+      "check: skills or steps differ from the original (Measurements of the base diameter and the height are given in the text, so students no longer measure from Fig. 1.2 and Fig. 1.3. The...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      8
+     ],
+     "notes": [
+      "check: corrected after the checks found: the opening text must stay as in the original (only the parts named may change)",
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 3 described in words",
+      "check: the solver also lost marks on part (c) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: skills or steps differ from the original (Measurements of the base diameter and the height are supplied as numbers, so students no longer measure from the figures. The balance...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-51",
+   "class": "P",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a)(i), (a)(ii), (b), (e) rewritten; everything else is as in the original",
+      "pictures: 1 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a)(i), (a)(ii), (b), (e) rewritten; everything else is as in the original",
+      "pictures: 1 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a)(i), (a)(ii), (b), (e) rewritten; everything else is as in the original",
+      "pictures: 1 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a)(i), (a)(ii), (b), (e) rewritten; everything else is as in the original",
+      "pictures: 1 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a)(i), (a)(ii), (b), (e) rewritten; everything else is as in the original",
+      "pictures: 1 described in words"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-60",
+   "class": "P",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The only number is the 50.0 cm pivot mark, which is the rule's centre of mass, so changing it would break W = Px/y, and part (a) has no other values to change.",
+   "control": null,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the text refers to Fig. 2, which is not given"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a) rewritten; everything else is as in the original",
+      "pictures: 1 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a) rewritten; everything else is as in the original",
+      "pictures: 1 described in words"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-65",
+   "class": "P",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The kept Fig. 1 is printed unchanged and shows the mass at the 95.0 cm mark and the 50.0 cm mark, but the task requires every original value, including 95 and 50, to change, so the text would contradi",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-77",
+   "class": "P",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      3,
+      3
+     ],
+     "notes": [
+      "check: a calculation part has no `working`, so its arithmetic was not re-run by code",
+      "part by part: only (b), (e) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      3,
+      3
+     ],
+     "notes": [
+      "check: a calculation part has no `working`, so its arithmetic was not re-run by code",
+      "part by part: only (b), (e) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged",
+      "check: The 15.0 cm mark is on the same side as the left-end mass M in Fig. 1 (d is measured from the left end), which is fine. The accurate balance value 61.4 g is to 3 s.f., matching the 'same to 3 s.f.'..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-88",
+   "class": "P",
+   "figures": 1,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-95",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 42, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 2.471, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 39, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 1.773, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 43, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 2.688, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 43, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 1.229, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 42, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 2.333, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-105",
+   "class": "P",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "part by part: only (b), (b)(i), (b)(ii), (e) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged",
+      "check: The data values and time interval (20 s) are changed, but the skills and steps are unchanged. The final tube temperature of 63.5 is slightly below the 64-72 range, but the (d)(i) mark scheme still..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "part by part: only (b), (b)(i), (b)(ii), (e) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged",
+      "check: The time interval changes to 40 s and the data values are changed. The skills, command words and steps are unchanged."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-111",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "part by part: only (a), (b), (b)(ii), (b)(iii), (b)(iv), (c) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Fig. 1 and Fig. 2 numbering is swapped relative to the original (thermometer scale is now Fig. 1), but the question text is consistent with it. Thermometer reading of 18 °C is on a 1 °C division..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "part by part: only (a), (b), (b)(ii), (b)(iii), (b)(iv), (c) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Fig. 1 and Fig. 2 numbering is swapped relative to the original, but the question is internally consistent. 25 s intervals make the graph's time scale slightly less straightforward than 20 or 30 s..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-120",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 16,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (d)(i) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (d)(i) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (d)(i) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (d)(i) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      3,
+      3
+     ],
+     "notes": [
+      "check: corrected after the checks found: the opening text must stay as in the original (only the parts named may change)",
+      "part by part: only (a), (d)(i) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: Figure numbering differs slightly (apparatus is Fig. 2, thermometer is Fig. 1), but the references are consistent within the variant. Temperatures are lower (65 to 51.5 and 66 to 57), with the same..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-126",
+   "class": "P",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (d), (e) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn",
+      "check: The original thermometer reads about 88 °C, which falls between graduations, while this variant shows 76 on a scale with 10 small divisions. The reading skill is the same. The figure is referred to..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (d), (e) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn",
+      "check: The reading of 96 °C is near the top of the scale but is still read the same way. The mark scheme gives θAV as 60 °C, so the stated θAV of 59.5 °C in part (d) is a data value rather than an error.",
+      "check: the mark scheme was corrected after review ((a)(ii) says θ_AV = 60 °C, but (96 + 24)/2 = 60 is correct, so no fault there. The actual fault is in part (d): the...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-130",
+   "class": "P",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      1,
+      1
+     ],
+     "notes": [
+      "part by part: only (a), (b) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn",
+      "check: judged easier than the original (The cold-water reading is now given in the question, so students only read one thermometer instead of two. The mark scheme still says '30s'...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      1,
+      1
+     ],
+     "notes": [
+      "part by part: only (a), (b) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn",
+      "check: judged easier than the original (The cold-water reading is now given, so students only read one thermometer. The mark scheme example refers to 30s, but the variant uses 20...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-134",
+   "class": "P",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      3,
+      3
+     ],
+     "notes": [
+      "part by part: only (a), (b), (c), (e) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn, 1 kept unchanged",
+      "check: Figure numbering is changed and the cylinder is read at 64 rather than just below 80, but the skills and number of steps match the original."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      3,
+      3
+     ],
+     "notes": [
+      "part by part: only (a), (b), (c), (e) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn, 1 kept unchanged",
+      "check: Figure numbering is changed and the readings differ, but the skills and number of steps match the original."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-140",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 1 shows a reading of 92, but the mark scheme of the part using it doesn't give that value",
+      "Fig. 2 shows a reading of 94, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (f) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 1 shows a reading of 91, but the mark scheme of the part using it doesn't give that value",
+      "Fig. 2 shows a reading of 96, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (f) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 1 shows a reading of 93, but the mark scheme of the part using it doesn't give that value",
+      "Fig. 2 shows a reading of 95, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (f) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 1 shows a reading of 97, but the mark scheme of the part using it doesn't give that value",
+      "Fig. 2 shows a reading of 99, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (f) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 1 shows a reading of 94, but the mark scheme of the part using it doesn't give that value",
+      "Fig. 2 shows a reading of 98, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (f) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-146",
+   "class": "P",
+   "figures": 4,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (b) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (b)(ii), (b)(iv), (d) rewritten; everything else is as in the original",
+      "pictures: 4 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten",
+      "duplicate of another variant"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (b)(ii), (b)(iv), (d) rewritten; everything else is as in the original",
+      "pictures: 4 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (b)(ii), (b)(iv), (d) rewritten; everything else is as in the original",
+      "pictures: 4 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (b)(ii), (b)(iv), (d) rewritten; everything else is as in the original",
+      "pictures: 4 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (b)(ii), (b)(iv), (d) rewritten; everything else is as in the original",
+      "pictures: 4 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-151",
+   "class": "P",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "check: corrected after the checks found: the opening text must stay as in the original (only the parts named may change)",
+      "part by part: only (b) rewritten; everything else is as in the original",
+      "pictures: 3 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "check: corrected after the checks found: the opening text must stay as in the original (only the parts named may change)",
+      "part by part: only (b) rewritten; everything else is as in the original",
+      "pictures: 3 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-158",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      4,
+      4
+     ],
+     "notes": [
+      "part by part: only (d) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged",
+      "check: Only the data values change. The angles 28, 22, 16, 12 and 8 are unevenly spaced, but the plotting task is the same. The mark scheme now says 'smooth curve' where the original said 'line'."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      4,
+      4
+     ],
+     "notes": [
+      "part by part: only (d) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged",
+      "check: Only the data values change. The angles 27, 21, 17, 13 and 9 are unevenly spaced, but the plotting task is the same. The mark scheme now says 'smooth curve' where the original said 'line'."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-164",
+   "class": "P",
+   "figures": 3,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-167",
+   "class": "P",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question depends on a printed ray-trace sheet with measured angles and pin positions; with the figure left out and no drawable figure kind available, the student has nothing to measure, so the num",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-181",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 1 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 1 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 1 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 1 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 1 described in words"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-187",
+   "class": "P",
+   "figures": 2,
+   "applicable": false,
+   "reason": "Part (a)(i) asks the student to measure f on the unchanged printed Fig. 1, so f stays 3.1 cm and F stays 15.5 cm, which is within 10% of the original answers, and changing D from 30.0 cm would contrad",
+   "control": null,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (a)(ii) must stay as in the original (wording changed): only parts (a), (b), (c)(i), (c)(ii) may be rewritten",
+      "part (c) must stay as in the original (wording changed): only parts (a), (b), (c)(i), (c)(ii) may be rewritten"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (a)(ii) must stay as in the original (wording changed): only parts (a), (b), (c)(i), (c)(ii) may be rewritten",
+      "part (c) must stay as in the original (wording changed): only parts (a), (b), (c)(i), (c)(ii) may be rewritten"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-200",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)",
+      "duplicate of another variant"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)",
+      "duplicate of another variant"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the opening text must stay as in the original (only the parts named may change)",
+      "duplicate of another variant"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-216",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "part by part: only (a), (b), (c), (e) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn",
+      "check: the solver raised a concern: Fig. 1 and Fig. 2 are not visible, but the stated Fig. 2 reading of 1.92 V and the table allow the question to be answered; the circuit figure is assumed to have the lamp in series with the wire.",
+      "check: Fig. 1 is described as a series circuit with a resistor R, not the wire A–B with sliding contact C, so the diagram does not match the question text. Also, 'V does not double as l doubles' in the..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "part by part: only (a), (b), (c), (e) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn",
+      "check: Fig. 1 is described as a series circuit with resistor R rather than a resistance wire with sliding contact C, so the diagram does not match the question text. Table has only 4 rows, with l = 0.500..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-221",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 10,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: corrected after the checks found: the question has 16 distinct numbers but the original (with its picture) had 19: state every value the picture showed, with its new value",
+      "part by part: only (a), (b), (b)(i), (b)(ii), (c), (d)(i), (d)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 1 described in words",
+      "check: Variant 1 gives the ammeter reading as a verbal description instead of a dial figure, which makes it easier to read than the original. Its d(i) target (30.0 cm) is not at the exact midpoint of the 24...",
+      "check: the mark scheme was corrected after review ((a) The pointer is 4 small divisions past 0.5 A, so I = 0.5 + 4×0.05 = 0.70 A, which is right. (b)(i) 0.84/0.70 = 1.2...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "part by part: only (a), (b), (b)(i), (b)(ii), (c), (d)(i), (d)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 1 described in words",
+      "check: Variant 2 gives the ammeter reading as a verbal description instead of a dial figure. The ammeter is described as numbered 0.1 steps with 10 divisions each, so each small division is 0.01 A. Five..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  }
+ ],
+ "usd": 5.9686
+}
