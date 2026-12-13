@@ -211,11 +211,12 @@ check(m3.doc.getNumberOfPages() > m1.doc.getNumberOfPages() * 2, `mixed, 3 versi
 }
 
 {
-  // "write a method" questions: found from the tags, swapped for another one of about the same marks in each version
+  // "write a method" questions: those on the bank's method list (q.method), swapped for another one of about the same marks in each version
   const T = window.AltTests;
-  const mq = (id, marks, skills = ["planning", "tables"]) => ({ id, tag: { skills, marks }, pages: [{ image: id }], ms: [{ image: id }], ms_status: "ok" });
-  const test = [mq("m1", 7), mq("n1", 7, ["readings", "planning"]), mq("x1", 7, ["calculations"])];
-  check(T.isMethod(test[0]) && !T.isMethod(test[1]) && !T.isMethod(test[2]), "only a question whose skills are planning (no readings, graphs or calculations) is a method question");
+  const mq = (id, marks, method = true) => ({ id, method, tag: { skills: ["planning"], marks }, pages: [{ image: id }], ms: [{ image: id }], ms_status: "ok" });
+  const test = [mq("m1", 7), mq("n1", 7, false), mq("x1", 7, false)];
+  check(T.isMethod(test[0]) && !T.isMethod(test[1]) && !T.isMethod(test[2]), "only a question on the method list is a method question, whatever its skill tags say");
+  check(!T.isMethod({ ...mq("z", 7), ms: [] }) && !T.isMethod({ ...mq("z", 7), tag: { skills: ["planning"] } }), "a method question still needs a mark scheme and a mark total to be swapped");
   const all = [...test, mq("m2", 7), mq("m3", 8), mq("m4", 6), mq("m5", 11), mq("m6", 7)];
   const pool = T.methodPool(test[0], all, new Set(test.map((q) => q.id)));
   check(pool.map((q) => q.id).join() === "m2,m6,m3,m4", `pool should be same marks first then within one mark: ${pool.map((q) => q.id)}`);

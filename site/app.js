@@ -203,12 +203,13 @@
       old.genStale = false;
     }
     if (!state.raw[bank.key]) {
-      const [qdata, tags, gen] = await Promise.all([
+      const [qdata, tags, gen, method] = await Promise.all([
         fetchJSON(`${bank.data}/questions.json`, null),
         fetchJSON(`${bank.data}/tags.json`, {}),
         fetchJSON(`${bank.data}/generated.json`, null),
+        bank.kind === "structured" ? fetchJSON(`${bank.data}/method.json`, null) : null,   // Paper 6: the "write a method" questions
       ]);
-      state.raw[bank.key] = { qdata, tags, gen };
+      state.raw[bank.key] = { qdata, tags, gen, method };
     }
     return state.raw[bank.key];
   }
@@ -225,7 +226,9 @@
     if (!qdata.questions?.length) return null;   // an AI-only bank stays "coming soon" until a question is approved
 
     const repeatsOf = new Map();
+    const methodIds = new Set(raw.method?.questions || []);      // scripts/method_questions.py: one part, 6 to 8 marks, planning a method
     for (const q of qdata.questions) {
+      q.method = methodIds.has(q.id);
       q.pages = q.pages || [{ image: q.image, w_mm: q.w_mm, h_mm: q.h_mm }];
       q.ms = q.ms || [];
       const t = tags[q.id];

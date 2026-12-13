@@ -75,6 +75,12 @@ ai_build:
   clash_max_pairs: 2000      # most pairs the clash list keeps (oldest unconfirmed suggestions go first)
   prices: [{input: 2.0, output: 10.0, cached_input: 0.1, cache_write: 2.5}]
 
+# Method questions: the Paper 6 questions that ask the student to plan an experiment and write a method (one big question with no
+# parts). A question counts if it has exactly one part, its marks are in this range, and it has page images and a mark scheme.
+# scripts/method_questions.py writes the list for each bank; the test builder and Make alternatives read it.
+method_questions:
+  marks: [6, 8]
+
 # Make alternatives (staff only; scripts/alternatives/, workflow "9. Make alternatives"): AI-written alternative versions of Paper 2
 # multiple-choice questions (new numbers, new context) that have a checked text version. Every variant is checked by code and by an
 # independent blind solve before a teacher sees it, and is kept (encrypted) in the variant bank so it is never paid for twice.

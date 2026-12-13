@@ -55,12 +55,11 @@ window.AltTests = (() => {
 
   // ---------------------------------------------------------------- "write a method" questions (no AI)
   /* Many end-of-unit tests finish with a practical question where the student writes a method (Paper 6 "plan an investigation").
-     Which practical it is doesn't matter, so another such question can stand in for it. They are found from the existing tags:
-     the question's skills include "planning" and none of readings / graphs / calculations (those mark a whole practical question
-     that only has a planning part), and it has a mark total. */
-  const NOT_METHOD = ["readings", "graphs", "calculations"];
-  const isMethod = (q) => !!(q && q.tag && Array.isArray(q.tag.skills) && q.tag.skills.includes("planning")
-    && !q.tag.skills.some((k) => NOT_METHOD.includes(k)) && q.tag.marks && q.pages && q.pages.length && q.ms && q.ms.length);
+     Which practical it is doesn't matter, so another such question can stand in for it. A method question is one big question
+     with one part only and 6 to 8 marks, with its page images and mark scheme. scripts/method_questions.py works that out from
+     the text versions and writes site/data/<bank>/method.json; app.js reads it and sets q.method. (Keep the rule in one place:
+     scripts/alternatives/methods.py.) It also needs a mark total here, to find stand-ins of about the same marks. */
+  const isMethod = (q) => !!(q && q.method && q.tag && q.tag.marks && q.pages && q.pages.length && q.ms && q.ms.length);
   /* Other questions of the same bank that could stand in for q: also method questions, within one mark of it, not already in the test.
      Same marks first. Returns them in a fixed order (sorted by id) so a seeded shuffle is repeatable. */
   const unitOf = (q) => String(q.effSection || q.section || q.chapter || "").split(".")[0];
@@ -130,7 +129,7 @@ window.AltTests = (() => {
         <label class="check"><input type="checkbox" id="alt-shuffle"> <span>Shuffle question order ${help("Every alternative puts the questions in a different order, and no two versions have the same question at the same number. In multiple-choice sections the A, B, C and D options are also shuffled for questions that have a checked text version, so the answer letters differ too. Other questions keep their picture and option order.\n\nStructured questions are shuffled as well; their mark schemes are then printed once for each version, because the question numbers differ.", "Shuffle question order")}</span></label>
         <label class="check"><input type="checkbox" id="alt-numbers"> <span>AI numerical rewriting <span class="alt-soon" data-staff-note>Staff only</span> ${help(NUMBERS_HELP, "AI numerical rewriting")}</span></label>
         <label class="check"><input type="checkbox" id="alt-context"> <span>AI context shifting <span class="alt-soon" data-staff-note>Staff only</span> ${help(CONTEXT_HELP, "AI context shifting")}</span></label>
-        <label class="check" id="alt-methods-row" hidden><input type="checkbox" id="alt-methods"> <span>Swap in a different method question <span id="alt-methods-n"></span> ${help("Some tests end with a practical question where students write a method (plan an investigation). Which practical it is doesn't matter, because the skill is the same, so each alternative can use a different one: another past-paper question of the same kind and about the same marks, found from the question tags. No AI is used, and each version prints its own mark scheme.", "Swap in a different method question")}</span></label>
+        <label class="check" id="alt-methods-row" hidden><input type="checkbox" id="alt-methods"> <span>Swap in a different method question <span id="alt-methods-n"></span> ${help("Some tests end with a practical question where students write a method (plan an investigation). Which practical it is doesn't matter, because the skill is the same, so each alternative can use a different one: another past-paper question of the same kind (one big question, no parts) and about the same marks. No AI is used, and each version prints its own mark scheme.", "Swap in a different method question")}</span></label>
       </fieldset>
       <label class="check alt-sub" id="alt-sameunit-row" hidden><input type="checkbox" id="alt-sameunit"> <span>Prefer questions from the same unit as the one they replace</span></label>
       <p class="muted small" id="alt-ai-note"></p>

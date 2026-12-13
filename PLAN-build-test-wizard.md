@@ -15,6 +15,12 @@ Status: proposed, nothing built yet. Decisions below are agreed; the few questio
 6. **The finished paper stays in the existing "Your paper" panel**, so staff can still tweak it by hand.
 7. **Size screen:** three number spinners (Paper 2, Paper 4, Paper 6) and an "End with a relevant method question"
    tick box, replacing the old choice of paper type and size. Details below.
+8. **Pre-fill nothing.** No up-front spending on the variant bank (option D). The wizard's speculative start fills the
+   bank with what teachers actually use.
+9. **Method question marks go on top of** the Paper 6 spinner. With the box unticked, method questions can still appear
+   as ordinary Paper 6 questions, as today.
+10. **Stricter method-question rule** (one part, 6 to 8 marks, with page images and a mark scheme), used by both the
+    wizard and Make alternatives. *Done (step 0): see below.*
 
 ## Two terms used throughout
 
@@ -362,14 +368,17 @@ the alternatives plan (`alternatives.js`), and export (`PaperPDF`, `PaperWord`, 
 5. **Export and polish** (screens 7, 8, 14), then measure real waits and tune.
 6. Separately, as value allows: **pre-filling the variant bank** and the **publish-wait experiment**.
 
-## Questions that still need an answer
+## Open questions
 
-1. **Method question marks.** Is the method question **added on top of** the Paper 6 spinner (my assumption, so Paper 6
-   = 0 with the box ticked gives just the method question), or **included in** the Paper 6 total (so 20 marks means
-   13 of ordinary questions plus a 7-mark method question, and the spinner could not go below 7 when ticked)?
-2. **Unticked behaviour.** With the box unticked, may a method question still turn up in the middle of Paper 6 as an
-   ordinary question, as it can today? (My assumption: yes, nothing changes.)
-3. **Stricter definition.** OK to switch both the wizard and Make alternatives to the single-part, 6 to 8 mark rule
-   (replacing the skills-tag guess)?
-4. **Pre-filling the variant bank.** Which option: A (about $50), B, C, or D (nothing up front)? Running the free bank
-   count first would give an exact figure.
+None at the moment. Questions 1 to 4 of the previous round are answered in "Decisions so far".
+
+## Progress
+
+- **Step 0, method-question data: done.** `scripts/method_questions.py` writes `site/data/<bank>/method.json`
+  (Physics 55, Chemistry 35, Biology 7). Make alternatives now uses it instead of the skills-tag guess. Because the AI
+  jobs leave method questions out, the list of questions the AI may rewrite (`alt_index.json`) changed a little for
+  Paper 6: Physics 205 to 202, Chemistry 88 to 83, Biology 42 to 46 (the multi-part Biology "plan an investigation"
+  questions, wrongly treated as method questions before, can now be rewritten). Variants already stored for the few
+  questions that are now swapped instead are simply not offered. The pre-fill estimate above is unchanged to within
+  about 1%.
+- Next: step 1, the engine's background-task layer.
