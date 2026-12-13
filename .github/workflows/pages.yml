@@ -75,9 +75,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     steps:
+      # The extra versions' page images (about a third of the folder) are staff-only: the website reads them from the
+      # repository (vault.js imageURL), so they are neither checked out nor published. Quicker checkout, packing and deploy.
       - uses: actions/checkout@v4
         with:
           ref: main
+          sparse-checkout: |
+            /*
+            !/site/data/staff/alternatives/images/
+          sparse-checkout-cone-mode: false
       - name: Record which commit the site is built from
         run: |
           printf '{"commit": "%s", "built": "%s"}\n' "$(git rev-parse HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > site/version.json

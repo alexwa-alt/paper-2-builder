@@ -5,7 +5,7 @@ import { join } from "node:path";
 import vm from "node:vm";
 
 const [dir, password, apiDir] = process.argv.slice(2);
-const apiCalls = [];
+const apiCalls = [], rawCalls = [];
 const memory = {};
 const context = {
   window: {}, crypto: globalThis.crypto, atob, btoa, TextEncoder, TextDecoder, Uint8Array, JSON, String, Promise,
@@ -15,6 +15,14 @@ const context = {
     if (String(url).startsWith("https://api.github.com/repos/owner/repo/contents/")) {      // GitHub's API: files straight from the repository
       const rel = decodeURIComponent(String(url).slice("https://api.github.com/repos/owner/repo/contents/".length).split("?")[0]);
       apiCalls.push({ rel, auth: init?.headers?.Authorization, cache: init?.cache, ref: new URL(url).searchParams.get("ref") });
+      const file = join(apiDir || "/nonexistent", rel);
+      if (!existsSync(file)) return { ok: false, status: 404 };
+      const bytes = readFileSync(file);
+      return { ok: true, status: 200, arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length) };
+    }
+    if (String(url).startsWith("https://raw.githubusercontent.com/owner/repo/main/")) {       // the repository's raw files
+      const rel = decodeURIComponent(String(url).slice("https://raw.githubusercontent.com/owner/repo/main/".length).split("?")[0]);
+      rawCalls.push(rel);
       const file = join(apiDir || "/nonexistent", rel);
       if (!existsSync(file)) return { ok: false, status: 404 };
       const bytes = readFileSync(file);
@@ -48,7 +56,13 @@ const published = await Vault.build("pub123");
 const calls = { afterOnlyInRepo: apiCalls.length };
 const nowhere = await Vault.build("zzz999");
 const altOnlyInRepo = await Vault.altResult("alt123");
-const results = { onlyInRepo, published, nowhere, altOnlyInRepo, apiCalls, calls };
+const bank = await Vault.altBank("physics-p4");                  // a bank saved in the repository (newer than the published copy)
+const bankPublishedOnly = await Vault.altBank("chemistry-p4");   // the repository has none: the published copy
+const altImg = await Vault.imageURL("data/staff/alternatives/images/physics-p4/aaa-q1.enc");        // only in the repository: raw host
+const altImgOnSite = await Vault.imageURL("data/staff/alternatives/images/physics-p4/bbb-q1.enc");   // only on the site: fallback
+const altBytes = Buffer.from(await (await fetch(altImg)).arrayBuffer()).toString("latin1");
+const altSiteBytes = Buffer.from(await (await fetch(altImgOnSite)).arrayBuffer()).toString("latin1");
+const results = { onlyInRepo, published, nowhere, altOnlyInRepo, bank, bankPublishedOnly, altBytes, altSiteBytes, rawCalls, apiCalls, calls };
 Vault.logout();
 const resumedAfterLogout = await Vault.resume();
 console.log(JSON.stringify({ wrong, ok, token: (await Vault.unlock(password, true)) && Vault.token, drafts, sealed,

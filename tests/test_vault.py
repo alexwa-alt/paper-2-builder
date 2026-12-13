@@ -117,6 +117,13 @@ def test_browser_and_python_agree(staff, tmp_path):
     (repo_only / "alternatives" / "results").mkdir(parents=True)
     (repo_only / "builds" / "abc123.enc").write_bytes(vault.seal_json(key, {"order": ["fresh"]}))
     (repo_only / "alternatives" / "results" / "alt123.enc").write_bytes(vault.seal_json(key, {"items": ["fresh"]}))
+    (repo_only / "alternatives" / "images" / "physics-p4").mkdir(parents=True)
+    (repo_only / "alternatives" / "physics-p4.enc").write_bytes(vault.seal_json(key, {"questions": {"fresh": 1}}))
+    (repo_only / "alternatives" / "images" / "physics-p4" / "aaa-q1.enc").write_bytes(vault.seal(key, b"\x89PNG repo image"))
+    (tmp_path / "data" / "staff" / "alternatives").mkdir(parents=True)
+    (tmp_path / "data" / "staff" / "alternatives" / "chemistry-p4.enc").write_bytes(vault.seal_json(key, {"questions": {"old": 1}}))
+    (tmp_path / "data" / "staff" / "alternatives" / "images" / "physics-p4").mkdir(parents=True)
+    (tmp_path / "data" / "staff" / "alternatives" / "images" / "physics-p4" / "bbb-q1.enc").write_bytes(vault.seal(key, b"\x89PNG site image"))
     script = Path(__file__).with_name("vault_interop.mjs")
     out = subprocess.run(["node", str(script), str(tmp_path), PASSWORD, str(tmp_path / "api")], capture_output=True, text=True, check=True)
     result = json.loads(out.stdout)
@@ -130,10 +137,17 @@ def test_browser_and_python_agree(staff, tmp_path):
     assert got["onlyInRepo"] == {"order": ["fresh"]}, "a result not yet published is read through GitHub's API"
     assert got["published"] == {"order": ["published"]}
     assert got["nowhere"] is None
+    assert got["bank"] == {"questions": {"fresh": 1}}, "the variant bank is read from the repository, which is ahead of the site"
+    assert got["bankPublishedOnly"] == {"questions": {"old": 1}}, "no repository copy: the published one"
+    assert got["altBytes"] == "\x89PNG repo image" and got["altSiteBytes"] == "\x89PNG site image"
+    assert got["rawCalls"] == ["site/data/staff/alternatives/images/physics-p4/aaa-q1.enc",
+                               "site/data/staff/alternatives/images/physics-p4/bbb-q1.enc"], "extra-version images come from the raw host first"
+    assert not any("images" in c["rel"] and "private" not in c["rel"] for c in got["apiCalls"]), "images never use the rate-limited API"
     assert got["altOnlyInRepo"] == {"items": ["fresh"]}
     paths = [c["rel"] for c in got["apiCalls"]]
     assert paths == ["site/data/staff/builds/abc123.enc", "site/data/staff/builds/zzz999.enc",
-                     "site/data/staff/alternatives/results/alt123.enc"], "the API is asked only when the site has no copy"
+                     "site/data/staff/alternatives/results/alt123.enc", "site/data/staff/alternatives/physics-p4.enc",
+                     "site/data/staff/alternatives/chemistry-p4.enc"], "the API is asked only when the site has no copy (banks: always)"
     assert all(c["auth"] == "Bearer ghp_example" and c["cache"] == "no-store" and c["ref"] == "main" for c in got["apiCalls"])
     assert result["resumedAfterLogout"] is False and result["resumed"] is True
     req = vault.open_request(key, result["sealed"], "review")

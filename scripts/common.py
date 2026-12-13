@@ -26,6 +26,42 @@ def to_16_grey(img):
     return img.convert("L").point(lambda v: min(255, round(v / 17) * 17))
 
 
+# Allowed difference between the red, green and blue values for an image to count as "grey" (scanner/JPEG noise).
+GREY_TOLERANCE = 24
+
+
+def classify(img):
+    """'done' (already 16 shades), 'convert', or a reason to skip."""
+    import numpy as np          # imported here so the jobs that never touch pictures need neither numpy nor Pillow
+    if img.mode in ("RGBA", "LA") or "transparency" in img.info:
+        return "has transparency"
+    if img.mode == "P":
+        img = img.convert("RGB")
+    if img.mode == "RGB":
+        a = np.asarray(img, dtype=np.int16)
+        if np.abs(a[..., 0] - a[..., 1]).max() > GREY_TOLERANCE or np.abs(a[..., 1] - a[..., 2]).max() > GREY_TOLERANCE:
+            return "has colour"
+        return "convert"
+    if img.mode != "L":
+        return f"unusual mode {img.mode}"
+    levels = np.unique(np.asarray(img))
+    return "done" if all(int(v) % 17 == 0 for v in levels) else "convert"
+
+
+def png_16_grey(png_bytes):
+    """PNG bytes of a picture as 16-shade greyscale (see to_16_grey), or the original bytes when it is already 16 shades, has
+    colour or transparency that 16 greys would lose, or would not get smaller. Width and height never change."""
+    import io
+    from PIL import Image
+    with Image.open(io.BytesIO(png_bytes)) as img:
+        img.load()
+        if classify(img) != "convert":
+            return png_bytes
+        out = io.BytesIO()
+        to_16_grey(img).save(out, format="PNG", optimize=True)
+    return out.getvalue() if out.tell() < len(png_bytes) else png_bytes
+
+
 def load_config():
     with open(ROOT / "config.yaml", encoding="utf-8") as f:
         return yaml.safe_load(f)

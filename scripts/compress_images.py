@@ -25,27 +25,8 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import SITE, to_16_grey  # noqa: E402
+from common import SITE, classify, to_16_grey  # noqa: E402
 
-# Allowed difference between the red, green and blue values for an image to count as "grey" (scanner/JPEG noise).
-GREY_TOLERANCE = 24
-
-
-def classify(img):
-    """'done' (already 16 shades), 'convert', or a reason to skip."""
-    if img.mode in ("RGBA", "LA") or "transparency" in img.info:
-        return "has transparency"
-    if img.mode == "P":
-        img = img.convert("RGB")
-    if img.mode == "RGB":
-        a = np.asarray(img, dtype=np.int16)
-        if np.abs(a[..., 0] - a[..., 1]).max() > GREY_TOLERANCE or np.abs(a[..., 1] - a[..., 2]).max() > GREY_TOLERANCE:
-            return "has colour"
-        return "convert"
-    if img.mode != "L":
-        return f"unusual mode {img.mode}"
-    levels = np.unique(np.asarray(img))
-    return "done" if all(int(v) % 17 == 0 for v in levels) else "convert"
 
 
 def process(path, dry):

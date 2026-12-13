@@ -43,3 +43,14 @@ def test_api_only_workflows_are_not_listed():
     listed = set(pages[True]["workflow_run"]["workflows"])
     for name in READ_VIA_API:
         assert _name(WORKFLOWS / name) not in listed
+
+
+def test_publish_leaves_out_the_staff_only_alternative_images():
+    """The website reads those images from the repository (vault.js imageURL), so the publish must not carry them: they were
+    335 MB of the 951 MB folder. The job must also not fail if they are absent (nothing else may need them)."""
+    pages = yaml.safe_load((WORKFLOWS / "pages.yml").read_text())
+    steps = pages["jobs"]["deploy"]["steps"]
+    checkout = next(s for s in steps if str(s.get("uses", "")).startswith("actions/checkout"))
+    assert "!/site/data/staff/alternatives/images/" in checkout["with"]["sparse-checkout"]
+    assert checkout["with"]["sparse-checkout-cone-mode"] is False
+    assert "/*" in checkout["with"]["sparse-checkout"].split()

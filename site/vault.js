@@ -13,6 +13,7 @@
 window.Vault = (() => {
   "use strict";
   const STORE = "qbank.staff.key";
+  const REPO_ONLY = "data/staff/alternatives/images/";     // files the site publish leaves out (.github/workflows/pages.yml)
   const CHECK_TEXT = "igcse-staff password check";
   let lock = null, key = null, token = "";
   let privateBanks = null;           // banks with private questions, from the draft bank's meta.enc (null: unknown)
@@ -223,7 +224,12 @@ window.Vault = (() => {
     // The variant bank of a paper type: {version, questions: {id: {variants, na}}}, or null when nothing is stored yet.
     async altBank(bank) {
       if (!key || !/^[a-z0-9-]{1,40}$/.test(bank)) return null;
-      return fetchJSON(`data/staff/alternatives/${bank}.enc`);
+      // The repository's copy first (fresh the moment a job saves it, whereas the published site is a minute or two behind),
+      // the published one if GitHub cannot be asked.
+      const path = `data/staff/alternatives/${bank}.enc`;
+      let bytes = null;
+      try { bytes = await apiBytes(`site/${path}`); } catch { /* fall back to the published copy */ }
+      return bytes ? openJSON(bytes) : fetchJSON(path);
     },
 
     // The clash list (scripts/aibuild/clashes.py): {version, pairs: {key: record}}, or null when nothing is saved yet.
@@ -237,7 +243,13 @@ window.Vault = (() => {
       if (!key) return Promise.reject(new Error("Locked"));
       if (!images.has(path)) {
         const p = (async () => {
-          const r = await fetch(path, { cache: "no-cache" });
+          let r = null;
+          // The extra versions' page images are not on the published site (they are staff-only and make up a third of it):
+          // they come from the repository. Their names are fingerprints, so a file never changes and may be cached.
+          if (path.startsWith(REPO_ONLY) && lock && lock.repo) {
+            try { r = await fetch(`https://raw.githubusercontent.com/${lock.repo}/${encodeURIComponent(lock.ref || "main")}/site/${path}`); } catch { r = null; }
+          }
+          if (!r || !r.ok) r = await fetch(path, { cache: "no-cache" });
           if (!r.ok) throw new Error(`Could not load ${path}`);
           const png = await decrypt(key, new Uint8Array(await r.arrayBuffer()));
           return URL.createObjectURL(new Blob([png], { type: "image/png" }));

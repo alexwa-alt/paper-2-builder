@@ -35,7 +35,7 @@ sys.path.insert(0, str(HERE.parent / "generator"))
 import store  # noqa: E402
 import sync  # noqa: E402
 import vault  # noqa: E402
-from common import bank_paths, get_bank, load_config, load_json  # noqa: E402
+from common import bank_paths, get_bank, load_config, load_json, png_16_grey  # noqa: E402
 
 from alternatives import cache, generate, methods  # noqa: E402
 from alternatives import pictures  # noqa: E402
@@ -272,7 +272,7 @@ def store_images(key, bank, vid, pics):
         out[kind] = []
         for n, (png, w, h) in enumerate(pics[kind], 1):
             name = f"{vid}-{tag}{n}.enc"
-            (folder / name).write_bytes(vault.seal(key, png))
+            (folder / name).write_bytes(vault.seal(key, png_16_grey(png)))   # 16 shades: about 30% smaller, same look
             out[kind].append({"image": f"data/staff/alternatives/images/{bank}/{name}", "w_mm": w, "h_mm": h})
     return out
 
