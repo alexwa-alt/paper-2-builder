@@ -1,0 +1,2067 @@
+{
+ "stats": {
+  "questions": 241,
+  "valid": 142,
+  "variants": 828,
+  "usd": 4.377,
+  "batch": true,
+  "outcomes": {
+   "valid, not checked": 2,
+   "valid": 142,
+   "could not make variants": 26,
+   "template rejected": 52,
+   "solver disagrees": 6,
+   "not applicable": 13
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-2",
+   "status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-4",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-7",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-8",
+   "status": "could not make variants: most of the original's numbers are still there (25, 30): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-9",
+   "status": "template rejected: figure 1: with the original's values it does not show [50.0, 100.0, 150.0, 200.0, 200.0, 5.0] that t",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [50.0, 100.0, 150.0, 200.0, 200.0, 5.0] that the original's picture shows (Blank graph grid for drawing. y-axis: speed / m/s, labelled 0, 50, 100, 150, 200 (grid extends a little above 200). x-axis: time / s, labelled 0, 5, 10, 15, 20,)"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-10",
+   "status": "solver disagrees on (a)(ii)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 8
+  },
+  {
+   "id": "p4-12",
+   "status": "could not make variants: most of the original's numbers are still there (15, 30, 40): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-14",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-16",
+   "status": "not applicable: The question depends on a curved speed-time graph that the student must read and draw a tangent on a",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-17",
+   "status": "template rejected: figure 1: with the original's values it does not show [20.0, 40.0, 60.0, 80.0, 4.0, 6.0] that the or",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [20.0, 40.0, 60.0, 80.0, 4.0, 6.0] that the original's picture shows (Blank grid for a distance-time graph. Vertical axis: distance / m, labelled 0, 20, 40, 60, 80. Horizontal axis: time / s, labelled 0, 2, 4, 6, 8, 10. No line dr)",
+    "figure 2: with the original's values it does not show [20.0, 30.0, 40.0, 50.0, 20.0, 40.0] that the original's picture shows (Blank grid for a speed-time graph. Vertical axis: speed / (m/s), labelled 0, 10, 20, 30, 40, 50. Horizontal axis: time / s, labelled 0, 20, 40, 60, 80, 100. No )"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-18",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-19",
+   "status": "not applicable: The question depends on a figure the student must mark and draw on (a point P on the graph and a con",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-20",
+   "status": "could not make variants: most of the original's numbers are still there (6): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-21",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-22",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-26",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-28",
+   "status": "template rejected: figure 1: with the original's values it does not show [42.0, -43.0] that the original's picture show",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [42.0, -43.0] that the original's picture shows (Spring suspended from a clamp on a stand. A vertical metre ruler (cm scale, marked 10 to 90) stands beside the spring. A pointer at the lower end of the spring )",
+    "figure 2: with the original's values it does not show [50.0, 5.0, 61.0, 6.4] that the original's picture shows (Graph of reading/cm (vertical axis, 0 to 80, ticks every 10) against weight/N (horizontal axis, 0 to 7.0, ticks every 1.0). A straight line with positive gradie)"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-32",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-33",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-34",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [4.0, 14.0], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [4.0, 14.0], the original had []"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-35",
+   "status": "not applicable: Part (c)(ii) requires the student to read the initial speed from a given distance-time curve (Fig. 1",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-38",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 5,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-42",
+   "status": "solver disagrees on (a)(ii)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-44",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-45",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-46",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-47",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-48",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-50",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [0.02, 10.0], the original had [0.02]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [0.02, 10.0], the original had [0.02]"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-51",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-54",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-58",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-60",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-61",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-63",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-64",
+   "status": "template rejected: figure 1: with the original's values it does not show [50.0, 100.0, 150.0, 20.0, 40.0, 60.0] that th",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [50.0, 100.0, 150.0, 20.0, 40.0, 60.0] that the original's picture shows (Blank graph grid for drawing a force-extension graph. Vertical axis: force / N, labelled 0, 50, 100, 150. Horizontal axis: extension / mm, labelled 0, 20, 40, 6)"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-67",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-68",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-70",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-71",
+   "status": "template rejected: part (b)(i): with the original's values the text has the numbers [1.5, 27000.0], the original had [0",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(i): with the original's values the text has the numbers [1.5, 27000.0], the original had [0.0, 1.5, 27.0]",
+    "part (b)(ii): with the original's values the text has the numbers [0.0, 4.0], the original had [0.0]",
+    "figure 1: with the original's values it does not show [4.0] that the original's picture shows (Fig. 1.2: empty graph axes. y axis is speed / m/s, x axis is time / s, origin 0. A vertical dashed line is drawn at t = 4.0 on the time axis. No data plotted.)"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-73",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-74",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-75",
+   "status": "template rejected: with the original's values the opening text has the numbers [42.0, 80.0, 84.0, 750000.0], the origin",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values the opening text has the numbers [42.0, 80.0, 84.0, 750000.0], the original had [0.0, 42.0, 80.0, 84.0, 750.0]: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-78",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-79",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 10
+  },
+  {
+   "id": "p4-84",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-86",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-88",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-92",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-93",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-95",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-98",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-99",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-100",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-102",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-104",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-106",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-109",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-110",
+   "status": "template rejected: figure 1: with the original's values it does not show [35.0, 50.0, 35.0] that the original's picture",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [35.0, 50.0, 35.0] that the original's picture shows (Empty graph axes for sketching. Vertical axis labelled 'distance' with an arrow, origin marked 0. Horizontal axis labelled 'time / s' with marks at 0, 35 and 50)"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-111",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-112",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-116",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-118",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-119",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 4,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-120",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-121",
+   "status": "template rejected: part (b)(i): with the original's values the text has the numbers [10.0], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(i): with the original's values the text has the numbers [10.0], the original had []"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-122",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-124",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-126",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-127",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-140",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-142",
+   "status": "template rejected: part (a)(ii): with the original's values the text has the numbers [13600.0, 102000.0], the original ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a)(ii): with the original's values the text has the numbers [13600.0, 102000.0], the original had [13.0, 600.0, 102000.0]"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-154",
+   "status": "template rejected: figure 1: with the original's values it does not show [20.0, 30.0, 40.0, 50.0, 60.0, 70.0] that the ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [20.0, 30.0, 40.0, 50.0, 60.0, 70.0] that the original's picture shows (A measuring cylinder with a cm^3 scale labelled 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 from bottom to top. The coloured liquid (shaded) fills the cylinder f)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-161",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-162",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-163",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-165",
+   "status": "template rejected: figure 1: with the original's values it does not show [20.0, 30.0, 40.0, 50.0, 60.0] that the origin",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [20.0, 30.0, 40.0, 50.0, 60.0] that the original's picture shows (U-shaped tube with a sealed end on the left and an open end on the right. Trapped gas is above the liquid in the sealed limb, which has a scale in cm^3 marked 1)"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-166",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-168",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-171",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [330.0, 820.0, 20000.0], the original ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [330.0, 820.0, 20000.0], the original had [0.0, 20.0, 330.0, 820.0]"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-173",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-180",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-183",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-184",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-187",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-189",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-192",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-194",
+   "status": "not applicable: The question has no numerical input that can be varied apart from the fixed 400 \u00b0C threshold. The an",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-197",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [-18.0, 21.0, 89.0], the original had ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [-18.0, 21.0, 89.0], the original had [18.0, 21.0, 89.0]",
+    "part (c): with the original's values the text has the numbers [-18.0], the original had [18.0]"
+   ],
+   "params": 6
+  },
+  {
+   "id": "p4-213",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-216",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-217",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-223",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-226",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-227",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-228",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [-160.0], the original had [160.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [-160.0], the original had [160.0]"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-231",
+   "status": "template rejected: part (c): with the original's values the text has the numbers [1.03, 3.0, 20.0, 95.0, 200.0, 60700.0",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c): with the original's values the text has the numbers [1.03, 3.0, 20.0, 95.0, 200.0, 60700.0], the original had [1.03, 3.0, 20.0, 60.0, 95.0, 200.0]"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-232",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-234",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-237",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-239",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-248",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-257",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-265",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-266",
+   "status": "could not make variants: part (a) asks the student to complete Table 1, but the table has no empty cells",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-268",
+   "status": "not applicable: The question depends on a figure the student must draw on and read from (drawing rays on the diagram",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-270",
+   "status": "template rejected: part (c): with the original's values the text has the numbers [], the original had [1.0, 2.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c): with the original's values the text has the numbers [], the original had [1.0, 2.0]"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-272",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [], the original had [1.5]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [], the original had [1.5]",
+    "part (a)(i): with the original's values the text has the numbers [1.5], the original had []"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-274",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-280",
+   "status": "not applicable: Part (a) requires the student to measure the focal length from the printed ray diagram (Fig. 1). The",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-283",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 2,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-285",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 2,
+   "variants": 1,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-288",
+   "status": "not applicable: The question depends on measuring an angle from the printed figure and on drawing rays on the figure",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-289",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 2,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-296",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 2,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-297",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 1,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-298",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-301",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-302",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 2,
+   "variants": 1,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-310",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 1,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-312",
+   "status": "not applicable: The question contains no numerical inputs that can be varied. Every part relies on reading or drawin",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-314",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-317",
+   "status": "not applicable: The question contains no numerical input values that can be varied. The answers are qualitative imag",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-324",
+   "status": "template rejected: parameter f_hi: its original value 2.48 is outside its range 2.75..3.1",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "parameter f_hi: its original value 2.48 is outside its range 2.75..3.1"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-329",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-331",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-333",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 5,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-336",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-337",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-342",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-345",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [20.0, 20000.0], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [20.0, 20000.0], the original had []"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-346",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-350",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [1.0, 2.0], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [1.0, 2.0], the original had []"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-352",
+   "status": "template rejected: with the original's values the opening text has the numbers [15.0], the original had [0.0, 15.0]: ev",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values the opening text has the numbers [15.0], the original had [0.0, 15.0]: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-359",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-361",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-363",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-364",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [0.0012, 28000.0], the original had [0",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [0.0012, 28000.0], the original had [0.0, 0.0012, 28.0]"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-371",
+   "status": "could not make variants: Fig. 1: the voltmeter is across 'ldr Y', which is not a labelled component in the circuit",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-373",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-376",
+   "status": "solver disagrees on (a)(ii)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-377",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-379",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-380",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-385",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-386",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [0.0001, 0.6], the original had [0.000",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [0.0001, 0.6], the original had [0.0001, 0.0001, 0.6]"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-390",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [1.0, 6.0], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [1.0, 6.0], the original had []",
+    "figure 1: with the original's values it does not show [6.0] that the original's picture shows (Circuit diagram. A 6.0 V cell/battery is in the bottom wire. The left end of the battery connects up to a left-hand node. From that node a wire rises to an open)"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-391",
+   "status": "template rejected: figure 1: with the original's values it does not show [75.0, 150.0] that the original's picture show",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [75.0, 150.0] that the original's picture shows (Blank graph axes. y-axis labelled current / A, with 0 at the origin and a tick mark near the top of the y-axis (unlabelled). x-axis labelled resistance of varia)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-392",
+   "status": "could not make variants: Fig. 2: unknown circuit component '243 V a.c. supply' (use: resistor, variable resistor, rheostat, thermistor, ldr, lamp, ammeter, voltmeter, switch, diode, led, fuse, mo",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-394",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-397",
+   "status": "could not make variants: Fig. 1: the voltmeter is across 'resistor R1', which is not a labelled component in the circuit",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-398",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-399",
+   "status": "template rejected: figure 1: with the original's values it does not show [9.0] that the original's picture shows (Serie",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [9.0] that the original's picture shows (Series circuit diagram: a battery labelled 9.0 V at the top, resistor P on the left side, and a cylinder of modelling clay at the bottom (labelled 'cylinder of )"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-400",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-401",
+   "status": "could not make variants: Fig. 2: the voltmeter is across 'resistor 4.2 ohm', which is not a labelled component in the circuit",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-402",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-403",
+   "status": "template rejected: figure 1: with the original's values it does not show [12.0, 12.0] that the original's picture shows",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [12.0, 12.0] that the original's picture shows (Circuit diagram with a 12 V supply at the top. From the left side of the supply a wire goes down to a junction. From this junction a resistor runs across to the)",
+    "with the original's values the opening text has the numbers [3.0, 12.0], the original had [3.0]: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-404",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-405",
+   "status": "could not make variants: Fig. 1: the voltmeter is across 'resistor 12 \u03a9', which is not a labelled component in the circuit",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-406",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-407",
+   "status": "template rejected: figure 1: with the original's values it does not show [12.0, 800.0] that the original's picture show",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [12.0, 800.0] that the original's picture shows (Circuit diagram. A 12 V battery on the left side. The top wire runs from the battery to the right and down through an 800 \u03a9 resistor. Below the resistor there i)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-408",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-409",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [2.0, 3.0, 12.0], the original had [2.",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [2.0, 3.0, 12.0], the original had [2.0, 3.0]",
+    "figure 1: with the original's values it does not show [12.0] that the original's picture shows (Circuit diagram. A 12 V battery is in the top wire. In the bottom wire, a length of wire PQ (wavy line, ends marked P and Q) is in series with two identical lam)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-410",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-412",
+   "status": "not applicable: The question depends on reading values from three given curves in Fig. 9.1 and on drawing a circuit ",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-415",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-417",
+   "status": "solver disagrees on (c)(i), (c)(ii)",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-418",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-419",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-420",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [3.7], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [3.7], the original had []"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-421",
+   "status": "solver disagrees on (b)",
+   "rounds": 2,
+   "variants": 2,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-424",
+   "status": "could not make variants: Fig. 1: the voltmeter is across 'variable resistor R', which is not a labelled component in the circuit",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-426",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-427",
+   "status": "could not make variants: Fig. 1: unknown circuit component 'wire P' (use: resistor, variable resistor, rheostat, thermistor, ldr, lamp, ammeter, voltmeter, switch, diode, led, fuse, motor, heater",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-428",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-429",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-430",
+   "status": "template rejected: figure 1: with the original's values it does not show [12.0, 12.0] that the original's picture shows",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [12.0, 12.0] that the original's picture shows (Circuit diagram. A 12.0 V supply (switch gap/open terminals at the top) in series with a lamp (cross in circle) at top right. The circuit continues down the rig)"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-431",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-432",
+   "status": "solver disagrees on (a)(ii), (a)(iii)",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-433",
+   "status": "template rejected: with the original's values the opening text has the numbers [4.0, 6.0, 8.0, 24.0], the original had ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values the opening text has the numbers [4.0, 6.0, 8.0, 24.0], the original had []: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-434",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-435",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-436",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [30.0, 240.0, 240.0], the original had",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [30.0, 240.0, 240.0], the original had [30.0, 240.0]",
+    "figure 1: with the original's values it does not show [240.0] that the original's picture shows (Circuit diagram. A 240 V mains supply (a.c. symbol) is on the left, with two terminals. The top wire has switch S1 next to the supply. After S1 there are three )"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-438",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [1.0, 3.0, 5.0, 7.5, 10.0, 13.0], the ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [1.0, 3.0, 5.0, 7.5, 10.0, 13.0], the original had [1.0, 1.0, 2.0, 3.0, 5.0, 7.5]",
+    "figure 1: with the original's values it does not show [240.0] that the original's picture shows (Circuit diagram. A 240 V mains supply (two terminals on the left) is connected to a rectangular loop. Fuse X is in the top wire next to the supply. The air-cond)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-439",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-441",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-443",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-450",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-452",
+   "status": "template rejected: figure 1: with the original's values it does not show [2.5] that the original's picture shows (Graph",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [2.5] that the original's picture shows (Graph of e.m.f. (vertical axis, with 0 marked) against time (horizontal axis, 0 at origin). A sine wave starting at 0 going positive, showing about 2.5 cycles. )"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-453",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-455",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-456",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [33.0, 400.0, 11000.0], the original h",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [33.0, 400.0, 11000.0], the original had [0.0, 11.0, 33.0, 400.0]"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-481",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-482",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-484",
+   "status": "template rejected: figure 2: with the original's values it does not show [1.2, 0.2] that the original's picture shows (",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 2: with the original's values it does not show [1.2, 0.2] that the original's picture shows (Empty grid for a sketch graph. Current/A axis from -1.00 to 1.00 (marked at 1.00, 0.75, 0.50, 0.25, 0, -0.25, -0.50, -0.75, -1.00). Time/s axis from 0 to 1.2 ma)"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-499",
+   "status": "not applicable: The question is purely qualitative (alpha-particle scattering explanations) and contains no input nu",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-504",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-513",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 11
+  },
+  {
+   "id": "p4-514",
+   "status": "not applicable: Parts (b)(ii) and (b)(iii) require the student to read values from a graph (Fig. 1), and the half-li",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-518",
+   "status": "could not make variants: most of the original's numbers are still there (7.5, 9.6, 20): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-533",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-542",
+   "status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 11
+  },
+  {
+   "id": "p4-548",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 4,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-549",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 4,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-568",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-569",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-570",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-577",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 2,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-578",
+   "status": "could not make variants: most of the original's numbers are still there (650): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-580",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-584",
+   "status": "template rejected: figure 2: with the original's values it does not show [230.0] that the original's picture shows (Cir",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 2: with the original's values it does not show [230.0] that the original's picture shows (Circuit diagram. A 230 V a.c. supply (~ symbol) at the top, in series with switch S1 and an ammeter (A) on the right side. Two parallel branches between the lef)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-585",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [0.0, 2.0], the original had [0.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [0.0, 2.0], the original had [0.0]",
+    "part (c)(ii): with the original's values the text has the numbers [450.0, 25000.0, 300000.0], the original had [0.0, 0.0, 25.0, 300.0, 450.0]",
+    "figure 1: with the original's values it does not show [0.25, 0.5, 0.75] that the original's picture shows (Blank graph axes. The vertical axis is e.m.f./V with an arrow at the top. The horizontal axis is time/s with marks at 0.00, 0.25, 0.50, 0.75 and 1.00. The grid )"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-586",
+   "status": "not applicable: Part (b)(i) requires the student to read the half-life from a plotted graph (Fig. 9.1). The other pa",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-588",
+   "status": "could not make variants: most of the original's numbers are still there (9): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-590",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-595",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-598",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-600",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [], the original had [0.03]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [], the original had [0.03]",
+    "part (b)(i): with the original's values the text has the numbers [0.03], the original had []"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-601",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-602",
+   "status": "template rejected: part (c): with the original's values the working gives 0.7547, which the original's mark scheme does",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c): with the original's values the working gives 0.7547, which the original's mark scheme does not show"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-604",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [0.5, 6.0, 12.0, 20.0], the original h",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [0.5, 6.0, 12.0, 20.0], the original had []"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-605",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-606",
+   "status": "template rejected: part (a)(i): 3 marks but 4 mark points",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a)(i): 3 marks but 4 mark points"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-607",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-614",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 2,
+   "variants": 1,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-615",
+   "status": "template rejected: figure 1: with the original's values it does not show [6.0] that the original's picture shows (Circu",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [6.0] that the original's picture shows (Circuit diagram. A 6.0 V battery of cells and switch S1 are in the top wire. An ammeter A is on the left side of the circuit. R1 and R2 are in series in the mid)"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-618",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-621",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-622",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-629",
+   "status": "template rejected: part (a)(iv): with the original's values the working gives 4.683, which the original's mark scheme d",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a)(iv): with the original's values the working gives 4.683, which the original's mark scheme does not show",
+    "`figures` must hold 2 drawn figures, not 1"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-634",
+   "status": "template rejected: figure 1: with the original's values it does not show [5.0, 400.0] that the original's picture shows",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [5.0, 400.0] that the original's picture shows (Circuit diagram: a +5.0 V supply (terminals + and -) connected in series with a 400 \u03a9 resistor and an LDR (arrows showing light falling on it). A voltmeter V is)",
+    "figure 2: with the original's values it does not show [5.0] that the original's picture shows (Circuit diagram: +5.0 V supply in series with an ammeter A and a resistor, then a red LED (R) and a green LED (G) connected in parallel with each other. A voltm)"
+   ],
+   "params": 6
+  },
+  {
+   "id": "p4-635",
+   "status": "template rejected: figure 2: with the original's values it does not show [4.0] that the original's picture shows (Match",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 2: with the original's values it does not show [4.0] that the original's picture shows (Matching diagram. Left column, 'time label from graph': empty boxes A, B, C, D. Right column, 'coil position': four boxes, each with N on the left and S on the )"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-636",
+   "status": "template rejected: part (c): with the original's values the text has the numbers [-242.0, -242.0, -242.0, 0.0024, 160.0",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c): with the original's values the text has the numbers [-242.0, -242.0, -242.0, 0.0024, 160.0, 480.0], the original had [-242.0, -242.0, -242.0, -242.0, 0.0024, 160.0]"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-650",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-652",
+   "status": "template rejected: part (a)(iii): with the original's values the text has the numbers [4.0], the original had [3.0, 4.0",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a)(iii): with the original's values the text has the numbers [4.0], the original had [3.0, 4.0]"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-656",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-657",
+   "status": "could not make variants: Fig. 1: unknown circuit component 'relay coil' (use: resistor, variable resistor, rheostat, thermistor, ldr, lamp, ammeter, voltmeter, switch, diode, led, fuse, motor, he",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-661",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-664",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-665",
+   "status": "could not make variants: the text refers to Table 1, but no table is given",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-667",
+   "status": "template rejected: part (b)(ii): with the original's values the text has the numbers [12.0, 240.0, 400.0], the original",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(ii): with the original's values the text has the numbers [12.0, 240.0, 400.0], the original had [400.0]"
+   ],
+   "params": 3
+  }
+ ]
+}
