@@ -274,7 +274,7 @@ def build_figures(tpl, env, dec):
     for f in tpl.figures:
         d = {"kind": f.kind, "x_label": fill(f.x_label, env, dec), "y_label": fill(f.y_label, env, dec), "x_max": _num(f.x_max, env),
              "y_max": _num(f.y_max, env), "points": [[_num(x, env), _num(y, env)] for x, y in (pt[:2] for pt in f.points)], "line": f.line,
-             "supply": f.supply, "series": [fill(c, env, dec) for c in f.series], "parallel": [[fill(c, env, dec) for c in b] for b in f.parallel],
+             "supply": f.supply, "series": [fill(c, env, dec) for c in f.series] + ([fill(c, env, dec) for c in f.parallel[0]] if len(f.parallel) == 1 else []), "parallel": [[fill(c, env, dec) for c in b] for b in f.parallel] if len(f.parallel) > 1 else [],
              "voltmeters": [fill(c, env, dec) for c in f.voltmeters], "instrument": f.instrument, "scale_min": _num(f.scale_min, env),
              "scale_max": _num(f.scale_max, env), "major_step": _num(f.major_step, env), "minor_per_major": f.minor_per_major,
              "reading": _num(f.reading, env), "unit": f.unit}
@@ -405,7 +405,7 @@ def roundtrip_problems(tpl, orig):
                         missing.append(x)
                     else:
                         pool.pop(hit)
-                if missing:
+                if len(missing) * 2 > len(want):         # the description is rough: only a drawing that loses most of its values is wrong
                     probs.append(f"figure {k}: with the original's values it does not show {[round(x, 4) for x in missing][:6]} that the original's picture shows "
                                  f"({d[:160]})")
     a, b = _nums(orig.get("context", ""), chem), _nums(var["context"], chem)

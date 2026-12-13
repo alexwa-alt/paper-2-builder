@@ -139,7 +139,7 @@ def main():
     runner = (batchmod.Batch if args.batch else batchmod.Live)(engine, prices)
     t0 = time.time()
     for qid, prep in list(chosen):                    # a kept picture is cut out of the page first (once; cached in the repository)
-        if prep.get("mode") == "keep":
+        if prep.get("mode") in ("keep", "mixed"):
             try:
                 if not pictures.ensure(engine, prep):
                     chosen.remove((qid, prep))
