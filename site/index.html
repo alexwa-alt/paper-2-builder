@@ -283,6 +283,7 @@ The time on the cover follows from the marks, at the official pace.">Marks from 
       <button id="download-word" class="wide" disabled title="An editable version: the questions are pictures, but the cover, headings and answer key are Word text">Download Word (.docx)</button>
       <button id="download-kahoot" class="wide" hidden>Kahoot quiz (.xlsx)</button>
       <button id="clear-paper" class="ghost wide" disabled>Clear paper</button>
+      <button id="review-variants" class="ghost wide" hidden title="Staff: look through the stored AI-written variants that nobody has checked yet, riskiest first, and approve or retire them">Review stored variants</button>
     </section>
   </aside>
   <aside id="decisions" class="panel paper decisions" aria-label="Your decisions" hidden>
@@ -323,6 +324,21 @@ The time on the cover follows from the marks, at the official pace.">Marks from 
     </div>
   </div>
   <div class="preview-body alt-body" id="alt-body"></div>
+</div>
+
+<div class="preview alt" id="rev" role="dialog" aria-modal="true" aria-labelledby="rev-title" hidden>
+  <div class="preview-bar">
+    <div class="preview-heading">
+      <h2 id="rev-title">Review stored variants</h2>
+      <p id="rev-summary" class="muted small"></p>
+      <p id="rev-message" class="small" role="status" aria-live="polite"></p>
+    </div>
+    <div class="preview-actions">
+      <button id="rev-save" class="primary" disabled>Save decisions (0)</button>
+      <button id="rev-close">Close</button>
+    </div>
+  </div>
+  <div class="preview-body alt-body" id="rev-body"></div>
 </div>
 
 <dialog id="kahoot-dialog" class="kahoot-dialog" aria-labelledby="kahoot-title">
@@ -393,6 +409,7 @@ The time on the cover follows from the marks, at the official pace.">Marks from 
 <script src="mcqtext.js"></script>
 <script src="altai.js"></script>
 <script src="alternatives.js"></script>
+<script src="review.js"></script>
 <script src="kahoot.js"></script>
 <script src="vault.js"></script>
 <script src="staff.js"></script>
