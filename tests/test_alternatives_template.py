@@ -21,6 +21,9 @@ def template(**kw):
                    {"label": "(b)", "text": "The lift takes {t} s. Calculate the power developed.", "marks": 1, "answer": "value", "lines": 0,
                     "prefix": "P =", "unit": "W", "working": "{E} / {t}", "mark_points": ["{P:.2g} W"]}]}
     t.update(kw)
+    t.setdefault("figures", [])
+    for pt in t["parts"]:
+        pt.setdefault("figure", 0)
     return tp.Template.model_validate(t)
 
 
@@ -89,3 +92,39 @@ def test_a_parameter_that_cannot_move_does_not_block_the_others():
     t.parts[0].text += " The constant is {k}."
     got, _ = tp.make_instances(t, ORIG, 2, seed=3)
     assert len(got) == 2
+
+
+GRAPH_ORIG = {"subject": "Physics", "class": "B", "context": "A trolley accelerates uniformly from rest. Fig. 1.1 shows its speed against time.",
+              "tables": [], "figures": ["graph of speed v / m/s (0 to 12) against time t / s (0 to 6): crosses at (0, 0), (2, 4), (4, 8), (6, 12)"],
+              "parts": [{"label": "(a)", "marks": 2, "text": "Use Fig. 1.1 to calculate the acceleration of the trolley."}],
+              "scheme": [{"label": "(a)", "marks": 2, "points": ["12 / 6", "2.0 m/s^2"]}]}
+
+
+def graph_template(**kw):
+    fig = {"kind": "graph", "x_label": "t / s", "y_label": "v / m/s", "x_max": "6", "y_max": "a*6*1.1", "line": "straight", "supply": "none",
+           "series": [], "parallel": [], "voltmeters": [], "instrument": "none", "scale_min": "0", "scale_max": "0", "major_step": "0",
+           "minor_per_major": 0, "reading": "0", "unit": "",
+           "points": [["0", "0"], ["2", "a*2"], ["4", "a*4"], ["6", "a*6"]]}
+    fig.update(kw)
+    return template(context="A trolley accelerates uniformly from rest. Fig. 1.1 shows its speed against time.", constraints=[],
+                    params=[{"name": "a", "original": 2.0, "lo": 1.0, "hi": 4.0, "decimals": 1}], derived=[],
+                    figures=[fig], parts=[{"label": "(a)", "text": "Use Fig. 1.1 to calculate the acceleration of the trolley.", "marks": 2,
+                                          "answer": "value", "lines": 0, "prefix": "a =", "unit": "m/s^2", "figure": 1, "working": "{a}",
+                                          "mark_points": ["{a} x 6 / 6", "{a:.2g} m/s^2"]}])
+
+
+def test_a_graph_template_round_trips_and_redraws_the_graph_for_new_values():
+    t = graph_template()
+    assert tp.static_problems(t) == [] and tp.roundtrip_problems(t, GRAPH_ORIG) == []
+    var, _ = tp.instance(t, {"a": 3.0})
+    assert var["figures"][0]["points"][-1] == [6.0, 18.0] and var["parts"][0]["figure"] == 1
+
+
+def test_a_graph_that_loses_the_originals_data_fails_the_round_trip():
+    t = graph_template(points=[["0", "0"], ["1", "a*3"], ["5", "a*7"], ["7", "a*9"]])
+    assert any("figure 1" in p for p in tp.roundtrip_problems(t, GRAPH_ORIG))
+
+
+def test_an_unknown_name_in_a_figure_formula_is_a_static_problem():
+    t = graph_template(y_max="zz*2")
+    assert any("zz" in p for p in tp.static_problems(t))

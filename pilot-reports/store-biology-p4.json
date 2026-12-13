@@ -1,0 +1,242 @@
+{
+ "stats": {
+  "questions": 27,
+  "valid": 12,
+  "variants": 69,
+  "usd": 0.594,
+  "batch": true,
+  "outcomes": {
+   "could not make variants": 5,
+   "template rejected": 3,
+   "valid": 12,
+   "valid, not checked": 1,
+   "solver disagrees": 1,
+   "not applicable": 5
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-7",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 12
+  },
+  {
+   "id": "p4-32",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 6
+  },
+  {
+   "id": "p4-59",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-71",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 10
+  },
+  {
+   "id": "p4-76",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-150",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-221",
+   "status": "could not make variants: the original has no numbers to change",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-234",
+   "status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 12
+  },
+  {
+   "id": "p4-238",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 8
+  },
+  {
+   "id": "p4-243",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [2000.0, 2005.0], the original had [19",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [2000.0, 2005.0], the original had [1990.0, 2000.0, 2000.0, 2005.0, 2005.0]",
+    "with the original's values the opening text has the numbers [1000.0, 1990.0, 2000.0, 2005.0], the original had []: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-322",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-357",
+   "status": "template rejected: part (b)(iv): with the original's values the working gives -87.67, which the original's mark scheme ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(iv): with the original's values the working gives -87.67, which the original's mark scheme does not show"
+   ],
+   "params": 15
+  },
+  {
+   "id": "p4-414",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 3,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-426",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 20
+  },
+  {
+   "id": "p4-474",
+   "status": "solver disagrees on (b)(i)",
+   "rounds": 2,
+   "variants": 2,
+   "problems": [],
+   "params": 10
+  },
+  {
+   "id": "p4-490",
+   "status": "could not make variants: the question refers to a picture or diagram, but only text, Table 1 and graphs can be printed: describe the apparatus and readings in words",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 20
+  },
+  {
+   "id": "p4-499",
+   "status": "could not make variants: part (d) asks the student to complete Table 1, but the table has no empty cells",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-538",
+   "status": "not applicable: The question has no numerical input values that can be varied. The answers are fixed genetics (XbY x",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-544",
+   "status": "not applicable: The question is a pedigree and genetics question with no numerical inputs that can be varied. The an",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-547",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-560",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-574",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-616",
+   "status": "not applicable: The question has no numerical inputs that can be varied. The answers are fixed genetics facts (allel",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-624",
+   "status": "could not make variants: part (b)(i) asks the student to complete Table 1, but the table has no empty cells",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-628",
+   "status": "not applicable: The question depends on figures the student must study: labelled vessels A-D and structure X in a ci",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-640",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 8
+  },
+  {
+   "id": "p4-641",
+   "status": "not applicable: Part (c)(ii) depends on the student studying the photomicrograph of the marram grass leaf and identi",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  }
+ ]
+}

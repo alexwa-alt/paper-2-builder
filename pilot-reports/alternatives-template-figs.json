@@ -1,0 +1,1039 @@
+{
+ "stats": {
+  "questions": 111,
+  "valid": 27,
+  "variants": 162,
+  "usd": 2.12,
+  "batch": true,
+  "outcomes": {
+   "valid, not checked": 1,
+   "valid": 27,
+   "template rejected": 58,
+   "not applicable": 5,
+   "could not make variants": 19,
+   "solver disagrees": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-2",
+   "status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-4",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-7",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-8",
+   "status": "template rejected: figure 1: with the original's values it does not show [20.0, 1000.0] that the original's picture sho",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [20.0, 1000.0] that the original's picture shows (Speed\u2013time graph on a grid. Vertical axis: speed / m/s, labelled 0, 500, 1000, 1500, 2000. Horizontal axis: time / s, labelled 0, 10, 20, 30. A smooth curve sta)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-9",
+   "status": "template rejected: figure 1: with the original's values it does not show [50.0, 100.0, 150.0, 200.0, 200.0, 5.0] that t",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [50.0, 100.0, 150.0, 200.0, 200.0, 5.0] that the original's picture shows (Blank graph grid for drawing. y-axis: speed / m/s, labelled 0, 50, 100, 150, 200 (grid extends a little above 200). x-axis: time / s, labelled 0, 5, 10, 15, 20,)"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-10",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-12",
+   "status": "template rejected: figure 1: with the original's values it does not show [5.0, 50.0, 30.0] that the original's picture ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [5.0, 50.0, 30.0] that the original's picture shows (Distance-time graph for a cyclist. x-axis: time / s from 0 to 40, labelled every 5 s. y-axis: distance / m from 0 to 350, labelled every 50 m. The curve starts )"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-14",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 11
+  },
+  {
+   "id": "p4-16",
+   "status": "not applicable: The question depends on a curved speed-time graph from which the student must draw a tangent at t = ",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-17",
+   "status": "template rejected: figure 1: with the original's values it does not show [20.0, 40.0, 60.0, 80.0, 4.0, 6.0] that the or",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [20.0, 40.0, 60.0, 80.0, 4.0, 6.0] that the original's picture shows (Blank grid for a distance-time graph. Vertical axis: distance / m, labelled 0, 20, 40, 60, 80. Horizontal axis: time / s, labelled 0, 2, 4, 6, 8, 10. No line dr)",
+    "figure 2: with the original's values it does not show [20.0, 30.0, 40.0, 50.0, 20.0, 40.0] that the original's picture shows (Blank grid for a speed-time graph. Vertical axis: speed / (m/s), labelled 0, 10, 20, 30, 40, 50. Horizontal axis: time / s, labelled 0, 20, 40, 60, 80, 100. No )"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-18",
+   "status": "template rejected: figure 1: with the original's values it does not show [4000.0, 100.0, 5000.0, 200.0, 1000.0, 2000.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [4000.0, 100.0, 5000.0, 200.0, 1000.0, 2000.0] that the original's picture shows (Speed-time graph on a grid. y-axis: speed / m/s, labelled 0, 1000, 2000, 3000, 4000, 5000. x-axis: time / s, labelled 0, 100, 200, 300. The curve starts at the )"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-19",
+   "status": "template rejected: figure 1: with the original's values it does not show [200.0, 400.0, 50.0, 20.0, 100.0, 30.0] that t",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [200.0, 400.0, 50.0, 20.0, 100.0, 30.0] that the original's picture shows (Distance-time graph on a grid. Vertical axis: distance / m, labelled 0, 100, 200, 300, 400, 500. Horizontal axis: time t / s, labelled 0, 10, 20, 30, 40, 50, 60)"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-20",
+   "status": "could not make variants: most of the original's numbers are still there (6): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-21",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-28",
+   "status": "template rejected: figure 1: with the original's values it does not show [42.0, -43.0] that the original's picture show",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [42.0, -43.0] that the original's picture shows (Spring suspended from a clamp on a stand. A vertical metre ruler (cm scale, marked 10 to 90) stands beside the spring. A pointer at the lower end of the spring )",
+    "figure 2: with the original's values it does not show [6.4, 66.0] that the original's picture shows (Graph of reading/cm (vertical axis, 0 to 80, ticks every 10) against weight/N (horizontal axis, 0 to 7.0, ticks every 1.0). A straight line with positive gradie)"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-34",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [4.0, 14.0], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [4.0, 14.0], the original had []"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-35",
+   "status": "not applicable: The key part (c)(ii) requires the student to read the initial gradient from a curved distance-time g",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-38",
+   "status": "template rejected: figure 1: with the original's values it does not show [0.4, 0.6, 0.8, 12.0] that the original's pict",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [0.4, 0.6, 0.8, 12.0] that the original's picture shows (Graph of length/m (y-axis, 0 to 0.80, labelled 0.20, 0.40, 0.60, 0.80) against weight/N (x-axis, 0 to 12.0, labelled 2.0, 4.0, 6.0, 8.0, 10.0, 12.0). The line s)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-42",
+   "status": "template rejected: figure 1: with the original's values it does not show [60.0, 40.0] that the original's picture shows",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [60.0, 40.0] that the original's picture shows (Speed\u2013time graph. Vertical axis: speed in m/s, labelled 0, 20, 40, 60. Horizontal axis: t/s, labelled 0 to 6. The curve starts at about 60 m/s at t = 0 and fall)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-45",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-46",
+   "status": "template rejected: figure 1: with the original's values it does not show [60.0] that the original's picture shows (Spee",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [60.0] that the original's picture shows (Speed\u2013time graph. y-axis: speed / m/s, from 0 to 20 with labels at 0, 5, 10, 15, 20. x-axis: time / min, from 0 to 100 with labels at 0, 20, 40, 60, 80, 100. Th)"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-48",
+   "status": "template rejected: figure 1: with the original's values it does not show [40.0, 40.0, 4.0, 30.0, 40.0] that the origina",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [40.0, 40.0, 4.0, 30.0, 40.0] that the original's picture shows (Speed-time graph. y-axis: speed / m/s, marked 0, 20, 40, 60. x-axis: time / s, marked 0, 10, 20, 30, 40, 50. Line starts at the origin and rises steeply and lin)"
+   ],
+   "params": 6
+  },
+  {
+   "id": "p4-50",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [0.02, 10.0], the original had [0.02]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [0.02, 10.0], the original had [0.02]"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-54",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-58",
+   "status": "template rejected: figure 1: with the original's values it does not show [1000.0] that the original's picture shows (Gr",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [1000.0] that the original's picture shows (Graph of distance/m (y-axis, 0 to 5000, gridlines every 1000 labelled) against time t/s (x-axis, 0 to 120, labelled every 20). Smooth curve starting at the orig)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-60",
+   "status": "template rejected: figure 1: with the original's values it does not show [1000.0, 2000.0, 60.0, 80.0, 100.0, 120.0] tha",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [1000.0, 2000.0, 60.0, 80.0, 100.0, 120.0] that the original's picture shows (Distance-time graph on a grid. y-axis: distance / m, labelled 0, 1000, 2000, 3000. x-axis: time t / s, labelled 0, 20, 40, 60, 80, 100, 120, 140. The line start)"
+   ],
+   "params": 7
+  },
+  {
+   "id": "p4-61",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-63",
+   "status": "template rejected: figure 1: with the original's values it does not show [15.0, 20.0] that the original's picture shows",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [15.0, 20.0] that the original's picture shows (Speed-time graph on a grid. y-axis: speed / m/s, labelled 0, 5, 10, 15, 20. x-axis: time / s, labelled 0, 10, 20, 30, 40. The line starts at the origin and rise)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-64",
+   "status": "template rejected: figure 1: with the original's values it does not show [50.0, 100.0, 150.0, 20.0, 40.0, 60.0] that th",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [50.0, 100.0, 150.0, 20.0, 40.0, 60.0] that the original's picture shows (Blank graph grid for drawing a force-extension graph. Vertical axis: force / N, labelled 0, 50, 100, 150. Horizontal axis: extension / mm, labelled 0, 20, 40, 6)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-68",
+   "status": "template rejected: figure 1: with the original's values it does not show [0.02, 0.01, 0.02, 0.03, 0.04] that the origin",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [0.02, 0.01, 0.02, 0.03, 0.04] that the original's picture shows (Speed-time graph. y-axis: v/(m/s), marked 0, 0.02, 0.04, 0.06. x-axis: t/s, marked 0, 0.01, 0.02, 0.03, 0.04. The curve starts at the origin and rises steeply, )"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-71",
+   "status": "template rejected: part (b)(i): with the original's values the text has the numbers [1.5, 27000.0], the original had [0",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(i): with the original's values the text has the numbers [1.5, 27000.0], the original had [0.0, 1.5, 27.0]",
+    "part (b)(ii): with the original's values the text has the numbers [0.0, 4.0], the original had [0.0]",
+    "figure 1: with the original's values it does not show [4.0] that the original's picture shows (Fig. 1.2: empty graph axes. y axis is speed / m/s, x axis is time / s, origin 0. A vertical dashed line is drawn at t = 4.0 on the time axis. No data plotted.)"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-79",
+   "status": "template rejected: figure 1: with the original's values it does not show [2.5, 7.5, 4.0, 5.0] that the original's pictu",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [2.5, 7.5, 4.0, 5.0] that the original's picture shows (Speed-time graph on a fine grid. Vertical axis: speed in m/s, labelled 0, 2.5, 5.0, 7.5, 10.0. Horizontal axis: t in min, labelled 0, 1.0, 2.0, 3.0, 4.0, 5.0. T)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-84",
+   "status": "could not make variants: the text refers to Fig. 2, which is not given",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-88",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-92",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-104",
+   "status": "could not make variants: the text refers to Fig. 2, which is not given",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-106",
+   "status": "template rejected: figure 1: with the original's values it does not show [200.0, 400.0, 20.0, 30.0, 40.0, 320.0] that t",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [200.0, 400.0, 20.0, 30.0, 40.0, 320.0] that the original's picture shows (Distance\u2013time graph on a grid. y-axis: distance / m, labelled 0, 200, 400, 600. x-axis: t / s, labelled 0, 10, 20, 30, 40, 50. A single curve is drawn starting )"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-110",
+   "status": "template rejected: figure 1: with the original's values it does not show [35.0, 50.0, 35.0] that the original's picture",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [35.0, 50.0, 35.0] that the original's picture shows (Empty graph axes for sketching. Vertical axis labelled 'distance' with an arrow, origin marked 0. Horizontal axis labelled 'time / s' with marks at 0, 35 and 50)"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-111",
+   "status": "template rejected: figure 1: with the original's values it does not show [8.0] that the original's picture shows (Graph",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [8.0] that the original's picture shows (Graph of extension/cm (y-axis, 0 to 30, labelled at 0, 10, 20, 30) against load/N (x-axis, 0 to 10, labelled at 0, 2, 4, 6, 8, 10). A straight line from the ori)"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-154",
+   "status": "template rejected: figure 1: with the original's values it does not show [20.0, 30.0, 40.0, 50.0, 60.0, 70.0] that the ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [20.0, 30.0, 40.0, 50.0, 60.0, 70.0] that the original's picture shows (A measuring cylinder with a cm^3 scale labelled 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 from bottom to top. The coloured liquid (shaded) fills the cylinder f)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-165",
+   "status": "template rejected: figure 1: with the original's values it does not show [20.0, 30.0, 40.0, 50.0, 70.0, 60.0] that the ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [20.0, 30.0, 40.0, 50.0, 70.0, 60.0] that the original's picture shows (U-shaped tube with a sealed end on the left and an open end on the right. Trapped gas is above the liquid in the sealed limb, which has a scale in cm^3 marked 1)"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-179",
+   "status": "could not make variants: the text refers to Fig. 2, which is not given",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-227",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-265",
+   "status": "template rejected: figure 1: with the original's values it does not show [7.0, 22.0] that the original's picture shows ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [7.0, 22.0] that the original's picture shows (Graph of a wave on a rope. Vertical axis: vertical position / cm, scale 0 to 8.0 with labels at 0, 2.0, 4.0, 6.0, 8.0. Horizontal axis: distance along rope / cm)"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-333",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-350",
+   "status": "could not make variants: the text refers to Fig. 2, which is not given",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-371",
+   "status": "template rejected: figure 2: with the original's values it does not show [12.0] that the original's picture shows (Circ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 2: with the original's values it does not show [12.0] that the original's picture shows (Circuit diagram: a 12 V supply drawn as an open switch/gap at the top, in series with a 4.0 ohm resistor at the bottom, joined by wires forming a rectangular lo)"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-373",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-379",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-390",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [1.0, 6.0], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [1.0, 6.0], the original had []",
+    "figure 1: with the original's values it does not show [6.0] that the original's picture shows (Circuit diagram. A 6.0 V cell/battery is in the bottom wire. The left end of the battery connects up to a left-hand node. From that node a wire rises to an open)"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-391",
+   "status": "template rejected: figure 1: with the original's values it does not show [75.0, 150.0] that the original's picture show",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [75.0, 150.0] that the original's picture shows (Blank graph axes. y-axis labelled current / A, with 0 at the origin and a tick mark near the top of the y-axis (unlabelled). x-axis labelled resistance of varia)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-392",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [0.5, 240.0], the original had [0.5]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [0.5, 240.0], the original had [0.5]",
+    "figure 2: with the original's values it does not show [240.0, 0.5] that the original's picture shows (Circuit diagram. A 240 V a.c. supply (symbol ~) is at the top. Two identical filament lamps, A (upper) and B (lower), are connected in parallel across the suppl)"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-394",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-397",
+   "status": "could not make variants: Fig. 1: a parallel block needs at least two branches (put a single branch in series)",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-398",
+   "status": "could not make variants: the text refers to Fig. 2, which is not given",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-399",
+   "status": "template rejected: figure 1: with the original's values it does not show [9.0] that the original's picture shows (Serie",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [9.0] that the original's picture shows (Series circuit diagram: a battery labelled 9.0 V at the top, resistor P on the left side, and a cylinder of modelling clay at the bottom (labelled 'cylinder of )"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-400",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-401",
+   "status": "could not make variants: Fig. 2: the voltmeter is across 'resistor 2.2 ohm', which is not a labelled component in the circuit",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-402",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-403",
+   "status": "template rejected: figure 1: with the original's values it does not show [12.0, 12.0] that the original's picture shows",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [12.0, 12.0] that the original's picture shows (Circuit diagram with a 12 V supply at the top. From the left side of the supply a wire goes down to a junction. From this junction a resistor runs across to the)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-404",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-405",
+   "status": "could not make variants: Fig. 1: the voltmeter is across 'resistor 12 \u03a9', which is not a labelled component in the circuit",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-406",
+   "status": "template rejected: figure 1: with the original's values it does not show [60.0] that the original's picture shows (Circ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [60.0] that the original's picture shows (Circuit diagram. A source E of e.m.f. 60 V (shown as a gap with two open terminals) is in the top wire. A 10 \u03a9 resistor and a resistor X are connected in parall)"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-407",
+   "status": "could not make variants: Fig. 1: a parallel block needs at least two branches (put a single branch in series)",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-408",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-409",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [2.0, 3.0, 12.0], the original had [2.",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [2.0, 3.0, 12.0], the original had [2.0, 3.0]",
+    "figure 1: with the original's values it does not show [12.0] that the original's picture shows (Circuit diagram. A 12 V battery is in the top wire. In the bottom wire, a length of wire PQ (wavy line, ends marked P and Q) is in series with two identical lam)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-410",
+   "status": "template rejected: figure 1: with the original's values it does not show [9.0, 800.0] that the original's picture shows",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [9.0, 800.0] that the original's picture shows (Circuit diagram. A 9.0 V battery is in the top left of the loop. An 800 \u03a9 resistor is in the bottom left of the loop. On the right, a 450 \u03a9 resistor and an LDR )"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-412",
+   "status": "not applicable: The question depends on reading values from three curves in a given figure (resistor, thermistor, fi",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-415",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-417",
+   "status": "solver disagrees on (c)(i), (c)(ii)",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-418",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-419",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-420",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [3.7], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [3.7], the original had []",
+    "figure 1: with the original's values it does not show [3.7] that the original's picture shows (Circuit diagram. A 3.7 V cell/battery on the left branch. Along the top wire, two resistors each labelled R are connected in parallel, side by side. Their lower)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-421",
+   "status": "template rejected: figure 1: with the original's values it does not show [5.5, 8.4, 8.4, 6.9, 4.6] that the original's ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [5.5, 8.4, 8.4, 6.9, 4.6] that the original's picture shows (Graph of current/A (vertical axis, 0 to 6.0, labelled at 0, 2.0, 4.0, 6.0) against potential difference/V (horizontal axis, 0 to about 8.0, labelled at 0, 2.0, )"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-424",
+   "status": "could not make variants: Fig. 1: a parallel block needs at least two branches (put a single branch in series)",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-426",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-427",
+   "status": "could not make variants: Fig. 1: unknown circuit component 'wire P' (use: resistor, variable resistor, rheostat, thermistor, ldr, lamp, ammeter, voltmeter, switch, diode, led, fuse, motor, heater",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-428",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-429",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-430",
+   "status": "template rejected: figure 1: with the original's values it does not show [12.0, 12.0] that the original's picture shows",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [12.0, 12.0] that the original's picture shows (Circuit diagram. A 12.0 V supply (switch gap/open terminals at the top) in series with a lamp (cross in circle) at top right. The circuit continues down the rig)"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-431",
+   "status": "template rejected: figure 1: with the original's values it does not show [12.0] that the original's picture shows (Circ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [12.0] that the original's picture shows (Circuit diagram. A 12 V battery at the top. A lamp (circle with a cross) on the left side in series. On the right side, a parallel pair of resistors: X in the u)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-432",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-433",
+   "status": "template rejected: figure 1: with the original's values it does not show [24.0, 8.0, 4.0, 6.0] that the original's pict",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [24.0, 8.0, 4.0, 6.0] that the original's picture shows (Circuit diagram. A 24 V supply is shown at the top with an open gap (two open terminals) in the wire. The wire runs down each side to two junction dots. Between)"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-436",
+   "status": "template rejected: figure 1: with the original's values it does not show [240.0] that the original's picture shows (Cir",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [240.0] that the original's picture shows (Circuit diagram. A 240 V mains supply (a.c. symbol) is on the left, with two terminals. The top wire has switch S1 next to the supply. After S1 there are three )",
+    "with the original's values the opening text has the numbers [240.0], the original had []: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-438",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [1.0, 3.0, 5.0, 7.5, 10.0, 13.0], the ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [1.0, 3.0, 5.0, 7.5, 10.0, 13.0], the original had [1.0, 1.0, 2.0, 3.0, 5.0, 7.5]"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-441",
+   "status": "could not make variants: the text refers to Fig. 2, which is not given",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-452",
+   "status": "template rejected: figure 1: with the original's values it does not show [2.5] that the original's picture shows (Graph",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [2.5] that the original's picture shows (Graph of e.m.f. (vertical axis, with 0 marked) against time (horizontal axis, 0 at origin). A sine wave starting at 0 going positive, showing about 2.5 cycles. )"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-455",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-456",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [33.0, 400.0, 11000.0], the original h",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [33.0, 400.0, 11000.0], the original had [0.0, 11.0, 33.0, 400.0]"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-484",
+   "status": "template rejected: figure 1: with the original's values it does not show [-8.0, -7.2] that the original's picture shows",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [-8.0, -7.2] that the original's picture shows (Graph of voltage/V (axis -8.0 to 8.0, marked every 2.0) against time/s (0 to 1.2, marked every 0.2). A smooth sinusoidal curve starts at a maximum of about 7.2 )",
+    "figure 2: with the original's values it does not show [1.2, 0.2] that the original's picture shows (Empty grid for a sketch graph. Current/A axis from -1.00 to 1.00 (marked at 1.00, 0.75, 0.50, 0.25, 0, -0.25, -0.50, -0.75, -1.00). Time/s axis from 0 to 1.2 ma)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-513",
+   "status": "template rejected: part (c): with the original's values the text has the numbers [-2.0, -2.0, 34.0, 34.0, 91.0, 234.0],",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c): with the original's values the text has the numbers [-2.0, -2.0, 34.0, 34.0, 91.0, 234.0], the original had [-234.0, -2.0, 34.0, 91.0, 234.0]",
+    "figure 1: with the original's values it does not show [20.0] that the original's picture shows (Graph of count rate due to this sample (counts/min, 0 to 80) against time / s (0 to 180). Crosses with a smooth decreasing curve: about 80 at 0 s, 67 at 20, 55 )"
+   ],
+   "params": 11
+  },
+  {
+   "id": "p4-514",
+   "status": "not applicable: The question depends on a given graph that the student must read (background count rate and half-lif",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-518",
+   "status": "template rejected: figure 1: with the original's values it does not show [100.0, 80.0] that the original's picture show",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [100.0, 80.0] that the original's picture shows (Graph of count rate (counts/min, y-axis 0 to 250 in steps of 50) against time (min, x-axis 0 to 8.0 in steps of 1.0). A smooth decreasing curve starts at about )"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-568",
+   "status": "could not make variants: every point of Fig. 1 must lie between 0 and x_max, y_max",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-578",
+   "status": "could not make variants: most of the original's numbers are still there (650): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-584",
+   "status": "template rejected: figure 2: with the original's values it does not show [230.0] that the original's picture shows (Cir",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 2: with the original's values it does not show [230.0] that the original's picture shows (Circuit diagram. A 230 V a.c. supply (~ symbol) at the top, in series with switch S1 and an ammeter (A) on the right side. Two parallel branches between the lef)"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-585",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [0.0, 2.0], the original had [0.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [0.0, 2.0], the original had [0.0]",
+    "part (c)(ii): with the original's values the text has the numbers [450.0, 25000.0, 300000.0], the original had [0.0, 0.0, 25.0, 300.0, 450.0]",
+    "figure 1: with the original's values it does not show [0.25, 0.5, 0.75] that the original's picture shows (Blank graph axes. The vertical axis is e.m.f./V with an arrow at the top. The horizontal axis is time/s with marks at 0.00, 0.25, 0.50, 0.75 and 1.00. The grid )"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-586",
+   "status": "template rejected: figure 1: with the original's values it does not show [4.0, 20.0, -320.0] that the original's pictur",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [4.0, 20.0, -320.0] that the original's picture shows (Graph of count rate due to yttrium (counts/min, 0 to 48, gridlines every 4) against time/h (0 to about 320, labelled every 20). A smooth decreasing curve starts)"
+   ],
+   "params": 12
+  },
+  {
+   "id": "p4-588",
+   "status": "template rejected: figure 1: with the original's values it does not show [6.0] that the original's picture shows (Speed",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [6.0] that the original's picture shows (Speed\u2013time graph. x-axis: time t/s from 0 to 12 (labelled every 2). y-axis: speed in m/s from 0 to 12 (labelled every 2). Horizontal line at 11 m/s from t=0 to )"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-595",
+   "status": "could not make variants: the text refers to Fig. 2, which is not given",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-598",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-604",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-607",
+   "status": "template rejected: figure 1: with the original's values it does not show [80.0] that the original's picture shows (Scat",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [80.0] that the original's picture shows (Scatter graph with best-fit line. x-axis: distance of galaxy from Earth / 10^20 km, scale 0 to 120 with labels at 0, 20, 40, 60, 80, 100, 120. y-axis: speed of )"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-615",
+   "status": "template rejected: figure 1: with the original's values it does not show [6.0] that the original's picture shows (Circu",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [6.0] that the original's picture shows (Circuit diagram. A 6.0 V battery of cells and switch S1 are in the top wire. An ammeter A is on the left side of the circuit. R1 and R2 are in series in the mid)"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-629",
+   "status": "template rejected: part (b): 3 marks but 4 mark points",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): 3 marks but 4 mark points"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-634",
+   "status": "template rejected: part (a)(i): with the original's values the text has the numbers [5.0, 400.0], the original had [400",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a)(i): with the original's values the text has the numbers [5.0, 400.0], the original had [400.0]",
+    "figure 1: with the original's values it does not show [5.0, 400.0] that the original's picture shows (Circuit diagram: a +5.0 V supply (terminals + and -) connected in series with a 400 \u03a9 resistor and an LDR (arrows showing light falling on it). A voltmeter V is)",
+    "figure 2: with the original's values it does not show [5.0] that the original's picture shows (Circuit diagram: +5.0 V supply in series with an ammeter A and a resistor, then a red LED (R) and a green LED (G) connected in parallel with each other. A voltm)",
+    "figure 3: with the original's values it does not show [1.4, 1.5, 3.2] that the original's picture shows (Graph of current in mA (vertical axis, 0 to 80, labelled at 0, 20, 40, 60, 80) against p.d./V (horizontal axis, 0 to 4.0, labelled at 0, 1.0, 2.0, 3.0, 4.0). Tw)"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-635",
+   "status": "not applicable: The question depends on figures the student must read and draw on: a sine-wave graph with negative e",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-650",
+   "status": "template rejected: figure 1: with the original's values it does not show [14.0] that the original's picture shows (Spee",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [14.0] that the original's picture shows (Speed-time graph for a car journey. Vertical axis: speed / m/s, with 14 marked. Horizontal axis: time / s, with 0 and 18 marked. The curve starts at the origin )"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-657",
+   "status": "could not make variants: the text refers to Fig. 2, which is not given",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-661",
+   "status": "template rejected: figure 1: with the original's values it does not show [18.0] that the original's picture shows (Spee",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [18.0] that the original's picture shows (Speed-time graph for a toy aircraft. x-axis: time / s, from 0 to 150 with labels every 10 s. y-axis: speed / m/s, from 0 to 50 with labels every 5. The line ris)"
+   ],
+   "params": 6
+  },
+  {
+   "id": "p4-667",
+   "status": "template rejected: figure 1: with the original's values it does not show [12.0, 240.0] that the original's picture show",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [12.0, 240.0] that the original's picture shows (Circuit diagram: a 12 V battery on the left side connected in a loop. On the right branch, component X (a light-dependent resistor, drawn as a resistor box with)"
+   ],
+   "params": 3
+  }
+ ]
+}

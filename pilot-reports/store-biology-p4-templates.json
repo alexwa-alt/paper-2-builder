@@ -1,0 +1,4868 @@
+{
+"p4-7": {
+"status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [
+[
+"concentration of sucrose solution / mol dm-3",
+"mass of potato cube before immersion / g",
+"mass of potato cube after immersion / g",
+"percentage change in mass"
+],
+[
+"0.00",
+"{b0:.2f}",
+"{a0:.2f}",
+"{p0:.2f}"
+],
+[
+"0.20",
+"{b1:.2f}",
+"{a1:.2f}",
+"{p1:.2f}"
+],
+[
+"0.40",
+"{b2:.2f}",
+"{a2:.2f}",
+"{p2:.2f}"
+],
+[
+"0.60",
+"{b3:.2f}",
+"{a3:.2f}",
+"{p3:.2f}"
+],
+[
+"0.80",
+"{b4:.2f}",
+"{a4:.2f}",
+"{p4:.2f}"
+],
+[
+"1.00",
+"{b5:.2f}",
+"{a5:.2f}",
+""
+]
+],
+"figures": [],
+"params": [
+{
+"name": "b0",
+"original": 1.32,
+"lo": 1.2,
+"hi": 1.4,
+"decimals": 2
+},
+{
+"name": "a0",
+"original": 1.5,
+"lo": 1.4,
+"hi": 1.6,
+"decimals": 2
+},
+{
+"name": "b1",
+"original": 1.34,
+"lo": 1.2,
+"hi": 1.4,
+"decimals": 2
+},
+{
+"name": "a1",
+"original": 1.49,
+"lo": 1.4,
+"hi": 1.6,
+"decimals": 2
+},
+{
+"name": "b2",
+"original": 1.3,
+"lo": 1.2,
+"hi": 1.4,
+"decimals": 2
+},
+{
+"name": "a2",
+"original": 1.34,
+"lo": 1.25,
+"hi": 1.45,
+"decimals": 2
+},
+{
+"name": "b3",
+"original": 1.33,
+"lo": 1.2,
+"hi": 1.4,
+"decimals": 2
+},
+{
+"name": "a3",
+"original": 1.29,
+"lo": 1.15,
+"hi": 1.35,
+"decimals": 2
+},
+{
+"name": "b4",
+"original": 1.22,
+"lo": 1.2,
+"hi": 1.4,
+"decimals": 2
+},
+{
+"name": "a4",
+"original": 1.12,
+"lo": 1.0,
+"hi": 1.19,
+"decimals": 2
+},
+{
+"name": "b5",
+"original": 1.28,
+"lo": 1.2,
+"hi": 1.4,
+"decimals": 2
+},
+{
+"name": "a5",
+"original": 1.11,
+"lo": 0.95,
+"hi": 1.15,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "p0",
+"expr": "(a0-b0)/b0*100"
+},
+{
+"name": "p1",
+"expr": "(a1-b1)/b1*100"
+},
+{
+"name": "p2",
+"expr": "(a2-b2)/b2*100"
+},
+{
+"name": "p3",
+"expr": "(a3-b3)/b3*100"
+},
+{
+"name": "p4",
+"expr": "(a4-b4)/b4*100"
+},
+{
+"name": "d5",
+"expr": "a5-b5"
+},
+{
+"name": "p5",
+"expr": "(a5-b5)/b5*100"
+}
+],
+"constraints": [
+"a3 < b3",
+"a4 < b4",
+"a5 < b5",
+"a0 > b0",
+"a1 > b1",
+"(a4-b4)/b4 < (a3-b3)/b3",
+"a2 > b2"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "A student investigated osmosis in potato plant cells.\n\nHe immersed cubes of potato tissue in water and different concentrations of sucrose solution for 30 minutes.\n\nThe masses of the potato cubes were measured before and after immersion.\n\nThe percentage changes in mass were calculated.\n\nTable 2.1 shows the results.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Using the information in Table 2.1, calculate the percentage change in mass at 1.00 mol dm-3.\n\nGive your answer to two decimal places.\n\nSpace for working.",
+"marks": 3,
+"answer": "value",
+"lines": 3,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "({a5} - {b5}) / {b5} * 100",
+"mark_points": [
+"MP1 correct selection of data from Table 2.1 = {a5} - {b5} or {d5:.2f}",
+"MP2 correct calculation ({d5:.2f} / {b5}) x 100 = {p5}",
+"MP3 answer {p5:.2f} (%) rounded correctly to two decimal places with the correct sign"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Using the information in Table 2.1, explain the difference in the results between the 0.6 mol dm-3 and the 0.8 mol dm-3 sucrose solutions.\n\nUse the term water potential in your answer.",
+"marks": 5,
+"answer": "lines",
+"lines": 7,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"potato (cube) in 0.8 mol dm-3 solution loses greater (percentage) mass / ora",
+"movement of water out / loss of water is cause of mass loss",
+"water moves from an area of high water potential to an area of low water potential / AW",
+"water potential of 0.8 mol dm-3 solution is lower than the water potential of the 0.6 mol dm-3 solution",
+"greater / steeper water potential gradient in 0.8 mol dm-3 than in 0.6 mol dm-3 / (relatively) more water leaves the potato (cube) in 0.8 mol dm-3 solution"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Describe the expected appearance of a cell from a potato cube that has been immersed in distilled water for 30 minutes.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any one from: (cell is) swollen / larger / bigger / wider / AW; (cell is) turgid; vacuole is swollen / larger / bigger / wider / AW",
+"any other from: cell wall bulges / AW; cell membrane / cytoplasm / cell contents presses on cell wall / AW"
+]
+},
+{
+"label": "(b)",
+"text": "Describe how the process of active transport differs from the process of osmosis.",
+"marks": 3,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"uses energy (from respiration / mitochondria)",
+"(transport / movement is) against a concentration gradient / AW",
+"involves movement of sugars / ions / substance(s) other than water / involves protein carriers"
+]
+},
+{
+"label": "(c)",
+"text": "State the type of plant cells that use active transport to absorb mineral ions from the environment.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"root hair (cells)"
+]
+},
+{
+"label": "(d)",
+"text": "Explain the effect of a lack of magnesium ions on the colour of plant leaves.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(leaves are) yellow / (leaves show) chlorosis",
+"magnesium required for making chlorophyll"
+]
+}
+]
+}
+},
+"p4-32": {
+"status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A photomicrograph shows a transverse section of a root with root hairs. Structure J is a xylem vessel at the centre of the root. Structure K is a region just outside the central tissue. Structure L is a group of cells in the cortex. Structure M is a root hair on the outside of the root.",
+"table": [
+[
+"zone",
+"average flow-rate of water/arbitrary units (healthy roots)",
+"average flow-rate of water/arbitrary units (treated roots)"
+],
+[
+"1",
+"{h1}",
+"{t1}"
+],
+[
+"2",
+"{h2}",
+"{t2}"
+],
+[
+"3",
+"{h3}",
+"{t3}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "h1",
+"original": 150.0,
+"lo": 120.0,
+"hi": 180.0,
+"decimals": 0
+},
+{
+"name": "h2",
+"original": 230.0,
+"lo": 200.0,
+"hi": 250.0,
+"decimals": 0
+},
+{
+"name": "h3",
+"original": 280.0,
+"lo": 260.0,
+"hi": 330.0,
+"decimals": 0
+},
+{
+"name": "t1",
+"original": 160.0,
+"lo": 130.0,
+"hi": 190.0,
+"decimals": 0
+},
+{
+"name": "t2",
+"original": 200.0,
+"lo": 180.0,
+"hi": 240.0,
+"decimals": 0
+},
+{
+"name": "t3",
+"original": 270.0,
+"lo": 250.0,
+"hi": 320.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "pc",
+"expr": "(h3-h1)/h1*100"
+}
+],
+"constraints": [
+"h1 < h2",
+"h2 < h3",
+"t1 < t2",
+"t2 < t3",
+"t1 > h1",
+"t2 < h2",
+"t3 < h3"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Structure J is a xylem vessel.\n\nThe xylem vessels conduct water from the roots to the stems.\n\nState the features of xylem vessels that enable them to conduct water.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"no cytoplasm / no named organelle / hollow; or reference to lignin in walls / cell walls are waterproof / water impermeable",
+"(secondary) thickening of cell wall; or long / elongated cells / vessels / tubes",
+"(bordered) pits for water movement between vessels; or no perforated end / cross walls between cells / end plates to connect vessels end to end"
+]
+},
+{
+"label": "(b)",
+"text": "Describe the pathway of water from outside the root to the xylem vessels (J) at the centre of the root. Use the letters M, L, K and J given above in your answer.",
+"marks": 5,
+"answer": "lines",
+"lines": 6,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"water enters root hair cells / M",
+"by osmosis",
+"the soil has a higher water potential than the root cells / water moves from high water potential to low water potential; or active transport of ions to create a water potential gradient; or across / through partially permeable membrane(s)",
+"reference to root cortex / L - cortex",
+"M to L to (K) to J; or AVP"
+]
+},
+{
+"label": "(c)",
+"text": "Scientists wanted to determine the flow-rate of water in roots.\n\nThey measured the flow-rate in three zones of onion roots. The onion bulb sat on top of a glass jar containing water, with the roots hanging down into the water. Zone 3 is the highest zone, nearest the bulb, zone 2 is in the middle, and zone 1 is the lowest, nearest the root tip.\n\nThey measured the flow-rate in healthy roots and roots that had been treated with a toxic solution.\n\nTheir results are shown in Table 1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Calculate the percentage increase in the average flow-rate between zone 1 and 3 for healthy roots.\n\nGive your answer to two significant figures.\n\nShow your working.",
+"marks": 2,
+"answer": "value",
+"lines": 3,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "({h3} - {h1}) / {h1} * 100",
+"mark_points": [
+"({h3} - {h1}) / {h1} x 100",
+"{pc:.2g}"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "The scientists observed that the xylem vessels nearer the root tip were narrower than the xylem vessels higher up the root.\n\nDescribe how the width of xylem vessels in different zones of a root affects the average flow-rate of water. Use the information in Table 1 in your answer.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"the nearer the tip / zone 1, the lower the flow rate; or flow rate increases from tip to bulb in both treated and healthy roots",
+"flow rate is greater in zone 1 in the treated roots ({t1} compared with {h1}); or flow rate is lower in zones 2 and 3 in the treated roots (e.g. {t3} compared with {h3})",
+"comparative data quote with units"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "Suggest why there was little difference in the flow-rate in healthy roots and in roots treated with the toxic solution.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"xylem vessels are dead, so toxins / treatment have no effect",
+"osmosis / water flow into root does not rely on living cells / energy / is passive; or AVP"
+]
+}
+]
+}
+},
+"p4-59": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [
+[
+"percentage concentration of the salt solution",
+"mean initial diameter of the red blood cells / μm",
+"mean diameter of the red blood cells after two minutes / μm"
+],
+[
+"0.4",
+"{d0}",
+"cells burst"
+],
+[
+"{c2}",
+"{d0}",
+"{d2}"
+],
+[
+"0.9",
+"{d0}",
+"{d0}"
+],
+[
+"1.8",
+"{d0}",
+"{d4}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "d0",
+"original": 7.5,
+"lo": 6.5,
+"hi": 8.5,
+"decimals": 1
+},
+{
+"name": "d2",
+"original": 8.2,
+"lo": 7.6,
+"hi": 9.2,
+"decimals": 1
+},
+{
+"name": "d4",
+"original": 6.0,
+"lo": 5.0,
+"hi": 6.9,
+"decimals": 1
+},
+{
+"name": "c2",
+"original": 0.8,
+"lo": 0.6,
+"hi": 0.8,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "pct",
+"expr": "(d2-d0)/d0*100"
+}
+],
+"constraints": [
+"d2 > d0",
+"d4 < d0"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Red blood cells are specialised cells that transport oxygen.\n\nState the substance in red blood cells that combines with oxygen.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"haemoglobin"
+]
+},
+{
+"label": "(b)",
+"text": "State the name of the component of blood that promotes blood clotting.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"platelets"
+]
+},
+{
+"label": "(c)",
+"text": "Some students investigated the effect of immersing red blood cells in different concentrations of salt solution.\n\nThey measured the diameters of samples of red blood cells and calculated the mean.\n\nThey then immersed each red blood cell sample in a different concentration of salt solution.\n\nAfter two minutes they measured and calculated the mean of the samples again.\n\nTable 1.1 shows the results.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Calculate the percentage increase in the mean diameter of red blood cells that were immersed in the {c2}% salt solution.\n\nGive your answer to two significant figures.\n\nSpace for working.",
+"marks": 3,
+"answer": "value",
+"lines": 3,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "({d2} - {d0}) / {d0} * 100",
+"mark_points": [
+"MP1 selection of correct values from table: {d0} and {d2}",
+"MP2 correct calculation to any number of significant figures: ({d2} - {d0}) / {d0} x 100 = {pct}",
+"MP3 correct rounding to two significant figures: {pct:.2g}"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Explain the results for the red blood cells that were immersed in the 1.8% salt solution.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any three from: (salt) solution has a lower water potential than the (red blood) cells / ora",
+"(diameter decreases because) water leaves the (red blood) cells by osmosis",
+"water travels from higher water potential to lower water potential / down a water potential gradient / across the cell / partially permeable membrane"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "State why there was no change in the mean diameter of the red blood cells immersed in the 0.9% salt solution.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"water potential (of red blood cells) is the same (as the salt solution) / AW / no net or overall movement of water (across membrane / in or out of cell)"
+]
+},
+{
+"label": "(d)",
+"text": "State why red blood cells burst when immersed in pure water but plant cells do not.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(red blood cells) do not have a (rigid) cell wall / ora"
+]
+},
+{
+"label": "(e)",
+"text": "State two uses of water in a plant.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any one from: transport (of ions / sucrose / AW) / translocation; as a reactant / photosynthesis; as a solvent / substances dissolve in it",
+"any other from: medium for chemical / enzyme / metabolic reactions; support / turgidity / turgor pressure / prevent wilting; cooling / temperature regulation / germination / elongation of cells"
+]
+}
+]
+}
+},
+"p4-71": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [
+[
+"year",
+"total number of children admitted to the hospital"
+],
+[
+"1984",
+"{n1984}"
+],
+[
+"1986",
+"{n1986}"
+],
+[
+"1988",
+"{n1988}"
+],
+[
+"1990",
+"{n1990}"
+],
+[
+"1992",
+"{n1992}"
+],
+[
+"1994",
+"{n1994}"
+],
+[
+"1996",
+"{n1996}"
+],
+[
+"1998",
+"{n1998}"
+],
+[
+"2000",
+"{n2000}"
+],
+[
+"2002",
+"{n2002}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "n1984",
+"original": 1386.0,
+"lo": 1200.0,
+"hi": 1600.0,
+"decimals": 0
+},
+{
+"name": "n1986",
+"original": 1604.0,
+"lo": 1400.0,
+"hi": 1800.0,
+"decimals": 0
+},
+{
+"name": "n1988",
+"original": 1955.0,
+"lo": 1700.0,
+"hi": 2200.0,
+"decimals": 0
+},
+{
+"name": "n1990",
+"original": 2054.0,
+"lo": 1800.0,
+"hi": 2300.0,
+"decimals": 0
+},
+{
+"name": "n1992",
+"original": 1726.0,
+"lo": 1500.0,
+"hi": 1950.0,
+"decimals": 0
+},
+{
+"name": "n1994",
+"original": 1143.0,
+"lo": 1000.0,
+"hi": 1300.0,
+"decimals": 0
+},
+{
+"name": "n1996",
+"original": 1422.0,
+"lo": 1250.0,
+"hi": 1600.0,
+"decimals": 0
+},
+{
+"name": "n1998",
+"original": 1419.0,
+"lo": 1300.0,
+"hi": 1700.0,
+"decimals": 0
+},
+{
+"name": "n2000",
+"original": 1580.0,
+"lo": 1300.0,
+"hi": 1800.0,
+"decimals": 0
+},
+{
+"name": "n2002",
+"original": 1161.0,
+"lo": 900.0,
+"hi": 1250.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "pc",
+"expr": "(n1998-n2002)/n1998*100"
+},
+{
+"name": "pcr",
+"expr": "round((n1998-n2002)/n1998*100)"
+}
+],
+"constraints": [
+"n2002 < n1998",
+"n1994 < n1992",
+"n1994 < n1990",
+"n1996 > n1994",
+"n2000 > n1994"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Describe the similarities and differences between marasmus and kwashiorkor.",
+"marks": 4,
+"answer": "lines",
+"lines": 6,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"similarities, max 3 from: both caused by protein (energy) deficiency / both types of malnutrition / deficiency disease / caused by lack of a balanced diet / primarily affects children / diarrhoea / low body mass / weight loss / poor growth / irritability / tiredness / wastage of muscles / dry skin / brittle nails / brittle hair / change of hair colour / fatty liver / anaemia / AVP",
+"differences: kwashiorkor has water retention / oedema / swelling of body parts / pot belly",
+"people suffering marasmus also deficient in carbohydrates / fats / calories / energy",
+"AVP"
+]
+},
+{
+"label": "(b)",
+"text": "Researchers at a hospital recorded the total number of children admitted to the hospital between 1984 and 2002.\n\nA common reason for children being admitted to this hospital was severe diarrhoea.\n\nTable 4.1 shows this information.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Calculate the percentage decrease in the total number of children admitted to the hospital between 1998 and 2002.\n\nGive your answer to the nearest whole number.\n\nSpace for working.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "({n1998} - {n2002}) / {n1998} * 100",
+"mark_points": [
+"MP1 selection of correct data i.e. {n1998} and {n2002}",
+"MP2 correct calculation: ({n1998} - {n2002}) / {n1998} x 100 = {pc:.3g}",
+"MP3 correct rounding to whole number: {pcr:.0f} (%)"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Health workers in the communities near the hospital were trained in the prevention and treatment of diarrhoea. This affected the total number of children being admitted to the hospital.\n\nSuggest the year in which the training took place.\n\nGive a reason for your answer.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any year between 1990 and 1994 or from 2000 onwards",
+"the number of children admitted to hospital decreases (after this year)"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "The health workers provided advice to the community on ways of preventing the spread of the pathogens that cause diarrhoea.\n\nSuggest the advice that was given to the community.",
+"marks": 3,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(described) hygienic food preparation methods / washing hands / hand sanitisers",
+"(description of use of) clean equipment / use of clean, boiled, filtered or pure water",
+"disposal of waste correctly / defaecation in a toilet / monitor or identify infective individuals / isolate infected individuals / AVP"
+]
+}
+]
+}
+},
+"p4-76": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A branching key is used to identify different species of bacteria. The key works as follows. Question 1: Do the bacteria have flagella? If yes, go to question 2. If no, go to question 4. Question 2: Do the bacteria have more than one flagellum? If no, the bacterium is A. If yes, go to question 3. Question 3: Do the bacteria have flagella attached at one end only? If yes, the bacterium is C. If no, the bacterium is D. Question 4: Do the bacteria have a spiral shape? If yes, the bacterium is B. If no, go to question 5. Question 5: Do the bacteria form a chain? If yes, the bacterium is E. If no, the bacterium is F.\n\nSix different species of bacteria are described. Bacterium 1: a cluster of round cells with no flagella. Bacterium 2: rod-shaped cells with a single flagellum at one end of each cell. Bacterium 3: a chain of round cells. Bacterium 4: curved rod cells, each with a tuft of several flagella at one end. Bacterium 5: spiral (wavy) cells with no flagella. Bacterium 6: rod cells with many flagella all around the cell.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "L",
+"original": 45.0,
+"lo": 30.0,
+"hi": 65.0,
+"decimals": 0
+},
+{
+"name": "M",
+"original": 17300.0,
+"lo": 12000.0,
+"hi": 25000.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "actual_mm",
+"expr": "L/M"
+},
+{
+"name": "actual_um",
+"expr": "L/M*1000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)(i)",
+"text": "Use the key to identify the six different species of bacteria, numbered 1 to 6 in the descriptions above. Write the letter A to F for each of bacteria 1 to 6.",
+"marks": 5,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Bacteria 1 = F, bacteria 2 = A, bacteria 3 = E, bacteria 4 = C, bacteria 5 = B, bacteria 6 = D",
+"6 correct = 5 marks",
+"4 or 5 correct = 4 marks",
+"3 correct = 3 marks",
+"2 correct = 2 marks, 1 correct = 1 mark"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "State the name of the kingdom that bacteria belong to.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"prokaryote"
+]
+},
+{
+"label": "(b)",
+"text": "State one similarity between the structure of bacteria and the structure of viruses.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"presence of genetic material / DNA / RNA / presence of protein"
+]
+},
+{
+"label": "(c)",
+"text": "A photomicrograph shows Vibrio cholerae, the bacterium that causes cholera. It is a curved rod-shaped bacterium with one long flagellum at one end. A line drawn across the length of the body of the bacterium (not the flagellum) measures {L} mm on the photomicrograph. The magnification is x{M}.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Write the formula that would be used to calculate the actual length of the bacterium (not including the flagellum) in the photomicrograph.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(actual length of bacterium) = size / length, of the image ÷ magnification"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "The actual length of the bacterium is {actual_mm:.2g} mm. Convert this value to micrometres (μm). Space for working.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "length =",
+"unit": "μm",
+"figure": 0,
+"working": "{actual_mm} * 1000",
+"mark_points": [
+"{actual_um:.2g} (μm)"
+]
+},
+{
+"label": "(d)(i)",
+"text": "Describe and explain the effects of cholera bacteria on the gut.",
+"marks": 4,
+"answer": "lines",
+"lines": 6,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"produces a toxin / bacteria attach to the wall of the small / large intestine",
+"correct reference to chloride ions; secretion / loss of chloride ions into the small intestine",
+"causing a water potential gradient / water potential of the intestinal lumen is lowered",
+"causing osmotic movement of water into the gut; loss of salts from the blood; causing diarrhoea / dehydration"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "Suggest one treatment for cholera.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"oral rehydration (therapy / salts / treatment / solution) / intake of water, sugar and salt / ions / antibiotics"
+]
+}
+]
+}
+},
+"p4-150": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The flower of pride of Barbados, Caesalpinia pulcherrima, has a long stalk at the base. Above the stalk, a small structure at the base of the flower, below the petals, is labelled A. A frilly petal is labelled B. The tip of one of several long curved filaments with small anthers at their ends is labelled C. The tip of the long curved style at the top is labelled D. The swollen part at the base of the style, containing small round ovules, is labelled E. The stalk is labelled F. A scanning electron micrograph at magnification x{mag} shows pollen grains from wind-pollinated and insect-pollinated flowers. Pollen grain H is a rounded grain with a finely textured, mostly smooth surface. Pollen grain J is a large grain with spikes projecting from its surface.",
+"table": [
+[
+"function",
+"letter from the flower description 6.1",
+"name of the organ"
+],
+[
+"meiosis to produce pollen grains",
+"",
+""
+],
+[
+"pollination",
+"",
+""
+],
+[
+"development of seeds",
+"",
+""
+],
+[
+"protection of flower in the bud",
+"",
+""
+]
+],
+"figures": [],
+"params": [
+{
+"name": "mag",
+"original": 220.0,
+"lo": 150.0,
+"hi": 300.0,
+"decimals": 0
+},
+{
+"name": "d_mm",
+"original": 0.082,
+"lo": 0.04,
+"hi": 0.15,
+"decimals": 3
+}
+],
+"derived": [
+{
+"name": "d_um",
+"expr": "d_mm*1000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Using the description of the flower, complete the table by stating the letter that indicates the organ where each function occurs and the name of the organ.",
+"marks": 4,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"meiosis to produce pollen grains: C, anther",
+"pollination: D, stigma",
+"development of seeds: E, ovary",
+"protection of flower in the bud: A, sepal"
+]
+},
+{
+"label": "(b)",
+"text": "The micrograph shows some pollen grains from wind-pollinated flowers and insect-pollinated flowers, at a magnification of x{mag}.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Write the formula that would be used to calculate the actual diameter of pollen grain H.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"image size ÷ magnification"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "The actual diameter of pollen grain H is {d_mm} mm. Convert this value to micrometres (µm). Space for working.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "µm",
+"figure": 0,
+"working": "{d_mm} * 1000",
+"mark_points": [
+"{d_um:.3g} (µm)"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Explain how the pollen grain labelled J is adapted for insect pollination.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(covered in) spikes / sticky",
+"(pollen) sticks to insect / animal (bodies / legs) / large(r) size (in comparison with wind) / AVP"
+]
+},
+{
+"label": "(c)",
+"text": "Pollen grains grow tubes, which contain haploid male gamete nuclei.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "One of these male gamete nuclei fuses with the female gamete. State the part of the flower that contains the female gamete.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"ovule"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Define the term haploid nucleus.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(nucleus) containing one set of (unpaired) chromosomes"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "Explain why it is important for gametes to be haploid.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"so that chromosome number does not double (at fertilisation) / so that chromosome number remains constant from generation to generation"
+]
+}
+]
+}
+},
+"p4-221": {
+"status": "could not make variants: the original has no numbers to change",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Baker's yeast, Saccharomyces cerevisiae, is a single-celled organism that is classified in the kingdom Fungi. A drawing of a section through a yeast cell shows these labelled structures: A is the outer cell wall, B is the cell membrane just inside it, C is a large vacuole, D is the cytoplasm, E is a mitochondrion, F is the rough endoplasmic reticulum (stacked membranes with dots), G is the nucleus (with a dark nucleolus) and H is small dots (ribosomes) in the cytoplasm. A scale bar on the yeast drawing represents 1 µm.",
+"table": [
+[
+"cell function",
+"cell structure",
+"letter from yeast cell drawing 1.1"
+],
+[
+"storage of genes",
+"",
+""
+],
+[
+"aerobic respiration",
+"",
+""
+],
+[
+"amino acids are assembled to make protein",
+"",
+""
+]
+],
+"figures": [],
+"params": [
+{
+"name": "L",
+"original": 2.0,
+"lo": 1.0,
+"hi": 5.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "L_mm",
+"expr": "L/1000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Baker's yeast, Saccharomyces cerevisiae, is a single-celled organism that is classified in the kingdom Fungi. The labelled structures of a yeast cell are described above.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State one other kingdom that contains organisms that all have structure A.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"prokaryote / plant"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "The table shows some cell functions. Complete the table by naming the cell structure responsible for each cell function and give the letter that identifies each cell structure in the yeast cell.",
+"marks": 3,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"storage of genes: nucleus, G",
+"aerobic respiration: mitochondria, E",
+"amino acids assembled to make protein: ribosome(s), H / F OR (rough) endoplasmic reticulum / (R)ER, F"
+]
+},
+{
+"label": "(b)",
+"text": "A student made a drawing of one Escherichia coli bacterium. The drawing is a long rounded rectangle with a double outline (wall and membrane), a tangled loop of DNA in the centre, and small dots scattered in the cytoplasm. No scale is shown. The actual length of the bacterial cell is {L} µm.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Convert the actual length of the cell to millimetres.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "mm",
+"figure": 0,
+"working": "{L} / 1000",
+"mark_points": [
+"{L_mm:.3g} (mm)"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "State the other information that the student needs in order to calculate the magnification of the drawing of the bacterium.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"length of, drawing / image (in mm)"
+]
+},
+{
+"label": "(c)",
+"text": "Describe the similarities and differences between the structure of the yeast cell and the structure of the bacterial cell. Use the information about the yeast cell and the bacterial drawing in your answer.",
+"marks": 6,
+"answer": "lines",
+"lines": 8,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"similarity (max four): single cell / unicellular",
+"similarity: (cell) wall / A",
+"similarity: cytoplasm / D; ribosomes / H; cell membrane / B; DNA / genetic material",
+"difference (max four): bacteria have no nucleus / no G / has nucleoid, yeast have nucleus / G",
+"difference: bacteria loop / coil of DNA, yeast linear DNA / chromosome; bacteria no ER, yeast ER",
+"difference: bacteria no mitochondria / E, no large vacuole / C, yeast have them; bacteria plasmid(s); bacteria no membrane-bound organelles, yeast have them"
+]
+},
+{
+"label": "(d)",
+"text": "Some bacteria are involved in the nitrogen cycle. Part of the nitrogen cycle is described as follows. Arrow 1 goes from nitrogen (N_{2}) to ammonium ions (NH_{4}^{+}). Proteins are changed to amino acids; arrow 2 goes from amino acids to ammonium ions. Arrow 3 goes from ammonium ions to nitrite ions (NO_{2}^{-}), and a second arrow 3 goes from nitrite ions to nitrate ions (NO_{3}^{-}). State the processes that are represented by 1, 2 and 3.",
+"marks": 3,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"1 = nitrogen fixation",
+"2 = deamination",
+"3 = nitrification"
+]
+}
+]
+}
+},
+"p4-234": {
+"status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [
+[
+"species of insect",
+"minimum dosage required / mg per dm3",
+"",
+"",
+""
+],
+[
+"",
+"insecticide 1",
+"insecticide 2",
+"insecticide 3",
+"insecticide 4"
+],
+[
+"A",
+"{a1}",
+"{a2}",
+"{a3}",
+"{a4}"
+],
+[
+"B",
+"{b1}",
+"{b2}",
+"{b3}",
+"{b4}"
+],
+[
+"C",
+"{c1}",
+"{c2}",
+"{c3}",
+"{c4}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "a1",
+"original": 3.0,
+"lo": 3.0,
+"hi": 9.0,
+"decimals": 0
+},
+{
+"name": "a2",
+"original": 51.0,
+"lo": 40.0,
+"hi": 60.0,
+"decimals": 0
+},
+{
+"name": "a3",
+"original": 5.0,
+"lo": 4.0,
+"hi": 9.0,
+"decimals": 0
+},
+{
+"name": "a4",
+"original": 58.0,
+"lo": 45.0,
+"hi": 70.0,
+"decimals": 0
+},
+{
+"name": "b1",
+"original": 31.0,
+"lo": 20.0,
+"hi": 40.0,
+"decimals": 0
+},
+{
+"name": "b2",
+"original": 27.0,
+"lo": 15.0,
+"hi": 35.0,
+"decimals": 0
+},
+{
+"name": "b3",
+"original": 2.0,
+"lo": 2.0,
+"hi": 3.0,
+"decimals": 0
+},
+{
+"name": "b4",
+"original": 75.0,
+"lo": 60.0,
+"hi": 90.0,
+"decimals": 0
+},
+{
+"name": "c1",
+"original": 10.0,
+"lo": 10.0,
+"hi": 20.0,
+"decimals": 0
+},
+{
+"name": "c2",
+"original": 2.0,
+"lo": 2.0,
+"hi": 3.0,
+"decimals": 0
+},
+{
+"name": "c3",
+"original": 3.0,
+"lo": 3.0,
+"hi": 4.0,
+"decimals": 0
+},
+{
+"name": "c4",
+"original": 65.0,
+"lo": 50.0,
+"hi": 80.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "best",
+"expr": "a3"
+}
+],
+"constraints": [
+"a1 < a2",
+"a3 > b3",
+"a3 > c3",
+"a3 < a1 + 4",
+"b3 < b1",
+"c2 < c1",
+"a3 < 10",
+"a1 < 10"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Researchers investigated four different insecticides to determine how effective they were at removing three different species of insects, A, B and C, from crop plants. They tested different concentrations of each insecticide to find the minimum dosage required to remove 95% of each insect population in two hours. Each insecticide had the same cost per gram. The results are shown in Table 6.1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Use the information in Table 6.1 to decide which one of the four different insecticides and which dosage would be the best choice for removing insects A, B and C from a field of crop plants. Explain your choices.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"insecticide: 3",
+"dosage: {best} (mg per dm3)",
+"explanation: insecticide 3 has the lowest dosage required to remove all insect species"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Discuss factors, other than dosage, that should be considered to prevent the insecticide damaging the environment.",
+"marks": 3,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any three from: factors: toxicity of the insecticide; persistence / how quickly it breaks down / biodegradable; presence of non-target species; prevailing environmental / climatic conditions; method of application; other valid factor e.g. frequency of application",
+"discussion: importance of (named) pollinators in the ecosystem; potential creation of insecticide-resistant 'super' bugs",
+"harms other (named) non-target species / damages food chains / pollutes environment; avoid spread into non-target areas; relevant corresponding discussion point"
+]
+},
+{
+"label": "(b)(i)",
+"text": "Describe the advantages to farmers of using insecticides.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any two from: fewer insects eat / damage crops; improved quality / yield of crops; prevents spread of diseases carried by insects",
+"AVP; quick effect; application is easy / not labour intensive"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Farmers also use other chemicals on their crop plants. State the names of chemicals, other than insecticides, that are used by farmers on crop plants and explain their benefits.",
+"marks": 3,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"max 2 from chemical column: magnesium; nitrates; carbon dioxide; water; herbicides; 2,4 D / synthetic plant hormones; fungicide; other valid chemicals or ions e.g. phosphate / potassium",
+"paired benefits: magnesium for chlorophyll / photosynthesis; nitrates for amino acids / proteins; carbon dioxide increases photosynthesis; water prevents wilting / turgor; herbicides reduce competition with weeds; fungicide prevents disease",
+"more growth / yield; accept fertilisers once as an alternative if no named ions given"
+]
+},
+{
+"label": "(c)",
+"text": "Insecticides are often made from chemicals that occur naturally in plants. Tobacco plants are one example of this.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Suggest why having a natural insecticide is an adaptive feature of plants.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"reduced predation / improve chance of survival / increased fitness / AW"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Describe why people find it difficult to stop smoking tobacco.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"tobacco contains nicotine",
+"nicotine is addictive / reference to withdrawal symptoms"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "State the names of two diseases that can be caused by smoking tobacco.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any two from: COPD / lung cancer / coronary heart disease / CHD",
+"AVP; e.g. gum disease / bronchitis"
+]
+},
+{
+"label": "(c)(iv)",
+"text": "State the name of the component of tobacco that can damage alveoli.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any one from: tar / dust particles / AW"
+]
+}
+]
+}
+},
+"p4-238": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Glasshouses are designed to maximise crop plant yield.",
+"table": [
+[
+"type of lamp",
+"electrical energy used by the lamp / J per s",
+"light intensity output / arbitrary units",
+"notes"
+],
+[
+"sodium",
+"{e_na}",
+"{i_na}",
+"releases lots of heat; best when used in addition to sunlight"
+],
+[
+"LED",
+"{e_led}",
+"{i_led}",
+"releases very little heat; can be used as an alternative to sunlight"
+],
+[
+"metal halide",
+"{e_mh}",
+"{i_mh}",
+"releases some heat; can be used as an alternative to sunlight"
+],
+[
+"fluorescent",
+"{e_fl}",
+"{i_fl}",
+"releases some heat; best when used in addition to sunlight"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "e_na",
+"original": 1041.0,
+"lo": 900.0,
+"hi": 1200.0,
+"decimals": 0
+},
+{
+"name": "i_na",
+"original": 1767.0,
+"lo": 1500.0,
+"hi": 2000.0,
+"decimals": 0
+},
+{
+"name": "e_led",
+"original": 423.0,
+"lo": 350.0,
+"hi": 500.0,
+"decimals": 0
+},
+{
+"name": "i_led",
+"original": 378.0,
+"lo": 300.0,
+"hi": 450.0,
+"decimals": 0
+},
+{
+"name": "e_mh",
+"original": 651.0,
+"lo": 550.0,
+"hi": 750.0,
+"decimals": 0
+},
+{
+"name": "i_mh",
+"original": 817.0,
+"lo": 700.0,
+"hi": 950.0,
+"decimals": 0
+},
+{
+"name": "e_fl",
+"original": 394.0,
+"lo": 330.0,
+"hi": 480.0,
+"decimals": 0
+},
+{
+"name": "i_fl",
+"original": 374.0,
+"lo": 300.0,
+"hi": 450.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "pct",
+"expr": "(e_mh - e_fl) / e_fl * 100"
+}
+],
+"constraints": [
+"e_mh > e_fl",
+"i_na / e_na > i_led / e_led",
+"i_na / e_na > i_mh / e_mh",
+"i_na / e_na > i_fl / e_fl"
+],
+"parts": [
+{
+"label": "(a)(i)",
+"text": "Explain why carbon dioxide enrichment is used in many glasshouses to increase crop plant yield.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"carbon dioxide is needed for photosynthesis",
+"(atmospheric) carbon dioxide concentration is a limiting factor / AW",
+"glucose is, a product of photosynthesis / needed for growth"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Suggest how the carbon dioxide concentration in a glasshouse can be enriched.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(named fossil fuel) burners / carbon dioxide gas cylinders / AVP"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Outline how carbon dioxide in a glasshouse moves into leaves.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"diffusion / high concentration to low concentration",
+"through stomata / ref. to guard cells"
+]
+},
+{
+"label": "(b)",
+"text": "Additional lighting is often installed in glasshouses in countries with temperate climates. Table 1 summarises some of the factors that are considered by plant growers when choosing the type of lamps to install in a glasshouse.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Calculate the percentage increase in the energy used by the metal halide lamp compared to the energy used by the fluorescent lamp. Give your answer to two significant figures. Space for working.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "({e_mh} - {e_fl}) / {e_fl} * 100",
+"mark_points": [
+"MP1 correct calculation e.g. ({e_mh} - {e_fl}) / {e_fl} x 100 = {pct:.5g} to any number of significant figures",
+"MP2 correct rounding to two significant figures = {pct:.2g}(%) / ecf MP2 from incorrect MP1"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "State which type of lamp has the highest light intensity output per unit of electrical energy used.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"sodium"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Some types of lamp release a lot of heat. Explain the possible effects of excessive heat on the plants in a glasshouse.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any three from: enzymes are involved (in, photosynthesis / respiration)",
+"(too much heat) can, denature enzyme / change shape of active site / correct ref. to, transpiration / described / water vapour loss",
+"(more likely to) wilt / decrease in yield / death / AVP"
+]
+}
+]
+}
+},
+"p4-243": {
+"status": "template rejected: part (b): with the original's values the text has the numbers [2000.0, 2005.0], the original had [19",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Table 4.1 shows the number of hectares of forested area per 1000 hectares of land in some countries in Africa in the years 1990, 2000 and 2005.",
+"table": [
+[
+"country",
+"hectares of forest per 1000 hectares of land",
+"",
+""
+],
+[
+"",
+"1990",
+"2000",
+"2005"
+],
+[
+"Cameroon",
+"25",
+"22",
+"21"
+],
+[
+"Tanzania",
+"41",
+"37",
+"35"
+],
+[
+"Nigeria",
+"17",
+"{n2000}",
+"{n2005}"
+],
+[
+"Zambia",
+"49",
+"45",
+"43"
+],
+[
+"Zimbabwe",
+"22",
+"19",
+"18"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "n2000",
+"original": 13.0,
+"lo": 12.0,
+"hi": 16.0,
+"decimals": 0
+},
+{
+"name": "n2005",
+"original": 11.0,
+"lo": 8.0,
+"hi": 11.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "loss",
+"expr": "n2000 - n2005"
+},
+{
+"name": "pc",
+"expr": "(n2000 - n2005) / n2000 * 100"
+}
+],
+"constraints": [
+"n2005 < n2000"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Water is one requirement for photosynthesis.\n\nState two other requirements needed by plants to carry out photosynthesis.\n1\n2",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"carbon dioxide",
+"light energy / chlorophyll"
+]
+},
+{
+"label": "(b)",
+"text": "Calculate the percentage loss of forested area in Nigeria between 2000 and 2005.\n\nShow your working and give your answer to the nearest whole number.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "({n2000} - {n2005}) / {n2000} * 100",
+"mark_points": [
+"({loss} ÷ {n2000}) × 100",
+"{pc:.0f}(%)"
+]
+},
+{
+"label": "(c)",
+"text": "Some forested areas are cleared to provide land to grow crop plants. Deforestation reduces the local rainfall and the concentration of water vapour in the air.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Describe and explain how a reduced concentration of water vapour in the air would increase the movement of water through crop plants.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"increased rate of transpiration / greater concentration of water vapour inside the leaf than outside",
+"more water vapour diffuses out of the leaf through stomata",
+"more water is drawn up through xylem / transpiration pull"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Describe how water moves from the soil into the roots of crop plants.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"by osmosis",
+"the soil has a higher water potential than the root cells / water moves from higher water potential to lower water potential / down a water potential gradient",
+"across a partially permeable membrane / reference to root hair cell"
+]
+},
+{
+"label": "(d)",
+"text": "Describe the consequences of deforestation on the animals that live in forests.",
+"marks": 4,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"loss of habitat",
+"population decrease / migration",
+"extinction / endangerment of species",
+"loss of biodiversity / less food / disruption of food chains / food webs"
+]
+}
+]
+}
+},
+"p4-322": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Bacteria are useful in biotechnology and genetic engineering. A photomicrograph shows a single rod-shaped bacterium in the process of dividing, with a narrow constriction in the middle. Each half contains a darker, irregular nuclear region. The magnification of the photomicrograph is x{mag}.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "mag",
+"original": 27000.0,
+"lo": 15000.0,
+"hi": 40000.0,
+"decimals": 0
+},
+{
+"name": "w_mm",
+"original": 0.0008,
+"lo": 0.0004,
+"hi": 0.0015,
+"decimals": 4
+}
+],
+"derived": [
+{
+"name": "w_um",
+"expr": "w_mm*1000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "State the name of the process that is taking place in the photomicrograph.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(asexual) reproduction ; / R sexual reproduction"
+]
+},
+{
+"label": "(b)(i)",
+"text": "Write the formula that would be used to calculate the actual width of the bacterium.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"image size ÷ magnification ;"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "The actual width of the bacterium is {w_mm} mm.\n\nConvert this value to micrometres (μm).",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "μm",
+"figure": 0,
+"working": "{w_mm} * 1000",
+"mark_points": [
+"{w_um:.3g} (μm) ;"
+]
+},
+{
+"label": "(c)",
+"text": "Genetically modified bacteria can produce human insulin.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "State the name of the disease that can be treated with insulin injections.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(Type 1) diabetes ; / A Type 2 diabetes"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Insulin is a protein.\n\nDescribe the process of using bacteria in genetic engineering to produce human proteins.",
+"marks": 5,
+"answer": "lines",
+"lines": 8,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"procedures must be in the correct sequence / ref. to (human) gene / DNA that codes for (human) protein ;",
+"(human) DNA / gene, is, identified / isolated ;",
+"DNA / gene / plasmid, cut (out) using restriction enzymes ; forming, complementary / sticky, ends ;",
+"formation of recombinant, DNA / plasmid ; (DNA) ligase used to join plasmid and, gene / DNA ;",
+"plasmids (with gene) inserted into bacteria ; bacteria (with the plasmid), replicate / reproduce / multiply ; AVP e.g. purification / identification of transformed bacteria"
+]
+},
+{
+"label": "(d)",
+"text": "Genetically modified bacteria are often grown in fermenters.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Suggest why steam is used to clean fermenters.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"kills (named) microorganisms / pathogens ; / prevents contamination (by bacteria / microorganisms) ;",
+"steam does not contaminate, product / medicines (with chemicals) ; / steam reaches all the crevices of fermenter ;"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "State three conditions inside a fermenter that are measured and controlled.",
+"marks": 3,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"pH ; / temperature ; / oxygen ;",
+"carbon dioxide ; / (named) nutrients ; / waste ; / turbidity ;",
+"AVP ; (gas) pressure / rate of stirring / amount of (named) product"
+]
+},
+{
+"label": "(d)(iii)",
+"text": "State the name of one commercial product, other than insulin, that is made in fermenters.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"penicillin ; / AVP"
+]
+},
+{
+"label": "(e)",
+"text": "Crop plants can also be genetically modified.\n\nDescribe the advantages of genetically modifying crops.",
+"marks": 4,
+"answer": "lines",
+"lines": 6,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"disease resistance ; / pest / insect, resistance ;",
+"large(r) / fast(er), yield ; / drought resistance ; / salt resistance ; / frost resistance ;",
+"(named) nutritional enrichment ; / herbicide resistance ; / vaccine production ;",
+"ref to benefits to, environment ; / more desirable, product / increased income / AW ; / qualified benefit to humans e.g. food shortage / AVP"
+]
+}
+]
+}
+},
+"p4-357": {
+"status": "template rejected: part (b)(iv): with the original's values the working gives -87.67, which the original's mark scheme ",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The water cycle involves processes in which water moves between plants, the air, clouds, the ground and bodies of water. In the water cycle, water vapour moves from plants and trees to the air (process A), water vapour in the air forms water droplets in the clouds (process B), water moves from streams, lakes and the sea to water vapour in the air (process C), water droplets in the clouds fall to the ground as water in the ground (process D), and water in the ground moves into plants and trees (process E). Water droplets in the clouds also fall into streams, lakes and the sea, and water in the ground also flows into streams, lakes and the sea.",
+"table": [
+[
+"animal species",
+"location 1",
+"location 2",
+"location 3",
+"location 4",
+"location 5"
+],
+[
+"mayfly nymph",
+"{m1}",
+"{m2}",
+"0",
+"0",
+"0"
+],
+[
+"freshwater shrimp",
+"{f1}",
+"{f2}",
+"{f3}",
+"{f4}",
+"{f5}"
+],
+[
+"bloodworm",
+"{b1}",
+"{b2}",
+"{b3}",
+"{b4}",
+"{b5}"
+],
+[
+"sludge worm",
+"0",
+"0",
+"{s3}",
+"{s4}",
+"{s5}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "m1",
+"original": 76.0,
+"lo": 60.0,
+"hi": 95.0,
+"decimals": 0
+},
+{
+"name": "m2",
+"original": 78.0,
+"lo": 60.0,
+"hi": 95.0,
+"decimals": 0
+},
+{
+"name": "f1",
+"original": 70.0,
+"lo": 55.0,
+"hi": 90.0,
+"decimals": 0
+},
+{
+"name": "f2",
+"original": 73.0,
+"lo": 55.0,
+"hi": 90.0,
+"decimals": 0
+},
+{
+"name": "f3",
+"original": 9.0,
+"lo": 4.0,
+"hi": 20.0,
+"decimals": 0
+},
+{
+"name": "f4",
+"original": 17.0,
+"lo": 8.0,
+"hi": 30.0,
+"decimals": 0
+},
+{
+"name": "f5",
+"original": 35.0,
+"lo": 20.0,
+"hi": 50.0,
+"decimals": 0
+},
+{
+"name": "b1",
+"original": 2.0,
+"lo": 0.0,
+"hi": 5.0,
+"decimals": 0
+},
+{
+"name": "b2",
+"original": 1.0,
+"lo": 0.0,
+"hi": 5.0,
+"decimals": 0
+},
+{
+"name": "b3",
+"original": 65.0,
+"lo": 55.0,
+"hi": 80.0,
+"decimals": 0
+},
+{
+"name": "b4",
+"original": 45.0,
+"lo": 35.0,
+"hi": 54.0,
+"decimals": 0
+},
+{
+"name": "b5",
+"original": 16.0,
+"lo": 8.0,
+"hi": 30.0,
+"decimals": 0
+},
+{
+"name": "s3",
+"original": 111.0,
+"lo": 95.0,
+"hi": 130.0,
+"decimals": 0
+},
+{
+"name": "s4",
+"original": 77.0,
+"lo": 60.0,
+"hi": 94.0,
+"decimals": 0
+},
+{
+"name": "s5",
+"original": 34.0,
+"lo": 20.0,
+"hi": 50.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "pc",
+"expr": "(f3-f2)/f2*100"
+},
+{
+"name": "dec",
+"expr": "abs((f3-f2)/f2*100)"
+}
+],
+"constraints": [
+"f3 < f2",
+"f3 < f4",
+"f4 < f5",
+"b3 > b4",
+"b4 > b5",
+"s3 > s4",
+"s4 > s5",
+"s3 > b3"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Some of the processes involved in the water cycle are described above.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Identify the processes labelled A to D in the water cycle described above.",
+"marks": 4,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"A – transpiration",
+"B – condensation",
+"C – evaporation",
+"D – precipitation"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Describe the process that occurs at E in the water cycle described above.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any three from: water, absorbed / taken up",
+"by osmosis / into root hair cells",
+"across the, cell membrane / partially permeable membrane"
+]
+},
+{
+"label": "(b)",
+"text": "Some animals can only live in clean water that has a high concentration of dissolved oxygen. Some animals can live in polluted water. A student investigated which animal species lived in different locations in a river. The river flows in a hump-shaped bend from left to right. Location 1 is upstream, location 2 is at the top of the bend, location 3 is down the far side of the bend, and locations 4 and 5 are downstream in a straight section. Untreated sewage entered the river between location 2 and location 3. The student counted how many of each animal species were present at each location. The numbers are shown in Table 1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "State which location has the most animals present.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "location",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(location) 3"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Using the information about the river and Table 1, suggest which animal species is unable to survive in polluted water. Give reasons for your choice.\n\nspecies\n\nreasons",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"species: mayfly / nymph",
+"reasons – maximum of two from: there are no mayfly nymphs, after location 3 / in locations 3, 4 and 5",
+"sewage / polluted water, enters the river, after location 2 / before location 3 / sewage is a source of pollution"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Suggest which animal species in Table 1 indicates that the water is polluted when it is present.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"bloodworm / sludge worm"
+]
+},
+{
+"label": "(b)(iv)",
+"text": "Calculate the percentage change in the freshwater shrimp numbers between location 2 and location 3.\n\nGive your answer to one decimal place.\n\nSpace for working.",
+"marks": 3,
+"answer": "value",
+"lines": 4,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "({f3} - {f2}) / {f2} * 100",
+"mark_points": [
+"MP1 correct readings from table ({f2} and {f3})",
+"MP2 correct calculation: ({f3} - {f2}) / {f2} x 100",
+"MP3 correct rounding to one decimal place = {pc:.1f}(%) (a decrease of {dec:.1f}%); ecf MP2 and MP3 from incorrect readings / calculation"
+]
+}
+]
+}
+},
+"p4-414": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The estimated daily energy requirements for different groups of people are: males aged 8, {m8} MJ; females aged 8, {f8} MJ; teenage males, {tm} MJ; teenage females, {tf} MJ; adult males, {am} MJ; adult females, {af} MJ.",
+"table": [
+[
+"Group of people",
+"Estimated daily energy requirement / MJ"
+],
+[
+"males aged 8",
+"{m8}"
+],
+[
+"females aged 8",
+"{f8}"
+],
+[
+"teenage males",
+"{tm}"
+],
+[
+"teenage females",
+"{tf}"
+],
+[
+"adult males",
+"{am}"
+],
+[
+"adult females",
+"{af}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "m8",
+"original": 8.2,
+"lo": 7.6,
+"hi": 8.8,
+"decimals": 1
+},
+{
+"name": "f8",
+"original": 7.3,
+"lo": 6.6,
+"hi": 7.5,
+"decimals": 1
+},
+{
+"name": "tm",
+"original": 11.5,
+"lo": 11.0,
+"hi": 12.5,
+"decimals": 1
+},
+{
+"name": "tf",
+"original": 8.9,
+"lo": 8.4,
+"hi": 9.8,
+"decimals": 1
+},
+{
+"name": "am",
+"original": 10.6,
+"lo": 10.0,
+"hi": 10.9,
+"decimals": 1
+},
+{
+"name": "af",
+"original": 8.0,
+"lo": 7.4,
+"hi": 9.0,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "diff",
+"expr": "am - af"
+}
+],
+"constraints": [
+"tm > am",
+"am > af",
+"m8 > f8",
+"tm > tf",
+"tf > af - 1.0",
+"am > m8",
+"f8 < 7.9",
+"af < am - 1.5"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "A balanced diet is needed to maintain health.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State what is meant by the term balanced diet.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any two from: all / 6 or 7, nutrients / components",
+"(nutrients in) correct, proportions / amounts / idea of appropriate energy requirements / AW"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Fat is an important component of a balanced diet.\nDraw circles around two foods that are a good source of fat.\napples   beans   bread   cheese   pasta   rice   vegetable oil",
+"marks": 2,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"cheese",
+"vegetable oil (R each additional circle)"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "State two health problems associated with having an excessive amount of fat in the diet.\n1\n2",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"obesity",
+"coronary heart disease / CHD / AVP"
+]
+},
+{
+"label": "(a)(iv)",
+"text": "List two nutrient groups, other than fat, in a balanced diet and outline their dietary importance.\nnutrient 1\nimportance 1\nnutrient 2\nimportance 2",
+"marks": 4,
+"answer": "lines",
+"lines": 6,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"first nutrient correctly named (e.g. carbohydrate, protein, vitamin, mineral, water, fibre)",
+"first nutrient linked to correct function (e.g. carbohydrate: release energy / respiration)",
+"second nutrient correctly named",
+"second nutrient linked to correct function (e.g. protein: growth / cell division; fibre: prevents constipation; water: keeps us hydrated)"
+]
+},
+{
+"label": "(b)",
+"text": "The table gives the estimated daily energy requirements for different groups of people.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "State the group of people in the table that have the greatest daily energy requirements.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"teenage males"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Using the information in the table, calculate the difference in energy requirements between adult males and adult females.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "MJ",
+"figure": 0,
+"working": "{am} - {af}",
+"mark_points": [
+"{diff:.2f} (MJ)"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Describe the overall trend between males and females shown in the table.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"males have greater energy requirements (than females) (in all age groups) / AW"
+]
+},
+{
+"label": "(b)(iv)",
+"text": "Pregnant females have a larger daily energy requirement than females who are not pregnant.\nSuggest why.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"to grow the fetus / they have more mass / AW"
+]
+}
+]
+}
+},
+"p4-426": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [
+[
+"food",
+"mass of nutrient per 100 g of food / g",
+"",
+"",
+""
+],
+[
+"",
+"carbohydrates",
+"fats",
+"protein",
+"fibre"
+],
+[
+"A",
+"{a_c}",
+"{a_f}",
+"{a_p}",
+"{a_fi}"
+],
+[
+"B",
+"{b_c}",
+"{b_f}",
+"{b_p}",
+"{b_fi}"
+],
+[
+"C",
+"{c_c}",
+"{c_f}",
+"{c_p}",
+"{c_fi}"
+],
+[
+"D",
+"{d_c}",
+"{d_f}",
+"{d_p}",
+"{d_fi}"
+],
+[
+"E",
+"{e_c}",
+"{e_f}",
+"{e_p}",
+"{e_fi}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "a_c",
+"original": 12.0,
+"lo": 10.0,
+"hi": 16.0,
+"decimals": 0
+},
+{
+"name": "a_f",
+"original": 1.0,
+"lo": 1.0,
+"hi": 4.0,
+"decimals": 0
+},
+{
+"name": "a_p",
+"original": 5.0,
+"lo": 3.0,
+"hi": 9.0,
+"decimals": 0
+},
+{
+"name": "a_fi",
+"original": 6.0,
+"lo": 4.0,
+"hi": 9.0,
+"decimals": 0
+},
+{
+"name": "b_c",
+"original": 23.0,
+"lo": 20.0,
+"hi": 30.0,
+"decimals": 0
+},
+{
+"name": "b_f",
+"original": 8.0,
+"lo": 5.0,
+"hi": 12.0,
+"decimals": 0
+},
+{
+"name": "b_p",
+"original": 14.0,
+"lo": 10.0,
+"hi": 18.0,
+"decimals": 0
+},
+{
+"name": "b_fi",
+"original": 2.0,
+"lo": 1.0,
+"hi": 4.0,
+"decimals": 0
+},
+{
+"name": "c_c",
+"original": 0.0,
+"lo": 0.0,
+"hi": 0.0,
+"decimals": 0
+},
+{
+"name": "c_f",
+"original": 36.0,
+"lo": 36.0,
+"hi": 45.0,
+"decimals": 0
+},
+{
+"name": "c_p",
+"original": 25.0,
+"lo": 20.0,
+"hi": 30.0,
+"decimals": 0
+},
+{
+"name": "c_fi",
+"original": 0.0,
+"lo": 0.0,
+"hi": 0.0,
+"decimals": 0
+},
+{
+"name": "d_c",
+"original": 7.0,
+"lo": 4.0,
+"hi": 9.0,
+"decimals": 0
+},
+{
+"name": "d_f",
+"original": 54.0,
+"lo": 40.0,
+"hi": 60.0,
+"decimals": 0
+},
+{
+"name": "d_p",
+"original": 28.0,
+"lo": 22.0,
+"hi": 32.0,
+"decimals": 0
+},
+{
+"name": "d_fi",
+"original": 7.0,
+"lo": 4.0,
+"hi": 9.0,
+"decimals": 0
+},
+{
+"name": "e_c",
+"original": 21.0,
+"lo": 15.0,
+"hi": 22.0,
+"decimals": 0
+},
+{
+"name": "e_f",
+"original": 7.0,
+"lo": 4.0,
+"hi": 10.0,
+"decimals": 0
+},
+{
+"name": "e_p",
+"original": 5.0,
+"lo": 3.0,
+"hi": 9.0,
+"decimals": 0
+},
+{
+"name": "e_fi",
+"original": 8.0,
+"lo": 5.0,
+"hi": 10.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "ans_iii",
+"expr": "50/c_p*100"
+}
+],
+"constraints": [
+"b_c > a_c",
+"b_c > e_c",
+"b_c > d_c",
+"c_f*2 > 70",
+"d_f*2 > 70",
+"a_f*2 < 70",
+"b_f*2 < 70",
+"e_f*2 < 70",
+"e_f < c_f",
+"e_f < d_f"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "The nutrient content of five different foods was analysed.\n\nThe mass of each nutrient per 100 g of food was estimated.\n\nTable 1.1 shows the results.\n\nThe recommended daily allowance for these nutrients for an adult is:\n\nfat – a maximum of 70 g per day\nprotein – 50 g per day.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Identify the food in Table 1.1 which contains the most carbohydrate per 100 g.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "A person eats 200 g of each food.\n\nUsing the information in Table 1.1, identify the two foods that would provide more than the recommended daily allowance of fat.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"C",
+"D"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Using the information in Table 1.1, calculate the number of grams of food C needed to provide the recommended daily allowance of protein.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "g",
+"figure": 0,
+"working": "50 / {c_p} * 100",
+"mark_points": [
+"{ans_iii:.3g} (g)"
+]
+},
+{
+"label": "(a)(iv)",
+"text": "State two groups of nutrients missing from Table 1.1 that are needed as part of a balanced diet.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any two from: (named) vitamins",
+"(named) minerals (ions) / water"
+]
+},
+{
+"label": "(a)(v)",
+"text": "Explain why food E is recommended as part of a balanced diet.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any three from: it contains fibre to aid peristalsis / prevent constipation / AW",
+"it contains carbohydrates for energy / AW; it is low in fat / contains less fat than C or D, so reduces risk of obesity / CHD / AW",
+"it contains proteins for growth / repair / replacement; it contains some of each type of nutrient / all the nutrients listed in the table"
+]
+},
+{
+"label": "(b)",
+"text": "Most foods contain some carbohydrates.\n\nState the names of the chemical elements contained in carbohydrates.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"carbon, hydrogen AND oxygen"
+]
+},
+{
+"label": "(c)",
+"text": "Starch is a type of carbohydrate.\n\nCircle the names of two other carbohydrates from the list.\n\namino acids  amylase  cellulose  ethanol  glycogen  oil  protein  urea",
+"marks": 2,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"cellulose circled",
+"glycogen circled"
+]
+}
+]
+}
+},
+"p4-474": {
+"status": "solver disagrees on (b)(i)",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Water moves into and out of cells by osmosis.",
+"table": [
+[
+"concentration of sucrose solution /mol per dm3",
+"starting mass of potato cylinder /g",
+"final mass of potato cylinder /g",
+"difference in mass /g",
+"percentage change in mass"
+],
+[
+"0.0",
+"{s0:.2f}",
+"{f0:.2f}",
+"{d0:.2f}",
+"{p0:.2f}"
+],
+[
+"0.2",
+"{s1:.2f}",
+"{f1:.2f}",
+"{d1:.2f}",
+"{p1:.2f}"
+],
+[
+"0.4",
+"{s2:.2f}",
+"{f2:.2f}",
+"{d2:.2f}",
+"{p2:.2f}"
+],
+[
+"0.6",
+"{s3:.2f}",
+"{f3:.2f}",
+"{d3:.2f}",
+""
+],
+[
+"0.8",
+"{s4:.2f}",
+"{f4:.2f}",
+"{d4:.2f}",
+"{p4:.2f}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "s0",
+"original": 2.31,
+"lo": 2.1,
+"hi": 2.6,
+"decimals": 2
+},
+{
+"name": "f0",
+"original": 2.53,
+"lo": 2.4,
+"hi": 2.8,
+"decimals": 2
+},
+{
+"name": "s1",
+"original": 2.35,
+"lo": 2.1,
+"hi": 2.6,
+"decimals": 2
+},
+{
+"name": "f1",
+"original": 2.49,
+"lo": 2.3,
+"hi": 2.7,
+"decimals": 2
+},
+{
+"name": "s2",
+"original": 2.28,
+"lo": 2.1,
+"hi": 2.6,
+"decimals": 2
+},
+{
+"name": "f2",
+"original": 2.34,
+"lo": 2.2,
+"hi": 2.7,
+"decimals": 2
+},
+{
+"name": "s3",
+"original": 2.3,
+"lo": 2.1,
+"hi": 2.6,
+"decimals": 2
+},
+{
+"name": "f3",
+"original": 2.21,
+"lo": 1.9,
+"hi": 2.5,
+"decimals": 2
+},
+{
+"name": "s4",
+"original": 2.34,
+"lo": 2.1,
+"hi": 2.6,
+"decimals": 2
+},
+{
+"name": "f4",
+"original": 2.19,
+"lo": 1.8,
+"hi": 2.4,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "d0",
+"expr": "f0 - s0"
+},
+{
+"name": "d1",
+"expr": "f1 - s1"
+},
+{
+"name": "d2",
+"expr": "f2 - s2"
+},
+{
+"name": "d3",
+"expr": "f3 - s3"
+},
+{
+"name": "d4",
+"expr": "f4 - s4"
+},
+{
+"name": "p0",
+"expr": "(f0 - s0) / s0 * 100"
+},
+{
+"name": "p1",
+"expr": "(f1 - s1) / s1 * 100"
+},
+{
+"name": "p2",
+"expr": "(f2 - s2) / s2 * 100"
+},
+{
+"name": "p4",
+"expr": "(f4 - s4) / s4 * 100"
+},
+{
+"name": "ad3",
+"expr": "abs(f3 - s3)"
+},
+{
+"name": "p3",
+"expr": "(f3 - s3) / s3 * 100"
+},
+{
+"name": "ap3",
+"expr": "abs((f3 - s3) / s3 * 100)"
+}
+],
+"constraints": [
+"f0 > s0",
+"f1 > s1",
+"f2 > s2",
+"f3 < s3",
+"f4 < s4",
+"p0 > p1",
+"p1 > p2",
+"p2 > 0",
+"p4 < p3",
+"p3 < 0"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "State two plant cell structures that water moves through to reach the cytoplasm.\n1\n2",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"cell wall ;",
+"cell membrane ; (either order)"
+]
+},
+{
+"label": "(b)",
+"text": "Potato plant tissue was used to investigate osmosis.\n\nPotato cylinders were placed into different sucrose solutions for 30 minutes.\n\nThe masses of the potato cylinders were measured before and after being placed into the solutions.\n\nThe difference in mass was calculated for each potato cylinder.\n\nTable 2.1 shows the results of the investigation.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Using the information in Table 2.1, calculate the percentage change in mass for the potato cylinder in the 0.6 mol per dm3 sucrose solution.\n\nGive your answer to two decimal places.\n\nSpace for working.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "({s3} - {f3}) / {s3} * 100",
+"mark_points": [
+"MP1 correct selection of numbers ({ad3:.2f} and {s3:.2f})",
+"MP2 correct answer unrounded (-){ap3:.3f}",
+"MP3 answer given to two decimal places (-){ap3:.2f}(%) ecf from the previous step"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Describe the expected appearance of the potato cylinder that was placed in the 0.8 mol per dm3 sucrose solution for 30 minutes.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"smaller / shorter / shrunken / AW ;"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Using the results in Table 2.1, describe how the concentration of sucrose solution affects the percentage change in mass of the potato cylinders.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any two from: as the concentration (of sucrose solution) increases the percentage change in mass decreases / the lower the concentration, the more percentage change in mass ;",
+"0.0-0.4 mol per dm3 the percentage change in mass is positive ; 0.6-0.8 mol per dm3 the percentage change in mass is negative ; data quote ;"
+]
+}
+]
+}
+},
+"p4-490": {
+"status": "could not make variants: the question refers to a picture or diagram, but only text, Table 1 and graphs can be printed: describe the apparatus and readings in words",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Four test-tubes A, B, C and D each contain acid, with agar blocks at the bottom. Test-tube A has {nA} block, B has {nB} blocks, C has {nC} blocks and D has {nD} blocks. The blocks get smaller as their number increases. The diagram is not to scale.",
+"table": [
+[
+"test-tube",
+"number of agar blocks in the test-tube",
+"total surface area of the agar blocks /cm2",
+"time taken for all the blocks to turn yellow/s",
+"",
+"",
+"mean time for all the blocks to turn yellow /s"
+],
+[
+"",
+"",
+"",
+"trial 1",
+"trial 2",
+"trial 3",
+""
+],
+[
+"A",
+"{nA}",
+"{sA}",
+"{a1}",
+"{a2}",
+"{a3}",
+"{meanA:.0f}"
+],
+[
+"B",
+"{nB}",
+"{sB}",
+"{b1}",
+"{b2}",
+"{b3}",
+"{meanB:.0f}"
+],
+[
+"C",
+"{nC}",
+"{sC}",
+"{c1}",
+"{c2}",
+"{c3}",
+""
+],
+[
+"D",
+"{nD}",
+"{sD}",
+"{d1}",
+"{d2}",
+"{d3}",
+"{meanD:.0f}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "nA",
+"original": 1.0,
+"lo": 1.0,
+"hi": 1.0,
+"decimals": 0
+},
+{
+"name": "nB",
+"original": 2.0,
+"lo": 2.0,
+"hi": 2.0,
+"decimals": 0
+},
+{
+"name": "nC",
+"original": 4.0,
+"lo": 4.0,
+"hi": 4.0,
+"decimals": 0
+},
+{
+"name": "nD",
+"original": 8.0,
+"lo": 8.0,
+"hi": 8.0,
+"decimals": 0
+},
+{
+"name": "sA",
+"original": 6.0,
+"lo": 6.0,
+"hi": 6.0,
+"decimals": 0
+},
+{
+"name": "sB",
+"original": 8.0,
+"lo": 8.0,
+"hi": 8.0,
+"decimals": 0
+},
+{
+"name": "sC",
+"original": 10.0,
+"lo": 10.0,
+"hi": 10.0,
+"decimals": 0
+},
+{
+"name": "sD",
+"original": 12.0,
+"lo": 12.0,
+"hi": 12.0,
+"decimals": 0
+},
+{
+"name": "a1",
+"original": 278.0,
+"lo": 260.0,
+"hi": 300.0,
+"decimals": 0
+},
+{
+"name": "a2",
+"original": 240.0,
+"lo": 225.0,
+"hi": 255.0,
+"decimals": 0
+},
+{
+"name": "a3",
+"original": 255.0,
+"lo": 240.0,
+"hi": 270.0,
+"decimals": 0
+},
+{
+"name": "b1",
+"original": 112.0,
+"lo": 100.0,
+"hi": 125.0,
+"decimals": 0
+},
+{
+"name": "b2",
+"original": 120.0,
+"lo": 105.0,
+"hi": 130.0,
+"decimals": 0
+},
+{
+"name": "b3",
+"original": 98.0,
+"lo": 90.0,
+"hi": 110.0,
+"decimals": 0
+},
+{
+"name": "c1",
+"original": 79.0,
+"lo": 70.0,
+"hi": 88.0,
+"decimals": 0
+},
+{
+"name": "c2",
+"original": 85.0,
+"lo": 75.0,
+"hi": 92.0,
+"decimals": 0
+},
+{
+"name": "c3",
+"original": 81.0,
+"lo": 72.0,
+"hi": 90.0,
+"decimals": 0
+},
+{
+"name": "d1",
+"original": 56.0,
+"lo": 50.0,
+"hi": 62.0,
+"decimals": 0
+},
+{
+"name": "d2",
+"original": 48.0,
+"lo": 42.0,
+"hi": 54.0,
+"decimals": 0
+},
+{
+"name": "d3",
+"original": 52.0,
+"lo": 46.0,
+"hi": 58.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "meanA",
+"expr": "(a1+a2+a3)/3"
+},
+{
+"name": "meanB",
+"expr": "(b1+b2+b3)/3"
+},
+{
+"name": "meanC",
+"expr": "(c1+c2+c3)/3"
+},
+{
+"name": "meanD",
+"expr": "(d1+d2+d3)/3"
+}
+],
+"constraints": [
+"meanA > meanB",
+"meanB > meanC",
+"meanC > meanD"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "A student investigated how surface area affected the rate of diffusion. The student started with four agar cubes that each had a volume of 1 cm3. The agar cubes were dyed with a red indicator. The red indicator turned yellow when exposed to acid. The student cut the cubes into different numbers of blocks to increase the surface area. The blocks were placed in acid, as described above. The student recorded the time taken for all of the agar blocks in each test-tube to turn yellow. The student repeated the investigation twice and calculated a mean. Table 1 shows the results.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Calculate the mean time for all the blocks to turn yellow in test-tube C. Give your answer to the nearest whole number. Space for working.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "s",
+"figure": 0,
+"working": "({c1} + {c2} + {c3}) / 3",
+"mark_points": [
+"MP1 correct calculation to any number of decimal places: ({c1} + {c2} + {c3}) / 3 = {meanC:.3g}",
+"MP2 correct rounding to a whole number: {meanC:.0f}; ecf for MP2 from incorrect MP1"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Using the results shown in Table 1, describe the effect of surface area on diffusion.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any one from: increasing the surface area increases the speed / rate of diffusion (ora); increasing the surface area decreases the time taken to turn yellow (ora)"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "State one factor, other than surface area, that could affect diffusion in this investigation.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any one from: temperature; concentration of acid; AVP e.g. diffusion distance / shape of the block"
+]
+},
+{
+"label": "(a)(iv)",
+"text": "Complete the sentences to describe how the acid particles diffuse to cause the colour change. The acid particles move from the acid solution into the ........ , down a ........ gradient. The energy for this process comes from the ........ energy of random movement of the acid particles.",
+"marks": 3,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"agar / block",
+"concentration",
+"kinetic"
+]
+},
+{
+"label": "(b)",
+"text": "Describe one way that osmosis differs from other types of diffusion.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any one from: (osmosis) involves water (only) / AW; (osmosis) involves a partially permeable membrane / AW"
+]
+},
+{
+"label": "(c)",
+"text": "Substances needed for respiration diffuse into cells.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Circle the two substances needed for aerobic respiration in humans. carbon dioxide   glucose   glycogen   oxygen   protein   urea   water",
+"marks": 2,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"glucose",
+"oxygen; R each additional circle"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "State where aerobic respiration occurs in cells.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"mitochondria / mitochondrion"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "State the name of the part of all cells that substances pass through to enter the cell.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(cell) membrane"
+]
+}
+]
+}
+},
+"p4-499": {
+"status": "could not make variants: part (d) asks the student to complete Table 1, but the table has no empty cells",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The melanin gene in humans is involved in producing a pigment in the skin, hair and eyes.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "rate_k",
+"original": 18.0,
+"lo": 12.0,
+"hi": 25.0,
+"decimals": 0
+},
+{
+"name": "pop_k",
+"original": 270.0,
+"lo": 150.0,
+"hi": 400.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "n_albino",
+"expr": "pop_k / rate_k"
+}
+],
+"constraints": [
+"pop_k > rate_k"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "The melanin gene in humans codes for a pigment produced in the skin, hair and eyes.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Describe what is meant by the term gene.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"a length of DNA;",
+"that codes for a protein;"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "State the name of a cell structure in humans that contains genes.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"nucleus; accept mitochondria"
+]
+},
+{
+"label": "(b)",
+"text": "Albinism is a genetic condition where there is a mutation in the gene that produces melanin. People with albinism have very pale skin, hair and eyes. In a population, 1 in {rate_k} 000 are people with albinism. Calculate how many people with albinism would be expected in a population of {pop_k} 000 people.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "people",
+"figure": 0,
+"working": "{pop_k} / {rate_k}",
+"mark_points": [
+"{pop_k} 000 / {rate_k} 000 = {n_albino:.3g} (people);"
+]
+},
+{
+"label": "(c)",
+"text": "The allele for normal melanin production is dominant and is represented by the letter A. The allele for albinism is recessive and is represented by the letter a. A pedigree diagram shows the inheritance of albinism in one family. Person 1 (an unaffected female) and person 2 (an unaffected male) are parents. Their children are person 3 (a male with albinism), person 4 (a female with albinism) and person 5 (an unaffected male). Person 5 has a child, person 7 (a female with albinism), with person 6 (a female with albinism).",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "State the sex chromosomes for person 1.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"XX;"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "State how many people in the pedigree diagram described have albinism.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"4;"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "Circle the correct description of the genotype of person 3.  heterozygous    homozygous dominant    homozygous recessive",
+"marks": 1,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"homozygous recessive; reject each additional circle"
+]
+},
+{
+"label": "(d)",
+"text": "An unaffected person has a child with a person with albinism. Complete the genetic diagram to show the possible genotypes and phenotypes of this child. parental phenotype: unaffected person X person with albinism; parental genotypes: Aa X aa; parental gametes: four circles to fill in; offspring genotypes and offspring phenotypes: table to fill in; ratio of unaffected people : people with albinism ........",
+"marks": 4,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"parental gametes: A a x a a;",
+"offspring genotypes: Aa (Aa) aa (aa); accept ecf from previous step",
+"offspring phenotypes: unaffected (unaffected) albinism (albinism);",
+"ratio 1:1; accept 2:2 / 50:50 / 50%"
+]
+}
+]
+}
+},
+"p4-547": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Aphids are arthropods. Aphids insert their mouthpieces into the phloem in the stem of a plant to feed. An aphid has a body divided into head, thorax and abdomen, six legs, one pair of antennae and a pointed mouthpiece at the head. A cross-section of a dicotyledonous stem shows an outer layer (J), a central region (L), and a ring of 8 vascular bundles. In each bundle the outer part is labelled M (phloem side) and the inner part is labelled N (xylem side).",
+"table": [
+[
+"temperature/°C",
+"rate of translocation /cm per hour"
+],
+[
+"15",
+"{r15}"
+],
+[
+"20",
+"{r20}"
+],
+[
+"25",
+"{r25}"
+],
+[
+"30",
+"{r30}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "r15",
+"original": 7.3,
+"lo": 5.5,
+"hi": 9.0,
+"decimals": 1
+},
+{
+"name": "r20",
+"original": 13.8,
+"lo": 11.0,
+"hi": 15.5,
+"decimals": 1
+},
+{
+"name": "r25",
+"original": 16.7,
+"lo": 15.6,
+"hi": 18.5,
+"decimals": 1
+},
+{
+"name": "r30",
+"original": 17.1,
+"lo": 14.0,
+"hi": 19.5,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "pc",
+"expr": "(r30 - r15) / r15 * 100"
+}
+],
+"constraints": [
+"r30 > r15"
+],
+"parts": [
+{
+"label": "(a)(i)",
+"text": "Identify two features of the aphid, as described above, that can be used to classify an aphid as an insect.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any two from: three pairs of legs; three (named) body parts / segments; one pair of antennae",
+"any second different feature from the list above"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "State the letter in the stem cross-section that identifies the structure from which aphids feed.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "State the names of two nutrients transported in the phloem.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"amino acids and sucrose"
+]
+},
+{
+"label": "(b)",
+"text": "Scientists investigated the effect of temperature on the rate of translocation. The data are shown in Table 1. Calculate the percentage change in rate of translocation between 15 °C and 30 °C. Give your answer to three significant figures. Space for working.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "({r30} - {r15}) / {r15} * 100",
+"mark_points": [
+"MP1 correct selection of data: {r15} and {r30}",
+"MP2 correct calculation to any number of significant figures: ({r30} - {r15}) / {r15} x 100",
+"MP3 correct rounding to three significant figures: {pc:.3g}(%); ecf from previous step"
+]
+},
+{
+"label": "(c)",
+"text": "A potato plant grows in the spring and then in the summer. In spring a potato tuber has a small growing shoot. In summer the plant has leafy shoots above the soil and new potato tubers in the soil.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Explain how translocation changes between spring and summer in the potato plant described. Use the terms source and sink in your answer.",
+"marks": 4,
+"answer": "lines",
+"lines": 6,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"in spring: the (growing) shoot is the sink and the tuber / potato is the source",
+"glucose / sucrose needed for respiration / growth or amino acids / protein for growth",
+"in summer: the leaves are the source and the tuber / potato is the sink",
+"leaves photosynthesise to produce glucose / starch; or sources release and sinks use / store sucrose / glucose / amino acids; or the source and sink are different in spring and summer (any four points in total)"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "New tubers form on the potato plant in the summer. These tubers are genetically identical. Identify the type of reproduction that the potato plant is using to form the tubers.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"asexual"
+]
+}
+]
+}
+},
+"p4-560": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The percentage of water in different structures of the human body is: brain {brain}%, eye {eye}%, blood 94%, heart 75%, kidney 79%, lung 83%, muscles 75% and bones 31%.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "eye",
+"original": 95.0,
+"lo": 70.0,
+"hi": 97.0,
+"decimals": 0
+},
+{
+"name": "brain",
+"original": 73.0,
+"lo": 60.0,
+"hi": 80.0,
+"decimals": 0
+},
+{
+"name": "m",
+"original": 28.0,
+"lo": 20.0,
+"hi": 35.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "mw",
+"expr": "m*eye/100"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "The percentage of water in different structures of the human body is given in the context above.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "The mean mass of a human eye is {m} g.\n\nUsing the information given about the percentage of water in the eye, calculate the mass of water in a human eye.\n\nGive your answer to two significant figures.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "mass of water =",
+"unit": "g",
+"figure": 0,
+"working": "{m} * {eye} / 100",
+"mark_points": [
+"{m} x {eye}/100 = {mw:.3g}",
+"correct rounding to 2 significant figures: {mw:.2g}"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Describe the importance of water in the human body.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any three from: reference to solvent / described; for digestion / named example; for excretion / named example",
+"for transport / named example; temperature regulation",
+"support, cells / tissues; AVP"
+]
+},
+{
+"label": "(b)",
+"text": "Cholera is a disease caused by a pathogen in contaminated water. The cholera pathogen is a bacterial cell with a long flagellum, an outer cell wall, a cell membrane just inside the wall (structure L), coiled DNA in the centre, small circular plasmids, and small black dots in the cytoplasm (structure M).",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "State the name of structures L (the layer just inside the cell wall) and M (the small black dots in the cytoplasm).",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"L cell membrane",
+"M ribosome"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Identify two features of the cholera pathogen described that are typical of prokaryotes.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any two from: cell wall / circular DNA / plasmid(s) / AVP",
+"second correct feature from the list"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "State the type of pathogen that causes cholera.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"bacterium"
+]
+},
+{
+"label": "(b)(iv)",
+"text": "The scientific name for the pathogen that causes cholera is Vibrio cholerae.\n\nState the genus name for this pathogen.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Vibrio"
+]
+},
+{
+"label": "(b)(v)",
+"text": "Explain how the cholera pathogen causes dehydration of the human body.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"cholera produces a toxin that causes secretion of chloride ions into the (small) intestine / gut or out of the small intestine cells",
+"causing osmotic movement of water into the gut / (small) intestine or out of the (small intestine) cells",
+"causing diarrhoea / described"
+]
+},
+{
+"label": "(b)(vi)",
+"text": "Complete the sentences about the use of plasmids in genetic modification.\n\nDuring genetic modification, human DNA and plasmid DNA are cut with a restriction enzyme. This creates ........ which are joined together using an enzyme called ........ . The modified plasmid containing the human gene is called a ........ plasmid.",
+"marks": 3,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"sticky ends",
+"(DNA) ligase",
+"recombinant"
+]
+}
+]
+}
+},
+"p4-574": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Norovirus is transmitted from person to person in four ways. The percentages of people who catch norovirus by each route are: contaminated food {food}%, contaminated water {water}%, contaminated surfaces {surf}%, and direct contact with an infected person (the remaining percentage). The percentages add up to 100%.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "food",
+"original": 54.0,
+"lo": 40.0,
+"hi": 60.0,
+"decimals": 0
+},
+{
+"name": "water",
+"original": 11.0,
+"lo": 5.0,
+"hi": 20.0,
+"decimals": 0
+},
+{
+"name": "surf",
+"original": 9.0,
+"lo": 5.0,
+"hi": 15.0,
+"decimals": 0
+},
+{
+"name": "total",
+"original": 300.0,
+"lo": 100.0,
+"hi": 600.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "direct",
+"expr": "100 - food - water - surf"
+},
+{
+"name": "nwater",
+"expr": "total * water / 100"
+}
+],
+"constraints": [
+"food + water + surf < 90"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Pathogens are disease-causing organisms.\n\nDescribe how gastric juice in the stomach helps to defend the body against pathogens in food.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"contains (hydrochloric) acid",
+"kills pathogens / AW"
+]
+},
+{
+"label": "(b)",
+"text": "Norovirus is a pathogen that affects the stomach and intestines, causing vomiting and diarrhoea. The information about how norovirus is transmitted from person to person is given above.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Using the information given, calculate the percentage of people that catch norovirus by direct contact with an infected person.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "100 - {food} - {water} - {surf}",
+"mark_points": [
+"{direct:.3g} (%)"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "In one area, {total} people caught norovirus.\n\nUsing the information given, calculate how many of the {total} people caught the virus from contaminated water.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "people",
+"figure": 0,
+"working": "{total} * {water} / 100",
+"mark_points": [
+"{nwater:.3g}"
+]
+},
+{
+"label": "(c)",
+"text": "Describe ways to prevent the indirect transmission of norovirus.",
+"marks": 4,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"wash hands / personal hygiene",
+"clean water supply / boil water",
+"cook food before eating / wash the food / hygienic food preparation",
+"no infected persons near food preparation / cleaning utensils / cleaning surfaces / refrigeration or cover food / treat waste or sewage / AVP"
+]
+},
+{
+"label": "(d)",
+"text": "Some viruses are transmitted through the air.\n\nState one body defence that may prevent a virus in the air from reaching the lungs.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any one from: mucus / nose hairs / cilia / ciliated cells"
+]
+},
+{
+"label": "(e)",
+"text": "Some bacteria are pathogens.\n\nA bacterium is an elongated rounded cell. Structure A is the outer layer around the edge of the cell. Structure B is the jelly-like material filling the interior of the cell, in which the tangled looped strand lies. Structure C is a small ring of DNA separate from the main strand.\n\nIdentify the structures A, B and C.",
+"marks": 3,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"A cell wall",
+"B cytoplasm",
+"C plasmid"
+]
+}
+]
+}
+},
+"p4-624": {
+"status": "could not make variants: part (b)(i) asks the student to complete Table 1, but the table has no empty cells",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A box on a yoghurt pot lists the nutritional information for 100 g of a type of yoghurt: carbohydrate {carb} g, fat {fat} g, fibre 0.0 g, protein {prot} g.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "carb",
+"original": 4.7,
+"lo": 3.5,
+"hi": 8.0,
+"decimals": 1
+},
+{
+"name": "fat",
+"original": 3.3,
+"lo": 1.0,
+"hi": 6.0,
+"decimals": 1
+},
+{
+"name": "prot",
+"original": 3.5,
+"lo": 2.5,
+"hi": 6.0,
+"decimals": 1
+},
+{
+"name": "eaten",
+"original": 200.0,
+"lo": 100.0,
+"hi": 300.0,
+"decimals": 0
+},
+{
+"name": "target",
+"original": 45.0,
+"lo": 40.0,
+"hi": 60.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "p_yog",
+"expr": "prot*eaten/100"
+},
+{
+"name": "p_extra",
+"expr": "target - prot*eaten/100"
+}
+],
+"constraints": [
+"target > prot*eaten/100 + 5"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Yoghurt can be made by adding the bacteria Lactobacillus bulgaricus to milk.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State the genus name for these bacteria.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Lactobacillus"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "State two reasons why bacteria are useful in biotechnology processes such as making yoghurt.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Any two from: rapid reproduction rate",
+"ability to make complex molecules; AVP (e.g. no / low ethical concerns)"
+]
+},
+{
+"label": "(b)",
+"text": "The nutritional information for 100 g of the yoghurt is given in the box described above.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "A person wants to eat {target} g of protein. The person ate {eaten} g of yoghurt. Using the nutritional information, calculate the mass of protein the person needs to eat, in addition to the yoghurt, to reach {target} g of protein.",
+"marks": 2,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "g",
+"figure": 0,
+"working": "{target} - {prot} * {eaten} / 100",
+"mark_points": [
+"mass of protein in {eaten} g of yoghurt = {p_yog:.3g} g",
+"mass of additional protein = {p_extra:.3g} g"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "State the importance of fats in the diet.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Stores or source of energy / protects organs / insulation / AVP"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Yoghurt does not contain fibre. State one principal dietary source of fibre.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Whole grain products / fruit / vegetables / beans / nuts / AVP"
+]
+},
+{
+"label": "(c)",
+"text": "Yeast is another microorganism that is used in biotechnology. Anaerobic respiration in yeast is used in bread-making.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "State the word equation for anaerobic respiration in yeast.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"glucose →",
+"alcohol + carbon dioxide (accept products in either order; accept ethanol for alcohol)"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Describe the role of anaerobic respiration in yeast during bread-making.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Carbon dioxide gas makes the dough rise / AW"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "State one other use of yeast in biotechnology.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Production of biofuel / AVP (e.g. brewing / fermentation)"
+]
+}
+]
+}
+},
+"p4-640": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Chickens are birds that are bred by farmers to produce eggs and meat. Modern farmed chickens are very different from the red junglefowl that is their wild ancestor.\n\nTable 2.1 describes some of the characteristics of red junglefowl and farmed chickens.",
+"table": [
+[
+"type of bird",
+"mean body mass/g",
+"mean number of eggs per year",
+"mean mass of pectoral muscle/g",
+"mean age at maturity/days"
+],
+[
+"red junglefowl",
+"{m_rj}",
+"{e_rj}",
+"{p_rj}",
+"{a_rj}"
+],
+[
+"chicken",
+"{m_ch}",
+"{e_ch}",
+"{p_ch}",
+"{a_ch}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "m_rj",
+"original": 775.0,
+"lo": 600.0,
+"hi": 950.0,
+"decimals": 0
+},
+{
+"name": "m_ch",
+"original": 4090.0,
+"lo": 3200.0,
+"hi": 4900.0,
+"decimals": 0
+},
+{
+"name": "e_rj",
+"original": 12.0,
+"lo": 8.0,
+"hi": 20.0,
+"decimals": 0
+},
+{
+"name": "e_ch",
+"original": 160.0,
+"lo": 120.0,
+"hi": 220.0,
+"decimals": 0
+},
+{
+"name": "p_rj",
+"original": 91.0,
+"lo": 70.0,
+"hi": 115.0,
+"decimals": 0
+},
+{
+"name": "p_ch",
+"original": 437.0,
+"lo": 350.0,
+"hi": 520.0,
+"decimals": 0
+},
+{
+"name": "a_rj",
+"original": 142.0,
+"lo": 110.0,
+"hi": 170.0,
+"decimals": 0
+},
+{
+"name": "a_ch",
+"original": 59.0,
+"lo": 40.0,
+"hi": 80.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "diff",
+"expr": "m_ch - m_rj"
+},
+{
+"name": "pc",
+"expr": "(m_ch - m_rj) / m_rj * 100"
+}
+],
+"constraints": [
+"m_ch > m_rj",
+"a_ch < a_rj"
+],
+"parts": [
+{
+"label": "(a)(i)",
+"text": "Using Table 2.1, calculate the percentage change in the mean body mass from the red junglefowl to the chicken.\n\nGive your answer to three significant figures.\n\nSpace for working.",
+"marks": 3,
+"answer": "value",
+"lines": 3,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "({m_ch} - {m_rj}) / {m_rj} * 100",
+"mark_points": [
+"MP1 correct selection of data i.e. {m_ch} and {m_rj} OR {diff:.0f} and {m_rj}",
+"MP2 correct calculation to any number of significant figures e.g. (({m_ch} - {m_rj}) ÷ {m_rj}) × 100 = {pc:.6g}",
+"MP3 correct rounding to three significant figures: {pc:.3g} (%); ecf from previous MP"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Suggest reasons why farmers have selectively bred chickens to reach maturity faster than red junglefowl.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any two from: chickens can produce eggs sooner / at an earlier age / younger; chickens reach saleable size / have more meat sooner / at an earlier age",
+"chickens can produce chicks / offspring sooner / at an earlier age; increased profit; AVP e.g. to meet (high) demand for human consumption"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Describe how a farmer could breed chickens with a larger body mass.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"breed / cross chickens with the large(st) body mass together",
+"select offspring with the large(st) body mass to breed together",
+"(this process is) repeated for (many) generations; AVP e.g. ref. to artificial insemination"
+]
+},
+{
+"label": "(b)",
+"text": "Chicken faeces can be used as a fertiliser.\n\nChicken faeces spread on agricultural land near lakes can act as a pollutant, and cause the destruction of the freshwater habitat.\n\nExplain how the use of chicken faeces near freshwater lakes can lead to habitat destruction.",
+"marks": 6,
+"answer": "lines",
+"lines": 8,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"run-off / washed into freshwater",
+"chicken manure contains (increased availability of) nitrate / (mineral) ions; eutrophication",
+"increased / rapid growth of producers",
+"increased decomposition of dead producers; increased aerobic respiration by decomposers",
+"reduction in (dissolved) oxygen (in water)",
+"death / migration of (named aquatic) organisms requiring (dissolved) oxygen; AVP e.g. algal bloom blocks light / spread of diseases from faeces in water"
+]
+},
+{
+"label": "(c)",
+"text": "Chicken waste contains a substance that is similar to urea.\n\nExplain how urea is made in humans.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"deamination",
+"of excess amino acids",
+"in the liver; the removal of the nitrogen-containing part (of the amino acid)"
+]
+}
+]
+}
+}
+}
