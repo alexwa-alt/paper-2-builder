@@ -72,11 +72,29 @@ window.Vault = (() => {
     return JSON.parse(new TextDecoder().decode(plain));
   }
 
+  // GitHub Pages sometimes answers a busy moment with 429 or a 5xx (a staff login asks for a few hundred small files at once): those
+  // are tried again after a short wait, a few times, before the failure is reported. A missing file (404) is an answer, not a fault.
+  const RETRY_WAIT_MS = 400, TRIES = 4;
   async function fetchBytes(url) {
-    const r = await fresh(url);
-    if (r.status === 404) return null;
-    if (!r.ok) throw new Error(`Could not load ${url} (error ${r.status}).`);
-    return new Uint8Array(await r.arrayBuffer());
+    let r = null, failure = "";
+    for (let n = 1; n <= TRIES; n++) {
+      try { r = await fresh(url); failure = ""; } catch (e) { r = null; failure = "no connection"; }
+      if (r && r.status === 404) return null;
+      if (r && r.ok) return new Uint8Array(await r.arrayBuffer());
+      if (r && r.status !== 429 && r.status < 500) break;          // another kind of refusal: not worth repeating
+      if (r) failure = `error ${r.status}`;
+      if (n < TRIES) await new Promise((done) => setTimeout(done, RETRY_WAIT_MS * 2 ** (n - 1) + Math.random() * 200));
+    }
+    throw new Error(`Could not load ${url} (${failure || `error ${r.status}`}).`);
+  }
+  // Run async jobs a few at a time, not all at once.
+  async function inBatches(jobs, size = 8) {
+    const out = [];
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(size, jobs.length) }, async () => {
+      while (next < jobs.length) { const i = next++; out[i] = await jobs[i](); }
+    }));
+    return out;
   }
 
   async function fetchJSON(url) {
@@ -184,14 +202,14 @@ window.Vault = (() => {
           const name = `${bank}/${f}`, hash = meta.hashes?.[bank]?.[f];
           const known = sections.get(name);
           if (hash && known && known.hash === hash) { b.drafts.push(...known.drafts); continue; }
-          jobs.push(fetchJSON(`data/staff/drafts/${bank}/${encodeURIComponent(f)}.enc`).then((d) => {
+          jobs.push(() => fetchJSON(`data/staff/drafts/${bank}/${encodeURIComponent(f)}.enc`).then((d) => {
             const ds = d?.drafts || [];
             if (hash) sections.set(name, { hash, drafts: ds });
             b.drafts.push(...ds);
           }));
         }
       }
-      await Promise.all(jobs);
+      await inBatches(jobs);
       const num = (d) => +(String(d.id).match(/(\d+)$/) || [0, 0])[1];
       for (const b of Object.values(out.banks)) b.drafts.sort((a, c) => num(a) - num(c));
       return out;

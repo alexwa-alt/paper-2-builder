@@ -5,11 +5,11 @@ import { join } from "node:path";
 import vm from "node:vm";
 
 const [dir, password, apiDir] = process.argv.slice(2);
-const apiCalls = [], rawCalls = [];
+const apiCalls = [], rawCalls = [], flaky = {}, flakyCalls = [];
 const memory = {};
 const context = {
   window: {}, crypto: globalThis.crypto, atob, btoa, TextEncoder, TextDecoder, Uint8Array, JSON, String, Promise,
-  Blob, Response, URL, CompressionStream, DecompressionStream, CustomEvent: class {},
+  Blob, Response, URL, CompressionStream, DecompressionStream, CustomEvent: class {}, setTimeout,
   localStorage: { getItem: (k) => memory[k] ?? null, setItem: (k, v) => { memory[k] = v; }, removeItem: (k) => { delete memory[k]; } },
   fetch: async (url, init) => {
     if (String(url).startsWith("https://api.github.com/repos/owner/repo/contents/")) {      // GitHub's API: files straight from the repository
@@ -29,6 +29,8 @@ const context = {
       return { ok: true, status: 200, arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length) };
     }
     const path = join(dir, decodeURIComponent(url.split("?")[0]));
+    flaky[path] = (flaky[path] || 0) + 1;                                   // the site is busy: the first answers for a file are 503
+    if (url.includes("drafts/physics-p2/") && flaky[path] <= 2) { flakyCalls.push(path); return { ok: false, status: 503 }; }
     if (!existsSync(path)) return { ok: false, status: 404 };
     const bytes = readFileSync(path);
     return { ok: true, status: 200, json: async () => JSON.parse(bytes.toString("utf8")),
@@ -62,7 +64,8 @@ const altImg = await Vault.imageURL("data/staff/alternatives/images/physics-p4/a
 const altImgOnSite = await Vault.imageURL("data/staff/alternatives/images/physics-p4/bbb-q1.enc");   // only on the site: fallback
 const altBytes = Buffer.from(await (await fetch(altImg)).arrayBuffer()).toString("latin1");
 const altSiteBytes = Buffer.from(await (await fetch(altImgOnSite)).arrayBuffer()).toString("latin1");
-const results = { onlyInRepo, published, nowhere, altOnlyInRepo, bank, bankPublishedOnly, altBytes, altSiteBytes, rawCalls, apiCalls, calls };
+
+const results = { flakyTries: flakyCalls.length, onlyInRepo, published, nowhere, altOnlyInRepo, bank, bankPublishedOnly, altBytes, altSiteBytes, rawCalls, apiCalls, calls };
 Vault.logout();
 const resumedAfterLogout = await Vault.resume();
 console.log(JSON.stringify({ wrong, ok, token: (await Vault.unlock(password, true)) && Vault.token, drafts, sealed,

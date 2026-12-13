@@ -134,6 +134,7 @@ def test_browser_and_python_agree(staff, tmp_path):
     assert result["private"]["questions"][0]["status"] == "reserved"
     assert result["image"] == "\x89PNG fake image"
     got = result["results"]
+    assert got["flakyTries"] == 2, "a busy site (503) is tried again, so the drafts still load"
     assert got["onlyInRepo"] == {"order": ["fresh"]}, "a result not yet published is read through GitHub's API"
     assert got["published"] == {"order": ["published"]}
     assert got["nowhere"] is None
