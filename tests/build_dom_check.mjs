@@ -79,6 +79,17 @@ await page.click(".wiz-next");
 eq(await vis(page, ".wiz-field-error:not([hidden])"), true, "some topics needs a topic");
 const labels = await page.locator(".wiz-option").allInnerTexts();
 if (!labels.some((t) => /Motion/i.test(t))) problems.push(`topic list should include Motion: ${labels.join(" | ")}`);
+// Subtopics: each unit has a heading, a "whole unit" choice and its subtopics under it.
+ok((await page.locator(".wiz-group-head").count()) >= 2, "the topic list is grouped by unit");
+ok(labels.some((t) => /Whole unit/.test(t)), "each unit can be chosen whole");
+ok(labels.some((t) => /^1\.2 /.test(t.trim())), `a subtopic such as 1.2 is on offer: ${labels.slice(0, 6).join(" | ")}`);
+await page.locator(".wiz-option", { hasText: /^\s*1\.2 / }).first().click();
+await page.click(".wiz-next");
+await page.waitForSelector(".wiz-title:has-text('What should be in the test?')");
+eq(await page.evaluate(() => [...document.querySelectorAll("#u-topics [data-usec]:checked")].map((b) => b.dataset.usec)), ["1.2"], "one subtopic ticks only that subtopic in the builder");
+await page.click(".wiz-back");
+await page.waitForSelector(".wiz-title:has-text('What has been taught?')");
+await page.locator(".wiz-option", { hasText: /^\s*1\.2 / }).first().click();         // untick it again
 await page.locator(".wiz-option", { hasText: "Motion" }).first().click();
 await page.click(".wiz-next");
 

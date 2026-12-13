@@ -40,7 +40,7 @@ await page.evaluate(() => {
       { id: "versions", title: "Versions", skip: (a) => !a.several, fields: [
         { type: "select", name: "v", label: "How many", options: [{ value: 1, label: "One" }, { value: 2, label: "Two" }] }] },
       { id: "topics", title: "Topics", fields: [{ type: "multi", name: "topics", label: "Topics", min: 1,
-        options: ["A", "B", "C", "D"].map((x) => ({ value: x, label: "Topic " + x })) }] },
+        options: ["A", "B", "C", "D"].map((x) => ({ value: x, label: "Topic " + x, group: x < "C" ? "First half" : "Second half" })) }] },
       { id: "confirm", title: "Check and build", fields: [{ type: "summary", rows: (a) => [["Paper", a.kind], ["Topics", a.topics || []], ["Questions", a.count]] }] },
     ],
     onFinish: async (a) => { await new Promise((r) => setTimeout(r, 50)); if (window.failOnce) { window.failOnce = false; throw new Error("network down"); } window.finished = a; return { n: 3 }; },
@@ -110,6 +110,7 @@ eq(await visible(".wiz-notice"), true, "resume notice is shown");
 // Multi-choice: Tick all appears for 4+ options.
 await page.click(".wiz-next");
 eq(await text(".wiz-field-error:not([hidden])"), "Please choose at least 1 for “Topics”.", "multi min message");
+eq(await page.locator(".wiz-group-head").allInnerTexts(), ["First half", "Second half"], "an option's group gives a heading above its first option");
 await page.click("text=Tick all");
 eq(await page.locator(".wiz-option input:checked").count(), 4, "Tick all");
 await page.click("text=Clear");

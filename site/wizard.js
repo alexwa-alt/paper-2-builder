@@ -358,6 +358,8 @@
       const opts = optionsOf(f);
       m.inputs = [];
       opts.forEach((o, i) => {
+        // An option can name a group; the first option of each group gets a heading above it (the topic list: unit, then subtopics).
+        if (o.group && (i === 0 || opts[i - 1].group !== o.group)) list.append(h("div", { class: "wiz-group-head", text: o.group }));
         const input = h("input", { type: multi ? "checkbox" : "radio", name, value: String(i) });
         const cur = machine.get(f.name);
         input.checked = multi ? Array.isArray(cur) && cur.includes(o.value) : cur === o.value;

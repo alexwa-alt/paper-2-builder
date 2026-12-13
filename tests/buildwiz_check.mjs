@@ -209,4 +209,16 @@ eq(B.firstLookMs(180000, 30000), 144000, "a long job is not polled early");
   eq(r.ok, true, "the rewrites finish");
   eq(reports, ["rewrites: 1 of 5 questions written", "rewrites: 2 of 5 questions written"], "progress is reported while waiting");
 }
+
+// Topics and subtopics: a unit is offered whole, with its subtopics under it.
+{
+  const opts = B.topicOptions([{ num: "2", title: "Thermal", count: 20, sections: [{ code: "2.1", title: "States", count: 9 }, { code: "2.2", title: "Heat", count: 11 }] },
+                              { num: "3", title: "Waves", count: 5 }]);
+  eq(opts.map((o) => o.value), ["2", "2.1", "2.2", "3"], "a unit, then its subtopics, then the next unit");
+  eq(opts.map((o) => o.group), ["2 Thermal", "2 Thermal", "2 Thermal", "3 Waves"], "grouped by unit");
+  eq(opts[0].label, "Whole unit: Thermal", "the whole unit is a choice of its own");
+  eq(B.topicsText(["2", "2.1", "2.2"]), "1 whole unit and 2 subtopics", "what was chosen, in words");
+  eq(B.topicsText(["2.1"]), "1 subtopic", "one subtopic");
+  eq(B.topicsText(["2", "3"]), "2 whole units", "whole units only");
+}
 console.log(JSON.stringify({ problems }));

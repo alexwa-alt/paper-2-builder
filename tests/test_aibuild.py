@@ -314,3 +314,24 @@ def test_mixed_leak_scan_sees_answers_across_papers():
     pool["B/b1"]["text"] = "A car moves with a constant velocity of 12 m/s. Describe its motion."
     hits = check.leak_candidates(["A/a1", "B/b1"], pool, common=set())
     assert hits and hits[0]["from"] == "A/a1" and hits[0]["to"] == "B/b1" and hits[0]["token"] == "velocity"
+
+
+def test_mixed_build_accepts_ids_the_ai_wrote_without_their_bank():
+    """Live failure: asked for "physics-p4/p4-158", the AI answered "p4-158", so the whole Paper 4 part counted as unknown
+    questions and both builds fell back to the quick draft. The builder now completes the id from the part's bank."""
+    pool, parts = mixed_pool(), mixed_parts()
+    short_review = {"concerns": [{"ids": ["b1", "b3"], "kind": "giveaway", "explanation": "b1 gives b3 away.", "replace": "b3"}]}
+    engine = FakeEngine([selection(["a2", "A/a1"]), selection(["b3", "b1"]), short_review])
+    result = build.build(engine, pool, [], {}, parts=parts, max_rounds=1)
+    assert not result["fallback"], result["why"]
+    assert result["order"] == ["A/a2", "A/a1", "B/b3", "B/b1"]
+    assert result["concerns"] and result["concerns"][0]["ids"] == ["B/b1", "B/b3"] and result["concerns"][0]["replace"] == "B/b3"
+    assert set(result["reasons"]) == set(result["order"])
+
+
+def test_resolve_id_never_guesses_between_banks():
+    pool = {"A/q1": {}, "B/q1": {}, "B/q2": {}}
+    assert build.resolve_id("q2", pool) == "B/q2"                    # only one question has that short form
+    assert build.resolve_id("q1", pool) == "q1"                      # two do: not guessed, stays unknown
+    assert build.resolve_id("q1", pool, "B") == "B/q1"               # unless the bank being chosen for says which
+    assert build.resolve_id("A/q1", pool, "B") == "A/q1" and build.resolve_id("zzz", pool, "B") == "zzz"

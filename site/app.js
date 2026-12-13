@@ -384,10 +384,14 @@
     for (const b of state.available) if (!state.cache[b.key]) await loadBank(b);
     if (!treeKey || !state.cache[treeKey]) buildUnitTree();
   }
-  // Tick the topics (chapter numbers; null for the whole syllabus) in the builder's topic list.
+  // Tick the topics in the builder's topic list: a list of unit numbers ("2": the whole unit) and/or subtopic codes ("2.1"), or
+  // null for the whole syllabus.
   function buildTick(chapters) {
     const want = chapters ? new Set(chapters.map(String)) : null;
-    document.querySelectorAll("#u-topics [data-usec]").forEach((b) => { b.checked = !want || want.has(b.dataset.usec.split(".")[0]); });
+    document.querySelectorAll("#u-topics [data-usec]").forEach((b) => {
+      const code = b.dataset.usec;
+      b.checked = !want || want.has(code) || want.has(code.split(".")[0]);
+    });
     syncUnitChapterBoxes();
     $("#u-tier").value = "";
     state.f = emptyFilters();
@@ -400,7 +404,8 @@
     data.questions.forEach((q) => { if (!q.reserved || state.staff) counts[q.effSection] = (counts[q.effSection] || 0) + 1; });
     const chapters = data.chapters.map((ch) => {
       const secs = liveSections(treeKey).filter((x) => String(x.chapter) === String(ch.num));
-      return { num: String(ch.num), title: ch.title, count: secs.reduce((n, x) => n + (counts[x.code] || 0), 0), live: secs.length };
+      return { num: String(ch.num), title: ch.title, count: secs.reduce((n, x) => n + (counts[x.code] || 0), 0), live: secs.length,
+        sections: secs.map((x) => ({ code: x.code, title: x.title, count: counts[x.code] || 0 })).filter((x) => x.count) };
     }).filter((c) => c.live).map(({ live, ...c }) => c);
     const variants = !!(state.staff && window.Vault && Vault.unlocked && state.subject.banks.some((b) => AltAI.BANKS.includes(b.key)));   // the AI can rewrite questions of this subject
     return { chapters, variants, papers: Object.fromEntries(PAPER_KINDS.map((k) => [k, !!bankForKind(k)])) };

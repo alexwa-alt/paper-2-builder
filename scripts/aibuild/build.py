@@ -12,14 +12,29 @@ from aibuild import choose, clashes
 from aibuild.check import check_paper, check_parts, common_tokens, leak_candidates, overlap_hints
 
 
+def resolve_id(i, valid, bank=None):
+    """The id the builder uses for one the AI wrote. In a MIXED paper ids carry their bank ("physics-p4/p4-12") and the AI often
+    writes only the short form ("p4-12"), especially when the bank's name repeats the id's prefix. Complete it from the bank being
+    chosen for, or from the one question that has that short form; otherwise return it unchanged (and so unknown)."""
+    i = str(i).strip()
+    if i in valid:
+        return i
+    if bank and f"{bank}/{i}" in valid:
+        return f"{bank}/{i}"
+    found = [v for v in valid if v.endswith("/" + i)]
+    return found[0] if len(found) == 1 else i
+
+
 def _concern_dicts(concerns, valid):
     """Concerns with every id known, as plain dicts."""
     out = []
     for c in concerns:
-        ids = [i for i in c.ids if i in valid]
+        ids = [resolve_id(i, valid) for i in c.ids]
+        ids = [i for i in ids if i in valid]
+        replace = resolve_id(c.replace, valid) if c.replace else ""
         if ids:
             out.append({"ids": ids, "kind": c.kind, "explanation": c.explanation.strip(),
-                        "replace": c.replace if c.replace in valid else ""})
+                        "replace": replace if replace in valid else ""})
     return out
 
 
@@ -95,18 +110,18 @@ def choose_parts(engine, pool, parts, note, recs=None):
         prompt = choose.select_prompt(items, part["target"], part.get("quotas"), note, part=(n, len(parts), part["bank"]),
                                       earlier=earlier, avoid=_avoid(recs, short, order))
         chosen = engine.ask(prompt, choose.Selection)
-        mine = list(chosen.order)
+        mine = [resolve_id(i, pool, part["bank"]) for i in chosen.order]
         problems = check_paper(mine, pool, short, part["target"], part.get("quotas")) + clashes.problems(order + mine, recs)
         if problems:
             again = prompt + ["Your previous choice broke these rules, so choose again and meet every rule:\n"
                               + "\n".join(f"- {p}" for p in problems)]
             chosen = engine.ask(again, choose.Selection, light=True)
-            mine = list(chosen.order)
+            mine = [resolve_id(i, pool, part["bank"]) for i in chosen.order]
             problems = check_paper(mine, pool, short, part["target"], part.get("quotas")) + clashes.problems(order + mine, recs)
         if problems:
             return order, reasons, unfixed, [f"{part['bank']}: {p}" for p in problems]
         order += mine
-        reasons.update({r.id: r.reason for r in chosen.reasons if r.id in mine})
+        reasons.update({resolve_id(r.id, pool, part["bank"]): r.reason for r in chosen.reasons if resolve_id(r.id, pool, part["bank"]) in mine})
         unfixed += list(chosen.unfixed)
     return order, reasons, unfixed, []
 

@@ -54,6 +54,16 @@
     return parts.join(", ");
   }
   // The typical size of the method questions on offer (the middle one), to add to the total.
+  // The topic list: each unit with a "whole unit" choice and its subtopics under it (values "2" and "2.1").
+  const topicOptions = (chapters) => chapters.flatMap((c) => [
+    { value: String(c.num), group: `${c.num} ${c.title}`, label: `Whole unit: ${c.title}`, description: plural(c.count, "question") },
+    ...(c.sections || []).map((s) => ({ value: s.code, group: `${c.num} ${c.title}`, label: `${s.code} ${s.title}`, description: plural(s.count, "question") })),
+  ]);
+  // What was chosen, in words: "2 units and 3 subtopics".
+  const topicsText = (values) => {
+    const units = values.filter((v) => !String(v).includes(".")).length, subs = values.length - units;
+    return [units ? plural(units, "whole unit") : "", subs ? plural(subs, "subtopic") : ""].filter(Boolean).join(" and ");
+  };
   const methodMarksOf = (m) => (m && m.marks && m.marks.length ? [...m.marks].sort((x, y) => x - y)[Math.floor(m.marks.length / 2)] : 0);
 
   // When to look for a result the first time: 80% of the usual wait seen on this browser (a result is never there sooner than a job's
@@ -155,7 +165,10 @@
               let r = null;
               try { r = await host.aiPoll(handle); } catch { r = null; }          // a network blip: try again
               if (r) {
-                if (!r.ok) throw new Error(`The AI could not build the paper${r.error ? ": " + r.error : ""}.`);
+                if (!r.ok) {
+                  const why = r.error || (r.why || []).slice(0, 2).join("; ");       // the job's own reason, so the failure can be understood
+                  throw new Error(`The AI could not build the paper${why ? ": " + why : ""}.`);
+                }
                 // Only what the later screens need is kept in saved progress.
                 const took = Date.now() - (handle.since || Date.now());
                 T.add("aibuild", took);
@@ -223,12 +236,13 @@
               type: "choice", name: "scope", label: "Which topics?", default: "all", layout: "list",
               options: [
                 { value: "all", label: "The whole syllabus" },
-                { value: "some", label: "Only some topics", description: "You choose them next." },
+                { value: "some", label: "Only some topics", description: "Choose whole units, or just the subtopics you have taught." },
               ],
             },
             {
-              type: "multi", name: "chapters", label: "Topics", min: 1, show: (a) => a.scope === "some",
-              options: (a) => ((catalogs[a.subject] || {}).chapters || []).map((c) => ({ value: String(c.num), label: `${c.num} ${c.title}`, description: plural(c.count, "question") })),
+              type: "multi", name: "chapters", label: "Topics and subtopics", min: 1, show: (a) => a.scope === "some",
+              hint: "Tick a whole unit, or only some of its subtopics.",
+              options: (a) => topicOptions((catalogs[a.subject] || {}).chapters || []),
             },
           ],
         },
@@ -436,7 +450,7 @@
               const usingAI = aiUseful(a) && a.use !== "draft" && r && !r.skipped;
               return [
                 ["Subject", subject],
-                ["Topics", chapters ? plural(chapters.length, "topic") : "The whole syllabus"],
+                ["Topics", chapters ? topicsText(chapters) : "The whole syllabus"],
                 ["In the test", describe(sizes, a.method) || "Nothing yet"],
                 ...(a.versions === "yes" ? [["Versions", `${num(a.alts) + 1} (A to ${String.fromCharCode(65 + num(a.alts))}): ${[a.shuffle ? "shuffled" : "", a.numbers ? "new numbers" : "", a.context ? "new context" : ""].filter(Boolean).join(", ")}`]] : []),
                 ["Questions chosen by", usingAI ? "The AI (checked for give-aways)" : "The quick draft"],
@@ -503,7 +517,7 @@
     });
   }
 
-  const api = { firstLookMs, definition, register, describe, methodMarksOf, sizesOf, PAPERS };
+  const api = { topicOptions, topicsText, firstLookMs, definition, register, describe, methodMarksOf, sizesOf, PAPERS };
   if (typeof module === "object" && module.exports) module.exports = api;
   else { root.WzBuild = api; if (root.Hub && root.Wizard) register(root.Hub, root.Wizard); }
 })(typeof window !== "undefined" ? window : globalThis);
