@@ -1,0 +1,1720 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 12,
+   "applicable": 10,
+   "not_applicable": {
+    "Answer is a biological fact (zygote is diploid); no calculation, and chromosome ": 1,
+    "Answer relies on biological reasoning (diploid zygote), not a calculation from g": 1
+   },
+   "got_enough": 10,
+   "variants_written": 31,
+   "variants_ok": 18,
+   "solver_agree": 18,
+   "solver_uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.12,
+   "reasons": [
+    [
+     "the correct option moved to another letter",
+     4
+    ],
+    [
+     "the correct answer is (almost) the same number as the original's",
+     3
+    ],
+    [
+     "duplicate of another variant",
+     3
+    ],
+    [
+     "no quantity changed by at least 10%",
+     2
+    ],
+    [
+     "solver: The question text omits the actual question line ('What is the actual length of the insect?'), though ",
+     1
+    ],
+    [
+     "solver: The options A-D are listed twice (duplicated), but the content is identical and only one option is cor",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 15,
+   "applicable": 1,
+   "not_applicable": {
+    "Tests recall of DNA complementary base pairing; any new context would still be D": 1,
+    "Tests recall of the named process of transpiration and its structures; changing ": 1,
+    "Tests recall of a specific biological fact (lactic acid removal in the liver by ": 1,
+    "Tests recall of a specific biology concept (clones are genetically identical, so": 1,
+    "Tests recall of the named example sickle cell anaemia and its link to malaria re": 1,
+    "Tests recall of the specific effect of deforestation on atmospheric carbon dioxi": 1,
+    "Tests recall of a specific organ (small intestine) for absorption; changing the ": 1,
+    "Tests recall of a specific named process in a named organism (yeast); changing t": 1,
+    "Tests recall of named plant structures in the water pathway; changing the contex": 1,
+    "Tests recall of a named structure (alveoli) and which life characteristic it rep": 1,
+    "Tests pure recall of which blood component produces antibodies; changing context": 1,
+    "Tests recall of a named substance (lignin in xylem walls); changing the context ": 1,
+    "Tests recall of the natural selection explanation for the named giraffe example;": 1,
+    "Tests pure recall of what a gene codes for; changing the context would not chang": 1
+   },
+   "got_enough": 1,
+   "variants_written": 2,
+   "variants_ok": 2,
+   "solver_agree": 2,
+   "solver_uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.023,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "q136",
+   "original": {
+    "stem": "The diameter of an egg cell from a frog is 2.5 mm.\n\nThe diameter of an egg cell from a human is 120 μm.\n\nWhich value shows approximately how many times larger an egg cell from a frog is than an egg cell from a human?",
+    "options": [
+     "×2",
+     "×21",
+     "×48",
+     "×300"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0324,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The diameter of an egg cell from a frog is 3.0 mm.\n\nThe diameter of an egg cell from a human is 150 μm.\n\nWhich value shows approximately how many times larger an egg cell from a frog is than an egg cell from a human?",
+     "options": [
+      "×2",
+      "×20",
+      "×50",
+      "×300"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "f",
+       "old": 2.5,
+       "new": 3.0,
+       "unit": "mm"
+      },
+      {
+       "name": "h",
+       "old": 120.0,
+       "new": 150.0,
+       "unit": "μm"
+      }
+     ],
+     "expression": "f*1000/h",
+     "base": "8e56639cf6f6",
+     "prompt_v": 1,
+     "problems": [
+      "the correct answer is (almost) the same number as the original's"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The diameter of an egg cell from a frog is 1.8 mm.\n\nThe diameter of an egg cell from a human is 90 μm.\n\nWhich value shows approximately how many times larger an egg cell from a frog is than an egg cell from a human?",
+     "options": [
+      "×2",
+      "×20",
+      "×50",
+      "×200"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "f",
+       "old": 2.5,
+       "new": 1.8,
+       "unit": "mm"
+      },
+      {
+       "name": "h",
+       "old": 120.0,
+       "new": 90.0,
+       "unit": "μm"
+      }
+     ],
+     "expression": "f*1000/h",
+     "base": "8e56639cf6f6",
+     "prompt_v": 1,
+     "problems": [
+      "the correct answer is (almost) the same number as the original's"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The diameter of an egg cell from a frog is 3.6 mm.\n\nThe diameter of an egg cell from a human is 240 μm.\n\nWhich value shows approximately how many times larger an egg cell from a frog is than an egg cell from a human?",
+     "options": [
+      "×1.5",
+      "×15",
+      "×67",
+      "×864"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "f",
+       "old": 2.5,
+       "new": 3.6,
+       "unit": "mm"
+      },
+      {
+       "name": "h",
+       "old": 120.0,
+       "new": 240.0,
+       "unit": "μm"
+      }
+     ],
+     "expression": "1000*f/h",
+     "base": "8e56639cf6f6",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The diameter of an egg cell from a frog is 1.2 mm.\n\nThe diameter of an egg cell from a human is 150 μm.\n\nWhich value shows approximately how many times larger an egg cell from a frog is than an egg cell from a human?",
+     "options": [
+      "×0.8",
+      "×8",
+      "×125",
+      "×180"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "f",
+       "old": 2.5,
+       "new": 1.2,
+       "unit": "mm"
+      },
+      {
+       "name": "h",
+       "old": 120.0,
+       "new": 150.0,
+       "unit": "μm"
+      }
+     ],
+     "expression": "1000*f/h",
+     "base": "8e56639cf6f6",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The diameter of an egg cell from a frog is 1.4 mm.\n\nThe diameter of an egg cell from a human is 200 μm.\n\nWhich value shows approximately how many times larger an egg cell from a frog is than an egg cell from a human?",
+     "options": [
+      "×0.7",
+      "×7",
+      "×143",
+      "×280"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "f",
+       "old": 2.5,
+       "new": 1.4,
+       "unit": "mm"
+      },
+      {
+       "name": "h",
+       "old": 120.0,
+       "new": 200.0,
+       "unit": "μm"
+      }
+     ],
+     "expression": "1000*f/h",
+     "base": "8e56639cf6f6",
+     "prompt_v": 1,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [],
+     "solve": "agree",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "8e56639cf6f6",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q151",
+   "original": {
+    "stem": "The length of a specimen in a photograph is 45 mm. Its actual length is 25 mm.\n\nWhat is the magnification of the photograph?",
+    "options": [
+     "×0.6",
+     "×1.6",
+     "×1.8",
+     "×1125"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0058,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The length of a specimen in a photograph is 60 mm. Its actual length is 20 mm.\n\nWhat is the magnification of the photograph?",
+     "options": [
+      "×0.33",
+      "×2.0",
+      "×3.0",
+      "×1200"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 45.0,
+       "new": 60.0,
+       "unit": "mm"
+      },
+      {
+       "name": "a",
+       "old": 25.0,
+       "new": 20.0,
+       "unit": "mm"
+      }
+     ],
+     "expression": "p/a",
+     "base": "2b4cdfda75aa",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The length of a specimen in a photograph is 72 mm. Its actual length is 18 mm.\n\nWhat is the magnification of the photograph?",
+     "options": [
+      "×0.25",
+      "×3.0",
+      "×4.0",
+      "×1296"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 45.0,
+       "new": 72.0,
+       "unit": "mm"
+      },
+      {
+       "name": "a",
+       "old": 25.0,
+       "new": 18.0,
+       "unit": "mm"
+      }
+     ],
+     "expression": "p/a",
+     "base": "2b4cdfda75aa",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "2b4cdfda75aa",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q227",
+   "original": {
+    "stem": "In a length of DNA, 20% of the bases were T.\n\nWhat is the percentage of base G in this length of DNA?",
+    "options": [
+     "10%",
+     "20%",
+     "30%",
+     "80%"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0077,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "In a length of DNA, 15% of the bases were T.\n\nWhat is the percentage of base G in this length of DNA?",
+     "options": [
+      "15%",
+      "35%",
+      "30%",
+      "85%"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "T",
+       "old": 20.0,
+       "new": 15.0,
+       "unit": "%"
+      }
+     ],
+     "expression": "50-T",
+     "base": "557c59e570a2",
+     "prompt_v": 1,
+     "problems": [
+      "the correct option moved to another letter"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "In a length of DNA, 15% of the bases were T.\n\nWhat is the percentage of base G in this length of DNA?",
+     "options": [
+      "15%",
+      "25%",
+      "35%",
+      "85%"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "T",
+       "old": 20.0,
+       "new": 15.0,
+       "unit": "%"
+      }
+     ],
+     "expression": "50-T",
+     "base": "557c59e570a2",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "In a length of DNA, 28% of the bases were T.\n\nWhat is the percentage of base G in this length of DNA?",
+     "options": [
+      "22%",
+      "28%",
+      "44%",
+      "72%"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "T",
+       "old": 20.0,
+       "new": 28.0,
+       "unit": "%"
+      }
+     ],
+     "expression": "50-T",
+     "base": "557c59e570a2",
+     "prompt_v": 1,
+     "problems": [
+      "the correct option moved to another letter"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "In a length of DNA, 32% of the bases were T.\n\nWhat is the percentage of base G in this length of DNA?",
+     "options": [
+      "16%",
+      "32%",
+      "18%",
+      "68%"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "T",
+       "old": 20.0,
+       "new": 32.0,
+       "unit": "%"
+      }
+     ],
+     "expression": "50-T",
+     "base": "557c59e570a2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "557c59e570a2",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q1060",
+   "original": {
+    "stem": "Pangolins are mammals. One species of pangolin has 40 chromosomes per body cell. How many chromosomes will a sperm cell from this species of pangolin have?",
+    "options": [
+     "10",
+     "20",
+     "40",
+     "50"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0056,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "Pangolins are mammals. One species of pangolin has 36 chromosomes per body cell. How many chromosomes will a sperm cell from this species of pangolin have?",
+     "options": [
+      "9",
+      "18",
+      "36",
+      "46"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 40.0,
+       "new": 36.0,
+       "unit": ""
+      }
+     ],
+     "expression": "n/2",
+     "base": "9bf5f555752e",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "Pangolins are mammals. One species of pangolin has 48 chromosomes per body cell. How many chromosomes will a sperm cell from this species of pangolin have?",
+     "options": [
+      "12",
+      "24",
+      "48",
+      "58"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 40.0,
+       "new": 48.0,
+       "unit": ""
+      }
+     ],
+     "expression": "n/2",
+     "base": "9bf5f555752e",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "9bf5f555752e",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1078",
+   "original": {
+    "stem": "The diploid number in Ovis aries (sheep) is 54.\n\nHow many chromosomes will there be in a zygote of this species?",
+    "options": [
+     "0",
+     "27",
+     "54",
+     "108"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Answer is a biological fact (zygote is diploid); no calculation, and chromosome numbers are not changeable inputs.",
+   "variants": [],
+   "control": null,
+   "base": "67956d0a63e2"
+  },
+  {
+   "kind": "numbers",
+   "id": "q1110",
+   "original": {
+    "stem": "Before meiosis takes place, a cell has 24 chromosomes.\n\nHow many chromosomes will be found in each of the cells that are produced by meiosis?",
+    "options": [
+     "6",
+     "12",
+     "24",
+     "48"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0055,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "Before meiosis takes place, a cell has 36 chromosomes.\n\nHow many chromosomes will be found in each of the cells that are produced by meiosis?",
+     "options": [
+      "9",
+      "18",
+      "36",
+      "72"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 24.0,
+       "new": 36.0,
+       "unit": ""
+      }
+     ],
+     "expression": "n/2",
+     "base": "0643c80f639e",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "Before meiosis takes place, a cell has 14 chromosomes.\n\nHow many chromosomes will be found in each of the cells that are produced by meiosis?",
+     "options": [
+      "3.5",
+      "7",
+      "14",
+      "28"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 24.0,
+       "new": 14.0,
+       "unit": ""
+      }
+     ],
+     "expression": "n/2",
+     "base": "0643c80f639e",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "0643c80f639e",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1123",
+   "original": {
+    "stem": "The diploid number for mice is 40 chromosomes.\n\nHow many chromosomes will be in a mouse cell formed by meiosis?",
+    "options": [
+     "10",
+     "20",
+     "40",
+     "80"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0079,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The diploid number for rats is 42 chromosomes.\n\nHow many chromosomes will be in a rat cell formed by meiosis?",
+     "options": [
+      "10",
+      "21",
+      "42",
+      "84"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 40.0,
+       "new": 42.0,
+       "unit": "chromosomes"
+      }
+     ],
+     "expression": "d/2",
+     "base": "93ac65d638ec",
+     "prompt_v": 1,
+     "problems": [
+      "no quantity changed by at least 10%"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The diploid number for rabbits is 44 chromosomes.\n\nHow many chromosomes will be in a rabbit cell formed by meiosis?",
+     "options": [
+      "11",
+      "22",
+      "44",
+      "88"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 40.0,
+       "new": 44.0,
+       "unit": "chromosomes"
+      }
+     ],
+     "expression": "d/2",
+     "base": "93ac65d638ec",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The diploid number for rats is 42 chromosomes.\n\nHow many chromosomes will be in a rat cell formed by meiosis?",
+     "options": [
+      "10",
+      "21",
+      "42",
+      "84"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 40.0,
+       "new": 42.0,
+       "unit": "chromosomes"
+      }
+     ],
+     "expression": "d/2",
+     "base": "93ac65d638ec",
+     "prompt_v": 1,
+     "problems": [
+      "no quantity changed by at least 10%",
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The diploid number for rabbits is 44 chromosomes.\n\nHow many chromosomes will be in a rabbit cell formed by meiosis?",
+     "options": [
+      "11",
+      "22",
+      "44",
+      "88"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 40.0,
+       "new": 44.0,
+       "unit": "chromosomes"
+      }
+     ],
+     "expression": "d/2",
+     "base": "93ac65d638ec",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "93ac65d638ec",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q1125",
+   "original": {
+    "stem": "Cell X contains 16 chromosomes. It divides by meiosis.\n\nHow many chromosomes do each of the new cells contain?",
+    "options": [
+     "4",
+     "8",
+     "16",
+     "32"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0052,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "Cell X contains 20 chromosomes. It divides by meiosis.\n\nHow many chromosomes do each of the new cells contain?",
+     "options": [
+      "5",
+      "10",
+      "20",
+      "40"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 16.0,
+       "new": 20.0,
+       "unit": ""
+      }
+     ],
+     "expression": "n/2",
+     "base": "6c6e340858c7",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "Cell X contains 24 chromosomes. It divides by meiosis.\n\nHow many chromosomes do each of the new cells contain?",
+     "options": [
+      "6",
+      "12",
+      "24",
+      "48"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 16.0,
+       "new": 24.0,
+       "unit": ""
+      }
+     ],
+     "expression": "n/2",
+     "base": "6c6e340858c7",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "6c6e340858c7",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1179",
+   "original": {
+    "stem": "An alligator has 32 chromosomes in each of the cells of its nose.\n\nHow many chromosomes will an alligator zygote contain?",
+    "options": [
+     "16",
+     "32",
+     "46",
+     "64"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Answer relies on biological reasoning (diploid zygote), not a calculation from given values; options are not computed from changeable inputs.",
+   "variants": [],
+   "control": null,
+   "base": "f2464113840c"
+  },
+  {
+   "kind": "numbers",
+   "id": "q2341",
+   "original": {
+    "stem": "It is estimated that 90% of the energy which flows through living organisms in a food chain is lost between one trophic level and the next.\n\nThe producers in a food chain contain 1000 units of energy.\n\nHow many units will reach the quaternary consumers in the food chain?",
+    "options": [
+     "0.1 units",
+     "1 unit",
+     "10 units",
+     "100 units"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0131,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "It is estimated that 80% of the energy which flows through living organisms in a food chain is lost between one trophic level and the next.\n\nThe producers in a food chain contain 5000 units of energy.\n\nHow many units will reach the quaternary consumers in the food chain?",
+     "options": [
+      "8 units",
+      "40 units",
+      "200 units",
+      "1000 units"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 90.0,
+       "new": 80.0,
+       "unit": "%"
+      },
+      {
+       "name": "E",
+       "old": 1000.0,
+       "new": 5000.0,
+       "unit": "units"
+      }
+     ],
+     "expression": "E*(1-p/100)**4",
+     "base": "0d2ef8e37d0d",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "It is estimated that 75% of the energy which flows through living organisms in a food chain is lost between one trophic level and the next.\n\nThe producers in a food chain contain 6400 units of energy.\n\nHow many units will reach the quaternary consumers in the food chain?",
+     "options": [
+      "25 units",
+      "100 units",
+      "400 units",
+      "1600 units"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 90.0,
+       "new": 75.0,
+       "unit": "%"
+      },
+      {
+       "name": "E",
+       "old": 1000.0,
+       "new": 6400.0,
+       "unit": "units"
+      }
+     ],
+     "expression": "E*(1-p/100)**4",
+     "base": "0d2ef8e37d0d",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "0d2ef8e37d0d",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q3469",
+   "original": {
+    "stem": "The length of an insect in a diagram is 150 mm.\n\nThe magnification of the diagram is ×20.\n\nWhat is the actual length of the insect?",
+    "options": [
+     "0.13 mm",
+     "3.0 mm",
+     "7.5 mm",
+     "130 mm"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0124,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The length of an insect in a diagram is 180 mm.\n\nThe magnification of the diagram is ×30.\n\nWhat is the actual length of the insect?",
+     "options": [
+      "0.17 mm",
+      "6.0 mm",
+      "150 mm",
+      "5400 mm"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "L",
+       "old": 150.0,
+       "new": 180.0,
+       "unit": "mm"
+      },
+      {
+       "name": "M",
+       "old": 20.0,
+       "new": 30.0,
+       "unit": ""
+      }
+     ],
+     "expression": "L/M",
+     "base": "103fbf94c122",
+     "prompt_v": 1,
+     "problems": [
+      "the correct option moved to another letter"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The length of an insect in a diagram is 120 mm.\n\nThe magnification of the diagram is ×8.",
+     "options": [
+      "0.07 mm",
+      "15 mm",
+      "96 mm",
+      "960 mm"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "L",
+       "old": 150.0,
+       "new": 120.0,
+       "unit": "mm"
+      },
+      {
+       "name": "M",
+       "old": 20.0,
+       "new": 8.0,
+       "unit": ""
+      }
+     ],
+     "expression": "L/M",
+     "base": "103fbf94c122",
+     "prompt_v": 1,
+     "problems": [
+      "the correct option moved to another letter"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The length of an insect in a diagram is 120 mm.\n\nThe magnification of the diagram is ×15.\n\nWhat is the actual length of the insect?",
+     "options": [
+      "0.13 mm",
+      "1800 mm",
+      "8.0 mm",
+      "105 mm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "L",
+       "old": 150.0,
+       "new": 120.0,
+       "unit": "mm"
+      },
+      {
+       "name": "M",
+       "old": 20.0,
+       "new": 15.0,
+       "unit": "times"
+      }
+     ],
+     "expression": "L/M",
+     "base": "103fbf94c122",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The length of an insect in a diagram is 180 mm.\n\nThe magnification of the diagram is ×30.",
+     "options": [
+      "0.17 mm",
+      "5400 mm",
+      "6.0 mm",
+      "150 mm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "L",
+       "old": 150.0,
+       "new": 180.0,
+       "unit": "mm"
+      },
+      {
+       "name": "M",
+       "old": 20.0,
+       "new": 30.0,
+       "unit": "times"
+      }
+     ],
+     "expression": "L/M",
+     "base": "103fbf94c122",
+     "prompt_v": 1,
+     "problems": [
+      "solver: The question text omits the actual question line ('What is the actual length of the insect?'), though the intended meaning is clear."
+     ],
+     "notes": [],
+     "solve": "problem",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The length of an insect in a diagram is 96 mm.\n\nThe magnification of the diagram is ×12.\n\nWhat is the actual length of the insect?",
+     "options": [
+      "0.13 mm",
+      "1152 mm",
+      "8.0 mm",
+      "84 mm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "L",
+       "old": 150.0,
+       "new": 96.0,
+       "unit": "mm"
+      },
+      {
+       "name": "M",
+       "old": 20.0,
+       "new": 12.0,
+       "unit": "times"
+      }
+     ],
+     "expression": "L/M",
+     "base": "103fbf94c122",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "103fbf94c122",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q3543",
+   "original": {
+    "stem": "In ideal conditions, one species of bacterium can grow and divide every 15 minutes.\n\nIf one bacterium starts to grow and divide, what would be the increase in the number of bacteria after 90 minutes?",
+    "options": [
+     "16",
+     "32",
+     "63",
+     "127"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0226,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "In ideal conditions, one species of bacterium can grow and divide every 20 minutes.\n\nIf one bacterium starts to grow and divide, what would be the increase in the number of bacteria after 120 minutes?\nA  32\nB  64\nC  63\nD  127",
+     "options": [
+      "32",
+      "64",
+      "63",
+      "127"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 15.0,
+       "new": 20.0,
+       "unit": "minutes"
+      },
+      {
+       "name": "t",
+       "old": 90.0,
+       "new": 120.0,
+       "unit": "minutes"
+      }
+     ],
+     "expression": "2**(t/d)-1",
+     "base": "59cf8c117202",
+     "prompt_v": 1,
+     "problems": [
+      "the correct answer is (almost) the same number as the original's"
+     ],
+     "notes": [
+      "the wording changed a lot, not just the numbers"
+     ],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "In ideal conditions, one species of bacterium can grow and divide every 30 minutes.\n\nIf one bacterium starts to grow and divide, what would be the increase in the number of bacteria after 150 minutes?\nA  10\nB  32\nC  31\nD  63",
+     "options": [
+      "10",
+      "32",
+      "31",
+      "63"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 15.0,
+       "new": 30.0,
+       "unit": "minutes"
+      },
+      {
+       "name": "t",
+       "old": 90.0,
+       "new": 150.0,
+       "unit": "minutes"
+      }
+     ],
+     "expression": "2**(t/d)-1",
+     "base": "59cf8c117202",
+     "prompt_v": 1,
+     "problems": [
+      "solver: The options A-D are listed twice (duplicated), but the content is identical and only one option is correct."
+     ],
+     "notes": [
+      "the wording changed a lot, not just the numbers"
+     ],
+     "solve": "problem",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "In ideal conditions, one species of bacterium can grow and divide every 20 minutes.\n\nIf one bacterium starts to grow and divide, what would be the increase in the number of bacteria after 160 minutes?",
+     "options": [
+      "64",
+      "128",
+      "255",
+      "511"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "t",
+       "old": 90.0,
+       "new": 160.0,
+       "unit": "minutes"
+      },
+      {
+       "name": "i",
+       "old": 15.0,
+       "new": 20.0,
+       "unit": "minutes"
+      }
+     ],
+     "expression": "2**(t/i)-1",
+     "base": "59cf8c117202",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "In ideal conditions, one species of bacterium can grow and divide every 12 minutes.\n\nIf one bacterium starts to grow and divide, what would be the increase in the number of bacteria after 108 minutes?",
+     "options": [
+      "128",
+      "256",
+      "511",
+      "1023"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "t",
+       "old": 90.0,
+       "new": 108.0,
+       "unit": "minutes"
+      },
+      {
+       "name": "i",
+       "old": 15.0,
+       "new": 12.0,
+       "unit": "minutes"
+      }
+     ],
+     "expression": "2**(t/i)-1",
+     "base": "59cf8c117202",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "In ideal conditions, one species of bacterium can grow and divide every 25 minutes.\n\nIf one bacterium starts to grow and divide, what would be the increase in the number of bacteria after 250 minutes?",
+     "options": [
+      "256",
+      "512",
+      "1023",
+      "2047"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "t",
+       "old": 90.0,
+       "new": 250.0,
+       "unit": "minutes"
+      },
+      {
+       "name": "i",
+       "old": 15.0,
+       "new": 25.0,
+       "unit": "minutes"
+      }
+     ],
+     "expression": "2**(t/i)-1",
+     "base": "59cf8c117202",
+     "prompt_v": 1,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [],
+     "solve": "agree",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "59cf8c117202",
+   "calls": 2
+  },
+  {
+   "kind": "context",
+   "id": "q151",
+   "original": {
+    "stem": "The length of a specimen in a photograph is 45 mm. Its actual length is 25 mm.\n\nWhat is the magnification of the photograph?",
+    "options": [
+     "×0.6",
+     "×1.6",
+     "×1.8",
+     "×1125"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0089,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A drawing of a leaf in a student's notebook is 45 mm long. The real leaf is 25 mm long.\n\nWhat is the magnification of the drawing?",
+     "options": [
+      "×0.6",
+      "×1.6",
+      "×1.8",
+      "×1125"
+     ],
+     "answer": "C",
+     "setting": "Student's notebook drawing of a leaf",
+     "quantities": [],
+     "expression": "",
+     "base": "2b4cdfda75aa",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A model of an insect in a museum display is 45 mm long. The real insect is 25 mm long.\n\nWhat is the magnification of the model?",
+     "options": [
+      "×0.6",
+      "×1.6",
+      "×1.8",
+      "×1125"
+     ],
+     "answer": "C",
+     "setting": "Museum model of an insect",
+     "quantities": [],
+     "expression": "",
+     "base": "2b4cdfda75aa",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: A 45 mm model in a museum display is unusually small; real insect 25 mm."
+     ],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "2b4cdfda75aa",
+   "calls": 1
+  },
+  {
+   "kind": "context",
+   "id": "q241",
+   "original": {
+    "stem": "The bases on one of the strands of a DNA molecule have the sequence shown.\n\nA-A-T-C-T-G\n\nWhat is the corresponding sequence of bases on the other strand?",
+    "options": [
+     "A-A-T-C-T-G",
+     "C-C-G-A-G-T",
+     "G-G-C-T-C-A",
+     "T-T-A-G-A-C"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Tests recall of DNA complementary base pairing; any new context would still be DNA, so the question cannot be changed without altering what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "0982dcd1e480"
+  },
+  {
+   "kind": "context",
+   "id": "q531",
+   "original": {
+    "stem": "Which process occurs during transpiration?",
+    "options": [
+     "evaporation of water from the xylem",
+     "loss of water by osmosis from the guard cells",
+     "movement of water vapour through the spongy mesophyll by active transport",
+     "movement of water vapour through the stomata by diffusion"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Tests recall of the named process of transpiration and its structures; changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "349053b92113"
+  },
+  {
+   "kind": "context",
+   "id": "q745",
+   "original": {
+    "stem": "Lactic acid builds up in the muscles during vigorous exercise.\n\nDuring recovery, how is this lactic acid removed?",
+    "options": [
+     "aerobic respiration of lactic acid in the liver",
+     "anaerobic respiration of lactic acid in the muscles",
+     "excretion of lactic acid by the lungs",
+     "removal of lactic acid by the alimentary canal"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Tests recall of a specific biological fact (lactic acid removal in the liver by aerobic respiration); changing context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "a2574fdee353"
+  },
+  {
+   "kind": "context",
+   "id": "q956",
+   "original": {
+    "stem": "Asexual reproduction can be used to produce crops.\n\nWhy might a disease be likely to spread throughout the whole crop?",
+    "options": [
+     "crop plants are genetically different",
+     "crop plants are genetically identical",
+     "many offspring are produced",
+     "offspring are produced quickly"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Tests recall of a specific biology concept (clones are genetically identical, so share susceptibility); a new context would not alter what is tested but is recall-based.",
+   "variants": [],
+   "control": null,
+   "base": "636df3c57a2d"
+  },
+  {
+   "kind": "context",
+   "id": "q1138",
+   "original": {
+    "stem": "Sickle cell anaemia is a genetic disorder which results in severe illness in homozygous individuals. In some human populations, being heterozygous can be beneficial.\n\nWhat could be the reason for this?",
+    "options": [
+     "Heterozygous individuals are not affected by the disorder.",
+     "Heterozygous individuals are more resistant to malaria.",
+     "The disorder is caused by a dominant allele.",
+     "The disorder is sex-linked."
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Tests recall of the named example sickle cell anaemia and its link to malaria resistance; changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "43dd8a15f9f1"
+  },
+  {
+   "kind": "context",
+   "id": "q1351",
+   "original": {
+    "stem": "Deforestation results in an increase in the concentration of carbon dioxide in the atmosphere.\n\nWhat is the correct explanation?",
+    "options": [
+     "There is less decay.",
+     "There is less photosynthesis.",
+     "There is less respiration.",
+     "There is less transpiration."
+    ],
+    "answer": "B"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Tests recall of the specific effect of deforestation on atmospheric carbon dioxide; changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "150f6b6303ce"
+  },
+  {
+   "kind": "context",
+   "id": "q1537",
+   "original": {
+    "stem": "In humans, where does most of the absorption of digested food take place?",
+    "options": [
+     "colon",
+     "kidney",
+     "liver",
+     "small intestine"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Tests recall of a specific organ (small intestine) for absorption; changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "801b7fbeef69"
+  },
+  {
+   "kind": "context",
+   "id": "q1917",
+   "original": {
+    "stem": "What is the word equation for anaerobic respiration in yeast?",
+    "options": [
+     "glucose → alcohol",
+     "glucose → alcohol + carbon dioxide",
+     "glucose → lactic acid",
+     "glucose → lactic acid + carbon dioxide"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Tests recall of a specific named process in a named organism (yeast); changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "f517834b1e08"
+  },
+  {
+   "kind": "context",
+   "id": "q2321",
+   "original": {
+    "stem": "Parts of a plant are listed.\n\n1 mesophyll cells\n2 root cortex cells\n3 root hair cells\n4 xylem vessels\n\nWhat is the pathway taken by water in the plant?",
+    "options": [
+     "1 → 4 → 2 → 3",
+     "1 → 2 → 3 → 4",
+     "3 → 1 → 4 → 2",
+     "3 → 2 → 4 → 1"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Tests recall of named plant structures in the water pathway; changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "99a8dd544c6b"
+  },
+  {
+   "kind": "context",
+   "id": "q2585",
+   "original": {
+    "stem": "Which characteristic of living organisms is represented by gas exchange in the alveoli?",
+    "options": [
+     "excretion",
+     "growth",
+     "nutrition",
+     "reproduction"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Tests recall of a named structure (alveoli) and which life characteristic it represents; changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "336ba1ba7da6"
+  },
+  {
+   "kind": "context",
+   "id": "q2803",
+   "original": {
+    "stem": "Which component of blood produces antibodies?",
+    "options": [
+     "plasma",
+     "platelets",
+     "red blood cells",
+     "white blood cells"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0008,
+   "applicable": false,
+   "reason": "Tests pure recall of which blood component produces antibodies; changing context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "dd80aa7cc05e"
+  },
+  {
+   "kind": "context",
+   "id": "q2999",
+   "original": {
+    "stem": "Which substance strengthens the walls of xylem vessels?",
+    "options": [
+     "glycerol",
+     "glycogen",
+     "lignin",
+     "starch"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Tests recall of a named substance (lignin in xylem walls); changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "60fc83713398"
+  },
+  {
+   "kind": "context",
+   "id": "q3218",
+   "original": {
+    "stem": "Giraffes are mammals that have long necks. This enables them to eat leaves from tall trees. One theory to explain how giraffes developed long necks is natural selection.\n\nWhich statement is part of the explanation for the development of long necks in giraffes by natural selection?",
+    "options": [
+     "Giraffes with longer necks were better adapted to the environment than giraffes with shorter necks.",
+     "Humans selected giraffes with the longest necks and bred them together.",
+     "There was no competition for food.",
+     "There were no trees in the environment."
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Tests recall of the natural selection explanation for the named giraffe example; changing the organism would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "505b286c21c4"
+  },
+  {
+   "kind": "context",
+   "id": "q3454",
+   "original": {
+    "stem": "What does a gene code for?",
+    "options": [
+     "an amino acid",
+     "a carbohydrate",
+     "a fat",
+     "a protein"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Tests pure recall of what a gene codes for; changing the context would not change anything or would alter what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "8f83691a3627"
+  }
+ ],
+ "usd": 0.1431
+}
