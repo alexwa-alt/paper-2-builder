@@ -198,7 +198,7 @@ jobs:
           [ "$STORE" = yes ] && [ -f pilot-store.json ] && python scripts/alternatives_import.py --bank "$BANK" --rows pilot-store.json --push
           true
       - name: Merge the variants of another revision's banks
-        if: ${{ inputs.merge_from != '' && inputs.merge_from != 'count' && inputs.merge_from != 'import' }}
+        if: ${{ inputs.merge_from != '' && inputs.merge_from != 'count' && inputs.merge_from != 'import' && inputs.merge_from != 'rerender' }}
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
           FROM_REV: ${{ inputs.merge_from }}
@@ -220,3 +220,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python scripts/alternatives_import.py --reports --push
+      - name: Redraw the stored variants with the current page layout (free)
+        if: ${{ inputs.merge_from == 'rerender' }}
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/alternatives_rerender.py --push
