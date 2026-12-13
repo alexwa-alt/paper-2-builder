@@ -310,8 +310,44 @@
   function wireLanding() {
     $("#land-students").addEventListener("click", () => { remember("qbank.role", "students"); showLanding(false); });
     $("#land-staff").addEventListener("click", () => Staff.open());     // the password box; cancelling leaves this screen showing
-    $("#switch-role").addEventListener("click", () => { try { localStorage.removeItem("qbank.role"); } catch { /* ignore */ } showLanding(true); });
-    window.addEventListener("staffchange", () => { if (window.Vault?.unlocked) showLanding(false); });
+    // Home: staff go to their "What do you want to do?" screen, students to the Students / Staff screen.
+    $("#switch-role").addEventListener("click", () => {
+      if (state.staff) { showHub(true); return; }
+      try { localStorage.removeItem("qbank.role"); } catch { /* ignore */ }
+      showLanding(true);
+    });
+    window.addEventListener("staffchange", () => {
+      const fresh = !$("#landing").hidden;                    // the password was typed on the landing screen
+      if (window.Vault?.unlocked) { showLanding(false); if (fresh && !window.Hub?.skipped()) showHub(true); }
+      else showHub(false);
+    });
+  }
+
+  // ------------------------------------------------------------ staff home (hub.js)
+  // What the home cards can ask of this page. Each wizard calls these instead of touching the page itself.
+  const hubHost = {
+    browse: () => showHub(false),
+    async reviewBanks() {
+      await Staff.ready();
+      return state.subjects.flatMap((s) => s.banks.map((b) => ({ key: b.key, label: `${s.name} ${b.label}: ${b.long}`, count: Staff.drafts(b.key).length })))
+        .filter((b) => b.count);
+    },
+    async review(bankKey, share) {
+      $("#f-share-k").value = share.k;
+      $("#f-share-n").value = share.n;
+      remember(SHARE_KEY, `${share.k}/${share.n}`);
+      const subject = subjectOfBank(bankKey);
+      if (!state.subject && subject) await chooseSubject(subject.key, bankKey);   // nothing chosen yet: Review mode needs a subject
+      showSplash(false);
+      await enterReview(bankKey);
+    },
+  };
+
+  // The staff home screen (staff only). It is left out when they chose "straight to the Question Bank" last time.
+  function showHub(show) {
+    if (!window.Hub) return;
+    if (show && !state.staff && !window.Vault?.unlocked) return;
+    if (show) Hub.show(hubHost); else Hub.hide();
   }
 
   function showSplash(show) {
@@ -1238,7 +1274,7 @@
     $("#staff-controls").hidden = !st;
     refreshAI();
     $("#open-staff").hidden = !st;
-    $("#switch-role").hidden = st;
+    $("#switch-role").title = st ? "Go back to the staff home screen" : "Go back to the Students / Staff screen";
     $("#review-banner").hidden = !r;
     $("#review-toggle").setAttribute("aria-pressed", String(r));
     $("#review-toggle").firstChild.textContent = r ? "Leave Review mode " : "Review drafts ";
@@ -2743,6 +2779,8 @@
     }
     if (state.staff || recall("qbank.role") === "students") showLanding(false);
     else showLanding(true);
+    // A staff device that remembered the password lands on the staff home, unless a bank was linked to directly.
+    if (state.staff && !location.hash.slice(1) && window.Hub && !Hub.skipped()) showHub(true);
     const manifest = (await fetchJSON("data/manifest.json", null)) || DEFAULT_MANIFEST;
     SKILL_LABEL = { ...DEFAULT_MANIFEST.skills, ...(manifest.skills || {}) };
     THEORY_LABEL = { ...DEFAULT_MANIFEST.theory_types, ...(manifest.theory_types || {}) };

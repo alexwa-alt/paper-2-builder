@@ -627,7 +627,10 @@
     return { machine, el: root, close };
   }
 
-  const api = { createMachine, open, checkDefinition };
+  /* Closes whatever wizard is open (used when staff log out). */
+  function closeAll(reason = "exit") { if (active) active.close(reason); }
+
+  const api = { createMachine, open, closeAll, checkDefinition };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.Wizard = api;
 })(typeof window !== "undefined" ? window : globalThis);

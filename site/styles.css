@@ -762,3 +762,16 @@ body.wizard-open { overflow: hidden; }
   .wiz-foot .wiz-next { flex: 1 1 8rem; }
 }
 .wiz-bulk { display: flex; gap: .5rem; margin: 0; }
+
+/* ---------- staff home (site/hub.js) */
+.hub { z-index: 43; }
+.hub[hidden] { display: none; }
+body.hub-open { overflow: hidden; }
+.hub-inner { width: min(980px, 100%); }
+.hub-cards { margin: 1.5rem 0 1rem; }
+.hub-card { min-height: 9rem; font-size: clamp(1.2rem, 3vw, 1.5rem); text-align: center; }
+.hub-card strong { font-weight: 700; }
+.hub-card.is-soon { opacity: .55; border-top-color: var(--rule); cursor: default; }
+.hub-card.is-browse { border-top-color: var(--muted); }
+.hub-soon { font-style: normal; font-size: .8rem; font-weight: 700; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: .05rem .6rem; }
+.hub-skip { display: inline-flex; gap: .5rem; align-items: center; margin-top: .75rem; }
