@@ -1,0 +1,64 @@
+name: exp timing (throwaway experiment)
+# Times how long the build job's setup takes with different ways of getting the repository and installing libraries.
+# Throwaway: lives only on the branch claude/exp-timing.
+on:
+  push:
+    branches: [claude/exp-timing]
+    paths: [".github/workflows/exp-timing.yml"]
+permissions:
+  contents: read
+jobs:
+  full-checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: du -sh . site site/images site/data | cat
+  sparse-no-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/site/images/
+          sparse-checkout-cone-mode: false
+      - run: du -sh . | cat; ls site
+  sparse-no-images-blobless:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/site/images/
+          sparse-checkout-cone-mode: false
+      - run: du -sh . | cat; ls site
+  composite:
+    # What the real job would do: sparse + blobless checkout, cached pip with only the libraries it imports, then the job's tests.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/site/images/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-aibuild.txt
+      - run: pip install -r requirements-aibuild.txt pytest
+      - run: python -m pytest -q tests/test_aibuild.py tests/test_aibuild_run.py
+  current-pip:
+    # The job today: full checkout, every library.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt "anthropic>=2.15,<3"
