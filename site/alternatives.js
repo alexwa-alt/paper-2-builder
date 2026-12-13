@@ -434,7 +434,7 @@ window.AltTests = (() => {
   function variantCard(v, r) {
     const verdict = AltAI.verdict(v);
     const on = ai.use.has(v.id), off = ai.no.has(v.id);
-    const head = `<p class="muted small">${v.setting ? `New setting: ${esc(v.setting)}. ` : ""}${v.structured && v.score ? `A blind solver scored ${v.score[0]} out of ${v.score[1]}. ` : ""}
+    const head = `<p class="muted small">${AltAI.isParametric(v) ? "<strong>Parametric template</strong>: new values chosen by code, every answer computed from formulas. " : ""}${v.setting ? `New setting: ${esc(v.setting)}. ` : ""}${v.structured && v.score ? `A blind solver scored ${v.score[0]} out of ${v.score[1]}. ` : ""}
         <span class="alt-verdict ${verdict.tone}">${esc(verdict.text)}</span>${v.older ? " (written by an older version of the prompt)" : ""}${(v.used || []).length ? ` Used in ${plural(v.used.length, "test")} before.` : ""}</p>`;
     const use = `<label class="check"><input type="checkbox" data-use="${esc(v.id)}" ${on ? "checked" : ""} aria-label="Use this wording for question ${r.no}"> <span>Use this wording</span></label>`;
     if (r.structured) {

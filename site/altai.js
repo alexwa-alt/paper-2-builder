@@ -34,11 +34,14 @@ window.AltAI = (() => {
      then the least used. Variants written by an older prompt come last. */
   function stored(book, qid, base, kind) {
     const list = (((book || {}).questions || {})[qid] || {}).variants || [];
-    const rank = (v) => [v.prompt_v === currentPrompt ? 0 : 1, v.status === "approved" ? 0 : 1, (v.used || []).length];
+    const rank = (v) => [isParametric(v) ? 0 : 1, v.prompt_v === currentPrompt ? 0 : 1, v.status === "approved" ? 0 : 1, (v.used || []).length];
     return list.filter((v) => v.base === base && v.kind === kind && v.status !== "retired")
-      .sort((a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; });
+      .sort((a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; });
   }
   let currentPrompt = 1;
+
+  /* A variant made by code from a parametric template (every answer computed from formulas); they are offered first. */
+  function isParametric(v) { return ((v.notes || [])[0] || "").startsWith("parametric:"); }
 
   /* Was this question already judged "can't be rewritten this way"? Returns the reason or "". */
   function notApplicable(book, qid, base, kind) {
@@ -126,6 +129,6 @@ window.AltAI = (() => {
     for (const c of chunks) await Staff.sendJob("alternatives.yml", { kind: "alt-decide", bank, decisions: c });
   }
 
-  return { BANKS, KINDS, POOL, USD_EACH, USD_STRUCT, fingerprint, kindsFor, stored, notApplicable, estimate, assign, verdict, readBank, runJob, runBanks, sendDecisions,
+  return { isParametric, BANKS, KINDS, POOL, USD_EACH, USD_STRUCT, fingerprint, kindsFor, stored, notApplicable, estimate, assign, verdict, readBank, runJob, runBanks, sendDecisions,
            setPromptVersion: (n) => { currentPrompt = n; } };
 })();
