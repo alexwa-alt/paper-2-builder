@@ -448,7 +448,11 @@ def make_instances(tpl, orig, n, seed=0, tries=1500):
             last = [f"{type(e).__name__}: {str(e)[:80]}"]
             why["formula error"] += 1
             continue
-        problems, notes, var = sv.check_variant("numbers", orig, var)
+        try:
+            problems, notes, var = sv.check_variant("numbers", orig, var)
+        except (OverflowError, ValueError, ZeroDivisionError) as e:      # an absurd value (10^500) the checks cannot read: not a usable draw
+            last = [f"the checks could not read a value ({type(e).__name__})"]
+            continue
         if problems:
             last = problems
             continue
