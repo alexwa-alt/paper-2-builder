@@ -59,6 +59,7 @@ async function newPage(remembered) {
 }
 
 const vis = (page, sel) => page.locator(sel).first().isVisible();
+const ok = (c, what) => { if (!c) problems.push(what); };
 const normalise = (t) => t.replace(/\s+/g, " ").trim();
 const { page, errors } = await newPage(false);
 await page.evaluate(() => Vault.unlock());
@@ -72,7 +73,7 @@ await page.click(".wiz-next");
 // The topics screen waits for the subject's questions to load, then appears by itself.
 await page.waitForSelector(".wiz-title:has-text('What has been taught?')");
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });
-eq(await page.locator(".wiz-count").innerText(), "Step 2 of 5", "five screens");
+eq(await page.locator(".wiz-count").innerText(), "Step 2 of 8", "eight screens");
 await page.getByText("Only some topics").click();
 await page.click(".wiz-next");
 eq(await vis(page, ".wiz-field-error:not([hidden])"), true, "some topics needs a topic");
@@ -93,21 +94,90 @@ await page.locator(".wiz").getByLabel(/Paper 2,/).fill("10");
 await page.locator(".wiz").getByLabel(/Paper 4,/).fill("0");
 await page.locator(".wiz").getByLabel(/Paper 6,/).fill("0");
 await page.locator(".wiz").getByLabel("End with a relevant method question").check();
+// Stand-ins for the GitHub job: it records the request, and answers with the same questions but one swapped.
+await page.evaluate(() => {
+  window.__jobs = []; window.__hold = false;
+  Staff.sendJob = async (wf, payload) => { window.__jobs.push(payload); return "T" + window.__jobs.length; };
+  Vault.build = async (t) => {
+    if (window.__hold) return null;
+    const p = window.__jobs[+t.slice(1) - 1], sl = p.shortlist, n = p.target.count;
+    const order = sl.slice(0, n), out = order.pop();
+    order.push(sl[n]);
+    return { mode: "build", order, swaps: [{ out, in: sl[n], why: "a better fit" }], concerns: [], usage: { usd: 0.06 }, reasons: {} };
+  };
+});
 await page.click(".wiz-next");
-await page.click(".wiz-next");                                   // the last choices
-eq(await page.locator(".wiz-title").innerText(), "Ready to build the quick draft", "summary screen");
-await page.click(".wiz-back"); await page.locator(".wiz").getByLabel("Title of the test").fill("Wizard test"); await page.click(".wiz-next");
-await page.click(".wiz-next");                                   // Build the quick draft
-await page.waitForSelector(".wiz-title:has-text('Your quick draft is ready')", { timeout: 60000 });
-const done = normalise(await page.locator(".wiz").innerText());
-if (!/method question/.test(done)) problems.push(`done screen should mention the method question: ${done}`);
-await shot(page, "done");
-await page.click(".wiz-next");                                   // Open it in the question bank
+eq(await page.locator(".wiz-title").innerText(), "How much help from the AI?", "the last choices screen starts the work");
+eq(await page.locator(".wiz").getByLabel(/Let the AI choose/).isChecked(), true, "AI help is on by default");
+eq(await page.evaluate(() => window.__jobs.length), 0, "nothing is sent before the teacher presses Next");
+await page.evaluate(() => { window.__hold = true; });
+await page.click(".wiz-next");                                   // Start building
+await page.waitForSelector(".wiz-title:has-text('Name your test')");
+await page.waitForSelector(".wiz-tasks .wiz-task:has-text('AI is improving the paper')");
+ok(await page.locator(".wiz-tasks").innerText().then((t) => /Quick draft/.test(t)), "the strip shows the quick draft");
+await page.waitForFunction(() => window.__jobs.length === 1, null, { timeout: 30000 });
+const job = await page.evaluate(() => window.__jobs[0]);
+eq(job.kind, "aibuild", "the AI job is sent right after the draft");
+eq(job.target, { count: 10 }, "for the 10 Paper 2 questions only (the method question is kept out)");
+if (!(job.shortlist.length > 10)) problems.push("the AI gets a wider shortlist than the paper");
+await page.locator(".wiz").getByLabel("Title of the test").fill("Wizard test");
+await page.click(".wiz-next");
+await page.waitForSelector(".wiz-title:has-text('Your quick draft')");
+const pv = normalise(await page.locator(".wiz-fields").innerText());
+if (!/Paper 2: 10 questions/.test(pv) || !/Time allowed/.test(pv)) problems.push(`the draft screen should describe the paper: ${pv}`);
+await shot(page, "draft");
+await page.click(".wiz-next");
+await page.waitForSelector(".wiz-gate");                         // the AI is still working: the screen waits
+ok(await page.locator(".wiz-next").isDisabled(), "Next waits for the AI");
+await shot(page, "gate");
+await page.evaluate(() => { window.__hold = false; });
+await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });   // published: the screen opens by itself
+const joinText = normalise(await page.locator(".wiz-fields").innerText());
+if (!/1 question swapped/.test(joinText) || !/a better fit/.test(joinText) || !/US\$0.06/.test(joinText)) problems.push(`the AI screen should show the swap and cost: ${joinText}`);
+ok((await page.locator(".wiz-tasks").innerText()).includes("Spent so far: US$0.06"), "the real cost shows in the strip");
+await shot(page, "join");
+await page.click(".wiz-next");
+eq(await page.locator(".wiz-title").innerText(), "Ready", "summary");
+await page.click(".wiz-next");                                   // Finish
+await page.waitForSelector(".wiz-title:has-text('Your paper is ready')", { timeout: 30000 });
+ok(/AI-improved paper/.test(await page.locator(".wiz").innerText()), "the AI's paper is in the panel");
+await page.click(".wiz-next");
 await page.waitForSelector("#hub", { state: "hidden" });
-const items = await page.locator("#paper-list > li").count();
-if (items < 2) problems.push(`the paper should hold 10 questions and a method question, but has ${items} items`);
+eq(await page.locator("#paper-list > li:not(.sec-head)").count(), 11, "10 AI-chosen questions and the method question");
 eq(await page.inputValue("#p-title"), "Wizard test", "the title was used");
+eq(await page.isChecked("#p-cover"), true, "the cover page option was used");
 eq(await vis(page, "#mixed-bar"), true, "Paper 2 plus a method question is a mixed test");
+eq(await page.evaluate(() => window.__jobs.length), 1, "only one AI job was sent");
+
+// A second run: the AI never finishes, so the teacher uses the quick draft instead.
+await page.click("#switch-role");
+await page.click('[data-card="build-test"]');
+await page.waitForSelector(".wiz");
+await page.click(".wiz-exit").catch(() => {});
+await page.click('[data-card="build-test"]');
+await page.getByText("Start again").click().catch(() => {});
+await page.waitForSelector(".wiz-title:has-text('Which subject')");
+await page.evaluate(() => { window.__hold = true; });
+await page.click(".wiz-next");
+await page.waitForSelector(".wiz-title:has-text('What has been taught?')");
+await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });
+await page.click(".wiz-next");
+await page.locator(".wiz").getByLabel(/Paper 4,/).fill("20");
+await page.click(".wiz-next");
+await page.locator(".wiz").getByLabel(/Let the AI choose/).check();
+await page.click(".wiz-next");
+await page.click(".wiz-next");                                   // title
+await page.click(".wiz-next");                                   // draft
+await page.waitForSelector(".wiz-gate");
+await page.click("text=Use the quick draft instead");
+await page.waitForSelector(".wiz-gate", { state: "detached" });
+ok(/quick draft/i.test(await page.locator(".wiz-fields").innerText()), "the escape keeps the quick draft");
+await page.click(".wiz-next"); await page.click(".wiz-next");
+await page.waitForSelector(".wiz-title:has-text('Your paper is ready')", { timeout: 30000 });
+ok(/quick draft/i.test(await page.locator(".wiz").innerText()), "the quick draft is in the panel");
+await page.click(".wiz-next");
+const items2 = await page.locator("#paper-list > li:not(.sec-head)").count();
+if (items2 < 1) problems.push("the quick draft should be in the panel");
 eq(errors, [], "no page errors");
 await page.context().close();
 await browser.close(); server.close();

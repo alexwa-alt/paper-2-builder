@@ -353,6 +353,10 @@
     supply: buildSupply,
     estimate: buildEstimate,
     build: buildQuickDraft,
+    aiSend: wizardAISend,
+    aiPoll: wizardAIPoll,
+    preview: wizardPreview,
+    finish: wizardFinish,
   };
 
   // Make the page ready to build for one subject: the subject chosen, every one of its papers loaded, and no browsing
@@ -422,18 +426,15 @@
       await buildPaper(false, false);
       if (undoPaper === earlier) return { ok: false, message: autoMsgText() || "The quick draft could not be built." };
     }
-    let message = anySize ? autoMsgText() : "";
+    let message = anySize ? autoMsgText() : "", method = null;
     if (spec.method) {
       const m = await addMethodQuestion(anySize);
-      if (m) message = `${message} ${m}`.trim();
+      if (m) { message = `${message} ${m.text}`.trim(); method = m.ref; }
       else message = `${message} No method question was available, so the paper has none.`.trim();
     }
-    if (spec.title) {
-      $("#p-title").value = spec.title;
-      $("#p-title").dispatchEvent(new Event("input", { bubbles: true }));
-    }
+    if (spec.title) setPanelField("#p-title", spec.title);
     refreshUnitBox();
-    return { ok: true, message, marks: totalMarksOnScreen(), minutes: 0 };
+    return { ok: true, message, method, marks: totalMarksOnScreen() };
   }
   // The message the builder left under its button, without the Undo / extra-action buttons.
   function autoMsgText() {
@@ -460,16 +461,92 @@
     parts.forEach((p) => { sections[p.bank.key] = p.ids.slice(); });
     (sections[b6.key] = sections[b6.key] || []).push(q.id);
     if (!hasPaper) undoPaper = snapshot();
-    if (Object.keys(sections).length > 1) openMixed(sections, $("#p-title").value || `Test: ${unitName()}`);
-    else {
-      if (inMixed()) showMixed(false);
-      if (state.bank.key !== b6.key) await switchBank(b6.key);
-      state.paper = sections[b6.key];
-      if (!hasPaper) $("#p-title").value = `Method question: ${unitName() || "whole syllabus"}`;
-      paperChanged();
-    }
+    await placeSections(sections, hasPaper ? $("#p-title").value || `Test: ${unitName()}` : `Method question: ${unitName() || "whole syllabus"}`);
     if (unitRun) unitRun.used.add(`${b6.key}|${q.id}`);
-    return `It ends with a ${q.tag.marks}-mark method question${elsewhere ? " from another topic (none on your topics was free)" : ""}.`;
+    return { ref: { bank: b6.key, id: q.id },
+      text: `It ends with a ${q.tag.marks}-mark method question${elsewhere ? " from another topic (none on your topics was free)" : ""}.` };
+  }
+  // Show {bankKey: ids} as the paper: a mixed test if there is more than one paper, else the single paper.
+  async function placeSections(sections, title) {
+    const keys = Object.keys(sections);
+    if (keys.length > 1) { openMixed(sections, title); return; }
+    const bank = state.available.find((b) => b.key === keys[0]);
+    if (inMixed()) showMixed(false);
+    if (state.bank.key !== bank.key) await switchBank(bank.key);
+    state.paper = sections[bank.key].slice();
+    $("#p-title").value = title;
+    paperChanged();
+  }
+  function setPanelField(sel, value) {
+    const el = $(sel);
+    if (el.type === "checkbox") el.checked = !!value; else el.value = value;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  // ---- Build a test wizard: the AI build as a background job, and putting the chosen paper in the panel
+  const wizardPartsForAI = (ref) => aiParts()
+    .map((p) => ({ bank: p.bank, ids: p.ids.filter((id) => !(ref && p.bank.key === ref.bank && id === ref.id)) }))   // the method question is never rewritten
+    .filter((p) => p.ids.length);
+  function wizardPlan(bank, ids) {
+    const base = unitPoolFor(bank), have = new Set(base.map((q) => q.id));
+    const qs = ids.map((id) => bankQuestion(bank.key, id)).filter(Boolean);
+    const pool = base.concat(qs.filter((q) => !have.has(q.id)));
+    const mcq = bank.kind === "mcq", marks = qs.reduce((a, q) => a + (q.tag?.marks || 0), 0);
+    return AIBuild.plan({ pool, ids, mcq, requested: mcq ? ids.length : marks });
+  }
+  // Send the quick draft to the AI job (the same request the "Build with AI" button sends). Null: nothing for the AI to do.
+  async function wizardAISend(spec, draft) {
+    const parts = wizardPartsForAI(draft && draft.method);
+    if (!parts.length || parts.every((p) => p.ids.length < 2)) return null;
+    const mixedJob = parts.length > 1;
+    const bank = mixedJob ? `mixed:${state.subject.key}` : parts[0].bank.key;
+    const payload = mixedJob ? { parts: parts.map((p) => ({ bank: p.bank.key, ...wizardPlan(p.bank, p.ids) })) } : wizardPlan(parts[0].bank, parts[0].ids);
+    const ticket = await Staff.sendJob("build-paper.yml", { kind: "aibuild", bank, mode: "build", note: "", ...payload });
+    return { ticket, bank, mixed: mixedJob, since: Date.now() };
+  }
+  async function wizardAIPoll(handle) {
+    const res = await Vault.build(handle.ticket);
+    return res ? AIBuild.summarize(res) : null;
+  }
+  // The quick draft as it stands in the panel: a line for each paper, and the exam time.
+  function wizardPreview() {
+    const secs = aiParts().filter((p) => p.ids.length);
+    const lines = secs.map((p) => {
+      const qs = p.ids.map((id) => bankQuestion(p.bank.key, id)).filter(Boolean);
+      const marks = PaperPDF.totalMarks(qs, bankKind(p.bank));
+      return `${p.bank.label}: ${plural(qs.length, "question")}${p.bank.kind === "mcq" ? "" : `, ${marks} marks`}, from ${plural(new Set(qs.map((q) => q.effSection.split(".")[0])).size, "topic")}`;
+    });
+    const minutes = Timing.minutesForSections(secs.map((p) => {
+      const qs = p.ids.map((id) => bankQuestion(p.bank.key, id)).filter(Boolean);
+      return { bank: p.bank, count: qs.length, marks: PaperPDF.totalMarks(qs, bankKind(p.bank)) };
+    }));
+    return { lines, minutes };
+  }
+  // Leave the chosen paper in the panel: the AI's questions (with the method question put back on the end) or the quick
+  // draft that is already there. Undo in the panel goes back to the quick draft.
+  async function wizardFinish(spec) {
+    const notes = [];
+    let usedAI = false;
+    if (spec.ai) {
+      const sections = {};
+      const jobParts = spec.ai.mixed ? AIBuild.splitOrder(spec.ai.order).map((sp) => ({ bank: state.subject.banks.find((b) => b.key === sp.bank), ids: sp.ids }))
+        : [{ bank: state.subject.banks.find((b) => b.key === spec.ai.bank), ids: spec.ai.order }];
+      const good = jobParts.length && jobParts.every((p) => p.bank && p.ids.every((id) => bankQuestion(p.bank.key, id)));
+      if (good) {
+        jobParts.forEach((p) => { sections[p.bank.key] = p.ids.slice(); });
+        if (spec.methodRef) (sections[spec.methodRef.bank] = sections[spec.methodRef.bank] || []).push(spec.methodRef.id);
+        undoPaper = snapshot();
+        await placeSections(sections, $("#p-title").value);
+        usedAI = true;
+      } else notes.push("The AI's paper includes questions this page can't show, so the quick draft is kept.");
+    }
+    if (spec.title) setPanelField("#p-title", spec.title);
+    setPanelField("#p-cover", spec.cover);
+    setPanelField("#p-key", spec.key);
+    refreshUnitBox();
+    const secs = aiParts().filter((p) => p.ids.length);
+    const size = aiSize(secs);
+    return { message: `${usedAI ? "The AI-improved paper" : "The quick draft"} is in the “Your paper” panel (${size}).${notes.length ? " " + notes.join(" ") : ""}` };
   }
 
   // The staff home screen (staff only). It is left out when they chose "straight to the Question Bank" last time.

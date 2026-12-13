@@ -393,4 +393,11 @@ None at the moment. Questions 1 to 4 of the previous round are answered in "Deci
   ordinary builder's controls and builds the quick draft into "Your paper"; the method question is then added on the end
   (from the chosen topics if one is free, else from any topic). Not yet in: the "multiple versions?" question, AI build,
   variants (steps 3 and 4).
-- Next: step 3, the AI build (Job 1) with the filler screens and the join screen.
+- **Step 3, the AI build: done.** The "last choices" screen now starts the work: it builds the quick draft at once and
+  sends it to the AI job (workflow 8, the same request the AI tab sends; the method question is kept out of it and put
+  back on the end afterwards). While it runs there are two useful screens (title and cover page; a look at the quick
+  draft). The next screen needs the AI's result: it waits with a progress bar, opens by itself when the result is
+  published, shows what was swapped, any concerns and the real cost, and offers "Use the quick draft instead". The AI
+  is on by default, and is skipped for a method-question-only test. Also fixed: the "spent so far" line said "about"
+  even when every task was free. Undo in the panel goes back to the quick draft.
+- Next: step 4, variants (the "multiple versions?" question, speculative start, top-up, review of rewrites).

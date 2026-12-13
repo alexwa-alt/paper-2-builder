@@ -121,8 +121,10 @@ A **method question** is a Paper 6 question that asks the student to plan an exp
 
 The first card on the staff home. It asks for the subject, the topics, and a size for each paper (three number boxes:
 Paper 2 questions, Paper 4 marks, Paper 6 marks, plus a tick box to end with a method question), then builds the
-quick draft (the ordinary builder's paper, with no AI) into the "Your paper" panel. More than one paper above zero makes
-a mixed test. The AI build and variants are planned next (see `PLAN-build-test-wizard.md`).
+quick draft (the ordinary builder's paper, with no AI) at once, and (if you leave the AI help on) sends it to the AI job in
+the background while you name the test and look over the draft. When the AI's result is ready you see what it swapped
+and can take it or keep the quick draft. The paper ends up in the "Your paper" panel. More than one paper above zero
+makes a mixed test. Variants are planned next (see `PLAN-build-test-wizard.md`).
 
 ### Background tasks in a wizard
 

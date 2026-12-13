@@ -208,7 +208,7 @@
       for (const k of keys) {
         const t = state[k];
         if (!t) continue;
-        if (typeof t.usd === "number") usd += t.usd; else { usd += t.estimateUsd || 0; estimated = true; }
+        if (typeof t.usd === "number") usd += t.usd; else if (t.estimateUsd) { usd += t.estimateUsd; estimated = true; }     // free tasks (no cost) don't make the total an estimate
       }
       return { usd: Math.round(usd * 100) / 100, estimated };
     }

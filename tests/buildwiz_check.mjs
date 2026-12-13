@@ -12,16 +12,20 @@ const B = require(join(SITE, "wz-build.js"));
 const problems = [];
 const eq = (got, want, what) => { const a = JSON.stringify(got), b = JSON.stringify(want); if (a !== b) problems.push(`${what}: got ${a}, expected ${b}`); };
 
-const calls = { catalog: [], build: [] };
+const calls = { catalog: [], build: [], aiSend: [], finish: [] };
 const host = {
   subjects: () => [{ key: "physics", name: "Physics" }, { key: "chemistry", name: "Chemistry" }],
   catalog: async (k) => { calls.catalog.push(k); return { chapters: [{ num: "1", title: "Motion", count: 30 }, { num: "2", title: "Thermal", count: 20 }], papers: { p2: true, p4: true, p6: k === "physics" } }; },
   supply: (k, ch) => ({ p2: 50, p4: 60, p6: 30, method: k === "physics" ? { count: 3, marks: [6, 7, 8] } : { count: 0, marks: [] } }),
   estimate: (k, sizes, mm) => ({ marks: sizes.p2 + sizes.p4 + sizes.p6 + mm, minutes: 45, papers: Object.values(sizes).filter((x) => x > 0).length + (mm && !sizes.p6 ? 1 : 0) }),
-  build: async (spec) => { calls.build.push(spec); return { ok: true, message: "Built." }; },
+  build: async (spec) => { calls.build.push(spec); return { ok: true, message: "Built.", method: spec.method ? { bank: "physics-p6", id: "m1" } : null }; },
+  aiSend: async (spec, draft) => { calls.aiSend.push({ spec, draft }); return { ticket: "T", bank: "physics-p2", mixed: false, since: Date.now() }; },
+  aiPoll: async () => (host.failAI ? { ok: false, error: "no good" } : { ok: true, order: ["a", "b"], swaps: ["x replaced by y: better"], concerns: [], cost: 0.06 }),
+  preview: () => ({ lines: ["Paper 4: 3 questions, 40 marks"], minutes: 40 }),
+  finish: async (spec) => { calls.finish.push(spec); return { message: "Done." }; },
 };
 
-const def = B.definition(host, { subject: "physics" });
+const def = B.definition(host, { subject: "physics" }, { pollFirstMs: 10, pollMs: 10 });
 const m = W.createMachine(def);
 eq(m.step().id, "subject", "starts at the subject");
 eq(m.get("subject"), "physics", "last subject is remembered");
@@ -62,28 +66,80 @@ m.set("p4", 40); m.set("p2", 10); m.set("p6", 10); m.set("method", true);
 const note3 = def.steps.find((s) => s.id === "size").fields.at(-1).text(m.answers);
 if (!/10 questions of Paper 2|50 questions of Paper 2/.test(note3)) problems.push(`note should describe availability, got: ${note3}`);
 eq(m.next().ok, true, "mixed sizes are fine");
-eq(m.step().id, "options", "then the last choices");
-eq(m.get("unseen"), true, "unseen questions preferred by default");
-m.set("title", "  End of unit  ");
+eq(m.step().id, "options", "then the last choices, which start the work");
+eq(def.steps.find((s) => s.id === "options").starts, ["draft", "aibuild"], "pressing Next here starts the quick draft and the AI build");
+eq([m.get("ai"), m.get("unseen")], [true, true], "AI help and unseen questions are on by default");
 m.next();
-eq(m.isLast(), true, "the summary is last");
-const rows = def.steps.at(-1).fields[0].rows(m.answers).map((r) => r.join(": "));
+eq(m.step().id, "cover", "a screen that is useful while the AI works");
+m.set("title", "  End of unit  ");
+eq(m.next().ok, true, "title screen");
+eq(m.step().id, "draft", "preview of the quick draft");
+eq(def.steps.find((s) => s.id === "draft").needs, ["draft"], "it needs the draft");
+m.next();
+eq(m.step().id, "join", "the AI-improved paper");
+eq(def.steps.find((s) => s.id === "join").needs, ["aibuild"], "this screen needs the AI result");
+eq(typeof def.steps.find((s) => s.id === "join").gate.escape.run, "function", "and has the quick-draft way out");
+
+// Run the two tasks as the engine would when the options screen is left.
+const mgr3 = T.createTaskManager(def.tasks, { getAnswers: () => m.answers });
+mgr3.start("draft"); mgr3.start("aibuild");
+await new Promise((r) => setTimeout(r, 300));
+eq(mgr3.get("draft").status, "done", "the quick draft is built");
+eq(calls.build.at(-1), { subject: "physics", chapters: ["2"], sizes: { p2: 10, p4: 40, p6: 10 }, method: true, unseen: true }, "what the builder is asked for");
+eq(calls.aiSend.length, 1, "the AI job is sent once");
+eq(calls.aiSend[0].draft.method, { bank: "physics-p6", id: "m1" }, "with the draft, so the method question is kept out of it");
+eq(mgr3.get("aibuild").status, "done", "the AI result arrives (polled)");
+eq(mgr3.get("aibuild").usd, 0.06, "the real cost is recorded");
+eq(mgr3.spent().usd, 0.06, "and counted in what has been spent");
+eq(mgr3.result("aibuild").order, ["a", "b"], "the result keeps what the finish needs");
+const ctx = { tasks: { result: (k) => mgr3.result(k), usable: (k) => mgr3.usable(k) } };
+const joinNote = def.steps.find((s) => s.id === "join").fields[0].text(m.answers, ctx);
+if (!/1 question swapped/.test(joinNote) || !/US\$0.06/.test(joinNote)) problems.push(`join screen should show the swaps and cost: ${joinNote}`);
+m.next();
+eq(m.step().id, "confirm", "summary is last");
+const rows = def.steps.at(-1).fields[0].rows(m.answers, ctx).map((r) => r.join(": "));
 if (!rows.some((r) => /Paper 2: 10 questions, Paper 4: 40 marks, Paper 6: 10 marks, a method question to finish/.test(r))) problems.push(`summary should list the papers: ${rows}`);
-await def.onFinish(m.answers);
-eq(calls.build.at(-1), { subject: "physics", chapters: ["2"], sizes: { p2: 10, p4: 40, p6: 10 }, method: true, unseen: true, title: "End of unit" }, "what the builder is asked for");
+if (!rows.some((r) => /chosen by: The AI/.test(r))) problems.push(`summary should say the AI chose: ${rows}`);
+await def.onFinish(m.answers, ctx);
+eq(calls.finish.at(-1).ai.order, ["a", "b"], "the AI's paper goes to the finish");
+eq(calls.finish.at(-1).methodRef, { bank: "physics-p6", id: "m1" }, "with the method question to put back on the end");
+eq([calls.finish.at(-1).title, calls.finish.at(-1).cover, calls.finish.at(-1).key], ["End of unit", true, true], "and the cover choices");
+m.set("use", "draft");
+await def.onFinish(m.answers, ctx);
+eq(calls.finish.at(-1).ai, null, "choosing the quick draft leaves the AI's paper out");
+
+// With the AI off, or only a method question, the AI task does nothing and the join screen is skipped.
+const mOff = W.createMachine(def);
+mOff.set("subject", "physics"); mOff.set("ai", false);
+eq(def.steps.find((s) => s.id === "join").skip(mOff.answers), true, "no AI, no AI screen");
+const mgr4 = T.createTaskManager(def.tasks, { getAnswers: () => mOff.answers });
+const sent = calls.aiSend.length;
+mgr4.start("draft"); mgr4.start("aibuild");
+await new Promise((r) => setTimeout(r, 100));
+eq(calls.aiSend.length, sent, "nothing is sent when the AI is off");
+eq(mgr4.usable("aibuild"), true, "and the task counts as done");
+
+// A failing AI job becomes a failed task (with a message), not a wrong paper.
+host.failAI = true;
+const mgr5 = T.createTaskManager(def.tasks, { getAnswers: () => m.answers });
+mgr5.start("draft"); mgr5.start("aibuild");
+await new Promise((r) => setTimeout(r, 300));
+eq(mgr5.get("aibuild").status, "failed", "a failed AI job shows as failed");
+if (!/could not build the paper: no good/.test(mgr5.get("aibuild").error)) problems.push(`failure message: ${mgr5.get("aibuild").error}`);
+host.failAI = false;
 
 // A subject with no Paper 6 gets no Paper 6 spinner or method question, and cannot ask for them.
 const m2 = W.createMachine(def);
 m2.set("subject", "chemistry");
-host.catalog("chemistry").then((c) => { /* the task would store this */ });
 const mgr2 = T.createTaskManager(def.tasks, { getAnswers: () => m2.answers });
 mgr2.start("catalog"); await new Promise((r) => setTimeout(r, 50));
 m2.next(); m2.next();
 eq(m2.fields().map((f) => f.name), ["p2", "p4", undefined], "chemistry has no Paper 6 here");
 m2.set("p6", 20); m2.set("method", true);
-await def.onFinish(m2.answers);
-eq(calls.build.at(-1).sizes, { p2: 0, p4: 40, p6: 0 }, "hidden papers are not built");
-eq(calls.build.at(-1).method, false, "no method question without Paper 6");
+m2.next(); m2.next(); m2.next(); m2.next(); m2.next();
+await def.onFinish(m2.answers, { tasks: { result: () => null, usable: () => false } });
+eq(calls.finish.at(-1).sizes, { p2: 0, p4: 40, p6: 0 }, "hidden papers are not built");
+eq(calls.finish.at(-1).method, false, "no method question without Paper 6");
 
 eq(B.methodMarksOf({ marks: [8, 6, 7] }), 7, "typical method marks is the middle one");
 eq(B.methodMarksOf({ marks: [] }), 0, "none means 0");
