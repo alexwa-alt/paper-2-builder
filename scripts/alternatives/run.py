@@ -185,7 +185,9 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
     subject = {"physics": "Physics", "chemistry": "Chemistry", "biology": "Biology"}.get(get_bank(cfg, bank).get("subject"), "Physics")
     engine = None
     spent_before = spent_today(index)
-    cap_day, cap_run = float(alt.get("max_usd_per_day", 5)), float(alt.get("max_usd_per_run", 1.5))
+    # No spending limit unless the config sets one (max_usd_per_run / max_usd_per_day): a budget-holder decides that.
+    cap_day = float(alt["max_usd_per_day"]) if alt.get("max_usd_per_day") else float("inf")
+    cap_run = float(alt["max_usd_per_run"]) if alt.get("max_usd_per_run") else float("inf")
 
     def usd():
         return engine.cost(alt["prices"]) if engine else 0.0

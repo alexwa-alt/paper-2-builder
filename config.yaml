@@ -86,8 +86,8 @@ alternatives:
   pool: 3                      # variants written per question and kind when any are missing: spares wait for the next test
   max_questions: 60            # most questions one request may carry
   max_calls: 300               # per run: a hard cap on the number of Claude calls (a structured question takes about 7 to 12)
-  max_usd_per_run: 1.5         # a run stops starting new questions once it has spent this much
-  max_usd_per_day: 5           # across all runs in a day (UTC); TO BE CONFIRMED by the department
+  # No spending limit is set. A budget-holder may add max_usd_per_run (a run stops starting new questions once it has spent this many
+  # US dollars) and/or max_usd_per_day (across all runs in a day, UTC) here; leaving them out means no limit.
   est_usd_per_variant: 0.006   # for the estimate the website shows before sending (measured by pilot-reports/alternatives-pilot*.md)
   est_usd_per_variant_structured: 0.07    # the same for structured questions (pilot-reports/alternatives-chemistry-p4-trial3.md: US$0.068 per passing variant)
   max_output_tokens: 16000
