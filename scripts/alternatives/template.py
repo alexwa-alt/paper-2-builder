@@ -42,15 +42,39 @@ class TDerived(BaseModel):
                                   "Written with the quantity's full precision (no rounding)")
 
 
+class TFigure(BaseModel):
+    """A drawable figure whose numbers are formulas over the parameters (code evaluates them for every variant)."""
+    model_config = ALL_REQUIRED
+    kind: Literal["graph", "grid", "circuit", "scale"]
+    x_label: str = Field(description="graph/grid: 'quantity / unit'; '' otherwise")
+    y_label: str = Field(description="graph/grid: 'quantity / unit'; '' otherwise")
+    x_max: str = Field(description="graph/grid: right end of the x axis, an arithmetic expression over parameter and derived names (axes start at 0); '0' otherwise")
+    y_max: str = Field(description="graph/grid: top of the y axis, an expression; '0' otherwise")
+    points: list[list[str]] = Field(description="graph: [[x expression, y expression], ...], at least 4, each an arithmetic expression over names (e.g. 't0*2', 'v0 + a*t0*2'); [] otherwise")
+    line: Literal["straight", "curve", "none"] = Field(description="graph: 'straight' only if every point lies exactly on one straight line for every allowed value; else 'curve' or 'none'")
+    supply: Literal["cell", "battery", "dc", "ac", "none"] = Field(description="circuit only; 'none' otherwise")
+    series: list[str] = Field(description="circuit: components in the main loop, e.g. 'switch', 'resistor R1', 'ammeter' ({name} placeholders allowed); [] otherwise")
+    parallel: list[list[str]] = Field(description="circuit: parallel branches, each a list of components; [] otherwise")
+    voltmeters: list[str] = Field(description="circuit: labels of components with a voltmeter across them; [] otherwise")
+    instrument: Literal["ruler", "thermometer", "measuring_cylinder", "burette", "gas_syringe", "ammeter", "voltmeter", "newton_meter", "none"] = Field(description="scale only; 'none' otherwise")
+    scale_min: str = Field(description="scale: expression; '0' otherwise")
+    scale_max: str = Field(description="scale: expression; '0' otherwise")
+    major_step: str = Field(description="scale: numbered division, expression; '0' otherwise")
+    minor_per_major: int = Field(description="scale: small divisions per numbered one; 0 otherwise")
+    reading: str = Field(description="scale: the value the instrument shows, an expression; it must lie on a small division; '0' otherwise")
+    unit: str = Field(description="scale: unit; '' otherwise")
+
+
 class TPart(BaseModel):
     model_config = ALL_REQUIRED
     label: str
     text: str = Field(description="The part's text with {name} where a parameter or derived value is printed")
     marks: int
-    answer: Literal["lines", "value", "table", "space", "none"]
+    answer: Literal["lines", "value", "table", "grid", "space", "none"]
     lines: int
     prefix: str
     unit: str
+    figure: int = Field(description="Number of the figure (1, 2 ...) in `figures` that this part reads from or draws on; 0 if none")
     working: str = Field(description="Calculations only: ONE arithmetic expression over {placeholders} that gives the correct final value "
                                      "(the unrounded answer); '' if the part is not a calculation")
     mark_points: list[str] = Field(description="Exactly `marks` entries, with {name:.3g} where a value is printed")
@@ -63,6 +87,7 @@ class Template(BaseModel):
     reason: str = Field(description="Why not applicable; '' if applicable")
     context: str = Field(description="Opening text with {placeholders}; '' if none")
     table: list[list[str]] = Field(description="Table 1 (first row = headings); cells may hold {placeholders}; [] if none")
+    figures: list[TFigure] = Field(description="The figures to draw (see FIGURES); [] if the question has none to draw")
     params: list[TParam]
     derived: list[TDerived]
     constraints: list[str] = Field(description="Conditions every variant must meet, e.g. 'v2 > v1', 'm < 5'; [] if none")
@@ -109,9 +134,42 @@ CHEMISTRY: keep the same substances, formulas and equations, so relative atomic 
 or given quantities (masses, volumes, concentrations, times, temperatures, currents). Atomic masses are not parameters."""
 
 
+FIGURES = """
+
+FIGURES. The original has figure(s), described below (you cannot see them). Put every figure that is drawn into `figures` (in this order they are \
+Fig. 1, Fig. 2 ...; refer to them only like that in the texts, even if the original says Fig. 8.1) as a drawable spec of the same kind. Every number \
+of a figure is an ARITHMETIC EXPRESSION over parameter and derived names (written without braces), so the picture changes with the values:
+- graph (data to read from): label both axes 'quantity / unit'; at least 4 points [[x expr, y expr], ...] between 0 and x_max, y_max (axes start at 0); \
+  the points a part reads from (and anything it calculates from them, such as a gradient, an area, a reading at a given x) must be parameters or \
+  derived from them, so the part's `working` and mark scheme follow the points. Use line 'straight' ONLY when every point lies exactly on one straight \
+  line whatever the values (for example y = k x), otherwise 'curve' or 'none'. x_max and y_max leave room above the largest point.
+- grid (axes for the student to plot or sketch on): points []. Give x_label, y_label, x_max, y_max when the original's axes are labelled; a part that asks \
+  the student to plot or sketch is `answer` 'grid' with `figure` set to its number.
+- circuit: `supply` is one of cell, battery, dc, ac; `series` / `parallel` hold components as a kind plus an optional label ('resistor R1', 'lamp L', \
+  'thermistor', 'ldr', 'ammeter', 'switch'; kinds: {kinds}); a voltmeter's label must be the label of a component. Values such as 6.0 V go in the text, \
+  not in a component name.
+- scale (an instrument showing a reading): `reading` is an expression that lies on a small division; `scale_min`, `scale_max`, `major_step` fixed or \
+  formulas; the reading the part's mark scheme gives is this reading.
+- Each part that reads from or draws on a figure has `figure` = that figure's number (0 for the others). Where the original says 'from the graph' a value, \
+  the mark scheme's value comes from the points, so write it as a derived quantity of the points.
+- Parts that ask the student to read a value off a graph or scale have `working` '' unless they calculate."""
+
+
 def prompt(orig, subject):
     """(fixed rules, question text) of the template request."""
     rules = RULES.format(subject=subject) + (CHEMISTRY if subject == "Chemistry" else "")
+    if orig.get("class") in ("B", "M"):
+        import sys
+        from pathlib import Path
+        gen = str(Path(__file__).resolve().parent.parent / "generator")
+        if gen not in sys.path:
+            sys.path.append(gen)
+        import circuits                        # scripts/generator/circuits.py
+        rules = rules.replace("a figure the student must read or draw on, ", "").replace("Never 'grid'.", "'grid' for plotting on a figure.")
+        rules += FIGURES.replace("{kinds}", ", ".join(circuits.COMPONENTS))
+        if orig.get("mode") == "mixed":
+            rules += sp.MIXED + "\n" + sp.mixed_note(orig)
+        return rules, "ORIGINAL QUESTION AND MARK SCHEME\n\n" + sp.question_text(orig) + "\n\n" + sp.required_parts(orig)
     if orig.get("mode") == "words":
         rules += sp.WORDS + "\nIn the template the picture's values are parameters printed in the text."
     elif orig.get("mode") == "keep":
@@ -162,7 +220,20 @@ def names_used(tpl):
     for p in tpl.parts:
         texts += [p.text, p.working, *p.mark_points]
     texts += [d.expr for d in tpl.derived]
+    for f in tpl.figures:
+        texts += [f.x_label, f.y_label, *f.series, *[c for b in f.parallel for c in b], *f.voltmeters]
     return {m.group(1) for t in texts for m in PLACEHOLDER.finditer(t)}
+
+
+def _expr_names(tpl):
+    """Bare names used inside the figures' numeric expressions (they are written without braces)."""
+    out = set()
+    for f in tpl.figures:
+        exprs = [f.x_max, f.y_max, f.scale_min, f.scale_max, f.major_step, f.reading, *[e for pt in f.points for e in pt]]
+        for e in exprs:
+            out |= {m for m in re.findall(r"[A-Za-z_]\w*", re.sub(r"\d+(?:\.\d+)?[eE][+-]?\d+", "", e.replace("{", " ").replace("}", " ")))
+                    if m not in verify.FUNCS and m != "pi"}
+    return out
 
 
 def evaluate(tpl, values):
@@ -192,6 +263,25 @@ def holds(constraint, env):
     return True
 
 
+def _num(expr, env):
+    e = fill(expr, env, {}, plain=True) if "{" in expr else expr
+    return float(f"{verify.evaluate(e, env):.10g}")
+
+
+def build_figures(tpl, env, dec):
+    """The drawable figure specs (dicts of scripts/generator/schema.py Figure) for one set of values."""
+    out = []
+    for f in tpl.figures:
+        d = {"kind": f.kind, "x_label": fill(f.x_label, env, dec), "y_label": fill(f.y_label, env, dec), "x_max": _num(f.x_max, env),
+             "y_max": _num(f.y_max, env), "points": [[_num(x, env), _num(y, env)] for x, y in (pt[:2] for pt in f.points)], "line": f.line,
+             "supply": f.supply, "series": [fill(c, env, dec) for c in f.series], "parallel": [[fill(c, env, dec) for c in b] for b in f.parallel],
+             "voltmeters": [fill(c, env, dec) for c in f.voltmeters], "instrument": f.instrument, "scale_min": _num(f.scale_min, env),
+             "scale_max": _num(f.scale_max, env), "major_step": _num(f.major_step, env), "minor_per_major": f.minor_per_major,
+             "reading": _num(f.reading, env), "unit": f.unit}
+        out.append(d)
+    return out
+
+
 def instance(tpl, values):
     """(variant dict, env) for one set of parameter values. Raises if the template does not work."""
     env = evaluate(tpl, values)
@@ -205,9 +295,9 @@ def instance(tpl, values):
             w = f"{verify.evaluate(w, {}):.10g}"
         return w
     parts = [{"label": p.label, "text": fl(p.text), "marks": p.marks, "answer": p.answer, "lines": p.lines, "prefix": p.prefix, "unit": p.unit,
-              "figure": 0, "working": working(p), "mark_points": [fl(m) for m in p.mark_points]} for p in tpl.parts]
+              "figure": p.figure, "working": working(p), "mark_points": [fl(m) for m in p.mark_points]} for p in tpl.parts]
     changed = [f"{p.name} {p.original:.{p.decimals}f} -> {values[p.name]:.{p.decimals}f}" for p in tpl.params if abs(values[p.name] - p.original) > 1e-12]
-    return {"context": fl(tpl.context), "table": [[fl(c) for c in r] for r in tpl.table], "figures": [], "parts": parts, "setting": "",
+    return {"context": fl(tpl.context), "table": [[fl(c) for c in r] for r in tpl.table], "figures": build_figures(tpl, env, dec), "parts": parts, "setting": "",
             "changed": changed}, env
 
 
@@ -232,12 +322,19 @@ def static_problems(tpl):
         if d.name in names:
             probs.append(f"name '{d.name}' is used twice")
         names.add(d.name)
-    unknown = names_used(tpl) - names
+    unknown = (names_used(tpl) | _expr_names(tpl)) - names
     if unknown:
         probs.append("placeholders with no parameter or derived value: " + ", ".join(sorted(unknown)))
     for p in tpl.parts:
         if len(p.mark_points) != p.marks:
             probs.append(f"part {p.label}: {p.marks} marks but {len(p.mark_points)} mark points")
+        if not 0 <= p.figure <= len(tpl.figures):
+            probs.append(f"part {p.label}: figure {p.figure} does not exist (the template has {len(tpl.figures)} figures)")
+    for k, f in enumerate(tpl.figures, 1):
+        if f.kind == "graph" and len(f.points) < 4:
+            probs.append(f"figure {k}: a graph needs at least 4 points")
+        if f.kind == "graph" and any(len(pt) != 2 for pt in f.points):
+            probs.append(f"figure {k}: every point is [x expression, y expression]")
     return probs
 
 
@@ -293,6 +390,24 @@ def roundtrip_problems(tpl, orig):
         if not _same_numbers(verify.numbers_in(" ".join(c for r in orig["tables"][0] for c in r)),
                              verify.numbers_in(" ".join(c for r in var["table"] for c in r))):
             probs.append("with the original's values Table 1 does not give the original's numbers")
+    if orig.get("class") in ("B", "M"):
+        descs = orig.get("figures") or []
+        drawn = [descs[i - 1] for i, m, _ in sp._mixed_plan(orig) if m == "draw" and i <= len(descs)] if orig.get("mode") == "mixed" else descs
+        if len(var["figures"]) != len(drawn):
+            probs.append(f"`figures` must hold {len(drawn)} drawn figure{'s' if len(drawn) != 1 else ''}, not {len(var['figures'])}")
+        else:
+            for k, (d, f) in enumerate(zip(drawn, var["figures"]), 1):
+                want, got = sv._values_in([re.sub(r"\(\s*[\d.]+\s*to\s*[\d.]+[^)]*\)", " ", d)]), verify.numbers_in(sp.figure_text(f))
+                pool, missing = list(got), []
+                for x in want:                      # each number of the picture is matched by a different number of the drawing
+                    hit = next((i for i, y in enumerate(pool) if _close(x, y)), None)
+                    if hit is None:
+                        missing.append(x)
+                    else:
+                        pool.pop(hit)
+                if missing:
+                    probs.append(f"figure {k}: with the original's values it does not show {[round(x, 4) for x in missing][:6]} that the original's picture shows "
+                                 f"({d[:160]})")
     a, b = _nums(orig.get("context", ""), chem), _nums(var["context"], chem)
     if not (all(any(_close(x, y) for y in b) for x in a) if orig.get("mode") == "words" else _same_numbers(a, b)):
         probs.append(f"with the original's values the opening text has the numbers {[round(x, 4) for x in sorted(b)][:8]}, the original had "
