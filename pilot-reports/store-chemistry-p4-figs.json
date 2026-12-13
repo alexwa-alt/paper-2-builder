@@ -1,0 +1,444 @@
+{
+ "stats": {
+  "questions": 50,
+  "valid": 20,
+  "variants": 120,
+  "usd": 1.126,
+  "batch": true,
+  "outcomes": {
+   "valid": 20,
+   "not applicable": 11,
+   "could not make variants": 7,
+   "template rejected": 11,
+   "valid, not checked": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-16",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 11
+  },
+  {
+   "id": "p4-20",
+   "status": "not applicable: The question is purely qualitative recall (pH test, gases in air, filtration, chlorine, cobalt chlor",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-24",
+   "status": "could not make variants: most of the original's numbers are still there (15, 63, 71, 85, 135): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-32",
+   "status": "template rejected: part (c): with the original's values the text has the numbers [], the original had [3.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c): with the original's values the text has the numbers [], the original had [3.0]",
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-45",
+   "status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+   "rounds": 1,
+   "variants": 3,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-50",
+   "status": "template rejected: part (b)(i): with the original's values the working gives -375, which the original's mark scheme doe",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(i): with the original's values the working gives -375, which the original's mark scheme does not show"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-74",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-82",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-96",
+   "status": "could not make variants: every calculated answer is the same as the original's: the values did not change",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-108",
+   "status": "not applicable: The inputs are fixed chemical facts (the formula C3H6Cl2 and its atom counts), which are not measure",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-110",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-114",
+   "status": "not applicable: The question is purely qualitative (naming, definitions, structures). It has no numerical input valu",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-121",
+   "status": "could not make variants: the original has no numbers to change",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-122",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 8
+  },
+  {
+   "id": "p4-124",
+   "status": "template rejected: part (a)(ii): with the original's values the text has the numbers [], the original had [2.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a)(ii): with the original's values the text has the numbers [], the original had [2.0]",
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 11
+  },
+  {
+   "id": "p4-129",
+   "status": "not applicable: The question is mostly recall of fixed chemistry facts (properties of metals, balancing an equation,",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-130",
+   "status": "not applicable: Parts (a) and (b) require the student to read a value from a curve and to draw a new curve on the gr",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-132",
+   "status": "template rejected: part (a)(ii): with the original's values the text has the numbers [], the original had [2.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a)(ii): with the original's values the text has the numbers [], the original had [2.0]",
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 12
+  },
+  {
+   "id": "p4-137",
+   "status": "not applicable: The question depends on fixed chemical formulas (Li3N, C3H5O2Li2) and fixed atomic masses; it has no",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-145",
+   "status": "template rejected: with the original's values the opening text has the numbers [190.0, 218.0, 242.0], the original had ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values the opening text has the numbers [190.0, 218.0, 242.0], the original had []: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-155",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-175",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 15
+  },
+  {
+   "id": "p4-189",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-192",
+   "status": "template rejected: part (f): with the original's values the working gives -120, which the original's mark scheme does n",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (f): with the original's values the working gives -120, which the original's mark scheme does not show"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-201",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 10
+  },
+  {
+   "id": "p4-227",
+   "status": "not applicable: The question has no input numbers that can be varied. The answers are fixed chemical facts and formu",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-240",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-253",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-263",
+   "status": "not applicable: The question has no input values that can be varied: the compound, its formula and its relative mole",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-271",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-282",
+   "status": "could not make variants: part (a) asks the student to complete Table 1, but the table has no empty cells",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-284",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-315",
+   "status": "could not make variants: part (d): the working gives 430, which no mark point shows: check the science and the arithmetic",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-321",
+   "status": "not applicable: The question contains no numerical input values that can be varied; all parts are recall of qualitat",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-323",
+   "status": "not applicable: The question is about fixed chemical identities (sulfur-34 atom, SO2, Na2S2O7, a compound shown in a",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-331",
+   "status": "not applicable: The question is about atomic structure, a fixed equation, a formula from a picture and a fixed formu",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-357",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-365",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 12
+  },
+  {
+   "id": "p4-373",
+   "status": "template rejected: part (c)(ii): with the original's values the text has the numbers [], the original had [2.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c)(ii): with the original's values the text has the numbers [], the original had [2.0]",
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-382",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-394",
+   "status": "template rejected: figure 1: with the original's values it does not show [25.0, 0.1] that the original's picture shows ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [25.0, 0.1] that the original's picture shows (Titration apparatus: a burette containing dilute sulfuric acid (labelled) clamped above a conical flask (labelled) containing 25.0 cm3 aqueous sodium hydroxide )"
+   ],
+   "params": 6
+  },
+  {
+   "id": "p4-395",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 8
+  },
+  {
+   "id": "p4-406",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-414",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-422",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-432",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-444",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-449",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-457",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 11
+  },
+  {
+   "id": "p4-462",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 1,
+   "problems": [],
+   "params": 1
+  }
+ ]
+}

@@ -1,0 +1,663 @@
+{
+ "stats": {
+  "questions": 73,
+  "valid": 13,
+  "variants": 74,
+  "usd": 1.629,
+  "batch": true,
+  "outcomes": {
+   "valid": 13,
+   "could not make variants": 18,
+   "not applicable": 12,
+   "template rejected": 28,
+   "valid, not checked": 2
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-3",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-11",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-37",
+   "status": "could not make variants: most of the original's numbers are still there (20, 35, 80, 100): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-38",
+   "status": "not applicable: The question has no numerical input values that can be varied apart from the five-hour duration, whi",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-48",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers",
+    "figure 1: with the original's values it does not show [5.0, 5.0, 4.0, 5.0, 5.0] that the original's picture shows (ECG trace on grid paper, x-axis time/s from 0 to 12 with ticks at each second. An arrow labelled 'exercise begins' points at 5 s. Before 5 s the beats are furth)"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-49",
+   "status": "not applicable: The question depends on reading a bar chart figure (Fig. 2.1) to describe and explain trends, and th",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-53",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-61",
+   "status": "template rejected: part (b)(i): with the original's values the text has the numbers [0.0, 0.0, 0.0, 0.0, 4.1, 4.1], the",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(i): with the original's values the text has the numbers [0.0, 0.0, 0.0, 0.0, 4.1, 4.1], the original had [0.0, 0.0, 0.0, 4.1, 4.1, 10.0]"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-63",
+   "status": "template rejected: part (a)(i): with the original's values the working gives -63.64, which the original's mark scheme d",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a)(i): with the original's values the working gives -63.64, which the original's mark scheme does not show"
+   ],
+   "params": 10
+  },
+  {
+   "id": "p4-65",
+   "status": "template rejected: part (b)(i): with the original's values the working gives -86.84, which the original's mark scheme d",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(i): with the original's values the working gives -86.84, which the original's mark scheme does not show"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-82",
+   "status": "could not make variants: most of the original's numbers are still there (25, 30): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-86",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-91",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [-1.0, -1.0, 20.0, 50.0], the original",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [-1.0, -1.0, 20.0, 50.0], the original had []"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-103",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-104",
+   "status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 12
+  },
+  {
+   "id": "p4-105",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-130",
+   "status": "template rejected: part (b)(i): with the original's values the text has the numbers [180.0], the original had [100.0, 1",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(i): with the original's values the text has the numbers [180.0], the original had [100.0, 100.0, 180.0]"
+   ],
+   "params": 8
+  },
+  {
+   "id": "p4-134",
+   "status": "could not make variants: most of the original's numbers are still there (48, 96, 120): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-138",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [13.0, 100.0, 180.0, 1000.0, 1000.0, 1",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [13.0, 100.0, 180.0, 1000.0, 1000.0, 1000.0], the original had [13.0, 1000.0, 1000.0]"
+   ],
+   "params": 9
+  },
+  {
+   "id": "p4-155",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 10
+  },
+  {
+   "id": "p4-157",
+   "status": "template rejected: figure 1: with the original's values it does not show [5.0, 14.0, 21.0, 7.0, 14.0, 16.0] that the or",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [5.0, 14.0, 21.0, 7.0, 14.0, 16.0] that the original's picture shows (Line graph. Y axis: concentration of hormone (no scale). X axis: day of menstrual cycle, marked 0, 7, 14, 21, 28. Key: Y dotted line, Z dashed line. Z (dashed) )"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-166",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 4,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-171",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-185",
+   "status": "not applicable: The question has no input numbers that can be varied. The answers are fixed biological facts, and th",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-188",
+   "status": "not applicable: The question has no numerical input values that can be varied. Its answers are qualitative, and part",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-198",
+   "status": "not applicable: The question has no numerical input values that can be varied. Its answers are fixed biological fact",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-201",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [3.0, 3.0], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [3.0, 3.0], the original had []",
+    "with the original's values the opening text has the numbers [6.0, 23.0, 29.0, 41.0], the original had []: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-214",
+   "status": "not applicable: The question contains no numerical input values that can be varied. It is a qualitative genetics que",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-228",
+   "status": "not applicable: Part (a)(i) and (a)(ii) require the student to read values from Fig. 5.1, a line graph with two y-ax",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-230",
+   "status": "template rejected: part (e): with the original's values the text has the numbers [15.0, 45.0, 75.0], the original had [",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (e): with the original's values the text has the numbers [15.0, 45.0, 75.0], the original had [15.0, 45.0, 45.0, 75.0, 75.0]"
+   ],
+   "params": 6
+  },
+  {
+   "id": "p4-252",
+   "status": "template rejected: part (c)(ii): with the original's values the working gives -0.4, which the original's mark scheme do",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c)(ii): with the original's values the working gives -0.4, which the original's mark scheme does not show"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-261",
+   "status": "template rejected: with the original's values the opening text has the numbers [-2.0, -2.0, -1.0, -1.0, 1009.0, 1733.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values the opening text has the numbers [-2.0, -2.0, -1.0, -1.0, 1009.0, 1733.0], the original had [1009.0, 1733.0]: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 11
+  },
+  {
+   "id": "p4-264",
+   "status": "not applicable: Part (a)(i) and (a)(ii) require reading a line graph (Fig. 6.1) whose answers (the 10-year period wi",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-283",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-288",
+   "status": "could not make variants: most of the original's numbers are still there (2002, 2003, 2013): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-289",
+   "status": "not applicable: The question depends on a graph (Fig. 1) that the student must mark with X and Y and read values fro",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-291",
+   "status": "could not make variants: most of the original's numbers are still there (15, 25, 35, 95, 100): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-298",
+   "status": "template rejected: part (a)(ii): 3 marks but 4 mark points",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a)(ii): 3 marks but 4 mark points",
+    "part (b)(ii): 4 marks but 5 mark points"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-309",
+   "status": "template rejected: part (a)(ii): with the original's values the text has the numbers [0.0, 0.0, 0.0, 1.0, 1.0, 1.4], th",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a)(ii): with the original's values the text has the numbers [0.0, 0.0, 0.0, 1.0, 1.0, 1.4], the original had [1860.0]",
+    "figure 1: with the original's values it does not show [1860.0, 4.0, 1870.0, 20.3, 1880.0, 2.9] that the original's picture shows (Combined bar chart and line graph. X-axis: time / decade, from 1860s to 2010s (1860s, 1870s, 1880s, 1890s, 1900s, 1910s, 1920s, 1930s, 1940s, 1950s, 1960s, 1970)"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-344",
+   "status": "could not make variants: most of the original's numbers are still there (15): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-369",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 4,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-370",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-371",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-385",
+   "status": "template rejected: figure 1: with the original's values it does not show [60.0, 15.0, 60.0, 54.0, 60.0, 20.0] that the ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [60.0, 15.0, 60.0, 54.0, 60.0, 20.0] that the original's picture shows (Line graph on a grid. x-axis: temperature / \u00b0C, 0 to 70, labelled every 10. y-axis: time taken to remove the stain / minutes, 0 to 60, labelled every 10. Two U-)"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-387",
+   "status": "template rejected: part (c)(i): with the original's values the working gives -1, which the original's mark scheme does ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c)(i): with the original's values the working gives -1, which the original's mark scheme does not show"
+   ],
+   "params": 12
+  },
+  {
+   "id": "p4-403",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 10
+  },
+  {
+   "id": "p4-408",
+   "status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-419",
+   "status": "could not make variants: most of the original's numbers are still there (1988, 1994): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 10
+  },
+  {
+   "id": "p4-430",
+   "status": "could not make variants: every calculated answer is the same as the original's: the values did not change",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-440",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-448",
+   "status": "could not make variants: every calculated answer is the same as the original's: the values did not change",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-459",
+   "status": "could not make variants: most of the original's numbers are still there (20, 30): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 12
+  },
+  {
+   "id": "p4-469",
+   "status": "could not make variants: most of the original's numbers are still there (1000): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-483",
+   "status": "template rejected: with the original's values the opening text has the numbers [3.0], the original had []: every number",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values the opening text has the numbers [3.0], the original had []: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 9
+  },
+  {
+   "id": "p4-508",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-513",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 10
+  },
+  {
+   "id": "p4-517",
+   "status": "template rejected: part (c): with the original's values the working gives 0.01667, which the original's mark scheme doe",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c): with the original's values the working gives 0.01667, which the original's mark scheme does not show"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-528",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-530",
+   "status": "template rejected: with the original's values the opening text has the numbers [400.0], the original had []: every numb",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values the opening text has the numbers [400.0], the original had []: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 4
+  },
+  {
+   "id": "p4-535",
+   "status": "template rejected: figure 1: with the original's values it does not show [20.0, -24.0, 25.0, -29.0, 30.0, -34.0] that t",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [20.0, -24.0, 25.0, -29.0, 30.0, -34.0] that the original's picture shows (Bar chart. y-axis: cases per 100 000 people, 0 to 4000 in steps of 500. x-axis: age group/years with categories 20-24, 25-29, 30-34, 35-39, 40-44, 45-49, 50-54,)"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-540",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-549",
+   "status": "not applicable: Part (b)(ii) requires the student to read heart rate values from a graph (Fig. 4.1), and part (b)(ii",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-552",
+   "status": "could not make variants: most of the original's numbers are still there (20, 37, 40): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 8
+  },
+  {
+   "id": "p4-557",
+   "status": "template rejected: with the original's values the opening text has the numbers [1945.0, 2020.0], the original had [6.0,",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values the opening text has the numbers [1945.0, 2020.0], the original had [6.0, 1945.0, 2020.0]: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 7
+  },
+  {
+   "id": "p4-559",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [36.0, 38.0], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [36.0, 38.0], the original had []"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-564",
+   "status": "not applicable: The question has no numerical input values that can be varied; it is a qualitative recall question a",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-579",
+   "status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-586",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [98.0, 822.0, 9804.0, 11212.0], the or",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [98.0, 822.0, 9804.0, 11212.0], the original had []"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-594",
+   "status": "template rejected: figure 1: with the original's values it does not show [91.0, 120.0, 140.0, 2003.0, 165.0, 2004.0] th",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [91.0, 120.0, 140.0, 2003.0, 165.0, 2004.0] that the original's picture shows (Bar chart. x-axis: year, 2000 to 2015, one bar per year. y-axis: mass of GM maize / million tonnes, scale 0 to 350 with labels at 0, 50, 100, 150, 200, 250, 300)"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-600",
+   "status": "could not make variants: most of the original's numbers are still there (5, 30): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 7
+  },
+  {
+   "id": "p4-609",
+   "status": "template rejected: figure 1: with the original's values it does not show [6.0, 1999.0, 2000.0, 2001.0, 94.0, 2002.0] th",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [6.0, 1999.0, 2000.0, 2001.0, 94.0, 2002.0] that the original's picture shows (Bar chart of the population of red king crabs in an area of ocean, 1995 to 2010. x-axis: year (1995 to 2010). y-axis: population of red king crabs / thousand, s)"
+   ],
+   "params": 11
+  },
+  {
+   "id": "p4-637",
+   "status": "template rejected: figure 1: with the original's values it does not show [2010.0, 2016.0, 2010.0, 2016.0, 2010.0, 2016.",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [2010.0, 2016.0, 2010.0, 2016.0, 2010.0, 2016.0] that the original's picture shows (Bar chart of antibiotic use in livestock production in seven countries A to G, 2010 and 2016. y-axis: antibiotic use / mg per kg of livestock, 0 to 450 in steps)",
+    "with the original's values the opening text has the numbers [2010.0, 2016.0], the original had []: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 7
+  },
+  {
+   "id": "p4-639",
+   "status": "not applicable: The question is a qualitative classification question with no numerical input values that can be var",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  }
+ ]
+}

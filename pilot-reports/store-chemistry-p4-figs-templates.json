@@ -1,0 +1,9119 @@
+{
+"p4-16": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The table shows the masses of some of the ions in 1000 cm3 of fruit juice.",
+"table": [
+[
+"name of ion",
+"formula of ion",
+"mass of ion in 1000 cm3 of fruit juice / mg"
+],
+[
+"",
+"NH4+",
+"{m_nh4}"
+],
+[
+"calcium",
+"Ca2+",
+"{m_ca}"
+],
+[
+"chloride",
+"Cl-",
+"{m_cl}"
+],
+[
+"lithium",
+"Li+",
+"{m_li}"
+],
+[
+"magnesium",
+"Mg2+",
+"{m_mg}"
+],
+[
+"nitrate",
+"NO3-",
+"{m_no3}"
+],
+[
+"phosphate",
+"PO4 3-",
+"{m_po4}"
+],
+[
+"potassium",
+"K+",
+"{m_k}"
+],
+[
+"sodium",
+"Na+",
+"{m_na}"
+],
+[
+"",
+"SO4 2-",
+"{m_so4}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "m_nh4",
+"original": 43.0,
+"lo": 30.0,
+"hi": 60.0,
+"decimals": 0
+},
+{
+"name": "m_ca",
+"original": 79.0,
+"lo": 60.0,
+"hi": 100.0,
+"decimals": 0
+},
+{
+"name": "m_cl",
+"original": 135.0,
+"lo": 125.0,
+"hi": 180.0,
+"decimals": 0
+},
+{
+"name": "m_li",
+"original": 1.0,
+"lo": 1.0,
+"hi": 5.0,
+"decimals": 0
+},
+{
+"name": "m_mg",
+"original": 80.0,
+"lo": 60.0,
+"hi": 100.0,
+"decimals": 0
+},
+{
+"name": "m_no3",
+"original": 35.0,
+"lo": 20.0,
+"hi": 60.0,
+"decimals": 0
+},
+{
+"name": "m_po4",
+"original": 120.0,
+"lo": 70.0,
+"hi": 124.0,
+"decimals": 0
+},
+{
+"name": "m_k",
+"original": 575.0,
+"lo": 400.0,
+"hi": 700.0,
+"decimals": 0
+},
+{
+"name": "m_na",
+"original": 120.0,
+"lo": 100.0,
+"hi": 200.0,
+"decimals": 0
+},
+{
+"name": "m_so4",
+"original": 105.0,
+"lo": 70.0,
+"hi": 124.0,
+"decimals": 0
+},
+{
+"name": "v",
+"original": 200.0,
+"lo": 100.0,
+"hi": 500.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "ans_na",
+"expr": "m_na*v/1000"
+}
+],
+"constraints": [
+"m_cl > m_po4",
+"m_cl > m_so4",
+"m_cl > m_no3"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Answer these questions using only the information in the table.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State which negative ion has the highest mass in 1000 cm3 of fruit juice.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Cl- / chloride"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Give the formulae of the ions in ammonium sulfate.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"NH4+ AND SO4 2-"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Calculate the mass of sodium ions in {v} cm3 of fruit juice.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "mg",
+"figure": 0,
+"working": "{m_na} * {v} / 1000",
+"mark_points": [
+"{ans_na:.3g} (mg)"
+]
+},
+{
+"label": "(b)",
+"text": "Describe a test for lithium ions.\ntest\nobservations",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"flame test / description of flame test",
+"(flame coloured) red"
+]
+},
+{
+"label": "(c)",
+"text": "Ions of the element potassium, K, are present in most fertilisers.\n\nState the names of two other elements that are in most fertilisers.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"nitrogen",
+"phosphorus"
+]
+},
+{
+"label": "(d)",
+"text": "Orange juice is acidic.\n\nDraw a circle around the pH of orange juice.\n\npH 4   pH 7   pH 10   pH 13",
+"marks": 1,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"pH 4 circled"
+]
+},
+{
+"label": "(e)",
+"text": "Some soils are acidic.\n\nGive the names of two compounds that are used to make soils less acidic.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"1 mark each for any 2 of: calcium carbonate / calcium oxide / calcium hydroxide",
+"second different compound from: calcium carbonate / calcium oxide / calcium hydroxide"
+]
+},
+{
+"label": "(f)",
+"text": "Hydrogen chloride is an acidic gas produced when concentrated hydrochloric acid evaporates.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(f)(i)",
+"text": "Describe the arrangement and separation of the molecules in hydrogen chloride gas.\narrangement\nseparation",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"arrangement: random (arrangement) / no fixed arrangement / no pattern / no fixed position",
+"separation: far apart / far away (from each other) / distant (from each other)"
+]
+},
+{
+"label": "(f)(ii)",
+"text": "A long glass tube is set up as shown.\n\nAt first, the blue litmus paper does not turn red.\nAfter a short time, the litmus paper turns red.\n\nExplain these observations using the kinetic particle model.",
+"marks": 3,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Any point: (HCl) molecules escape from solution / diffusion / molecules in (constant) movement",
+"Any further point: molecules collide / molecules travel / movement of molecules is random / haphazard / in every direction",
+"Any further point: molecules spread out / mix / spread from higher to lower concentration / molecules hit the litmus paper"
+]
+}
+]
+}
+},
+"p4-24": {
+"status": "could not make variants: most of the original's numbers are still there (15, 63, 71, 85, 135): change the inputs",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The table shows the masses of some of the ions in 1000 cm^{3} of fruit juice.",
+"table": [
+[
+"name of ion",
+"formula of ion",
+"mass of ion in 1000 cm^3 of fruit juice / mg"
+],
+[
+"ammonium",
+"NH4+",
+"15"
+],
+[
+"",
+"Ca2+",
+"71"
+],
+[
+"chloride",
+"Cl-",
+"135"
+],
+[
+"magnesium",
+"Mg2+",
+"{mg}"
+],
+[
+"nitrate",
+"NO3-",
+"2"
+],
+[
+"phosphate",
+"PO4 3-",
+"63"
+],
+[
+"potassium",
+"K+",
+"184"
+],
+[
+"sodium",
+"Na+",
+"3"
+],
+[
+"",
+"SO4 2-",
+"85"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "mg",
+"original": 160.0,
+"lo": 100.0,
+"hi": 200.0,
+"decimals": 0
+},
+{
+"name": "vol",
+"original": 250.0,
+"lo": 100.0,
+"hi": 500.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "mass_mg",
+"expr": "mg*vol/1000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Answer these questions using only the information in the table.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State which positive ion has the lowest mass in 1000 cm^{3} of fruit juice.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Na^{+} / sodium"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Give the formulae of the ions in calcium sulfate.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Ca^{2+} AND SO_{4}^{2-}"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Calculate the mass of magnesium ions in {vol} cm^{3} of fruit juice.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "mg",
+"figure": 0,
+"working": "{mg} * {vol} / 1000",
+"mark_points": [
+"{mass_mg:.3g} (mg)"
+]
+},
+{
+"label": "(b)",
+"text": "Describe a test for calcium ions.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(add aqueous) sodium hydroxide (1) / white precipitate (1) / OR / (add aqueous) ammonia (1) / no precipitate / very slight white precipitate (1)",
+"second mark of the chosen test as above"
+]
+},
+{
+"label": "(c)",
+"text": "Ammonium ions, NH_{4}^{+}, are present in most fertilisers. Ammonium ions contain nitrogen.\n\nName two other elements present in most fertilisers.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"potassium",
+"phosphorus"
+]
+},
+{
+"label": "(d)",
+"text": "A student heated a mixture of ammonium chloride and sodium hydroxide in a test-tube, as shown in Fig. 1.\n\nNH_{4}Cl + NaOH → NH_{3} + NaCl + H_{2}O\n\nPungent-smelling ammonia gas is given off.\n\nDescribe one other observation that can be made.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"colourless liquid (condenses at the mouth of the tube)"
+]
+},
+{
+"label": "(e)",
+"text": "Ammonia reacts with chlorine.\n\nComplete the equation for this reaction.\n\n.....NH_{3} + .....Cl_{2} → N_{2} + 6HCl",
+"marks": 2,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"2 (NH_{3})",
+"3 (Cl_{2})"
+]
+},
+{
+"label": "(f)",
+"text": "A small beaker of aqueous ammonia is placed at the front of a classroom.\n\nAt first, the students at the back of the class do not smell the ammonia gas.\nAfter a short time, the students at the back of the class smell the ammonia.\n\nExplain these observations using the kinetic particle model.",
+"marks": 3,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any one from: evaporation of ammonia molecules / molecules escape from solution / diffusion / molecules in (constant) movement",
+"any second from: molecules collide / travel / random movement / in every direction / spread out / mix / from higher concentration to lower concentration",
+"any third from: molecules hit the sensory cells in the nose / other valid point from the list above"
+]
+}
+]
+}
+},
+"p4-32": {
+"status": "template rejected: part (c): with the original's values the text has the numbers [], the original had [3.0]",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The table shows the masses of some of the ions in 1000 cm^{3} of fruit juice.",
+"table": [
+[
+"name of ion",
+"formula of ion",
+"mass of ion in 1000 cm^{3} of fruit juice / mg"
+],
+[
+"ammonium",
+"NH_{4}^{+}",
+"{m_nh4}"
+],
+[
+"calcium",
+"Ca^{2+}",
+"73"
+],
+[
+"chloride",
+"Cl^{-}",
+"{m_cl}"
+],
+[
+"magnesium",
+"Mg^{2+}",
+"77"
+],
+[
+"",
+"NO_{3}^{-}",
+"10"
+],
+[
+"phosphate",
+"PO_{4}^{3-}",
+"20"
+],
+[
+"potassium",
+"K^{+}",
+"419"
+],
+[
+"",
+"Na^{+}",
+"3"
+],
+[
+"sulfate",
+"SO_{4}^{2-}",
+"10"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "m_nh4",
+"original": 6.0,
+"lo": 4.0,
+"hi": 12.0,
+"decimals": 0
+},
+{
+"name": "m_cl",
+"original": 238.0,
+"lo": 150.0,
+"hi": 300.0,
+"decimals": 0
+},
+{
+"name": "v",
+"original": 250.0,
+"lo": 100.0,
+"hi": 500.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "ans_a3",
+"expr": "m_nh4*v/1000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Answer these questions using only the information in the table.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State which negative ion has the highest mass in 1000 cm^{3} of fruit juice.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Cl^{-} / chloride"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Give the formulae of the ions in sodium nitrate.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Na^{+} AND NO_{3}^{-}"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Calculate the mass of ammonium ions in {v} cm^{3} of fruit juice.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "mg",
+"figure": 0,
+"working": "{m_nh4} * {v} / 1000",
+"mark_points": [
+"{ans_a3:.2g} (mg)"
+]
+},
+{
+"label": "(b)",
+"text": "Describe a test for chloride ions.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"add (aqueous acidified) silver nitrate (1)",
+"white precipitate / white solid (1)"
+]
+},
+{
+"label": "(c)",
+"text": "Phosphate ions, PO_{4}^{3-}, are present in most fertilisers. Phosphate ions contain phosphorus.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "State the names of two other elements that are in most fertilisers.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"potassium (1)",
+"nitrogen (1)"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Explain why farmers put fertilisers on fields where crops are to be grown.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"to improve crop yield / to replace nitrogen (or other elements) lost from soil (by being absorbed by plants) / to replace nitrogen (or other elements) absorbed by plants"
+]
+},
+{
+"label": "(d)",
+"text": "A student heated ammonium sulfate with sodium hydroxide in a test-tube.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Complete the equation for this reaction. (NH_{4})_{2}SO_{4} + .....NaOH → .....NH_{3} + Na_{2}SO_{4} + 2H_{2}O",
+"marks": 2,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"2 (NaOH) (1)",
+"2 (NH_{3}) (1)"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "Concentrated aqueous ammonia releases fumes of ammonia gas. A long glass tube is set up as shown in Fig. 1. At first, the red litmus paper does not turn blue. After a short time, the litmus paper turns blue. Explain these observations using the kinetic particle model.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(NH_{3}) molecules escape from solution",
+"diffusion / molecules in (constant) movement / molecules collide / molecules travel",
+"random / haphazard / in every direction / molecules spread out / mix / from high(er) concentration to low(er) concentration / molecules hit the litmus paper (any 3 of these points for 3 marks)"
+]
+}
+]
+}
+},
+"p4-45": {
+"status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Many organic compounds contain carbon, hydrogen and oxygen only.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "pC",
+"original": 48.65,
+"lo": 40.0,
+"hi": 60.0,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "pH",
+"expr": "6*100/74*0+ (100-pC-100*0)*0 + 8.11"
+},
+{
+"name": "pO",
+"expr": "100-pC-pH"
+},
+{
+"name": "nC",
+"expr": "pC/12"
+},
+{
+"name": "nH",
+"expr": "pH/1"
+},
+{
+"name": "nO",
+"expr": "pO/16"
+}
+],
+"constraints": [
+"pC + pH < 95"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "An organic compound V has the following composition by mass.\nC, {pC}%; H, {pH:.2f}%; O, {pO:.2f}%\nCalculate the empirical formula of compound V.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"{pC}/12, {pH:.2f}/1, {pO:.2f}/16 (1)",
+"evaluation {nC:.3g}, {nH:.3g}, {nO:.3g}; divide all by smallest (1)",
+"empirical formula obtained from the simplest whole-number ratio (1)"
+]
+},
+{
+"label": "(b)",
+"text": "Compound W has the empirical formula CH4O and a relative molecular mass of 32.\nCalculate the molecular formula of compound W.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "molecular formula =",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(Mr of CH4O = 32) CH4O (1)"
+]
+},
+{
+"label": "(c)",
+"text": "Compounds X and Y have the same general formula.\nX and Y are both carboxylic acids.\nCompound X has the molecular formula C2H4O2.\nCompound Y has the molecular formula C4H8O2.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Deduce the general formula of compounds X and Y.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"CnH2nO2 OR CnH2n+1COOH (1)"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Draw the structure of compound Y. Show all of the atoms and all of the bonds.\nName compound Y.",
+"marks": 3,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"butanoic acid (1)",
+"fully displayed carboxylic acid group (C double bonded to O, single bonded to O-H) (1)",
+"correct structure of butanoic acid showing all atoms and bonds (1)"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "Give the name used to describe a 'family' of similar compounds with the same general formula, similar chemical properties and the same functional group.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"homologous series (1)"
+]
+},
+{
+"label": "(d)",
+"text": "Propene is an unsaturated hydrocarbon. The formula of propene is shown.\nCH3CH=CH2",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "State the colour change observed when propene is added to aqueous bromine.\nfrom ........ to ........",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"brown to colourless (1)"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "Propene can be produced by cracking long chain alkanes.\nPentadecane, C15H32, is cracked to produce an alkane and propene in a 1:2 molar ratio.\nComplete the chemical equation for this reaction.\nC15H32 → ........ + ........",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"C9H20 (1)",
+"2C3H6 (1)"
+]
+},
+{
+"label": "(d)(iii)",
+"text": "Propene can be converted into poly(propene).\nName the type of polymerisation that occurs when propene is converted into poly(propene).",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"addition (1)"
+]
+},
+{
+"label": "(d)(iv)",
+"text": "Complete the diagram in Fig. 1 to show a section of poly(propene).",
+"marks": 2,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any one repeat unit correct (1)",
+"both repeat units fully correct: CH3 above and H below, then H above and H below, alternating (1)"
+]
+}
+]
+}
+},
+"p4-50": {
+"status": "template rejected: part (b)(i): with the original's values the working gives -375, which the original's mark scheme doe",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "This question is about compounds of nitrogen.",
+"table": [
+[
+"bond",
+"bond energy in kJ/mol"
+],
+[
+"N≡N",
+"{e_nn}"
+],
+[
+"F–F",
+"{e_ff}"
+],
+[
+"N–F",
+"{e_nf}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "e_nn",
+"original": 945.0,
+"lo": 900.0,
+"hi": 990.0,
+"decimals": 0
+},
+{
+"name": "e_ff",
+"original": 160.0,
+"lo": 140.0,
+"hi": 180.0,
+"decimals": 0
+},
+{
+"name": "e_nf",
+"original": 300.0,
+"lo": 270.0,
+"hi": 330.0,
+"decimals": 0
+},
+{
+"name": "mp_li",
+"original": 813.0,
+"lo": 700.0,
+"hi": 900.0,
+"decimals": 0
+},
+{
+"name": "mp_nf",
+"original": 206.0,
+"lo": 180.0,
+"hi": 230.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "broken",
+"expr": "e_nn + 3*e_ff"
+},
+{
+"name": "formed",
+"expr": "2*3*e_nf"
+},
+{
+"name": "dH",
+"expr": "broken - formed"
+},
+{
+"name": "dH_abs",
+"expr": "formed - broken"
+}
+],
+"constraints": [
+"e_nn + 3*e_ff < 2*3*e_nf"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Nitrogen reacts with lithium to form lithium nitride, Li_{3}N.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Write the chemical equation for the reaction between lithium and nitrogen.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"N_{2} as reactant (1)",
+"6Li + N_{2} → 2Li_{3}N, rest of equation (1)"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Lithium nitride is ionically bonded. Complete the diagram (Fig. 1) to show the electronic structure of the nitride ion. Show the charge on the nitride ion.",
+"marks": 2,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"new octet of 8 electrons consisting of 5 crosses and 3 dots in second shell (1)",
+"charge of 3– (1)"
+]
+},
+{
+"label": "(b)",
+"text": "Nitrogen reacts with fluorine to form nitrogen trifluoride, NF_{3}.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "The chemical equation can be represented as N≡N + 3 F–F → 2 NF_{3} (each NF_{3} drawn with three N–F bonds). Some bond energies are shown in Table 1. Calculate the energy change for the reaction between nitrogen and fluorine, using the following steps: energy taken in to break bonds = ........ kJ; energy released when bonds are formed = ........ kJ; energy change during the reaction = ........ kJ/mol.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "energy change =",
+"unit": "kJ/mol",
+"figure": 0,
+"working": "{e_nn} + 3*{e_ff} - 2*3*{e_nf}",
+"mark_points": [
+"bonds broken [{e_nn} + (3 × {e_ff})] = {broken:.0f} (1)",
+"bonds formed (2 × 3 × {e_nf}) = {formed:.0f} (1)",
+"energy change = M1 – M2 = {broken:.0f} – {formed:.0f} = –{dH_abs:.0f} (1)"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Use your answer to (i) to deduce whether this reaction is endothermic or exothermic. Explain your answer.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"exothermic and more energy released (in bond formation) than taken in (in bond breaking), consistent with the answer of –{dH_abs:.0f} kJ/mol"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Complete the dot-and-cross diagram to show the electron arrangement in a molecule of NF_{3}. Use dots for nitrogen electrons and crosses for fluorine electrons. Show outer electrons only.",
+"marks": 3,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"N with 1 bonding pair with each F (1)",
+"2 non-bonding dots for N (1)",
+"6 non-bonding crosses for F (1)"
+]
+},
+{
+"label": "(c)",
+"text": "Lithium nitride melts at {mp_li} °C. Nitrogen trifluoride melts at –{mp_nf} °C. Explain in terms of attractive forces why lithium nitride has a much higher melting point than nitrogen trifluoride. In your answer refer to the types of attractive forces between particles and their relative strengths.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"ionic bonds in Li_{3}N (1)",
+"attraction between molecules in NF_{3} (1)",
+"weaker attraction (between particles) in NF_{3} ORA (1)"
+]
+},
+{
+"label": "(d)",
+"text": "Ammonium nitrate, NH_{4}NO_{3}, is a compound of nitrogen.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Calculate the percentage by mass of nitrogen in ammonium nitrate.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "percentage by mass of nitrogen =",
+"unit": "%",
+"figure": 0,
+"working": "100*28/80",
+"mark_points": [
+"rfm of NH_{4}NO_{3} = 80 (1)",
+"mass of N = 2 × 14 = 28 and percentage N = 100 × 28 / 80 = 35% (1)"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "State a use of ammonium nitrate in agriculture.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"fertiliser"
+]
+},
+{
+"label": "(d)(iii)",
+"text": "State the name of a compound that will displace ammonia from ammonium nitrate.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"calcium hydroxide"
+]
+},
+{
+"label": "(e)",
+"text": "Ammonia is a base which forms a weakly alkaline solution when dissolved in water.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(e)(i)",
+"text": "Define the term base.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"proton acceptor"
+]
+},
+{
+"label": "(e)(ii)",
+"text": "Suggest the pH of aqueous ammonia.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "pH =",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"7 < pH ⩽ 11"
+]
+}
+]
+}
+},
+"p4-74": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student investigated the reaction of small pieces of calcium carbonate with dilute hydrochloric acid. The hydrochloric acid was in excess.\n\nCaCO_{3} + 2HCl → CaCl_{2} + CO_{2} + H_{2}O\n\nThe rate of reaction is found by measuring the decrease in the mass of the reaction mixture with time.\n\nThe results are shown on the graph in Fig. 1.",
+"table": [
+[
+"metal",
+"observations"
+],
+[
+"iron",
+"bubbles produced slowly"
+],
+[
+"magnesium",
+"bubbles produced very rapidly"
+],
+[
+"nickel",
+"bubbles produced very slowly"
+],
+[
+"silver",
+"no bubbles produced"
+]
+],
+"figures": [
+{
+"kind": "graph",
+"x_label": "time / s",
+"y_label": "mass of reaction mixture / g",
+"x_max": "140",
+"y_max": "200",
+"points": [
+[
+"0",
+"m0"
+],
+[
+"20",
+"m0-0.7"
+],
+[
+"40",
+"m0-1.0"
+],
+[
+"60",
+"m0-1.3"
+],
+[
+"90",
+"m0-1.4"
+],
+[
+"140",
+"m0-1.4"
+]
+],
+"line": "curve",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "m0",
+"original": 200.0,
+"lo": 199.0,
+"hi": 200.0,
+"decimals": 0
+},
+{
+"name": "m_ca",
+"original": 0.44,
+"lo": 0.3,
+"hi": 0.9,
+"decimals": 2
+},
+{
+"name": "v1",
+"original": 100.0,
+"lo": 60.0,
+"hi": 200.0,
+"decimals": 0
+},
+{
+"name": "v2",
+"original": 25.0,
+"lo": 10.0,
+"hi": 50.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "t_drop",
+"expr": "36"
+},
+{
+"name": "m_ans",
+"expr": "m_ca*v2/v1"
+}
+],
+"constraints": [
+"v2 < v1"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Deduce the time taken from the beginning of the experiment for the mass of the reaction mixture to decrease by 1.0 g.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "time =",
+"unit": "s",
+"figure": 1,
+"working": "",
+"mark_points": [
+"{t_drop:.0f} (s)"
+]
+},
+{
+"label": "(b)",
+"text": "The experiment was repeated using dilute hydrochloric acid of a higher concentration.\n\nAll other conditions stayed the same.\n\nDraw a line on the grid to show how the mass of the reaction mixture changes with time using acid of a higher concentration.",
+"marks": 2,
+"answer": "grid",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"steeper initial gradient starting at the same starting point",
+"levels out at original horizontal line (same decrease in mass)"
+]
+},
+{
+"label": "(c)",
+"text": "Describe the effect each of the following has on the rate of reaction of calcium carbonate with hydrochloric acid.\n\nAll other conditions stay the same.\n\nThe reaction is carried out at a higher temperature.\n\nThe reaction is carried out using large pieces of calcium carbonate instead of small pieces of calcium carbonate.",
+"marks": 2,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"higher temperature: rate increases / faster",
+"large pieces of CaCO_{3}: rate decreases / slower"
+]
+},
+{
+"label": "(d)",
+"text": "When {m_ca} g of calcium carbonate is used, {v1} cm^{3} of carbon dioxide gas is formed.\n\nCalculate the mass of calcium carbonate needed to produce {v2} cm^{3} of carbon dioxide gas.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "g",
+"figure": 0,
+"working": "{m_ca} * {v2} / {v1}",
+"mark_points": [
+"{m_ans:.2f} g"
+]
+},
+{
+"label": "(e)",
+"text": "The table compares the reaction of four metals with dilute hydrochloric acid.\n\nPut the four metals in order of their reactivity.\nPut the least reactive metal first.\n\nleast reactive → most reactive (four empty boxes)",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"silver < nickel < iron < magnesium (2 marks)",
+"if 2 marks not awarded, 1 mark for one consecutive pair reversed"
+]
+}
+]
+}
+},
+"p4-82": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student investigated the reaction of small pieces of zinc with dilute hydrochloric acid. The hydrochloric acid was in excess.\n\nZn + 2HCl → ZnCl_{2} + H_{2}\n\nThe rate of reaction is found by measuring the increase in volume of hydrogen gas with time.\n\nThe results are shown on the graph in Fig. 1.",
+"table": [],
+"figures": [
+{
+"kind": "graph",
+"x_label": "time / s",
+"y_label": "volume of hydrogen gas / cm^{3}",
+"x_max": "140",
+"y_max": "60",
+"points": [
+[
+"0",
+"0"
+],
+[
+"20",
+"v20"
+],
+[
+"40",
+"v40"
+],
+[
+"65",
+"vmax"
+],
+[
+"140",
+"vmax"
+]
+],
+"line": "curve",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "v20",
+"original": 21.0,
+"lo": 19.0,
+"hi": 23.0,
+"decimals": 0
+},
+{
+"name": "v40",
+"original": 31.0,
+"lo": 29.0,
+"hi": 33.0,
+"decimals": 0
+},
+{
+"name": "vmax",
+"original": 35.0,
+"lo": 34.0,
+"hi": 38.0,
+"decimals": 0
+},
+{
+"name": "t30",
+"original": 38.0,
+"lo": 34.0,
+"hi": 42.0,
+"decimals": 0
+},
+{
+"name": "m1",
+"original": 0.065,
+"lo": 0.05,
+"hi": 0.09,
+"decimals": 3
+},
+{
+"name": "V1",
+"original": 24.0,
+"lo": 18.0,
+"hi": 30.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "V2",
+"expr": "4*V1"
+},
+{
+"name": "m2",
+"expr": "m1*V2/V1"
+}
+],
+"constraints": [
+"v20 < v40",
+"v40 < vmax",
+"v40 > 30",
+"v20 < 30"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Deduce the time taken from the beginning of the experiment to collect 30 cm^{3} of hydrogen gas.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "time =",
+"unit": "s",
+"figure": 1,
+"working": "",
+"mark_points": [
+"B1: {t30} (s)"
+]
+},
+{
+"label": "(b)",
+"text": "The experiment was repeated using dilute hydrochloric acid of a higher concentration.\n\nAll other conditions stayed the same.\n\nDraw a line on the graph in Fig. 1 to show how the volume of hydrogen gas changes with time.",
+"marks": 2,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: steeper initial gradient starting at 0-0 point",
+"B1: line levels off at {vmax} cm^{3}"
+]
+},
+{
+"label": "(c)",
+"text": "Describe the effect each of the following has on the rate of reaction of zinc with dilute hydrochloric acid.\n\nAll other conditions stay the same.\n\nThe reaction is carried out at a lower temperature.\n\nThe reaction is carried out using zinc powder instead of small pieces of zinc.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: (rate) decreases / slower",
+"B1: (rate) increases / faster"
+]
+},
+{
+"label": "(d)",
+"text": "When {m1} g of zinc is used, {V1} cm^{3} of hydrogen gas is formed.\n\nCalculate the mass of zinc needed to produce {V2} cm^{3} of hydrogen gas.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass of zinc =",
+"unit": "g",
+"figure": 0,
+"working": "{m1} * {V2} / {V1}",
+"mark_points": [
+"A1: {m2:.2f} (g)"
+]
+},
+{
+"label": "(e)",
+"text": "Aqueous ammonia is added to aqueous zinc chloride.\n\nDescribe the observations when a few drops of aqueous ammonia are added and when excess aqueous ammonia is added.\n\na few drops of aqueous ammonia\n\nexcess aqueous ammonia",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: white precipitate",
+"B1: soluble (in excess) / precipitate dissolves"
+]
+}
+]
+}
+},
+"p4-96": {
+"status": "could not make variants: every calculated answer is the same as the original's: the values did not change",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Lead is a metallic element in Group IV. One of the ores of lead is galena, which is an impure form of lead(II) sulfide, PbS.\n\nLead also occurs in the ore cerussite, which contains lead(II) carbonate, PbCO3.",
+"table": [
+[
+"",
+"melting point/°C"
+],
+[
+"lead(II) oxide",
+"{mp_pbo}"
+],
+[
+"carbon dioxide",
+"{mp_co2}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "mp_pbo",
+"original": 886.0,
+"lo": 800.0,
+"hi": 950.0,
+"decimals": 0
+},
+{
+"name": "mp_co2",
+"original": -56.0,
+"lo": -70.0,
+"hi": -45.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "mr_pbco3",
+"expr": "207+12+3*16"
+},
+{
+"name": "mr_pbs",
+"expr": "207+32"
+},
+{
+"name": "pct_pbs",
+"expr": "207/239*100"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Calculate the relative formula mass, Mr, of PbCO3.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "Mr =",
+"unit": "",
+"figure": 0,
+"working": "207 + 12 + 3 * 16",
+"mark_points": [
+"{mr_pbco3:.3g}"
+]
+},
+{
+"label": "(b)",
+"text": "The Mr of PbS is {mr_pbs:.3g}.\n\nCalculate the percentage of lead by mass in PbS.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "207 / {mr_pbs} * 100",
+"mark_points": [
+"(207 / {mr_pbs:.3g} x 100 =) {pct_pbs:.3g}%"
+]
+},
+{
+"label": "(c)",
+"text": "The percentage of lead by mass in PbCO3 is 77.5%.\n\nUse this information and your answer to (b) to suggest whether it would be better to extract lead from PbCO3 or PbS.\n\nGive a reason for your answer.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"PbS because the percentage of lead is larger in PbS or answer to (b) ({pct_pbs:.3g}%) > 77.5%"
+]
+},
+{
+"label": "(d)",
+"text": "When lead(II) carbonate is heated it decomposes into lead(II) oxide, PbO, and carbon dioxide.\n\nWrite a chemical equation for this reaction.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"PbCO3 → PbO + CO2"
+]
+},
+{
+"label": "(e)",
+"text": "Lead(II) carbonate reacts with dilute nitric acid. One of the products is aqueous lead(II) nitrate, Pb(NO3)2.\n\nWrite a chemical equation for this reaction.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"correct formulae of reactants and products: PbCO3 + HNO3 → Pb(NO3)2 + H2O + CO2",
+"balanced: PbCO3 + 2HNO3 → Pb(NO3)2 + H2O + CO2"
+]
+},
+{
+"label": "(f)",
+"text": "Lead(II) oxide and carbon dioxide are oxides of Group IV elements.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(f)(i)",
+"text": "Complete the diagram (Fig. 1) to show the electron arrangement in one molecule of CO2.\n\nShow only the outer electrons.",
+"marks": 2,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 two double bonds",
+"M2 two pairs of non-bonding electrons on each oxygen and no non-bonding electrons on carbon"
+]
+},
+{
+"label": "(f)(ii)",
+"text": "The melting points of lead(II) oxide and carbon dioxide are shown in Table 1.\n\nUse your knowledge of structure and bonding to explain why lead(II) oxide has a much higher melting point than carbon dioxide.\n\nYour answer should refer to:\n- the types of particles involved\n- the relative strength of the forces of attraction between the particles.",
+"marks": 3,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 bonds between ions or ionic bonds in lead(II) oxide",
+"M2 attraction between molecules in carbon dioxide",
+"M3 weaker attraction (between particles) in carbon dioxide ORA"
+]
+},
+{
+"label": "(g)",
+"text": "Part of the reactivity series is shown in Fig. 2.\n\nAqueous lead(II) nitrate contains Pb2+ ions.\n\nTwo experiments are carried out.\n\nIn Experiment 1, magnesium is added to aqueous lead(II) nitrate.\n\nIn Experiment 2, copper is added to aqueous lead(II) nitrate.\n\nWrite an ionic equation for any reaction that occurs in each experiment. If no reaction occurs write 'no reaction'.\n\nExperiment 1\nExperiment 2",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 Mg + Pb2+ → Mg2+ + Pb",
+"M2 no reaction"
+]
+},
+{
+"label": "(h)",
+"text": "When lead(II) nitrate is heated it decomposes to produce the same gaseous products as when copper(II) nitrate is heated.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(h)(i)",
+"text": "One of the gaseous products is oxygen.\n\nDescribe a test for oxygen.\n\ntest\nobservations",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 glowing splint",
+"M2 relights"
+]
+},
+{
+"label": "(h)(ii)",
+"text": "Name the other gaseous product.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"nitrogen dioxide / nitrogen(IV) oxide"
+]
+}
+]
+}
+},
+"p4-110": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student adds excess large pieces of magnesium carbonate, MgCO3, to dilute hydrochloric acid, HCl, and measures the volume of carbon dioxide gas, CO2, given off.",
+"table": [],
+"figures": [
+{
+"kind": "graph",
+"x_label": "time / s",
+"y_label": "volume of CO2 / cm^{3}",
+"x_max": "10",
+"y_max": "10",
+"points": [
+[
+"0",
+"0"
+],
+[
+"t_a",
+"v_f*0.5"
+],
+[
+"t_b",
+"v_f*0.8"
+],
+[
+"t_c",
+"v_f*0.95"
+],
+[
+"t_end",
+"v_f"
+],
+[
+"10",
+"v_f"
+]
+],
+"line": "curve",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "V",
+"original": 25.0,
+"lo": 20.0,
+"hi": 50.0,
+"decimals": 1
+},
+{
+"name": "c",
+"original": 0.4,
+"lo": 0.2,
+"hi": 1.0,
+"decimals": 3
+}
+],
+"derived": [
+{
+"name": "n_HCl",
+"expr": "c*V/1000"
+},
+{
+"name": "n_CO2",
+"expr": "n_HCl/2"
+},
+{
+"name": "vol",
+"expr": "n_CO2*24000"
+},
+{
+"name": "v_f",
+"expr": "6"
+},
+{
+"name": "t_a",
+"expr": "1"
+},
+{
+"name": "t_b",
+"expr": "2"
+},
+{
+"name": "t_c",
+"expr": "3"
+},
+{
+"name": "t_end",
+"expr": "4"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Add the missing state symbols to the chemical equation for the reaction.\nMgCO3 ..... + 2HCl..... → MgCl2(aq) + H2O ..... + CO2 .....",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"MgCO3(s) + 2HCl(aq) → MgCl2(aq) + H2O(l) + CO2(g)"
+]
+},
+{
+"label": "(b)",
+"text": "Complete the dot-and-cross diagram (Fig. 2) to show the electron arrangement of the ions in magnesium chloride.\nThe inner shells have been drawn.\nGive the charges on the ions.",
+"marks": 3,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"eight crosses in second shell of Mg",
+"7 dots and 1 cross in third shell of both Cl",
+"2+ charge on Mg and – charge on both Cl ions on correct answer line"
+]
+},
+{
+"label": "(c)",
+"text": "Complete the dot-and-cross diagram (Fig. 3) to show the electron arrangement in a molecule of carbon dioxide.\nShow outer shell electrons only.",
+"marks": 2,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"C atom double bonded to 2 O atoms",
+"4 non-bonding e- on each O and no non-bonding e- on C and both octets complete"
+]
+},
+{
+"label": "(d)",
+"text": "The graph (Fig. 1) shows how the volume of carbon dioxide gas changes with time.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Describe how the graph shows that the rate of this reaction decreases as time increases.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"gradient (of line) decreases"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "Explain, in terms of particles, why the rate of this reaction decreases as time increases.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"concentration of particles (of acid) decreases",
+"lower rate of collisions of particles"
+]
+},
+{
+"label": "(d)(iii)",
+"text": "The student repeats the experiment using powdered MgCO3 instead of large pieces.\nAll other conditions stay the same.\nOn the grid, draw the line expected when powdered MgCO3 is used instead of large pieces.",
+"marks": 2,
+"answer": "grid",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"a new line steeper than printed line and starts at origin",
+"levels off earlier than printed line / levels off at the same volume"
+]
+},
+{
+"label": "(e)",
+"text": "Determine the volume of CO2 gas given off when excess MgCO3 is added to {V} cm^{3} of {c} mol/dm^{3} HCl at room temperature and pressure.\nMgCO3 + 2HCl → MgCl2 + H2O + CO2\nUse the following steps.\nCalculate the number of moles of HCl in {V} cm^{3} of {c} mol/dm^{3} of acid.\nDetermine the number of moles of CO2 gas given off.\nCalculate the volume of CO2 gas given off in cm^{3}.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "volume of CO2 =",
+"unit": "cm^{3}",
+"figure": 0,
+"working": "{c} * {V} / 1000 / 2 * 24000",
+"mark_points": [
+"M1 mol HCl = {c} × {V} / 1000 = {n_HCl:.3g}",
+"M2 mol CO2 = {n_HCl:.3g} / 2 = {n_CO2:.3g}",
+"M3 volume CO2 = {n_CO2:.3g} × 24000 = {vol:.3g} (cm^{3})"
+]
+}
+]
+}
+},
+"p4-121": {
+"status": "could not make variants: the original has no numbers to change",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "This question is about zinc and compounds of zinc.",
+"table": [
+[
+"atom",
+"number of atoms",
+"relative atomic mass",
+""
+],
+[
+"zinc",
+"1",
+"65",
+"1 × 65 = 65"
+],
+[
+"carbon",
+"",
+"12",
+""
+],
+[
+"hydrogen",
+"",
+"1",
+""
+]
+],
+"figures": [],
+"params": [
+{
+"name": "nC",
+"original": 4.0,
+"lo": 2.0,
+"hi": 8.0,
+"decimals": 0
+},
+{
+"name": "nH",
+"original": 10.0,
+"lo": 6.0,
+"hi": 18.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "cmass",
+"expr": "nC*12"
+},
+{
+"name": "hmass",
+"expr": "nH*1"
+},
+{
+"name": "Mr",
+"expr": "65+nC*12+nH*1"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Zinc is a metal.\n\nGive three physical properties of metals.\n1\n2\n3",
+"marks": 3,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Any three of: conduct electricity or conduct heat (1)",
+"malleable (1)",
+"ductile (1) / shiny / lustrous (1)"
+]
+},
+{
+"label": "(b)",
+"text": "Zinc reacts with phosphorus to form zinc phosphide, Zn_{3}P_{2}.\n\nComplete the equation for this reaction.\n\n.....Zn + .....P → Zn_{3}P_{2}",
+"marks": 2,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"3 (Zn)",
+"2 (P)"
+]
+},
+{
+"label": "(c)",
+"text": "Molten zinc chloride is electrolysed.\nThe incomplete apparatus is shown in Fig. 1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Complete the diagram by:\n● completing the circuit to show the wires and power pack\n● labelling the anode.",
+"marks": 2,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"wires leading from each side of power pack or battery to the electrodes",
+"positive electrode labelled anode"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Name the products formed at each electrode.\n\npositive electrode\n\nnegative electrode",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"positive electrode: chlorine",
+"negative electrode: zinc"
+]
+},
+{
+"label": "(d)",
+"text": "Zinc chloride reacts with water as shown. The solution formed is acidic.\n\nZnCl_{2} + 2H_{2}O ⇌ Zn(OH)_{2} + 2HCl",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "State the meaning of the symbol ⇌.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"reversible reaction"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "Choose the pH value which is acidic.\n\nDraw a circle around your chosen answer.\n\npH 3   pH 7   pH 9   pH 14",
+"marks": 1,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"pH 3"
+]
+},
+{
+"label": "(e)",
+"text": "A compound of zinc has the formula ZnC_{{nC}}H_{{nH}}.\n\nComplete the table to calculate the relative molecular mass of ZnC_{{nC}}H_{{nH}}.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "relative molecular mass =",
+"unit": "",
+"figure": 0,
+"working": "65 + {nC} * 12 + {nH} * 1",
+"mark_points": [
+"{Mr:.3g}",
+"if two marks not scored, allow 1 mark for C = {nC} × 12 = {cmass:.3g} OR H = {nH} × 1 = {hmass:.3g}"
+]
+}
+]
+}
+},
+"p4-122": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student investigates the reaction of large pieces of copper(II) carbonate with dilute hydrochloric acid. The hydrochloric acid is in excess.\n\nCuCO_{3} + 2HCl → CuCl_{2} + CO_{2} + H_{2}O\n\nThe rate of reaction is found by measuring the mass of the reaction mixture as time increases.\n\nThe results are shown on the graph in Fig. 1.",
+"table": [],
+"figures": [
+{
+"kind": "graph",
+"x_label": "time / s",
+"y_label": "mass of reaction mixture / g",
+"x_max": "120",
+"y_max": "181.2",
+"points": [
+[
+"0",
+"m0"
+],
+[
+"20",
+"m20"
+],
+[
+"30",
+"m30"
+],
+[
+"40",
+"m40"
+],
+[
+"60",
+"m60"
+],
+[
+"80",
+"m80"
+],
+[
+"120",
+"m80"
+]
+],
+"line": "curve",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "m0",
+"original": 181.0,
+"lo": 180.8,
+"hi": 181.1,
+"decimals": 2
+},
+{
+"name": "m20",
+"original": 180.58,
+"lo": 180.5,
+"hi": 180.7,
+"decimals": 2
+},
+{
+"name": "m40",
+"original": 180.3,
+"lo": 180.2,
+"hi": 180.4,
+"decimals": 2
+},
+{
+"name": "m60",
+"original": 180.13,
+"lo": 180.1,
+"hi": 180.2,
+"decimals": 2
+},
+{
+"name": "m80",
+"original": 180.08,
+"lo": 180.0,
+"hi": 180.1,
+"decimals": 2
+},
+{
+"name": "V1",
+"original": 38.0,
+"lo": 30.0,
+"hi": 48.0,
+"decimals": 0
+},
+{
+"name": "w1",
+"original": 0.2,
+"lo": 0.1,
+"hi": 0.4,
+"decimals": 1
+},
+{
+"name": "w2",
+"original": 0.5,
+"lo": 0.3,
+"hi": 0.9,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "m30",
+"expr": "(m20+m40)/2"
+},
+{
+"name": "V2",
+"expr": "V1*w2/w1"
+}
+],
+"constraints": [
+"m0 > m20",
+"m20 > m40",
+"m40 > m60",
+"m60 > m80",
+"w2 > w1"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Deduce the mass of the reaction mixture at 30 s.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "g",
+"figure": 1,
+"working": "",
+"mark_points": [
+"{m30:.2f}"
+]
+},
+{
+"label": "(b)",
+"text": "The experiment is repeated using smaller pieces of copper(II) carbonate.\n\nAll other conditions stay the same.\n\nDraw a line on the grid (Fig. 1) to show how the mass of the reaction mixture changes as time increases.",
+"marks": 2,
+"answer": "grid",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"initial gradient steeper and line starts at {m0:.2f}",
+"line is curved and ends at same final mass {m80:.2f}"
+]
+},
+{
+"label": "(c)",
+"text": "Describe the effect each of the following has on the rate of reaction of copper(II) carbonate with dilute hydrochloric acid.\n\nAll other conditions stay the same.\n\nThe reaction is carried out in the presence of a catalyst.\n\nThe reaction is carried out using a lower concentration of hydrochloric acid.",
+"marks": 2,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"catalyst: rate increases / reaction faster / rate higher / reaction speeds up",
+"concentration: rate decreases / reaction slower / rate lower / reaction slows down"
+]
+},
+{
+"label": "(d)",
+"text": "When {w1} g of copper(II) carbonate is used, {V1} cm^{3} of carbon dioxide gas is produced.\n\nCalculate the volume of carbon dioxide gas produced when {w2} g of copper(II) carbonate is used.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "volume of carbon dioxide gas =",
+"unit": "cm^{3}",
+"figure": 0,
+"working": "{V1} * {w2} / {w1}",
+"mark_points": [
+"{V2:.3g} (cm^{3})"
+]
+}
+]
+}
+},
+"p4-124": {
+"status": "template rejected: part (a)(ii): with the original's values the text has the numbers [], the original had [2.0]",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The table shows the masses of some ions in a 1000 cm^{3} sample of toothpaste.",
+"table": [
+[
+"name of ion",
+"formula of ion",
+"mass of ion in 1000 cm^{3} of toothpaste / g"
+],
+[
+"ammonium",
+"NH_{4}^{+}",
+"{m_nh4}"
+],
+[
+"calcium",
+"Ca^{2+}",
+"{m_ca}"
+],
+[
+"carbonate",
+"CO_{3}^{2-}",
+"{m_co3}"
+],
+[
+"chloride",
+"Cl^{-}",
+"{m_cl}"
+],
+[
+"fluoride",
+"F^{-}",
+"{m_f}"
+],
+[
+"",
+"Mg^{2+}",
+"{m_mg}"
+],
+[
+"phosphate",
+"PO_{4}^{3-}",
+"{m_po4}"
+],
+[
+"sodium",
+"Na^{+}",
+"{m_na}"
+],
+[
+"",
+"SO_{4}^{2-}",
+"{m_so4}"
+],
+[
+"tin(II)",
+"Sn^{2+}",
+"{m_sn}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "m_nh4",
+"original": 0.5,
+"lo": 0.4,
+"hi": 0.9,
+"decimals": 1
+},
+{
+"name": "m_ca",
+"original": 3.6,
+"lo": 2.5,
+"hi": 5.0,
+"decimals": 1
+},
+{
+"name": "m_co3",
+"original": 2.5,
+"lo": 1.5,
+"hi": 4.0,
+"decimals": 1
+},
+{
+"name": "m_cl",
+"original": 0.9,
+"lo": 0.6,
+"hi": 1.5,
+"decimals": 1
+},
+{
+"name": "m_f",
+"original": 1.2,
+"lo": 0.7,
+"hi": 2.0,
+"decimals": 1
+},
+{
+"name": "m_mg",
+"original": 0.2,
+"lo": 0.1,
+"hi": 0.3,
+"decimals": 1
+},
+{
+"name": "m_po4",
+"original": 28.0,
+"lo": 20.0,
+"hi": 40.0,
+"decimals": 1
+},
+{
+"name": "m_na",
+"original": 32.0,
+"lo": 20.0,
+"hi": 45.0,
+"decimals": 1
+},
+{
+"name": "m_so4",
+"original": 10.4,
+"lo": 6.0,
+"hi": 15.0,
+"decimals": 1
+},
+{
+"name": "m_sn",
+"original": 0.3,
+"lo": 0.3,
+"hi": 0.6,
+"decimals": 1
+},
+{
+"name": "v",
+"original": 200.0,
+"lo": 100.0,
+"hi": 500.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "ans_na",
+"expr": "m_na*v/1000"
+}
+],
+"constraints": [
+"m_mg < m_sn",
+"m_mg < m_nh4"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Answer these questions using only the information in the table.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State which positive ion has the lowest mass in 1000 cm^{3} of toothpaste.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Mg^{2+} / magnesium"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Name the compound that contains Mg^{2+} and SO_{4}^{2-} ions.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"magnesium sulfate"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Calculate the mass of sodium ions in {v} cm^{3} of toothpaste.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "g",
+"figure": 0,
+"working": "{m_na} * {v} / 1000",
+"mark_points": [
+"{ans_na:.3g} (g)"
+]
+},
+{
+"label": "(b)",
+"text": "Describe a test for chloride ions.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(add nitric acid and add) silver nitrate (1)",
+"white precipitate (1)"
+]
+},
+{
+"label": "(c)",
+"text": "Toothpaste also contains glycerol. The structure of glycerol is shown in Fig. 1. Deduce the formula of glycerol to show the number of atoms of carbon, hydrogen and oxygen.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"C_{3}H_{8}O_{3}"
+]
+},
+{
+"label": "(d)",
+"text": "Glycerol is an alcohol. Ethanol is also an alcohol.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Draw the structure of ethanol to show all of the atoms and all of the bonds.",
+"marks": 1,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Displayed ethanol: H-C(H)(H)-C(H)(H)-O-H with all bonds shown"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "Name the two products formed when ethanol undergoes complete combustion.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"carbon dioxide (1)",
+"water (1)"
+]
+},
+{
+"label": "(d)(iii)",
+"text": "Give one use of ethanol.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"fuel / solvent"
+]
+}
+]
+}
+},
+"p4-132": {
+"status": "template rejected: part (a)(ii): with the original's values the text has the numbers [], the original had [2.0]",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The table shows the masses of some ions in a 1000 cm^{3} sample of toothpaste.",
+"table": [
+[
+"name of ion",
+"formula of ion",
+"mass of ion in 1000 cm^{3} of toothpaste / g"
+],
+[
+"",
+"NH_{4}^{+}",
+"{mNH4:.1f}"
+],
+[
+"calcium",
+"Ca^{2+}",
+"{mCa:.1f}"
+],
+[
+"",
+"CO_{3}^{2-}",
+"{mCO3:.1f}"
+],
+[
+"chloride",
+"Cl^{-}",
+"{mCl:.1f}"
+],
+[
+"fluoride",
+"F^{-}",
+"{mF:.1f}"
+],
+[
+"magnesium",
+"Mg^{2+}",
+"{mMg:.1f}"
+],
+[
+"phosphate",
+"PO_{4}^{3-}",
+"{mPO4:.1f}"
+],
+[
+"sodium",
+"Na^{+}",
+"{mNa:.1f}"
+],
+[
+"sulfate",
+"SO_{4}^{2-}",
+"{mSO4:.1f}"
+],
+[
+"tin(II)",
+"Sn^{2+}",
+"{mSn:.1f}"
+],
+[
+"zinc",
+"Zn^{2+}",
+"{mZn:.1f}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "mNH4",
+"original": 0.2,
+"lo": 0.1,
+"hi": 0.5,
+"decimals": 1
+},
+{
+"name": "mCa",
+"original": 0.8,
+"lo": 0.5,
+"hi": 1.5,
+"decimals": 1
+},
+{
+"name": "mCO3",
+"original": 0.7,
+"lo": 0.4,
+"hi": 1.5,
+"decimals": 1
+},
+{
+"name": "mCl",
+"original": 0.9,
+"lo": 0.5,
+"hi": 1.8,
+"decimals": 1
+},
+{
+"name": "mF",
+"original": 2.2,
+"lo": 1.2,
+"hi": 4.8,
+"decimals": 1
+},
+{
+"name": "mMg",
+"original": 2.0,
+"lo": 1.0,
+"hi": 4.0,
+"decimals": 1
+},
+{
+"name": "mPO4",
+"original": 24.4,
+"lo": 15.0,
+"hi": 30.0,
+"decimals": 1
+},
+{
+"name": "mNa",
+"original": 34.2,
+"lo": 25.0,
+"hi": 40.0,
+"decimals": 1
+},
+{
+"name": "mSO4",
+"original": 10.1,
+"lo": 6.0,
+"hi": 12.0,
+"decimals": 1
+},
+{
+"name": "mSn",
+"original": 0.4,
+"lo": 0.2,
+"hi": 0.9,
+"decimals": 1
+},
+{
+"name": "mZn",
+"original": 0.1,
+"lo": 0.1,
+"hi": 0.5,
+"decimals": 1
+},
+{
+"name": "V",
+"original": 250.0,
+"lo": 100.0,
+"hi": 500.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "mass",
+"expr": "mF*V/1000"
+}
+],
+"constraints": [
+"mPO4 > mSO4",
+"mPO4 > mCl",
+"mPO4 > mF",
+"mPO4 > mCO3"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Answer these questions using only the information in the table.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State which negative ion has the highest mass in 1000 cm^{3} of toothpaste.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"PO_{4}^{3-} / phosphate"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Name the compound that contains NH_{4}^{+} and CO_{3}^{2-} ions.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"ammonium carbonate"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Calculate the mass of fluoride ions in {V} cm^{3} of toothpaste.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "g",
+"figure": 0,
+"working": "{mF} * {V} / 1000",
+"mark_points": [
+"{mass:.2g} (g)"
+]
+},
+{
+"label": "(b)",
+"text": "Describe the observations when aqueous ammonia is added drop by drop to a solution containing zinc ions until the ammonia is in excess.\n\nobservations with a few drops of ammonia\n\nobservations with ammonia in excess",
+"marks": 2,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"a few drops: white precipitate",
+"excess: precipitate dissolves / colourless solution"
+]
+},
+{
+"label": "(c)",
+"text": "Toothpaste also contains compound A.\nThe structure of compound A is shown in Fig. 1.\n\nDeduce the formula of compound A to show the number of atoms of carbon, hydrogen and oxygen.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"C3H8O2"
+]
+},
+{
+"label": "(d)",
+"text": "Compound A is an alcohol.\nEthanol, C_{2}H_{5}OH, is also an alcohol.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Complete these sentences about ethanol using words from the list.\n\ndifferent  formula  group  identical  molecule  similar\n\nEthanol is part of the alcohol homologous series.\n\nEach member of the alcohol homologous series has the same functional ............ .\n\nMembers of the same homologous series have chemical properties that are ............ .",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"group",
+"similar"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "When ethanol undergoes incomplete combustion, a small amount of carbon dioxide is produced.\n\nName two other substances that are produced when ethanol undergoes incomplete combustion.\n\n............ and ............",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any one of: carbon monoxide; water; carbon",
+"any second one of: carbon monoxide; water; carbon"
+]
+}
+]
+}
+},
+"p4-145": {
+"status": "template rejected: with the original's values the opening text has the numbers [190.0, 218.0, 242.0], the original had ",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The Periodic Table can be used to classify elements.\n\nBond energies: Br–Br {EBrBr} kJ/mol, Cl–Cl {EClCl} kJ/mol, Br–Cl {EBrCl} kJ/mol.",
+"table": [
+[
+"bond",
+"bond energy in kJ/mol"
+],
+[
+"Br–Br",
+"{EBrBr}"
+],
+[
+"Cl–Cl",
+"{EClCl}"
+],
+[
+"Br–Cl",
+"{EBrCl}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "EBrBr",
+"original": 190.0,
+"lo": 170.0,
+"hi": 210.0,
+"decimals": 0
+},
+{
+"name": "EClCl",
+"original": 242.0,
+"lo": 225.0,
+"hi": 260.0,
+"decimals": 0
+},
+{
+"name": "EBrCl",
+"original": 218.0,
+"lo": 200.0,
+"hi": 235.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "Ebreak",
+"expr": "EBrBr + EClCl"
+},
+{
+"name": "Emake",
+"expr": "2*EBrCl"
+},
+{
+"name": "dH",
+"expr": "EBrBr + EClCl - 2*EBrCl"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Group I elements react with cold water to form alkaline solutions.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Place the Group I elements caesium, lithium, potassium, rubidium and sodium in their order of reactivity with water.\n\nPut the most reactive element first. Fill in the boxes in Fig. 1.",
+"marks": 1,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"from left to right: caesium → rubidium → potassium → sodium → lithium"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Name the alkaline solution formed when caesium reacts with cold water.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"caesium hydroxide"
+]
+},
+{
+"label": "(b)",
+"text": "Group I elements have lower melting points than transition elements.\n\nDescribe one other difference in the physical properties of Group I elements and transition elements.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Group I element is less strong / not strong ORA / OR Group I element has low(er) density ORA / OR Group I element is soft(er) ORA"
+]
+},
+{
+"label": "(c)",
+"text": "Group VII elements are known as the halogens.\n\nAstatine is below iodine in Group VII.\n\nPredict the physical state of astatine at room temperature and pressure.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"solid"
+]
+},
+{
+"label": "(d)",
+"text": "Some Group VII elements react with aqueous solutions containing halide ions.\n\nWhen aqueous chlorine is added to aqueous potassium bromide a reaction occurs.\n\nThe ionic half-equations for the reaction are shown.\n\nCl_{2}(aq) + 2e^{-} → 2Cl^{-}(aq)\n\n2Br^{-}(aq) → Br_{2}(aq) + 2e^{-}",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Describe the colour change of the solution.\n\noriginal colour of potassium bromide solution\nfinal colour of reaction mixture",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"colourless (1)",
+"orange / brown / yellow (1)"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "Identify the species that is oxidised.\n\nExplain your decision.\n\nspecies oxidised\nexplanation",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"Br^{-} (1)",
+"loses electron(s) (1)"
+]
+},
+{
+"label": "(e)",
+"text": "Bromine monochloride, BrCl, is made by the reaction between bromine and chlorine. The chemical equation is shown.\n\nBr_{2}(g) + Cl_{2}(g) → 2BrCl(g)\n\nCalculate the overall energy change for the reaction using bond energies.\n\nUse the following steps.\n\nCalculate the total amount of energy required to break the bonds in 1 mole of Br_{2}(g) and 1 mole of Cl_{2}(g). Answer in kJ.\n\nCalculate the total amount of energy released when the bonds in 2 moles of BrCl(g) are formed. Answer in kJ.\n\nCalculate the overall energy change for the reaction.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "overall energy change =",
+"unit": "kJ/mol",
+"figure": 0,
+"working": "{EBrBr} + {EClCl} - 2 * {EBrCl}",
+"mark_points": [
+"{Ebreak:.3g} (1)",
+"{Emake:.3g} (1)",
+"{dH:.3g} (1)"
+]
+}
+]
+}
+},
+"p4-155": {
+"status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Ethanol is made industrially by the reaction of ethene with steam. The reaction occurs at a temperature of {T}°C and a pressure of {P} atmospheres.\n\nC_{2}H_{4}(g) + H_{2}O(g) ⇌ C_{2}H_{5}OH(g)\n\nA catalyst is used in this reaction.\n\nThe forward reaction is exothermic.",
+"table": [
+[
+"",
+"effect on the rate of the forward reaction",
+"effect on the equilibrium yield of C_{2}H_{5}OH(g)"
+],
+[
+"increasing the temperature",
+"",
+""
+],
+[
+"decreasing the pressure",
+"",
+""
+]
+],
+"figures": [],
+"params": [
+{
+"name": "T",
+"original": 300.0,
+"lo": 250.0,
+"hi": 400.0,
+"decimals": 0
+},
+{
+"name": "P",
+"original": 60.0,
+"lo": 40.0,
+"hi": 80.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "pc_c",
+"expr": "58.82"
+},
+{
+"name": "nC",
+"expr": "58.82/12"
+},
+{
+"name": "nH",
+"expr": "9.80/1"
+},
+{
+"name": "nO",
+"expr": "31.37/16"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "State what is meant by the term catalyst.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(a substance which) increases the rate of a reaction",
+"remains unchanged or unaffected or without changing mass"
+]
+},
+{
+"label": "(b)",
+"text": "Complete the table using only the words increases, decreases or no change.",
+"marks": 4,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"increasing temperature: rate increases",
+"increasing temperature: equilibrium yield decreases",
+"decreasing pressure: rate decreases",
+"decreasing pressure: equilibrium yield decreases"
+]
+},
+{
+"label": "(c)",
+"text": "Ethanol is a member of the alcohol homologous series.\n\nMembers of the same homologous series have the same general formula.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "State the general formula of alcohols.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"CnH2n+1OH"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "State two general characteristics, other than the same general formula, of all homologous series.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any 2 from: same or similar chemical properties or reactions / (contain) the same functional group",
+"(consecutive members) differ by CH_{2} / physical properties vary in predictable manner / show trends / gradually change"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "One alcohol containing three carbon atoms is propan-1-ol.\n\nDraw the structure of one other alcohol containing three carbon atoms. Show all of the atoms and all of the bonds.\n\nName the alcohol you have drawn.",
+"marks": 2,
+"answer": "space",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"structure of propan-2-ol with all atoms and bonds shown: CH_{3}-CH(OH)-CH_{3}",
+"propan-2-ol"
+]
+},
+{
+"label": "(d)",
+"text": "When alcohols react with carboxylic acids, esters are produced.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "The structure of ester X is shown in Fig. 1.\n\nName ester X.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"ethyl butanoate"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "Give the name of the alcohol and the carboxylic acid that react together to produce ester X.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"ethanol",
+"butanoic acid"
+]
+},
+{
+"label": "(e)",
+"text": "Ester Y has the following composition by mass:\nC, 58.82%; H, 9.80%; O, 31.37%.\n\nCalculate the empirical formula of ester Y.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"C 58.82/12, H 9.80/1, O 31.37/16 OR {nC:.3g} : {nH:.3g} : {nO:.3g}",
+"2.5 : 5 : 1 OR 5 : 10 : 2",
+"C_{5}H_{10}O_{2}"
+]
+},
+{
+"label": "(f)",
+"text": "Ester Z has the empirical formula C_{3}H_{6}O and a relative molecular mass of 116.\n\nCalculate the molecular formula of ester Z.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "molecular formula =",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"C_{6}H_{12}O_{2}"
+]
+}
+]
+}
+},
+"p4-175": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "The table shows the percentage by mass of some elements in the whole Earth and in the oceans.",
+"table": [
+[
+"element",
+"percentage by mass in the whole Earth",
+"percentage by mass in the oceans"
+],
+[
+"calcium",
+"{ca_e}",
+"{ca_o}"
+],
+[
+"chlorine",
+"less than 0.01",
+"{cl_o}"
+],
+[
+"hydrogen",
+"less than 0.01",
+"{h_o}"
+],
+[
+"iron",
+"{fe_e}",
+"0.0"
+],
+[
+"magnesium",
+"{mg_e}",
+"{mg_o}"
+],
+[
+"oxygen",
+"{o_e}",
+"{o_o}"
+],
+[
+"silicon",
+"{si_e}",
+"0.0"
+],
+[
+"sodium",
+"{na_e}",
+"{na_o}"
+],
+[
+"other elements",
+"{other_e:.1f}",
+""
+],
+[
+"total",
+"100.00",
+"100.00"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "ca_e",
+"original": 1.1,
+"lo": 0.8,
+"hi": 1.5,
+"decimals": 1
+},
+{
+"name": "ca_o",
+"original": 0.1,
+"lo": 0.1,
+"hi": 0.5,
+"decimals": 1
+},
+{
+"name": "cl_o",
+"original": 1.0,
+"lo": 0.5,
+"hi": 2.0,
+"decimals": 1
+},
+{
+"name": "h_o",
+"original": 11.0,
+"lo": 9.0,
+"hi": 12.0,
+"decimals": 1
+},
+{
+"name": "fe_e",
+"original": 34.6,
+"lo": 30.0,
+"hi": 36.0,
+"decimals": 1
+},
+{
+"name": "mg_e",
+"original": 12.7,
+"lo": 11.0,
+"hi": 14.0,
+"decimals": 1
+},
+{
+"name": "mg_o",
+"original": 1.0,
+"lo": 0.5,
+"hi": 2.0,
+"decimals": 1
+},
+{
+"name": "o_e",
+"original": 29.5,
+"lo": 27.0,
+"hi": 32.0,
+"decimals": 1
+},
+{
+"name": "o_o",
+"original": 85.0,
+"lo": 80.0,
+"hi": 88.0,
+"decimals": 1
+},
+{
+"name": "si_e",
+"original": 15.2,
+"lo": 13.0,
+"hi": 17.0,
+"decimals": 1
+},
+{
+"name": "na_e",
+"original": 0.6,
+"lo": 0.3,
+"hi": 1.0,
+"decimals": 1
+},
+{
+"name": "na_o",
+"original": 1.0,
+"lo": 0.5,
+"hi": 1.5,
+"decimals": 1
+},
+{
+"name": "fe_ox",
+"original": 80.0,
+"lo": 40.0,
+"hi": 160.0,
+"decimals": 0
+},
+{
+"name": "fe_prod",
+"original": 56.0,
+"lo": 28.0,
+"hi": 112.0,
+"decimals": 0
+},
+{
+"name": "fe_want",
+"original": 14.0,
+"lo": 7.0,
+"hi": 28.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "other_e",
+"expr": "100-ca_e-fe_e-mg_e-o_e-si_e-na_e"
+},
+{
+"name": "other_o",
+"expr": "100-ca_o-cl_o-h_o-mg_o-o_o-na_o"
+},
+{
+"name": "ans_iii",
+"expr": "fe_ox*fe_want/fe_prod"
+}
+],
+"constraints": [
+"ca_o+cl_o+h_o+mg_o+o_o+na_o < 100",
+"o_e > si_e",
+"o_e > ca_e",
+"o_e > 0.01",
+"fe_want < fe_prod",
+"fe_e+mg_e+o_e+si_e+ca_e+na_e < 100"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "The table compares the percentage by mass of the elements in the whole Earth and in the oceans. Answer these questions using only the information in the table.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Deduce the percentage by mass of the other elements in the oceans.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "%",
+"figure": 0,
+"working": "100-{ca_o}-{cl_o}-{h_o}-{mg_o}-{o_o}-{na_o}",
+"mark_points": [
+"{other_o:.1f} (%)"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "State which non-metallic element is present in the whole Earth in the greatest percentage by mass.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"oxygen"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Give two major differences in the composition of the whole Earth and of the oceans.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any one of: more iron in (whole) Earth / less iron in oceans / no iron in oceans / more magnesium in (whole) Earth / less magnesium in oceans / less oxygen in (whole) Earth / more oxygen in oceans / more silicon in (whole) Earth / less silicon in oceans / no silicon in oceans",
+"any second different difference from the same list"
+]
+},
+{
+"label": "(b)",
+"text": "Complete the diagram to show the electron arrangement in a chlorine atom. See Fig. 1.",
+"marks": 2,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"7 electrons in outer shell (1)",
+"2,8 in inner shells (1)"
+]
+},
+{
+"label": "(c)",
+"text": "Iron is extracted from iron(III) oxide in a blast furnace.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Explain why air is blown into the blast furnace.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"to oxidise the carbon / to oxidise the coke / to make carbon dioxide"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "In the blast furnace, carbon dioxide reacts with carbon to produce carbon monoxide. Complete the chemical equation for this reaction. CO_{2} + C → ......CO",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"2 (CO)"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "Carbon monoxide reduces iron(III) oxide to iron. State the meaning of the term reduction.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"loss of oxygen (from a compound)"
+]
+},
+{
+"label": "(c)(iv)",
+"text": "When {fe_ox} g of iron(III) oxide reacts with excess carbon monoxide, {fe_prod} g of iron is produced. Calculate the minimum mass of iron(III) oxide needed to produce {fe_want} g of iron.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "g",
+"figure": 0,
+"working": "{fe_ox}*{fe_want}/{fe_prod}",
+"mark_points": [
+"{ans_iii:.3g} (g)"
+]
+},
+{
+"label": "(d)",
+"text": "Steel is an alloy of iron.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Choose two substances from the list that are used in the conversion of iron from the blast furnace into steel. calcium oxide, carbon dioxide, hydrogen, nitrogen, oxygen, silicon(IV) oxide, sulfur dioxide",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"calcium oxide (1)",
+"oxygen (1)"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "State the meaning of the term alloy.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"mixture (underlined) of metal(s) and other elements"
+]
+}
+]
+}
+},
+"p4-189": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Sodium is a reactive metal.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "m",
+"original": 0.345,
+"lo": 0.23,
+"hi": 0.92,
+"decimals": 3
+},
+{
+"name": "V",
+"original": 50.0,
+"lo": 25.0,
+"hi": 100.0,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "n_Na",
+"expr": "m/23"
+},
+{
+"name": "n_NaOH",
+"expr": "m/23"
+},
+{
+"name": "c_mol",
+"expr": "m/23*1000/V"
+},
+{
+"name": "c_g",
+"expr": "m/23*1000/V*40"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Suggest why sodium is stored under oil.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"to prevent contact with air / oxygen and / or water"
+]
+},
+{
+"label": "(b)",
+"text": "Sodium burns in air to form sodium oxide, Na_{2}O.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "State the term given to a reaction in which a substance burns.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"combustion"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "State the colour of the flame seen when sodium burns.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"yellow"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Write a chemical equation for the reaction which takes place when sodium burns in air to form sodium oxide.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"4Na + O_{2} → 2Na_{2}O: M1 species (1)",
+"M2 balancing (1)"
+]
+},
+{
+"label": "(b)(iv)",
+"text": "Complete the dot-and-cross diagram in Fig. 1 to show the electron arrangement and charges of the ions in sodium oxide.",
+"marks": 3,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 eight crosses in second shell of both Na (1)",
+"M2 six dots and two crosses in second shell of O (1)",
+"M3 '+' charge on each Na ion on correct answer line and '2–' charge on O ion on correct answer line (1)"
+]
+},
+{
+"label": "(c)",
+"text": "Sodium reacts vigorously with water to form aqueous sodium hydroxide, NaOH, which is a strong base.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Explain in terms of proton transfer what is meant by a base.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"proton acceptor"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "State a pH number that indicates the presence of a strong alkali.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "pH =",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"pH 14"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "State the colour of methyl orange in aqueous sodium hydroxide.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"yellow"
+]
+},
+{
+"label": "(c)(iv)",
+"text": "The equation for the reaction is shown.\n2Na(s) + 2H_{2}O(l) → 2NaOH(aq) + H_{2}(g)\nCalculate the concentration of NaOH(aq) formed, in g/dm^{3}, when {m} g of sodium is added to {V} cm^{3} of distilled water. Assume there is no change in volume.\nUse the following steps.\n• Calculate the number of moles of Na added.\n• Determine the number of moles of NaOH formed.\n• Calculate the concentration of NaOH in mol/dm^{3}.\n• Determine the Mr of NaOH and calculate the concentration of NaOH in g/dm^{3}.",
+"marks": 5,
+"answer": "value",
+"lines": 0,
+"prefix": "concentration of NaOH =",
+"unit": "g/dm^{3}",
+"figure": 0,
+"working": "{m} / 23 * 1000 / {V} * 40",
+"mark_points": [
+"M1 mol Na = {m} / 23 = {n_Na:.3g} (1)",
+"M2 mol NaOH = M1 = {n_NaOH:.3g} (1)",
+"M3 M2 × 1000 / {V} = {c_mol:.3g} mol/dm^{3} (1)",
+"M4 Mr NaOH = 40 (1)",
+"M5 M4 × M3 = 40 × {c_mol:.3g} = {c_g:.3g} (g/dm^{3}) (1)"
+]
+},
+{
+"label": "(d)",
+"text": "When NaOH(aq) is added to aqueous iron(III) chloride, FeCl_{3}(aq), a solid product is formed.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Name the type of reaction where a solid is formed from two solutions.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"precipitation"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "State the colour of this solid product.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"red-brown"
+]
+},
+{
+"label": "(d)(iii)",
+"text": "Name this solid product.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"iron(III) hydroxide"
+]
+},
+{
+"label": "(d)(iv)",
+"text": "Write the ionic equation for the reaction. Include state symbols.",
+"marks": 3,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 Fe(OH)_{3} (as only product) (1)",
+"M2 Fe^{3+} and 3OH^{–} (as only reactants) (1)",
+"M3 state symbols: Fe^{3+}(aq) + 3OH^{–}(aq) → Fe(OH)_{3}(s) (1)"
+]
+}
+]
+}
+},
+"p4-192": {
+"status": "template rejected: part (f): with the original's values the working gives -120, which the original's mark scheme does n",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Ethane is an alkane which undergoes a photochemical reaction with chlorine as shown.\n\nC2H6(g) + Cl2(g) → C2H5Cl(l) + HCl(g)",
+"table": [
+[
+"bond",
+"bond energy / kJ mol"
+],
+[
+"C–H",
+"{CH}"
+],
+[
+"C–C",
+"{CC}"
+],
+[
+"Cl–Cl",
+"{ClCl}"
+],
+[
+"C–Cl",
+"{CCl}"
+],
+[
+"H–Cl",
+"{HCl}"
+]
+],
+"figures": [
+{
+"kind": "graph",
+"x_label": "progress of reaction / none",
+"y_label": "energy / kJ",
+"x_max": "10",
+"y_max": "Ea_level*1.4",
+"points": [
+[
+"0",
+"react_level"
+],
+[
+"3",
+"react_level"
+],
+[
+"5",
+"react_level+Ea"
+],
+[
+"7",
+"prod_level"
+],
+[
+"10",
+"prod_level"
+]
+],
+"line": "curve",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "CH",
+"original": 410.0,
+"lo": 380.0,
+"hi": 440.0,
+"decimals": 0
+},
+{
+"name": "CC",
+"original": 350.0,
+"lo": 320.0,
+"hi": 380.0,
+"decimals": 0
+},
+{
+"name": "ClCl",
+"original": 240.0,
+"lo": 210.0,
+"hi": 270.0,
+"decimals": 0
+},
+{
+"name": "CCl",
+"original": 340.0,
+"lo": 310.0,
+"hi": 370.0,
+"decimals": 0
+},
+{
+"name": "HCl",
+"original": 430.0,
+"lo": 400.0,
+"hi": 460.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "broken",
+"expr": "6*CH+CC+ClCl"
+},
+{
+"name": "made",
+"expr": "5*CH+CC+CCl+HCl"
+},
+{
+"name": "dH",
+"expr": "broken-made"
+},
+{
+"name": "react_level",
+"expr": "2000"
+},
+{
+"name": "prod_level",
+"expr": "2000+dH"
+},
+{
+"name": "Ea",
+"expr": "600"
+},
+{
+"name": "Ea_level",
+"expr": "2600"
+}
+],
+"constraints": [
+"CCl+HCl-CH-ClCl > 0",
+"CCl+HCl-CH-ClCl < 300"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Write the general formula of alkanes.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"CnH2n+2"
+]
+},
+{
+"label": "(b)",
+"text": "State why this reaction is described as a photochemical reaction.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"needs ultraviolet (light)"
+]
+},
+{
+"label": "(c)",
+"text": "In this reaction, an atom of hydrogen is replaced with a chlorine atom.\n\nState the name of this type of organic reaction.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"substitution"
+]
+},
+{
+"label": "(d)",
+"text": "In this reaction, one of the products is chloroethane.\n\nName the other product.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"hydrogen chloride"
+]
+},
+{
+"label": "(e)",
+"text": "The energy profile diagram of this reaction is shown in Fig. 1. Arrow A is a vertical upward arrow from the reactant level to the peak. Arrow B is a vertical downward arrow from the reactant level to the product level.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(e)(i)",
+"text": "Name the energy change labelled A.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"activation energy"
+]
+},
+{
+"label": "(e)(ii)",
+"text": "Name the energy change labelled B.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"energy (change) of reaction"
+]
+},
+{
+"label": "(e)(iii)",
+"text": "State how the energy profile diagram shows this is an exothermic reaction.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"energy of products is lower than energy of reactants"
+]
+},
+{
+"label": "(f)",
+"text": "The equation for the reaction can be represented as shown in Fig. 2.\n\nSome bond energies are given in Table 1.\n\nUse the bond energies in the table to calculate the energy change in this reaction.\n\nUse the following steps.\n• Calculate the energy needed to break bonds.\nenergy = ........ kJ\n• Calculate the energy released in making bonds.\nenergy = ........ kJ\n• Determine the energy change in this reaction.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "energy change in this reaction =",
+"unit": "kJ/mol",
+"figure": 0,
+"working": "6*{CH}+{CC}+{ClCl}-(5*{CH}+{CC}+{CCl}+{HCl})",
+"mark_points": [
+"M1 energy needed to break bonds: 6 × C–H + C–C + Cl–Cl = 6 × {CH} + {CC} + {ClCl} = {broken:.0f} (kJ / mol)",
+"M2 energy released in making bonds: 5 × C–H + C–C + C–Cl + H–Cl = 5 × {CH} + {CC} + {CCl} + {HCl} = {made:.0f} (kJ / mol)",
+"M3 energy change M1 – M2 = {dH:.0f} (kJ / mol)"
+]
+}
+]
+}
+},
+"p4-201": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A sample of soil is shaken with distilled water and the mixture is filtered.",
+"table": [
+[
+"name of ion",
+"formula of ion",
+"mass of ion in 1000 cm3 of solution / mg"
+],
+[
+"ammonium",
+"NH4+",
+"{nh4:.1f}"
+],
+[
+"calcium",
+"Ca2+",
+"{ca:.1f}"
+],
+[
+"chloride",
+"Cl-",
+"{cl:.1f}"
+],
+[
+"iron(II)",
+"Fe2+",
+"{fe:.1f}"
+],
+[
+"magnesium",
+"Mg2+",
+"{mg:.1f}"
+],
+[
+"nitrate",
+"NO3-",
+"{no3:.1f}"
+],
+[
+"phosphate",
+"PO4 3-",
+"{po4:.1f}"
+],
+[
+"potassium",
+"K+",
+"{k:.1f}"
+],
+[
+"sodium",
+"Na+",
+"{na:.1f}"
+],
+[
+"",
+"SO4 2-",
+"{so4:.1f}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "nh4",
+"original": 25.0,
+"lo": 20.0,
+"hi": 30.0,
+"decimals": 1
+},
+{
+"name": "ca",
+"original": 0.4,
+"lo": 0.3,
+"hi": 0.9,
+"decimals": 1
+},
+{
+"name": "cl",
+"original": 0.5,
+"lo": 0.2,
+"hi": 0.9,
+"decimals": 1
+},
+{
+"name": "fe",
+"original": 27.0,
+"lo": 20.0,
+"hi": 35.0,
+"decimals": 1
+},
+{
+"name": "mg",
+"original": 4.0,
+"lo": 2.0,
+"hi": 8.0,
+"decimals": 1
+},
+{
+"name": "no3",
+"original": 23.0,
+"lo": 18.0,
+"hi": 30.0,
+"decimals": 1
+},
+{
+"name": "po4",
+"original": 15.5,
+"lo": 10.0,
+"hi": 20.0,
+"decimals": 1
+},
+{
+"name": "k",
+"original": 29.0,
+"lo": 22.0,
+"hi": 35.0,
+"decimals": 1
+},
+{
+"name": "na",
+"original": 2.0,
+"lo": 1.0,
+"hi": 6.0,
+"decimals": 1
+},
+{
+"name": "so4",
+"original": 6.0,
+"lo": 2.0,
+"hi": 12.0,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "m_po4",
+"expr": "po4*200/1000"
+}
+],
+"constraints": [
+"cl < so4",
+"cl < no3",
+"cl < po4"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "A sample of soil is shaken with distilled water.\n\nDraw a diagram to show the filtration apparatus used to separate the soil from the solution obtained by shaking the soil with distilled water.\n\nOn your diagram, label:\nthe filtrate\nthe residue.",
+"marks": 3,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"filter paper in filter funnel (1)",
+"filtrate labelled (1)",
+"residue labelled (1)"
+]
+},
+{
+"label": "(b)",
+"text": "Table 1 shows the masses of some of the ions in 1000 cm3 of the solution obtained by filtering a sample of soil with distilled water.\n\nAnswer these questions using the information in Table 1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Name the negative ion that has the lowest concentration.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"chloride / Cl-"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "State the name of the SO4 2- ion.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"sulfate"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Calculate the mass of phosphate ions in 200 cm3 of the solution.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "mg",
+"figure": 0,
+"working": "{po4} * 200 / 1000",
+"mark_points": [
+"{m_po4:.3g} (mg)"
+]
+},
+{
+"label": "(c)",
+"text": "Complete Fig. 1 to show:\nthe electronic configuration of a sodium ion\nthe charge on the ion.",
+"marks": 2,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"electronic configuration 2,8 with no other shells added (1)",
+"+ / 1+ outside brackets (1)"
+]
+},
+{
+"label": "(d)",
+"text": "Water from natural sources contains dissolved gases.\n\nChoose from the list the gas which is essential for aquatic life.\n\nDraw a circle around your chosen answer.\n\nargon   hydrogen   nitrogen   oxygen",
+"marks": 1,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"oxygen"
+]
+},
+{
+"label": "(e)",
+"text": "Polluted water may contain sewage or nitrates.\n\nState one harmful effect of each of these water pollutants.\n\nsewage\nnitrates",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"sewage: contains harmful bacteria / causes disease (1)",
+"nitrates: deoxygenate water / remove oxygen from water (1)"
+]
+}
+]
+}
+},
+"p4-240": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Oxygen is produced by the decomposition of aqueous hydrogen peroxide. Manganese(IV) oxide, MnO_{2}, is a catalyst for this reaction.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "V",
+"original": 50.0,
+"lo": 20.0,
+"hi": 100.0,
+"decimals": 1
+},
+{
+"name": "c",
+"original": 0.2,
+"lo": 0.1,
+"hi": 0.5,
+"decimals": 3
+}
+],
+"derived": [
+{
+"name": "n_h2o2",
+"expr": "V*c/1000"
+},
+{
+"name": "n_o2",
+"expr": "n_h2o2/2"
+},
+{
+"name": "m_o2",
+"expr": "n_o2*32"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "State the meaning of the term catalyst.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 increases the rate of reaction / speeds up a reaction",
+"M2 unchanged at the end of the reaction"
+]
+},
+{
+"label": "(b)",
+"text": "A student adds powdered manganese(IV) oxide to aqueous hydrogen peroxide in a conical flask as shown in Fig. 1. The mass of the conical flask and its contents is measured at regular time intervals. The mass decreases as time increases.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "State why the mass of the conical flask and its contents decreases as time increases.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"oxygen escapes from the flask or apparatus"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "The rate of reaction is highest at the start of the reaction. The rate decreases and eventually becomes zero.\n\nExplain why the rate of reaction is highest at the start of the reaction.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"concentration of hydrogen peroxide is highest at the start / particles of hydrogen peroxide are closest together at the start OR collision frequency is highest at the start"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Explain why the rate of reaction eventually becomes zero.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"the hydrogen peroxide is used up / ALL the hydrogen peroxide has reacted or decomposed"
+]
+},
+{
+"label": "(c)",
+"text": "The experiment is repeated at an increased temperature. All other conditions stay the same.\n\nExplain in terms of collision theory why the rate of reaction is higher at an increased temperature.",
+"marks": 3,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 kinetic energy of particles increases",
+"M2 frequency of collisions between particles increases",
+"M3 more or higher percentage or higher proportion or higher fraction of particles have energy greater than / equal to activation energy OR more of the collisions or higher percentage or higher fraction of collisions have energy greater than or equal to activation energy"
+]
+},
+{
+"label": "(d)",
+"text": "The equation for the decomposition of aqueous hydrogen peroxide, H_{2}O_{2}(aq), is shown.\n\n2H_{2}O_{2}(aq) → 2H_{2}O(l) + O_{2}(g)\n\n{V} cm^{3} of a {c} mol/dm^{3} solution of H_{2}O_{2}(aq) is used.\n\nCalculate the mass of O_{2} that forms.\nUse the following steps.\n\nCalculate the number of moles of H_{2}O_{2} used. ... mol\n\nDetermine the number of moles of O_{2} produced. ... mol\n\nCalculate the mass of O_{2} produced. ... g",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "mass of O_{2} =",
+"unit": "g",
+"figure": 0,
+"working": "{V} * {c} / 1000 / 2 * 32",
+"mark_points": [
+"M1 ({V} × {c} ÷ 1000 =) {n_h2o2:.3g}",
+"M2 {n_o2:.3g}",
+"M3 {m_o2:.3g}"
+]
+},
+{
+"label": "(e)",
+"text": "State the effect on the mass of oxygen produced if the mass of powdered manganese(IV) oxide catalyst is increased.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"no effect"
+]
+},
+{
+"label": "(f)",
+"text": "Oxygen can also be produced by the decomposition of mercury(II) oxide, HgO. The only products of this decomposition are mercury and oxygen.\n\nWrite a symbol equation for this decomposition.",
+"marks": 2,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 all formulae correct",
+"M2 equation correct: 2HgO → 2Hg + O_{2}"
+]
+}
+]
+}
+},
+"p4-253": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Hydrogen is produced by the reaction between zinc and dilute sulfuric acid, H_{2}SO_{4}.\n\nZn(s) + H_{2}SO_{4}(aq) → ZnSO_{4}(aq) + H_{2}(g)",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "V",
+"original": 25.0,
+"lo": 15.0,
+"hi": 50.0,
+"decimals": 1
+},
+{
+"name": "c",
+"original": 2.0,
+"lo": 0.5,
+"hi": 3.0,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "n_acid",
+"expr": "c*V/1000"
+},
+{
+"name": "n_H2",
+"expr": "n_acid"
+},
+{
+"name": "V_H2",
+"expr": "n_H2*24"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "A student carries out an experiment using excess zinc and dilute sulfuric acid.\n\nThe student measures the volume of hydrogen produced at regular time intervals using the apparatus shown in Fig. 1.\n\nLumps of zinc are used.\n\nThe rate of reaction decreases as the reaction progresses. The rate eventually becomes zero.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Explain why the rate of reaction decreases as the reaction progresses.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"concentration (of sulfuric acid particles) decreases OR frequency of collisions between particles decreases"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Explain why the rate of reaction eventually becomes zero.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"all the (sulfuric) acid has reacted"
+]
+},
+{
+"label": "(b)",
+"text": "The experiment is repeated using powdered zinc instead of lumps of zinc.\nAll other conditions remain the same.\n\nExplain, in terms of collision theory, why the rate of reaction increases if powdered zinc is used.",
+"marks": 2,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 greater surface area (of zinc)",
+"M2 frequency of collisions between (zinc and acid) particles increases"
+]
+},
+{
+"label": "(c)",
+"text": "The equation for the reaction is shown.\n\nZn(s) + H_{2}SO_{4}(aq) → ZnSO_{4}(aq) + H_{2}(g)\n\n{V} cm^{3} of {c} mol/dm^{3} H_{2}SO_{4}(aq) is added to excess zinc.\n\nCalculate the volume of H_{2} formed at room temperature and pressure (r.t.p.). The volume of one mole of any gas is 24 dm^{3} at r.t.p.\nUse the following steps.\n\nCalculate the number of moles of H_{2}SO_{4} used. ... mol\n\nDeduce the number of moles of H_{2} produced. ... mol\n\nCalculate the volume of H_{2} formed at r.t.p. ... dm^{3}",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "volume of H_{2} =",
+"unit": "dm^{3}",
+"figure": 0,
+"working": "{c} * {V} / 1000 * 24",
+"mark_points": [
+"M1 mol H_{2}SO_{4} = {c} x {V}/1000 = {n_acid:.3g}",
+"M2 mol H_{2} = M1 = {n_H2:.3g}",
+"M3 vol H_{2} = M2 x 24 = {V_H2:.3g}"
+]
+},
+{
+"label": "(d)",
+"text": "Hydrogen can also be produced by the reaction of zinc with dilute hydrochloric acid.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Write a symbol equation for this reaction.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 ZnCl_{2}",
+"M2 equation correct: Zn + 2HCl → ZnCl_{2} + H_{2}"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "State the test for hydrogen gas.\n\ntest\n\npositive result",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"lighted splint and (squeaky) pop"
+]
+}
+]
+}
+},
+"p4-271": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Fumaric acid is an organic acid. Fig. 1 shows its displayed formula.",
+"table": [
+[
+"atom",
+"number of atoms",
+"relative atomic mass",
+""
+],
+[
+"carbon",
+"{nC}",
+"12",
+"{nC} × 12 = {mC}"
+],
+[
+"hydrogen",
+"",
+"1",
+""
+],
+[
+"oxygen",
+"",
+"16",
+""
+]
+],
+"figures": [],
+"params": [
+{
+"name": "nC",
+"original": 4.0,
+"lo": 3.0,
+"hi": 6.0,
+"decimals": 0
+},
+{
+"name": "nH",
+"original": 6.0,
+"lo": 4.0,
+"hi": 10.0,
+"decimals": 0
+},
+{
+"name": "nO",
+"original": 6.0,
+"lo": 4.0,
+"hi": 8.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "mC",
+"expr": "nC*12"
+},
+{
+"name": "mH",
+"expr": "nH*1"
+},
+{
+"name": "mO",
+"expr": "nO*16"
+},
+{
+"name": "Mr",
+"expr": "nC*12+nH*1+nO*16"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Fig. 1 shows the displayed formula of fumaric acid.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "On Fig. 1, draw a circle around one carboxylic acid functional group.",
+"marks": 1,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"circle around a COOH group"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Deduce the molecular formula of fumaric acid.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"C4H4O4"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Fumaric acid is a colourless compound.\n\nDescribe the colour change when excess fumaric acid is added to aqueous bromine.\n\nfrom ........ to ........",
+"marks": 2,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"orange (1)",
+"colourless (1)"
+]
+},
+{
+"label": "(b)",
+"text": "Fumaric acid can be oxidised to produce a compound with the molecular formula C_{{nC}}H_{{nH}}O_{{nO}}.\n\nComplete the table to calculate the relative molecular mass of this compound.",
+"marks": 2,
+"answer": "table",
+"lines": 0,
+"prefix": "relative molecular mass =",
+"unit": "",
+"figure": 0,
+"working": "{nC} * 12 + {nH} * 1 + {nO} * 16",
+"mark_points": [
+"{Mr:.3g} (2)",
+"if two marks not scored, one mark for H = ({nH} × 1) = {mH:.3g} OR O = ({nO} × 16) = {mO:.3g}"
+]
+},
+{
+"label": "(c)",
+"text": "Ethanoic acid is a carboxylic acid.\n\nComplete the word equation for the reaction of ethanoic acid with sodium carbonate.\n\nethanoic acid + sodium carbonate → [box] + [box] + [box]",
+"marks": 3,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"sodium ethanoate (1)",
+"carbon dioxide (1)",
+"water (1)"
+]
+},
+{
+"label": "(d)",
+"text": "Ethanoic acid can be produced by the oxidation of ethanol.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "State one use of ethanol.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"solvent / fuel"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "Ethanol, C2H5OH, is an alcohol.\n\nChoose from the list the general formula for the alcohol homologous series.\n\nDraw a circle around your chosen answer.\n\nCnHnOH   CnH2n+1OH   CnH2n+2OH   C2nH2nOH",
+"marks": 1,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"CnH2n+1OH"
+]
+},
+{
+"label": "(d)(iii)",
+"text": "Ethanol can be manufactured by the addition of steam to ethene.\n\nState two conditions for this reaction.\n1 ........\n2 ........",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any one of: 300 °C / 6000 kPa / 60 atm / (acid) catalyst",
+"any second one of: 300 °C / 6000 kPa / 60 atm / (acid) catalyst"
+]
+}
+]
+}
+},
+"p4-282": {
+"status": "could not make variants: part (a) asks the student to complete Table 1, but the table has no empty cells",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Boron and aluminium are Group III elements.",
+"table": [
+[
+"number of protons",
+"number of neutrons",
+"number of electrons"
+],
+[
+"",
+"",
+""
+]
+],
+"figures": [],
+"params": [
+{
+"name": "Ar_B",
+"original": 10.8,
+"lo": 10.6,
+"hi": 10.9,
+"decimals": 1
+},
+{
+"name": "m_B",
+"original": 0.54,
+"lo": 0.2,
+"hi": 2.0,
+"decimals": 3
+}
+],
+"derived": [
+{
+"name": "abund10",
+"expr": "(11-Ar_B)*100"
+},
+{
+"name": "moles_B",
+"expr": "m_B/Ar_B"
+},
+{
+"name": "atoms_B",
+"expr": "m_B/Ar_B*6.02e23"
+}
+],
+"constraints": [
+"Ar_B > 10.5",
+"Ar_B < 10.95"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Boron has only two naturally occurring isotopes, 10B and 11B.\n\nComplete Table 2.1 to show the numbers of protons, neutrons and electrons in an atom of 11B.",
+"marks": 2,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 5p and 5e (1)",
+"M2 6n (1)"
+]
+},
+{
+"label": "(b)",
+"text": "The relative atomic mass of boron to one decimal place is {Ar_B}.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Determine the relative abundance of 10B present in boron. Give your answer as a percentage.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "relative abundance =",
+"unit": "%",
+"figure": 0,
+"working": "(11-{Ar_B})*100",
+"mark_points": [
+"{abund10:.3g}%"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Use the relative atomic mass of boron to calculate the number of atoms in {m_B} g of boron. Give your answer in standard form.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "number of atoms =",
+"unit": "",
+"figure": 0,
+"working": "{m_B}/{Ar_B}*6.02e23",
+"mark_points": [
+"M1 {m_B} / {Ar_B} = {moles_B:.3g} mol (1)",
+"M2 {moles_B:.3g} x 6.02 x 10^23 = {atoms_B:sci2} (1)"
+]
+},
+{
+"label": "(c)",
+"text": "Aluminium is extracted from its purified ore as shown in Fig. 1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Name the ore of aluminium.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"bauxite"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "The electrolyte contains aluminium oxide and one other substance.\n\nName the other substance and explain why it is used.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 cryolite (1)",
+"M2 lowers operating temperature OR improves conductivity (1)"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "Write the ionic half-equation for the reaction at the cathode.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 Al^{3+} + 3e^{-} on the left-hand side (1)",
+"M2 equation correct: Al^{3+} + 3e^{-} → Al (1)"
+]
+},
+{
+"label": "(c)(iv)",
+"text": "Explain why the anodes need frequent replacement.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 (anodes of) carbon react with oxygen (formed at the anode) (1)",
+"M2 (form) carbon dioxide (1)"
+]
+},
+{
+"label": "(d)",
+"text": "State two physical properties of aluminium that make it suitable for use in overhead electrical cables.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 (good) conductor (of electricity) (1)",
+"M2 low density (1)"
+]
+},
+{
+"label": "(e)",
+"text": "Explain the apparent unreactivity of aluminium.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 aluminium oxide layer (1)",
+"M2 (oxide layer) is unreactive (1)"
+]
+},
+{
+"label": "(f)",
+"text": "Aluminium reacts with fluorine to form aluminium fluoride, AlF_{3}, an ionic compound.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(f)(i)",
+"text": "Write the symbol equation for this reaction.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 Al and F_{2} as reactants (1)",
+"M2 equation correct: 2Al + 3F_{2} → 2AlF_{3} (1)"
+]
+},
+{
+"label": "(f)(ii)",
+"text": "Complete Fig. 2 to show the electronic configuration of one aluminium ion and one fluoride ion.\nShow the charges on the ions.",
+"marks": 3,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 eight crosses in second shell of Al (1)",
+"M2 7 dots and 1 cross in second shell of F (1)",
+"M3 3+ charge on Al ion on correct answer line and - charge on F ion on correct answer line (1)"
+]
+}
+]
+}
+},
+"p4-284": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Aqueous hydrogen peroxide, H_{2}O_{2}, slowly forms water and oxygen at room temperature and pressure, r.t.p. This reaction is catalysed by manganese(IV) oxide.\n\nThe equation is shown.\n\n2H_{2}O_{2}(aq) → 2H_{2}O(l) + O_{2}(g)",
+"table": [],
+"figures": [
+{
+"kind": "grid",
+"x_label": "time / s",
+"y_label": "volume of oxygen / cm^{3}",
+"x_max": "100",
+"y_max": "100",
+"points": [],
+"line": "none",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "V_H2O2",
+"original": 20.0,
+"lo": 10.0,
+"hi": 50.0,
+"decimals": 0
+},
+{
+"name": "V_O2",
+"original": 72.0,
+"lo": 36.0,
+"hi": 120.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "n_O2",
+"expr": "V_O2 / 24000"
+},
+{
+"name": "n_H2O2",
+"expr": "n_O2 * 2"
+},
+{
+"name": "c_mol",
+"expr": "n_H2O2 * 1000 / V_H2O2"
+},
+{
+"name": "c_g",
+"expr": "c_mol * 34"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "State the test for oxygen gas.\n\ntest\nobservations",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"test: relights AND observations: a glowing splint"
+]
+},
+{
+"label": "(b)",
+"text": "A student investigates the rate of formation of oxygen gas when manganese(IV) oxide is added to aqueous hydrogen peroxide.\n\nThe volume of oxygen gas formed is measured at regular time intervals at r.t.p. The results are plotted onto the graph in Fig. 1. Two times, t1 and t2, are marked on the time axis; t1 is early on the steep part of the curve and t2 is later where the curve is flatter, close to the plateau.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "State how the graph in Fig. 1 shows the rate of reaction at time t2, is lower than at time t1.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"lower gradient (at t2)"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Explain, using collision theory, why the rate of reaction at time t2 is lower than at time t1.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 concentration (of H_{2}O_{2} particles) decreases",
+"M2 frequency of collisions between particles decreases"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "On Fig. 1, sketch the graph obtained when the experiment is repeated using aqueous hydrogen peroxide at a higher temperature. All other conditions remain the same.",
+"marks": 2,
+"answer": "grid",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"M1 steeper curve which does not cross original curve and levels off before the original curve",
+"M2 finishes at same volume"
+]
+},
+{
+"label": "(c)",
+"text": "Manganese(IV) oxide is added to {V_H2O2} cm^{3} of aqueous hydrogen peroxide. The total volume of oxygen gas produced is {V_O2} cm^{3} at r.t.p.\n\n2H_{2}O_{2}(aq) → 2H_{2}O(l) + O_{2}(g)\n\nCalculate the concentration of the aqueous hydrogen peroxide in g/dm^{3} using the following steps.\n\n- Calculate the number of moles of oxygen gas produced.\n- Determine the number of moles of hydrogen peroxide which reacts.\n- Calculate the concentration of aqueous hydrogen peroxide in mol/dm^{3}.\n- Calculate the concentration of aqueous hydrogen peroxide in g/dm^{3}.",
+"marks": 5,
+"answer": "value",
+"lines": 0,
+"prefix": "concentration =",
+"unit": "g/dm^{3}",
+"figure": 0,
+"working": "{V_O2} / 24000 * 2 * 1000 / {V_H2O2} * 34",
+"mark_points": [
+"M1 mol O_{2} = {V_O2} / 24000 = {n_O2:.3g}",
+"M2 mol H_{2}O_{2} = M1 × 2 = {n_H2O2:.3g}",
+"M3 conc H_{2}O_{2} = M2 × 1000 / {V_H2O2} = {c_mol:.3g} mol/dm^{3}",
+"M4 Mr H_{2}O_{2} = 34",
+"M5 = M4 × M3 = 34 × {c_mol:.3g} = {c_g:.3g} (g/dm^{3})"
+]
+},
+{
+"label": "(d)",
+"text": "Suggest the identity of one other metal oxide which also catalyses this reaction.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any transition metal oxide"
+]
+}
+]
+}
+},
+"p4-315": {
+"status": "could not make variants: part (d): the working gives 430, which no mark point shows: check the science and the arithmetic",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Table 1 and Fig. 1 are used in this question. Fig. 1 shows the displayed formula of chromium carbonyl.",
+"table": [
+[
+"type of atom",
+"number of atoms",
+"relative atomic mass",
+""
+],
+[
+"sodium",
+"2",
+"23",
+"2 × 23 = {na_mass:.0f}"
+],
+[
+"chromium",
+"",
+"52",
+""
+],
+[
+"carbon",
+"",
+"12",
+""
+],
+[
+"oxygen",
+"",
+"16",
+""
+]
+],
+"figures": [],
+"params": [
+{
+"name": "mass_number",
+"original": 14.0,
+"lo": 13.0,
+"hi": 14.0,
+"decimals": 0
+},
+{
+"name": "n_C",
+"original": 10.0,
+"lo": 4.0,
+"hi": 12.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "neutrons",
+"expr": "mass_number - 6"
+},
+{
+"name": "na_mass",
+"expr": "46"
+},
+{
+"name": "mr",
+"expr": "46 + 104 + n_C*12 + n_C*16"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "An atom of carbon is represented by the symbol shown. {mass_number} 6 C (mass number {mass_number}, atomic number 6). Describe this atom of carbon in terms of: the position of the electrons, neutrons and protons in this atom; the number of neutrons and number of protons; the electronic configuration.",
+"marks": 5,
+"answer": "lines",
+"lines": 6,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"protons and neutrons in nucleus (1)",
+"electrons outside the nucleus (1)",
+"{neutrons:.0f} neutrons (1)",
+"6 protons (1)",
+"2, 4 (1)"
+]
+},
+{
+"label": "(b)(i)",
+"text": "Complete the symbol equation for the incomplete combustion of carbon to produce carbon monoxide. .....C + O_{2} → .....CO",
+"marks": 2,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"2(C) (1)",
+"2(CO) (1)"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "State one adverse effect of carbon monoxide.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"toxic / poisonous"
+]
+},
+{
+"label": "(c)",
+"text": "Fig. 1 shows the displayed formula of chromium carbonyl. Deduce the molecular formula of chromium carbonyl.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "formula =",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"CrC_{6}O_{6}"
+]
+},
+{
+"label": "(d)",
+"text": "Another compound of chromium has the formula Na_{2}Cr_{2}C_{10}O_{10}. Complete Table 1 to calculate the relative molecular mass of Na_{2}Cr_{2}C_{10}O_{10}.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "relative molecular mass =",
+"unit": "",
+"figure": 0,
+"working": "46 + 104 + 120 + 160",
+"mark_points": [
+"Correct numbers of atoms and products: 2 × 23 = 46, 2 × 52 = 104, 10 × 12 = 120, 10 × 16 = 160 (1)",
+"{mr:.0f} (1)"
+]
+},
+{
+"label": "(e)",
+"text": "Chromium can be produced by heating chromium(III) oxide, Cr_{2}O_{3}, with carbon. Cr_{2}O_{3} + 3C → 2Cr + 3CO Describe how this equation shows that chromium(III) oxide is reduced.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"chromium(III) oxide loses oxygen (1)"
+]
+}
+]
+}
+},
+"p4-357": {
+"status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Water can be polluted by harmful substances and must be treated before it can be used as drinking water.",
+"table": [
+[
+"name of ion",
+"formula of ion",
+"mass of ion in 1000 cm3 of polluted water / mg"
+],
+[
+"ammonium",
+"NH_{4}^{+}",
+"0.6"
+],
+[
+"bromide",
+"Br^{-}",
+"{br}"
+],
+[
+"calcium",
+"Ca^{2+}",
+"2.5"
+],
+[
+"chloride",
+"Cl^{-}",
+"2.5"
+],
+[
+"hydrogencarbonate",
+"HCO_{3}^{-}",
+"12.0"
+],
+[
+"magnesium",
+"Mg^{2+}",
+"0.8"
+],
+[
+"",
+"NO_{3}^{-}",
+"0.4"
+],
+[
+"phosphate",
+"PO_{4}^{3-}",
+"0.5"
+],
+[
+"potassium",
+"K^{+}",
+"5.3"
+],
+[
+"silicate",
+"SiO_{3}^{2-}",
+"3.0"
+],
+[
+"sodium",
+"Na^{+}",
+"{na}"
+],
+[
+"sulfate",
+"SO_{4}^{2-}",
+"0.5"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "na",
+"original": 9.2,
+"lo": 6.4,
+"hi": 11.6,
+"decimals": 1
+},
+{
+"name": "br",
+"original": 0.3,
+"lo": 0.1,
+"hi": 0.4,
+"decimals": 1
+},
+{
+"name": "vol",
+"original": 250.0,
+"lo": 100.0,
+"hi": 500.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "mass",
+"expr": "na*vol/1000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Polluted water can contain harmful substances such as plastics and phosphates. State two other types of harmful substance in polluted water. 1 2",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: any two of: (some) metal compounds; sewage; nitrates (one mark each)",
+"B1: second correct type from the list above"
+]
+},
+{
+"label": "(b)",
+"text": "Table 3.1 shows the masses of ions, in mg, present in a 1000 cm3 sample of polluted water. Answer these questions using the information from Table 3.1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Name the negative ion that has the lowest concentration.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: bromide"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "State the name of the NO_{3}^{-} ion.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: nitrate"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Calculate the mass of sodium ions in {vol} cm3 of polluted water.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "mg",
+"figure": 0,
+"working": "{na} * {vol} / 1000",
+"mark_points": [
+"A1: {na} x {vol} / 1000 = {mass:.3g} (mg)"
+]
+},
+{
+"label": "(c)",
+"text": "Fig. 1 shows some of the stages in the treatment of the domestic water supply.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Complete Fig. 1 by adding the final stage.",
+"marks": 1,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: chlorination"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "State why carbon is added to drinking water.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: to remove tastes / to remove odours"
+]
+},
+{
+"label": "(d)",
+"text": "Describe how to test the purity of water using melting point.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1: cool to freezing point of the sample and measure melting point OR heat to melting point OR cool below 0 °C then allow to warm and observe if it melts",
+"M2: (only) pure water melts / freezes at 0 °C / sharp melting point OR impure water melts at a lower temperature / over a range OR compare with melting point of known pure water"
+]
+},
+{
+"label": "(e)",
+"text": "Complete the symbol equation for the reaction of phosphorus(V) chloride, PCl_{5}, with water. 2PCl_{5} + 8H_{2}O -> .....H_{3}PO_{4} + .....HCl",
+"marks": 2,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: 2 (H_{3}PO_{4})",
+"B1: 10 (HCl)"
+]
+}
+]
+}
+},
+"p4-365": {
+"status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Water from natural sources can be polluted. Table 3.1 shows the ions present in a sample of polluted water.",
+"table": [
+[
+"name of ion",
+"formula of ion",
+"mass of ion in 1000 cm^{3} of polluted water / mg"
+],
+[
+"bromide",
+"Br^{-}",
+"{br}"
+],
+[
+"calcium",
+"Ca^{2+}",
+"{ca}"
+],
+[
+"chloride",
+"Cl^{-}",
+"{cl}"
+],
+[
+"hydrogencarbonate",
+"HCO_{3}^{-}",
+"{hco3}"
+],
+[
+"magnesium",
+"Mg^{2+}",
+"{mg}"
+],
+[
+"mercury",
+"Hg^{2+}",
+"{hg}"
+],
+[
+"",
+"NO_{3}^{-}",
+"{no3}"
+],
+[
+"phosphate",
+"PO_{4}^{3-}",
+"{po4}"
+],
+[
+"potassium",
+"K^{+}",
+"{k}"
+],
+[
+"silicate",
+"SiO_{3}^{2-}",
+"{sio3}"
+],
+[
+"sodium",
+"Na^{+}",
+"{na}"
+],
+[
+"sulfate",
+"SO_{4}^{2-}",
+"{so4}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "br",
+"original": 0.3,
+"lo": 0.2,
+"hi": 0.9,
+"decimals": 1
+},
+{
+"name": "ca",
+"original": 2.5,
+"lo": 1.5,
+"hi": 4.5,
+"decimals": 1
+},
+{
+"name": "cl",
+"original": 3.5,
+"lo": 2.0,
+"hi": 6.0,
+"decimals": 1
+},
+{
+"name": "hco3",
+"original": 10.0,
+"lo": 8.0,
+"hi": 15.0,
+"decimals": 1
+},
+{
+"name": "mg",
+"original": 0.8,
+"lo": 0.4,
+"hi": 1.5,
+"decimals": 1
+},
+{
+"name": "hg",
+"original": 0.1,
+"lo": 0.1,
+"hi": 0.5,
+"decimals": 1
+},
+{
+"name": "no3",
+"original": 0.4,
+"lo": 0.2,
+"hi": 0.9,
+"decimals": 1
+},
+{
+"name": "po4",
+"original": 2.0,
+"lo": 1.0,
+"hi": 4.0,
+"decimals": 1
+},
+{
+"name": "k",
+"original": 5.9,
+"lo": 3.0,
+"hi": 8.0,
+"decimals": 1
+},
+{
+"name": "sio3",
+"original": 4.0,
+"lo": 2.0,
+"hi": 6.0,
+"decimals": 1
+},
+{
+"name": "na",
+"original": 12.2,
+"lo": 9.0,
+"hi": 18.0,
+"decimals": 1
+},
+{
+"name": "so4",
+"original": 0.5,
+"lo": 0.3,
+"hi": 1.5,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "ans",
+"expr": "po4*200/1000"
+}
+],
+"constraints": [
+"hco3 > cl",
+"hco3 > po4",
+"hco3 > sio3",
+"hco3 > so4",
+"hco3 > br",
+"hco3 > no3"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "The list shows some substances present in water from natural sources.\n\ndissolved oxygen\ncalcium compounds\nplastics\nharmful microbes\n\nState which one of these substances provides essential minerals for aquatic life.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"calcium compounds"
+]
+},
+{
+"label": "(b)",
+"text": "Explain why phosphates present in polluted water are harmful to aquatic life.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(lead to) deoxygenation (of water)"
+]
+},
+{
+"label": "(c)",
+"text": "Table 3.1 shows the masses of ions, in mg, present in a 1000 cm^{3} sample of polluted water.\n\nAnswer these questions using the information from Table 3.1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Name the negative ion present in the highest concentration.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"hydrogencarbonate"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "State the name of the NO_{3}^{-} ion.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"nitrate"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "Calculate the mass of phosphate ions present in 200 cm^{3} of polluted water.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "mg",
+"figure": 0,
+"working": "{po4} * 200 / 1000",
+"mark_points": [
+"{ans:.3g} (mg)"
+]
+},
+{
+"label": "(d)",
+"text": "Fig. 1 shows some stages in the purification of drinking water.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "State the purpose of sedimentation.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"to remove solids"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "State why chlorine is added to drinking water.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"to kill (harmful) microbes"
+]
+},
+{
+"label": "(e)",
+"text": "Describe how to test for the purity of water using boiling point.",
+"marks": 2,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 either: heat to boiling point of the sample and measure boiling point OR heat to 100 °C and observe if it's boiling",
+"M2 either: (only) pure water boils at 100 °C / sharp boiling point / if not 100 °C then it must be impure OR impure water boils at a higher boiling point than 100 °C / boils over a range of temperatures OR compare the boiling point of the water sample to the boiling point of (known) pure water"
+]
+},
+{
+"label": "(f)",
+"text": "Complete the symbol equation for the reaction of disulfur dichloride, S_{2}Cl_{2}, with water.\n\nS_{2}Cl_{2} + .....H_{2}O → .....HCl + H_{2}SO_{3} + H_{2}S",
+"marks": 2,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"3(H_{2}O) (1)",
+"2(HCl) (1)"
+]
+}
+]
+}
+},
+"p4-373": {
+"status": "template rejected: part (c)(ii): with the original's values the text has the numbers [], the original had [2.0]",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [
+[
+"name of ion",
+"formula of ion",
+"mass of ion in 1000 cm3 of polluted water / mg"
+],
+[
+"bromide",
+"Br^{-}",
+"0.1"
+],
+[
+"calcium",
+"Ca^{2+}",
+"{ca}"
+],
+[
+"chloride",
+"Cl^{-}",
+"3.5"
+],
+[
+"hydrogencarbonate",
+"HCO_{3}^{-}",
+"12.0"
+],
+[
+"magnesium",
+"Mg^{2+}",
+"0.8"
+],
+[
+"mercury",
+"Hg^{2+}",
+"0.3"
+],
+[
+"nitrate",
+"NO_{3}^{-}",
+"0.4"
+],
+[
+"phosphate",
+"PO_{4}^{3-}",
+"2.0"
+],
+[
+"potassium",
+"K^{+}",
+"{k}"
+],
+[
+"silicate",
+"SiO_{3}^{2-}",
+"4.0"
+],
+[
+"sodium",
+"Na^{+}",
+"10.2"
+],
+[
+"",
+"SO_{4}^{2-}",
+"0.5"
+],
+[
+"tin",
+"Sn^{2+}",
+"0.2"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "ca",
+"original": 2.0,
+"lo": 1.5,
+"hi": 3.0,
+"decimals": 1
+},
+{
+"name": "k",
+"original": 6.4,
+"lo": 4.0,
+"hi": 9.6,
+"decimals": 1
+},
+{
+"name": "v",
+"original": 125.0,
+"lo": 100.0,
+"hi": 250.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "mk",
+"expr": "k*v/1000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "The list shows some gases in a sample of water.\n\nChoose from the list the gas that is essential for aquatic life.\n\nDraw a circle around your chosen answer.\n\nargon   hydrogen   nitrogen   oxygen",
+"marks": 1,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: oxygen"
+]
+},
+{
+"label": "(b)",
+"text": "Polluted water contains harmful substances.\n\nLink each harmful substance on the left to the correct effect on the right in Fig. 1.\nOne has been done for you.",
+"marks": 1,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: metal compounds to are toxic to aquatic organisms; plastics to harm aquatic life when eaten; nitrates to lead to deoxygenation of water"
+]
+},
+{
+"label": "(c)",
+"text": "Table 3.1 shows the masses of ions, in mg, present in a 1000 cm3 sample of polluted water.\n\nAnswer these questions using the information from Table 3.1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Name the positive ion that has the lowest concentration.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: tin"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "State the name of the SO_{4}^{2-} ion.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: sulfate"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "Calculate the mass of potassium ions in {v} cm3 of polluted water.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "mg",
+"figure": 0,
+"working": "{k} * {v} / 1000",
+"mark_points": [
+"B1: {mk:.3g} (mg)"
+]
+},
+{
+"label": "(d)",
+"text": "Name two substances used in the treatment of the domestic water supply.\nFor each substance give a reason for its use.\n\nsubstance 1\nreason\nsubstance 2\nreason",
+"marks": 4,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: carbon",
+"B1: to remove tastes / to remove odours",
+"B1: chlorine",
+"B1: to kill (harmful) microbes"
+]
+},
+{
+"label": "(e)",
+"text": "Complete the symbol equation for the reaction of silicon(IV) chloride, SiCl_{4}, with water.\n\nSiCl_{4} + .....H_{2}O → SiO_{2} + .....HCl",
+"marks": 2,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"B1: 2(H_{2}O)",
+"B1: 4(HCl)"
+]
+}
+]
+}
+},
+"p4-382": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "When magnesium nitrate is heated strongly, magnesium oxide is formed.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "m",
+"original": 7.4,
+"lo": 3.0,
+"hi": 14.8,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "Mr",
+"expr": "24 + 2*(14 + 48)"
+},
+{
+"name": "n1",
+"expr": "m/148"
+},
+{
+"name": "n2",
+"expr": "n1*4/2"
+},
+{
+"name": "V",
+"expr": "n2*24000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "The equation for this reaction is shown.\n2Mg(NO_{3})_{2} → 2MgO + 4NO_{2} + O_{2}",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State the change in oxidation number of nitrogen, N, in this reaction.\nfrom ............ to ............",
+"marks": 2,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 +5",
+"M2 +4"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Identify the element which is oxidised in this reaction.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"oxygen"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Calculate the volume of NO_{2} gas, at r.t.p., formed when {m} g of Mg(NO_{3})_{2} is heated.\nUse the following steps.\nCalculate the M_r of Mg(NO_{3})_{2}.\nCalculate the number of moles of Mg(NO_{3})_{2} used.\nDetermine the number of moles of NO_{2} formed.\nCalculate the volume of NO_{2} gas, in cm^{3}, at r.t.p.",
+"marks": 4,
+"answer": "value",
+"lines": 0,
+"prefix": "Volume =",
+"unit": "cm^{3}",
+"figure": 0,
+"working": "{m} / 148 * 4 / 2 * 24000",
+"mark_points": [
+"M1 M_r of Mg(NO_{3})_{2} = 148",
+"M2 mol of Mg(NO_{3})_{2} = {m} / 148 = {n1:.3g} (mol)",
+"M3 mol of NO_{2} = {n1:.3g} × 4 / 2 = {n2:.3g} (mol)",
+"M4 volume of NO_{2} = {n2:.3g} × 24 000 = {V:.3g} (cm^{3})"
+]
+},
+{
+"label": "(b)",
+"text": "Magnesium oxide, MgO, is an ionic compound.\nComplete the dot-and-cross diagram in Fig. 1 of the ions in magnesium oxide.\nGive the charges on each of the ions.",
+"marks": 3,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 eight crosses in second shell of Mg",
+"M2 six dots and two crosses in second shell of O",
+"M3 '2+' charge on Mg ion on correct answer line AND '2–' charge on O ion on correct answer line"
+]
+},
+{
+"label": "(c)",
+"text": "Oxygen is a covalent molecule.\nComplete the dot-and-cross diagram in Fig. 2 of a molecule of oxygen.\nThe inner shells have been drawn.",
+"marks": 2,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 two dot-cross pairs as a double bond",
+"M2 four non-bonding electrons on each O"
+]
+}
+]
+}
+},
+"p4-394": {
+"status": "template rejected: figure 1: with the original's values it does not show [25.0, 0.1] that the original's picture shows ",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "This question is about sulfuric acid, H_{2}SO_{4}.",
+"table": [],
+"figures": [
+{
+"kind": "scale",
+"x_label": "",
+"y_label": "",
+"x_max": "0",
+"y_max": "0",
+"points": [],
+"line": "none",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "burette",
+"scale_min": "10",
+"scale_max": "40",
+"major_step": "5",
+"minor_per_major": 50,
+"reading": "V_acid",
+"unit": "cm^{3}"
+}
+],
+"params": [
+{
+"name": "V_NaOH",
+"original": 25.0,
+"lo": 20.0,
+"hi": 30.0,
+"decimals": 1
+},
+{
+"name": "c_NaOH",
+"original": 0.1,
+"lo": 0.08,
+"hi": 0.15,
+"decimals": 3
+},
+{
+"name": "V_acid",
+"original": 20.0,
+"lo": 15.0,
+"hi": 30.0,
+"decimals": 1
+},
+{
+"name": "m_Zn",
+"original": 0.325,
+"lo": 0.2,
+"hi": 0.6,
+"decimals": 3
+},
+{
+"name": "n_acid",
+"original": 0.01,
+"lo": 0.008,
+"hi": 0.015,
+"decimals": 4
+},
+{
+"name": "V_H2",
+"original": 48.0,
+"lo": 30.0,
+"hi": 96.0,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "n_NaOH",
+"expr": "V_NaOH/1000*c_NaOH"
+},
+{
+"name": "n_H2SO4",
+"expr": "n_NaOH/2"
+},
+{
+"name": "c_H2SO4",
+"expr": "n_H2SO4/(V_acid/1000)"
+},
+{
+"name": "n_Zn",
+"expr": "m_Zn/65"
+},
+{
+"name": "n_H2",
+"expr": "V_H2/24000"
+},
+{
+"name": "N_H2",
+"expr": "n_H2*6.02e23"
+}
+],
+"constraints": [
+"n_acid > m_Zn/65"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Dilute sulfuric acid and aqueous sodium hydroxide can be used to prepare sodium sulfate crystals using a method that involves titration. The apparatus for titration is shown in Fig. 1. Thymolphthalein is used as an indicator for this titration.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State the colour change of thymolphthalein at the end-point of this titration. from ... to ...",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"blue (1)",
+"to colourless (1)"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Suggest why universal indicator is not used for this titration.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"too many colour changes"
+]
+},
+{
+"label": "(b)",
+"text": "{V_NaOH} cm^{3} of aqueous sodium hydroxide, NaOH, of concentration {c_NaOH} mol/dm^{3} is neutralised by {V_acid} cm^{3} of dilute sulfuric acid, H_{2}SO_{4}. The equation for the reaction is shown. 2NaOH + H_{2}SO_{4} → Na_{2}SO_{4} + 2H_{2}O Calculate the concentration of H_{2}SO_{4} using the following steps. Calculate the number of moles of NaOH used. Determine the number of moles of H_{2}SO_{4} that react with the NaOH. Calculate the concentration of H_{2}SO_{4}.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "concentration of H_{2}SO_{4} =",
+"unit": "mol/dm^{3}",
+"figure": 0,
+"working": "({V_NaOH}/1000*{c_NaOH}/2)/({V_acid}/1000)",
+"mark_points": [
+"M1 {n_NaOH:.3g} mol",
+"M2 {n_H2SO4:.3g} mol",
+"M3 {c_H2SO4:.3g} mol/dm^{3}"
+]
+},
+{
+"label": "(c)",
+"text": "A student is provided with an aqueous solution of sodium sulfate. Describe how to prepare a pure sample of sodium sulfate crystals from this solution.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 heat the solution / warm / boil",
+"M2 to saturation point / crystallisation point AND leave to cool",
+"M3 suitable method of drying"
+]
+},
+{
+"label": "(d)",
+"text": "Potassium hydrogen sulfate, KHSO_{4}, can be prepared by a reaction between aqueous potassium hydroxide and dilute sulfuric acid. Water is the only other product. Write a symbol equation for this reaction.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"KOH + H_{2}SO_{4} → KHSO_{4} + H_{2}O"
+]
+},
+{
+"label": "(e)",
+"text": "Potassium hydrogen sulfate, KHSO_{4}, dissolves in water to form solution X. Solution X contains K+, H+ and SO_{4} 2- ions.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(e)(i)",
+"text": "Name the type of solution that contains H^{+} ions.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"acid / acidic"
+]
+},
+{
+"label": "(e)(ii)",
+"text": "State the observations when the following tests are done. A flame test is carried out on X. Solid copper(II) carbonate is added to X. Aqueous barium nitrate acidified with dilute nitric acid is added to X.",
+"marks": 5,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 flame test: lilac flame",
+"M2 copper(II) carbonate: solid dissolves / disappears",
+"M3 bubbles / fizzing / effervescence",
+"M4 blue solution",
+"M5 barium nitrate: white precipitate"
+]
+},
+{
+"label": "(f)",
+"text": "{m_Zn} g of Zn is added to dilute sulfuric acid which contains {n_acid} moles of H_{2}SO_{4}. The equation for this reaction is shown. Zn + H_{2}SO_{4} → ZnSO_{4} + H_{2}",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(f)(i)",
+"text": "Determine whether Zn or H_{2}SO_{4} is the limiting reactant. Explain your answer.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 moles of Zn = {n_Zn:.3g} mol",
+"M2 Zn is limiting because moles of H_{2}SO_{4} > moles of Zn AND 1:1 ratio required for reaction"
+]
+},
+{
+"label": "(f)(ii)",
+"text": "In another experiment, {V_H2} cm^{3} of hydrogen gas, H_{2}, is produced. The experiment is carried out at room temperature and pressure, r.t.p. Calculate the number of molecules in {V_H2} cm^{3} of H_{2} gas measured at r.t.p. The value of the Avogadro constant is 6.02 × 10^{23}.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "molecules",
+"figure": 0,
+"working": "{V_H2}/24000*6.02e23",
+"mark_points": [
+"M1 ({V_H2} ÷ 24 000 =) {n_H2:.3g} mol",
+"M2 {N_H2:sci3} molecules"
+]
+}
+]
+}
+},
+"p4-395": {
+"status": "could not make variants: constraints too tight (draws rejected: 1500 too close to the original)",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "This question is about rate of reaction and equilibrium.\n\nA student investigates the rate of decomposition of aqueous hydrogen peroxide, H_{2}O_{2}, using manganese(IV) oxide as a catalyst.\n\nThe equation for the reaction is shown.\n\n2H_{2}O_{2}(aq) → 2H_{2}O(l) + O_{2}(g)\n\nThe student uses the apparatus shown in Fig. 2.\n\nThe student:\n- adds the catalyst to the aqueous hydrogen peroxide\n- replaces the container on the balance\n- starts a stop-watch\n- records the mass at regular time intervals.",
+"table": [
+[
+"time/s",
+"0",
+"30",
+"60",
+"90",
+"120",
+"150",
+"180",
+"210",
+"240",
+"270"
+],
+[
+"mass/g",
+"{m0:.2f}",
+"{m1:.2f}",
+"{m2:.2f}",
+"{m3:.2f}",
+"{m4:.2f}",
+"{m5:.2f}",
+"{m6:.2f}",
+"{m7:.2f}",
+"{m8:.2f}",
+"{m9:.2f}"
+]
+],
+"figures": [
+{
+"kind": "graph",
+"x_label": "time / s",
+"y_label": "mass / g",
+"x_max": "300",
+"y_max": "m0*1.1",
+"points": [
+[
+"0",
+"m0"
+],
+[
+"30",
+"m1"
+],
+[
+"60",
+"m2"
+],
+[
+"90",
+"m3"
+],
+[
+"120",
+"m4"
+],
+[
+"150",
+"m5"
+],
+[
+"180",
+"m6"
+],
+[
+"210",
+"m7"
+],
+[
+"270",
+"m7"
+]
+],
+"line": "curve",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "m0",
+"original": 50.64,
+"lo": 50.0,
+"hi": 52.0,
+"decimals": 2
+},
+{
+"name": "m1",
+"original": 49.8,
+"lo": 49.3,
+"hi": 50.3,
+"decimals": 2
+},
+{
+"name": "m2",
+"original": 49.38,
+"lo": 48.9,
+"hi": 49.9,
+"decimals": 2
+},
+{
+"name": "m3",
+"original": 49.17,
+"lo": 48.7,
+"hi": 49.6,
+"decimals": 2
+},
+{
+"name": "m4",
+"original": 49.07,
+"lo": 48.6,
+"hi": 49.5,
+"decimals": 2
+},
+{
+"name": "m5",
+"original": 49.02,
+"lo": 48.55,
+"hi": 49.45,
+"decimals": 2
+},
+{
+"name": "m6",
+"original": 48.99,
+"lo": 48.5,
+"hi": 49.4,
+"decimals": 2
+},
+{
+"name": "m7",
+"original": 48.97,
+"lo": 48.45,
+"hi": 49.35,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "m8",
+"expr": "m7"
+},
+{
+"name": "m9",
+"expr": "m7"
+}
+],
+"constraints": [
+"m0 > m1",
+"m1 > m2",
+"m2 > m3",
+"m3 > m4",
+"m4 > m5",
+"m5 > m6",
+"m6 > m7"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Table 1 shows the mass recorded at regular time intervals.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Suggest why the mass decreases as time increases.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"oxygen gas escapes from the flask"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "After a certain time the reaction stops.\n\nExplain why the reaction stops.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"the hydrogen peroxide is used up OR all the hydrogen peroxide has reacted or decomposed"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Suggest why it is not possible to use the results in Table 1 to determine the exact time when the reaction stops.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"time intervals are too large"
+]
+},
+{
+"label": "(b)",
+"text": "Fig. 1 shows a graph of the mass against time.\n\nThe experiment is repeated at a higher temperature.\nAll other conditions remain the same.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Explain, in terms of collision theory, why the rate of reaction is higher at a higher temperature.",
+"marks": 3,
+"answer": "lines",
+"lines": 5,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 kinetic energy of particles increases",
+"M2 frequency of collisions between particles increases",
+"M3 more / higher percentage OR higher proportion OR higher fraction of particles have energy greater than / equal to activation energy OR more of the collisions / higher percentage OR higher fraction or higher proportion of collisions have energy greater than or equal to activation energy"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "On Fig. 1, sketch the line expected when the experiment is repeated at a higher temperature.",
+"marks": 2,
+"answer": "grid",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"M1 graph starts at same mass ({m0:.2f} g) and has steeper gradient",
+"M2 levels off at the same mass ({m7:.2f} g) but earlier"
+]
+},
+{
+"label": "(c)",
+"text": "Manganese(IV) oxide is the catalyst in this reaction.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Explain the meaning of (IV) in manganese(IV) oxide.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 oxidation number of manganese",
+"M2 +4"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "State how the mass of the catalyst has changed, if at all, at the end of the experiment.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"no change"
+]
+},
+{
+"label": "(d)",
+"text": "Nitrogen monoxide gas, NO, and oxygen gas, O_{2}, react to produce nitrogen dioxide gas, NO_{2}, at room temperature.\n\nThe reaction can reach equilibrium. The equation is shown.\n\n2NO(g) + O_{2}(g) ⇌ 2NO_{2}(g)   ΔH = –113 kJ/mol\n\nNO(g) and O_{2}(g) are passed through separate tubes into an open beaker. Each tube enters from the top of the beaker and extends down to near the bottom. The beaker is open at the top.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Explain why this method will not allow the reaction to reach equilibrium.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"not a closed system"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "The apparatus is changed and equilibrium is reached.\n\nThe temperature of the equilibrium system is then increased and the position of equilibrium shifts to the left.\n\nExplain why the position of equilibrium shifts to the left.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"forward reaction is exothermic"
+]
+},
+{
+"label": "(d)(iii)",
+"text": "The pressure of the equilibrium system is then increased.\n\nState the direction, if any, in which the position of equilibrium shifts.\nExplain your answer.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 (to the) right",
+"M2 there are fewer gas molecules on the right"
+]
+}
+]
+}
+},
+"p4-406": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "This question is about sea water and the substances found in sea water.",
+"table": [
+[
+"compound",
+"formula",
+"mass of compound / g"
+],
+[
+"sodium chloride",
+"NaCl",
+"{m_nacl}"
+],
+[
+"magnesium sulfate",
+"MgSO4",
+"{m_mgso4}"
+],
+[
+"potassium chloride",
+"KCl",
+"{m_kcl}"
+],
+[
+"",
+"CaCO3",
+"{m_caco3}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "m_nacl",
+"original": 14.0,
+"lo": 10.0,
+"hi": 18.0,
+"decimals": 1
+},
+{
+"name": "m_mgso4",
+"original": 3.0,
+"lo": 2.0,
+"hi": 5.0,
+"decimals": 1
+},
+{
+"name": "m_kcl",
+"original": 1.0,
+"lo": 0.5,
+"hi": 2.0,
+"decimals": 1
+},
+{
+"name": "m_caco3",
+"original": 1.0,
+"lo": 0.5,
+"hi": 2.0,
+"decimals": 1
+},
+{
+"name": "v2",
+"original": 1750.0,
+"lo": 1200.0,
+"hi": 3500.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "total",
+"expr": "m_nacl + m_mgso4 + m_kcl + m_caco3"
+},
+{
+"name": "total2",
+"expr": "(m_nacl + m_mgso4 + m_kcl + m_caco3) * v2 / 1000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Table 2.1 shows the masses of the compounds formed when 1000 cm^{3} of sea water is evaporated. Answer these questions, using the information from Table 2.1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State the chemical name of CaCO_{3}.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"calcium carbonate"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "The total mass of compounds formed from 1000 cm^{3} of sea water is {total:.3g} g. Calculate the total mass of compounds formed from {v2} cm^{3} of sea water.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "g",
+"figure": 0,
+"working": "{total} * {v2} / 1000",
+"mark_points": [
+"{total2:.4g} (g)"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Magnesium sulfate is soluble in water. Choose one other compound that is soluble in water. Tick (✓) one box. lead(II) chloride; magnesium carbonate; potassium hydroxide; silver chloride",
+"marks": 1,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"3rd box down ticked (potassium hydroxide)"
+]
+},
+{
+"label": "(b)",
+"text": "Potassium chloride is found in sea water and contains chloride ions. Describe a test for chloride ions. test observations",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"test: (add nitric acid / acidify) (add aqueous) silver nitrate",
+"observations: white precipitate"
+]
+},
+{
+"label": "(c)",
+"text": "Sodium ions are in sea water. Complete Fig. 1 to show: the electronic configuration of a sodium ion; the charge on the ion.",
+"marks": 2,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"electronic configuration 2,8 with no other shells added",
+"+ / +1 outside brackets"
+]
+},
+{
+"label": "(d)",
+"text": "Sodium chloride forms a liquid when heated. Describe the arrangement and motion of the particles in a liquid. arrangement motion",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"arrangement: irregular / no (particular) arrangement",
+"motion: sliding over each other"
+]
+},
+{
+"label": "(e)",
+"text": "Sodium chloride is an ionic compound that dissolves in water. State two other properties of an ionic compound. 1 2",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"high melting point / conducts electricity when molten / conducts electricity in aqueous solution",
+"any other different property from the list above"
+]
+},
+{
+"label": "(f)",
+"text": "Sea water contains dissolved gases. Name the gas that is essential for aquatic life.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"oxygen"
+]
+}
+]
+}
+},
+"p4-414": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "This question is about sea water and the substances found in sea water.",
+"table": [
+[
+"compound",
+"formula",
+"mass of compound / g"
+],
+[
+"sodium chloride",
+"NaCl",
+"{m_nacl}"
+],
+[
+"",
+"MgSO4",
+"{m_mgso4}"
+],
+[
+"potassium bromide",
+"KBr",
+"{m_kbr}"
+],
+[
+"calcium carbonate",
+"CaCO3",
+"{m_caco3}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "m_nacl",
+"original": 7.0,
+"lo": 5.0,
+"hi": 9.0,
+"decimals": 1
+},
+{
+"name": "m_mgso4",
+"original": 2.5,
+"lo": 1.5,
+"hi": 3.5,
+"decimals": 1
+},
+{
+"name": "m_kbr",
+"original": 1.5,
+"lo": 0.8,
+"hi": 2.2,
+"decimals": 1
+},
+{
+"name": "m_caco3",
+"original": 1.0,
+"lo": 0.5,
+"hi": 1.8,
+"decimals": 1
+},
+{
+"name": "total",
+"original": 12.0,
+"lo": 10.0,
+"hi": 16.0,
+"decimals": 1
+},
+{
+"name": "v_small",
+"original": 500.0,
+"lo": 400.0,
+"hi": 600.0,
+"decimals": 0
+},
+{
+"name": "v_large",
+"original": 750.0,
+"lo": 650.0,
+"hi": 1000.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "total_large",
+"expr": "total * v_large / v_small"
+}
+],
+"constraints": [
+"v_large > v_small"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Table 1 shows the masses of some of the compounds formed when {v_small} cm^{3} of sea water is evaporated. Answer these questions using the information from Table 1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State the chemical name of MgSO4.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"magnesium sulfate"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "The total mass of compounds formed from {v_small} cm^{3} of sea water is {total} g. Calculate the total mass of compounds formed from {v_large} cm^{3} of sea water.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "g",
+"figure": 0,
+"working": "{total} * {v_large} / {v_small}",
+"mark_points": [
+"{total_large:.3g} (g)"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "State which compound in Table 1 reacts with an acid to produce carbon dioxide.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"calcium carbonate / CaCO3"
+]
+},
+{
+"label": "(b)",
+"text": "Potassium bromide is found in sea water and contains bromide ions. Describe a test for bromide ions.\ntest\nobservations",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"test: (add nitric acid / acidify and add aqueous) silver nitrate",
+"observations: cream precipitate"
+]
+},
+{
+"label": "(c)",
+"text": "Calcium ions are in sea water. Complete Fig. 1 to show:\n- the electronic configuration of a calcium ion\n- the charge on the ion.",
+"marks": 2,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"electronic configuration 2,8,8 with no other shells added",
+"2+ / +2 outside brackets"
+]
+},
+{
+"label": "(d)",
+"text": "Sodium chloride is a solid at room temperature. Describe the arrangement and motion of the particles in a solid.\narrangement\nmotion",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"arrangement: regular / in rows",
+"motion: vibrate"
+]
+},
+{
+"label": "(e)",
+"text": "Sea water contains dissolved nitrate ions. State one source of nitrate ions.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"fertilisers"
+]
+}
+]
+}
+},
+"p4-422": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "This question is about sea water and the substances found in sea water. Fig. 1 and Fig. 2 are shown with the question.",
+"table": [
+[
+"compound",
+"formula",
+"mass of compound/g"
+],
+[
+"sodium chloride",
+"NaCl",
+"{m_NaCl}"
+],
+[
+"",
+"MgSO4",
+"{m_Mg}"
+],
+[
+"potassium chloride",
+"KCl",
+"{m_KCl}"
+],
+[
+"calcium carbonate",
+"CaCO3",
+"{m_Ca}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "m_NaCl",
+"original": 28.0,
+"lo": 24.0,
+"hi": 32.0,
+"decimals": 1
+},
+{
+"name": "m_Mg",
+"original": 5.5,
+"lo": 4.0,
+"hi": 7.5,
+"decimals": 1
+},
+{
+"name": "m_KCl",
+"original": 2.5,
+"lo": 1.5,
+"hi": 3.5,
+"decimals": 1
+},
+{
+"name": "m_Ca",
+"original": 2.0,
+"lo": 1.0,
+"hi": 3.0,
+"decimals": 1
+},
+{
+"name": "V_small",
+"original": 800.0,
+"lo": 400.0,
+"hi": 1000.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "total",
+"expr": "m_NaCl + m_Mg + m_KCl + m_Ca"
+},
+{
+"name": "ans",
+"expr": "(m_NaCl + m_Mg + m_KCl + m_Ca) * V_small / 2000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Table 1 shows the masses of the compounds present when a 2000 cm^{3} sample of sea water is evaporated. Answer these questions using the information from Table 1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "State the chemical name of MgSO4.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"magnesium sulfate"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "The total mass of compounds formed from 2000 cm^{3} of sea water is {total:.3g} g. Calculate the total mass of compounds present in {V_small} cm^{3} of sea water.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "g",
+"figure": 0,
+"working": "{total} * {V_small} / 2000",
+"mark_points": [
+"{ans:.3g} (g)"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Potassium chloride is soluble in water. Choose one other compound that is soluble in water. Tick (✓) one box. lead(II) sulfate / magnesium carbonate / silver chloride / sodium hydroxide",
+"marks": 1,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"4th box down ticked (sodium hydroxide)"
+]
+},
+{
+"label": "(b)",
+"text": "Potassium iodide is also found in sea water and contains iodide ions. Describe a test for iodide ions. test observations",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"test: (add nitric acid / acidify and add aqueous) silver nitrate",
+"observations: (pale) yellow precipitate"
+]
+},
+{
+"label": "(c)",
+"text": "Potassium chloride contains potassium ions. Complete Fig. 1 to show: the electronic configuration of a potassium ion; the charge on the ion.",
+"marks": 2,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"electronic configuration 2,8,8 with no other shells added",
+"1+ / + outside brackets"
+]
+},
+{
+"label": "(d)",
+"text": "Sodium chloride is a solid at room temperature. Describe the separation and motion of the particles in a solid. separation motion",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"separation: (very) close / touching",
+"motion: vibrate"
+]
+},
+{
+"label": "(e)",
+"text": "Sea water contains dissolved phosphate ions. State one source of phosphate ions.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"fertilisers / detergents"
+]
+},
+{
+"label": "(f)",
+"text": "Water is a simple molecular compound. Complete the dot-and-cross diagram in Fig. 2 for a molecule of water. Show outer electrons only.",
+"marks": 2,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"pair of electrons between each H and O and no other electrons on H",
+"4 non-bonding electrons on O"
+]
+}
+]
+}
+},
+"p4-432": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "This question is about nitrogen and its compounds.\n\nNitrogen contains molecules with the formula N_{2}.\n\nFig. 1 shows a dot-and-cross diagram template: two overlapping circles, each containing the letter N. The overlapping region is empty.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "V",
+"original": 360.0,
+"lo": 120.0,
+"hi": 480.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "n_NH3",
+"expr": "V/24"
+},
+{
+"name": "n_AS",
+"expr": "V/24/2"
+},
+{
+"name": "m_AS",
+"expr": "V/24/2*132"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Complete the dot-and-cross diagram in Fig. 1 to show the electronic configuration in a nitrogen molecule. Show outer-shell electrons only.",
+"marks": 2,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 3 dots and 3 crosses shared",
+"M2 one non-bonding pair of 2 dots on one N atom and 2 crosses on the other N atom to complete the octet on both"
+]
+},
+{
+"label": "(b)",
+"text": "Ammonia, NH_{3}, is manufactured by reacting nitrogen with hydrogen, H_{2}, in the Haber process.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "State three typical conditions for the reaction between nitrogen and hydrogen in the Haber process.\n1\n2\n3",
+"marks": 3,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 (temperature) 450 and °C (accept 400 to 500 °C)",
+"M2 (pressure) 200 and atmospheres / 20 000 and kPa",
+"M3 iron and catalyst"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Write the symbol equation for the chemical reaction in the Haber process.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"N_{2} + 3H_{2} ⇌ 2NH_{3}"
+]
+},
+{
+"label": "(c)",
+"text": "Ammonia is converted into nitric acid in a two-step process.\n\nIn step 1, ammonia and oxygen are passed over a catalyst.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "Balance the symbol equation for this reaction.\n\n4NH_{3} + .....O_{2} ⇌ .....NO + .....H_{2}O",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"5O_{2} → 4NO + 6H_{2}O"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Give the oxidation number of nitrogen in:\nNH_{3}\nNO.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 –3",
+"M2 +2"
+]
+},
+{
+"label": "(c)(iii)",
+"text": "Define oxidation in terms of oxidation number.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"increase in oxidation number"
+]
+},
+{
+"label": "(c)(iv)",
+"text": "In step 2, oxygen and water react with NO to produce nitric acid as the only product.\n\nWrite a symbol equation for this chemical reaction.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 HNO_{3}",
+"M2 equation completely correct: 4NO + 3O_{2} + 2H_{2}O → 4HNO_{3}"
+]
+},
+{
+"label": "(d)",
+"text": "Ammonia is converted into ammonium sulfate, (NH_{4})_{2}SO_{4}.\n\n2NH_{3}(g) + H_{2}SO_{4}(aq) → (NH_{4})_{2}SO_{4}(s)\n\n{V} dm^{3} of ammonia gas, measured at r.t.p., reacts with excess sulfuric acid.\n\nCalculate the mass of ammonium sulfate produced, using the following steps.\n\nCalculate the number of moles of NH_{3}(g) in {V} dm^{3}.\nOne mole of any gas occupies 24 dm^{3} at r.t.p.\n\nCalculate the number of moles of (NH_{4})_{2}SO_{4} produced.\n\nCalculate the mass of (NH_{4})_{2}SO_{4} produced.\nThe Mr of (NH_{4})_{2}SO_{4} is 132.",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "g",
+"figure": 0,
+"working": "{V} / 24 / 2 * 132",
+"mark_points": [
+"M1 moles of NH_{3} = {n_NH3:.3g} mol",
+"M2 moles of (NH_{4})_{2}SO_{4} = {n_AS:.3g} mol",
+"M3 mass = {m_AS:.3g} g"
+]
+}
+]
+}
+},
+"p4-444": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "This question is about compounds of sulfur.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "m",
+"original": 4.2,
+"lo": 2.1,
+"hi": 8.4,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "n_nahco3",
+"expr": "m/84"
+},
+{
+"name": "n_co2",
+"expr": "m/84"
+},
+{
+"name": "vol",
+"expr": "m/84*24000"
+}
+],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Sulfuric acid is manufactured in a four-stage process.\nstage 1 Sulfur dioxide is produced from ores containing sulfur.\nstage 2 Sulfur dioxide reacts with oxygen to form sulfur trioxide.\nstage 3 Sulfur trioxide reacts with concentrated sulfuric acid to form oleum, H_{2}S_{2}O_{7}.\nstage 4 Oleum reacts with water to form concentrated sulfuric acid.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Iron pyrite is an ore containing sulfur. The ore contains a compound with the formula FeS_{2}.\nFeS_{2} reacts with oxygen in the air to produce sulfur dioxide.\nBalance the symbol equation for this reaction.\n4FeS_{2} + .....O_{2} → .....SO_{2} + .....Fe_{2}O_{3}",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"4FeS_{2} + 11O_{2} → 8SO_{2} + 2Fe_{2}O_{3}"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Complete the dot-and-cross diagram in Fig. 1 to show the electronic configuration in an oxygen molecule, O_{2}. Show outer-shell electrons only.",
+"marks": 2,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 double bond of 2 dots and 2 crosses",
+"M2 2 non-bonding pairs of dots on one oxygen atom and 2 non-bonding pairs of crosses on the other oxygen atom"
+]
+},
+{
+"label": "(b)(i)",
+"text": "State three typical conditions for the reaction between sulfur dioxide and oxygen in stage 2.\n1\n2\n3",
+"marks": 3,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 (temperature) 450 and °C",
+"M2 (pressure) 2 and atm OR 200 and kPa",
+"M3 vanadium(V) oxide catalyst"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Write a symbol equation for the reaction that occurs in stage 2.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"2SO_{2} + O_{2} ⇌ 2SO_{3}"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "Write the symbol equation for the reaction in stage 3.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"SO_{3} + H_{2}SO_{4} → H_{2}S_{2}O_{7}"
+]
+},
+{
+"label": "(c)",
+"text": "Sulfuric acid reacts with carbon. The equation for the reaction is shown.\n2H_{2}SO_{4} + C → CO_{2} + 2H_{2}O + 2SO_{2}\nGive the oxidation number of carbon in:\n• C\n• CO_{2}.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 zero",
+"M2 +4"
+]
+},
+{
+"label": "(d)",
+"text": "Dilute sulfuric acid reacts with sodium hydrogencarbonate, NaHCO_{3}, to produce carbon dioxide gas, CO_{2}.\nH_{2}SO_{4}(aq) + 2NaHCO_{3}(s) → Na_{2}SO_{4}(aq) + 2CO_{2}(g) + 2H_{2}O(l)\n{m} g of NaHCO_{3} is added to excess dilute sulfuric acid.\nCalculate the volume of CO_{2}(g), measured at r.t.p., produced using the following steps.\n• Calculate the number of moles of NaHCO_{3} in {m} g.\nThe Mr of NaHCO_{3} is 84.\n... mol\n• Deduce the number of moles of CO_{2}(g) that are produced.\n... mol\n• Calculate the volume of CO_{2}(g) produced in cm^{3}.\nOne mole of any gas occupies 24 000 cm^{3} at r.t.p.\n... cm^{3}",
+"marks": 3,
+"answer": "value",
+"lines": 0,
+"prefix": "Volume =",
+"unit": "cm^{3}",
+"figure": 0,
+"working": "{m} / 84 * 24000",
+"mark_points": [
+"M1 mol NaHCO_{3} = {m} / 84 = {n_nahco3:.3g}",
+"M2 mol CO_{2} = {n_co2:.3g}",
+"M3 vol CO_{2} = {n_co2:.3g} x 24 000 = {vol:.4g}"
+]
+}
+]
+}
+},
+"p4-449": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [
+[
+"name of ion",
+"formula of ion",
+"mass of ion in 1000 cm3 of river water / mg"
+],
+[
+"ammonium",
+"NH4+",
+"{nh4}"
+],
+[
+"bromide",
+"Br-",
+"0.2"
+],
+[
+"calcium",
+"Ca2+",
+"{ca}"
+],
+[
+"hydrogencarbonate",
+"HCO3-",
+"6.0"
+],
+[
+"iodide",
+"I-",
+"3.2"
+],
+[
+"lithium",
+"Li+",
+"{li}"
+],
+[
+"nitrate",
+"NO3-",
+"{no3}"
+],
+[
+"phosphate",
+"PO4 3-",
+"0.7"
+],
+[
+"sodium",
+"Na+",
+"{na}"
+],
+[
+"sulfate",
+"",
+"0.9"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "nh4",
+"original": 0.5,
+"lo": 0.3,
+"hi": 1.0,
+"decimals": 1
+},
+{
+"name": "ca",
+"original": 1.4,
+"lo": 1.0,
+"hi": 2.0,
+"decimals": 1
+},
+{
+"name": "li",
+"original": 4.3,
+"lo": 3.0,
+"hi": 5.5,
+"decimals": 1
+},
+{
+"name": "no3",
+"original": 9.5,
+"lo": 7.0,
+"hi": 12.0,
+"decimals": 1
+},
+{
+"name": "na",
+"original": 8.3,
+"lo": 6.5,
+"hi": 9.5,
+"decimals": 1
+},
+{
+"name": "V",
+"original": 200.0,
+"lo": 100.0,
+"hi": 400.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "m",
+"expr": "no3*V/1000"
+}
+],
+"constraints": [
+"na > li",
+"na > ca",
+"na > nh4"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Table 3.1 shows the masses of ions, in mg, present in a 1000 cm3 sample of river water. Answer these questions using the information from Table 3.1.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Name the positive ion that has the highest concentration.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"sodium"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "State the formula of the sulfate ion.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"SO4 2-"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Describe a test to identify the presence of iodide ions, I-, in a sample of water.\ntest\nobservations",
+"marks": 2,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"test: (dilute nitric acid and aqueous) silver nitrate",
+"observation: yellow precipitate"
+]
+},
+{
+"label": "(a)(iv)",
+"text": "Calculate the mass of nitrate ions, NO3-, in {V} cm3 of river water.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "mg",
+"figure": 0,
+"working": "{no3} * {V} / 1000",
+"mark_points": [
+"{m:.2g} (mg)"
+]
+},
+{
+"label": "(b)",
+"text": "Give the formulae of two ions from Table 3.1 which can be combined with potassium ions to make an NPK fertiliser.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"PO4 3- AND NH4+ / OR / PO4 3- AND NO3-"
+]
+},
+{
+"label": "(c)",
+"text": "Name two ions from Table 3.1 which lead to deoxygenation of water and damage to aquatic life.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"nitrate",
+"phosphate"
+]
+},
+{
+"label": "(d)",
+"text": "The diagram in Fig. 1 shows the apparatus used to separate pure water from the sample of river water.\nName the separation method shown in Fig. 1.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"distillation"
+]
+}
+]
+}
+},
+"p4-457": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "",
+"table": [
+[
+"name of ion",
+"formula of ion",
+"mass of ion in 500 cm3 of contaminated water / mg"
+],
+[
+"ammonium",
+"",
+"{m_nh4}"
+],
+[
+"chloride",
+"Cl-",
+"{m_cl}"
+],
+[
+"hydrogencarbonate",
+"HCO3-",
+"{m_hco3}"
+],
+[
+"iodide",
+"I-",
+"{m_i}"
+],
+[
+"lithium",
+"Li+",
+"{m_li}"
+],
+[
+"magnesium",
+"Mg2+",
+"{m_mg}"
+],
+[
+"nitrate",
+"NO3-",
+"{m_no3}"
+],
+[
+"phosphate",
+"PO4 3-",
+"{m_po4}"
+],
+[
+"potassium",
+"K+",
+"{m_k}"
+],
+[
+"sulfate",
+"SO4 2-",
+"{m_so4}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "m_nh4",
+"original": 2.5,
+"lo": 1.5,
+"hi": 5.0,
+"decimals": 1
+},
+{
+"name": "m_cl",
+"original": 4.2,
+"lo": 2.0,
+"hi": 5.5,
+"decimals": 1
+},
+{
+"name": "m_hco3",
+"original": 6.0,
+"lo": 3.0,
+"hi": 7.5,
+"decimals": 1
+},
+{
+"name": "m_i",
+"original": 0.4,
+"lo": 0.2,
+"hi": 1.0,
+"decimals": 1
+},
+{
+"name": "m_li",
+"original": 4.3,
+"lo": 1.0,
+"hi": 5.5,
+"decimals": 1
+},
+{
+"name": "m_mg",
+"original": 0.8,
+"lo": 0.3,
+"hi": 1.5,
+"decimals": 1
+},
+{
+"name": "m_no3",
+"original": 8.5,
+"lo": 7.6,
+"hi": 12.0,
+"decimals": 1
+},
+{
+"name": "m_po4",
+"original": 0.7,
+"lo": 0.2,
+"hi": 1.5,
+"decimals": 1
+},
+{
+"name": "m_k",
+"original": 9.3,
+"lo": 5.0,
+"hi": 12.0,
+"decimals": 1
+},
+{
+"name": "m_so4",
+"original": 0.3,
+"lo": 0.1,
+"hi": 1.0,
+"decimals": 1
+},
+{
+"name": "v",
+"original": 200.0,
+"lo": 100.0,
+"hi": 400.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "ans",
+"expr": "m_hco3*v/500"
+}
+],
+"constraints": [
+"m_no3 > m_cl",
+"m_no3 > m_hco3",
+"m_no3 > m_i",
+"m_no3 > m_po4",
+"m_no3 > m_so4"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Table 1 shows the masses of ions, in mg, present in a 500 cm3 sample of contaminated water.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(a)(i)",
+"text": "Name the negative ion that has the highest concentration.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"nitrate"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "State the formula of the ammonium ion.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"NH4+"
+]
+},
+{
+"label": "(a)(iii)",
+"text": "Describe a test to identify the presence of chloride ions, Cl-, in a sample of water.\ntest\nobservations",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(dilute nitric acid and aqueous) silver nitrate",
+"white precipitate"
+]
+},
+{
+"label": "(a)(iv)",
+"text": "Calculate the mass of hydrogencarbonate ions, HCO3-, in {v} cm3 of the contaminated water.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "mass =",
+"unit": "mg",
+"figure": 0,
+"working": "{m_hco3} * {v} / 500",
+"mark_points": [
+"{ans:.2g} (mg)"
+]
+},
+{
+"label": "(b)",
+"text": "The water sample is not suitable for use in practical chemistry.\n\nName a process that makes the water suitable for use in practical chemistry.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"distillation"
+]
+},
+{
+"label": "(c)",
+"text": "Water extracted from a river is made suitable for drinking by filtration and then treatment with carbon followed by chlorination.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(c)(i)",
+"text": "State why carbon is used in the treatment of water.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"removes (bad) tastes / odours"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "State why water is chlorinated.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"kill microbes"
+]
+},
+{
+"label": "(d)",
+"text": "Fig. 1 shows the apparatus used to analyse a sample of water containing coloured substances and the results obtained.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Name the separation method shown in Fig. 1.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(paper) chromatography"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "Label the solvent front in Fig. 1.",
+"marks": 1,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"solvent front labelled correctly (line at the top edge of the solvent's furthest reach on the paper, above the top spot)"
+]
+}
+]
+}
+},
+"p4-462": {
+"status": "could not make variants: constraints too tight",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Excess dilute hydrochloric acid is added to aqueous sodium sulfide to form aqueous sodium chloride and gaseous hydrogen sulfide, H_{2}S.\n\n2HCl(aq) + Na_{2}S(aq) → 2NaCl(aq) + H_{2}S(g)\n\nFig. 1 shows the total volume of hydrogen sulfide gas, H_{2}S, produced as the reaction proceeds. Fig. 2 shows the reaction pathway diagram for the reaction of dilute hydrochloric acid with aqueous sodium sulfide.",
+"table": [],
+"figures": [
+{
+"kind": "graph",
+"x_label": "time / s",
+"y_label": "total volume of H2S / cm3",
+"x_max": "140",
+"y_max": "150",
+"points": [
+[
+"0",
+"0"
+],
+[
+"10",
+"0.19*vmax"
+],
+[
+"20",
+"0.34*vmax"
+],
+[
+"40",
+"0.57*vmax"
+],
+[
+"60",
+"0.75*vmax"
+],
+[
+"80",
+"0.875*vmax"
+],
+[
+"100",
+"0.95*vmax"
+],
+[
+"120",
+"0.992*vmax"
+],
+[
+"130",
+"vmax"
+],
+[
+"140",
+"vmax"
+]
+],
+"line": "curve",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+},
+{
+"kind": "grid",
+"x_label": "progress of reaction",
+"y_label": "energy",
+"x_max": "10",
+"y_max": "10",
+"points": [],
+"line": "none",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "vmax",
+"original": 132.5,
+"lo": 110.0,
+"hi": 145.0,
+"decimals": 1
+}
+],
+"derived": [],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Use Fig. 1 to determine the total volume of H_{2}S produced when the reaction is complete.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "total volume of H_{2}S =",
+"unit": "cm^{3}",
+"figure": 1,
+"working": "",
+"mark_points": [
+"{vmax} (cm^{3})"
+]
+},
+{
+"label": "(b)",
+"text": "The reaction is repeated using hydrochloric acid of a higher concentration.\n\nAll other conditions stay the same.\n\nState the effect, if any, on:",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "the time taken for the reaction to finish",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"decreases / less (time)"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "the total volume of H_{2}S produced when the reaction is complete.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"no change"
+]
+},
+{
+"label": "(c)",
+"text": "Fig. 2 shows the reaction pathway diagram for the reaction of dilute hydrochloric acid with aqueous sodium sulfide.\n\nDeduce the type of energy change shown in the diagram in Fig. 2.\n\nExplain your answer.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 2,
+"working": "",
+"mark_points": [
+"exothermic",
+"energy (level) of products below that of reactants (ORA)"
+]
+}
+]
+}
+}
+}
