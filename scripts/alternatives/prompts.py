@@ -63,7 +63,10 @@ CHEMISTRY_NUMBERS = """
 CHEMISTRY: keep the same substances, formulas and equations, so the molar ratios stay the same; change only measured or given quantities \
 (masses, volumes, concentrations, temperatures, times, currents). Relative atomic masses and formula masses, the molar volume (24 dm^{3}) and the \
 Faraday constant are constants, not inputs: they are never changed and are put straight into `expression`. Digits inside formulas (H_{2}SO_{4}) \
-are not quantities."""
+are not quantities.
+Data-book values are constants too: never list a relative atomic mass, a bond energy, an enthalpy of combustion taken from a table, a molar \
+volume or a Faraday constant as a changed quantity (a question whose only numbers are such values has no input to change: applicable = false). \
+Keep the quantity names in `expression` to the measured amounts that really change."""
 
 BIOLOGY_NUMBERS = """
 
@@ -103,6 +106,22 @@ def context_rules(subject="Physics"):
 
 def solve_rules(subject="Physics"):
     return SOLVE_RULES if subject == "Physics" else _subject(SOLVE_RULES, subject)
+
+
+REPAIR_NUMBERS = """
+
+REPAIR. Below is a rewritten question (as data) that FAILED automatic checks, with the reasons. Return the corrected question as `variant` \
+(applicable = true). Change only what is needed to remove each reason: keep the same setting and wording, but where the problem is an \
+option that repeats another, or an `expression` that disagrees with the correct option, choose new input values (or fix the option or the \
+expression) and recompute ALL four options from the new values the way the original's wrong options were built, so the four numbers are different \
+and the correct option stays at the original letter. `expression` must give the correct option's number from the new values AND the original's \
+correct number from the old values. If the checks cannot be met without changing what the question tests, say applicable = false."""
+
+
+def repair_prompt(subject, stem, options, answer, var_json, problems):
+    rules = (numbers_rules(subject) + REPAIR_NUMBERS)
+    return [rules, f"THE ORIGINAL QUESTION (correct answer: {answer}):\n{question_text(stem, options)}\n\nTHE REWRITTEN QUESTION THAT FAILED (data)\n\n{var_json}"
+                   "\n\nWHY IT FAILED\n- " + "\n- ".join(problems)]
 
 
 def question_text(stem, options):

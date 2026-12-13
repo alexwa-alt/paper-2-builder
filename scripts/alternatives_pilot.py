@@ -36,7 +36,8 @@ def candidates(cfg=None, bank="physics-p2"):
         if not q or not q.get("answer") or q.get("reserved") or q.get("generated") or len(t.get("options", [])) != 4:
             continue
         item = {"id": qid, "stem": t["stem"], "options": t["options"], "answer": q["answer"]}
-        if all(verify.parse_number(o) for o in t["options"]) and verify.numbers_in(t["stem"]):
+        if (all(verify.parse_number(o) for o in t["options"]) and verify.numbers_in(t["stem"])
+                and (bank.startswith("physics") or generate._has_inputs(item, bank.split("-")[0].capitalize()))):
             numeric.append(item)
         else:
             other.append(item)

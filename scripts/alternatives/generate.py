@@ -14,6 +14,7 @@ import hashlib
 from . import prompts, schema, verify
 
 SPARE = "not needed (enough variants already)"
+REPAIR_EFFORT = "high"
 PROMPT_VERSION = 1           # bump when prompts.py changes meaning: cached variants of an older version are marked "older"
 
 
@@ -51,6 +52,37 @@ def solve(engine, items, subject="Physics"):
     return [by.get(i) for i in range(1, len(items) + 1)]
 
 
+NOT_REPAIRABLE = ("duplicate of another variant",)
+
+
+def _has_inputs(orig, subject):
+    """False when the question's numbers are all inside formulas or are data-book values: nothing to change, nothing to pay for."""
+    from . import structured_verify as sv
+    return bool(sv._numbers({"context": str(orig["stem"]), "parts": [], "subject": subject}))
+
+
+def _repair(engine, orig, rec, subject):
+    """One repair call at high effort for a numeric variant that failed a code check, then the checks again. The problems of the last try stay."""
+    import json
+    var = {k: rec[k] for k in ("stem", "options", "answer", "quantities", "expression")}
+    try:
+        rules, body = prompts.repair_prompt(subject, orig["stem"], orig["options"], orig["answer"],
+                                            json.dumps(var, ensure_ascii=False), rec["problems"])
+        got = engine.ask(_contents(rules, [body]), schema.NumberFixed, effort=REPAIR_EFFORT)
+    except Exception:  # noqa: BLE001 - a failed repair leaves the variant as it was
+        return False
+    if not got.applicable:
+        return True
+    d = got.variant.model_dump()
+    problems, notes = verify.check_numbers(orig, d, subject=subject)
+    first = list(rec["problems"])
+    rec.update(stem=d["stem"].strip(), options=[o.strip() for o in d["options"]], answer=d["answer"], quantities=d["quantities"],
+               expression=d["expression"], problems=problems, notes=list(rec["notes"]) + notes)
+    if not problems:
+        rec["notes"].append("check: corrected after the checks found: " + "; ".join(first)[:160])
+    return True
+
+
 def _record(kind, v, base):
     d = v.model_dump()
     return {"kind": kind, "stem": d["stem"].strip(), "options": [o.strip() for o in d["options"]], "answer": d["answer"],
@@ -64,6 +96,9 @@ def make_variants(engine, kind, orig, n, retry=True, subject="Physics"):
     base = fingerprint(orig["stem"], orig["options"], orig["answer"])
     out = {"applicable": True, "reason": "", "variants": [], "control": None, "base": base}
     check = (lambda o, v: verify.check_numbers(o, v, subject=subject)) if kind == "numbers" else verify.check_context
+    if kind == "numbers" and subject != "Physics" and not _has_inputs(orig, subject):
+        out.update(applicable=False, reason="the question has no input numbers to change (its numbers are inside formulas or are data-book values)")
+        return out
     asked, extra, good = 0, "", []
     for attempt in range(2 if retry else 1):
         want = n - len(good)
@@ -78,6 +113,8 @@ def make_variants(engine, kind, orig, n, retry=True, subject="Physics"):
         for v in got.variants[: want + 1]:
             rec = _record(kind, v, base)
             rec["problems"], rec["notes"] = check(orig, v.model_dump())
+            if kind == "numbers" and rec["problems"] and not any(p.startswith(NOT_REPAIRABLE) for p in rec["problems"]):
+                _repair(engine, orig, rec, subject)
             if any(rec["stem"] == g["stem"] or (kind == "numbers" and rec["options"] == g["options"]) for g in out["variants"]):
                 rec["problems"].append("duplicate of another variant")
             out["variants"].append(rec)

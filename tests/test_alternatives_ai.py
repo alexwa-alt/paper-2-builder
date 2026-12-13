@@ -105,7 +105,7 @@ class FakeEngine:
     def __init__(self, *answers):
         self.answers, self.asked = list(answers), []
 
-    def ask(self, contents, sch, temperature=None, light=False):
+    def ask(self, contents, sch, temperature=None, light=False, **kw):
         self.asked.append((sch.__name__, contents))
         return self.answers.pop(0)
 
@@ -232,3 +232,26 @@ def test_digits_inside_chemical_formulas_are_not_old_values_in_chemistry():
            "quantities": [{"name": "n", "old": 2.0, "new": 3.0, "unit": "mol"}], "expression": "2*n", "setting": ""}
     assert verify.check_numbers(orig, var, subject="Chemistry")[0] == []
     assert any("still in the stem" in p for p in verify.check_numbers(orig, var)[0])
+
+
+def test_a_failed_numeric_variant_is_repaired_once_then_solved():
+    bad = nv(5.0, 4.0, ["10 J", "20 J", "40 J", "40 J"])                 # two options show the same number
+    fixed = schema.NumberFixed(applicable=True, reason="", variant=GOOD)
+    eng = FakeEngine(batch(bad), fixed, solved("C", "C"))
+    out = generate.make_variants(eng, "numbers", ORIG, 1, retry=False)
+    assert [a for a, _ in eng.asked] == ["NumberBatch", "NumberFixed", "SolveBatch"]
+    assert out["variants"][0]["ok"] and any("corrected" in n for n in out["variants"][0]["notes"])
+
+
+def test_a_variant_that_is_still_wrong_after_repair_is_not_kept():
+    bad = nv(5.0, 4.0, ["10 J", "20 J", "40 J", "40 J"])
+    eng = FakeEngine(batch(bad), schema.NumberFixed(applicable=True, reason="", variant=bad))
+    out = generate.make_variants(eng, "numbers", ORIG, 1, retry=False)
+    assert not out["variants"][0]["ok"] and out["variants"][0]["problems"]
+
+
+def test_chemistry_question_with_only_formulas_is_refused_free():
+    q = {"stem": "Which equation shows H2SO4 reacting with NaOH?", "options": ["a", "b", "c", "d"], "answer": "A"}
+    eng = FakeEngine()
+    out = generate.make_variants(eng, "numbers", q, 2, subject="Chemistry")
+    assert out["applicable"] is False and eng.asked == []
