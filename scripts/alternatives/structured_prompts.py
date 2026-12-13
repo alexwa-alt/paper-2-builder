@@ -85,8 +85,46 @@ Cambridge style, accept/ignore/ecf notes inside the entry), recalculating every 
 in the question. Return only the parts that needed changing. Reply only in the requested structure."""
 
 
-def fix_prompt(q, fault):
-    return "THE QUESTION AND ITS CURRENT MARK SCHEME\n\n" + question_text(q) + "\n\nWHAT IS WRONG\n" + fault
+def fix_prompt(q, fault, hints=()):
+    return ("THE QUESTION AND ITS CURRENT MARK SCHEME\n\n" + question_text(q) + "\n\nWHAT IS WRONG\n" + fault
+            + (("\n\nVALUES COMPUTED BY CODE (use these, do not recompute them by eye)\n- " + "\n- ".join(hints)) if hints else ""))
+
+
+ARBITER_RULES = """You are the final checker of the MARK SCHEME of a rewritten Cambridge IGCSE {subject} structured question. A reviewer reported a fault, but \
+reviewers often raise false alarms (they list items that are correct, make arithmetic slips of their own, or demand more precision than a school \
+mark scheme has). Recompute EVERY value in the flagged parts yourself, step by step, from the question's own numbers (means, differences, \
+interpolations, gradients, unit conversions, ratios). Accepted ranges only need to contain every sensible reading.
+- If the scheme is right: real = false and say in one sentence why the reviewer was wrong.
+- If something really is wrong: real = true, and give in `parts` the corrected mark points (one entry per mark) for ONLY the wrong parts, with a corrected `working` for \
+  a calculation part ('' otherwise). The question text cannot change.
+Reply only in the requested structure."""
+
+
+def arbiter_prompt(q, fault, hints=()):
+    return fix_prompt(q, "THE REVIEWER'S REPORT (may be wrong)\n" + fault, hints)
+
+
+def suggest_values(numbers, rng, count=24):
+    """A line of NEW values, drawn by code, for the original's input numbers: each is moved by 15 to 60% in either direction and keeps its decimal
+    places, so the AI no longer keeps some of the originals. Constants and fixed set-up values are for the AI to recognise and leave."""
+    seen, pairs = set(), []
+    for n in numbers:
+        key = f"{n:g}"
+        if key in seen or (n == int(n) and 0 <= n <= 3):
+            continue
+        seen.add(key)
+        dec = len(key.split(".")[1]) if "." in key and "e" not in key else 0
+        for _ in range(20):
+            new = round(n * (1 + rng.choice((-1, 1)) * rng.uniform(0.15, 0.6)), dec)
+            if abs(new - n) >= 0.1 * abs(n) and new > 0:
+                pairs.append(f"{key} -> {new:.{dec}f}")
+                break
+        if len(pairs) >= count:
+            break
+    if not pairs:
+        return ""
+    return ("Suggested NEW values for the input numbers (use them for the inputs; keep any number that is a constant, a unit conversion or a fixed "
+            "set-up value as it is, and choose your own where a suggestion would be unrealistic): " + "; ".join(pairs) + ".")
 
 
 REPAIR = """
