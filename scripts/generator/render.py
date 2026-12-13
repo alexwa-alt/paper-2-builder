@@ -83,6 +83,7 @@ table.part td { vertical-align: top; padding: 0; }
 td.lab { font-weight: bold; width: 42pt; }
 p.dots { margin: 12pt 0 0 0; letter-spacing: 1pt; }
 p.marks { text-align: right; margin: 2pt 0 0 0; }
+div.work { height: 10pt; }
 div.space { border: 0.7pt solid black; height: 170pt; margin: 6pt 0 0 0; }
 p.fig { text-align: center; margin: 6pt 0 2pt 0; }
 """
@@ -116,6 +117,16 @@ def table_html(rows):
             '<p class="cap">Table 1</p>')
 
 
+WORK_PT_PER_MARK = 40     # printed calculation parts leave about 14 mm of working space per mark (a 3-mark part ~42 mm, a 5-mark ~70 mm)
+
+
+def work_html(marks):
+    """Blank working space above a calculation's answer line, in proportion to its marks, so a rewritten question leaves
+    students the room the original did (a 1-mark answer needs only a little)."""
+    pt = WORK_PT_PER_MARK * marks if marks >= 2 else 14
+    return f'<div style="height:{pt}pt"></div>'
+
+
 def structured_html(q, figure_names):
     """HTML for a structured question; figure_names[k] is the archive name of Fig. k+1's PNG (with its width)."""
     e = html.escape
@@ -140,6 +151,7 @@ def structured_html(q, figure_names):
             n = max(1, min(4, p.get("lines") or 1))
             body += [f'<p class="dots">{DOTS}</p>'] * n + [mk]
         elif kind == "value":
+            body.append(work_html(p.get("marks") or 0))
             body.append(f'<p class="dots">{e(p.get("prefix") or "")} {"." * 40} {e(p.get("unit") or "")}</p>' + mk)
         elif kind == "space":
             body.append(f'<div class="space"></div>' + mk)

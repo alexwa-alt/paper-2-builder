@@ -680,3 +680,13 @@ def test_data_hints_interpolate_a_reading_from_the_table():
     hints = sv.data_hints(var)
     assert len(hints) == 1 and "40" in hints[0] and "(c)" in hints[0]
     assert sv.data_hints({"table": [], "parts": []}) == []
+
+
+def test_calculation_parts_leave_working_space_in_proportion_to_their_marks():
+    import re
+    import render as grender
+    q = {"context": "c", "table": None, "figures": [], "parts": [
+        {"label": "(a)", "text": "t", "answer": "value", "prefix": "x =", "unit": "J", "marks": 3},
+        {"label": "(b)", "text": "t", "answer": "value", "prefix": "y =", "unit": "J", "marks": 5}]}
+    heights = [float(h) for h in re.findall(r'height:([\d.]+)pt', grender.structured_html(q, []))]
+    assert heights == [120.0, 200.0]
