@@ -11,6 +11,7 @@ For each question and kind ("numbers", "context" or "both"):
 """
 import hashlib
 import json
+import random
 import re
 
 from . import structured_prompts as sp
@@ -74,6 +75,11 @@ def ask_variants(engine, kind, orig, n, subject, extra=""):
         view = sv.scoped(orig)           # part by part: only the rewritten parts' numbers and answers must change
         nums = sv._numbers(view) + sv.verify.numbers_in(" ".join(sv.words_descs(orig)))
         extra = ((extra + "\n") if extra else "") + sp.change_these(nums) + "\n" + sp.change_answers(view, sv.verify.numbers_in)
+        if orig.get("seeded", True) and not orig.get("scope"):
+            for i in range(n):                    # code chooses new input values, a different set for every variant
+                line = sp.suggest_values(nums, random.Random(f"{fingerprint(orig)}-{n}-{i}-{extra[:20]}"))
+                if line:
+                    extra += f"\nVariant {i + 1}: " + line
     return engine.ask(_contents(rules, [sp.generate_prompt(orig, n, extra)]), ss.SBatch)
 
 
@@ -213,9 +219,12 @@ def _repair_variant(engine, orig, rec, subject, out, rounds=2):
             extra += [sp.change_these(sv._numbers(orig)), sp.change_answers(orig, sv.verify.numbers_in)]
         rules = sp.rules(rec["kind"], subject, bool(orig.get("figures")), orig.get("mode", "")) + sp.REPAIR
         note = "\n".join(x for x in [sp.mixed_note(orig) if orig.get("mode") == "mixed" else "", sp.chain_note(orig) if orig.get("scope") else ""] if x)
+        hints = sv.data_hints(rec["variant"])
+        if hints:
+            extra.append("VALUES COMPUTED BY CODE (use these; do not work readings out by eye):\n- " + "\n- ".join(hints))
         try:
             got = engine.ask(_contents(rules, [sp.repair_prompt(orig, json.dumps(rec["variant"], ensure_ascii=False), problems,
-                                                                "\n".join(x for x in [*extra, note] if x))]), ss.SFixed)
+                                                                "\n".join(x for x in [*extra, note] if x))]), ss.SFixed, effort=REPAIR_EFFORT)
         except Exception as e:                  # noqa: BLE001 - a failed repair leaves the variant as it was
             rec["notes"].append("check: repair failed: " + _clip(str(e), 80))
             return
@@ -314,6 +323,7 @@ def _blind(engine, orig, batch, out, subject):
 
 
 MAX_REPAIRS = 2
+REPAIR_EFFORT = "high"            # repairs and the final arbitration think harder than the first draft (the draft runs at the configured effort)
 
 
 def _audit(engine, orig, recs, subject, out=None):
@@ -329,7 +339,40 @@ def _audit(engine, orig, recs, subject, out=None):
             _repair_scheme(engine, orig, rec, fault, subject, out)
         faulty = _audit_once(engine, orig, [r for r, _ in live if not r["problems"]], subject, out, quiet=True)
     for rec, fault in faulty:
+        _arbitrate(engine, orig, rec, fault, subject, out)
+
+
+def _arbitrate(engine, orig, rec, fault, subject, out=None):
+    """The reviewer still finds a fault after the repairs. Reviewers often raise false alarms (the trials' fault texts often say 'correct, but ...'),
+    so one final call at high effort recomputes the flagged values itself: not a real fault = the variant stands (and says so in its notes);
+    a real one = the scheme is corrected, the code checks run again and the reviewer looks once more."""
+    var = rec["variant"]
+    try:
+        got = engine.ask(_contents(sp.ARBITER_RULES.format(subject=subject), [sp.arbiter_prompt(sv.prep_of(var), fault, sv.data_hints(var))]),
+                         ss.Arbitration, effort=REPAIR_EFFORT)
+    except Exception as e:                      # noqa: BLE001 - without an answer the reviewer's report stands
         rec["problems"].append(f"the mark scheme is still wrong after {MAX_REPAIRS} repairs: " + _clip(fault, 160))
+        rec["notes"].append("check: final check failed: " + _clip(str(e), 80))
+        return
+    _tick(out)
+    if not got.real:
+        rec["notes"].append("check: a reviewer's concern about the mark scheme was re-checked and judged a false alarm (" + _clip(got.reason, 140) + ")")
+        return
+    by = {f.label.replace(" ", ""): f for f in got.parts}
+    for part in var["parts"]:
+        f = by.get(part["label"].replace(" ", ""))
+        if f and len(f.mark_points) == part["marks"]:
+            part["mark_points"] = [m.strip() for m in f.mark_points]
+            if f.working.strip() and (part.get("working") or "").strip():
+                part["working"] = f.working.strip()
+    problems, notes, rec["variant"] = sv.check_variant(rec["kind"], orig, var)
+    if problems:
+        rec["problems"] += problems
+        return
+    rec["notes"].append("check: the mark scheme was corrected in a final check (" + _clip(got.reason, 120) + ")")
+    again = _audit_once(engine, orig, [rec], subject, out, quiet=True)
+    for r, f in again:
+        r["problems"].append(f"the mark scheme is still wrong after the final check: " + _clip(f, 160))
 
 
 FAULT_WORDS = re.compile(r"wrong|incorrect|should be|should read|error|mistake|inconsisten|contradict|does not match|doesn't match|not equal|"
@@ -377,7 +420,8 @@ def _repair_scheme(engine, orig, rec, fault, subject, out=None):
     """Rewrite only the wrong mark points of one variant, keeping the question as it is."""
     var = rec["variant"]
     try:
-        fix = engine.ask(_contents(sp.FIX_RULES.format(subject=subject), [sp.fix_prompt(sv.prep_of(var), fault)]), ss.SchemeFix)
+        fix = engine.ask(_contents(sp.FIX_RULES.format(subject=subject), [sp.fix_prompt(sv.prep_of(var), fault, sv.data_hints(var))]), ss.SchemeFix,
+                         effort=REPAIR_EFFORT)
     except Exception as e:                      # a failed repair just leaves the fault in place; the second audit will reject it
         rec["notes"].append("check: mark scheme repair failed: " + _clip(str(e), 80))
         return

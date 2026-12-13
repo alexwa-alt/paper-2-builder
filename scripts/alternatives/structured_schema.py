@@ -92,3 +92,11 @@ class SchemeFix(BaseModel):
     """Corrected mark scheme entries for the parts that were wrong (the question text is NOT changed)."""
     model_config = ALL_REQUIRED
     parts: list[PartFix]
+
+
+class Arbitration(BaseModel):
+    """The final check of a mark scheme a reviewer called wrong."""
+    model_config = ALL_REQUIRED
+    real: bool = Field(description="True only if, after recomputing every value in the flagged parts, the scheme really is wrong")
+    reason: str = Field(description="One sentence: what is really wrong, or why the reviewer was wrong")
+    parts: list[PartFix] = Field(description="Corrected parts when real; [] when the scheme is right")

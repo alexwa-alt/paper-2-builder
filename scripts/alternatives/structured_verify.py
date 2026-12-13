@@ -152,7 +152,9 @@ def check_picture_words(kind, orig, var):
         return [f"the picture's values ({', '.join(f'{n:g}' for n in missing[:4])}) are missing from the text: state every value the picture showed in words"] if missing else []
     had = {float(f"{n:.6g}") for n in _numbers(orig)} | pic
     if len(mine) < len(had) - 1:
-        return [f"the question has {len(mine)} distinct numbers but the original (with its picture) had {len(had)}: state every value the picture showed, with its new value"]
+        shown = ", ".join(f"{n:g}" for n in sorted(pic)[:10])
+        return [f"the question has {len(mine)} distinct numbers but the original (with its picture) had {len(had)}: state every value the picture showed "
+                f"(the original's were {shown}), each with its own NEW value, in the opening text or the part texts"]
     return []
 
 
@@ -739,6 +741,49 @@ def check_context(orig, var, max_similarity=0.8):
     if verify.similarity(_all_text(orig), _all_text(mine)) > max_similarity:
         problems.append("the wording is too close to the original: change the setting more")
     return problems
+
+
+READ_WORDS = re.compile(r"\b(read|reading|graph|curve|line|interpolat|extrapolat|estimate|from your|from the)\b", re.I)
+
+
+def _column(rows, k):
+    out = []
+    for r in rows[1:]:
+        n = verify.numbers_in(r[k]) if k < len(r) else []
+        out.append(n[0] if len(n) == 1 else None)
+    return out
+
+
+def data_hints(var):
+    """Facts computed by code for the AI that repairs a variant: where a part reads a value 'from the graph / curve' at an x that is not a
+    row of the table, the straight-line interpolation between the neighbouring rows of every numeric column (the commonest wrong mark
+    point in Paper 6 is a reading the AI worked out by eye). [] when there is no such part or table."""
+    rows = var.get("table") or []
+    if len(rows) < 4 or not rows[0]:
+        return []
+    xs = _column(rows, 0)
+    if any(x is None for x in xs) or not (all(a < b for a, b in zip(xs, xs[1:])) or all(a > b for a, b in zip(xs, xs[1:]))):
+        return []
+    cols = []
+    for k in range(1, len(rows[0])):
+        ys = _column(rows, k)
+        if sum(y is not None for y in ys) >= 3:
+            cols.append((k, ys))
+    out = []
+    for part in var.get("parts") or []:
+        if not READ_WORDS.search(part.get("text") or ""):
+            continue
+        for v in verify.numbers_in(FIG_TABLE_REF.sub(" ", part.get("text") or "")):
+            if v in xs or not (min(xs) < v < max(xs)):
+                continue
+            i = next(i for i in range(len(xs) - 1) if min(xs[i], xs[i + 1]) < v < max(xs[i], xs[i + 1]))
+            for k, ys in cols:
+                if ys[i] is None or ys[i + 1] is None:
+                    continue
+                y = ys[i] + (ys[i + 1] - ys[i]) * (v - xs[i]) / (xs[i + 1] - xs[i])
+                out.append(f"part {part['label']}: at {rows[0][0]} = {v:g} the table's '{rows[0][k]}' column gives {y:.3g} by straight-line interpolation "
+                           f"between ({xs[i]:g}, {ys[i]:g}) and ({xs[i + 1]:g}, {ys[i + 1]:g}) (a smooth curve through the points may differ slightly: the accepted range must contain both)")
+    return out[:6]
 
 
 def check_variant(kind, orig, var):

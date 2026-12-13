@@ -141,6 +141,13 @@ class FakeEngine:
             return ss.SFixed(applicable=True, reason="", variant=ss.SVariant(**fixed_v))
         if name == "SchemeFix":
             return ss.SchemeFix(parts=[ss.PartFix(label="(b)", working="", mark_points=["C1: fixed", "A1: 1435 (kg/m^{3})"])])
+        if name == "Arbitration":
+            mode = getattr(self, "arbiter", None)
+            if mode == "false alarm":
+                return ss.Arbitration(real=False, reason="every value recomputes correctly", parts=[])
+            if mode == "fix":
+                return ss.Arbitration(real=True, reason="the accepted value was wrong",
+                                      parts=[ss.PartFix(label="(b)", working="", mark_points=["C1: fixed", "A1: 1435 (kg/m^{3})"])])
         raise AssertionError(name)
 
 
@@ -635,3 +642,41 @@ def test_a_question_that_has_used_its_calls_gets_no_second_attempt():
     finally:
         sg.RETRY_CAP = sg_cap
     assert eng.asked.count("SBatch") == 1 and out["calls"] >= 1
+
+
+def test_a_false_alarm_of_the_reviewer_is_checked_and_the_variant_stands():
+    eng = FakeEngine([variant()])
+    eng.faults = 3
+    eng.arbiter = "false alarm"
+    rec = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)["variants"][0]
+    assert rec["ok"] and not rec["problems"] and "Arbitration" in eng.asked
+    assert any("false alarm" in n for n in rec["notes"])
+
+
+def test_a_real_fault_found_by_the_final_check_is_corrected_and_audited_again():
+    eng = FakeEngine([variant()])
+    eng.faults = 3
+    eng.arbiter = "fix"
+    eng.faults = 3                                  # faults at audit 1, after repair 1, after repair 2; none after the final fix
+    rec = sg.make_variants(eng, "numbers", ORIG, 1, retry=False)["variants"][0]
+    assert rec["ok"] and rec["variant"]["parts"][1]["mark_points"][0] == "C1: fixed"
+    assert eng.asked.count("Audit") == 4
+
+
+def test_new_input_values_are_suggested_to_the_ai_by_code():
+    import random
+    from alternatives import structured_prompts as sp
+    line = sp.suggest_values([2.5, 40.0, 0.75, 2.0], random.Random(1))
+    assert "Suggested NEW values" in line and "2.5 ->" in line and "40 ->" in line and "2 ->" not in line
+    old = {2.5: 0, 40.0: 0, 0.75: 0}
+    for part in line.split(": ", 1)[1].rstrip(".").split("; ")[:3]:
+        a, b = part.split(" -> ")
+        assert abs(float(b) - float(a)) >= 0.1 * float(a)
+
+
+def test_data_hints_interpolate_a_reading_from_the_table():
+    var = {"table": [["t / s", "v / cm"], ["10", "20"], ["20", "30"], ["30", "50"], ["40", "60"]],
+           "parts": [{"label": "(c)", "text": "Use your graph to read the volume at 25 s."}, {"label": "(d)", "text": "Calculate 25 x 2."}]}
+    hints = sv.data_hints(var)
+    assert len(hints) == 1 and "40" in hints[0] and "(c)" in hints[0]
+    assert sv.data_hints({"table": [], "parts": []}) == []
