@@ -6,7 +6,7 @@ on:
     branches: [claude/exp-timing]
     paths: [".github/workflows/exp-timing.yml"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   full-checkout:
     runs-on: ubuntu-latest
@@ -63,3 +63,36 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt "anthropic>=2.15,<3"
 # run 2
+  rehearsal-publish:
+    # The real job's way of saving (scripts/generator/sync.py) on a sparse, blobless checkout, to this throwaway branch.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/site/images/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-aibuild.txt
+      - run: pip install -r requirements-aibuild.txt
+      - name: Save a file the way the build job does
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cd scripts/generator
+          python - <<'PY'
+          import pathlib, time, os
+          import sync
+          t = time.time()
+          def apply():
+              p = pathlib.Path("../../site/data/staff/builds"); p.mkdir(parents=True, exist_ok=True)
+              (p / f"rehearsal-{os.environ['GITHUB_RUN_ID']}.enc").write_bytes(os.urandom(2000))
+          sync.publish(apply, ["../../site/data/staff"], "rehearsal")
+          print("publish took", round(time.time() - t, 1), "s")
+          PY
+      - run: git log --oneline -2; git status --short | head -3; du -sh .git | cat
