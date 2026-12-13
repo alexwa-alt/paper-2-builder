@@ -124,7 +124,9 @@ Paper 2 questions, Paper 4 marks, Paper 6 marks, plus a tick box to end with a m
 quick draft (the ordinary builder's paper, with no AI) at once, and (if you leave the AI help on) sends it to the AI job in
 the background while you name the test and look over the draft. When the AI's result is ready you see what it swapped
 and can take it or keep the quick draft. The paper ends up in the "Your paper" panel. More than one paper above zero
-makes a mixed test. Variants are planned next (see `PLAN-build-test-wizard.md`).
+makes a mixed test. It can also ask for extra versions of the test (shuffled, or with AI-rewritten numbers or settings): the
+rewrites are written in the background while you work, and at the end a button opens the Make alternatives view to review and
+download them (see `PLAN-build-test-wizard.md`).
 
 ### Background tasks in a wizard
 

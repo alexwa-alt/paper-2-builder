@@ -73,7 +73,7 @@ await page.click(".wiz-next");
 // The topics screen waits for the subject's questions to load, then appears by itself.
 await page.waitForSelector(".wiz-title:has-text('What has been taught?')");
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });
-eq(await page.locator(".wiz-count").innerText(), "Step 2 of 8", "eight screens");
+eq(await page.locator(".wiz-count").innerText(), "Step 2 of 9", "nine screens");
 await page.getByText("Only some topics").click();
 await page.click(".wiz-next");
 eq(await vis(page, ".wiz-field-error:not([hidden])"), true, "some topics needs a topic");
@@ -98,6 +98,9 @@ await page.locator(".wiz").getByLabel("End with a relevant method question").che
 await page.evaluate(() => {
   window.__jobs = []; window.__hold = false;
   Staff.sendJob = async (wf, payload) => { window.__jobs.push(payload); return "T" + window.__jobs.length; };
+  window.__alt = [];
+  Staff.sendJob = ((orig) => async (wf, payload) => { if (wf === "alternatives.yml") { window.__alt.push(payload); return "A" + window.__alt.length; } return orig(wf, payload); })(Staff.sendJob);
+  Vault.altResult = async () => ({ items: [], usage: { usd: 0.02, calls: 1 } });
   Vault.build = async (t) => {
     if (window.__hold) return null;
     const p = window.__jobs[+t.slice(1) - 1], sl = p.shortlist, n = p.target.count;
@@ -106,6 +109,9 @@ await page.evaluate(() => {
     return { mode: "build", order, swaps: [{ out, in: sl[n], why: "a better fit" }], concerns: [], usage: { usd: 0.06 }, reasons: {} };
   };
 });
+await page.click(".wiz-next");
+eq(await page.locator(".wiz-title").innerText(), "Do you want multiple versions of this test?", "the versions question");
+eq(await page.locator(".wiz").getByText("No, one version is enough").isVisible(), true, "one version is the default");
 await page.click(".wiz-next");
 eq(await page.locator(".wiz-title").innerText(), "How much help from the AI?", "the last choices screen starts the work");
 eq(await page.locator(".wiz").getByLabel(/Let the AI choose/).isChecked(), true, "AI help is on by default");
@@ -164,6 +170,10 @@ await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });
 await page.click(".wiz-next");
 await page.locator(".wiz").getByLabel(/Paper 4,/).fill("20");
 await page.click(".wiz-next");
+await page.locator(".wiz-option", { hasText: "Yes, make extra versions" }).click();
+await page.locator(".wiz").getByLabel("AI: new numbers").check();
+await shot(page, "versions");
+await page.click(".wiz-next");
 await page.locator(".wiz").getByLabel(/Let the AI choose/).check();
 await page.click(".wiz-next");
 await page.click(".wiz-next");                                   // title
@@ -172,10 +182,24 @@ await page.waitForSelector(".wiz-gate");
 await page.click("text=Use the quick draft instead");
 await page.waitForSelector(".wiz-gate", { state: "detached" });
 ok(/quick draft/i.test(await page.locator(".wiz-fields").innerText()), "the escape keeps the quick draft");
-await page.click(".wiz-next"); await page.click(".wiz-next");
+await page.click(".wiz-next");
+await page.waitForSelector(".wiz-title:has-text('Rewritten questions')");
+await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 90000 });    // the top-up finishes
+const rw = normalise(await page.locator(".wiz-fields").innerText());
+if (!/Rewrites ready/.test(rw)) problems.push(`the rewrites screen should report: ${rw}`);
+const altJobs = await page.evaluate(() => window.__alt);
+ok(altJobs.length >= 1 && altJobs.every((j) => j.kind === "alternatives" && j.items.every((it) => it.kinds[0] === "numbers" && it.want === 1)), `rewrite jobs should ask for new numbers: ${JSON.stringify(altJobs).slice(0, 200)}`);
+await page.click(".wiz-next");
+eq(await page.locator(".wiz-title").innerText(), "Ready", "summary");
+ok(/Versions 2 \(A to B\)/.test(normalise(await page.locator(".wiz-summary").innerText())), "the summary lists the versions");
+await page.click(".wiz-next");
 await page.waitForSelector(".wiz-title:has-text('Your paper is ready')", { timeout: 30000 });
 ok(/quick draft/i.test(await page.locator(".wiz").innerText()), "the quick draft is in the panel");
-await page.click(".wiz-next");
+await page.getByText("Review and download the extra versions").click();
+await page.waitForSelector("#alt:not([hidden])");
+eq(await page.isChecked("#alt-numbers"), true, "the versions view opens with new numbers ticked");
+eq(await page.evaluate(() => JSON.parse(localStorage.getItem("qbank.alt.v1")).alternatives), 1, "and one extra version");
+await page.click("#alt-close");
 const items2 = await page.locator("#paper-list > li:not(.sec-head)").count();
 if (items2 < 1) problems.push("the quick draft should be in the panel");
 eq(errors, [], "no page errors");

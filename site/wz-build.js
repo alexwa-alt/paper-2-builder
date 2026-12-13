@@ -25,6 +25,12 @@
                                          {ok, error, swaps[], concerns[], cost, ...}
        preview():                        {lines[], minutes}   what the quick draft looks like now
        finish(spec):                     Promise<{message}>   leaves the chosen paper (AI result or quick draft) in the panel
+       variantsSend(spec, {kind, want, exclude}): Promise<handle>  asks the AI job for the rewrites of the paper in the panel
+                                         that the variant bank does not hold yet; handle {jobs, sent[], have, need, usd}
+       variantsPoll(handle):             Promise<result|null>   null until every job is published, then {ok, errors, usd}
+       versions({shuffle, numbers, context, alts}): sets up the Make alternatives view the way the teacher asked
+       openVersions():                   opens the Make alternatives view
+       (catalog also says `variants`: whether the AI can rewrite this subject's questions)
      remembered: {subject}, what was chosen last time (optional) */
 (function (root) {
   "use strict";
@@ -61,8 +67,29 @@
     });
     // The AI has something to do unless the test is only a method question (which is never rewritten).
     const aiUseful = (a) => !!a.ai && PAPERS.some((p) => has(a, p.key) && num(a[p.key]) > 0);
+    const VERSION_FROM = ["versions", "alts", "numbers", "context"];
+    const variantsWanted = (a) => a.versions === "yes" && !!(catalogs[a.subject] || {}).variants && !!(a.numbers || a.context) && PAPERS.some((p) => has(a, p.key) && num(a[p.key]) > 0);
+    const kindOf = (a) => (a.numbers && a.context ? "both" : a.numbers ? "numbers" : "context");
+    // A rough upper cost before the draft exists (the real figure comes from the variant bank once it does): per question
+    // measured about 1.6 cents for Paper 2, 11 cents for Paper 4 (about 6 marks) and 22 cents for Paper 6 (about 8 marks).
+    const roughVariantUsd = (a) => Math.round((num(a.p2) * 0.016 + (num(a.p4) / 6) * 0.11 + (num(a.p6) / 8) * 0.22) * 100) / 100;
+    let variantsHandle = null, aiResult = null;               // read by the top-up (what is already being written; the AI's paper)
     const BUILD_FROM = ["subject", "scope", "chapters", "p2", "p4", "p6", "method", "unseen", "ai"];
     let drafting = null;                                    // the promise of the quick draft being built (read by the AI task)
+
+    async function pollVariants(handle, ctl) {
+      if (handle.skip) return { skipped: true };
+      if (!handle.jobs.length) return { ok: true, have: handle.have, need: 0, usd: 0, instant: true };   // everything was in the bank already
+      await sleep(Math.max(0, (handle.since || Date.now()) + (opts.variantFirstMs ?? 20000) - Date.now()));
+      while (!ctl.aborted) {
+        let r = null;
+        try { r = await host.variantsPoll(handle); } catch { r = null; }
+        if (r) return { ok: r.ok, errors: r.errors, have: handle.have, need: handle.need, usd: r.usd };
+        ctl.report("waiting for the rewrites");
+        await sleep(opts.variantPollMs ?? 15000);
+      }
+      return { skipped: true };
+    }
 
     return {
       id: "build-test",
@@ -120,6 +147,7 @@
               if (r) {
                 if (!r.ok) throw new Error(`The AI could not build the paper${r.error ? ": " + r.error : ""}.`);
                 // Only what the later screens need is kept in saved progress.
+                aiResult = { ok: true, order: r.order, bank: handle.bank, mixed: !!handle.mixed };
                 return { ok: true, order: r.order, swaps: r.swaps, concerns: r.concerns, cost: r.cost, bank: handle.bank, mixed: !!handle.mixed,
                   ...(typeof r.cost === "number" ? { usd: r.cost } : {}) };
               }
@@ -128,6 +156,38 @@
             }
             return { skipped: true };
           },
+        },
+        // Speculative start: the rewrites for the quick draft's questions are written while the AI is still choosing the
+        // paper. Anything the AI swaps in later is a small top-up.
+        variants: {
+          label: "Writing rewritten questions",
+          dependsOn: [...BUILD_FROM, ...VERSION_FROM],
+          estimateMs: 240000,
+          cost: (a) => (variantsWanted(a) ? roughVariantUsd(a) : 0),
+          persistResult: true,
+          async start(a) {
+            if (!variantsWanted(a)) return { skip: true };
+            const draft = drafting ? await drafting : null;
+            if (!draft || !draft.ok) return { skip: true };
+            variantsHandle = await host.variantsSend(specOf(a), { kind: kindOf(a), want: num(a.alts) || 1, exclude: [] });
+            return variantsHandle;
+          },
+          wait: (handle, ctl) => pollVariants(handle, ctl),
+        },
+        // Started when the teacher has chosen between the AI's paper and the quick draft: puts that paper in the panel and
+        // asks for rewrites of any question the speculative job did not cover.
+        topup: {
+          label: "Rewrites for the final paper",
+          dependsOn: [...BUILD_FROM, ...VERSION_FROM, "use"],
+          estimateMs: 180000,
+          persistResult: true,
+          async start(a) {
+            if (!variantsWanted(a)) return { skip: true };
+            const useAI = aiUseful(a) && a.use !== "draft" && aiResult;
+            await host.finish({ ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key, ai: useAI ? aiResult : null, methodRef: null });
+            return host.variantsSend(specOf(a), { kind: kindOf(a), want: num(a.alts) || 1, exclude: variantsHandle ? variantsHandle.sent : [] });
+          },
+          wait: (handle, ctl) => pollVariants(handle, ctl),
         },
       },
       steps: [
@@ -203,10 +263,45 @@
           },
         },
         {
+          id: "versions",
+          title: "Do you want multiple versions of this test?",
+          help: "For neighbouring classes, a re-sit, or just a spare for students who were absent. Each version has the same questions in a different order, or rewritten with new numbers or a new setting.",
+          fields: [
+            {
+              type: "choice", name: "versions", label: "Multiple versions?", default: "no", layout: "list",
+              options: [
+                { value: "no", label: "No, one version is enough" },
+                { value: "yes", label: "Yes, make extra versions", description: "You review and download them at the end." },
+              ],
+            },
+            { type: "number", name: "alts", label: "How many extra versions?", hint: "Version A is the test as you build it; extra versions are B, C and D.", min: 1, max: 3, integer: true, default: 1, show: (a) => a.versions === "yes" },
+            { type: "toggle", name: "shuffle", label: "Shuffle the order of the questions (free)", default: true, show: (a) => a.versions === "yes", hint: "Also shuffles the A to D options in multiple-choice questions, so the answer letters differ." },
+            {
+              type: "toggle", name: "numbers", label: "AI: new numbers", default: false,
+              show: (a) => a.versions === "yes" && !!(catalogs[a.subject] || {}).variants,
+              hint: "Calculation questions get a new, valid set of values (tables and graphs get new data). Checked by code and by a second AI.",
+            },
+            {
+              type: "toggle", name: "context", label: "AI: new context", default: false,
+              show: (a) => a.versions === "yes" && !!(catalogs[a.subject] || {}).variants,
+              hint: "The scenario is rewritten while the physics stays the same.",
+            },
+            {
+              type: "note",
+              text: (a) => {
+                if (a.versions !== "yes") return "";
+                if (!(a.numbers || a.context)) return "Shuffled versions are free and instant.";
+                return `The AI writes the rewrites in the background while you carry on. Rewrites already stored are free: the most this could cost for a test this size is about US$${roughVariantUsd(a).toFixed(2)}, and usually much less.`;
+              },
+            },
+          ],
+          validate: (a) => (a.versions === "yes" && !a.shuffle && !a.numbers && !a.context ? "Choose at least one way for the versions to differ." : null),
+        },
+        {
           id: "options",
           title: "How much help from the AI?",
           help: "These choices change which questions are picked, so they are asked before the work starts. Pressing Next builds your quick draft at once and, if you want it, sends it to the AI.",
-          starts: ["draft", "aibuild"],
+          starts: ["draft", "aibuild", "variants"],
           nextLabel: "Start building",
           fields: [
             {
@@ -250,6 +345,7 @@
           help: "The AI chose the final questions from a wider shortlist and checked the paper for give-aways and overlaps.",
           skip: (a) => !aiUseful(a),
           needs: ["aibuild"],
+          starts: ["topup"],
           gate: { escape: { label: "Use the quick draft instead", run: (ctx) => ctx.set("use", "draft") }, waitLabel: "Waiting for the AI…" },
           fields: [
             {
@@ -275,6 +371,25 @@
           ],
         },
         {
+          id: "rewrites",
+          title: "Rewritten questions",
+          help: "The AI writes rewrites into the variant bank (an encrypted store that remembers every rewrite, so a question is only ever paid for once). You approve each one in the next step.",
+          skip: (a) => !variantsWanted(a),
+          needs: ["variants", "topup"],
+          gate: { escape: { label: "Carry on with shuffling only" }, waitLabel: "Waiting for the rewrites…" },
+          fields: [{
+            type: "note",
+            text: (a, ctx) => {
+              const rs = ["variants", "topup"].map((k) => ctx && ctx.tasks && ctx.tasks.result(k)).filter((r) => r && !r.skipped);
+              if (!rs.length) return "No rewrites were written.";
+              const have = Math.max(...rs.map((r) => r.have || 0)), usd = rs.reduce((n, r) => n + (r.usd || 0), 0);
+              const bad = rs.flatMap((r) => r.errors || []);
+              return [`Rewrites ready: ${have} were already stored, the rest were written just now.`, usd ? `They cost about US$${usd.toFixed(2)}.` : "Nothing new needed writing, so this was free.",
+                ...bad.map((e) => `Problem: ${e}`)].join("\n");
+            },
+          }],
+        },
+        {
           id: "confirm",
           title: "Ready",
           help: "Pressing the button puts the paper in the “Your paper” panel, where you can change it by hand, preview it and download it.",
@@ -290,6 +405,7 @@
                 ["Subject", subject],
                 ["Topics", chapters ? plural(chapters.length, "topic") : "The whole syllabus"],
                 ["In the test", describe(sizes, a.method) || "Nothing yet"],
+                ...(a.versions === "yes" ? [["Versions", `${num(a.alts) + 1} (A to ${String.fromCharCode(65 + num(a.alts))}): ${[a.shuffle ? "shuffled" : "", a.numbers ? "new numbers" : "", a.context ? "new context" : ""].filter(Boolean).join(", ")}`]] : []),
                 ["Questions chosen by", usingAI ? "The AI (checked for give-aways)" : "The quick draft"],
                 ...(String(a.title || "").trim() ? [["Title", String(a.title).trim()]] : []),
               ];
@@ -301,15 +417,28 @@
         const draft = ctx && ctx.tasks && ctx.tasks.result("draft");
         const r = ctx && ctx.tasks && ctx.tasks.result("aibuild");
         const useAI = aiUseful(a) && a.use !== "draft" && r && !r.skipped && ctx.tasks.usable("aibuild");
-        return host.finish({
+        const out = await host.finish({
           ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key,
           ai: useAI ? r : null, methodRef: draft ? draft.method || null : null,
         });
+        if (a.versions !== "yes") return out;
+        // Only use the AI's rewrites if they finished (the teacher may have chosen to carry on without them).
+        const ready = variantsWanted(a) && ctx.tasks.usable("variants") && ctx.tasks.usable("topup");
+        host.versions({ shuffle: !!a.shuffle, numbers: ready && !!a.numbers, context: ready && !!a.context, alts: num(a.alts) || 1 });
+        return { ...out, versions: true, message: `${out.message} Your extra versions are set up: open them to review and download.` };
       },
       done: {
         title: () => "Your paper is ready",
         text: (r) => (r && r.message) || "The paper is in the “Your paper” panel.",
         closeLabel: "Open it in the question bank",
+        render(el, r, ctx) {
+          if (!r || !r.versions) return;
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "wide";
+          b.textContent = "Review and download the extra versions";
+          b.addEventListener("click", () => { ctx.close("finish"); setTimeout(() => host.openVersions(), 0); });
+          el.append(b);
+        },
       },
     };
   }

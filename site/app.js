@@ -357,6 +357,10 @@
     aiPoll: wizardAIPoll,
     preview: wizardPreview,
     finish: wizardFinish,
+    variantsSend: wizardVariantsSend,
+    variantsPoll: wizardVariantsPoll,
+    versions: wizardVersions,
+    openVersions: () => { showHub(false); $("#make-alternatives").click(); },
   };
 
   // Make the page ready to build for one subject: the subject chosen, every one of its papers loaded, and no browsing
@@ -385,7 +389,8 @@
       const secs = liveSections(treeKey).filter((x) => String(x.chapter) === String(ch.num));
       return { num: String(ch.num), title: ch.title, count: secs.reduce((n, x) => n + (counts[x.code] || 0), 0), live: secs.length };
     }).filter((c) => c.live).map(({ live, ...c }) => c);
-    return { chapters, papers: Object.fromEntries(PAPER_KINDS.map((k) => [k, !!bankForKind(k)])) };
+    const variants = !!(state.staff && window.Vault && Vault.unlocked && state.subject.banks.some((b) => AltAI.BANKS.includes(b.key)));   // the AI can rewrite questions of this subject
+    return { chapters, variants, papers: Object.fromEntries(PAPER_KINDS.map((k) => [k, !!bankForKind(k)])) };
   }
   // What the chosen topics hold: questions for Paper 2, marks for Papers 4 and 6, and the method questions.
   function buildSupply(subjectKey, chapters) {
@@ -434,6 +439,9 @@
     }
     if (spec.title) setPanelField("#p-title", spec.title);
     refreshUnitBox();
+    wizardApplied = "draft";
+    try { localStorage.setItem("qbank.wizard.method", JSON.stringify(method)); } catch { /* ignore */ }
+    wizardDraftSections = Object.fromEntries(aiParts().map((p) => [p.bank.key, p.ids.slice()]));
     return { ok: true, message, method, marks: totalMarksOnScreen() };
   }
   // The message the builder left under its button, without the Undo / extra-action buttons.
@@ -524,20 +532,30 @@
   }
   // Leave the chosen paper in the panel: the AI's questions (with the method question put back on the end) or the quick
   // draft that is already there. Undo in the panel goes back to the quick draft.
+  let wizardApplied = "draft", wizardDraftSections = null;     // which paper the wizard last left in the panel
   async function wizardFinish(spec) {
     const notes = [];
     let usedAI = false;
-    if (spec.ai) {
+    const sig = spec.ai ? spec.ai.order.join(",") : "draft";
+    if (sig === wizardApplied) usedAI = !!spec.ai;              // already in the panel (the wizard puts it there before the top-up)
+    else if (!spec.ai && wizardDraftSections) {                 // back to the quick draft after the AI's paper was shown
+      undoPaper = snapshot();
+      await placeSections(Object.fromEntries(Object.entries(wizardDraftSections).map(([k, v]) => [k, v.slice()])), $("#p-title").value);
+      wizardApplied = "draft";
+    } else if (spec.ai) {
       const sections = {};
       const jobParts = spec.ai.mixed ? AIBuild.splitOrder(spec.ai.order).map((sp) => ({ bank: state.subject.banks.find((b) => b.key === sp.bank), ids: sp.ids }))
         : [{ bank: state.subject.banks.find((b) => b.key === spec.ai.bank), ids: spec.ai.order }];
       const good = jobParts.length && jobParts.every((p) => p.bank && p.ids.every((id) => bankQuestion(p.bank.key, id)));
       if (good) {
         jobParts.forEach((p) => { sections[p.bank.key] = p.ids.slice(); });
-        if (spec.methodRef) (sections[spec.methodRef.bank] = sections[spec.methodRef.bank] || []).push(spec.methodRef.id);
+        let ref = spec.methodRef;
+        if (!ref) { try { ref = JSON.parse(localStorage.getItem("qbank.wizard.method")); } catch { ref = null; } }     // kept in case of a reload
+        if (ref) (sections[ref.bank] = sections[ref.bank] || []).push(ref.id);
         undoPaper = snapshot();
         await placeSections(sections, $("#p-title").value);
         usedAI = true;
+        wizardApplied = sig;
       } else notes.push("The AI's paper includes questions this page can't show, so the quick draft is kept.");
     }
     if (spec.title) setPanelField("#p-title", spec.title);
@@ -547,6 +565,73 @@
     const secs = aiParts().filter((p) => p.ids.length);
     const size = aiSize(secs);
     return { message: `${usedAI ? "The AI-improved paper" : "The quick draft"} is in the “Your paper” panel (${size}).${notes.length ? " " + notes.join(" ") : ""}` };
+  }
+
+  // ---- rewritten questions (variants) for the wizard: written in the background, read later by the Make alternatives view
+  const wizardTexts = {};
+  // The questions of the paper in the panel that the AI can rewrite: [{bank, id, base, structured}]. The method question
+  // is left out (it is swapped for another one, never rewritten).
+  async function wizardVariantRows(parts) {
+    const rows = [];
+    for (const p of parts) {
+      if (!AltAI.BANKS.includes(p.bank.key)) continue;
+      if (p.bank.kind === "mcq") {
+        if (!wizardTexts[p.bank.key]) wizardTexts[p.bank.key] = await MCQText.load(p.bank);
+        for (const id of p.ids) {
+          const q = bankQuestion(p.bank.key, id), rec = q && MCQText.usable(q, wizardTexts[p.bank.key]) ? wizardTexts[p.bank.key][id] : null;
+          if (rec) rows.push({ bank: p.bank.key, id, structured: false, base: await AltAI.fingerprint(rec.stem, rec.options, q.answer) });
+        }
+      } else {
+        const idx = (await fetchJSON(`${p.bank.data}/alt_index.json`, null)) || {};
+        for (const id of p.ids) {
+          const q = bankQuestion(p.bank.key, id), base = (idx.questions || {})[id];
+          if (base && !(q && AltTests.isMethod(q))) rows.push({ bank: p.bank.key, id, structured: true, base });
+        }
+      }
+    }
+    return rows;
+  }
+  // Ask the AI job (one job per paper, all at once) for the rewrites that are not in the variant bank yet. opts: {kind
+  // (numbers, context or both), want (versions besides the first), exclude ("bank:id" already being written)}.
+  async function wizardVariantsSend(spec, opts) {
+    const rows = await wizardVariantRows(aiParts());
+    const skip = new Set(opts.exclude || []);
+    const jobs = [], sent = [];
+    let have = 0, need = 0, usd = 0;
+    for (const bank of [...new Set(rows.map((r) => r.bank))]) {
+      const mine = rows.filter((r) => r.bank === bank);
+      const book = (await AltAI.readBank(bank).catch(() => null)) || { questions: {} };
+      const e = AltAI.estimate(book, mine.map((r) => ({ id: r.id, base: r.base })), [opts.kind], opts.want, mine[0].structured);
+      have += e.have; need += e.need; usd += e.usd;
+      const ids = e.questions.filter((id) => !skip.has(`${bank}:${id}`));
+      if (!ids.length) continue;
+      const items = ids.map((id) => ({ id, kinds: [opts.kind], want: opts.want }));
+      const ticket = await Staff.sendJob("alternatives.yml", { kind: "alternatives", bank, items, cache_only: false, regenerate: [] });
+      jobs.push({ bank, ticket });
+      ids.forEach((id) => sent.push(`${bank}:${id}`));
+    }
+    return { jobs, sent, have, need, usd: Math.round(usd * 100) / 100, since: Date.now() };
+  }
+  // null until every job's result is published, then what they cost and whether any reported a problem.
+  async function wizardVariantsPoll(handle) {
+    let usd = 0, calls = 0;
+    const errors = [];
+    for (const j of handle.jobs) {
+      const res = await Vault.altResult(j.ticket);
+      if (!res) return null;
+      usd += Number((res.usage || {}).usd || 0); calls += (res.usage || {}).calls || 0;
+      if (res.error) errors.push(res.error);
+    }
+    return { ok: !errors.length, errors, usd: Math.round(usd * 1000) / 1000, calls };
+  }
+  // Set up the Make alternatives view the way the wizard asked (it reads its choices when it opens).
+  function wizardVersions(v) {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem("qbank.alt.v1")) || {}; } catch { saved = {}; }
+    try {
+      localStorage.setItem("qbank.alt.v1", JSON.stringify({ ...saved, shuffle: !!v.shuffle, alternatives: Math.max(1, Math.min(3, v.alts || 1)),
+        numbers: !!v.numbers, context: !!v.context }));
+    } catch { /* storage unavailable */ }
   }
 
   // The staff home screen (staff only). It is left out when they chose "straight to the Question Bank" last time.

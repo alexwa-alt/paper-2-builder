@@ -12,10 +12,10 @@ const B = require(join(SITE, "wz-build.js"));
 const problems = [];
 const eq = (got, want, what) => { const a = JSON.stringify(got), b = JSON.stringify(want); if (a !== b) problems.push(`${what}: got ${a}, expected ${b}`); };
 
-const calls = { catalog: [], build: [], aiSend: [], finish: [] };
+const calls = { catalog: [], build: [], aiSend: [], finish: [], vsend: [], versions: [] };
 const host = {
   subjects: () => [{ key: "physics", name: "Physics" }, { key: "chemistry", name: "Chemistry" }],
-  catalog: async (k) => { calls.catalog.push(k); return { chapters: [{ num: "1", title: "Motion", count: 30 }, { num: "2", title: "Thermal", count: 20 }], papers: { p2: true, p4: true, p6: k === "physics" } }; },
+  catalog: async (k) => { calls.catalog.push(k); return { chapters: [{ num: "1", title: "Motion", count: 30 }, { num: "2", title: "Thermal", count: 20 }], variants: k === "physics", papers: { p2: true, p4: true, p6: k === "physics" } }; },
   supply: (k, ch) => ({ p2: 50, p4: 60, p6: 30, method: k === "physics" ? { count: 3, marks: [6, 7, 8] } : { count: 0, marks: [] } }),
   estimate: (k, sizes, mm) => ({ marks: sizes.p2 + sizes.p4 + sizes.p6 + mm, minutes: 45, papers: Object.values(sizes).filter((x) => x > 0).length + (mm && !sizes.p6 ? 1 : 0) }),
   build: async (spec) => { calls.build.push(spec); return { ok: true, message: "Built.", method: spec.method ? { bank: "physics-p6", id: "m1" } : null }; },
@@ -23,9 +23,13 @@ const host = {
   aiPoll: async () => (host.failAI ? { ok: false, error: "no good" } : { ok: true, order: ["a", "b"], swaps: ["x replaced by y: better"], concerns: [], cost: 0.06 }),
   preview: () => ({ lines: ["Paper 4: 3 questions, 40 marks"], minutes: 40 }),
   finish: async (spec) => { calls.finish.push(spec); return { message: "Done." }; },
+  variantsSend: async (spec, o) => { calls.vsend.push(o); return { jobs: [{ bank: "physics-p2", ticket: "V" + calls.vsend.length }], sent: calls.vsend.length === 1 ? ["physics-p2:a"] : ["physics-p2:b"], have: 4, need: 3, usd: 0.05, since: Date.now() }; },
+  variantsPoll: async () => ({ ok: true, errors: [], usd: 0.04, calls: 2 }),
+  versions: (v) => calls.versions.push(v),
+  openVersions: () => {},
 };
 
-const def = B.definition(host, { subject: "physics" }, { pollFirstMs: 10, pollMs: 10 });
+const def = B.definition(host, { subject: "physics" }, { pollFirstMs: 10, pollMs: 10, variantFirstMs: 10, variantPollMs: 10 });
 const m = W.createMachine(def);
 eq(m.step().id, "subject", "starts at the subject");
 eq(m.get("subject"), "physics", "last subject is remembered");
@@ -66,8 +70,17 @@ m.set("p4", 40); m.set("p2", 10); m.set("p6", 10); m.set("method", true);
 const note3 = def.steps.find((s) => s.id === "size").fields.at(-1).text(m.answers);
 if (!/10 questions of Paper 2|50 questions of Paper 2/.test(note3)) problems.push(`note should describe availability, got: ${note3}`);
 eq(m.next().ok, true, "mixed sizes are fine");
+eq(m.step().id, "versions", "then the question about versions");
+eq([m.get("versions"), m.get("alts"), m.get("shuffle"), m.get("numbers"), m.get("context")], ["no", 1, true, false, false], "defaults: one version, and (if more) shuffled");
+eq(m.fields().map((f) => f.name), ["versions", undefined], "nothing else is asked when one version is enough");
+m.set("versions", "yes");
+eq(m.fields().map((f) => f.name), ["versions", "alts", "shuffle", "numbers", "context", undefined], "the ways to differ appear");
+m.set("shuffle", false);
+eq(m.next().ok, false, "at least one way to differ is needed");
+m.set("numbers", true);
+eq(m.next().ok, true, "new numbers on its own is fine");
 eq(m.step().id, "options", "then the last choices, which start the work");
-eq(def.steps.find((s) => s.id === "options").starts, ["draft", "aibuild"], "pressing Next here starts the quick draft and the AI build");
+eq(def.steps.find((s) => s.id === "options").starts, ["draft", "aibuild", "variants"], "pressing Next here starts the draft, the AI build and the speculative rewrites");
 eq([m.get("ai"), m.get("unseen")], [true, true], "AI help and unseen questions are on by default");
 m.next();
 eq(m.step().id, "cover", "a screen that is useful while the AI works");
@@ -82,7 +95,7 @@ eq(typeof def.steps.find((s) => s.id === "join").gate.escape.run, "function", "a
 
 // Run the two tasks as the engine would when the options screen is left.
 const mgr3 = T.createTaskManager(def.tasks, { getAnswers: () => m.answers });
-mgr3.start("draft"); mgr3.start("aibuild");
+mgr3.start("draft"); mgr3.start("aibuild"); mgr3.start("variants");
 await new Promise((r) => setTimeout(r, 300));
 eq(mgr3.get("draft").status, "done", "the quick draft is built");
 eq(calls.build.at(-1), { subject: "physics", chapters: ["2"], sizes: { p2: 10, p4: 40, p6: 10 }, method: true, unseen: true }, "what the builder is asked for");
@@ -90,11 +103,24 @@ eq(calls.aiSend.length, 1, "the AI job is sent once");
 eq(calls.aiSend[0].draft.method, { bank: "physics-p6", id: "m1" }, "with the draft, so the method question is kept out of it");
 eq(mgr3.get("aibuild").status, "done", "the AI result arrives (polled)");
 eq(mgr3.get("aibuild").usd, 0.06, "the real cost is recorded");
-eq(mgr3.spent().usd, 0.06, "and counted in what has been spent");
+eq(mgr3.get("variants").status, "done", "the speculative rewrites finish");
+eq(calls.vsend[0], { kind: "numbers", want: 1, exclude: [] }, "they were asked for as soon as the draft existed");
 eq(mgr3.result("aibuild").order, ["a", "b"], "the result keeps what the finish needs");
 const ctx = { tasks: { result: (k) => mgr3.result(k), usable: (k) => mgr3.usable(k) } };
+function ctx2() { return ctx; }
 const joinNote = def.steps.find((s) => s.id === "join").fields[0].text(m.answers, ctx);
 if (!/1 question swapped/.test(joinNote) || !/US\$0.06/.test(joinNote)) problems.push(`join screen should show the swaps and cost: ${joinNote}`);
+mgr3.start("topup");
+await new Promise((r) => setTimeout(r, 300));
+eq(mgr3.get("topup").status, "done", "the top-up finishes");
+eq(calls.vsend[1], { kind: "numbers", want: 1, exclude: ["physics-p2:a"] }, "it skips what the first job is already writing");
+eq(calls.finish.at(-1).ai.order, ["a", "b"], "and first puts the AI's paper in the panel");
+eq(mgr3.spent().usd, 0.14, "all the spending is counted");
+m.next();
+eq(m.step().id, "rewrites", "the rewrites screen comes before the summary");
+eq(def.steps.find((s) => s.id === "rewrites").needs, ["variants", "topup"], "it waits for both jobs");
+const rwNote = def.steps.find((s) => s.id === "rewrites").fields[0].text(m.answers, ctx2());
+if (!/4 were already stored/.test(rwNote) || !/US\$0.08/.test(rwNote)) problems.push(`rewrites screen should show stored count and cost: ${rwNote}`);
 m.next();
 eq(m.step().id, "confirm", "summary is last");
 const rows = def.steps.at(-1).fields[0].rows(m.answers, ctx).map((r) => r.join(": "));
@@ -104,6 +130,7 @@ await def.onFinish(m.answers, ctx);
 eq(calls.finish.at(-1).ai.order, ["a", "b"], "the AI's paper goes to the finish");
 eq(calls.finish.at(-1).methodRef, { bank: "physics-p6", id: "m1" }, "with the method question to put back on the end");
 eq([calls.finish.at(-1).title, calls.finish.at(-1).cover, calls.finish.at(-1).key], ["End of unit", true, true], "and the cover choices");
+eq(calls.versions.at(-1), { shuffle: false, numbers: true, context: false, alts: 1 }, "the versions view is set up, with the AI rewrites since they finished");
 m.set("use", "draft");
 await def.onFinish(m.answers, ctx);
 eq(calls.finish.at(-1).ai, null, "choosing the quick draft leaves the AI's paper out");

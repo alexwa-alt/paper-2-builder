@@ -400,4 +400,14 @@ None at the moment. Questions 1 to 4 of the previous round are answered in "Deci
   published, shows what was swapped, any concerns and the real cost, and offers "Use the quick draft instead". The AI
   is on by default, and is skipped for a method-question-only test. Also fixed: the "spent so far" line said "about"
   even when every task was free. Undo in the panel goes back to the quick draft.
-- Next: step 4, variants (the "multiple versions?" question, speculative start, top-up, review of rewrites).
+- **Step 4, variants: done.** After the size screen the wizard asks "Do you want multiple versions of this test?"
+  (no by default; if yes: how many extra versions, shuffle on by default, and for staff the AI options new numbers and
+  new context, with a rough upper cost). Pressing Next on the last-choices screen now also starts the **speculative
+  rewrites**: the variant bank is read, and one AI job per paper asks only for questions it does not hold, while the AI
+  build is still choosing. When the teacher picks the AI paper or the quick draft on the join screen, that paper is put
+  in the panel and a **top-up** asks for any question the speculative job did not cover. A "Rewritten questions" screen
+  waits for both (with "Carry on with shuffling only"), then the summary. Review and download are not rebuilt: the
+  wizard sets up the existing Make alternatives view (shuffle, numbers, context, how many) and offers a button that
+  opens it, where the stored rewrites are read free and approved one by one. Not done: a wizard-side review screen
+  (screens 9 and 13 in the flow above), the nightly pre-fill (decided against).
+- Next: step 5, export and polish, then measure the real waits.
