@@ -103,7 +103,7 @@ the obvious order (build, then variants) puts two 3-minute jobs in a row. The pl
 
 ## Principles for ordering the screens
 
-1. **Ask the long-lead questions first.** "Will several classes sit this, and how should the versions differ?" is asked
+1. **Ask the long-lead questions first.** "Do you want multiple versions of this test?" (and how should they differ) is asked
    on screen 2, before the teacher has picked a topic.
 2. **A job may start only when all its inputs are fixed.** Every question that changes the AI's input comes *before* the
    start. Questions that do not change it (title, cover page, dates) come *after*, while it runs.
@@ -124,7 +124,7 @@ Three phases. "Jobs" are the background AI work.
 | # | Screen | Notes |
 |---|---|---|
 | 1 | **Which subject?** | Skipped if a subject is already chosen. |
-| 2 | **Will more than one class sit it?** No / yes (2, 3 or 4 versions). If yes, how should they differ: shuffle (free), new numbers (AI), new context (AI) | **The early question.** Sets `wantVariants`. Shows, instantly, what share of the bank *can* be rewritten and how much is already stored. |
+| 2 | **Do you want multiple versions of this test?** No / yes (2, 3 or 4 versions). Wording is deliberately about versions, not classes: it also covers one class with a spare paper for absent students. If yes, how should they differ: shuffle (free, usually enough for a spare), new numbers (AI), new context (AI) | **The early question.** Sets `wantVariants`. Shows, instantly, what share of the bank *can* be rewritten and how much is already stored. |
 | 3 | **What has been taught?** Topic tree, or the whole syllabus | Reuses the unit-test picker. Asked before the sizes so the spinners can show how much is available. |
 | 4 | **What should be in the test?** Three spinners and the method-question tick box (see "The size screen") | Replaces the old paper-type and size choices. The time and total update live. |
 | 5 | **Difficulty, and may unseen (reserved) questions be used?** Anything you must include or avoid (optional) | Pinned and excluded questions change the AI's input, so they come before the start. |
@@ -391,6 +391,6 @@ None at the moment. Questions 1 to 4 of the previous round are answered in "Deci
   uses the new background-task layer), the three spinners with the method-question tick box (live total, time and
   supply), a few last choices (prefer unseen questions, title) and a summary. Pressing the last button fills in the
   ordinary builder's controls and builds the quick draft into "Your paper"; the method question is then added on the end
-  (from the chosen topics if one is free, else from any topic). Not yet in: the "several classes" question, AI build,
+  (from the chosen topics if one is free, else from any topic). Not yet in: the "multiple versions?" question, AI build,
   variants (steps 3 and 4).
 - Next: step 3, the AI build (Job 1) with the filler screens and the join screen.
