@@ -31,12 +31,21 @@ jobs:
     timeout-minutes: 20
     environment: claude    # the Claude key is a secret of this environment
     steps:
+      # A sparse, blobless checkout (no page images, which this job never reads) and only the libraries it needs:
+      # measured at about 35 s quicker than a full checkout plus every library.
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/site/images/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt "anthropic>=2.15,<3"
+          cache-dependency-path: requirements-aibuild.txt
+      - run: pip install -r requirements-aibuild.txt
       - name: Build or check the paper
         env:
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}

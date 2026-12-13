@@ -57,7 +57,7 @@
   const methodMarksOf = (m) => (m && m.marks && m.marks.length ? [...m.marks].sort((x, y) => x - y)[Math.floor(m.marks.length / 2)] : 0);
 
   function definition(host, remembered = {}, opts = {}) {
-    const pollFirstMs = opts.pollFirstMs ?? 15000, pollMs = opts.pollMs ?? 20000;
+    const pollFirstMs = opts.pollFirstMs ?? 45000, pollMs = opts.pollMs ?? 6000;
     const T = host.timings || { median: () => null, add: () => {} };           // real waits seen on this browser tune the progress bars
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const subjects = host.subjects();
@@ -85,13 +85,13 @@
     async function pollVariants(handle, ctl, key) {
       if (handle.skip) return { skipped: true };
       if (!handle.jobs.length) return { ok: true, have: handle.have, need: 0, usd: 0, instant: true };   // everything was in the bank already
-      await sleep(Math.max(0, (handle.since || Date.now()) + (opts.variantFirstMs ?? 20000) - Date.now()));
+      await sleep(Math.max(0, (handle.since || Date.now()) + (opts.variantFirstMs ?? 35000) - Date.now()));
       while (!ctl.aborted) {
         let r = null;
         try { r = await host.variantsPoll(handle); } catch { r = null; }
         if (r) { const took = Date.now() - (handle.since || Date.now()); T.add(key, took); return { ok: r.ok, errors: r.errors, have: handle.have, need: handle.need, usd: r.usd, took }; }
         ctl.report("waiting for the rewrites");
-        await sleep(opts.variantPollMs ?? 15000);
+        await sleep(opts.variantPollMs ?? 8000);
       }
       return { skipped: true };
     }
