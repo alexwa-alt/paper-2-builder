@@ -105,7 +105,7 @@ class FakeEngine:
     def __init__(self, *answers):
         self.answers, self.asked = list(answers), []
 
-    def ask(self, contents, sch, temperature=None, light=False):
+    def ask(self, contents, sch, temperature=None, light=False, **kw):
         self.asked.append((sch.__name__, contents))
         return self.answers.pop(0)
 
@@ -213,3 +213,45 @@ def test_small_changes_are_fine_when_one_quantity_changes_clearly_and_the_answer
     ok = nv(2.1, 4.0, ["3.2 J", "6.4 J", "17 J", "34 J"], expr="0.5*m*v**2")           # 0.5*2.1*16 = 16.8 -> 17
     problems = verify.check_numbers(ORIG, d(ok))[0]
     assert problems == []
+
+
+def test_other_subjects_get_their_own_rules_and_physics_is_unchanged():
+    from alternatives import prompts
+    assert prompts.numbers_rules("Physics") is prompts.NUMBERS_RULES and prompts.context_rules("Physics") is prompts.CONTEXT_RULES
+    chem = prompts.numbers_rules("Chemistry")
+    assert "Physics" not in chem and "g = 10" not in chem and "Relative atomic masses" in chem
+    assert "Physics" not in prompts.numbers_rules("Biology") and "BIOLOGY:" in prompts.numbers_rules("Biology")
+    assert "recall" in prompts.context_rules("Chemistry") and "Physics" not in prompts.context_rules("Biology")
+    assert "Physics" not in prompts.solve_rules("Chemistry") and prompts.solve_rules("Physics") is prompts.SOLVE_RULES
+
+
+def test_digits_inside_chemical_formulas_are_not_old_values_in_chemistry():
+    from alternatives import verify
+    orig = {"stem": "2.0 mol of H_{2}SO_{4} reacts. How many moles of NaOH are needed?", "options": ["1.0", "2.0", "4.0", "8.0"], "answer": "C"}
+    var = {"stem": "3.0 mol of H_{2}SO_{4} reacts. How many moles of NaOH are needed?", "options": ["1.5", "3.0", "6.0", "12.0"], "answer": "C",
+           "quantities": [{"name": "n", "old": 2.0, "new": 3.0, "unit": "mol"}], "expression": "2*n", "setting": ""}
+    assert verify.check_numbers(orig, var, subject="Chemistry")[0] == []
+    assert any("still in the stem" in p for p in verify.check_numbers(orig, var)[0])
+
+
+def test_a_failed_numeric_variant_is_repaired_once_then_solved():
+    bad = nv(5.0, 4.0, ["10 J", "20 J", "40 J", "40 J"])                 # two options show the same number
+    fixed = schema.NumberFixed(applicable=True, reason="", variant=GOOD)
+    eng = FakeEngine(batch(bad), fixed, solved("C", "C"))
+    out = generate.make_variants(eng, "numbers", ORIG, 1, retry=False)
+    assert [a for a, _ in eng.asked] == ["NumberBatch", "NumberFixed", "SolveBatch"]
+    assert out["variants"][0]["ok"] and any("corrected" in n for n in out["variants"][0]["notes"])
+
+
+def test_a_variant_that_is_still_wrong_after_repair_is_not_kept():
+    bad = nv(5.0, 4.0, ["10 J", "20 J", "40 J", "40 J"])
+    eng = FakeEngine(batch(bad), schema.NumberFixed(applicable=True, reason="", variant=bad))
+    out = generate.make_variants(eng, "numbers", ORIG, 1, retry=False)
+    assert not out["variants"][0]["ok"] and out["variants"][0]["problems"]
+
+
+def test_chemistry_question_with_only_formulas_is_refused_free():
+    q = {"stem": "Which equation shows H2SO4 reacting with NaOH?", "options": ["a", "b", "c", "d"], "answer": "A"}
+    eng = FakeEngine()
+    out = generate.make_variants(eng, "numbers", q, 2, subject="Chemistry")
+    assert out["applicable"] is False and eng.asked == []

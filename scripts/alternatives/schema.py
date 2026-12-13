@@ -28,6 +28,13 @@ class NumberBatch(BaseModel):
     variants: list[NumberVariant] = Field(description="The requested variants ([] if not applicable)")
 
 
+class NumberFixed(BaseModel):
+    """A numeric variant corrected after it failed the checks."""
+    applicable: bool = Field(description="False only if the checks cannot be met without changing what the question tests")
+    reason: str = Field(description="Why not (under 20 words); '' if corrected")
+    variant: NumberVariant = Field(description="The corrected variant: the same as the one given except for what the problems require")
+
+
 class ContextVariant(BaseModel):
     stem: str = Field(description="The question rewritten in a new context")
     options: list[str] = Field(description="Exactly 4 options in order A-D, no letters")

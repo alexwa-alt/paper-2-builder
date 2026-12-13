@@ -1,0 +1,2419 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 30,
+   "applicable": 16,
+   "not_applicable": {
+    "Counting bonding electrons in a molecule is not a calculation with changeable me": 1,
+    "Answer is a ratio-derived count, but changing masses would require changing the ": 1,
+    "No measured or given input quantities in the stem to change; it only asks for a ": 1,
+    "Qualitative question about choosing apparatus; options are words, not plain numb": 1,
+    "Qualitative question about acid-base species; options are counts, not a calculat": 1,
+    "Neutron count depends on nuclide identity (formulas/isotopes), not measured quan": 1,
+    "Not a calculation from given numeric inputs; it asks about bonding in a fixed mo": 1,
+    "Only a fixed formula mass is asked; there are no changeable input values, so num": 1,
+    "No measured or given numeric inputs to change; relative formula mass is fixed by": 1,
+    "Options are apparatus descriptions in words, not plain numeric values; question ": 1,
+    "Question has no measured input values to change; Mr of a fixed substance is a co": 1,
+    "Not a calculation; the question asks which temperature falls in a range, so opti": 1,
+    "Conceptual question about oxidation number; no numeric inputs to change, options": 1,
+    "Qualitative classification question about homologous series; no numeric inputs t": 1
+   },
+   "got_enough": 15,
+   "variants_written": 44,
+   "variants_ok": 29,
+   "solver_agree": 29,
+   "solver_uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.275,
+   "reasons": [
+    [
+     "no quantity changed by at least 10%",
+     6
+    ],
+    [
+     "two options show the same number",
+     5
+    ],
+    [
+     "duplicate of another variant",
+     4
+    ],
+    [
+     "the expression gives 12 for the new values, but the correct option shows 18",
+     1
+    ],
+    [
+     "solver: The question stem is missing 'What is the relative atomic mass of X?'; it is inferred from the options",
+     1
+    ],
+    [
+     "the expression gives 48 for the new values, but the correct option shows 40",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 15,
+   "applicable": 0,
+   "not_applicable": {
+    "The question tests calculating the formula mass of one specific named compound; ": 1,
+    "Tests recall of ionic bonding between Group I and VII; changing the context or e": 1,
+    "Tests recall of specific named test results for sodium hydroxide; changing the e": 1,
+    "Tests recall of a named process (fermentation, ethanol, yeast) and separation te": 1,
+    "Tests recall of galvanising with zinc as a specific named process; changing the ": 1,
+    "Tests recall of homologous series chemistry using named alcohols; changing the c": 1,
+    "Tests recall of specific facts about named alkali metals; changing the context w": 1,
+    "Tests recall of the named salt preparation method (excess insoluble solid, filtr": 1,
+    "Tests recall of the definition and properties of alloys, so changing the context": 1,
+    "Tests recall of a definition; changing the context would not change anything mea": 1,
+    "Tests recall of the definition of a homologous series; changing the context woul": 1,
+    "Tests recall of bonding in two named molecules, nitrogen and ethene; changing th": 1,
+    "Tests recall of facts about alloys (brass composition, carbon in steel); changin": 1,
+    "Tests recall of Period 3 trends in the Periodic Table; changing the context woul": 1,
+    "Tests recall of properties of the named element neon; changing the element would": 1
+   },
+   "got_enough": 0,
+   "variants_written": 0,
+   "variants_ok": 0,
+   "solver_agree": 0,
+   "solver_uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.024,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "q47",
+   "original": {
+    "stem": "How many electrons are used to form covalent bonds in a molecule of methanol, CH_{3}OH?",
+    "options": [
+     "5",
+     "6",
+     "8",
+     "10"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0062,
+   "applicable": false,
+   "reason": "Counting bonding electrons in a molecule is not a calculation with changeable measured inputs; no numerical values can be varied.",
+   "variants": [],
+   "control": null,
+   "base": "6f970e01289c"
+  },
+  {
+   "kind": "numbers",
+   "id": "q171",
+   "original": {
+    "stem": "The equation for the decomposition of calcium carbonate is shown.\n\nCaCO_{3} → CaO + CO_{2}\n\nWhat mass of calcium oxide is produced when 10 g of calcium carbonate is heated?",
+    "options": [
+     "4.4 g",
+     "5.0 g",
+     "5.6 g",
+     "10.0 g"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.009,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The equation for the decomposition of calcium carbonate is shown.\n\nCaCO_{3} → CaO + CO_{2}\n\nWhat mass of calcium oxide is produced when 25 g of calcium carbonate is heated?",
+     "options": [
+      "11.0 g",
+      "12.5 g",
+      "14.0 g",
+      "25.0 g"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 10.0,
+       "new": 25.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/100*56",
+     "base": "1a6be22a4887",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The equation for the decomposition of calcium carbonate is shown.\n\nCaCO_{3} → CaO + CO_{2}\n\nWhat mass of calcium oxide is produced when 40 g of calcium carbonate is heated?",
+     "options": [
+      "17.6 g",
+      "20.0 g",
+      "22.4 g",
+      "40.0 g"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 10.0,
+       "new": 40.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/100*56",
+     "base": "1a6be22a4887",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "1a6be22a4887",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q249",
+   "original": {
+    "stem": "Chlorine gas will react with iron metal.\n\nExactly 21.3 g of chlorine reacts with 11.2 g of iron.\n\nHow many iron atoms react with 30 molecules of chlorine?",
+    "options": [
+     "10",
+     "15",
+     "20",
+     "30"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0012,
+   "applicable": false,
+   "reason": "Answer is a ratio-derived count, but changing masses would require changing the reaction stoichiometry/formula; options are not fixed by numeric inputs sensibly.",
+   "variants": [],
+   "control": null,
+   "base": "5d2dbc7f7dc8"
+  },
+  {
+   "kind": "numbers",
+   "id": "q329",
+   "original": {
+    "stem": "The formula of sodium chlorate(V) is NaC/O_{3}.\n\nWhat is the relative formula mass of sodium chlorate(V), NaC/O_{3}?",
+    "options": [
+     "52.0",
+     "74.5",
+     "106.5",
+     "223.5"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "No measured or given input quantities in the stem to change; it only asks for a fixed formula mass from a formula.",
+   "variants": [],
+   "control": null,
+   "base": "01474ae36e68"
+  },
+  {
+   "kind": "numbers",
+   "id": "q489",
+   "original": {
+    "stem": "The equation for the reaction of sodium with water is shown.\n\n2Na + 2H_{2}O → 2NaOH + H_{2}\n\nWhat is the volume of hydrogen gas, measured at r.t.p., produced when 18.4 g of sodium reacts with excess water?",
+    "options": [
+     "9.6 dm^{3}",
+     "15.0 dm^{3}",
+     "19.2 dm^{3}",
+     "30.0 dm^{3}"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0161,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The equation for the reaction of sodium with water is shown.\n\n2Na + 2H_{2}O → 2NaOH + H_{2}\n\nWhat is the volume of hydrogen gas, measured at r.t.p., produced when 13.8 g of sodium reacts with excess water?",
+     "options": [
+      "7.2 dm^{3}",
+      "14.4 dm^{3}",
+      "20.0 dm^{3}",
+      "40.0 dm^{3}"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 18.4,
+       "new": 13.8,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/23/2*24",
+     "base": "ace0824f506c",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The equation for the reaction of sodium with water is shown.\n\n2Na + 2H_{2}O → 2NaOH + H_{2}\n\nWhat is the volume of hydrogen gas, measured at r.t.p., produced when 4.6 g of sodium reacts with excess water?",
+     "options": [
+      "2.4 dm^{3}",
+      "4.8 dm^{3}",
+      "60.0 dm^{3}",
+      "120.0 dm^{3}"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 18.4,
+       "new": 4.6,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/23/2*24",
+     "base": "ace0824f506c",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "ace0824f506c",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q564",
+   "original": {
+    "stem": "Which piece of apparatus is used to measure exactly 5.00 cm^{3} of a liquid?",
+    "options": [
+     "5 cm^{3} beaker",
+     "10 cm^{3} measuring cylinder",
+     "25 cm^{3} pipette",
+     "50 cm^{3} burette"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Qualitative question about choosing apparatus; options are words, not plain numbers, and no calculation is involved.",
+   "variants": [],
+   "control": null,
+   "base": "d867ccfecb00"
+  },
+  {
+   "kind": "numbers",
+   "id": "q630",
+   "original": {
+    "stem": "How many species are acting as bases in this reversible reaction?\n\nHNO_{3} + H_{2}O ⇌ H_{3}O^{+} + NO_{3}^{-}",
+    "options": [
+     "3",
+     "2",
+     "1",
+     "0"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Qualitative question about acid-base species; options are counts, not a calculation with changeable input values.",
+   "variants": [],
+   "control": null,
+   "base": "5feb4ab13f9d"
+  },
+  {
+   "kind": "numbers",
+   "id": "q924",
+   "original": {
+    "stem": "How many neutrons are present in one atom of ^{35}_{17}Cl?",
+    "options": [
+     "17",
+     "18",
+     "35",
+     "52"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Neutron count depends on nuclide identity (formulas/isotopes), not measured quantities; changing numbers would change the substance, which is disallowed.",
+   "variants": [],
+   "control": null,
+   "base": "ebb77d8844d3"
+  },
+  {
+   "kind": "numbers",
+   "id": "q957",
+   "original": {
+    "stem": "What is the total number of shared electrons in ethane, C_{2}H_{6}?",
+    "options": [
+     "6",
+     "7",
+     "12",
+     "14"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Not a calculation from given numeric inputs; it asks about bonding in a fixed molecule, so no input values can be changed.",
+   "variants": [],
+   "control": null,
+   "base": "0107eb9c426c"
+  },
+  {
+   "kind": "numbers",
+   "id": "q1089",
+   "original": {
+    "stem": "The equation for the reaction between hydrogen sulfide, H_{2}S, and oxygen is shown.\n\n2H_{2}S + 3O_{2} → 2SO_{2} + 2H_{2}O\n\nWhich mass of oxygen is required to react with 5.1 g of hydrogen sulfide?",
+    "options": [
+     "2.4 g",
+     "4.8 g",
+     "7.2 g",
+     "14.4 g"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0198,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The equation for the reaction between hydrogen sulfide, H_{2}S, and oxygen is shown.\n\n2H_{2}S + 3O_{2} → 2SO_{2} + 2H_{2}O\n\nWhich mass of oxygen is required to react with 10.2 g of hydrogen sulfide?",
+     "options": [
+      "4.8 g",
+      "9.6 g",
+      "14.4 g",
+      "28.8 g"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 5.1,
+       "new": 10.2,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/34*1.5*32",
+     "base": "3ec912eda0e8",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The equation for the reaction between hydrogen sulfide, H_{2}S, and oxygen is shown.\n\n2H_{2}S + 3O_{2} → 2SO_{2} + 2H_{2}O\n\nWhich mass of oxygen is required to react with 8.5 g of hydrogen sulfide?",
+     "options": [
+      "6.0 g",
+      "12.0 g",
+      "18.0 g",
+      "36.0 g"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 5.1,
+       "new": 8.5,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/34*1.5*32",
+     "base": "3ec912eda0e8",
+     "prompt_v": 1,
+     "problems": [
+      "the expression gives 12 for the new values, but the correct option shows 18"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The equation for the reaction between hydrogen sulfide, H_{2}S, and oxygen is shown.\n\n2H_{2}S + 3O_{2} → 2SO_{2} + 2H_{2}O\n\nWhich mass of oxygen is required to react with 6.8 g of hydrogen sulfide?",
+     "options": [
+      "3.2 g",
+      "6.4 g",
+      "9.6 g",
+      "19.2 g"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 5.1,
+       "new": 6.8,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/34*1.5*32",
+     "base": "3ec912eda0e8",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The equation for the reaction between hydrogen sulfide, H_{2}S, and oxygen is shown.\n\n2H_{2}S + 3O_{2} → 2SO_{2} + 2H_{2}O\n\nWhich mass of oxygen is required to react with 8.5 g of hydrogen sulfide?",
+     "options": [
+      "4.0 g",
+      "8.0 g",
+      "12.0 g",
+      "24.0 g"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 5.1,
+       "new": 8.5,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/34*1.5*32",
+     "base": "3ec912eda0e8",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "3ec912eda0e8",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q1248",
+   "original": {
+    "stem": "What is the relative formula mass of Mg(OH)_{2}?",
+    "options": [
+     "21",
+     "30",
+     "42",
+     "58"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Only a fixed formula mass is asked; there are no changeable input values, so number variants would alter the substance.",
+   "variants": [],
+   "control": null,
+   "base": "7fcb1b995c37"
+  },
+  {
+   "kind": "numbers",
+   "id": "q1328",
+   "original": {
+    "stem": "Heating iron sulfide, FeS_{2}, in air produces sulfur dioxide.\n\n4FeS_{2} + 11O_{2} → 2Fe_{2}O_{3} + 8SO_{2}\n\nWhat is the maximum mass of sulfur dioxide produced from 120 kg of iron sulfide?",
+    "options": [
+     "64 kg",
+     "128 kg",
+     "240 kg",
+     "512 kg"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0118,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "Heating iron sulfide, FeS_{2}, in air produces sulfur dioxide.\n\n4FeS_{2} + 11O_{2} → 2Fe_{2}O_{3} + 8SO_{2}\n\nWhat is the maximum mass of sulfur dioxide produced from 180 kg of iron sulfide?",
+     "options": [
+      "96 kg",
+      "192 kg",
+      "360 kg",
+      "768 kg"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 120.0,
+       "new": 180.0,
+       "unit": "kg"
+      }
+     ],
+     "expression": "2*m*64/120",
+     "base": "49e8d78110a7",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "Heating iron sulfide, FeS_{2}, in air produces sulfur dioxide.\n\n4FeS_{2} + 11O_{2} → 2Fe_{2}O_{3} + 8SO_{2}\n\nWhat is the maximum mass of sulfur dioxide produced from 300 kg of iron sulfide?",
+     "options": [
+      "160 kg",
+      "320 kg",
+      "600 kg",
+      "1280 kg"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 120.0,
+       "new": 300.0,
+       "unit": "kg"
+      }
+     ],
+     "expression": "2*m*64/120",
+     "base": "49e8d78110a7",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "49e8d78110a7",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1448",
+   "original": {
+    "stem": "The equation for the combustion of methane is shown.\n\nCH_{4} + 2O_{2} → CO_{2} + 2H_{2}O\n\nWhich mass of methane produces 36 g of water?",
+    "options": [
+     "16 g",
+     "18 g",
+     "32 g",
+     "64 g"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0068,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The equation for the combustion of methane is shown.\n\nCH_{4} + 2O_{2} → CO_{2} + 2H_{2}O\n\nWhich mass of methane produces 54 g of water?",
+     "options": [
+      "24 g",
+      "27 g",
+      "48 g",
+      "96 g"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 36.0,
+       "new": 54.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/18/2*16",
+     "base": "d33257e727a9",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The equation for the combustion of methane is shown.\n\nCH_{4} + 2O_{2} → CO_{2} + 2H_{2}O\n\nWhich mass of methane produces 72 g of water?",
+     "options": [
+      "32 g",
+      "36 g",
+      "64 g",
+      "128 g"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 36.0,
+       "new": 72.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/18/2*16",
+     "base": "d33257e727a9",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "d33257e727a9",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1489",
+   "original": {
+    "stem": "The formula of a compound containing element X is Na_{2}X_{2}O_{3}.\n\nThe relative formula mass of the compound is 158.\n\nWhat is the relative atomic mass of X?",
+    "options": [
+     "32",
+     "59.5",
+     "64",
+     "119"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0123,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The formula of a compound containing element X is Na_{2}X_{2}O_{3}.\n\nThe relative formula mass of the compound is 190.\n\nWhat is the relative atomic mass of X?",
+     "options": [
+      "48",
+      "95",
+      "96",
+      "143"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "M",
+       "old": 158.0,
+       "new": 190.0,
+       "unit": ""
+      }
+     ],
+     "expression": "(M-2*23-3*16)/2",
+     "base": "80f2450f7ad2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The formula of a compound containing element X is Na_{2}X_{2}O_{3}.\n\nThe relative formula mass of the compound is 222.",
+     "options": [
+      "64",
+      "79.5",
+      "128",
+      "175"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "M",
+       "old": 158.0,
+       "new": 222.0,
+       "unit": ""
+      }
+     ],
+     "expression": "(M-2*23-3*16)/2",
+     "base": "80f2450f7ad2",
+     "prompt_v": 1,
+     "problems": [
+      "solver: The question stem is missing 'What is the relative atomic mass of X?'; it is inferred from the options."
+     ],
+     "notes": [],
+     "solve": "problem",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The formula of a compound containing element X is Na_{2}X_{2}O_{3}.\n\nThe relative formula mass of the compound is 190.\n\nWhat is the relative atomic mass of X?",
+     "options": [
+      "40",
+      "71",
+      "80",
+      "142"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "M",
+       "old": 158.0,
+       "new": 190.0,
+       "unit": ""
+      }
+     ],
+     "expression": "(M-2*23-3*16)/2",
+     "base": "80f2450f7ad2",
+     "prompt_v": 1,
+     "problems": [
+      "the expression gives 48 for the new values, but the correct option shows 40",
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The formula of a compound containing element X is Na_{2}X_{2}O_{3}.\n\nThe relative formula mass of the compound is 222.\n\nWhat is the relative atomic mass of X?",
+     "options": [
+      "64",
+      "80",
+      "128",
+      "176"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "M",
+       "old": 158.0,
+       "new": 222.0,
+       "unit": ""
+      }
+     ],
+     "expression": "(M-2*23-3*16)/2",
+     "base": "80f2450f7ad2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "80f2450f7ad2",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q1529",
+   "original": {
+    "stem": "Calcium nitrate has the formula Ca(NO_{3})_{2}.\n\nWhat is the relative formula mass, M_{r}, of calcium nitrate?",
+    "options": [
+     "102",
+     "150",
+     "164",
+     "204"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "No measured or given numeric inputs to change; relative formula mass is fixed by constants, so variants would change the substance.",
+   "variants": [],
+   "control": null,
+   "base": "2bf8c2a901d2"
+  },
+  {
+   "kind": "numbers",
+   "id": "q1650",
+   "original": {
+    "stem": "1.0 mol of silver nitrate, AgNO_{3}, contains 1.2 × 10^{24} ions.\n\nHow many ions are there in 0.25 mol of iron(III) oxide, Fe_{2}O_{3}?",
+    "options": [
+     "1.5 × 10^{23}",
+     "3.0 × 10^{23}",
+     "7.5 × 10^{23}",
+     "3.0 × 10^{24}"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0182,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "1.0 mol of silver nitrate, AgNO_{3}, contains 1.6 × 10^{24} ions.\n\nHow many ions are there in 0.40 mol of iron(III) oxide, Fe_{2}O_{3}?",
+     "options": [
+      "3.2 × 10^{23}",
+      "6.4 × 10^{23}",
+      "1.6 × 10^{24}",
+      "4.0 × 10^{24}"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "N",
+       "old": 1.2e+24,
+       "new": 1.6e+24,
+       "unit": ""
+      },
+      {
+       "name": "n",
+       "old": 0.25,
+       "new": 0.4,
+       "unit": "mol"
+      }
+     ],
+     "expression": "n*5*N/2",
+     "base": "045cef353019",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: 1.6×10^24 ions per mol AgNO3 implies Avogadro constant 8×10^23, not 6×10^23"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "1.0 mol of silver nitrate, AgNO_{3}, contains 1.8 × 10^{24} ions.\n\nHow many ions are there in 0.20 mol of iron(III) oxide, Fe_{2}O_{3}?",
+     "options": [
+      "1.8 × 10^{23}",
+      "3.6 × 10^{23}",
+      "9.0 × 10^{23}",
+      "4.5 × 10^{24}"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "N",
+       "old": 1.2e+24,
+       "new": 1.8e+24,
+       "unit": ""
+      },
+      {
+       "name": "n",
+       "old": 0.25,
+       "new": 0.2,
+       "unit": "mol"
+      }
+     ],
+     "expression": "n*5*N/2",
+     "base": "045cef353019",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: 1.8×10^24 ions per mol AgNO3 implies Avogadro constant 9×10^23, not 6×10^23"
+     ],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "045cef353019",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1839",
+   "original": {
+    "stem": "Which piece of apparatus is used to measure exactly 21.4 cm^{3} of water?",
+    "options": [
+     "a 25 cm^{3} beaker",
+     "a 25 cm^{3} pipette",
+     "a 50 cm^{3} burette",
+     "a 50 cm^{3} measuring cylinder"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Options are apparatus descriptions in words, not plain numeric values; question is qualitative.",
+   "variants": [],
+   "control": null,
+   "base": "bf6e10d5adde"
+  },
+  {
+   "kind": "numbers",
+   "id": "q1890",
+   "original": {
+    "stem": "When heated, copper(II) oxide, CuO, reacts with ammonia, NH_{3}.\n\n3CuO + 2NH_{3} → 3Cu + N_{2} + 3H_{2}O\n\n8.5 g of ammonia reacts with an excess of copper(II) oxide to produce 26.4 g of copper.\n\nWhat is the percentage yield of copper in this reaction?",
+    "options": [
+     "27.5%",
+     "32.2%",
+     "55.0%",
+     "82.5%"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0173,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "When heated, copper(II) oxide, CuO, reacts with ammonia, NH_{3}.\n\n3CuO + 2NH_{3} → 3Cu + N_{2} + 3H_{2}O\n\n6.8 g of ammonia reacts with an excess of copper(II) oxide to produce 19.2 g of copper.\n\nWhat is the percentage yield of copper in this reaction?",
+     "options": [
+      "25.0%",
+      "23.4%",
+      "50.0%",
+      "75.0%"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m_N",
+       "old": 8.5,
+       "new": 6.8,
+       "unit": "g"
+      },
+      {
+       "name": "m_Cu",
+       "old": 26.4,
+       "new": 19.2,
+       "unit": "g"
+      }
+     ],
+     "expression": "m_Cu/(m_N/17*1.5*64)*100",
+     "base": "2ccace60f2d5",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "When heated, copper(II) oxide, CuO, reacts with ammonia, NH_{3}.\n\n3CuO + 2NH_{3} → 3Cu + N_{2} + 3H_{2}O\n\n10.2 g of ammonia reacts with an excess of copper(II) oxide to produce 43.2 g of copper.\n\nWhat is the percentage yield of copper in this reaction?",
+     "options": [
+      "37.5%",
+      "52.7%",
+      "75.0%",
+      "112.5%"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m_N",
+       "old": 8.5,
+       "new": 10.2,
+       "unit": "g"
+      },
+      {
+       "name": "m_Cu",
+       "old": 26.4,
+       "new": 43.2,
+       "unit": "g"
+      }
+     ],
+     "expression": "m_Cu/(m_N/17*1.5*64)*100",
+     "base": "2ccace60f2d5",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "2ccace60f2d5",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1895",
+   "original": {
+    "stem": "The reaction between hydrogen and oxygen releases 486 kJ/mol of energy.\n\n2H_{2}(g) + O_{2}(g) → 2H_{2}O(g)\n\nThe bond energy of H–H is 436 kJ/mol and that of H–O is 464 kJ/mol.\n\nWhat is the bond energy of O=O?",
+    "options": [
+     "430 kJ/mol",
+     "458 kJ/mol",
+     "498 kJ/mol",
+     "984 kJ/mol"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.043,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The reaction between hydrogen and oxygen releases 540 kJ/mol of energy.\n\n2H_{2}(g) + O_{2}(g) → 2H_{2}O(g)\n\nThe bond energy of H–H is 390 kJ/mol and that of H–O is 520 kJ/mol.\n\nWhat is the bond energy of O=O?",
+     "options": [
+      "280 kJ/mol",
+      "650 kJ/mol",
+      "760 kJ/mol",
+      "1300 kJ/mol"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "E",
+       "old": 486.0,
+       "new": 540.0,
+       "unit": "kJ/mol"
+      },
+      {
+       "name": "HH",
+       "old": 436.0,
+       "new": 390.0,
+       "unit": "kJ/mol"
+      },
+      {
+       "name": "HO",
+       "old": 464.0,
+       "new": 520.0,
+       "unit": "kJ/mol"
+      }
+     ],
+     "expression": "4*HO-2*HH-E",
+     "base": "8954c523dede",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: O-H of 520 and O=O of 760 are somewhat high but plausible; 540 kJ released is for the equation as written."
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The reaction between hydrogen and oxygen releases 430 kJ/mol of energy.\n\n2H_{2}(g) + O_{2}(g) → 2H_{2}O(g)\n\nThe bond energy of H–H is 490 kJ/mol and that of H–O is 530 kJ/mol.\n\nWhat is the bond energy of O=O?",
+     "options": [
+      "350 kJ/mol",
+      "570 kJ/mol",
+      "710 kJ/mol",
+      "1140 kJ/mol"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "E",
+       "old": 486.0,
+       "new": 430.0,
+       "unit": "kJ/mol"
+      },
+      {
+       "name": "HH",
+       "old": 436.0,
+       "new": 490.0,
+       "unit": "kJ/mol"
+      },
+      {
+       "name": "HO",
+       "old": 464.0,
+       "new": 530.0,
+       "unit": "kJ/mol"
+      }
+     ],
+     "expression": "4*HO-2*HH-E",
+     "base": "8954c523dede",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: H-H bond energy of 490 kJ/mol is higher than the real value (436)."
+     ],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "8954c523dede",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1968",
+   "original": {
+    "stem": "What is the volume of 14.5 g of gaseous butane, C_{4}H_{10}, at room temperature and pressure?",
+    "options": [
+     "96.0 cm^{3}",
+     "6.0 cm^{3}",
+     "96.0 dm^{3}",
+     "6.0 dm^{3}"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0184,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "What is the volume of 29.0 g of gaseous butane, C_{4}H_{10}, at room temperature and pressure?",
+     "options": [
+      "48.0 cm^{3}",
+      "12.0 cm^{3}",
+      "48.0 dm^{3}",
+      "12.0 dm^{3}"
+     ],
+     "answer": "D",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 14.5,
+       "new": 29.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/58*24",
+     "base": "5a5dda6d2ae0",
+     "prompt_v": 1,
+     "problems": [
+      "two options show the same number"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "What is the volume of 43.5 g of gaseous butane, C_{4}H_{10}, at room temperature and pressure?",
+     "options": [
+      "32.0 cm^{3}",
+      "18.0 cm^{3}",
+      "32.0 dm^{3}",
+      "18.0 dm^{3}"
+     ],
+     "answer": "D",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 14.5,
+       "new": 43.5,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/58*24",
+     "base": "5a5dda6d2ae0",
+     "prompt_v": 1,
+     "problems": [
+      "two options show the same number"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "What is the volume of 29.0 g of gaseous butane, C_{4}H_{10}, at room temperature and pressure?",
+     "options": [
+      "48.0 cm^{3}",
+      "12.0 cm^{3}",
+      "48.0 dm^{3}",
+      "12.0 dm^{3}"
+     ],
+     "answer": "D",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 14.5,
+       "new": 29.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/58*24",
+     "base": "5a5dda6d2ae0",
+     "prompt_v": 1,
+     "problems": [
+      "two options show the same number",
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "What is the volume of 7.25 g of gaseous butane, C_{4}H_{10}, at room temperature and pressure?",
+     "options": [
+      "192 cm^{3}",
+      "3.0 cm^{3}",
+      "192 dm^{3}",
+      "3.0 dm^{3}"
+     ],
+     "answer": "D",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 14.5,
+       "new": 7.25,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/58*24",
+     "base": "5a5dda6d2ae0",
+     "prompt_v": 1,
+     "problems": [
+      "two options show the same number"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "What is the volume of 21.75 g of gaseous butane, C_{4}H_{10}, at room temperature and pressure?",
+     "options": [
+      "64.0 cm^{3}",
+      "9.0 cm^{3}",
+      "64.0 dm^{3}",
+      "9.0 dm^{3}"
+     ],
+     "answer": "D",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 14.5,
+       "new": 21.75,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/58*24",
+     "base": "5a5dda6d2ae0",
+     "prompt_v": 1,
+     "problems": [
+      "two options show the same number"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    }
+   ],
+   "control": null,
+   "base": "5a5dda6d2ae0",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q2008",
+   "original": {
+    "stem": "What is the relative molecular mass, M_{r}, of sulfuric acid, H_{2}SO_{4}?",
+    "options": [
+     "81",
+     "82",
+     "97",
+     "98"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Question has no measured input values to change; Mr of a fixed substance is a constant, not a variable calculation.",
+   "variants": [],
+   "control": null,
+   "base": "e165f5e2b49d"
+  },
+  {
+   "kind": "numbers",
+   "id": "q2088",
+   "original": {
+    "stem": "Magnesium burns in oxygen to form magnesium oxide.\n\nThe equation for the reaction is shown.\n\n2Mg + O_{2} → 2MgO\n\nWhich mass of magnesium oxide is formed when 48 g of magnesium is burned?",
+    "options": [
+     "20 g",
+     "40 g",
+     "80 g",
+     "160 g"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.007,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "Magnesium burns in oxygen to form magnesium oxide.\n\nThe equation for the reaction is shown.\n\n2Mg + O_{2} → 2MgO\n\nWhich mass of magnesium oxide is formed when 72 g of magnesium is burned?",
+     "options": [
+      "30 g",
+      "60 g",
+      "120 g",
+      "240 g"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 48.0,
+       "new": 72.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/24*40",
+     "base": "47b16cb2174f",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "Magnesium burns in oxygen to form magnesium oxide.\n\nThe equation for the reaction is shown.\n\n2Mg + O_{2} → 2MgO\n\nWhich mass of magnesium oxide is formed when 12 g of magnesium is burned?",
+     "options": [
+      "5 g",
+      "10 g",
+      "20 g",
+      "40 g"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 48.0,
+       "new": 12.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/24*40",
+     "base": "47b16cb2174f",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "47b16cb2174f",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q2161",
+   "original": {
+    "stem": "Oxygen melts at -219 °C and boils at -183 °C.\n\nAt which temperature is oxygen a liquid?",
+    "options": [
+     "-225 °C",
+     "-189 °C",
+     "-175 °C",
+     "25 °C"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Not a calculation; the question asks which temperature falls in a range, so options are not computed from the stem.",
+   "variants": [],
+   "control": null,
+   "base": "1b334c84a06e"
+  },
+  {
+   "kind": "numbers",
+   "id": "q2292",
+   "original": {
+    "stem": "The value of the Avogadro constant is 6.02 × 10^{23}.\n\nWhat is the total number of atoms in 2.00 mol of ammonia gas?",
+    "options": [
+     "1.20 × 10^{24}",
+     "2.41 × 10^{24}",
+     "4.82 × 10^{24}",
+     "2.89 × 10^{25}"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0077,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The value of the Avogadro constant is 6.02 × 10^{23}.\n\nWhat is the total number of atoms in 3.00 mol of ammonia gas?",
+     "options": [
+      "1.81 × 10^{24}",
+      "3.61 × 10^{24}",
+      "7.22 × 10^{24}",
+      "4.34 × 10^{25}"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 2.0,
+       "new": 3.0,
+       "unit": "mol"
+      }
+     ],
+     "expression": "4*n*6.02e23",
+     "base": "92d9534abc5f",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The value of the Avogadro constant is 6.02 × 10^{23}.\n\nWhat is the total number of atoms in 0.500 mol of ammonia gas?",
+     "options": [
+      "3.01 × 10^{23}",
+      "6.02 × 10^{23}",
+      "1.20 × 10^{24}",
+      "7.22 × 10^{24}"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 2.0,
+       "new": 0.5,
+       "unit": "mol"
+      }
+     ],
+     "expression": "4*n*6.02e23",
+     "base": "92d9534abc5f",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "92d9534abc5f",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q2371",
+   "original": {
+    "stem": "The equation for the reaction of magnesium with oxygen is shown.\n\n2Mg + O_{2} → 2MgO\n\nWhich mass of oxygen reacts exactly with 6 g of magnesium?",
+    "options": [
+     "2 g",
+     "4 g",
+     "8 g",
+     "16 g"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0066,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The equation for the reaction of magnesium with oxygen is shown.\n\n2Mg + O_{2} → 2MgO\n\nWhich mass of oxygen reacts exactly with 12 g of magnesium?",
+     "options": [
+      "4 g",
+      "8 g",
+      "16 g",
+      "32 g"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 6.0,
+       "new": 12.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/24*0.5*32",
+     "base": "18982403d22b",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The equation for the reaction of magnesium with oxygen is shown.\n\n2Mg + O_{2} → 2MgO\n\nWhich mass of oxygen reacts exactly with 9 g of magnesium?",
+     "options": [
+      "3 g",
+      "6 g",
+      "12 g",
+      "24 g"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 6.0,
+       "new": 9.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/24*0.5*32",
+     "base": "18982403d22b",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "18982403d22b",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q2444",
+   "original": {
+    "stem": "The only naturally occurring isotopes in a sample of europium are ^{151}Eu and ^{153}Eu. This sample of europium has a relative atomic mass, A_{r}, of 152.\n\nWhat is the percentage of ^{151}Eu present in this sample to three significant figures?",
+    "options": [
+     "0.987%",
+     "50.0%",
+     "76.0%",
+     "98.7%"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0353,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The only naturally occurring isotopes in a sample of europium are ^{151}Eu and ^{153}Eu. This sample of europium has a relative atomic mass, A_{r}, of 152.4.\n\nWhat is the percentage of ^{151}Eu present in this sample to three significant figures?",
+     "options": [
+      "3.00%",
+      "30.0%",
+      "70.0%",
+      "76.2%"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "Ar",
+       "old": 152.0,
+       "new": 152.4,
+       "unit": ""
+      }
+     ],
+     "expression": "100*(153-Ar)/2",
+     "base": "ed9a3f2cb9a2",
+     "prompt_v": 1,
+     "problems": [
+      "no quantity changed by at least 10%"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The only naturally occurring isotopes in a sample of europium are ^{151}Eu and ^{153}Eu. This sample of europium has a relative atomic mass, A_{r}, of 152.7.\n\nWhat is the percentage of ^{151}Eu present in this sample to three significant figures?",
+     "options": [
+      "1.50%",
+      "15.0%",
+      "76.4%",
+      "85.0%"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "Ar",
+       "old": 152.0,
+       "new": 152.7,
+       "unit": ""
+      }
+     ],
+     "expression": "100*(153-Ar)/2",
+     "base": "ed9a3f2cb9a2",
+     "prompt_v": 1,
+     "problems": [
+      "no quantity changed by at least 10%"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The only naturally occurring isotopes in a sample of copper are ^{63}Cu and ^{65}Cu. This sample of copper has a relative atomic mass, A_{r}, of 63.5.\n\nWhat is the percentage of ^{63}Cu present in this sample to three significant figures?",
+     "options": [
+      "25.0%",
+      "75.0%",
+      "97.7%",
+      "99.2%"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "a",
+       "old": 151.0,
+       "new": 63.0,
+       "unit": ""
+      },
+      {
+       "name": "b",
+       "old": 153.0,
+       "new": 65.0,
+       "unit": ""
+      },
+      {
+       "name": "r",
+       "old": 152.0,
+       "new": 63.5,
+       "unit": ""
+      }
+     ],
+     "expression": "100*(b-r)/(b-a)",
+     "base": "ed9a3f2cb9a2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "a = 63 does not appear in the new question text",
+      "b = 65 does not appear in the new question text"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The only naturally occurring isotopes in a sample of bromine are ^{79}Br and ^{81}Br. This sample of bromine has a relative atomic mass, A_{r}, of 79.8.\n\nWhat is the percentage of ^{79}Br present in this sample to three significant figures?",
+     "options": [
+      "40.0%",
+      "60.0%",
+      "98.5%",
+      "99.9%"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "a",
+       "old": 151.0,
+       "new": 79.0,
+       "unit": ""
+      },
+      {
+       "name": "b",
+       "old": 153.0,
+       "new": 81.0,
+       "unit": ""
+      },
+      {
+       "name": "r",
+       "old": 152.0,
+       "new": 79.8,
+       "unit": ""
+      }
+     ],
+     "expression": "100*(b-r)/(b-a)",
+     "base": "ed9a3f2cb9a2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "a = 79 does not appear in the new question text",
+      "b = 81 does not appear in the new question text",
+      "the wording changed a lot, not just the numbers"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The only naturally occurring isotopes in a sample of boron are ^{10}B and ^{11}B. This sample of boron has a relative atomic mass, A_{r}, of 10.8.\n\nWhat is the percentage of ^{10}B present in this sample to three significant figures?",
+     "options": [
+      "8.00%",
+      "20.0%",
+      "80.0%",
+      "98.2%"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "a",
+       "old": 151.0,
+       "new": 10.0,
+       "unit": ""
+      },
+      {
+       "name": "b",
+       "old": 153.0,
+       "new": 11.0,
+       "unit": ""
+      },
+      {
+       "name": "r",
+       "old": 152.0,
+       "new": 10.8,
+       "unit": ""
+      }
+     ],
+     "expression": "100*(b-r)/(b-a)",
+     "base": "ed9a3f2cb9a2",
+     "prompt_v": 1,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [
+      "a = 10 does not appear in the new question text",
+      "b = 11 does not appear in the new question text",
+      "the wording changed a lot, not just the numbers"
+     ],
+     "solve": "agree",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "ed9a3f2cb9a2",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q2494",
+   "original": {
+    "stem": "The average bond energy for the C–H bond is 413 kJ/mol.\n\nWhat is the enthalpy change when 1.0 mol of methane molecules is formed from carbon and hydrogen atoms?",
+    "options": [
+     "-1652 kJ",
+     "-413 kJ",
+     "+413 kJ",
+     "+1652 kJ"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0126,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The average bond energy for the C–H bond is 435 kJ/mol.\n\nWhat is the enthalpy change when 1.0 mol of methane molecules is formed from carbon and hydrogen atoms?",
+     "options": [
+      "-1740 kJ",
+      "-435 kJ",
+      "+435 kJ",
+      "+1740 kJ"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "E",
+       "old": 413.0,
+       "new": 435.0,
+       "unit": "kJ/mol"
+      }
+     ],
+     "expression": "-4*E",
+     "base": "f9f6f47b7629",
+     "prompt_v": 1,
+     "problems": [
+      "no quantity changed by at least 10%"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The average bond energy for the C–H bond is 391 kJ/mol.\n\nWhat is the enthalpy change when 1.0 mol of methane molecules is formed from carbon and hydrogen atoms?",
+     "options": [
+      "-1564 kJ",
+      "-391 kJ",
+      "+391 kJ",
+      "+1564 kJ"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "E",
+       "old": 413.0,
+       "new": 391.0,
+       "unit": "kJ/mol"
+      }
+     ],
+     "expression": "-4*E",
+     "base": "f9f6f47b7629",
+     "prompt_v": 1,
+     "problems": [
+      "no quantity changed by at least 10%"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The average bond energy for the C–H bond is 435 kJ/mol.\n\nWhat is the enthalpy change when 1.0 mol of methane molecules is formed from carbon and hydrogen atoms?",
+     "options": [
+      "-1740 kJ",
+      "-435 kJ",
+      "+435 kJ",
+      "+1740 kJ"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "E",
+       "old": 413.0,
+       "new": 435.0,
+       "unit": "kJ/mol"
+      }
+     ],
+     "expression": "-4*E",
+     "base": "f9f6f47b7629",
+     "prompt_v": 1,
+     "problems": [
+      "no quantity changed by at least 10%",
+      "duplicate of another variant"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The average bond energy for the C–H bond is 380 kJ/mol.\n\nWhat is the enthalpy change when 1.0 mol of methane molecules is formed from carbon and hydrogen atoms?",
+     "options": [
+      "-1520 kJ",
+      "-380 kJ",
+      "+380 kJ",
+      "+1520 kJ"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "E",
+       "old": 413.0,
+       "new": 380.0,
+       "unit": "kJ/mol"
+      }
+     ],
+     "expression": "-4*E",
+     "base": "f9f6f47b7629",
+     "prompt_v": 1,
+     "problems": [
+      "no quantity changed by at least 10%"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The average bond energy for the C–H bond is 460 kJ/mol.\n\nWhat is the enthalpy change when 1.0 mol of methane molecules is formed from carbon and hydrogen atoms?",
+     "options": [
+      "-1840 kJ",
+      "-460 kJ",
+      "+460 kJ",
+      "+1840 kJ"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "E",
+       "old": 413.0,
+       "new": 460.0,
+       "unit": "kJ/mol"
+      }
+     ],
+     "expression": "-4*E",
+     "base": "f9f6f47b7629",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: 460 kJ/mol is higher than the real C–H value of about 413 kJ/mol"
+     ],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "f9f6f47b7629",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q2569",
+   "original": {
+    "stem": "The equation for the combustion of magnesium is shown.\n\n2Mg + O_{2} → 2MgO\n\nWhich mass of magnesium oxide will be formed from the complete reaction of 9.6 g of magnesium?",
+    "options": [
+     "8.0 g",
+     "16.0 g",
+     "24.0 g",
+     "40.0 g"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0134,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The equation for the combustion of magnesium is shown.\n\n2Mg + O_{2} → 2MgO\n\nWhich mass of magnesium oxide will be formed from the complete reaction of 7.2 g of magnesium?",
+     "options": [
+      "6.0 g",
+      "12.0 g",
+      "18.0 g",
+      "30.0 g"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 9.6,
+       "new": 7.2,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/24*40",
+     "base": "0ab3ce646f46",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The equation for the combustion of magnesium is shown.\n\n2Mg + O_{2} → 2MgO\n\nWhich mass of magnesium oxide will be formed from the complete reaction of 12.0 g of magnesium?",
+     "options": [
+      "10.0 g",
+      "20.0 g",
+      "30.0 g",
+      "50.0 g"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "m",
+       "old": 9.6,
+       "new": 12.0,
+       "unit": "g"
+      }
+     ],
+     "expression": "m/24*40",
+     "base": "0ab3ce646f46",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "0ab3ce646f46",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q2618",
+   "original": {
+    "stem": "What is the oxidation number of iron in iron(III) oxide, Fe_{2}O_{3}?",
+    "options": [
+     "+2",
+     "+3",
+     "-2",
+     "-3"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Conceptual question about oxidation number; no numeric inputs to change, options are fixed charges not calculated values.",
+   "variants": [],
+   "control": null,
+   "base": "f828d8d3c012"
+  },
+  {
+   "kind": "numbers",
+   "id": "q2670",
+   "original": {
+    "stem": "The molecular formulae of four compounds are shown.\n\nC_{2}H_{2}   C_{3}H_{8}   C_{4}H_{8}   C_{5}H_{10}\n\nHow many of these compounds are in the alkane homologous series?",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Qualitative classification question about homologous series; no numeric inputs to vary and answer is not a calculation.",
+   "variants": [],
+   "control": null,
+   "base": "05d4e5190201"
+  },
+  {
+   "kind": "context",
+   "id": "q89",
+   "original": {
+    "stem": "What is the relative formula mass of magnesium nitrate, Mg(NO_{3})_{2}?",
+    "options": [
+     "74",
+     "86",
+     "134",
+     "148"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0095,
+   "applicable": false,
+   "reason": "The question tests calculating the formula mass of one specific named compound; changing the compound would change the calculation and the answer.",
+   "variants": [
+    {
+     "kind": "context",
+     "stem": "A technician preparing a fertiliser solution needs the relative formula mass of calcium nitrate, Ca(NO_{3})_{2}. (A_{r} values: Ca = 40, N = 14, O = 16.) What is it?",
+     "options": [
+      "102",
+      "118",
+      "132",
+      "164"
+     ],
+     "answer": "D",
+     "setting": "Fertiliser preparation in an agriculture lab",
+     "quantities": [],
+     "expression": "",
+     "base": "53217885e012",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "context",
+     "stem": "A pyrotechnics student studies strontium nitrate, Sr(NO_{3})_{2}, which gives red colour in fireworks. (A_{r} values: Sr = 88, N = 14, O = 16.) What is the relative formula mass of strontium nitrate?",
+     "options": [
+      "150",
+      "164",
+      "212",
+      "212"
+     ],
+     "answer": "D",
+     "setting": "Firework colour chemistry class",
+     "quantities": [],
+     "expression": "",
+     "base": "53217885e012",
+     "prompt_v": 1,
+     "problems": [
+      "two options are identical"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "53217885e012"
+  },
+  {
+   "kind": "context",
+   "id": "q127",
+   "original": {
+    "stem": "Chemical compounds formed from a Group I element and a Group VII element contain ionic bonds.\n\nHow are the ionic bonds formed?",
+    "options": [
+     "Electrons are transferred from Group VII atoms to Group I atoms.",
+     "Electrons are shared between Group I atoms and Group VII atoms.",
+     "Electrons are lost by Group I atoms and Group VII atoms.",
+     "Electrons are transferred from Group I atoms to Group VII atoms."
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Tests recall of ionic bonding between Group I and VII; changing the context or example would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "b9dd1ab4e5df"
+  },
+  {
+   "kind": "context",
+   "id": "q340",
+   "original": {
+    "stem": "Which statement about aqueous sodium hydroxide is correct?",
+    "options": [
+     "When it is added to a solution containing sulfate ions, a white precipitate is formed.",
+     "When it is added to a solution of copper(II) ions, a blue precipitate is formed which dissolves in excess to give deep blue solution.",
+     "When it is added to a solution of iron(II) ions, a green precipitate is formed which does not dissolve in excess.",
+     "When it is added to ammonium chloride, a gas is produced which turns blue litmus red."
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Tests recall of specific named test results for sodium hydroxide; changing the example would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "6f866e75cc89"
+  },
+  {
+   "kind": "context",
+   "id": "q565",
+   "original": {
+    "stem": "Fermentation of sugar produces a mixture of ethanol solution and solid yeast.\n\nHow is the solid yeast removed from the mixture?",
+    "options": [
+     "crystallisation",
+     "distillation",
+     "filtration",
+     "fractional distillation"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Tests recall of a named process (fermentation, ethanol, yeast) and separation technique; changing the example would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "54c99da4e49d"
+  },
+  {
+   "kind": "context",
+   "id": "q784",
+   "original": {
+    "stem": "Mild steel is galvanised to prevent corrosion of the iron.\n\nWhich statements about galvanising are correct?\n\n1 Galvanising prevents corrosion because the zinc forms an alloy.\n2 If the coating is damaged, water and oxygen do not corrode the iron.\n3 Zinc is a sacrificial metal and corrodes in preference to iron.",
+    "options": [
+     "1 and 2",
+     "1 and 3",
+     "2 only",
+     "2 and 3"
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Tests recall of galvanising with zinc as a specific named process; changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "3ce1d3729de0"
+  },
+  {
+   "kind": "context",
+   "id": "q1036",
+   "original": {
+    "stem": "Which formula is the same in methanol, ethanol and propanol?",
+    "options": [
+     "empirical formula",
+     "general formula",
+     "molecular formula",
+     "structural formula"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Tests recall of homologous series chemistry using named alcohols; changing the compounds would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "aba8d41e3ebd"
+  },
+  {
+   "kind": "context",
+   "id": "q1259",
+   "original": {
+    "stem": "Which statement about alkali metals is correct?",
+    "options": [
+     "Lithium is more dense than sodium.",
+     "Sodium is more reactive than potassium.",
+     "Sodium has a higher melting point than potassium.",
+     "They are in Group II of the Periodic Table."
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Tests recall of specific facts about named alkali metals; changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "81b0cdaac41d"
+  },
+  {
+   "kind": "context",
+   "id": "q1458",
+   "original": {
+    "stem": "Copper(II) sulfate is formed by reacting excess solid copper(II) carbonate with dilute sulfuric acid.\n\nWhich processes are part of the preparation of solid copper(II) sulfate?\n\n1 crystallisation\n2 distillation\n3 filtration\n4 titration",
+    "options": [
+     "1 and 3",
+     "1 and 4",
+     "2 and 3",
+     "2 and 4"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Tests recall of the named salt preparation method (excess insoluble solid, filtration, crystallisation); changing the example changes what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "f4d8f373f5f9"
+  },
+  {
+   "kind": "context",
+   "id": "q1667",
+   "original": {
+    "stem": "Which statement about alloys is correct?",
+    "options": [
+     "Alloys are pure metal elements.",
+     "At least two or more metals react together to make alloys.",
+     "Alloys can be harder and stronger than a pure metal.",
+     "Steel is not an alloy because it can contain the non-metal carbon."
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Tests recall of the definition and properties of alloys, so changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "9ba673e02992"
+  },
+  {
+   "kind": "context",
+   "id": "q1812",
+   "original": {
+    "stem": "What is the definition of relative molecular mass, M_{r}?",
+    "options": [
+     "It is the average mass of the isotopes in a compound.",
+     "It is the sum of the atomic numbers in a compound.",
+     "It is the sum of the relative atomic masses in a compound.",
+     "It is the total number of atoms in a compound."
+    ],
+    "answer": "C"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Tests recall of a definition; changing the context would not change anything meaningful and the definition is the point.",
+   "variants": [],
+   "control": null,
+   "base": "f8f8cae4f506"
+  },
+  {
+   "kind": "context",
+   "id": "q1955",
+   "original": {
+    "stem": "Which statement about a homologous series is correct?",
+    "options": [
+     "All members have the same general formula.",
+     "All members have the same molecular formula.",
+     "All members have similar physical properties.",
+     "Members show a trend in their chemical properties."
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Tests recall of the definition of a homologous series; changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "97a42e99c7f6"
+  },
+  {
+   "kind": "context",
+   "id": "q2125",
+   "original": {
+    "stem": "Which statement about nitrogen molecules and ethene molecules is correct?",
+    "options": [
+     "A nitrogen molecule has 2 more shared electrons than an ethene molecule.",
+     "An ethene molecule has 3 more shared electrons than a nitrogen molecule.",
+     "A nitrogen molecule has 4 more shared electrons than an ethene molecule.",
+     "An ethene molecule has 6 more shared electrons than a nitrogen molecule."
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Tests recall of bonding in two named molecules, nitrogen and ethene; changing the molecules would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "e44c9015e127"
+  },
+  {
+   "kind": "context",
+   "id": "q2308",
+   "original": {
+    "stem": "Which statement about alloys is correct?",
+    "options": [
+     "Alloys are harder than pure metals because they contain strong intermolecular forces.",
+     "Brass is an alloy containing mainly copper and tin.",
+     "The different-sized atoms in an alloy mean that the layers cannot easily slide over each other.",
+     "There are no alloys containing carbon because carbon is a non-metal."
+    ],
+    "answer": "C"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Tests recall of facts about alloys (brass composition, carbon in steel); changing context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "002fbc76495b"
+  },
+  {
+   "kind": "context",
+   "id": "q2461",
+   "original": {
+    "stem": "The properties of the elements change from left to right across the Periodic Table.\n\nWhich statement describes how the properties change across Period 3?",
+    "options": [
+     "Elements change from gases to solids.",
+     "Elements change from non-conductors to electrical conductors.",
+     "Elements change from metal to non-metal.",
+     "Elements have a decreasing number of electron shells."
+    ],
+    "answer": "C"
+   },
+   "usd": 0.001,
+   "applicable": false,
+   "reason": "Tests recall of Period 3 trends in the Periodic Table; changing the context would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "e33414d0b284"
+  },
+  {
+   "kind": "context",
+   "id": "q2626",
+   "original": {
+    "stem": "Which statement about the element neon, Ne, is correct?",
+    "options": [
+     "It is in Group VII of the Periodic Table.",
+     "It reacts rapidly with oxygen.",
+     "It exists as diatomic molecules.",
+     "Its atoms have a full outer shell of electrons."
+    ],
+    "answer": "D"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Tests recall of properties of the named element neon; changing the element would change what is tested.",
+   "variants": [],
+   "control": null,
+   "base": "58a3681baa77"
+  }
+ ],
+ "usd": 0.2983
+}
