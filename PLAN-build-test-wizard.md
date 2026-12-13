@@ -1,6 +1,20 @@
 # Plan: the "Build a test" wizard, with the AI waits hidden
 
-Status: proposed, nothing built yet. Written for discussion; the questions at the end need an answer before building.
+Status: proposed, nothing built yet. Decisions below are agreed; the few questions at the end still need an answer.
+
+## Decisions so far
+
+1. **Speculative variants: yes.** Variants start on the quick draft before the AI has chosen the final paper.
+2. **No spending cap** on background AI jobs. (The wizard still shows the estimated cost before anything starts, and a
+   "spent so far" line.)
+3. **AI build is on by default**, with the cost shown.
+4. **Pre-filling the variant bank:** costed below; the go/no-go is still open.
+5. **Mixed tests are in the first version.** Question 5 earlier asked whether to start with one paper at a time. The
+   three-spinner size screen (below) builds a mixed test whenever more than one spinner is above zero, so that
+   simplification no longer applies.
+6. **The finished paper stays in the existing "Your paper" panel**, so staff can still tweak it by hand.
+7. **Size screen:** three number spinners (Paper 2, Paper 4, Paper 6) and an "End with a relevant method question"
+   tick box, replacing the old choice of paper type and size. Details below.
 
 ## Two terms used throughout
 
@@ -103,20 +117,20 @@ Three phases. "Jobs" are the background AI work.
 
 | # | Screen | Notes |
 |---|---|---|
-| 1 | **What are you setting?** Subject and paper: Paper 2, 4, 6 (first version: one paper at a time) | Shows the official size and time straight away. |
-| 2 | **Will more than one class sit it?** No / yes (2, 3 or 4 versions). If yes, how should they differ: shuffle (free), new numbers (AI), new context (AI) | **The early question.** Sets `wantVariants`. Shows, instantly, what share of this paper's questions *can* be rewritten and how many already have stored rewrites. |
-| 3 | **What has been taught?** Topic tree, or the whole syllabus | Reuses the unit-test picker. |
-| 4 | **How big and how hard?** Number of questions or marks (the time updates live), difficulty, whether unseen (reserved) questions may be used | |
-| 5 | **Anything you must include or avoid?** (optional, can be skipped) | Pinned and excluded questions change the AI's input, so they must come before the start. |
-| 6 | **How much help from the AI?** "Let the AI choose and check the final questions" (on by default, about 3 minutes in the background, about 5 cents). Shows the cost estimate. | **The start button.** Pressing Next here builds the quick draft instantly and starts the jobs. |
+| 1 | **Which subject?** | Skipped if a subject is already chosen. |
+| 2 | **Will more than one class sit it?** No / yes (2, 3 or 4 versions). If yes, how should they differ: shuffle (free), new numbers (AI), new context (AI) | **The early question.** Sets `wantVariants`. Shows, instantly, what share of the bank *can* be rewritten and how much is already stored. |
+| 3 | **What has been taught?** Topic tree, or the whole syllabus | Reuses the unit-test picker. Asked before the sizes so the spinners can show how much is available. |
+| 4 | **What should be in the test?** Three spinners and the method-question tick box (see "The size screen") | Replaces the old paper-type and size choices. The time and total update live. |
+| 5 | **Difficulty, and may unseen (reserved) questions be used?** Anything you must include or avoid (optional) | Pinned and excluded questions change the AI's input, so they come before the start. |
+| 6 | **How much help from the AI?** "Let the AI choose and check the final questions" (on by default, about 3 minutes in the background, about 5 cents per paper). Shows the cost estimate. | **The start button.** Pressing Next here builds the quick draft instantly and starts the jobs. |
 
 ### What starts at the end of screen 6 (all in the background)
 
 | Lane | What runs |
 |---|---|
 | **Code (instant)** | The quick draft is built. The variant bank is read to see which of its questions already have stored variants. |
-| **Job 1: AI build** | Chooses and orders the final questions (about 3 minutes). |
-| **Job 2: variants, speculative** | If the teacher wants new numbers or context: starts writing variants for the quick draft's questions that have none stored. It does not wait for Job 1. Anything the AI later swaps in is a small top-up (Job 3). |
+| **Job 1: AI build** | Chooses and orders the final questions (about 3 minutes). For a mixed test the existing code makes one AI call per paper, inside the same job. The method question is passed in as fixed. |
+| **Job 2: variants, speculative** | If the teacher wants new numbers or context: starts writing variants for the quick draft's questions that have none stored. It does not wait for Job 1. For a mixed test the page already starts one job per paper bank, all at once. Anything the AI later swaps in is a small top-up (Job 3). The method question is not rewritten; it is swapped (see above). |
 
 ### Phase B: Useful work while the jobs run (2 to 4 screens)
 
@@ -156,18 +170,142 @@ Today's order (build, then variants, then review) is about **3 + 3 to 5 minutes 
 order the target is **about 0 to 2 minutes**, and none at all when the variants are already in the bank. These are
 estimates from the timings above; they should be measured once a first version exists.
 
+## The size screen: three spinners
+
+```
+ What should be in the test?
+
+ Paper 2  multiple choice      [  0 ]  questions (1 mark each)
+ Paper 4  theory               [ 40 ]  marks
+ Paper 6  practical            [  0 ]  marks
+          [ ] End with a relevant method question   (+7 marks)
+
+ Total 40 marks · about 40 minutes · one paper
+ Available on your topics: 112 Paper 2 questions, 88 Paper 4 marks, 40 Paper 6 marks
+```
+
+- **Defaults: Paper 2 = 0, Paper 4 = 40 marks, Paper 6 = 0**, the tick box off.
+- Paper 2 questions are 1 mark each, so questions and marks are the same number. The label says so.
+- **One spinner above zero** gives a single-paper test. **Two or more** give the existing mixed test: Section A
+  multiple choice, then B theory, then C practical, numbered straight through, with one cover and one answer key.
+- The time uses the existing paper-time rules (`timing.js`: 40 questions in 45 minutes, Paper 4 at 1 minute a mark,
+  Paper 6 at 1.5 minutes a mark), added up across sections before rounding, so it matches the cover page.
+- The screen needs at least one spinner above zero, or the tick box ticked.
+- The existing builder aims for the exact number but sometimes cannot reach it (structured questions come in lumps of
+  marks), so the screen says what it will probably get ("closest possible: 39 marks") and the quick draft reports the
+  result. When the topics have too little supply the screen says so before the teacher moves on.
+- This uses the existing mixed-test builder, which already takes a size for each paper. The "Quick fill" balanced-mix
+  button stays on the question bank page; the wizard does not need it.
+
+## The method question
+
+**What it is.** A Paper 6 question that asks the student to plan an experiment and write a method: one big question
+with no parts, usually 6 or 7 marks.
+
+**How to find them.** I searched the Paper 6 banks. The reliable test is not the words "Plan an experiment" (that
+catches most Physics ones but misses the Chemistry "Describe how to make a pure, dry sample..." ones) but the
+structure: **one part only, 6 to 8 marks, with its page images and mark scheme present.** That test uses each
+question's saved text version.
+
+| Bank | Method questions found | Spread | Of which AI can rewrite |
+|---|---|---|---|
+| Physics Paper 6 | **55** (all 7 marks) | 9 of 13 sections, 1 to 16 each | 6 |
+| Chemistry Paper 6 | **35** (all 6 marks) | 12 of 17 sections, 1 to 11 each | 7 |
+| Biology Paper 6 | **7** (all 6 marks) | 5 of 22 sections, 1 to 3 each | 0 |
+
+(Two more Physics single-part questions are left out because their page images or mark scheme are missing.)
+
+**The site already has a version of this idea**, in Make alternatives ("Swap in a different method question"), which
+uses the skills tags: *tagged planning, and not tagged readings, graphs or calculations*. Compared with the
+single-part test it misses about 8 real Physics method questions and 7 Chemistry ones (tagged with an extra skill, like drawings or
+calculations) and, in Biology, wrongly counts 7 multi-part questions of up to 22 marks. I suggest switching both places to the stricter
+single-part test so the wizard and Make alternatives agree. This needs a small script that writes a list of method-question ids for each bank
+(the browser does not load the text versions, so it cannot see the parts count itself).
+
+**How the wizard uses it**
+
+- **Meaning of the tick box (my assumption):** the method question is **added on top of** the Paper 6 spinner. So
+  Paper 6 = 0 with the box ticked gives a Paper 6 section that is just the method question (6 or 7 marks), and
+  Paper 6 = 20 with the box ticked gives 20 marks of ordinary questions plus the method question at the end. The screen
+  shows the extra marks beside the box.
+- **Which one:** the quick draft picks one by code, in this order of preference: same section as a ticked topic, then
+  same chapter, then any in the subject. Past-paper questions only unless unseen questions are allowed. It is never one
+  already in the test. When it has to fall back to a different topic the screen says so ("no method question on
+  Forces; this is the closest").
+- **Where it goes:** last question of Paper 6, which is also the last question of the test. It is **fixed in place** so
+  neither the AI nor the shuffle can move it.
+- **AI's part:** the AI build is given a few candidate method questions and picks the most relevant one to the final
+  paper. It cannot move it from the end.
+- **When ticked**, method questions are removed from the ordinary Paper 6 pool so there is exactly one. **When not
+  ticked**, nothing changes: they stay in the pool as they are today.
+- **Versions:** each alternative version can use a different method question from the pool (the Make alternatives
+  stand-in swap, no AI), since AI rewriting works for only a few of them and the skill being tested is the same.
+- **Thin banks:** Biology has only 7, so a "relevant" one is often impossible. Chemistry and Physics are better. When
+  nothing matches the topics, a later improvement could offer to have the AI write one (the question writer would need
+  a single-part "plan an investigation" mode, which does not exist yet).
+
 ## Beyond sequencing: ways to remove the wait, not just hide it
 
 These are separate pieces of work, in rough order of value:
 
 1. **Fill the variant bank ahead of time.** A one-off or scheduled job writes variants for every eligible question. Then
-   most tests need no job at all. It costs money up front (see the question below) but turns minutes into zero. This is
-   the same idea as the existing "6. Fill a bank" workflow.
+   most tests need no job at all. It costs money up front (estimate in the next section) but turns minutes into zero.
+   This is the same idea as the existing "6. Fill a bank" workflow.
 2. **Skip the publish wait.** About half of each wait is the site republishing. If the job's result could be fetched
    straight from GitHub (for example as a workflow *artifact*, which the existing token may be allowed to read) it would
    not need the republish. I have not checked that this works from a browser, so it needs a small experiment first.
 3. **Return variants in smaller batches** (for example one job per topic) so the first rewrites arrive sooner and the
    teacher can start reviewing them.
+
+## Pre-filling the variant bank: cost estimate
+
+**Method.** Questions that can be rewritten: Paper 2 questions with a checked text version, and structured questions
+listed in each bank's `alt_index.json`. The cost per question comes from this repository's own pilot reports (real
+Claude spending, including the blind solver, repairs and questions judged unsuitable, which are remembered so they are
+never paid for twice). The pilots covered **new numbers only**.
+
+| Bank | Questions that can be rewritten | Measured cost per question | Estimate |
+|---|---|---|---|
+| Physics Paper 2 | 520 | about $0.016 (not measured separately; between the other two) | $8 |
+| Biology Paper 2 | 1,384 | $0.019 (12 questions) | $26 |
+| Chemistry Paper 2 | 1,201 | $0.013 (42 questions) | $16 |
+| **Paper 2 total** | **3,105** | | **about $50** |
+| Physics Paper 4 | 639 | about $0.09 (80 to 90 question trials) | $58 |
+| Biology Paper 4 | 488 | $0.128 (22 questions) | $62 |
+| Chemistry Paper 4 | 421 | $0.113 (22 questions) | $48 |
+| **Paper 4 total** | **1,548** | | **about $170** |
+| Physics Paper 6 | 205 | about $0.22 (25 to 32 question trials) | $45 |
+| Biology Paper 6 | 42 | $0.218 (35 questions) | $9 |
+| Chemistry Paper 6 | 88 | about $0.22 (not measured; same as the others) | $19 |
+| **Paper 6 total** | **335** | | **about $75** |
+| **Everything** | **4,988** | | **about $295** (plausibly $200 to $400) |
+
+**Read these as upper bounds.** They assume nothing is stored yet, but earlier pilot runs have already stored many
+variants (the repository has a series of "Store ... variants" commits), so the real remaining cost is lower. The bank
+is encrypted, so I cannot count what is stored from here; the repository has a script for free bank counts
+(`scripts/alternatives_bank_counts.py`) that would turn this into an exact figure. The pilots are small samples (12 to 90
+questions), which is why the range is wide.
+
+**Not included.** The "new context" kind was not measured at scale. In the small pilots most science questions were
+judged unsuitable for it and the cost per question was tiny (about $0.002), so it probably adds little, but that is a
+guess.
+
+**Time.** The pilots took about 0.15 to 0.25 minutes a question for Paper 2 and 0.15 to 0.5 for structured questions, so
+the whole set is roughly 15 to 25 hours of running time if banks run one after another, and much less if they run at
+the same time. A job would need the same "restart itself every few hours" approach as "6. Fill a bank".
+
+**Options**
+
+| Option | Cost | What it buys |
+|---|---|---|
+| A. Paper 2 only | about $50 | The most-used and cheapest paper. Under 2 cents a question. |
+| B. Paper 2 and Paper 6 | about $125 | Adds the practical papers. |
+| C. Everything | about $295 | No test ever waits for variants. |
+| D. Nothing up front | $0 | The wizard's speculative start fills the bank with what teachers actually use, paying only for that. |
+
+**My recommendation:** A first, then watch how often a test still needs a variants job. Paper 4 and 6 are the expensive
+ones and are the least likely to be rewritten (a lot of them depend on figures), so they are better left to option D
+until the data shows a need.
 
 ## What the wizard engine needs added
 
@@ -203,28 +341,35 @@ the alternatives plan (`alternatives.js`), and export (`PaperPDF`, `PaperWord`, 
   existing "only one open tab asks GitHub" rule should extend to the new tasks.
 - **Complexity.** Three jobs, caching and staleness are easy to get subtly wrong. That is why the fake-job test harness
   comes first.
-- **Mixed tests** (Section A multiple choice plus structured sections) are the hardest case for the shortlist and the
-  variant bank. The first version handles one paper at a time.
+- **Mixed tests** (Section A multiple choice plus structured sections) are the hardest case for the shortlist, the
+  method question and the variant bank, and they are now in the first version. The existing code already builds,
+  AI-builds and shuffles mixed tests and runs variants one bank at a time in parallel, so the wizard drives it rather
+  than rebuilding it, but it needs the most testing.
+- **The method question is last, but the AI and shuffle both reorder questions.** The method question must be passed to
+  both as fixed, or it will end up in the middle of the test.
+- **Thin supply.** Some topics will have too few questions, and Biology has only 7 method questions. The screens must
+  say so plainly and offer a way on, not fail.
 
 ## Suggested order of work
 
+0. **Data first:** a small script that writes the method-question list for each Paper 6 bank, and switching Make
+   alternatives to it. (Tiny, free, and improves the existing feature on its own.)
 1. **Engine: background tasks, gates, staleness, status strip**, with fake jobs and tests.
-2. **Wizard shell with Phase A and the quick draft (no AI)**: the wizard works end to end with no AI at all, so it is
-   useful immediately.
+2. **Wizard shell with Phase A, the three-spinner size screen, the method question and the quick draft (no AI)**: the
+   wizard works end to end with no AI at all, so it is useful immediately.
 3. **Add AI build** (screens 6, 11) using the engine's tasks.
 4. **Add variants** (screens 2, 9, 12, 13) with the speculative start.
 5. **Export and polish** (screens 7, 8, 14), then measure real waits and tune.
 6. Separately, as value allows: **pre-filling the variant bank** and the **publish-wait experiment**.
 
-## Questions that need an answer before building
+## Questions that still need an answer
 
-1. **Speculative variants.** Is it acceptable to start writing variants for the quick draft *before* the AI has chosen
-   the final one? It is faster, and costs a little extra when the AI swaps questions (those variants are kept for future
-   tests). The alternative is to wait for the AI first: cheaper, but a full extra 3 minutes.
-2. **A spending limit.** `config.yaml` currently sets none for variants. Do you want a daily cap before staff can start
-   background jobs automatically?
-3. **AI build on or off by default?** Recommended on, with the cost shown.
-4. **Pre-filling the variant bank.** Worth a one-off job for the whole of Paper 2 (and what budget)?
-5. **First version scope.** One paper at a time (2, 4 or 6), leaving mixed tests for later: agreed?
-6. **After the wizard.** Should the finished paper stay in the existing "Your paper" panel so staff can still tweak it by
-   hand? (Recommended.)
+1. **Method question marks.** Is the method question **added on top of** the Paper 6 spinner (my assumption, so Paper 6
+   = 0 with the box ticked gives just the method question), or **included in** the Paper 6 total (so 20 marks means
+   13 of ordinary questions plus a 7-mark method question, and the spinner could not go below 7 when ticked)?
+2. **Unticked behaviour.** With the box unticked, may a method question still turn up in the middle of Paper 6 as an
+   ordinary question, as it can today? (My assumption: yes, nothing changes.)
+3. **Stricter definition.** OK to switch both the wizard and Make alternatives to the single-part, 6 to 8 mark rule
+   (replacing the skills-tag guess)?
+4. **Pre-filling the variant bank.** Which option: A (about $50), B, C, or D (nothing up front)? Running the free bank
+   count first would give an exact figure.
