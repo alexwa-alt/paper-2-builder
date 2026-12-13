@@ -1,0 +1,1186 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 12,
+   "applicable": 10,
+   "not_applicable": {
+    "Chromosome number is biological fact; the question is conceptual, with no input ": 1,
+    "Answer relies on biological reasoning (diploid zygote) not arithmetic on given n": 1
+   },
+   "got_enough": 10,
+   "variants_written": 26,
+   "variants_ok": 19,
+   "solver_agree": 19,
+   "solver_uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0.228,
+   "reasons": [
+    [
+     "duplicate of another variant",
+     4
+    ],
+    [
+     "solver: Options A-D are printed twice, but this does not change the answer.",
+     2
+    ],
+    [
+     "the correct answer is (almost) the same number as the original's",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants_written": 0,
+   "variants_ok": 0,
+   "solver_agree": 0,
+   "solver_uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "q136",
+   "original": {
+    "stem": "The diameter of an egg cell from a frog is 2.5 mm.\n\nThe diameter of an egg cell from a human is 120 μm.\n\nWhich value shows approximately how many times larger an egg cell from a frog is than an egg cell from a human?",
+    "options": [
+     "×2",
+     "×21",
+     "×48",
+     "×300"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0438,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The diameter of an egg cell from a frog is 2.0 mm.\n\nThe diameter of an egg cell from a human is 80 μm.\n\nWhich value shows approximately how many times larger an egg cell from a frog is than an egg cell from a human?",
+     "options": [
+      "×2.5",
+      "×25",
+      "×40",
+      "×160"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "f",
+       "old": 2.5,
+       "new": 2.0,
+       "unit": "mm"
+      },
+      {
+       "name": "h",
+       "old": 120.0,
+       "new": 80.0,
+       "unit": "μm"
+      }
+     ],
+     "expression": "f*1000/h",
+     "base": "8e56639cf6f6",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: corrected after the checks found: the correct answer is (almost) the same number as the original's"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The diameter of an egg cell from a frog is 3.5 mm.\n\nThe diameter of an egg cell from a human is 140 μm.\n\nWhich value shows approximately how many times larger an egg cell from a frog is than an egg cell from a human?",
+     "options": [
+      "×2.5",
+      "×25",
+      "×40",
+      "×490"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "f",
+       "old": 2.5,
+       "new": 3.5,
+       "unit": "mm"
+      },
+      {
+       "name": "h",
+       "old": 120.0,
+       "new": 140.0,
+       "unit": "μm"
+      }
+     ],
+     "expression": "f*1000/h",
+     "base": "8e56639cf6f6",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: corrected after the checks found: the correct answer is (almost) the same number as the original's"
+     ],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "8e56639cf6f6",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q151",
+   "original": {
+    "stem": "The length of a specimen in a photograph is 45 mm. Its actual length is 25 mm.\n\nWhat is the magnification of the photograph?",
+    "options": [
+     "×0.6",
+     "×1.6",
+     "×1.8",
+     "×1125"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0322,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The length of a specimen in a photograph is 72 mm. Its actual length is 30 mm.\n\nWhat is the magnification of the photograph?",
+     "options": [
+      "×0.4",
+      "×2.1",
+      "×2.4",
+      "×2160"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 45.0,
+       "new": 72.0,
+       "unit": "mm"
+      },
+      {
+       "name": "a",
+       "old": 25.0,
+       "new": 30.0,
+       "unit": "mm"
+      }
+     ],
+     "expression": "p/a",
+     "base": "2b4cdfda75aa",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: corrected after the checks found: the expression gives 4 for the new values, but the correct option shows 45"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The length of a specimen in a photograph is 72 mm. Its actual length is 30 mm.\n\nWhat is the magnification of the photograph?",
+     "options": [
+      "×0.4",
+      "×2.0",
+      "×2.4",
+      "×2160"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 45.0,
+       "new": 72.0,
+       "unit": "mm"
+      },
+      {
+       "name": "a",
+       "old": 25.0,
+       "new": 30.0,
+       "unit": "mm"
+      }
+     ],
+     "expression": "p/a",
+     "base": "2b4cdfda75aa",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [
+      "check: corrected after the checks found: the expression gives 2.5 for the new values, but the correct option shows 36"
+     ],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The length of a specimen in a photograph is 78 mm. Its actual length is 30 mm.\n\nWhat is the magnification of the photograph?",
+     "options": [
+      "×0.4",
+      "×2.1",
+      "×2.6",
+      "×2340"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 45.0,
+       "new": 78.0,
+       "unit": "mm"
+      },
+      {
+       "name": "a",
+       "old": 25.0,
+       "new": 30.0,
+       "unit": "mm"
+      }
+     ],
+     "expression": "p/a",
+     "base": "2b4cdfda75aa",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: corrected after the checks found: the expression gives 4 for the new values, but the correct option shows 54"
+     ],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "2b4cdfda75aa",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q227",
+   "original": {
+    "stem": "In a length of DNA, 20% of the bases were T.\n\nWhat is the percentage of base G in this length of DNA?",
+    "options": [
+     "10%",
+     "20%",
+     "30%",
+     "80%"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0228,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "In a length of DNA, 16% of the bases were T.\n\nWhat is the percentage of base G in this length of DNA?",
+     "options": [
+      "8%",
+      "16%",
+      "34%",
+      "84%"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "T",
+       "old": 20.0,
+       "new": 16.0,
+       "unit": "%"
+      }
+     ],
+     "expression": "50-T",
+     "base": "557c59e570a2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: corrected after the checks found: the correct option moved to another letter"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "In a length of DNA, 15% of the bases were T.\n\nWhat is the percentage of base G in this length of DNA?",
+     "options": [
+      "15%",
+      "20%",
+      "35%",
+      "85%"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "T",
+       "old": 20.0,
+       "new": 15.0,
+       "unit": "%"
+      }
+     ],
+     "expression": "(100-2*T)/2",
+     "base": "557c59e570a2",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: corrected after the checks found: the correct option moved to another letter"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "In a length of DNA, 16% of the bases were T.\n\nWhat is the percentage of base G in this length of DNA?",
+     "options": [
+      "8%",
+      "16%",
+      "34%",
+      "84%"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "T",
+       "old": 20.0,
+       "new": 16.0,
+       "unit": "%"
+      }
+     ],
+     "expression": "50-T",
+     "base": "557c59e570a2",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [
+      "check: corrected after the checks found: the correct option moved to another letter"
+     ],
+     "solve": "",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "557c59e570a2",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q1060",
+   "original": {
+    "stem": "Pangolins are mammals. One species of pangolin has 40 chromosomes per body cell. How many chromosomes will a sperm cell from this species of pangolin have?",
+    "options": [
+     "10",
+     "20",
+     "40",
+     "50"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0098,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "Pangolins are mammals. One species of pangolin has 32 chromosomes per body cell. How many chromosomes will a sperm cell from this species of pangolin have?",
+     "options": [
+      "8",
+      "16",
+      "32",
+      "42"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 40.0,
+       "new": 32.0,
+       "unit": ""
+      }
+     ],
+     "expression": "n/2",
+     "base": "9bf5f555752e",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: corrected after the checks found: no quantity changed by at least 10%"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "Pangolins are mammals. One species of pangolin has 48 chromosomes per body cell. How many chromosomes will a sperm cell from this species of pangolin have?",
+     "options": [
+      "12",
+      "24",
+      "48",
+      "58"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 40.0,
+       "new": 48.0,
+       "unit": ""
+      }
+     ],
+     "expression": "n/2",
+     "base": "9bf5f555752e",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "9bf5f555752e",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1078",
+   "original": {
+    "stem": "The diploid number in Ovis aries (sheep) is 54.\n\nHow many chromosomes will there be in a zygote of this species?",
+    "options": [
+     "0",
+     "27",
+     "54",
+     "108"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0009,
+   "applicable": false,
+   "reason": "Chromosome number is biological fact; the question is conceptual, with no input values to change by calculation.",
+   "variants": [],
+   "control": null,
+   "base": "67956d0a63e2"
+  },
+  {
+   "kind": "numbers",
+   "id": "q1110",
+   "original": {
+    "stem": "Before meiosis takes place, a cell has 24 chromosomes.\n\nHow many chromosomes will be found in each of the cells that are produced by meiosis?",
+    "options": [
+     "6",
+     "12",
+     "24",
+     "48"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0055,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "Before meiosis takes place, a cell has 16 chromosomes.\n\nHow many chromosomes will be found in each of the cells that are produced by meiosis?",
+     "options": [
+      "4",
+      "8",
+      "16",
+      "32"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 24.0,
+       "new": 16.0,
+       "unit": ""
+      }
+     ],
+     "expression": "n/2",
+     "base": "0643c80f639e",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "Before meiosis takes place, a cell has 40 chromosomes.\n\nHow many chromosomes will be found in each of the cells that are produced by meiosis?",
+     "options": [
+      "10",
+      "20",
+      "40",
+      "80"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 24.0,
+       "new": 40.0,
+       "unit": ""
+      }
+     ],
+     "expression": "n/2",
+     "base": "0643c80f639e",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "0643c80f639e",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1123",
+   "original": {
+    "stem": "The diploid number for mice is 40 chromosomes.\n\nHow many chromosomes will be in a mouse cell formed by meiosis?",
+    "options": [
+     "10",
+     "20",
+     "40",
+     "80"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0129,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The diploid number for chimpanzees is 48 chromosomes.\n\nHow many chromosomes will be in a chimpanzee cell formed by meiosis?",
+     "options": [
+      "12",
+      "24",
+      "48",
+      "96"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 40.0,
+       "new": 48.0,
+       "unit": "chromosomes"
+      }
+     ],
+     "expression": "d/2",
+     "base": "93ac65d638ec",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: corrected after the checks found: no quantity changed by at least 10%"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The diploid number for rabbits is 44 chromosomes.\n\nHow many chromosomes will be in a rabbit cell formed by meiosis?",
+     "options": [
+      "11",
+      "22",
+      "44",
+      "88"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 40.0,
+       "new": 44.0,
+       "unit": "chromosomes"
+      }
+     ],
+     "expression": "d/2",
+     "base": "93ac65d638ec",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "93ac65d638ec",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1125",
+   "original": {
+    "stem": "Cell X contains 16 chromosomes. It divides by meiosis.\n\nHow many chromosomes do each of the new cells contain?",
+    "options": [
+     "4",
+     "8",
+     "16",
+     "32"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0054,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "Cell X contains 24 chromosomes. It divides by meiosis.\n\nHow many chromosomes do each of the new cells contain?",
+     "options": [
+      "6",
+      "12",
+      "24",
+      "48"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 16.0,
+       "new": 24.0,
+       "unit": "chromosomes"
+      }
+     ],
+     "expression": "n/2",
+     "base": "6c6e340858c7",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "Cell X contains 40 chromosomes. It divides by meiosis.\n\nHow many chromosomes do each of the new cells contain?",
+     "options": [
+      "10",
+      "20",
+      "40",
+      "80"
+     ],
+     "answer": "B",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "n",
+       "old": 16.0,
+       "new": 40.0,
+       "unit": "chromosomes"
+      }
+     ],
+     "expression": "n/2",
+     "base": "6c6e340858c7",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "6c6e340858c7",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q1179",
+   "original": {
+    "stem": "An alligator has 32 chromosomes in each of the cells of its nose.\n\nHow many chromosomes will an alligator zygote contain?",
+    "options": [
+     "16",
+     "32",
+     "46",
+     "64"
+    ],
+    "answer": "B"
+   },
+   "usd": 0.0011,
+   "applicable": false,
+   "reason": "Answer relies on biological reasoning (diploid zygote) not arithmetic on given numbers; options are not computed from changeable inputs.",
+   "variants": [],
+   "control": null,
+   "base": "f2464113840c"
+  },
+  {
+   "kind": "numbers",
+   "id": "q2341",
+   "original": {
+    "stem": "It is estimated that 90% of the energy which flows through living organisms in a food chain is lost between one trophic level and the next.\n\nThe producers in a food chain contain 1000 units of energy.\n\nHow many units will reach the quaternary consumers in the food chain?",
+    "options": [
+     "0.1 units",
+     "1 unit",
+     "10 units",
+     "100 units"
+    ],
+    "answer": "A"
+   },
+   "usd": 0.0144,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "It is estimated that 80% of the energy which flows through living organisms in a food chain is lost between one trophic level and the next.\n\nThe producers in a food chain contain 5000 units of energy.\n\nHow many units will reach the quaternary consumers in the food chain?",
+     "options": [
+      "8 units",
+      "40 units",
+      "200 units",
+      "1000 units"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 90.0,
+       "new": 80.0,
+       "unit": "%"
+      },
+      {
+       "name": "E",
+       "old": 1000.0,
+       "new": 5000.0,
+       "unit": "units"
+      }
+     ],
+     "expression": "E*(1-p/100)**4",
+     "base": "0d2ef8e37d0d",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "It is estimated that 75% of the energy which flows through living organisms in a food chain is lost between one trophic level and the next.\n\nThe producers in a food chain contain 6400 units of energy.\n\nHow many units will reach the quaternary consumers in the food chain?",
+     "options": [
+      "25 units",
+      "100 units",
+      "400 units",
+      "1600 units"
+     ],
+     "answer": "A",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "p",
+       "old": 90.0,
+       "new": 75.0,
+       "unit": "%"
+      },
+      {
+       "name": "E",
+       "old": 1000.0,
+       "new": 6400.0,
+       "unit": "units"
+      }
+     ],
+     "expression": "E*(1-p/100)**4",
+     "base": "0d2ef8e37d0d",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    }
+   ],
+   "control": true,
+   "base": "0d2ef8e37d0d",
+   "calls": 1
+  },
+  {
+   "kind": "numbers",
+   "id": "q3469",
+   "original": {
+    "stem": "The length of an insect in a diagram is 150 mm.\n\nThe magnification of the diagram is ×20.\n\nWhat is the actual length of the insect?",
+    "options": [
+     "0.13 mm",
+     "3.0 mm",
+     "7.5 mm",
+     "130 mm"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0421,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "The length of an insect in a diagram is 180 mm.\n\nThe magnification of the diagram is ×25.\n\nWhat is the actual length of the insect?",
+     "options": [
+      "0.14 mm",
+      "4.5 mm",
+      "7.2 mm",
+      "155 mm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "L",
+       "old": 150.0,
+       "new": 180.0,
+       "unit": "mm"
+      },
+      {
+       "name": "M",
+       "old": 20.0,
+       "new": 25.0,
+       "unit": ""
+      }
+     ],
+     "expression": "L/M",
+     "base": "103fbf94c122",
+     "prompt_v": 1,
+     "problems": [
+      "the correct answer is (almost) the same number as the original's"
+     ],
+     "notes": [],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "The length of an insect in a diagram is 168 mm.\n\nThe magnification of the diagram is ×24.\n\nWhat is the actual length of the insect?",
+     "options": [
+      "0.14 mm",
+      "4.0 mm",
+      "7.0 mm",
+      "144 mm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "L",
+       "old": 150.0,
+       "new": 168.0,
+       "unit": "mm"
+      },
+      {
+       "name": "M",
+       "old": 20.0,
+       "new": 24.0,
+       "unit": ""
+      }
+     ],
+     "expression": "L/M",
+     "base": "103fbf94c122",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: corrected after the checks found: the correct option moved to another letter"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The length of an insect in a diagram is 180 mm.\n\nThe magnification of the diagram is ×30.\n\nWhat is the actual length of the insect?",
+     "options": [
+      "0.17 mm",
+      "5.4 mm",
+      "6.0 mm",
+      "150 mm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "L",
+       "old": 150.0,
+       "new": 180.0,
+       "unit": "mm"
+      },
+      {
+       "name": "M",
+       "old": 20.0,
+       "new": 30.0,
+       "unit": ""
+      }
+     ],
+     "expression": "L/M",
+     "base": "103fbf94c122",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [
+      "check: corrected after the checks found: the correct option moved to another letter"
+     ],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "The length of an insect in a diagram is 180 mm.\n\nThe magnification of the diagram is ×15.\n\nWhat is the actual length of the insect?",
+     "options": [
+      "0.083 mm",
+      "2.7 mm",
+      "12 mm",
+      "165 mm"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "L",
+       "old": 150.0,
+       "new": 180.0,
+       "unit": "mm"
+      },
+      {
+       "name": "M",
+       "old": 20.0,
+       "new": 15.0,
+       "unit": ""
+      }
+     ],
+     "expression": "L/M",
+     "base": "103fbf94c122",
+     "prompt_v": 1,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "notes": [
+      "check: corrected after the checks found: the correct option moved to another letter"
+     ],
+     "solve": "agree",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "103fbf94c122",
+   "calls": 2
+  },
+  {
+   "kind": "numbers",
+   "id": "q3543",
+   "original": {
+    "stem": "In ideal conditions, one species of bacterium can grow and divide every 15 minutes.\n\nIf one bacterium starts to grow and divide, what would be the increase in the number of bacteria after 90 minutes?",
+    "options": [
+     "16",
+     "32",
+     "63",
+     "127"
+    ],
+    "answer": "C"
+   },
+   "usd": 0.0367,
+   "applicable": true,
+   "reason": "",
+   "variants": [
+    {
+     "kind": "numbers",
+     "stem": "In ideal conditions, one species of bacterium can grow and divide every 20 minutes.\n\nIf one bacterium starts to grow and divide, what would be the increase in the number of bacteria after 160 minutes?\nA  64\nB  128\nC  255\nD  511",
+     "options": [
+      "64",
+      "128",
+      "255",
+      "511"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 15.0,
+       "new": 20.0,
+       "unit": "minutes"
+      },
+      {
+       "name": "t",
+       "old": 90.0,
+       "new": 160.0,
+       "unit": "minutes"
+      }
+     ],
+     "expression": "2**(t/d)-1",
+     "base": "59cf8c117202",
+     "prompt_v": 1,
+     "problems": [
+      "solver: Options A-D are printed twice, but this does not change the answer."
+     ],
+     "notes": [
+      "the wording changed a lot, not just the numbers",
+      "the wording changed a lot, not just the numbers",
+      "check: corrected after the checks found: the correct answer is (almost) the same number as the original's"
+     ],
+     "solve": "problem",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "In ideal conditions, one species of bacterium can grow and divide every 30 minutes.\n\nIf one bacterium starts to grow and divide, what would be the increase in the number of bacteria after 150 minutes?\nA  10\nB  32\nC  31\nD  63",
+     "options": [
+      "10",
+      "32",
+      "31",
+      "63"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "d",
+       "old": 15.0,
+       "new": 30.0,
+       "unit": "minutes"
+      },
+      {
+       "name": "t",
+       "old": 90.0,
+       "new": 150.0,
+       "unit": "minutes"
+      }
+     ],
+     "expression": "2**(t/d)-1",
+     "base": "59cf8c117202",
+     "prompt_v": 1,
+     "problems": [
+      "solver: Options A-D are printed twice, but this does not change the answer."
+     ],
+     "notes": [
+      "the wording changed a lot, not just the numbers"
+     ],
+     "solve": "problem",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "In ideal conditions, one species of bacterium can grow and divide every 20 minutes.\n\nIf one bacterium starts to grow and divide, what would be the increase in the number of bacteria after 160 minutes?",
+     "options": [
+      "64",
+      "128",
+      "255",
+      "511"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "t",
+       "old": 90.0,
+       "new": 160.0,
+       "unit": "minutes"
+      },
+      {
+       "name": "d",
+       "old": 15.0,
+       "new": 20.0,
+       "unit": "minutes"
+      }
+     ],
+     "expression": "2**(t/d)-1",
+     "base": "59cf8c117202",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [
+      "check: corrected after the checks found: the correct answer is (almost) the same number as the original's"
+     ],
+     "solve": "",
+     "ok": false
+    },
+    {
+     "kind": "numbers",
+     "stem": "In ideal conditions, one species of bacterium can grow and divide every 10 minutes.\n\nIf one bacterium starts to grow and divide, what would be the increase in the number of bacteria after 80 minutes?",
+     "options": [
+      "16",
+      "128",
+      "255",
+      "511"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "t",
+       "old": 90.0,
+       "new": 80.0,
+       "unit": "minutes"
+      },
+      {
+       "name": "d",
+       "old": 15.0,
+       "new": 10.0,
+       "unit": "minutes"
+      }
+     ],
+     "expression": "2**(t/d)-1",
+     "base": "59cf8c117202",
+     "prompt_v": 1,
+     "problems": [],
+     "notes": [],
+     "solve": "agree",
+     "ok": true
+    },
+    {
+     "kind": "numbers",
+     "stem": "In ideal conditions, one species of bacterium can grow and divide every 20 minutes.\n\nIf one bacterium starts to grow and divide, what would be the increase in the number of bacteria after 160 minutes?",
+     "options": [
+      "64",
+      "128",
+      "255",
+      "511"
+     ],
+     "answer": "C",
+     "setting": "",
+     "quantities": [
+      {
+       "name": "t",
+       "old": 90.0,
+       "new": 160.0,
+       "unit": "minutes"
+      },
+      {
+       "name": "d",
+       "old": 15.0,
+       "new": 20.0,
+       "unit": "minutes"
+      }
+     ],
+     "expression": "2**(t/d)-1",
+     "base": "59cf8c117202",
+     "prompt_v": 1,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "notes": [
+      "check: corrected after the checks found: the correct answer is (almost) the same number as the original's"
+     ],
+     "solve": "",
+     "ok": false
+    }
+   ],
+   "control": true,
+   "base": "59cf8c117202",
+   "calls": 2
+  }
+ ],
+ "usd": 0.2276
+}
