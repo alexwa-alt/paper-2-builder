@@ -328,6 +328,8 @@
 
   // ------------------------------------------------------------ staff home (hub.js)
   // What the home cards can ask of this page. Each wizard calls these instead of touching the page itself.
+  let subjectsLoaded;
+  const subjectsReady = new Promise((r) => { subjectsLoaded = r; });
   const hubHost = {
     browse: () => showHub(false),
     async reviewBanks() {
@@ -344,7 +346,131 @@
       showSplash(false);
       await enterReview(bankKey);
     },
+    // ---- Build a test wizard (wz-build.js). It fills in the ordinary builder's controls and presses its buttons.
+    ready: () => subjectsReady,                       // resolves once start-up has loaded every subject's papers
+    subjects: () => state.subjects.filter((s) => s.banks.some((b) => b.ready)).map((s) => ({ key: s.key, name: s.name })),
+    catalog: buildCatalog,
+    supply: buildSupply,
+    estimate: buildEstimate,
+    build: buildQuickDraft,
   };
+
+  // Make the page ready to build for one subject: the subject chosen, every one of its papers loaded, and no browsing
+  // filters left over from before (the wizard asks for everything it needs itself).
+  async function buildReady(subjectKey) {
+    if (state.review) await exitReview(false);
+    if (!state.subject || state.subject.key !== subjectKey) await chooseSubject(subjectKey);
+    for (const b of state.available) if (!state.cache[b.key]) await loadBank(b);
+    if (!treeKey || !state.cache[treeKey]) buildUnitTree();
+  }
+  // Tick the topics (chapter numbers; null for the whole syllabus) in the builder's topic list.
+  function buildTick(chapters) {
+    const want = chapters ? new Set(chapters.map(String)) : null;
+    document.querySelectorAll("#u-topics [data-usec]").forEach((b) => { b.checked = !want || want.has(b.dataset.usec.split(".")[0]); });
+    syncUnitChapterBoxes();
+    $("#u-tier").value = "";
+    state.f = emptyFilters();
+    $("#f-text").value = "";
+  }
+  async function buildCatalog(subjectKey) {
+    await buildReady(subjectKey);
+    const data = state.cache[treeKey];
+    const counts = {};
+    data.questions.forEach((q) => { if (!q.reserved || state.staff) counts[q.effSection] = (counts[q.effSection] || 0) + 1; });
+    const chapters = data.chapters.map((ch) => {
+      const secs = liveSections(treeKey).filter((x) => String(x.chapter) === String(ch.num));
+      return { num: String(ch.num), title: ch.title, count: secs.reduce((n, x) => n + (counts[x.code] || 0), 0), live: secs.length };
+    }).filter((c) => c.live).map(({ live, ...c }) => c);
+    return { chapters, papers: Object.fromEntries(PAPER_KINDS.map((k) => [k, !!bankForKind(k)])) };
+  }
+  // What the chosen topics hold: questions for Paper 2, marks for Papers 4 and 6, and the method questions.
+  function buildSupply(subjectKey, chapters) {
+    const none = { p2: 0, p4: 0, p6: 0, method: { count: 0, marks: [] } };
+    if (!state.subject || state.subject.key !== subjectKey || !treeKey) return none;
+    buildTick(chapters);
+    const out = { ...none, method: { count: 0, marks: [] } };
+    for (const k of PAPER_KINDS) {
+      const b = bankForKind(k);
+      if (b && state.cache[b.key]) out[k] = UnitTest.capacity(unitPoolFor(b), bankKind(b));
+    }
+    const b6 = bankForKind("p6");
+    if (b6 && state.cache[b6.key]) {
+      const methods = unitPoolFor(b6).filter(AltTests.isMethod);
+      out.method = { count: methods.length, marks: methods.map((q) => q.tag.marks) };
+    }
+    return out;
+  }
+  // Total marks and exam time for the sizes asked for, with the method question's marks added to Paper 6.
+  function buildEstimate(subjectKey, sizes, methodMarks) {
+    const secs = [];
+    for (const k of PAPER_KINDS) {
+      const b = bankForKind(k), extra = k === "p6" ? methodMarks || 0 : 0;
+      if (!b || !(sizes[k] > 0 || extra)) continue;
+      secs.push({ bank: b, count: k === "p2" ? sizes[k] : 1, marks: k === "p2" ? sizes[k] : sizes[k] + extra });
+    }
+    return { marks: secs.reduce((n, x) => n + x.marks, 0), minutes: Timing.minutesForSections(secs), papers: secs.length };
+  }
+  // The quick draft: the ordinary builder's paper (End-of-unit test way), then the method question on the end.
+  async function buildQuickDraft(spec) {
+    await buildReady(spec.subject);
+    buildTick(spec.chapters);
+    $("#u-unseen").checked = !!spec.unseen;
+    PAPER_KINDS.forEach((k) => { stepEl(k).value = spec.sizes[k] || 0; });
+    const anySize = PAPER_KINDS.some((k) => spec.sizes[k] > 0);
+    const earlier = undoPaper;
+    if (anySize) {
+      await buildPaper(false, false);
+      if (undoPaper === earlier) return { ok: false, message: autoMsgText() || "The quick draft could not be built." };
+    }
+    let message = anySize ? autoMsgText() : "";
+    if (spec.method) {
+      const m = await addMethodQuestion(anySize);
+      if (m) message = `${message} ${m}`.trim();
+      else message = `${message} No method question was available, so the paper has none.`.trim();
+    }
+    if (spec.title) {
+      $("#p-title").value = spec.title;
+      $("#p-title").dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    refreshUnitBox();
+    return { ok: true, message, marks: totalMarksOnScreen(), minutes: 0 };
+  }
+  // The message the builder left under its button, without the Undo / extra-action buttons.
+  function autoMsgText() {
+    const m = $("#auto-msg").cloneNode(true);
+    m.querySelectorAll("button").forEach((x) => x.remove());
+    return m.textContent.replace(/\s+/g, " ").trim();
+  }
+  const totalMarksOnScreen = () => aiParts().reduce((n, p) => n + PaperPDF.totalMarks(p.ids.map((id) => bankQuestion(p.bank.key, id)).filter(Boolean), bankKind(p.bank)), 0);
+  // Put one method question last in the test: from the ticked topics if there is one, else from any topic.
+  async function addMethodQuestion(hasPaper) {
+    const b6 = bankForKind("p6");
+    if (!b6) return "";
+    const parts = hasPaper ? aiParts() : [];
+    const chosen = new Set(parts.filter((p) => p.bank.key === b6.key).flatMap((p) => p.ids));
+    let pool = unitPoolFor(b6).filter((q) => AltTests.isMethod(q) && !chosen.has(q.id)), elsewhere = false;
+    if (!pool.length) {
+      pool = unitBase(state.cache[b6.key].questions, true, false).filter((q) => AltTests.isMethod(q) && !chosen.has(q.id));
+      elsewhere = true;
+    }
+    if (!pool.length) return "";
+    const avoid = avoidFor(b6.key), fresh = pool.filter((q) => !avoid || !avoid.has(q.id));
+    const q = pickOne(fresh.length ? fresh : pool);
+    const sections = {};
+    parts.forEach((p) => { sections[p.bank.key] = p.ids.slice(); });
+    (sections[b6.key] = sections[b6.key] || []).push(q.id);
+    if (!hasPaper) undoPaper = snapshot();
+    if (Object.keys(sections).length > 1) openMixed(sections, $("#p-title").value || `Test: ${unitName()}`);
+    else {
+      if (inMixed()) showMixed(false);
+      if (state.bank.key !== b6.key) await switchBank(b6.key);
+      state.paper = sections[b6.key];
+      if (!hasPaper) $("#p-title").value = `Method question: ${unitName() || "whole syllabus"}`;
+      paperChanged();
+    }
+    if (unitRun) unitRun.used.add(`${b6.key}|${q.id}`);
+    return `It ends with a ${q.tag.marks}-mark method question${elsewhere ? " from another topic (none on your topics was free)" : ""}.`;
+  }
 
   // The staff home screen (staff only). It is left out when they chose "straight to the Question Bank" last time.
   function showHub(show) {
@@ -2792,6 +2918,7 @@
     for (const s of state.subjects) {
       for (const b of s.banks) b.ready = !!(await loadBank(b));
     }
+    subjectsLoaded();
     wireFilters();
     wireResults();
     wirePaper();

@@ -81,7 +81,7 @@ const vis = (page, sel) => page.locator(sel).first().isVisible();
   eq(await vis(page, "#landing"), false, "landing is gone after login");
   eq(await page.locator("#hub-title").innerText(), "What do you want to do?", "hub heading");
   const cards = await page.locator(".hub-card").evaluateAll((els) => els.map((e) => [e.dataset.card, e.disabled]));
-  eq(cards, [["build-test", true], ["quick-quiz", true], ["generate", true], ["review", false], ["browse", false]], "cards, in order; planned ones are disabled");
+  eq(cards, [["build-test", false], ["quick-quiz", true], ["generate", true], ["review", false], ["browse", false]], "cards, in order; the planned ones are disabled");
   await shot(page, "1-hub");
   await page.click('[data-card="browse"]');
   eq(await vis(page, "#hub"), false, "Browse the Question Bank closes the hub");

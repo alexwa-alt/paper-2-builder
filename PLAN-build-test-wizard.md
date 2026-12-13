@@ -386,4 +386,11 @@ None at the moment. Questions 1 to 4 of the previous round are answered in "Deci
   `site/wizard.js` now shows it: a status strip with a bar per job and a "spent so far" line, a gate on any screen
   that `needs` a job (with an optional escape such as "Use the quick draft instead"), and jobs that carry on when the
   wizard is closed. Tested with fake jobs in Node (fake clock) and in a real browser.
-- Next: step 2, the wizard shell with Phase A, the three-spinner size screen, the method question and the quick draft (no AI).
+- **Step 2, the wizard shell and quick draft (no AI): done.** `site/wz-build.js` is the "Build a test" card:
+  subject, topics (this screen waits for the subject's questions to load, which starts when the subject is chosen, so it
+  uses the new background-task layer), the three spinners with the method-question tick box (live total, time and
+  supply), a few last choices (prefer unseen questions, title) and a summary. Pressing the last button fills in the
+  ordinary builder's controls and builds the quick draft into "Your paper"; the method question is then added on the end
+  (from the chosen topics if one is free, else from any topic). Not yet in: the "several classes" question, AI build,
+  variants (steps 3 and 4).
+- Next: step 3, the AI build (Job 1) with the filler screens and the join screen.

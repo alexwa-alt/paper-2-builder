@@ -117,6 +117,13 @@ A **method question** is a Paper 6 question that asks the student to plan an exp
 `site/wizard.js` draws full-screen, step-by-step helpers ("wizards") for staff tasks. A wizard is a plain definition (its steps, the fields on each step, which steps to skip, what to do at the end), and the engine supplies the screen, Back and Next, the progress bar, answer checking, keyboard and focus handling, and saved progress (in the browser, so a closed tab loses nothing). The definition format is documented at the top of the file. The step logic (`Wizard.createMachine`) has no page code and is tested in Node by `tests/wizard_check.mjs`; the page part is tested in a real browser by `tests/wizard_dom_check.mjs` (skipped when Playwright is not installed). The staff home screen (`site/hub.js`) lists the wizards; each is defined in its own `wz-*.js` file and added with `Hub.register()`.
 
 
+### The "Build a test" wizard (`site/wz-build.js`)
+
+The first card on the staff home. It asks for the subject, the topics, and a size for each paper (three number boxes:
+Paper 2 questions, Paper 4 marks, Paper 6 marks, plus a tick box to end with a method question), then builds the
+quick draft (the ordinary builder's paper, with no AI) into the "Your paper" panel. More than one paper above zero makes
+a mixed test. The AI build and variants are planned next (see `PLAN-build-test-wizard.md`).
+
 ### Background tasks in a wizard
 
 A wizard definition can list slow jobs (for example an AI build that takes about three minutes) under `tasks`, and
