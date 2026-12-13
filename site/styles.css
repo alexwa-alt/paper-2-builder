@@ -695,3 +695,70 @@ kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4p
 .rev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
 .rev-actions { position: sticky; bottom: 0; background: #fff; padding: .6rem 0; display: flex; gap: .5rem; flex-wrap: wrap; }
 @media (max-width: 800px) { .rev-grid { grid-template-columns: 1fr; } }
+
+/* ---------- wizard (site/wizard.js): a full-screen, step-by-step helper */
+.wiz {
+  position: fixed; inset: 0; z-index: 44;
+  background: var(--bg); overflow-y: auto;
+  display: flex; justify-content: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 1rem) 1rem calc(env(safe-area-inset-bottom, 0px) + 1rem);
+}
+body.wizard-open { overflow: hidden; }
+.wiz-inner { width: min(780px, 100%); display: flex; flex-direction: column; gap: 1.25rem; min-height: min-content; }
+.wiz-head { display: grid; gap: .5rem; padding-top: .5rem; }
+.wiz-kicker { margin: 0; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
+.wiz-bar { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.wiz-bar li { flex: 1; height: 8px; border-radius: 4px; background: var(--rule); }
+.wiz-bar li.is-done { background: var(--accent); opacity: .55; }
+.wiz-bar li.is-current { background: var(--accent); }
+.wiz-count { margin: 0; color: var(--muted); font-size: .9rem; }
+.wiz-body {
+  background: var(--panel); border: 1px solid var(--rule); border-top: 6px solid var(--accent); border-radius: 10px;
+  padding: 1.5rem 1.5rem 1.75rem; display: grid; gap: 1rem; align-content: start; flex: 1 1 auto;
+}
+.wiz-title { font-size: clamp(1.5rem, 4vw, 2rem); outline: none; }
+.wiz-help { margin: 0; color: var(--muted); font-size: 1.05rem; }
+.wiz-notice { margin: 0; padding: .5rem .75rem; border-radius: var(--radius); background: var(--bg); font-size: .9rem; }
+.wiz-notice button, .wiz-bulk button { padding: .15rem .5rem; }
+.wiz-fields { display: grid; gap: 1.25rem; }
+.wiz-field { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: .4rem; }
+.wiz-label { font-weight: 700; padding: 0; margin: 0; }
+.wiz-hint { margin: 0; }
+.wiz-field-error, .wiz-error p { margin: 0; color: #b3261e; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .wiz-field-error, .wiz-error p { color: #ff9a92; } }
+.wiz-error:empty { display: none; }
+.wiz-options.is-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .75rem; }
+.wiz-options.is-list { display: grid; gap: .5rem; }
+.wiz-option {
+  display: flex; gap: .65rem; align-items: flex-start; padding: .8rem .9rem; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: var(--radius); background: var(--panel);
+}
+.wiz-option:hover { border-color: var(--accent); }
+.wiz-option:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--bg); }
+.wiz-option:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wiz-option input { margin-top: .25rem; flex: none; }
+.wiz-option-text { display: grid; gap: .15rem; }
+.wiz-option-label { font-weight: 700; }
+.wiz-inline { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.wiz-field input[type=text], .wiz-field input[type=number], .wiz-field select, .wiz-field textarea {
+  width: 100%; max-width: 32rem; font-size: 1.05rem; padding: .55rem .65rem;
+}
+.wiz-inline input[type=number] { width: 9rem; }
+.wiz-field textarea { border: 1px solid var(--rule); background: var(--panel); border-radius: var(--radius); font: inherit; max-width: none; }
+.wiz-field [aria-invalid=true] { border-color: #b3261e; }
+.wiz-toggle { display: flex; gap: .6rem; align-items: center; cursor: pointer; }
+.wiz-note { margin: 0; padding: .7rem .9rem; border-radius: var(--radius); background: var(--bg); border-left: 4px solid var(--accent); }
+.wiz-note.is-warn { border-left-color: #b26a00; }
+.wiz-summary { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.25rem; margin: 0; }
+.wiz-summary dt { color: var(--muted); }
+.wiz-summary dd { margin: 0; font-weight: 600; }
+.wiz-foot { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding-bottom: .5rem; }
+.wiz-gap { flex: 1 1 auto; }
+.wiz-foot button { min-height: 2.6rem; padding: .5rem 1.1rem; }
+.wiz-saved { white-space: nowrap; }
+@media (max-width: 520px) {
+  .wiz-body { padding: 1.1rem 1rem 1.25rem; }
+  .wiz-saved { display: none; }
+  .wiz-foot .wiz-next { flex: 1 1 8rem; }
+}
+.wiz-bulk { display: flex; gap: .5rem; margin: 0; }

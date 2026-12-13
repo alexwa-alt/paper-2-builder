@@ -108,6 +108,10 @@ The compiled PDFs above are sorted by topic. Cambridge's own papers are not: eac
 - Links include the bank, e.g. `…/#biology-p6`, so you can bookmark one.
 - **Help icons.** The small round **?** beside filters, paper options and the staff tools explains that control: hover over it with a mouse, or tap it on a tablet or phone (tap again, press Escape or click elsewhere to close it). The wording lives in `site/index.html` (and the staff tools' form in `site/staff.js`), so it can be changed without touching the code. To add one, put `<span class="help" data-help="What it does.">Name</span>` after a label's text; a blank line inside `data-help` starts a new paragraph. `site/help.js` does the rest.
 
+## The wizard engine (for developers)
+
+`site/wizard.js` draws full-screen, step-by-step helpers ("wizards") for staff tasks. A wizard is a plain definition (its steps, the fields on each step, which steps to skip, what to do at the end), and the engine supplies the screen, Back and Next, the progress bar, answer checking, keyboard and focus handling, and saved progress (in the browser, so a closed tab loses nothing). The definition format is documented at the top of the file. The step logic (`Wizard.createMachine`) has no page code and is tested in Node by `tests/wizard_check.mjs`; the page part is tested in a real browser by `tests/wizard_dom_check.mjs` (skipped when Playwright is not installed). No wizard uses it yet.
+
 ## Settings (`config.yaml`)
 
 - `gemini.model`: the Gemini model used. Free-tier models change; see the [Gemini models page](https://ai.google.dev/gemini-api/docs/models).
