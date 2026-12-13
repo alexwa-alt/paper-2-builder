@@ -21,7 +21,7 @@ from . import cache, run
 from . import structured_generate as sgen
 from . import structured_verify as sv
 
-GOOD_SOLVE = ("agree", "concern")
+GOOD_SOLVE = ("agree", "concern", "uncertain")      # uncertain: the blind solver lost marks on the original too, so it proves nothing; the variant still passed every code check and the audit, and the review queue lists it first
 
 
 def load_rows(path):

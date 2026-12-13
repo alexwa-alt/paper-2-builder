@@ -39,8 +39,9 @@ def main():
     if args.rows:
         jobs.append((args.bank, importer.load_rows(args.rows)))
     if args.reports:
-        for bank, names in KNOWN.items():
-            rows = [r for n in names if (REPORTS / n).exists() for r in importer.load_rows(REPORTS / n)]
+        for bank in (cfg.get("alternatives") or {}).get("banks", []):
+            names = list(KNOWN.get(bank, [])) + sorted(p.name for p in REPORTS.glob(f"alternatives-{bank}-trial*.json"))     # every full trial report of the bank
+            rows = [r for n in dict.fromkeys(names) if (REPORTS / n).exists() for r in importer.load_rows(REPORTS / n)]
             jobs.append((bank, rows))
     if not jobs:
         sys.exit("Give --rows FILE or --reports.")

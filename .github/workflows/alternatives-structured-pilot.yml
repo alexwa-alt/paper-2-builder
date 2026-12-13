@@ -198,7 +198,7 @@ jobs:
           [ "$STORE" = yes ] && [ -f pilot-store.json ] && python scripts/alternatives_import.py --bank "$BANK" --rows pilot-store.json --push
           true
       - name: Merge the variants of another revision's banks
-        if: ${{ inputs.merge_from != '' }}
+        if: ${{ inputs.merge_from != '' && inputs.merge_from != 'count' && inputs.merge_from != 'import' }}
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
           FROM_REV: ${{ inputs.merge_from }}
@@ -207,3 +207,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python scripts/alternatives_merge_banks.py --from "$FROM_REV" --banks "$BANK,physics-p2" --push
+      - name: Count the variant banks (counts only, no question text)
+        if: ${{ inputs.merge_from == 'count' }}
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: python scripts/alternatives_bank_counts.py
+      - name: Store the variants of the earlier trial reports (free)
+        if: ${{ inputs.merge_from == 'import' }}
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/alternatives_import.py --reports --push
