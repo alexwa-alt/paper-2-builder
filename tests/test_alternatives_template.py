@@ -121,7 +121,7 @@ def test_a_graph_template_round_trips_and_redraws_the_graph_for_new_values():
 
 
 def test_a_graph_that_loses_the_originals_data_fails_the_round_trip():
-    t = graph_template(points=[["0", "0"], ["2", "a*3"], ["4", "a*4"], ["6", "a*6"]])
+    t = graph_template(points=[["0", "0"], ["1", "a*3"], ["5", "a*7"], ["7", "a*9"]])
     assert any("figure 1" in p for p in tp.roundtrip_problems(t, GRAPH_ORIG))
 
 
