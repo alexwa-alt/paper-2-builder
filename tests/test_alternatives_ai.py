@@ -213,3 +213,22 @@ def test_small_changes_are_fine_when_one_quantity_changes_clearly_and_the_answer
     ok = nv(2.1, 4.0, ["3.2 J", "6.4 J", "17 J", "34 J"], expr="0.5*m*v**2")           # 0.5*2.1*16 = 16.8 -> 17
     problems = verify.check_numbers(ORIG, d(ok))[0]
     assert problems == []
+
+
+def test_other_subjects_get_their_own_rules_and_physics_is_unchanged():
+    from alternatives import prompts
+    assert prompts.numbers_rules("Physics") is prompts.NUMBERS_RULES and prompts.context_rules("Physics") is prompts.CONTEXT_RULES
+    chem = prompts.numbers_rules("Chemistry")
+    assert "Physics" not in chem and "g = 10" not in chem and "Relative atomic masses" in chem
+    assert "Physics" not in prompts.numbers_rules("Biology") and "BIOLOGY:" in prompts.numbers_rules("Biology")
+    assert "recall" in prompts.context_rules("Chemistry") and "Physics" not in prompts.context_rules("Biology")
+    assert "Physics" not in prompts.solve_rules("Chemistry") and prompts.solve_rules("Physics") is prompts.SOLVE_RULES
+
+
+def test_digits_inside_chemical_formulas_are_not_old_values_in_chemistry():
+    from alternatives import verify
+    orig = {"stem": "2.0 mol of H_{2}SO_{4} reacts. How many moles of NaOH are needed?", "options": ["1.0", "2.0", "4.0", "8.0"], "answer": "C"}
+    var = {"stem": "3.0 mol of H_{2}SO_{4} reacts. How many moles of NaOH are needed?", "options": ["1.5", "3.0", "6.0", "12.0"], "answer": "C",
+           "quantities": [{"name": "n", "old": 2.0, "new": 3.0, "unit": "mol"}], "expression": "2*n", "setting": ""}
+    assert verify.check_numbers(orig, var, subject="Chemistry")[0] == []
+    assert any("still in the stem" in p for p in verify.check_numbers(orig, var)[0])

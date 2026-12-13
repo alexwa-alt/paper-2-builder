@@ -36,16 +36,16 @@ def _contents(rules, rest):
     return [fixed(rules), *rest]
 
 
-def ask_variants(engine, kind, orig, n, extra=""):
-    rules = prompts.NUMBERS_RULES if kind == "numbers" else prompts.CONTEXT_RULES
+def ask_variants(engine, kind, orig, n, extra="", subject="Physics"):
+    rules = prompts.numbers_rules(subject) if kind == "numbers" else prompts.context_rules(subject)
     sch = schema.NumberBatch if kind == "numbers" else schema.ContextBatch
     _, body = prompts.generate_prompt(rules, orig["stem"], orig["options"], orig["answer"], n, extra)
     return engine.ask(_contents(rules, [body]), sch)
 
 
-def solve(engine, items):
+def solve(engine, items, subject="Physics"):
     """Blind-solve [(stem, options)]: a list of schema.Solved in the same order (missing ones are None)."""
-    rules, body = prompts.solve_prompt(items)
+    rules, body = prompts.solve_prompt(items, subject)
     got = engine.ask(_contents(rules, [body]), schema.SolveBatch, light=False)
     by = {a.n: a for a in got.answers}
     return [by.get(i) for i in range(1, len(items) + 1)]
@@ -58,18 +58,18 @@ def _record(kind, v, base):
             "base": base, "prompt_v": PROMPT_VERSION, "problems": [], "notes": [], "solve": "", "ok": False}
 
 
-def make_variants(engine, kind, orig, n, retry=True):
+def make_variants(engine, kind, orig, n, retry=True, subject="Physics"):
     """orig: {stem, options, answer}. Returns {"applicable", "reason", "variants": [record...], "control": bool|None} where
     records have ok True only if every check passed. Never raises for a bad AI answer (those become failed records)."""
     base = fingerprint(orig["stem"], orig["options"], orig["answer"])
     out = {"applicable": True, "reason": "", "variants": [], "control": None, "base": base}
-    check = verify.check_numbers if kind == "numbers" else verify.check_context
+    check = (lambda o, v: verify.check_numbers(o, v, subject=subject)) if kind == "numbers" else verify.check_context
     asked, extra, good = 0, "", []
     for attempt in range(2 if retry else 1):
         want = n - len(good)
         if want <= 0:
             break
-        got = ask_variants(engine, kind, orig, want if attempt == 0 else want + 1, extra)
+        got = ask_variants(engine, kind, orig, want if attempt == 0 else want + 1, extra, subject)
         asked += 1
         if not got.applicable:
             out.update(applicable=False, reason=got.reason.strip()[:200])
@@ -85,7 +85,7 @@ def make_variants(engine, kind, orig, n, retry=True):
                 batch.append(rec)
         if batch:
             items = [(orig["stem"], orig["options"])] + [(r["stem"], r["options"]) for r in batch]
-            solved = solve(engine, items)
+            solved = solve(engine, items, subject)
             ctrl = solved[0]
             out["control"] = bool(ctrl and ctrl.answer == orig["answer"] and not ctrl.problem.strip())
             for rec, s in zip(batch, solved[1:]):

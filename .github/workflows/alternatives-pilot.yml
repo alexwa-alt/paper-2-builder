@@ -9,6 +9,14 @@ name: 9a. Make alternatives pilot (paid, a few dollars)
 on:
   workflow_dispatch:
     inputs:
+      bank:
+        description: "Multiple-choice bank"
+        default: "physics-p2"
+      store:
+        description: "Store the valid variants in the real variant bank"
+        type: choice
+        options: ["no", "yes"]
+        default: "yes"
       numbers:
         description: "Questions for the new-numbers test"
         default: "10"
@@ -60,13 +68,15 @@ jobs:
           EFFORT: ${{ inputs.effort }}
           MAX_USD: ${{ inputs.max_usd }}
           NAME: ${{ inputs.name }}
+          BANK: ${{ inputs.bank }}
+          STORE: ${{ inputs.store }}
           EVENT: ${{ github.event_name }}
         run: |
           if [ "$EVENT" = "push" ]; then
             python scripts/alternatives_pilot.py --request pilot-requests/alternatives.json | tee pilot.log
           else
-            python scripts/alternatives_pilot.py --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
-              --effort "$EFFORT" --max-usd "$MAX_USD" --name "$NAME" | tee pilot.log
+            python scripts/alternatives_pilot.py --bank "$BANK" --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
+              --effort "$EFFORT" --max-usd "$MAX_USD" --name "$NAME" $([ "$STORE" = yes ] && echo --store-out pilot-store.json) | tee pilot.log
           fi
       - name: Show the report
         run: |
@@ -80,3 +90,13 @@ jobs:
           if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Make alternatives pilot report"
           bash scripts/push_retry.sh
+      - name: Store the valid variants in the variant bank
+        if: ${{ inputs.store == 'yes' }}
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          BANK: ${{ inputs.bank }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f pilot-store.json ] && python scripts/alternatives_import.py --bank "$BANK" --rows pilot-store.json --push
+          true

@@ -19,16 +19,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "generator"))      # claude.py (the Claude wrapper) lives there
 
 from alternatives import generate, verify  # noqa: E402
-from common import SITE, load_config  # noqa: E402
+from common import SITE, bank_paths, get_bank, load_config, load_json  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "pilot-reports"
 HARD_CAP_USD = 3.0       # no run may spend more than this, whatever was asked
 
 
-def candidates():
-    """Physics Paper 2 questions with a checked text version and no picture: (numeric ones, the others)."""
-    qs = {q["id"]: q for q in json.loads((SITE / "data" / "questions.json").read_text())["questions"]}
-    texts = json.loads((SITE / "data" / "mcq_text.json").read_text())
+def candidates(cfg=None, bank="physics-p2"):
+    """Paper 2 questions of the bank with a checked text version and no picture: (numeric ones, the others)."""
+    paths = bank_paths(cfg or load_config(), bank)
+    qs = {q["id"]: q for q in load_json(paths["questions"], {"questions": []})["questions"]}
+    texts = load_json(paths["data"] / "mcq_text.json", {})
     numeric, other = [], []
     for qid, t in texts.items():
         q = qs.get(qid)
@@ -58,6 +59,8 @@ def main():
     ap.add_argument("--effort", default="medium", choices=["low", "medium", "high"])
     ap.add_argument("--max-usd", type=float, default=2.0, help="stop starting new questions once this much is spent")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--bank", default="physics-p2", help="the multiple-choice bank (physics-p2, chemistry-p2, biology-p2)")
+    ap.add_argument("--store-out", help="write the questions and their storable variants here, for scripts/alternatives_import.py")
     ap.add_argument("--e2e", type=int, default=0, help="also run the real job (scripts/alternatives/run.py) on this many "
                                                        "questions twice, to check the variant bank saves paid-for work")
     ap.add_argument("--name", default="alternatives-pilot", help="report file name (without extension)")
@@ -71,7 +74,8 @@ def main():
     args.max_usd = min(args.max_usd, HARD_CAP_USD)
     cfg = load_config()
     ab = cfg["ai_build"]
-    numeric, other = candidates()
+    numeric, other = candidates(cfg, args.bank)
+    subject = {"physics": "Physics", "chemistry": "Chemistry", "biology": "Biology"}.get(get_bank(cfg, args.bank).get("subject"), "Physics")
     plan = [("numbers", q) for q in spread(numeric, args.numbers)] + \
            [("context", q) for q in spread(numeric[1::2] + other, args.context)]
     prices = ab["prices"]
@@ -94,7 +98,7 @@ def main():
             break
         before = engine.cost(prices)
         try:
-            res = generate.make_variants(engine, kind, q, args.variants)
+            res = generate.make_variants(engine, kind, q, args.variants, subject=subject)
         except Exception as e:  # noqa: BLE001 - report it and go on with the next question
             res = {"applicable": None, "reason": f"error: {type(e).__name__}: {str(e)[:150]}", "variants": [], "control": None, "calls": 0}
         rows.append({"kind": kind, "id": q["id"], "original": {k: q[k] for k in ("stem", "options", "answer")},
@@ -103,6 +107,10 @@ def main():
         print(f"{kind:8} {q['id']:6} applicable={res['applicable']} variants ok {ok}/{args.variants} "
               f"control={res['control']} ${rows[-1]['usd']:.3f}", flush=True)
     write_report(args, rows, engine, prices, time.time() - started, ab)
+    if args.store_out:                       # every question's variants; the importer keeps only the usable ones and re-checks them
+        keep = [{"id": r["id"], "kind": r["kind"], "variants": r["variants"]} for r in rows if any(v["ok"] for v in r["variants"])]
+        Path(args.store_out).write_text(json.dumps(keep, ensure_ascii=False, default=dict), encoding="utf-8")
+        print(f"Variants for the real bank: {sum(1 for r in keep for v in r['variants'] if v['ok'])} from {len(keep)} questions")
     if args.e2e:
         e2e(args, cfg, numeric)
 
@@ -157,7 +165,7 @@ def write_report(args, rows, engine, prices, secs, ab):
     OUT.mkdir(exist_ok=True)
     total = engine.cost(prices)
     s = {k: stats(rows, k) for k in ("numbers", "context")}
-    md = [f"# Make alternatives, phase 2 pilot ({len(rows)} questions, effort {args.effort})", "",
+    md = [f"# Make alternatives, phase 2 pilot ({args.bank}, {len(rows)} questions, effort {args.effort})", "",
           f"- Model {ab['model']}; real cost **US${total:.2f}** ({engine.input_tokens:,} tokens in, {engine.output_tokens:,} out, "
           f"{engine.calls} calls) in {secs / 60:.1f} minutes.", ""]
     for kind, st in s.items():

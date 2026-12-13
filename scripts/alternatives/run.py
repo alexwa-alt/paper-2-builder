@@ -298,14 +298,14 @@ def write_kind(engine, kind, qid, q, base, need, book, slot, made, subject="Phys
     if q.get("structured"):
         return write_structured(engine, kind, qid, q, need, slot, made, subject, bank, key)
     if kind != "both":
-        res = generate.make_variants(engine, kind, q, need)
+        res = generate.make_variants(engine, kind, q, need, subject=subject)
         slot["applicable"], slot["reason"] = res["applicable"], res["reason"]
         made.extend(v for v in res["variants"] if v["ok"])
         return
     # both: a context shift of a numbers variant of this question (cached ones first, else write them)
     sources = cache.pick(book, qid, base, "numbers", 3)
     if not sources:
-        res = generate.make_variants(engine, "numbers", q, 2)
+        res = generate.make_variants(engine, "numbers", q, 2, subject=subject)
         slot["applicable"], slot["reason"] = res["applicable"], res["reason"]
         sources = [v for v in res["variants"] if v["ok"]]
         if sources:
@@ -316,7 +316,7 @@ def write_kind(engine, kind, qid, q, base, need, book, slot, made, subject="Phys
             break
         if src["id"] in taken:
             continue
-        res = generate.make_variants(engine, "context", {"stem": src["stem"], "options": src["options"], "answer": src["answer"]}, 1)
+        res = generate.make_variants(engine, "context", {"stem": src["stem"], "options": src["options"], "answer": src["answer"]}, 1, subject=subject)
         for v in res["variants"]:
             if v["ok"]:
                 v.update(kind="both", base=base, source=src["id"], quantities=src.get("quantities", []))

@@ -151,7 +151,15 @@ def structure(stem, options, answer, original_stem=""):
     return problems
 
 
-def check_numbers(orig, var, min_change=0.1):
+def _text_numbers(text, subject):
+    """The numbers of a text; in chemistry the digits inside formulas (H_{2}SO_{4}, 2H_{2}O) are not numbers."""
+    if subject == "Chemistry":
+        from . import structured_verify as sv
+        text = sv.strip_formulas(str(text).replace("_{", "").replace("}", ""))
+    return numbers_in(text)
+
+
+def check_numbers(orig, var, min_change=0.1, subject="Physics"):
     """Problems with a numeric variant. orig: {stem, options, answer}; var: a NumberVariant as a dict.
     Returns (problems, notes). Problems fail the variant; notes are for the teacher (not failures)."""
     problems, notes = structure(var["stem"], var["options"], var["answer"], orig["stem"]), []
@@ -194,11 +202,11 @@ def check_numbers(orig, var, min_change=0.1):
         problems.append(f"no quantity changed by at least {min_change:.0%}")
     if abs(n_val - o_val) < 0.05 * max(abs(o_val), 1e-12):
         problems.append("the correct answer is (almost) the same number as the original's")
-    text_nums = numbers_in(var["stem"] + " " + " ".join(var["options"]))
+    text_nums = _text_numbers(var["stem"] + " " + " ".join(var["options"]), subject)
     for q in qs:
         if not any(abs(t - q["new"]) <= 1e-9 * max(1, abs(q["new"])) + 1e-12 for t in text_nums):
             notes.append(f"{q['name']} = {q['new']:g} does not appear in the new question text")
-    old_text = numbers_in(var["stem"])
+    old_text = _text_numbers(var["stem"], subject)
     for q in qs:
         # an old value left in the stem (unless another quantity's NEW value happens to equal it)
         if any(abs(o["new"] - q["old"]) <= 1e-9 * max(1, abs(q["old"])) for o in qs if o is not q):
