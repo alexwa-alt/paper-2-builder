@@ -9,8 +9,11 @@ Only used with --push (in GitHub Actions): it resets the working copy to origin/
 """
 import os
 import random
+import shutil
 import subprocess
+import tempfile
 import time
+from pathlib import Path
 
 ATTEMPTS = 8
 
@@ -24,18 +27,40 @@ def current_branch():
     return os.environ.get("GITHUB_REF_NAME") or "main"
 
 
+def _new_files_of_last_commit():
+    """The files our last (rejected) commit added: new files that exist nowhere else. A hard reset to origin deletes them from
+    the disk, and apply() cannot make them again (they are made while the job runs, like the encrypted images of new variants)."""
+    out = git("diff", "--name-only", "-z", "--diff-filter=A", "HEAD~1", "HEAD", check=False).stdout
+    return [n for n in out.split("\0") if n]
+
+
 def publish(apply, paths, message, attempts=ATTEMPTS, branch=None, sleep=time.sleep):
     """Run apply() on the newest origin/<branch>, commit paths and push. Returns what apply() returned."""
     branch = branch or current_branch()
+    committed = False
     for attempt in range(1, attempts + 1):
         git("fetch", "--quiet", "origin", branch)
+        kept = None
+        if committed:                       # a rejected commit of ours is about to be dropped: keep the new files it holds
+            kept = Path(tempfile.mkdtemp(prefix="publish-keep-"))
+            names = [n for n in _new_files_of_last_commit() if Path(n).is_file()]
+            for n in names:
+                (kept / n).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(n, kept / n)
         git("reset", "--quiet", "--hard", f"origin/{branch}")
+        if kept is not None:
+            for n in names:
+                if not Path(n).exists():    # someone else may have saved the same file meanwhile: theirs stays
+                    Path(n).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(kept / n, n)
+            shutil.rmtree(kept, ignore_errors=True)
         result = apply()
         git("add", "-A", *paths)
         if git("diff", "--staged", "--quiet", check=False).returncode == 0:
             print("Nothing to save.", flush=True)
             return result
         git("commit", "--quiet", "-m", message)
+        committed = True
         if git("push", "--quiet", "origin", f"HEAD:{branch}", check=False).returncode == 0:
             return result
         print(f"Someone else saved first; trying again ({attempt}/{attempts}).", flush=True)

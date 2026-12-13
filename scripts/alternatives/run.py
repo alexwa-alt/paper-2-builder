@@ -19,12 +19,14 @@ Actions logs: this prints counts and cost only, never question text.
 Keys: CLAUDE_API_KEY, SITE_PASSWORD.
 """
 import argparse
+import copy
 import datetime
 import json
 import os
 import re
 import sys
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -170,9 +172,15 @@ def estimate(items, book, questions, alt, regenerate=()):
 
 
 # ---------------------------------------------------------------- the run
-def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
+CHECKPOINT_EVERY = 25       # seconds: a request for several questions saves what is finished this often, so the website can show progress
+
+
+def run(request, cfg, key, engine_factory=None, now=None, checkpoint=None, clock=None):   # noqa: C901
     """The result dict for a validated "alternatives" request, and the variant bank it changed (it is saved by the caller).
-    Never raises for an AI problem: that is returned as an error and whatever was finished is kept."""
+    Never raises for an AI problem: that is returned as an error and whatever was finished is kept.
+    checkpoint(partial_result, book_copy): called now and then while a request for several questions is running (never more often
+    than CHECKPOINT_EVERY seconds, never for one question, and never twice at once) so the caller can save the questions finished
+    so far. partial_result has "partial": True, "done" and "total"; the final result never has "partial"."""
     alt = settings(cfg)
     stamp = now or store.now()
     bank = request["bank"]
@@ -246,18 +254,44 @@ def run(request, cfg, key, engine_factory=None, now=None):   # noqa: C901
         return out
 
     items = request["items"]
+    finished = {}                              # id -> result, as questions finish (for the checkpoints)
+    saving, last_save = threading.Lock(), [(clock or time.monotonic)()]
+
+    def usage_now():
+        return ({"calls": engine.calls, "input": engine.input_tokens, "output": engine.output_tokens,
+                 "cached": engine.cached_tokens, "usd": round(usd(), 4)} if engine else
+                {"calls": 0, "input": 0, "output": 0, "cached": 0, "usd": 0})
+
+    def tracked(it):
+        res = do_item(it)
+        with lock:
+            finished[it["id"]] = res
+        if checkpoint and len(items) > 1 and len(finished) < len(items) and saving.acquire(blocking=False):
+            try:
+                if (clock or time.monotonic)() - last_save[0] >= CHECKPOINT_EVERY:
+                    with lock:
+                        snap = copy.deepcopy(book)
+                        part = {**result, "items": dict(finished), "usage": usage_now(), "partial": True,
+                                "done": len(finished), "total": len(items)}
+                    try:
+                        checkpoint(part, snap)
+                    except BaseException as e:  # noqa: BLE001 - a failed checkpoint must never lose the run (SystemExit: publish gave up)
+                        print(f"Could not save progress ({type(e).__name__}); carrying on.", flush=True)
+                    last_save[0] = (clock or time.monotonic)()
+            finally:
+                saving.release()
+        return res
+
     if workers > 1 and len(items) > 1:
         with ThreadPoolExecutor(max_workers=min(workers, len(items))) as pool_:
-            done = list(pool_.map(do_item, items))
+            done = list(pool_.map(tracked, items))
     else:
-        done = [do_item(it) for it in items]
+        done = [tracked(it) for it in items]
     for it, res in zip(items, done):                       # the request's order, whichever finished first
         result["items"][it["id"]] = res
     if stopped:
         result["error"] = f"The AI stopped early ({stopped}). Variants finished before that are saved."
-    result["usage"] = ({"calls": engine.calls, "input": engine.input_tokens, "output": engine.output_tokens,
-                        "cached": engine.cached_tokens, "usd": round(usd(), 4)} if engine else
-                       {"calls": 0, "input": 0, "output": 0, "cached": 0, "usd": 0})
+    result["usage"] = usage_now()
     result["engine"] = {"model": alt["model"]}
     return result, book
 
@@ -395,7 +429,15 @@ def main(argv=None):
         set_output("ok", "true")
         return 0
 
-    result, book = run(request, cfg, key)
+    figs = bank_paths(cfg, request["bank"])["data"] / "figures"     # pictures cut out of the original pages (public, see pictures.py)
+    keep = [figs.resolve().relative_to(Path(__file__).resolve().parent.parent.parent).as_posix()] if figs.is_dir() else []
+    def save_progress(part, snap):
+        def apply():
+            merged = merge_book(key, request["bank"], snap)
+            cache.save(key, request["bank"], merged)
+            save_result(key, request["bank"], part, merged)
+        sync.publish(apply, ["site/data/staff", *keep], f"Alternatives {request['ticket']} (progress {part['done']}/{part['total']})")
+    result, book = run(request, cfg, key, checkpoint=save_progress if args.push else None)
     u = result["usage"]
     n = sum(s.get("generated", 0) for it in result["items"].values() for s in it.values() if isinstance(s, dict))
     c = sum(s.get("cached", 0) for it in result["items"].values() for s in it.values() if isinstance(s, dict))
@@ -407,8 +449,6 @@ def main(argv=None):
         merged = merge_book(key, request["bank"], book)
         cache.save(key, request["bank"], merged)
         save_result(key, request["bank"], result, merged)
-    figs = bank_paths(cfg, request["bank"])["data"] / "figures"     # pictures cut out of the original pages (public, see pictures.py)
-    keep = [figs.resolve().relative_to(Path(__file__).resolve().parent.parent.parent).as_posix()] if figs.is_dir() else []
     sync.publish(save, ["site/data/staff", *keep], f"Alternatives {request['ticket']}") if args.push else save()
     set_output("ok", "false" if result.get("error") else "true")
     return 0

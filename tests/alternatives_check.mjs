@@ -260,5 +260,16 @@ check(m3.doc.getNumberOfPages() > m1.doc.getNumberOfPages() * 2, `mixed, 3 versi
   const plan = await T.buildPlan(s, { alternatives: 2, seed: 3, pinned: new Set(), shuffle: false, swapFor }, null);
   check(plan.moves[1][0][0] === 1 && plan.moves[2][0][0] === 1, "the plan maps a stand-in back to the number it replaced");
 }
+
+// A request for many questions is split into a few jobs (quicker than one long one): <= 3 each, never more than 6 jobs.
+{
+  const A = window.AltAI, ids = (n) => Array.from({ length: n }, (_, i) => `q${i}`);
+  const sizes = (n) => A.splitJobs(ids(n)).map((c) => c.length);
+  check(JSON.stringify(sizes(1)) === "[1]" && JSON.stringify(sizes(3)) === "[3]", "up to 3 questions stay in one job");
+  check(JSON.stringify(sizes(4)) === "[3,1]" && JSON.stringify(sizes(7)) === "[3,3,1]", "more questions are split in threes");
+  check(sizes(18).length === 6 && sizes(40).length === 6 && sizes(40).every((n) => n <= 7), "never more than 6 jobs: the chunks grow instead");
+  check(A.splitJobs(ids(10)).flat().join() === ids(10).join(), "every question is sent once, in order");
+  check(A.splitJobs([]).length === 0, "nothing to send, no job");
+}
 console.log(JSON.stringify({ problems }, null, 1));
 process.exit(problems.length ? 1 : 0);

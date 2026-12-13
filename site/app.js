@@ -634,23 +634,32 @@
       have += e.have; need += e.need; usd += e.usd;
       const ids = e.questions.filter((id) => !skip.has(`${bank}:${id}`));
       if (!ids.length) continue;
-      const items = ids.map((id) => ({ id, kinds: [opts.kind], want: opts.want }));
-      const ticket = await Staff.sendJob("alternatives.yml", { kind: "alternatives", bank, items, cache_only: false, regenerate: [] });
-      jobs.push({ bank, ticket });
+      // Several jobs at once instead of one long one: a job writes up to 4 questions together and pays about 35 s to start, so a
+      // request for many questions is quicker as a few jobs side by side (they save on top of each other safely).
+      for (const chunk of AltAI.splitJobs(ids)) {
+        const items = chunk.map((id) => ({ id, kinds: [opts.kind], want: opts.want }));
+        const ticket = await Staff.sendJob("alternatives.yml", { kind: "alternatives", bank, items, cache_only: false, regenerate: [] });
+        jobs.push({ bank, ticket, n: chunk.length });
+      }
       ids.forEach((id) => sent.push(`${bank}:${id}`));
     }
     return { jobs, sent, have, need, usd: Math.round(usd * 100) / 100, since: Date.now() };
   }
   // null until every job's result is published, then what they cost and whether any reported a problem.
   async function wizardVariantsPoll(handle) {
-    let usd = 0, calls = 0;
+    let usd = 0, calls = 0, done = 0, total = 0, waiting = false;
     const errors = [];
-    for (const j of handle.jobs) {
-      const res = await Vault.altResult(j.ticket);
-      if (!res) return null;
+    // Every job's result at once. A result marked "partial" is the job's progress so far: it counts questions, not completion.
+    const results = await Promise.all(handle.jobs.map((j) => Vault.altResult(j.ticket)));
+    handle.jobs.forEach((j, i) => {
+      const res = results[i];
+      total += j.n || 0;
+      if (!res || res.partial) { waiting = true; done += res ? res.done || 0 : 0; return; }
+      done += j.n || 0;
       usd += Number((res.usage || {}).usd || 0); calls += (res.usage || {}).calls || 0;
       if (res.error) errors.push(res.error);
-    }
+    });
+    if (waiting) { handle.progress = total ? `${done} of ${total} questions written` : ""; return null; }
     return { ok: !errors.length, errors, usd: Math.round(usd * 1000) / 1000, calls };
   }
   // Set up the Make alternatives view the way the wizard asked (it reads its choices when it opens).

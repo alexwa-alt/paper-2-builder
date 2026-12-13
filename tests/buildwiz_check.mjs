@@ -193,4 +193,20 @@ eq(calls.finish.at(-1).method, false, "no method question without Paper 6");
 
 eq(B.methodMarksOf({ marks: [8, 6, 7] }), 7, "typical method marks is the middle one");
 eq(B.methodMarksOf({ marks: [] }), 0, "none means 0");
+
+eq(B.firstLookMs(null, 30000), 30000, "no history: the default first look");
+eq(B.firstLookMs(43000, 30000), 34400, "history: 80% of the usual wait");
+eq(B.firstLookMs(12000, 30000), 15000, "but never sooner than 15 s");
+eq(B.firstLookMs(180000, 30000), 144000, "a long job is not polled early");
+
+// Progress while rewrites are still being written is shown in the status strip.
+{
+  const reports = [];
+  let n = 0;
+  const h2 = { ...host, variantsPoll: async (handle) => { if (++n < 3) { handle.progress = `${n} of 5 questions written`; return null; } return { ok: true, errors: [], usd: 0.1, calls: 3 }; } };
+  const d2 = B.definition(h2, { subject: "physics" }, { variantFirstMs: 5, variantPollMs: 5, pollFirstMs: 5, pollMs: 5 });
+  const r = await d2.tasks.variants.wait({ jobs: [{ bank: "physics-p2", ticket: "V9", n: 5 }], have: 0, need: 5, since: Date.now() }, { aborted: false, report: (t) => reports.push(t) });
+  eq(r.ok, true, "the rewrites finish");
+  eq(reports, ["rewrites: 1 of 5 questions written", "rewrites: 2 of 5 questions written"], "progress is reported while waiting");
+}
 console.log(JSON.stringify({ problems }));

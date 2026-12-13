@@ -317,3 +317,47 @@ def test_without_configured_limits_nothing_stops_writing(staff):
     eng.cost = lambda prices: 1000.0                                        # far past the old defaults of $1.50 a run and $5 a day
     result, _ = run.run(request(items=items), cfg, KEY, engine_factory=lambda alt: eng)
     assert result["items"]["q2"]["numbers"]["generated"] == 2
+
+
+def _three(monkeypatch, parallel=1):
+    cfg = {**CFG, "alternatives": {**CFG["alternatives"], "parallel": parallel, "prices": [{"input": 1000, "output": 0}]}}
+    monkeypatch.setattr(run, "load_questions", lambda c, b: {f"q{i}": {**Q, "id": f"q{i}"} for i in range(1, 4)})
+    req = run.validate({"kind": "alternatives", "ticket": "ckp123", "bank": "physics-p2",
+                        "items": [{"id": f"q{i}", "kinds": ["numbers"], "want": 1} for i in (1, 2, 3)]}, run.settings(cfg), cfg)
+    return cfg, req
+
+
+def test_progress_is_saved_while_several_questions_run_but_never_for_the_last_one(staff, monkeypatch):
+    cfg, req = _three(monkeypatch)
+    ticks = iter(range(0, 1000, 30))                      # the clock: 30 seconds pass between looks, so every question is due a save
+    saved = []
+    result, book = run.run(req, cfg, KEY, engine_factory=lambda alt: SlowEngine(), clock=lambda: next(ticks),
+                           checkpoint=lambda part, snap: saved.append((part, snap)))
+    assert [p["done"] for p, _ in saved] == [1, 2], "after q1 and q2; the final save covers the last"
+    part, snap = saved[-1]
+    assert part["partial"] is True and part["total"] == 3 and list(part["items"]) == ["q1", "q2"]
+    assert "partial" not in result and len(result["items"]) == 3
+    assert len(snap["questions"]["q1"]["variants"]) == 2, "the copy holds what was finished"
+    assert snap is not book, "a copy, so later work cannot change it while it is being saved"
+
+
+def test_progress_saves_are_spaced_out_and_skipped_for_one_question(staff, monkeypatch):
+    cfg, req = _three(monkeypatch)
+    saved = []
+    run.run(req, cfg, KEY, engine_factory=lambda alt: SlowEngine(), clock=lambda: 0, checkpoint=lambda p, s: saved.append(p))
+    assert saved == [], "less than CHECKPOINT_EVERY seconds have passed"
+    one = run.validate({"kind": "alternatives", "ticket": "one123", "bank": "physics-p2",
+                        "items": [{"id": "q1", "kinds": ["numbers"], "want": 1}]}, run.settings(cfg), cfg)
+    ticks = iter(range(0, 1000, 30))
+    run.run(one, cfg, KEY, engine_factory=lambda alt: SlowEngine(), clock=lambda: next(ticks), checkpoint=lambda p, s: saved.append(p))
+    assert saved == [], "a single question is saved once, at the end"
+
+
+def test_a_failing_progress_save_never_loses_the_run(staff, monkeypatch):
+    cfg, req = _three(monkeypatch)
+    ticks = iter(range(0, 1000, 30))
+
+    def boom(part, snap):
+        raise SystemExit("could not push")
+    result, book = run.run(req, cfg, KEY, engine_factory=lambda alt: SlowEngine(), clock=lambda: next(ticks), checkpoint=boom)
+    assert len(result["items"]) == 3 and all(len(book["questions"][q]["variants"]) == 2 for q in ("q1", "q2", "q3"))

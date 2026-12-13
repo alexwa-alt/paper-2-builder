@@ -129,6 +129,14 @@ window.AltAI = (() => {
     for (const c of chunks) await Staff.sendJob("alternatives.yml", { kind: "alt-decide", bank, decisions: c });
   }
 
-  return { isParametric, BANKS, KINDS, POOL, USD_EACH, USD_STRUCT, fingerprint, kindsFor, stored, notApplicable, estimate, assign, verdict, readBank, runJob, runBanks, sendDecisions,
+  /* A request for many questions is quicker as a few jobs side by side than as one long job: a job writes up to 4 questions together
+     and pays about 35 s to start. At most `per` questions each, and never more than `most` jobs (GitHub runs many at once). */
+  function splitJobs(ids, per = 3, most = 6) {
+    const size = Math.max(per, Math.ceil(ids.length / most)), out = [];
+    for (let i = 0; i < ids.length; i += size) out.push(ids.slice(i, i + size));
+    return out;
+  }
+
+  return { splitJobs, isParametric, BANKS, KINDS, POOL, USD_EACH, USD_STRUCT, fingerprint, kindsFor, stored, notApplicable, estimate, assign, verdict, readBank, runJob, runBanks, sendDecisions,
            setPromptVersion: (n) => { currentPrompt = n; } };
 })();

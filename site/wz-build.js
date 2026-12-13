@@ -56,9 +56,14 @@
   // The typical size of the method questions on offer (the middle one), to add to the total.
   const methodMarksOf = (m) => (m && m.marks && m.marks.length ? [...m.marks].sort((x, y) => x - y)[Math.floor(m.marks.length / 2)] : 0);
 
+  // When to look for a result the first time: 80% of the usual wait seen on this browser (a result is never there sooner than a job's
+  // start-up and first AI call, about 15 s), else the default. Looking early costs little, but looking at 0 s is pointless.
+  const firstLookMs = (median, dflt, floor = 15000) => (median ? Math.max(floor, Math.round(median * 0.8)) : dflt);
+
   function definition(host, remembered = {}, opts = {}) {
-    const pollFirstMs = opts.pollFirstMs ?? 45000, pollMs = opts.pollMs ?? 6000;
+    const pollMs = opts.pollMs ?? 6000;
     const T = host.timings || { median: () => null, add: () => {} };           // real waits seen on this browser tune the progress bars
+    const firstLook = (key, preset, dflt) => (preset != null ? preset : firstLookMs(T.median(key), dflt));
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const subjects = host.subjects();
     const catalogs = {};                                    // subject key -> what host.catalog() returned
@@ -85,12 +90,12 @@
     async function pollVariants(handle, ctl, key) {
       if (handle.skip) return { skipped: true };
       if (!handle.jobs.length) return { ok: true, have: handle.have, need: 0, usd: 0, instant: true };   // everything was in the bank already
-      await sleep(Math.max(0, (handle.since || Date.now()) + (opts.variantFirstMs ?? 35000) - Date.now()));
+      await sleep(Math.max(0, (handle.since || Date.now()) + firstLook(key, opts.variantFirstMs, 30000) - Date.now()));
       while (!ctl.aborted) {
         let r = null;
         try { r = await host.variantsPoll(handle); } catch { r = null; }
         if (r) { const took = Date.now() - (handle.since || Date.now()); T.add(key, took); return { ok: r.ok, errors: r.errors, have: handle.have, need: handle.need, usd: r.usd, took }; }
-        ctl.report("waiting for the rewrites");
+        ctl.report(handle.progress ? `rewrites: ${handle.progress}` : "waiting for the rewrites");
         await sleep(opts.variantPollMs ?? 8000);
       }
       return { skipped: true };
@@ -145,7 +150,7 @@
           },
           async wait(handle, ctl) {
             if (handle.skip) return { skipped: true };
-            await sleep(Math.max(0, (handle.since || Date.now()) + pollFirstMs - Date.now()));
+            await sleep(Math.max(0, (handle.since || Date.now()) + firstLook("aibuild", opts.pollFirstMs, 30000) - Date.now()));
             while (!ctl.aborted) {
               let r = null;
               try { r = await host.aiPoll(handle); } catch { r = null; }          // a network blip: try again
@@ -498,7 +503,7 @@
     });
   }
 
-  const api = { definition, register, describe, methodMarksOf, sizesOf, PAPERS };
+  const api = { firstLookMs, definition, register, describe, methodMarksOf, sizesOf, PAPERS };
   if (typeof module === "object" && module.exports) module.exports = api;
   else { root.WzBuild = api; if (root.Hub && root.Wizard) register(root.Hub, root.Wizard); }
 })(typeof window !== "undefined" ? window : globalThis);
