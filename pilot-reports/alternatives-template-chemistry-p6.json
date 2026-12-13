@@ -1,0 +1,173 @@
+{
+ "stats": {
+  "questions": 17,
+  "valid": 1,
+  "variants": 4,
+  "usd": 0.322,
+  "batch": true,
+  "outcomes": {
+   "not applicable": 9,
+   "template rejected": 5,
+   "valid, not checked": 1,
+   "could not make variants": 1,
+   "valid": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "p6-4",
+   "status": "not applicable: The question is a free-response planning task with no numerical input values to vary; the answer is ",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-5",
+   "status": "not applicable: The question has no numerical input values that can be varied. Every answer is qualitative (apparatu",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-6",
+   "status": "template rejected: figure 1: with the original's values it does not show [12.0, 7.0] that the original's picture shows ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [12.0, 7.0] that the original's picture shows (Empty graph grid. y-axis: temperature decrease /\u00b0C, 0 to 12 labelled every 2. x-axis: mass of sodium hydrogencarbonate /g, 0 to 7 labelled every 1. Fine minor g)",
+    "with the original's values the opening text has the numbers [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], the original had [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 18
+  },
+  {
+   "id": "p6-10",
+   "status": "template rejected: part (c)(ii): with the original's values the working gives 4.143, which the original's mark scheme d",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c)(ii): with the original's values the working gives 4.143, which the original's mark scheme does not show",
+    "figure 1: with the original's values it does not show [4.0, 16.0] that the original's picture shows (Blank graph grid. x-axis: volume of dilute hydrochloric acid / cm3 from 4 to 16 labelled every 2. y-axis labelled volume of gas collected / cm3 with no scale; s)",
+    "with the original's values the opening text has the numbers [1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.5, 3.0], the original had [1.0, 1.0, 2.0, 2.0, 2.5, 3.0, 3.0, 4.0]: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 13
+  },
+  {
+   "id": "p6-12",
+   "status": "not applicable: The question is an open-ended plan of an investigation. It has no given input values to vary (the 5 ",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-14",
+   "status": "template rejected: figure 1: with the original's values it does not show [40.0, 5.0, 30.0, 100.0, 20.0] that the origin",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "figure 1: with the original's values it does not show [40.0, 5.0, 30.0, 100.0, 20.0] that the original's picture shows (Blank graph grid. x-axis: volume of distilled water / cm3, 0 to 40 labelled every 5. y-axis: volume of gas collected in 30 seconds / cm3, 0 to 100 labelled ever)",
+    "with the original's values the opening text has the numbers [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0], the original had [1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 3.0, 4.0]: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 10
+  },
+  {
+   "id": "p6-30",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [], the original had [1.0, 1.0, 1.0, 1",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [], the original had [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]",
+    "part (c): with the original's values the working gives 14.4, which the original's mark scheme does not show",
+    "with the original's values Table 1 does not give the original's numbers",
+    "with the original's values the opening text has the numbers [1.0, 1.0, 1.0, 1.0, 1.5, 2.0, 2.0, 2.5], the original had []: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 19
+  },
+  {
+   "id": "p6-32",
+   "status": "not applicable: The question is an open-ended planning task with no given numerical inputs. Nothing can be varied, a",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-46",
+   "status": "template rejected: part (c)(ii): with the original's values the working gives 452.2, which the original's mark scheme d",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c)(ii): with the original's values the working gives 452.2, which the original's mark scheme does not show",
+    "figure 1: with the original's values it does not show [90.0, 14.0, 4.0, 6.0, 8.0, 12.0] that the original's picture shows (Blank graph grid. x-axis: temperature/\u00b0C from 10 to 90, labelled every 10. y-axis: mass of solid sodium sulfate remaining/g from 2 to 14, labelled 2, 4, 6, 8, 1)",
+    "with the original's values the opening text has the numbers [1.0, 1.0, 1.0, 2.0, 8.0, 8.0, 15.0, 15.0], the original had [1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 3.0, 3.0]: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 24
+  },
+  {
+   "id": "p6-68",
+   "status": "not applicable: The question is a planning task with no numerical inputs to vary, and the mark scheme contains no ca",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-82",
+   "status": "not applicable: Part (a) requires the student to read values from burette scale diagrams (Fig. 1 and Fig. 2), and th",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-89",
+   "status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+   "rounds": 1,
+   "variants": 2,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p6-94",
+   "status": "could not make variants: the question has 8 distinct numbers but the original (with its picture) had 15: state every value the picture showed, with its new value",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p6-112",
+   "status": "not applicable: The question is an open-ended experiment-planning question with no numerical input values that can b",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-122",
+   "status": "not applicable: The question depends on reading thermometer diagrams (Fig. 1) and plotting and extrapolating on a bl",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p6-133",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 4,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p6-140",
+   "status": "not applicable: The question is a qualitative plan-an-investigation question with no numerical input values that can",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  }
+ ]
+}
