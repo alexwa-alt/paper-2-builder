@@ -46,6 +46,8 @@ def candidates(cfg=None, bank="physics-p2"):
 
 def spread(items, k):
     """k items spread evenly through the list (the same ones every run)."""
+    if k <= 0:
+        return []
     if k >= len(items):
         return items
     step = len(items) / k
