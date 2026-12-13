@@ -1,0 +1,254 @@
+{
+ "stats": {
+  "questions": 27,
+  "valid": 7,
+  "variants": 42,
+  "usd": 0.521,
+  "batch": true,
+  "outcomes": {
+   "could not make variants": 7,
+   "template rejected": 9,
+   "valid": 7,
+   "not applicable": 2,
+   "solver disagrees": 1,
+   "not solved (no answer)": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-7",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 12
+  },
+  {
+   "id": "p4-32",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 6
+  },
+  {
+   "id": "p4-59",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-71",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 10
+  },
+  {
+   "id": "p4-76",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-150",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-221",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-234",
+   "status": "could not make variants: Unsafe: only arithmetic is allowed in the constraint 'a3 < a1 + 0.5 or a3 < 9'",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 12
+  },
+  {
+   "id": "p4-238",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 1,
+   "problems": [],
+   "params": 8
+  },
+  {
+   "id": "p4-243",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [], the original had [1.0, 2.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [], the original had [1.0, 2.0]",
+    "with the original's values the opening text has the numbers [1000.0, 1990.0, 2000.0, 2005.0], the original had []: every number of the opening text is either the same plain number or a placeholder"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-322",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-357",
+   "status": "template rejected: part (b)(iv): with the original's values the working gives -87.67, which the original's mark scheme ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(iv): with the original's values the working gives -87.67, which the original's mark scheme does not show"
+   ],
+   "params": 15
+  },
+  {
+   "id": "p4-414",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-426",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 20
+  },
+  {
+   "id": "p4-474",
+   "status": "template rejected: part (b)(i): with the original's values the working gives -3.913, which the original's mark scheme d",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(i): with the original's values the working gives -3.913, which the original's mark scheme does not show"
+   ],
+   "params": 10
+  },
+  {
+   "id": "p4-490",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 16
+  },
+  {
+   "id": "p4-499",
+   "status": "template rejected: part (b): with the original's values the text has the numbers [1.0, 18.0, 270.0], the original had [",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b): with the original's values the text has the numbers [1.0, 18.0, 270.0], the original had [0.0, 0.0, 1.0, 18.0, 270.0]"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-538",
+   "status": "not applicable: The question has no numerical input values that can be varied. The answer (probability 0.5, genotype",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-544",
+   "status": "not applicable: The question is a biology pedigree and genetic-diagram question with no numerical input values that ",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-547",
+   "status": "solver disagrees on (b)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-560",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-574",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-616",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-624",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-628",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-640",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 8
+  },
+  {
+   "id": "p4-641",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 9
+  }
+ ]
+}

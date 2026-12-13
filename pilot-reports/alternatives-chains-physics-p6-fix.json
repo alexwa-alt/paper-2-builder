@@ -1,0 +1,1499 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 25,
+   "applicable": 21,
+   "not_applicable": {
+    "the original has no numbers to change": 2,
+    "The question depends on a printed ray-trace sheet that the student measures and draws on, ": 1,
+    "The kept Fig. 1 is printed unchanged and fixes the measured f = 3.1 cm and F = 15.5 cm for": 1
+   },
+   "got_enough": 16,
+   "variants": 66,
+   "ok": 31,
+   "agree": 7,
+   "uncertain": 30,
+   "control_wrong": 12,
+   "usd": 21.555,
+   "calls": 252,
+   "repaired": 13,
+   "reasons": [
+    [
+     "part (b) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten",
+     5
+    ],
+    [
+     "part (b)(i): the working gives 60, which no mark point shows: check the science and the arithmetic",
+     2
+    ],
+    [
+     "part (b)(i): the working gives 36, which no mark point shows: check the science and the arithmetic",
+     2
+    ],
+    [
+     "part (a) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten",
+     2
+    ],
+    [
+     "duplicate of another variant",
+     2
+    ],
+    [
+     "the question has 6 distinct numbers but the original (with its picture) had 8: state every value the picture showed, wit",
+     1
+    ],
+    [
+     "part (b)(ii): the working gives 1.68, which no mark point shows: check the science and the arithmetic",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (b)(i) 42.60 s is correct, but check (b)(ii): 42.60/30 = 1.42 s is corre",
+     1
+    ],
+    [
+     "part (b)(iii): the working gives 1.643, which no mark point shows: check the science and the arithmetic",
+     1
+    ],
+    [
+     "the mark scheme is still wrong after 2 repairs: (b)(iv) T^2 = 1.98 is correct, but (c)(ii) is wrong: g = 28/2.78 = 10.07",
+     1
+    ],
+    [
+     "part (b)(iii): the working gives 1.552, which no mark point shows: check the science and the arithmetic",
+     1
+    ],
+    [
+     "part (b)(i): the working gives 70, which no mark point shows: check the science and the arithmetic",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "repaired": 0,
+   "reasons": []
+  },
+  "both": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "repaired": 0,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p6-1",
+   "class": "P",
+   "figures": 4,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "part by part: only (b), (b)(i), (b)(ii), (c), (d)(i), (d)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 3 described in words",
+      "check: Stopwatch and balance readings are given in text instead of figures, and Fig. 1.2 is replaced by a written definition of one oscillation, so the reading-from-diagram element is slightly reduced."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      11
+     ],
+     "notes": [
+      "part by part: only (b), (b)(i), (b)(ii), (c), (d)(i), (d)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 3 described in words",
+      "check: Stopwatch and balance readings are given in text instead of figures, and Fig. 1.2 is replaced by a written definition of one oscillation, so the reading-from-diagram element is slightly reduced.",
+      "check: the mark scheme was corrected after review ((c) mA = 38 is wrong: 38.46 g to the nearest gram is 38, which is correct, so no fault; (b)(ii) 16.16/10 = 1.616 is...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-8",
+   "class": "P",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 21,
+   "repaired": 3,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the question has 6 distinct numbers but the original (with its picture) had 8: state every value the picture showed, with its new value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(i), (b)(iii), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(ii): the working gives 1.68, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(i), (b)(iii), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (b)(ii): the working gives 1.81, which no mark point shows: check the science and the arithmetic",
+      "part by part: only (a), (b), (b)(i), (b)(iii), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words",
+      "check: judged easier than the original (The stopwatch reading is given in words rather than a figure, so students no longer read the display; (c) also supplies the 45.0 cm result...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      8
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (b)(ii): the working gives 2.204, which no mark point shows: check the science and the arithmetic",
+      "part by part: only (a), (b), (b)(i), (b)(iii), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words",
+      "check: judged easier than the original (The stopwatch reading is given as text rather than a figure, so students no longer read the display. The 1.42 s value for 45.0 cm is...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b)(i) 42.60 s is correct, but check (b)(ii): 42.60/30 = 1.42 s is correct. In (c), the factor 1.90/1.42 = 1.34 is stated as 'about 1.3', which is fine..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (b)(ii): the working gives 1.9, which no mark point shows: check the science and the arithmetic",
+      "part by part: only (a), (b), (b)(i), (b)(iii), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words",
+      "check: judged easier than the original (The stopwatch reading is given as text rather than a figure, so the reading skill is lost. In (c) students must use their own (b)(ii) value...)",
+      "check: the mark scheme was corrected after review ((b)(i) says 'NOT 0:42 60', but the intended wrong answer is the unconverted display; the mark scheme should say 'NOT...)",
+      "check: the mark scheme was corrected after review (In (c), the scheme says T would be 2.84 s if doubled and that T increases by a factor of about 1.3. The first original...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-21",
+   "class": "P",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 25,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 60, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 1.643, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(ii), (b)(iv), (b)(v), (c), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b)(iv) T^2 = 1.98 is correct, but (c)(ii) is wrong: g = 28/2.78 = 10.07, which rounds to 10.1 (3 s.f.) or 10 (2 s.f.), so this is fine. However, (b)(v) g =..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (b)(i): the working gives 40, which no mark point shows: check the science and the arithmetic; part (b)(iii): the working gives 1.187, which no mark point...",
+      "part by part: only (a), (b), (b)(ii), (b)(iv), (b)(v), (c), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words",
+      "check: skills or steps differ from the original (Part (a) no longer requires measuring d from a figure, as the value 5.0 cm is given in the question, so it becomes a copy-down item. The...)",
+      "check: the mark scheme was corrected after review ((c)(ii) g = 28/2.78 = 10.07, which rounds to 10 (2 s.f.) or 10.1 (3 s.f.), so this is correct. However, (b)(iv) T^2 =...)",
+      "check: the mark scheme was corrected after review ((c)(ii) 28/2.78 = 10.07, so 'g = 10 or 10.1' is correct. (b)(iv) T^2 = 1.406^2 = 1.977, which is 1.98 and not 1.99, so...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 60, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 1.552, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(ii), (b)(iv), (b)(v), (c), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 70, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 1.692, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (b)(ii), (b)(iv), (b)(v), (c), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b)(iv) T^2 = 1.98 is fine, but (b)(v) g = 10.1 is wrong for the variant's own chain: 20/1.977 = 10.116, which is 10.1, so that is fine; the actual fault is..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (b)(i): the working gives 80, which no mark point shows: check the science and the arithmetic; part (b)(iii): the working gives 1.795, which no mark point...",
+      "part by part: only (a), (b), (b)(ii), (b)(iv), (b)(v), (c), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 2 described in words",
+      "check: skills or steps differ from the original (Part (a) no longer requires measuring d from a figure: the value 5.0 cm is given in the text, so it becomes a read-off. Fig 1.1 and Fig 1.3...)",
+      "check: the mark scheme was corrected after review ((c)(ii) g = 51/5.28 = 9.659, which rounds to 9.66 or 9.7, so that is correct. However, 51 is inconsistent with D =...)",
+      "check: the mark scheme was corrected after review ((c)(ii) 51/5.28 = 9.659, so 9.66 (9.7 to 2 s.f.) is right, but the equation constant of 51 is inconsistent with the...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-27",
+   "class": "P",
+   "figures": 4,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 16,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (a)(ii) D = (5.4+8.0)/2 = 6.7 is correct. (b) V = 0.785 x 6.7^2 x 8.6 = 0.785 x 44.89 x 8.6 = 303.05, which is fine. (c) rho = 288/303.04 = 0.950, fine. No..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 3 described in words",
+      "check: skills or steps differ from the original (The measured values (h, balance reading, D_B) are now given in the text, so the original's measuring step for h and the balance reading is...)",
+      "check: the mark scheme was corrected after review ((b) V = 300 is wrong: D = 6.7, so V = 0.785 × 6.7² × 8.6 = 303.07, which is correct, but the accepted range and (c) are...)",
+      "check: the mark scheme was corrected after review ((a)(ii) D = (5.4+8.0)/2 = 6.7 is right. (b) V = 0.785 × 6.7² × 8.6 = 0.785 × 44.89 × 8.6 = 303.05 cm3, which is fine....)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 3 described in words",
+      "check: skills or steps differ from the original (The measured values (h, balance reading, D_B) are now given in the text, so the original's measuring step for h and the balance reading is...)",
+      "check: the mark scheme was corrected after review ((b) V: D = (4.2+6.4)/2 = 5.3, V = 0.785 × 5.3² × 9.4 = 207.3, which is correct. (c) ρ = 192/207.3 = 0.926, which is...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      10
+     ],
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 3 described in words",
+      "check: skills or steps differ from the original (The measuring steps are gone: D_B, D_T, h and the mass are given as numbers, so students no longer measure from Figs 1.2 and 1.3. The...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      8,
+      10
+     ],
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 3 described in words",
+      "check: the solver also lost marks on part (c) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: skills or steps differ from the original (The measuring steps are gone: D_B, D_T, h and the mass are given as numbers, so students no longer measure from Figs 1.2 and 1.3. The...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-51",
+   "class": "P",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 9,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      10
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading '1.5' as 'quantity / unit' (numbers only in the cells)",
+      "part by part: only (a)(i), (a)(ii), (b), (e) rewritten; everything else is as in the original",
+      "pictures: 1 described in words",
+      "check: skills or steps differ from the original ((a)(i) is no longer a measurement from the figure: l0 = 22 mm is given in the stem, so the measuring skill is lost. The load steps are 1.5...)",
+      "check: the mark scheme was corrected after review ((e) Data: l = 22, 24, 27, 29, 32, 34 at L = 0, 1.5, ..., 7.5. Gradient = 12/7.5 = 1.6 mm/N, so l = 44 mm needs L =...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      9,
+      10
+     ],
+     "notes": [
+      "part by part: only (a)(i), (a)(ii), (b), (e) rewritten; everything else is as in the original",
+      "pictures: 1 described in words",
+      "check: skills or steps differ from the original ((a)(i) no longer requires measuring from the figure, since l0 = 30 mm is given in the stem. The loads skip from 3.0 N to 6.0 N and then go...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-60",
+   "class": "P",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "part by part: only (a) rewritten; everything else is as in the original",
+      "pictures: 1 described in words",
+      "check: skills or steps differ from the original (Part (a) changes from marking x on a diagram (a drawing skill, command 'mark') to calculating x from given scale readings (command...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "part by part: only (a) rewritten; everything else is as in the original",
+      "pictures: 1 described in words",
+      "check: skills or steps differ from the original (Part (a) changes from marking x on a diagram to calculating x from given scale readings (56.0 - 31.0), so the skill and command word...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-65",
+   "class": "P",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 9,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      9
+     ],
+     "notes": [
+      "part by part: only (a), (b), (d)(ii), (e) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged",
+      "check: the solver also lost marks on part (b) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: the mark scheme was corrected after review ((b) S values are wrong. 7.7/37.3=0.206 (0.21), 11.5/33.5=0.343 (0.34), 14.6/30.4=0.480 (0.48), 17.2/27.8=0.619 (0.62)...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      7,
+      9
+     ],
+     "notes": [
+      "part by part: only (a), (b), (d)(ii), (e) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged",
+      "check: judged harder than the original (The data is built so that a+b=45 and S=M/100, so S=M/M_R with M_R=100 g, giving an exact straight line through the origin. S exceeds 1 for...)",
+      "check: the mark scheme was corrected after review ((b) S values are wrong. 5.9/39.1=0.151 (0.15) is correct, but 11.7/33.3=0.351 (0.35), 16.0/29.0=0.552 (0.55)...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-77",
+   "class": "P",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      3,
+      3
+     ],
+     "notes": [
+      "check: a calculation part has no `working`, so its arithmetic was not re-run by code",
+      "part by part: only (b), (e) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      3,
+      3
+     ],
+     "notes": [
+      "check: a calculation part has no `working`, so its arithmetic was not re-run by code",
+      "part by part: only (b), (e) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged",
+      "check: The 15.0 cm mark is near the end of the rule, so the 'diameter larger than the rule width' placement is slightly different but equally demanding. The 61.254 g vs 61 g comparison is to 2 s.f., which..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-88",
+   "class": "P",
+   "figures": 1,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-95",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 36, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 1.333, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 36, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 1.8, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 38, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 2.375, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 51, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 4.25, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b)(i): the working gives 62, which no mark point shows: check the science and the arithmetic",
+      "part (b)(iii): the working gives 4.769, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (d) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-105",
+   "class": "P",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 23,
+   "repaired": 4,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (b)(i) time column: the table already has 0 in the first row and six more rows, so 20, 40, 60, 80, 100, 120 is correct. However, (d)(i) 'within range 64 to 72..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading 't /' as 'quantity / unit' (numbers only in the cells)",
+      "part by part: only (b), (b)(i), (b)(ii), (e) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged",
+      "check: Only the time interval (20 s) and the data values change. The final temperatures (θC 61.0, θH 71.5) are slightly below the 64-72 °C range in the scheme for (d)(i), as in the original.",
+      "check: the mark scheme was corrected after review ((d)(i) The accepted range 64 to 72 °C does not fit this data. The final θC is 61.0 °C and θH is 71.5 °C, so the common...)",
+      "check: the mark scheme was corrected after review ((b)(i) The time column should be 20, 40, 60, 80, 100, 120, which matches the 20 s interval, so this is fine. In Table...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading 't /' as 'quantity / unit' (numbers only in the cells)",
+      "part by part: only (b), (b)(i), (b)(ii), (e) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged",
+      "check: Only the time interval (40 s) and the data values change. The data is consistent and the (d)(i) range works with it."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading 't /' as 'quantity / unit' (numbers only in the cells)",
+      "part by part: only (b), (b)(i), (b)(ii), (e) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged",
+      "check: Table 1 data are changed, and the 20 s interval is used in place of 30 s. The (d)(i) range of 64 to 72 °C is kept from the original, and the data still support it because θC reaches 64 and is still..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (d)(i) The range 64 to 72 °C is carried over from the original and is not justified by this variant's data. The final θC of 64.0 °C is still rising, so the 64..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "check: corrected after the checks found: write the Table 1 heading 't /' as 'quantity / unit' (numbers only in the cells)",
+      "part by part: only (b), (b)(i), (b)(ii), (e) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged",
+      "check: The 40 s interval and new data are used. The last row's difference is 13.0 but the data give 64.0 and 77.0, so the difference should be 13.0, which is correct. The row 53.0 and 81.0 has a difference...",
+      "check: the mark scheme was corrected after review (Table row 4: 81.0 − 53.0 = 28.0 is correct, but row 2: 90.0 − 35.0 = 55.0 is correct and row 3: 85.0 − 45.0 = 40.0 is...)",
+      "check: the mark scheme was corrected after review ((d)(i) 'within range 64 to 72 (°C) inclusive' was copied from the original and does not suit this table. The final θC...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-111",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "part by part: only (a), (b), (b)(ii), (b)(iii), (b)(iv), (c) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      8
+     ],
+     "notes": [
+      "part by part: only (a), (b), (b)(ii), (b)(iii), (b)(iv), (c) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-120",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "part by part: only (a), (d)(i) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: the solver raised a concern: The time column values are missing from Table 1 and the headings are blank, but this is what part (a) asks for. The room thermometer reading of 28 is stated in the figure description.",
+      "check: Only the data values and the room temperature reading (28 °C) change. The thermometer scale is described as having 5 small divisions per 10 °C, so each is 2 °C, and 28 is readable."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "concern",
+     "score": [
+      11,
+      11
+     ],
+     "notes": [
+      "part by part: only (a), (d)(i) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn, 1 kept unchanged",
+      "check: the solver raised a concern: The time column values are missing from Table 1 and the thermometer in Fig. 1 reading is only given as 18 in the description, so the times were inferred from the stated 30 s interval.",
+      "check: Only the data values and the room temperature reading (18 °C) change. Both A and B still cool fastest at the start, so the (c)(iii) answer still works."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-126",
+   "class": "P",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (d), (e) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      6
+     ],
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (d), (e) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn",
+      "check: judged harder than the original (In part (d) the 4 °C change in θM is less clear-cut than in the original, where the change was only 3 °C and the answer was 'no'. The...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-130",
+   "class": "P",
+   "figures": 1,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      1,
+      1
+     ],
+     "notes": [
+      "part by part: only (a), (b) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn",
+      "check: skills or steps differ from the original (Part (a) now asks only for θH, because θC is given as 17 °C, so the student reads one thermometer instead of two. The time is changed to 45...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      1,
+      1
+     ],
+     "notes": [
+      "part by part: only (a), (b) rewritten; everything else is as in the original",
+      "pictures: 1 redrawn",
+      "check: skills or steps differ from the original (Part (a) now asks only for θH, because θC is given as 14 °C, so the student reads one thermometer instead of two. The time is changed to 20...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-134",
+   "class": "P",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 2 shows a reading of 62, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (e) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 2 shows a reading of 72, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (e) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 2 shows a reading of 64, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (e) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 2 shows a reading of 36, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (e) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 2 shows a reading of 58, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (e) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-140",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 1 shows a reading of 71, but the mark scheme of the part using it doesn't give that value",
+      "Fig. 2 shows a reading of 76, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (f) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 1 shows a reading of 96, but the mark scheme of the part using it doesn't give that value",
+      "Fig. 2 shows a reading of 98, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (f) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 1 shows a reading of 92, but the mark scheme of the part using it doesn't give that value",
+      "Fig. 2 shows a reading of 95, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (f) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "Fig. 1 shows a reading of 94, but the mark scheme of the part using it doesn't give that value",
+      "Fig. 2 shows a reading of 97, but the mark scheme of the part using it doesn't give that value"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (f) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the question is worth 10 marks in total; make it 8 to 8",
+      "part (a) must be worth 0 marks like the original, not 1",
+      "part (b) must be worth 0 marks like the original, not 1"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (f) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-146",
+   "class": "P",
+   "figures": 4,
+   "applicable": true,
+   "reason": "",
+   "control": null,
+   "calls": 12,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (a) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten",
+      "part (b) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (b)(ii), (b)(iv), (d) rewritten; everything else is as in the original",
+      "pictures: 4 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (a) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten",
+      "part (b) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (b)(ii), (b)(iv), (d) rewritten; everything else is as in the original",
+      "pictures: 4 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (b)(ii), (b)(iv), (d) rewritten; everything else is as in the original",
+      "pictures: 4 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (b)(ii), (b)(iv), (d) rewritten; everything else is as in the original",
+      "pictures: 4 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (b) must stay as in the original (wording changed): only parts (b)(ii), (b)(iv), (d) may be rewritten",
+      "duplicate of another variant"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (b)(ii), (b)(iv), (d) rewritten; everything else is as in the original",
+      "pictures: 4 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-151",
+   "class": "P",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      8
+     ],
+     "notes": [
+      "part by part: only (b) rewritten; everything else is as in the original",
+      "pictures: 3 kept unchanged",
+      "check: Only the data (92 to 56 °C) and water volume (250 cm3) changed; the graph scale will need a larger range, but the demand is the same."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      6,
+      8
+     ],
+     "notes": [
+      "part by part: only (b) rewritten; everything else is as in the original",
+      "pictures: 3 kept unchanged",
+      "check: Only the data (80 to 47 °C) and water volume (160 cm3) changed; the demand is the same."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-158",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 8,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      3,
+      4
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (b) must stay as in the original (wording changed): only parts (d) may be rewritten",
+      "part by part: only (d) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged",
+      "check: Only the table values change (6° steps from 30° to 6°). The figure is unchanged, so the answers to (a)(i) and (c) are unchanged. The data are plausible, with a roughly proportional to θ."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      3,
+      4
+     ],
+     "notes": [
+      "check: corrected after the checks found: part (b) must stay as in the original (wording changed): only parts (d) may be rewritten",
+      "part by part: only (d) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged",
+      "check: Only the table values change. The θ intervals are uneven (28, 22, 16, 11, 7), which makes the plotting slightly less regular but no harder. The figure is unchanged, so the answers to (a)(i) and (c)..."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-164",
+   "class": "P",
+   "figures": 3,
+   "applicable": false,
+   "reason": "the original has no numbers to change",
+   "control": null,
+   "calls": 0,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-167",
+   "class": "P",
+   "figures": 1,
+   "applicable": false,
+   "reason": "The question depends on a printed ray-trace sheet that the student measures and draws on, and none of the allowed figure kinds can reproduce it, so the drawing and measuring parts cannot be set withou",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-181",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 15,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      8,
+      10
+     ],
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 1 described in words",
+      "check: skills or steps differ from the original (The original asks students to measure AB on a figure and mark a cross for P2; the variant gives the length in the text and asks them to...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (a)(ii): the scheme says P2 must be at least 5.0 cm from P1 and less than 7.2 cm from it, but then says 'P2 between A and a point 5.0 cm from B'. The condition..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      9,
+      10
+     ],
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 1 described in words",
+      "check: skills or steps differ from the original (The measuring of AB and the marking of a cross for P2 on the figure are replaced by stating a given length and distance, so the practical...)",
+      "check: the mark scheme was corrected after review ((a)(ii) says BP2 'at least 3.5 cm' on a 7.2 cm line. This is inconsistent with the original's rule of about 5 cm out of...)",
+      "check: the mark scheme was corrected after review ((a)(ii) says BP2 'at least 4.0 cm (a little over half of AB = 7.2 cm)', but the original criterion is that P2 is at...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 1 described in words",
+      "check: skills or steps differ from the original (Part (a)(i) changes from measuring AB on the figure to subtracting two given ruler readings. Part (a)(ii) changes from marking a cross on...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "not needed (enough variants already)"
+     ],
+     "solve": "uncertain",
+     "score": [
+      10,
+      10
+     ],
+     "notes": [
+      "part by part: only (a), (a)(i), (a)(ii), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 1 described in words",
+      "check: skills or steps differ from the original (Part (a)(i) changes from measuring AB on the figure to subtracting two given ruler readings. Part (a)(ii) changes from marking a cross on...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-187",
+   "class": "P",
+   "figures": 2,
+   "applicable": false,
+   "reason": "The kept Fig. 1 is printed unchanged and fixes the measured f = 3.1 cm and F = 15.5 cm for the same lens, so F1 and F2 must stay near 15.5 cm, which cannot differ from 15.6 and 15.7 by 10% without bre",
+   "control": null,
+   "calls": 6,
+   "repaired": 0,
+   "variants": [
+    {
+     "ok": false,
+     "problems": [
+      "part (a)(ii) must stay as in the original (wording changed): only parts (a), (b), (c)(i), (c)(ii) may be rewritten",
+      "part (c) must stay as in the original (wording changed): only parts (a), (b), (c)(i), (c)(ii) may be rewritten"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (a)(ii) must stay as in the original (wording changed): only parts (a), (b), (c)(i), (c)(ii) may be rewritten",
+      "part (c) must stay as in the original (wording changed): only parts (a), (b), (c)(i), (c)(ii) may be rewritten"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c)(i), (c)(ii) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-200",
+   "class": "P",
+   "figures": 2,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 21,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      10,
+      11
+     ],
+     "notes": [
+      "part by part: only (a), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged",
+      "check: skills or steps differ from the original (The table of data is unchanged, but the question text now gives u = 20.0 cm and object height 2.0 cm, which contradicts the table (first u...)",
+      "check: the mark scheme was corrected after review (Part (a) plot coordinates (0.33, 20.0), (0.50, 24.0), (0.67, 28.0), (0.83, 32.0), (1.0, 36.0) do not match the table...)",
+      "check: the mark scheme was corrected after review (Part (b): G \"approximately 23.5\" is wrong. From the data, the gradient is (45.0-25.0)/(1.3-0.45) = about 23.5 only if...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the blind solver lost marks on calculation part (c) ((c): 19.6 cm is outside 16.0-19.0, but ecf from G = 23.5 gives 19.6 so the method mark is allowed; 2 s.f. with...)"
+     ],
+     "solve": "disagree",
+     "score": [
+      9,
+      11
+     ],
+     "notes": [
+      "part by part: only (a), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged",
+      "check: corrected after the checks found: the blind solver lost marks on calculation part (c) ((c): ecf from G gives 19.6 cm, outside 17.0-19.0, so the first mark is lost. The 20 cm answer is given to..."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "duplicate of another variant"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: Part (c) says f = 9.4 cm (accept 8.5 - 10.5 cm) with G about 23 - 24. The data are unchanged, so the line has gradient about 22.5 (u from 25 to 45 over 1/h..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      10,
+      11
+     ],
+     "notes": [
+      "part by part: only (a), (b), (c) rewritten; everything else is as in the original",
+      "pictures: 2 kept unchanged",
+      "check: the solver also lost marks on part (c) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: Object height changed to 2.5 cm and u to 28.0 cm, but the table data is unchanged, so the data no longer fits the physics (a taller object would give larger images). The answer for f therefore...",
+      "check: the mark scheme was corrected after review (Part (c) gives f = 16.5 – 19.5 cm with G about 45 cm^2. From the table, G = (45.0 - 25.0)/(1.3 - 0.45) ≈ 23.5 cm, so f...)",
+      "check: the mark scheme was corrected after review (Part (c): the data are unchanged, so G is about 23.6 cm per (1/cm) (u rising from 25 to 45 while 1/h rises 0.45 to 1.3...)"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  }
+ ],
+ "usd": 5.5503
+}

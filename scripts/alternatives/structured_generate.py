@@ -19,6 +19,8 @@ from . import structured_verify as sv
 from .generate import fixed
 
 PROMPT_VERSION = 2
+CALL_CAP = 18         # AI calls one kind of one question may use: a hard question stops here instead of looping through repairs
+RETRY_CAP = 11        # a second attempt at writing variants is not started once this many calls are spent
 SPARE = "not needed (enough variants already)"
 GOOD_FIG = {"graph", "grid", "circuit", "scale"}
 ELIGIBLE = ("A", "B", "K", "W", "M")     # A no figure; B figures code redraws; K the original picture is kept; W the picture is put into words
@@ -66,20 +68,28 @@ def ask_variants(engine, kind, orig, n, subject, extra=""):
         extra = ((extra + "\n") if extra else "") + f"The original's Table 1 has {len(old) - 1} data rows: your Table 1 may have the same number (no more)."
     if orig.get("mode") == "mixed":
         extra = ((extra + "\n") if extra else "") + sp.mixed_note(orig)
+    if orig.get("scope"):
+        extra = ((extra + "\n") if extra else "") + sp.chain_note(orig)
     if kind in ("numbers", "both"):
-        nums = sv._numbers(orig) + sv.verify.numbers_in(" ".join(sv.words_descs(orig)))
-        extra = ((extra + "\n") if extra else "") + sp.change_these(nums) + "\n" + sp.change_answers(orig, sv.verify.numbers_in)
+        view = sv.scoped(orig)           # part by part: only the rewritten parts' numbers and answers must change
+        nums = sv._numbers(view) + sv.verify.numbers_in(" ".join(sv.words_descs(orig)))
+        extra = ((extra + "\n") if extra else "") + sp.change_these(nums) + "\n" + sp.change_answers(view, sv.verify.numbers_in)
     return engine.ask(_contents(rules, [sp.generate_prompt(orig, n, extra)]), ss.SBatch)
 
 
-def solve_one(engine, prep, subject):
+def solve_one(engine, prep, subject, control=False):
     """Solve one sheet blind. A question whose original picture is kept is solved with that picture in view (the description alone left
     the solver short of what the picture shows)."""
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent.parent
     pics = [engine.upload(str(root / f["image"]), "image/png") for f in prep.get("pictures") or []]
     rest = [sp.solve_prompt(prep)] + ([*pics, "The image(s) above are the figure(s) of the question."] if pics else [])
-    return engine.ask(_contents(sp.SOLVE_RULES.format(subject=subject), rest), ss.SolveSheet)
+    if control and prep.get("_src", {}).get("pages") and prep.get("figures"):
+        # the original is solved once (then kept), so it gets the printed question pages and the highest effort: a control that
+        # cannot read the pictures would make every variant look uncertain
+        pages = [engine.upload(str(root / "site" / p["image"]), "image/png") for p in prep["_src"]["pages"][:3]]
+        rest += [*pages, "The image(s) above are the question as printed, with its pictures: read values from them."]
+    return engine.ask(_contents(sp.SOLVE_RULES.format(subject=subject), rest), ss.SolveSheet, **({"effort": "high"} if control else {}))
 
 
 def mark_all(engine, items, subject):
@@ -91,10 +101,13 @@ def mark_all(engine, items, subject):
     return by, (got.problem or "").strip()
 
 
-def _score(prep, marks):
-    """(total awarded, max, {label: (awarded, max)}) from a {label: PartMark} for one sheet."""
+def _score(prep, marks, scope=None):
+    """(total awarded, max, {label: (awarded, max)}) from a {label: PartMark} for one sheet. scope: only these parts count (part-by-part)."""
     per = {}
+    keep = {sv.lab(x) for x in scope} if scope else None
     for p in prep["parts"]:
+        if keep is not None and sv.lab(p["label"]) not in keep:
+            continue
         m = marks.get(sv.lab(p["label"]))
         per[p["label"]] = (max(0, min(p["marks"], m.awarded)) if m else 0, p["marks"])
     return sum(a for a, _ in per.values()), sum(b for _, b in per.values()), per
@@ -112,7 +125,10 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
     base = fingerprint(orig)
     out = {"applicable": True, "reason": "", "variants": [], "control": None, "base": base, "calls": 0, "repaired": 0}
     good, extra = [], ""
-    if kind in ("numbers", "both") and not sv._numbers(orig) and not sv._numbers({"context": " ".join(orig.get("figures") or []), "parts": [], "subject": orig.get("subject")}):
+    if orig.get("scope") and kind != "numbers":
+        out.update(applicable=False, reason="part-by-part rewriting is for new numbers only")
+        return out
+    if kind in ("numbers", "both") and not sv._numbers(sv.scoped(orig)) and not sv._numbers({"context": " ".join(orig.get("figures") or []), "parts": [], "subject": orig.get("subject")}):
         out.update(applicable=False, reason="the original has no numbers to change")      # asked for new numbers: nothing to change, nothing to pay for
         return out
     if orig.get("mode") in ("keep", "mixed"):            # the original picture is printed unchanged: cut it out of the page first (once, then cached)
@@ -126,7 +142,7 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
             return out
     for attempt in range(2 if retry else 1):
         want = n - len(good)
-        if want <= 0:
+        if want <= 0 or (attempt and out["calls"] >= RETRY_CAP):
             break
         got = ask_variants(engine, kind, orig, want if attempt == 0 else want + 1, subject, extra)
         out["calls"] += 1
@@ -137,8 +153,10 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
         for v in got.variants[: want + 1]:
             rec = _record(kind, v.model_dump(), base)
             rec["problems"], rec["notes"], rec["variant"] = sv.check_variant(kind, orig, rec["variant"])
-            if repairable(rec["problems"]):
+            if repairable(rec["problems"]) and out["calls"] < CALL_CAP:
                 _repair_variant(engine, orig, rec, subject, out)
+            if orig.get("scope"):
+                rec["notes"].append("part by part: only " + ", ".join(orig["scope"]) + " rewritten; everything else is as in the original")
             if orig.get("mode") == "words":
                 rec["notes"].append("the original's picture is left out and described in words")
             elif orig.get("mode") == "keep":
@@ -153,7 +171,7 @@ def make_variants(engine, kind, orig, n, subject="Physics", retry=True):
                 batch.append(rec)
         if batch:
             _blind(engine, orig, batch, out, subject)
-            fixable = [r for r in batch if repairable(r["problems"])]
+            fixable = [r for r in batch if repairable(r["problems"])] if out["calls"] < CALL_CAP else []
             for r in fixable:                                      # the solver lost marks: one repair, then the solver looks again
                 _repair_variant(engine, orig, r, subject, out, rounds=1)
             again = [r for r in fixable if not r["problems"]]
@@ -194,7 +212,7 @@ def _repair_variant(engine, orig, rec, subject, out, rounds=2):
         if any("same as the original" in p or "numbers are still there" in p for p in problems):
             extra += [sp.change_these(sv._numbers(orig)), sp.change_answers(orig, sv.verify.numbers_in)]
         rules = sp.rules(rec["kind"], subject, bool(orig.get("figures")), orig.get("mode", "")) + sp.REPAIR
-        note = sp.mixed_note(orig) if orig.get("mode") == "mixed" else ""
+        note = "\n".join(x for x in [sp.mixed_note(orig) if orig.get("mode") == "mixed" else "", sp.chain_note(orig) if orig.get("scope") else ""] if x)
         try:
             got = engine.ask(_contents(rules, [sp.repair_prompt(orig, json.dumps(rec["variant"], ensure_ascii=False), problems,
                                                                 "\n".join(x for x in [*extra, note] if x))]), ss.SFixed)
@@ -235,11 +253,11 @@ def _control_answers(engine, orig, out, subject):
     """(answers, problem) of the blind solve of the ORIGINAL (the control). It depends only on the question, so it is solved once and
     kept in orig["_control"] (the live job saves it in the variant bank): the numbers, context and both kinds, and every repair
     round, share one solve instead of paying for it again."""
-    fp = fingerprint(orig)
+    fp = fingerprint(orig) + ("|" + ",".join(orig["scope"]) if orig.get("scope") else "")
     ctrl = orig.get("_control")
     if ctrl and ctrl.get("base") == fp:
         return ctrl["answers"], ctrl["problem"]
-    a = solve_one(engine, orig, subject)
+    a = solve_one(engine, orig, subject, control=True)
     out["calls"] += 1
     answers = [{"label": x.label, "answer": x.answer} for x in a.answers]
     orig["_control"] = {"base": fp, "answers": answers, "problem": a.problem.strip()}
@@ -258,17 +276,21 @@ def _blind(engine, orig, batch, out, subject):
         concerns.append(a.problem.strip())
     marks, mark_problem = mark_all(engine, list(zip(sheets, answers)), subject)
     out["calls"] += 1
-    c_tot, c_max, c_per = _score(orig, marks.get(1, {}))
+    scope = orig.get("scope")
+    c_tot, c_max, c_per = _score(orig, marks.get(1, {}), scope)
+    c_all = _score(orig, marks.get(1, {}))
     out["control"] = bool(c_max and c_tot >= c_max - 1 and not concerns[0])
     out["_ctrl"] = (c_tot, c_max)
     for i, rec in enumerate(batch, 2):
         prep = sheets[i - 1]
-        tot, mx, per = _score(prep, marks.get(i, {}))
+        # an opening text that changed may have broken a part that stays: then every part is scored, not just the rewritten ones
+        wide = None if (scope and sv.context_changed(orig, rec["variant"])) else scope
+        tot, mx, per = _score(prep, marks.get(i, {}), wide)
         rec["score"] = [tot, mx]
         concern = concerns[i - 1]
         if concern and not concerns[0]:
             rec["notes"].append(f"check: the solver raised a concern: {_clip(concern, 200)}")     # for the teacher, not a failure
-        calc = {p["label"] for p in rec["variant"]["parts"] if (p.get("working") or "").strip()}
+        calc = {p["label"] for p in rec["variant"]["parts"] if (p.get("working") or "").strip() and (not wide or sv.lab(p["label"]) in {sv.lab(x) for x in wide})}
         short = [lab for lab in calc if per.get(lab, (0, 1))[0] < per[lab][1]]
         also = [lab for lab in short if lab in c_per and c_per[lab][0] < c_per[lab][1]]       # the solver lost marks on the ORIGINAL's part too
         if also:
@@ -279,8 +301,8 @@ def _blind(engine, orig, batch, out, subject):
                             if marks.get(i, {}).get(sv.lab(lab)) is not None and marks[i][sv.lab(lab)].reason.strip())
             rec["problems"].append(f"the blind solver lost marks on calculation part {', '.join(short)}" + (f" ({why})" if why else ""))
             rec["solve"] = "disagree"
-        elif tot < c_tot - 1 and out["control"]:
-            rec["problems"].append(f"the blind solver scored {tot}/{mx}, well below the original's {c_tot}/{c_max}")
+        elif tot < (c_all[0] if (scope and wide is None) else c_tot) - 1 and out["control"]:
+            rec["problems"].append(f"the blind solver scored {tot}/{mx}, well below the original's {c_all[0] if (scope and wide is None) else c_tot}/{c_all[1] if (scope and wide is None) else c_max}")
             rec["solve"] = "disagree"
         elif also:
             rec["solve"] = "uncertain"

@@ -1,0 +1,35 @@
+{
+ "physics-p6": {
+  "questions": 205,
+  "mean chains per question": 4.7,
+  "one chain holds >=80% of the marks": 28,
+  "has 2+ separate rewritable chains": 154,
+  "rewritable chains hold >=30% of marks": 163,
+  "rewritable chains hold >=50% of marks": 135,
+  "mean share of marks in rewritable chains": 0.59,
+  "mean share in kept-picture (fixed) chains": 0.08,
+  "whole question is one rewritable chain (nothing to split)": 7
+ },
+ "chemistry-p6": {
+  "questions": 88,
+  "mean chains per question": 5.5,
+  "one chain holds >=80% of the marks": 9,
+  "has 2+ separate rewritable chains": 53,
+  "rewritable chains hold >=30% of marks": 52,
+  "rewritable chains hold >=50% of marks": 37,
+  "mean share of marks in rewritable chains": 0.39,
+  "mean share in kept-picture (fixed) chains": 0.07,
+  "whole question is one rewritable chain (nothing to split)": 2
+ },
+ "biology-p6": {
+  "questions": 42,
+  "mean chains per question": 5.9,
+  "one chain holds >=80% of the marks": 3,
+  "has 2+ separate rewritable chains": 32,
+  "rewritable chains hold >=30% of marks": 31,
+  "rewritable chains hold >=50% of marks": 20,
+  "mean share of marks in rewritable chains": 0.47,
+  "mean share in kept-picture (fixed) chains": 0.15,
+  "whole question is one rewritable chain (nothing to split)": 2
+ }
+}

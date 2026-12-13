@@ -124,9 +124,9 @@ class Claude:
                                                                          if self.cache_ttl else {})}
         return blocks
 
-    def ask(self, contents, schema, temperature=None, light=False):  # noqa: ARG002 - temperature: Gemini only
+    def ask(self, contents, schema, temperature=None, light=False, effort=None):  # noqa: ARG002 - temperature: Gemini only
         """contents: list of strings and uploads. Returns an instance of the Pydantic schema.
-        light: a repair or revision, run at revision_effort (cheaper)."""
+        light: a repair or revision, run at revision_effort (cheaper). effort: run this one call at that effort."""
         import anthropic
         if self.calls >= self.max_calls:
             raise QuotaError(f"reached this run's limit of {self.max_calls} Claude calls")
@@ -134,7 +134,7 @@ class Claude:
             raise QuotaError(f"made {self.attempts} Claude requests without enough answers; stopping")
         request = {"model": self.model, "max_tokens": self.max_output_tokens,
                    "messages": [{"role": "user", "content": self._content(contents, schema)}],
-                   "output_config": {"effort": self.revision_effort if light else self.effort},
+                   "output_config": {"effort": effort or (self.revision_effort if light else self.effort)},
                    "output_format": schema}
         if self.fallbacks:
             request.update(betas=[FALLBACK_BETA], fallbacks=self.fallbacks)

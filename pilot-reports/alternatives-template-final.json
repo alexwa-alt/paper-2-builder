@@ -1,0 +1,342 @@
+{
+ "stats": {
+  "questions": 40,
+  "valid": 31,
+  "variants": 177,
+  "usd": 0.545,
+  "batch": true,
+  "outcomes": {
+   "valid": 31,
+   "could not make variants": 4,
+   "template rejected": 2,
+   "not applicable": 2,
+   "valid, not checked": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-5",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-29",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-39",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-55",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-66",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-81",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-90",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-108",
+   "status": "could not make variants: Unsafe: only arithmetic is allowed in the constraint 'P_out < {P_in}'",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-123",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-133",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [0.016, 4.0, 13000.0], the original ha",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [0.016, 4.0, 13000.0], the original had [0.0, 0.016, 4.0, 13.0]"
+   ],
+   "params": 5
+  },
+  {
+   "id": "p4-141",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-147",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-152",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-159",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-182",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-203",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-210",
+   "status": "template rejected: part (c)(ii): with the original's values the text has the numbers [0.86, 50.0, 18000.0], the origina",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c)(ii): with the original's values the text has the numbers [0.86, 50.0, 18000.0], the original had [0.0, 0.86, 18.0, 50.0]"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-222",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 6
+  },
+  {
+   "id": "p4-260",
+   "status": "not applicable: Parts (a)(i), (a)(ii) and (b) require the student to draw reflected and diffracted wave crests on th",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-281",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 2,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-300",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-313",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 5,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-332",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-353",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-366",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-382",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-414",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-446",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-465",
+   "status": "not applicable: Part (a)(i) requires the student to complete and label a drawing on the figure of the U-shaped iron ",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-488",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-515",
+   "status": "could not make variants: most of the original's numbers are still there (-230, 88, 142): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-529",
+   "status": "could not make variants: most of the original's numbers are still there (-222, -14, 86, 136): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-541",
+   "status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-554",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 2,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-561",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-582",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-609",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-625",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-637",
+   "status": "could not make variants: most of the original's numbers are still there (-140, -110, -65, 1.9, 12): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-663",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 5
+  }
+ ]
+}

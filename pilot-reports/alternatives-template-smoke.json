@@ -1,0 +1,69 @@
+{
+ "stats": {
+  "questions": 6,
+  "valid": 2,
+  "variants": 12,
+  "usd": 0.181,
+  "batch": false,
+  "outcomes": {
+   "not applicable": 1,
+   "valid": 2,
+   "template rejected": 2,
+   "could not make variants": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-1",
+   "status": "not applicable: The question is purely descriptive/recall (describe a stop-watch method, match devices to quantities",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-125",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-210",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-357",
+   "status": "template rejected: part (b)(ii): with the original's values the working gives 1.875, which the original's mark scheme d",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(ii): with the original's values the working gives 1.875, which the original's mark scheme does not show"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-515",
+   "status": "could not make variants: most of the original's numbers are still there (-230, 88, 142): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-564",
+   "status": "template rejected: part (c): with the original's values the text has the numbers [0.0, 0.0], the original had [0.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (c): with the original's values the text has the numbers [0.0, 0.0], the original had [0.0]"
+   ],
+   "params": 2
+  }
+ ]
+}

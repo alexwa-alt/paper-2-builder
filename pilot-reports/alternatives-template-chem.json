@@ -1,0 +1,666 @@
+{
+ "stats": {
+  "questions": 77,
+  "valid": 25,
+  "variants": 150,
+  "usd": 1.307,
+  "batch": true,
+  "outcomes": {
+   "could not make variants": 20,
+   "valid": 25,
+   "template rejected": 11,
+   "not solved (no answer)": 4,
+   "solver disagrees": 1,
+   "not applicable": 16
+  }
+ },
+ "rows": [
+  {
+   "id": "p4-2",
+   "status": "could not make variants: most of the original's numbers are still there (13, 26, 38, 87, 140): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-3",
+   "status": "could not make variants: most of the original's numbers are still there (1.56, 3.12, 4.93, 59, 101): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-12",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-43",
+   "status": "template rejected: part (a): with the original's values the text has the numbers [2.0, 2.0, 3.0], the original had [2.0",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a): with the original's values the text has the numbers [2.0, 2.0, 3.0], the original had [2.0]",
+    "part (b)(ii): with the original's values the text has the numbers [2.0, 2.0, 2.0, 2.0, 2.0, 2.0], the original had [2.0, 2.0, 6.0]",
+    "part (c): with the original's values the text has the numbers [1.0, 2.0, 2.0, 2.0, 2.0, 2.0], the original had [1.0, 2.0, 3.0]",
+    "part (c)(ii): with the original's values the text has the numbers [0.71, 1.61, 2.0, 2.0, 2.0, 2.0], the original had [0.71, 1.61, 18.0, 142.0]"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-48",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-56",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-58",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-78",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 10
+  },
+  {
+   "id": "p4-89",
+   "status": "template rejected: part (a)(ii): with the original's values the text has the numbers [2.0, 4.0], the original had []",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (a)(ii): with the original's values the text has the numbers [2.0, 4.0], the original had []",
+    "part (b): with the original's values the text has the numbers [2.0, 2.0, 2.0, 2.0, 3.0, 3.0], the original had [2.0, 2.0]",
+    "part (b)(ii): with the original's values the text has the numbers [1.0, 2.5, 3.0, 3.0, 3.0, 3.0], the original had [1.0, 2.5, 20.0]"
+   ],
+   "params": 2
+  },
+  {
+   "id": "p4-97",
+   "status": "could not make variants: most of the original's numbers are still there (6, 13): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-103",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-111",
+   "status": "template rejected: part (e): with the original's values the text has the numbers [2.0, 2.0, 135.0], the original had [2",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (e): with the original's values the text has the numbers [2.0, 2.0, 135.0], the original had [2.0, 2.0, 2.0, 135.0]"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-113",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-116",
+   "status": "template rejected: with the original's values Table 1 does not give the original's numbers",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 11
+  },
+  {
+   "id": "p4-134",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-141",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-143",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-147",
+   "status": "template rejected: part (d)(iv): with the original's values the text has the numbers [0.05, 0.05, 2.0, 2.0, 2.0, 2.0], ",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (d)(iv): with the original's values the text has the numbers [0.05, 0.05, 2.0, 2.0, 2.0, 2.0], the original had [0.05, 0.05, 2.0, 2.0, 2.0, 2.0]"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-149",
+   "status": "could not make variants: the question refers to a picture or diagram, but only text, Table 1 and graphs can be printed: descr",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-156",
+   "status": "solver disagrees on (c)",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-164",
+   "status": "not applicable: The question has no numerical input values that can be varied. Part (a)(i) also needs the student to",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-183",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-185",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-188",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-191",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-197",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 3,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-198",
+   "status": "could not make variants: part (c)(ii): the working gives 65.79, which no mark point shows: check the science and the arithmet",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-199",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 5
+  },
+  {
+   "id": "p4-210",
+   "status": "could not make variants: every calculated answer is the same as the original's: the values did not change",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-211",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-215",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 12
+  },
+  {
+   "id": "p4-219",
+   "status": "not applicable: The question has no measured or given input quantities that can be varied. Changing the number of ca",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-223",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 12
+  },
+  {
+   "id": "p4-231",
+   "status": "template rejected: part (b)(ii): with the original's values the text has the numbers [2.0, 4.0], the original had [2.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (b)(ii): with the original's values the text has the numbers [2.0, 4.0], the original had [2.0]",
+    "part (c): with the original's values the text has the numbers [0.6, 0.6, 2.0, 2.0, 2.0, 2.0], the original had [0.6, 6.0]",
+    "part (d): with the original's values the text has the numbers [2.0, 3.0, 3.0, 3.0, 4.0, 4.0], the original had [3.0, 4.0]",
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 9
+  },
+  {
+   "id": "p4-235",
+   "status": "not applicable: The question has no measured or given input numbers that can be varied. Changing the formula C6H12O2",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-238",
+   "status": "could not make variants: every calculated answer is the same as the original's: the values did not change",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-246",
+   "status": "not applicable: The question is purely recall and conceptual (names, conditions, qualitative effects, collision theo",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-251",
+   "status": "could not make variants: every calculated answer is the same as the original's: the values did not change",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-259",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 20
+  },
+  {
+   "id": "p4-267",
+   "status": "template rejected: part (d)(i): with the original's values the text has the numbers [2.0, 2.0], the original had [2.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (d)(i): with the original's values the text has the numbers [2.0, 2.0], the original had [2.0]"
+   ],
+   "params": 20
+  },
+  {
+   "id": "p4-275",
+   "status": "template rejected: parameter s19: its original value 20 is outside its range 18.5..19.4",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "parameter s19: its original value 20 is outside its range 18.5..19.4"
+   ],
+   "params": 6
+  },
+  {
+   "id": "p4-279",
+   "status": "not applicable: The question has no measured or given input values that can be varied. The molecular formula C5H8O2 ",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-286",
+   "status": "not applicable: The question is recall of facts (conditions, names, definitions). The only calculation, the oxidatio",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-294",
+   "status": "not applicable: The answers depend on identifying particle types and chemical properties (atoms, ions, group, period",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-296",
+   "status": "could not make variants: most of the original's numbers are still there (4, 5, 18, 155): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-304",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-306",
+   "status": "not applicable: The question has no measured or given input numbers that can be varied. The only calculation, the pe",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-308",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-310",
+   "status": "not applicable: The question is purely qualitative recall (names of reaction types, products, catalyst type) with no",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-339",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-341",
+   "status": "not solved (no answer)",
+   "rounds": 1,
+   "variants": 3,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-344",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-348",
+   "status": "not applicable: The question asks only for names of processes (recall). It has no numerical input values that can be",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-352",
+   "status": "could not make variants: most of the original's numbers are still there (4, 18, 161): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-354",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-358",
+   "status": "not applicable: The question has no measured or given input quantities that can sensibly be varied. The formula of c",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-380",
+   "status": "could not make variants: most of the original's numbers are still there (17, 37, 38): change the inputs",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-383",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-388",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-396",
+   "status": "not applicable: The question has no numerical input values that can be varied. Every answer is fixed chemical knowle",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-403",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-404",
+   "status": "not applicable: The question is almost entirely recall of facts (products of electrolysis, names, pH, conditions, us",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-433",
+   "status": "could not make variants: most of the original's numbers are still there (13.51, 21.62, 64.87): change the inputs",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-434",
+   "status": "template rejected: part (d)(ii): with the original's values the working gives -7, which the original's mark scheme does",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (d)(ii): with the original's values the working gives -7, which the original's mark scheme does not show"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-438",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 1
+  },
+  {
+   "id": "p4-439",
+   "status": "template rejected: part (d): with the original's values the text has the numbers [85.0], the original had [85.0, 87.0]",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (d): with the original's values the text has the numbers [85.0], the original had [85.0, 87.0]",
+    "with the original's values Table 1 does not give the original's numbers"
+   ],
+   "params": 1
+  },
+  {
+   "id": "p4-440",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 4
+  },
+  {
+   "id": "p4-445",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-446",
+   "status": "template rejected: part (e)(iii): with the original's values the working gives -44, which the original's mark scheme do",
+   "rounds": 2,
+   "variants": 0,
+   "problems": [
+    "part (e)(iii): with the original's values the working gives -44, which the original's mark scheme does not show"
+   ],
+   "params": 3
+  },
+  {
+   "id": "p4-465",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 9
+  },
+  {
+   "id": "p4-472",
+   "status": "valid",
+   "rounds": 1,
+   "variants": 6,
+   "problems": [],
+   "params": 2
+  },
+  {
+   "id": "p4-473",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-475",
+   "status": "not applicable: The question has no measured or given numerical inputs that can be varied. All answers are fixed che",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-478",
+   "status": "valid",
+   "rounds": 2,
+   "variants": 6,
+   "problems": [],
+   "params": 3
+  },
+  {
+   "id": "p4-479",
+   "status": "not applicable: The question is conceptual and recall-based. Its only numbers are fixed facts (one mole, 1000 cm3, t",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-481",
+   "status": "not applicable: The question has no measured or given numerical inputs that can be varied. Every answer (the ester l",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 0
+  },
+  {
+   "id": "p4-487",
+   "status": "could not make variants: constraints too tight",
+   "rounds": 1,
+   "variants": 0,
+   "problems": [],
+   "params": 2
+  }
+ ]
+}

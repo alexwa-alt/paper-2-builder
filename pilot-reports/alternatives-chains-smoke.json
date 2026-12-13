@@ -1,0 +1,200 @@
+{
+ "stats": {
+  "numbers": {
+   "questions": 3,
+   "applicable": 2,
+   "not_applicable": {
+    "Part (a)(i) needs both initial temperatures read from a figure showing two thermometers (b": 1
+   },
+   "got_enough": 2,
+   "variants": 6,
+   "ok": 3,
+   "agree": 2,
+   "uncertain": 2,
+   "control_wrong": 1,
+   "usd": 1.058,
+   "calls": 25,
+   "repaired": 3,
+   "reasons": [
+    [
+     "the mark scheme is still wrong after 2 repairs: (c)(iv): R = 0.14 Ω/cm is inconsistent with G ≈ 1.9. The data (0.39 V at",
+     1
+    ],
+    [
+     "part (c)(ii): the working gives 2.5, which no mark point shows: check the science and the arithmetic",
+     1
+    ],
+    [
+     "part (c)(ii): the working gives 1.4, which no mark point shows: check the science and the arithmetic",
+     1
+    ]
+   ]
+  },
+  "context": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "repaired": 0,
+   "reasons": []
+  },
+  "both": {
+   "questions": 0,
+   "applicable": 0,
+   "not_applicable": {},
+   "got_enough": 0,
+   "variants": 0,
+   "ok": 0,
+   "agree": 0,
+   "uncertain": 0,
+   "control_wrong": 0,
+   "usd": 0,
+   "calls": 0,
+   "repaired": 0,
+   "reasons": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "numbers",
+   "id": "p6-1",
+   "class": "P",
+   "figures": 4,
+   "applicable": true,
+   "reason": "",
+   "control": true,
+   "calls": 8,
+   "repaired": 2,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "check: corrected after the checks found: the opening text must stay as in the original (only the parts named may change)",
+      "part by part: only (b), (b)(i), (b)(ii), (c), (d)(i), (d)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 3 described in words",
+      "check: The stopwatch reading is given in the text rather than in a figure, and the definition of one oscillation is added in words. Neither changes the skills tested."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "agree",
+     "score": [
+      5,
+      5
+     ],
+     "notes": [
+      "check: corrected after the checks found: the opening text must stay as in the original (only the parts named may change)",
+      "part by part: only (b), (b)(i), (b)(ii), (c), (d)(i), (d)(ii) rewritten; everything else is as in the original",
+      "pictures: 1 kept unchanged, 3 described in words",
+      "check: The stopwatch reading is given in the text rather than in a figure, and 25 oscillations are used. The skills and steps are unchanged."
+     ],
+     "kind": "numbers"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-128",
+   "class": "P",
+   "figures": 1,
+   "applicable": false,
+   "reason": "Part (a)(i) needs both initial temperatures read from a figure showing two thermometers (beakers A and B), but a scale figure can show only one instrument reading, so the figure cannot be redrawn with",
+   "control": null,
+   "calls": 1,
+   "repaired": 0,
+   "variants": []
+  },
+  {
+   "kind": "numbers",
+   "id": "p6-225",
+   "class": "P",
+   "figures": 3,
+   "applicable": true,
+   "reason": "",
+   "control": false,
+   "calls": 16,
+   "repaired": 1,
+   "variants": [
+    {
+     "ok": true,
+     "problems": [],
+     "solve": "uncertain",
+     "score": [
+      3,
+      4
+     ],
+     "notes": [
+      "check: corrected after the checks found: every calculated answer is the same as the original's: the values did not change",
+      "part by part: only (a), (b), (c), (c)(iv) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn, 1 kept unchanged",
+      "check: the solver also lost marks on part (c)(iv) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: Fig. 2 voltmeter reading of 3.3 V and the gradient (about 3.3 Ω) are consistent. Fig. 1 description differs slightly from the original but the skills are the same."
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "the mark scheme is still wrong after 2 repairs: (c)(iv): R = 0.14 Ω/cm is inconsistent with G ≈ 1.9. The data (0.39 V at 0.20 A, 0.96 V at 0.50 A) give G ≈ 1.9 Ω, and R = G×k/L = 1.9×1.0/13.5 ≈ 0.14, so the..."
+     ],
+     "solve": "uncertain",
+     "score": [
+      3,
+      4
+     ],
+     "notes": [
+      "part by part: only (a), (b), (c), (c)(iv) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn, 1 kept unchanged",
+      "check: the solver also lost marks on part (c)(iv) of the ORIGINAL, so this is not held against the variant: please check that part",
+      "check: The scale (0–1.5 V, 5 divisions per 0.5 V, so 0.1 V per division) makes reading 1.1 V reasonable.",
+      "check: the mark scheme was corrected after review ((c)(iv) The stated range 0.12 to 0.15 for 'G about 1.8' is wrong. The data give G of about 1.8 (0.96/0.5 = 1.92...)",
+      "check: the mark scheme was corrected after review ((c)(iv): the scheme says R = 0.14 for 'G about 1.9', but the data give G of about 1.9 only if V at 0.6 A is 1.1 V...)"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (c)(ii): the working gives 2.5, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (c)(iv) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    },
+    {
+     "ok": false,
+     "problems": [
+      "part (c)(ii): the working gives 1.4, which no mark point shows: check the science and the arithmetic"
+     ],
+     "solve": "",
+     "score": null,
+     "notes": [
+      "part by part: only (a), (b), (c), (c)(iv) rewritten; everything else is as in the original",
+      "pictures: 2 redrawn, 1 kept unchanged"
+     ],
+     "kind": "numbers"
+    }
+   ]
+  }
+ ],
+ "usd": 0.6241
+}

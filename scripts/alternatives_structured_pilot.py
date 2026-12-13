@@ -20,7 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "generator"))
 
-from alternatives import methods, pictures  # noqa: E402
+from alternatives import methods, patch_plan, pictures  # noqa: E402
 from alternatives import structured_generate as sg  # noqa: E402
 from alternatives import structured_prompts as sp  # noqa: E402
 from alternatives.structured_audit import classify, has_calculation  # noqa: E402
@@ -38,7 +38,7 @@ def _is_new(prep):
     return prep["class"] == "M" or (prep["class"] in ("K", "W") and (len(figs) > 2 or any(re.search(r"not (drawn )?to scale", d, re.I) for d in figs)))
 
 
-def candidates(cfg, bank, figures="none"):
+def candidates(cfg, bank, figures="none", chains="none"):
     """(with a calculation, without) sorted question ids whose records can be rewritten. figures: 'none' = no figure at all,
     'redrawable' = also questions whose figures the code can draw, 'only' = only those, 'pictures' = only questions whose original picture is
     kept (K), put into words (W) or mixed (M), 'all' = every kind."""
@@ -55,6 +55,13 @@ def candidates(cfg, bank, figures="none"):
         if not prep:
             continue
         cls = prep["class"]
+        if chains != "none":                       # part by part: rewrite only the chains of dependent parts that can change
+            prep = patch_plan.chain_prep(prep, chains)
+            if not prep:
+                continue
+            pictures.attach(prep, paths["data"], qid, questions.get(qid))
+            calc.append((qid, prep))
+            continue
         if (figures == "none" and cls != "A") or (figures == "only" and cls != "B") or (figures == "redrawable" and cls not in ("A", "B")) \
                 or (figures == "pictures" and cls not in ("K", "W", "M")) or (figures == "mixed" and cls != "M") or (figures == "new" and not _is_new(prep)):
             continue
@@ -99,6 +106,9 @@ def main():
     ap.add_argument("--max-usd", type=float, default=2.5)
     ap.add_argument("--images", type=int, default=6, help="draw this many passing variants into the report folder")
     ap.add_argument("--figures", default="none", choices=["none", "redrawable", "only", "pictures", "mixed", "new", "all"])
+    ap.add_argument("--chains", default="none", choices=["none", "plain", "all"],
+                    help="part-by-part rewriting (new numbers only): rewrite just the chains of dependent parts, 'plain' = calculations that use no "
+                         "figure, graph or table, 'all' = every chain the code can handle; the rest of the question is copied unchanged")
     ap.add_argument("--e2e", type=int, default=0, help="also run the real website job (alternatives/run.py) on this many questions, twice "
                                                        "(the second run must be free), and export the variants and their pictures decrypted into "
                                                        "pilot-reports/<name>-e2e/ for testing the review screen")
@@ -123,7 +133,9 @@ def main():
     ab = cfg["ai_build"]
     bank = get_bank(cfg, args.bank)
     subject = SUBJECTS.get(bank["subject"], "Physics")
-    calc, other = candidates(cfg, args.bank, args.figures)
+    calc, other = candidates(cfg, args.bank, args.figures, args.chains)
+    if args.chains != "none":
+        args.context = args.both = 0
     if args.ids:
         want = {i.strip() for i in args.ids.split(",") if i.strip()}
         calc, other = [c for c in calc if c[0] in want], [c for c in other if c[0] in want]

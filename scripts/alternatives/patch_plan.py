@@ -57,3 +57,122 @@ def plan(prep):
                 changed = True
     marks = sum(parts[i].get("marks") or 0 for i in cand)
     return {"patch": [parts[i]["label"] for i in sorted(cand)], "marks": marks, "total": total, "share": marks / total, "why": why}
+
+
+# ------------------------------------------------------------------ chains (parts that depend on each other)
+FIG = re.compile(r"\bfig(?:ure|\.)?\s*(\d+)(?:\.(\d+))?", re.I)
+TABLE = re.compile(r"\btable\s*(\d+)", re.I)
+GRAPH = re.compile(r"\b(graph|grid|line of best fit|gradient|intercept)\b", re.I)
+
+
+def _figs(text, n):
+    """Indexes (0-based) of the figures a part names: 'Fig. 1.3' is the third figure, 'Fig. 2' the second."""
+    out = set()
+    for m in FIG.finditer(text or ""):
+        k = int(m.group(2) or m.group(1)) - 1
+        if 0 <= k < n:
+            out.add(k)
+    return out
+
+
+def chains(prep):
+    """Group the parts into chains: parts joined by naming each other's label, the same figure, the same table, or the graph.
+    Returns [{parts, marks, kind}] where kind is 'words' (no numbers or pictures: can stay as it is), 'rewritable' (numbers, and only
+    figures the code redraws or puts into words, or none) or 'fixed' (uses a picture that is kept unchanged)."""
+    parts = prep.get("parts") or []
+    nfig = len(prep.get("figures") or [])
+    modes = prep.get("fig_modes") or ([prep["mode"]] * nfig if prep.get("mode") in ("keep", "words") else [])
+    parent = list(range(len(parts)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def join(a, b):
+        parent[find(a)] = find(b)
+
+    letters = [_letter(p["label"]) for p in parts]
+    keys = {}
+    for i, p in enumerate(parts):
+        t = p.get("text", "")
+        for l in _labels(t):
+            for j, lj in enumerate(letters):
+                if lj == l and j != i:
+                    join(i, j)
+        marks = [("f", k) for k in _figs(t, nfig)] + [("t", m.group(1)) for m in TABLE.finditer(t)] + ([("g", 0)] if GRAPH.search(t) else [])
+        for key in marks:
+            if key in keys:
+                join(i, keys[key])
+            else:
+                keys[key] = i
+    groups = {}
+    for i in range(len(parts)):
+        groups.setdefault(find(i), []).append(i)
+    out = []
+    for idx in groups.values():
+        text = " ".join(parts[i].get("text", "") for i in idx)
+        used = set().union(*[_figs(parts[i].get("text", ""), nfig) for i in idx])
+        if any(k < len(modes) and modes[k] == "keep" for k in used):
+            kind = "fixed"
+        elif NUMBER.search(text) or used or TABLE.search(text):
+            kind = "rewritable"
+        else:
+            kind = "words"
+        out.append({"parts": [parts[i]["label"] for i in idx], "marks": sum(parts[i].get("marks") or 0 for i in idx), "kind": kind})
+    return out
+
+
+# ------------------------------------------------------------------ part-by-part preparation ("chain mode")
+SCOPE_MIN, SCOPE_MAX = 0.15, 0.85      # share of the marks that is rewritten: less is not worth it, more is the whole question
+
+
+def natural_modes(prep):
+    """What the whole-question rewrite would do with each figure: draw, keep or words."""
+    n = len(prep.get("figures") or [])
+    if prep.get("fig_modes"):
+        return list(prep["fig_modes"])
+    return [{"B": "draw", "K": "keep", "W": "words"}.get(prep.get("class"), "draw")] * n
+
+
+def choose(prep, which):
+    """Labels of the parts to rewrite. which='plain': calculation chains that use no figure, graph or table; 'all': every chain that has
+    numbers and whose pictures the code can redraw or put into words."""
+    parts = {p["label"]: p for p in prep.get("parts") or []}
+    out = []
+    for c in chains(prep):
+        if c["kind"] != "rewritable":
+            continue
+        text = " ".join(parts[l]["text"] for l in c["parts"])
+        if which == "plain" and (FIG.search(text) or GRAPH.search(text) or TABLE.search(text) or not CALC.search(text)):
+            continue
+        out += c["parts"]
+    return [p["label"] for p in prep["parts"] if p["label"] in out]
+
+
+def chain_prep(prep, which):
+    """A copy of `prep` for part-by-part rewriting: prep["scope"] = the labels to rewrite, every figure the chains do not use is kept
+    unchanged (cut out of the page), and the others are redrawn or put into words as for the whole question. None if there is no
+    worthwhile chain (under SCOPE_MIN of the marks, or the whole question)."""
+    import copy
+    scope = choose(prep, which)
+    parts = prep["parts"]
+    total = sum(p.get("marks") or 0 for p in parts) or 1
+    share = sum(p.get("marks") or 0 for p in parts if p["label"] in scope) / total
+    if not scope or share < SCOPE_MIN or share > SCOPE_MAX:
+        return None
+    new = copy.deepcopy(prep)
+    nfig = len(prep.get("figures") or [])
+    used = set().union(*[_figs(p["text"], nfig) for p in parts if p["label"] in scope]) if scope else set()
+    nat = natural_modes(prep)
+    modes = [nat[k] if k in used else "keep" for k in range(nfig)]
+    if any(nat[k] == "keep" for k in used):
+        return None                    # a chain that reads a kept picture cannot change
+    new["scope"] = scope
+    new["class"] = "P"
+    new.pop("mode", None)
+    new.pop("fig_modes", None)
+    if nfig:
+        new["mode"], new["fig_modes"] = "mixed", modes
+    return new

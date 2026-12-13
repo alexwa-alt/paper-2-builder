@@ -38,6 +38,25 @@ on:
         type: choice
         options: [none, redrawable, only, pictures, mixed, new, all]
         default: "none"
+      chains:
+        description: "Part-by-part rewriting (new numbers only): none = whole question; plain = only calculation chains that use no figure, graph or table; all = every chain the code can handle"
+        type: choice
+        options: [none, plain, all]
+        default: "none"
+      template:
+        description: "Parametric templates (one AI call per question, code makes the variants): no = the normal pilot; live = ordinary calls; batch = Message Batches API (half price, slower; --numbers is then the number of questions)"
+        type: choice
+        options: [no, live, batch]
+        default: "no"
+      classes:
+        description: "Templates only: question classes (A = no figure, W = picture put into words, K = picture kept; e.g. A,W)"
+        default: "A"
+      solve:
+        description: "Templates only: variants per template that an independent solver answers"
+        default: "2"
+      repairs:
+        description: "Templates only: rounds in which a faulty template is sent back with its problems"
+        default: "1"
       e2e:
         description: "Questions for the end-to-end test of the website job (run twice; the second run must be free). 0 = skip"
         default: "0"
@@ -85,7 +104,7 @@ permissions:
 jobs:
   pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 330
     environment: claude    # where the Claude key lives (as for workflows 2b, 2c and 8)
     concurrency:
       group: data-writes
@@ -102,8 +121,30 @@ jobs:
       - name: Unit tests of the checks (free)
         if: ${{ inputs.merge_from == '' }}
         run: python -m pytest -q tests/test_alternatives_ai.py tests/test_alternatives_structured.py
+      - name: Run the template pilot
+        if: ${{ inputs.merge_from == '' && inputs.template != 'no' }}
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          BANK: ${{ inputs.bank }}
+          NUMBERS: ${{ inputs.numbers }}
+          VARIANTS: ${{ inputs.variants }}
+          EFFORT: ${{ inputs.effort }}
+          MAX_USD: ${{ inputs.max_usd }}
+          OFFSET: ${{ inputs.offset }}
+          IDS: ${{ inputs.ids }}
+          STORE: ${{ inputs.store }}
+          NAME: ${{ inputs.name }}
+          MODE: ${{ inputs.template }}
+          SOLVE: ${{ inputs.solve }}
+          CLASSES: ${{ inputs.classes }}
+          REPAIRS: ${{ inputs.repairs }}
+        run: |
+          python -m pytest -q tests/test_alternatives_template.py
+          python scripts/alternatives_template_pilot.py --bank "$BANK" --questions "$NUMBERS" --variants "$VARIANTS" --effort "$EFFORT" --max-usd "$MAX_USD" \
+            --offset "$OFFSET" --ids "$IDS" --solve "$SOLVE" --repairs "$REPAIRS" --classes "$CLASSES" $([ "$MODE" = batch ] && echo --batch) \
+            $([ "$STORE" = yes ] && echo --store-out pilot-store.json) --name "$NAME" | tee pilot.log
       - name: Run the pilot
-        if: ${{ inputs.merge_from == '' }}
+        if: ${{ inputs.merge_from == '' && inputs.template == 'no' }}
         env:
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
           BANK: ${{ inputs.bank }}
@@ -115,6 +156,7 @@ jobs:
           MAX_USD: ${{ inputs.max_usd }}
           E2E: ${{ inputs.e2e }}
           FIGURES: ${{ inputs.figures }}
+          CHAINS: ${{ inputs.chains }}
           BENCH: ${{ inputs.bench }}
           WORKERS: ${{ inputs.workers }}
           OFFSET: ${{ inputs.offset }}
@@ -125,7 +167,7 @@ jobs:
           NAME: ${{ inputs.name }}
         run: |
           python scripts/alternatives_structured_pilot.py --bank "$BANK" --both "$BOTH" --numbers "$NUMBERS" --context "$CONTEXT" --variants "$VARIANTS" \
-            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --e2e "$E2E" --bench "$BENCH" --workers "$WORKERS" --offset "$OFFSET" --ids "$IDS" $([ "$STORE" = yes ] && echo --store-out pilot-store.json) $([ "$COMPACT" = yes ] && echo --compact) --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
+            --effort "$EFFORT" --max-usd "$MAX_USD" --figures "$FIGURES" --chains "$CHAINS" --e2e "$E2E" --bench "$BENCH" --workers "$WORKERS" --offset "$OFFSET" --ids "$IDS" $([ "$STORE" = yes ] && echo --store-out pilot-store.json) $([ "$COMPACT" = yes ] && echo --compact) --parallel "$PARALLEL" --name "$NAME" | tee pilot.log
       - name: Show the report
         if: ${{ inputs.merge_from == '' }}
         run: |
