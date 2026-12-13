@@ -108,8 +108,17 @@ def test_browser_and_python_agree(staff, tmp_path):
     img.parent.mkdir(parents=True, exist_ok=True)
     img.write_bytes(vault.seal(key, b"\x89PNG fake image"))
     store.save(key, data)                      # after the private change: meta.enc lists the banks with private files
+    # Job results: one published on the site (data/staff/...), two only in the repository (read through GitHub's API).
+    published = tmp_path / "data" / "staff" / "builds"
+    published.mkdir(parents=True, exist_ok=True)
+    (published / "pub123.enc").write_bytes(vault.seal_json(key, {"order": ["published"]}))
+    repo_only = tmp_path / "api" / "site" / "data" / "staff"
+    (repo_only / "builds").mkdir(parents=True)
+    (repo_only / "alternatives" / "results").mkdir(parents=True)
+    (repo_only / "builds" / "abc123.enc").write_bytes(vault.seal_json(key, {"order": ["fresh"]}))
+    (repo_only / "alternatives" / "results" / "alt123.enc").write_bytes(vault.seal_json(key, {"items": ["fresh"]}))
     script = Path(__file__).with_name("vault_interop.mjs")
-    out = subprocess.run(["node", str(script), str(tmp_path), PASSWORD], capture_output=True, text=True, check=True)
+    out = subprocess.run(["node", str(script), str(tmp_path), PASSWORD, str(tmp_path / "api")], capture_output=True, text=True, check=True)
     result = json.loads(out.stdout)
     assert result["wrong"] is False and result["ok"] is True
     assert result["token"] == "ghp_example"
@@ -117,6 +126,15 @@ def test_browser_and_python_agree(staff, tmp_path):
     assert result["drafts"]["banks"]["physics-p4"]["drafts"][0]["context"] == "A ball falls."
     assert result["private"]["questions"][0]["status"] == "reserved"
     assert result["image"] == "\x89PNG fake image"
+    got = result["results"]
+    assert got["onlyInRepo"] == {"order": ["fresh"]}, "a result not yet published is read through GitHub's API"
+    assert got["published"] == {"order": ["published"]}
+    assert got["nowhere"] is None
+    assert got["altOnlyInRepo"] == {"items": ["fresh"]}
+    paths = [c["rel"] for c in got["apiCalls"]]
+    assert paths == ["site/data/staff/builds/abc123.enc", "site/data/staff/builds/zzz999.enc",
+                     "site/data/staff/alternatives/results/alt123.enc"], "the API is asked only when the site has no copy"
+    assert all(c["auth"] == "Bearer ghp_example" and c["cache"] == "no-store" and c["ref"] == "main" for c in got["apiCalls"])
     assert result["resumedAfterLogout"] is False and result["resumed"] is True
     req = vault.open_request(key, result["sealed"], "review")
     assert req["decisions"] == [{"id": "gen-0001", "action": "reject"}]

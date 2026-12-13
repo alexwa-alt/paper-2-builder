@@ -83,6 +83,26 @@ window.Vault = (() => {
     return bytes && openJSON(bytes);
   }
 
+  /* A file straight from the repository through GitHub's API (with the staff token), or null if it is not there. The published
+     site lags a commit by a minute or two, but the API shows a new file within a second, so a job's result can be read as soon
+     as the job has saved it. The API answers fresh ("no-store"), but is rate-limited (one token is shared by all staff), so it is
+     only used for the results people are waiting for. */
+  async function apiBytes(path) {
+    if (!token || !lock || !lock.repo) return null;
+    const r = await fetch(`https://api.github.com/repos/${lock.repo}/contents/${path}?ref=${encodeURIComponent(lock.ref || "main")}`, {
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" },
+    });
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error(`GitHub answered ${r.status} for ${path}`);
+    return new Uint8Array(await r.arrayBuffer());
+  }
+  // The published copy first (free, no limit), then the repository itself.
+  async function resultJSON(path) {
+    const bytes = (await fetchBytes(`data/staff/${path}`)) || (await apiBytes(`site/data/staff/${path}`));
+    return bytes && openJSON(bytes);
+  }
+
   async function works(k) {
     try { return new TextDecoder().decode(await decrypt(k, fromB64(lock.check))) === CHECK_TEXT; } catch { return false; }
   }
@@ -191,13 +211,13 @@ window.Vault = (() => {
     // The result of an AI paper-building job (workflow 8), or null while it isn't published yet.
     async build(ticket) {
       if (!key || !/^[A-Za-z0-9_-]{6,64}$/.test(ticket)) return null;
-      return fetchJSON(`data/staff/builds/${ticket}.enc`);
+      return resultJSON(`builds/${ticket}.enc`);
     },
 
     // The result of a Make alternatives job (workflow 9), or null while it isn't published yet.
     async altResult(ticket) {
       if (!key || !/^[A-Za-z0-9_-]{6,64}$/.test(ticket)) return null;
-      return fetchJSON(`data/staff/alternatives/results/${ticket}.enc`);
+      return resultJSON(`alternatives/results/${ticket}.enc`);
     },
 
     // The variant bank of a paper type: {version, questions: {id: {variants, na}}}, or null when nothing is stored yet.
