@@ -23,7 +23,9 @@ on:
                 "2c. Read structured questions into text with Claude (paid)", "2d. Recheck the saved text versions (free)",
                 "2e. Paper 2 transcription pilot (paid, about $0.40)", "2f. Read Paper 2 questions into checked text (paid, about $18)",
                 "4. Generate questions (staff)", "5. Apply staff decisions", "6. Fill a bank (staff)",
-                "7. Release scheduled questions", "9. Make alternatives (staff)"]
+                "7. Release scheduled questions", "8. Build or check a paper with AI (staff)",
+                "8. One-off - complete truncated AI reviewer comments (paid)", "9. Make alternatives (staff)",
+                "9a. Make alternatives pilot (paid, a few dollars)", "9b. Structured alternatives pilot (paid, a few dollars)"]
     types: [completed]
   schedule:
     - cron: "11,41 * * * *"
