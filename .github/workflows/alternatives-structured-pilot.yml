@@ -46,7 +46,7 @@ on:
       template:
         description: "Parametric templates (one AI call per question, code makes the variants): no = the normal pilot; live = ordinary calls; batch = Message Batches API (half price, slower; --numbers is then the number of questions)"
         type: choice
-        options: [no, live, batch]
+        options: ["no", "live", "batch"]
         default: "no"
       classes:
         description: "Templates only: question classes (A = no figure, W = picture put into words, K = picture kept; e.g. A,W)"
