@@ -18,12 +18,16 @@ on:
     # Every workflow that commits to site/. A commit made with the workflow's own token never triggers the push rule
     # above, so each of these must be listed here or the site stays on the old data until the 30 minute check (which
     # GitHub can delay). The names must match each workflow's name: exactly.
+    # Deliberately NOT listed: "8. Build or check a paper with AI (staff)". The website reads its result straight from the
+    # repository through GitHub's API (vault.js), so a publish right after it only archives the file, and would queue ahead
+    # of publishes that matter (extra versions need the page images, which only the site publish carries). Its result
+    # reaches the site with the next publish for any other reason, at the latest the 30 minute check below.
     workflows: ["0. Set up staff tools", "1. Extract questions", "1b. Compress question images (16-shade greyscale)",
                 "2. Tag questions with Gemini", "2b. Tag all remaining questions with Claude (paid)",
                 "2c. Read structured questions into text with Claude (paid)", "2d. Recheck the saved text versions (free)",
                 "2e. Paper 2 transcription pilot (paid, about $0.40)", "2f. Read Paper 2 questions into checked text (paid, about $18)",
                 "4. Generate questions (staff)", "5. Apply staff decisions", "6. Fill a bank (staff)",
-                "7. Release scheduled questions", "8. Build or check a paper with AI (staff)",
+                "7. Release scheduled questions",
                 "8. One-off - complete truncated AI reviewer comments (paid)", "9. Make alternatives (staff)",
                 "9a. Make alternatives pilot (paid, a few dollars)", "9b. Structured alternatives pilot (paid, a few dollars)"]
     types: [completed]

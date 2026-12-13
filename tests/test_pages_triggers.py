@@ -9,6 +9,8 @@ import yaml
 
 WORKFLOWS = Path(__file__).resolve().parents[1] / ".github" / "workflows"
 NOT_PUBLISHING = {"pages.yml", "tests.yml"}
+# Saves results that the website reads through GitHub's API (vault.js apiBytes), so it needs no publish of its own.
+READ_VIA_API = {"build-paper.yml"}
 
 
 def _name(path):
@@ -20,7 +22,7 @@ def test_every_workflow_that_saves_results_triggers_a_publish():
     listed = set(pages[True]["workflow_run"]["workflows"])        # YAML reads the key `on` as True
     missing = []
     for path in sorted(WORKFLOWS.glob("*.yml")):
-        if path.name in NOT_PUBLISHING:
+        if path.name in NOT_PUBLISHING | READ_VIA_API:
             continue
         text = path.read_text()
         if re.search(r"--push|git push|sync\.publish|git commit", text) and _name(path) not in listed:
@@ -33,3 +35,11 @@ def test_listed_names_exist():
     names = {_name(p) for p in WORKFLOWS.glob("*.yml")}
     unknown = [n for n in pages[True]["workflow_run"]["workflows"] if n not in names]
     assert not unknown, f"pages.yml lists workflows that do not exist (a typo means that publish never runs): {unknown}"
+
+
+def test_api_only_workflows_are_not_listed():
+    """build-paper.yml's results are read by the website through GitHub's API; listing it would add a queued publish per build."""
+    pages = yaml.safe_load((WORKFLOWS / "pages.yml").read_text())
+    listed = set(pages[True]["workflow_run"]["workflows"])
+    for name in READ_VIA_API:
+        assert _name(WORKFLOWS / name) not in listed
