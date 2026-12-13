@@ -1,0 +1,2280 @@
+{
+"p6-6": {
+"status": "template rejected: figure 1: with the original's values it does not show [12.0, 7.0] that the original's picture shows ",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student investigated the temperature decrease when sodium hydrogencarbonate reacts with dilute hydrochloric acid.\n\nThe student did six experiments.\n\nExperiment 1\n- Using a measuring cylinder, 25 cm^{3} of dilute hydrochloric acid was poured into a conical flask.\n- The initial temperature of the acid was measured using a thermometer.\n- {m1} g of sodium hydrogencarbonate was added to the conical flask. At the same time a stop-clock was started.\n- The acid and sodium hydrogencarbonate mixture in the conical flask was stirred continuously using the thermometer.\n- The temperature of the mixture after 1 minute was measured.\n- The conical flask was rinsed with distilled water.\n\nExperiment 2\n- Experiment 1 was repeated using {m2} g of sodium hydrogencarbonate instead of {m1} g.\n\nExperiment 3\n- Experiment 1 was repeated using {m3} g of sodium hydrogencarbonate instead of {m1} g.\n\nExperiment 4\n- Experiment 1 was repeated using {m4} g of sodium hydrogencarbonate instead of {m1} g.\n\nExperiment 5\n- Experiment 1 was repeated using {m5} g of sodium hydrogencarbonate instead of {m1} g.\n\nExperiment 6\n- Experiment 1 was repeated using {m6} g of sodium hydrogencarbonate instead of {m1} g.\n\nThe thermometer readings were as follows. Initial temperature of the acid in experiments 1 to 6: {i1} °C, {i2} °C, {i3} °C, {i4} °C, {i5} °C, {i6} °C. Temperature after 1 minute in experiments 1 to 6: {f1} °C, {f2} °C, {f3} °C, {f4} °C, {f5} °C, {f6} °C.",
+"table": [
+[
+"experiment",
+"mass of sodium hydrogencarbonate /g",
+"initial temperature of acid /°C",
+"temperature after 1 minute /°C",
+"temperature decrease /°C"
+],
+[
+"1",
+"{m1}",
+"",
+"",
+""
+],
+[
+"2",
+"{m2}",
+"",
+"",
+""
+],
+[
+"3",
+"{m3}",
+"",
+"",
+""
+],
+[
+"4",
+"{m4}",
+"",
+"",
+""
+],
+[
+"5",
+"{m5}",
+"",
+"",
+""
+],
+[
+"6",
+"{m6}",
+"",
+"",
+""
+]
+],
+"figures": [
+{
+"kind": "grid",
+"x_label": "mass of sodium hydrogencarbonate / g",
+"y_label": "temperature decrease / °C",
+"x_max": "7",
+"y_max": "12",
+"points": [],
+"line": "none",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "m1",
+"original": 1.0,
+"lo": 1.0,
+"hi": 1.0,
+"decimals": 0
+},
+{
+"name": "m2",
+"original": 2.0,
+"lo": 2.0,
+"hi": 2.0,
+"decimals": 0
+},
+{
+"name": "m3",
+"original": 3.0,
+"lo": 3.0,
+"hi": 3.0,
+"decimals": 0
+},
+{
+"name": "m4",
+"original": 5.0,
+"lo": 5.0,
+"hi": 5.0,
+"decimals": 0
+},
+{
+"name": "m5",
+"original": 6.0,
+"lo": 6.0,
+"hi": 6.0,
+"decimals": 0
+},
+{
+"name": "m6",
+"original": 7.0,
+"lo": 7.0,
+"hi": 7.0,
+"decimals": 0
+},
+{
+"name": "i1",
+"original": 22.0,
+"lo": 20.5,
+"hi": 24.5,
+"decimals": 1
+},
+{
+"name": "i2",
+"original": 22.0,
+"lo": 20.5,
+"hi": 24.5,
+"decimals": 1
+},
+{
+"name": "i3",
+"original": 22.0,
+"lo": 20.5,
+"hi": 24.5,
+"decimals": 1
+},
+{
+"name": "i4",
+"original": 22.5,
+"lo": 20.5,
+"hi": 24.5,
+"decimals": 1
+},
+{
+"name": "i5",
+"original": 23.0,
+"lo": 20.5,
+"hi": 24.5,
+"decimals": 1
+},
+{
+"name": "i6",
+"original": 23.0,
+"lo": 20.5,
+"hi": 24.5,
+"decimals": 1
+},
+{
+"name": "f1",
+"original": 19.5,
+"lo": 18.0,
+"hi": 21.0,
+"decimals": 1
+},
+{
+"name": "f2",
+"original": 17.0,
+"lo": 15.0,
+"hi": 19.0,
+"decimals": 1
+},
+{
+"name": "f3",
+"original": 14.5,
+"lo": 12.0,
+"hi": 16.5,
+"decimals": 1
+},
+{
+"name": "f4",
+"original": 13.5,
+"lo": 11.0,
+"hi": 15.5,
+"decimals": 1
+},
+{
+"name": "f5",
+"original": 14.0,
+"lo": 11.0,
+"hi": 15.5,
+"decimals": 1
+},
+{
+"name": "f6",
+"original": 14.0,
+"lo": 11.0,
+"hi": 15.5,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "d1",
+"expr": "i1-f1"
+},
+{
+"name": "d2",
+"expr": "i2-f2"
+},
+{
+"name": "d3",
+"expr": "i3-f3"
+},
+{
+"name": "d4",
+"expr": "i4-f4"
+},
+{
+"name": "d5",
+"expr": "i5-f5"
+},
+{
+"name": "d6",
+"expr": "i6-f6"
+},
+{
+"name": "hx",
+"expr": "d5/(d3/m3)"
+},
+{
+"name": "hxd",
+"expr": "d5/(2*d3/m3)"
+}
+],
+"constraints": [
+"f1 < i1",
+"f2 < f1",
+"f3 < f2",
+"f4 < f3",
+"f5 > f4 - 1",
+"f6 > f4 - 1"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Use the thermometer readings to complete the table and calculate the temperature decreases.",
+"marks": 4,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"all temperatures and temperature changes completed (1)",
+"all temperatures and temperature changes recorded to the same precision (1)",
+"all temperatures recorded correctly ({i1}, {i2}, {i3}, {i4}, {i5}, {i6}) and ({f1}, {f2}, {f3}, {f4}, {f5}, {f6}) (2)",
+"all temperature changes calculated correctly ({d1:.1f}, {d2:.1f}, {d3:.1f}, {d4:.1f}, {d5:.1f}, {d6:.1f}) (1)"
+]
+},
+{
+"label": "(b)",
+"text": "Plot the results from Experiments 1 to 6 on the grid.\n\nDraw two best-fit straight lines through your points. The first straight line should be for the first three points and must pass through (0,0). The second straight line should be for the last three points and must be horizontal. Extend your straight lines so that they meet each other.",
+"marks": 4,
+"answer": "grid",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"all points plotted correctly",
+"ruler drawn straight line through first three points and (0,0)",
+"ruler drawn straight line through last three points, horizontal",
+"straight lines extended so that they meet / cross"
+]
+},
+{
+"label": "(c)(i)",
+"text": "From your graph, determine the temperature decrease and mass of sodium hydrogencarbonate where your two straight lines meet. Include appropriate units in your answer.\n\nShow clearly on the grid how you worked out your answer.",
+"marks": 3,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"values read correctly from graph ({d5:.1f} °C and {hx:.1f} g)",
+"correct indication on graph",
+"units (°C and g)"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "Explain why the temperature decrease becomes constant for high masses of sodium hydrogencarbonate.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(all) acid used up / sodium hydrogencarbonate in excess"
+]
+},
+{
+"label": "(d)",
+"text": "The investigation was repeated with dilute hydrochloric acid of half the concentration, but the same volume.\n\nSketch on the grid the graph you would expect to obtain.\n\nLabel your line D.",
+"marks": 2,
+"answer": "grid",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"correct line identical to plotted line up to {hxd:.1f} g and then becomes horizontal; temperature change where line becomes horizontal is about half of {d5:.1f} °C (1)",
+"mass where line becomes horizontal is about half of {hx:.1f} g (1)"
+]
+},
+{
+"label": "(e)",
+"text": "Suggest two changes that could be made to the apparatus that would improve the accuracy of the results. For each change explain why it would improve the accuracy of the results.\n\nchange 1\nexplanation 1\nchange 2\nexplanation 2",
+"marks": 4,
+"answer": "lines",
+"lines": 6,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"change: use a pipette / burette",
+"explanation: more accurate than a measuring cylinder",
+"change: use a polystyrene / styrofoam cup",
+"explanation: insulator / reduces heat gain"
+]
+}
+]
+}
+},
+"p6-10": {
+"status": "template rejected: part (c)(ii): with the original's values the working gives 4.143, which the original's mark scheme d",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student investigated the volume of gas made when sodium carbonate reacts with dilute hydrochloric acid.\n\nFive experiments were carried out using a boiling tube closed with a bung, with a rubber delivery tube leading into a trough of water and ending under an inverted 100 cm^{3} measuring cylinder held by a clamp.\n\nExperiment 1\n- Using a measuring cylinder, {v1} cm^{3} of dilute hydrochloric acid was poured into a boiling tube.\n- The apparatus was set up as described.\n- The bung was removed from the boiling tube.\n- {m} g of sodium carbonate was added to the boiling tube and the bung was immediately replaced.\n- When no more gas was being collected, the volume of gas in the measuring cylinder was measured.\n\nExperiment 2\n- Experiment 1 was repeated using {v2} cm^{3} of dilute hydrochloric acid instead of {v1} cm^{3}.\n\nExperiment 3\n- Experiment 2 was repeated using {v3} cm^{3} of dilute hydrochloric acid instead of {v2} cm^{3}.\n\nExperiment 4\n- Experiment 3 was repeated using {v4} cm^{3} of dilute hydrochloric acid instead of {v3} cm^{3}.\n\nExperiment 5\n- Experiment 4 was repeated using {v5} cm^{3} of dilute hydrochloric acid instead of {v4} cm^{3}.\n\nThe inverted measuring cylinder scales showed the gas volumes at the end of each experiment: Experiment 1 {g1} cm^{3}, Experiment 2 {g2} cm^{3}, Experiment 3 {g3} cm^{3}, Experiment 4 {g4} cm^{3}, Experiment 5 {g5} cm^{3}.",
+"table": [
+[
+"experiment",
+"volume of dilute hydrochloric acid / cm^{3}",
+"volume of gas collected / cm^{3}"
+],
+[
+"1",
+"",
+""
+],
+[
+"2",
+"",
+""
+],
+[
+"3",
+"",
+""
+],
+[
+"4",
+"",
+""
+],
+[
+"5",
+"",
+""
+]
+],
+"figures": [
+{
+"kind": "grid",
+"x_label": "volume of dilute hydrochloric acid / cm3",
+"y_label": "volume of gas collected / cm3",
+"x_max": "v1",
+"y_max": "g1*1.2",
+"points": [],
+"line": "none",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "v1",
+"original": 16.0,
+"lo": 16.0,
+"hi": 16.0,
+"decimals": 0
+},
+{
+"name": "v2",
+"original": 14.0,
+"lo": 13.0,
+"hi": 15.0,
+"decimals": 0
+},
+{
+"name": "v3",
+"original": 12.0,
+"lo": 11.0,
+"hi": 12.0,
+"decimals": 0
+},
+{
+"name": "v4",
+"original": 10.0,
+"lo": 9.0,
+"hi": 10.0,
+"decimals": 0
+},
+{
+"name": "v5",
+"original": 6.0,
+"lo": 5.0,
+"hi": 8.0,
+"decimals": 0
+},
+{
+"name": "m",
+"original": 2.5,
+"lo": 2.0,
+"hi": 3.5,
+"decimals": 1
+},
+{
+"name": "g1",
+"original": 56.0,
+"lo": 52.0,
+"hi": 60.0,
+"decimals": 0
+},
+{
+"name": "g2",
+"original": 49.0,
+"lo": 45.0,
+"hi": 53.0,
+"decimals": 0
+},
+{
+"name": "g3",
+"original": 44.0,
+"lo": 40.0,
+"hi": 47.0,
+"decimals": 0
+},
+{
+"name": "g4",
+"original": 37.0,
+"lo": 34.0,
+"hi": 40.0,
+"decimals": 0
+},
+{
+"name": "g5",
+"original": 26.0,
+"lo": 22.0,
+"hi": 30.0,
+"decimals": 0
+},
+{
+"name": "vx",
+"original": 7.0,
+"lo": 7.0,
+"hi": 7.0,
+"decimals": 0
+},
+{
+"name": "gx",
+"original": 29.0,
+"lo": 24.0,
+"hi": 34.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "per",
+"expr": "gx/vx"
+}
+],
+"constraints": [
+"v1 > v2",
+"v2 > v3",
+"v3 > v4",
+"v4 > v5",
+"g1 > g2",
+"g2 > g3",
+"g3 > g4",
+"g4 > g5",
+"gx > g5",
+"gx < g4"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Use the information in the description of the experiments and the inverted measuring cylinder readings to complete Table 1.",
+"marks": 3,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"all volumes of dilute hydrochloric acid correct ({v1}, {v2}, {v3}, {v4}, {v5})",
+"all volumes of gas recorded correctly ({g1}, {g2}, {g3}, {g4}, {g5})",
+"4 correct scores 1"
+]
+},
+{
+"label": "(b)",
+"text": "Write a suitable scale on the y-axis and plot the results from Experiments 1 to 5 on the grid. Draw a straight line of best fit.",
+"marks": 4,
+"answer": "grid",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"suitable scale for y-axis",
+"plotting - all 5 correct scores 2 (4 correct scores 1)",
+"second plotting mark for all 5 points correct",
+"line drawn is a straight line of best fit"
+]
+},
+{
+"label": "(c)(i)",
+"text": "From your graph, deduce the volume of gas that would be collected if {vx} cm^{3} of dilute hydrochloric acid was used. Show clearly on the grid how you worked out your answer.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "volume of gas =",
+"unit": "cm^{3}",
+"figure": 1,
+"working": "",
+"mark_points": [
+"correct reading from graph (usually {gx} cm^{3})",
+"working shown on graph"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "The volume of gas made per cm^{3} of dilute hydrochloric acid can be calculated using the equation shown.\n\nvolume of gas per cm^{3} of acid = volume of gas collected in cm^{3} / volume of acid in cm^{3}\n\nUse this equation and your answer to (c)(i) to calculate the volume of gas made per cm^{3} of dilute hydrochloric acid.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "volume of gas per cm^{3} =",
+"unit": "cm^{3}",
+"figure": 0,
+"working": "{gx} / {vx}",
+"mark_points": [
+"answer to (c)(i) / {vx}"
+]
+},
+{
+"label": "(d)",
+"text": "The bung was removed and then replaced immediately after the sodium carbonate was added to the boiling tube.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Explain why the bung must be replaced immediately after the sodium carbonate is added to the boiling tube.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"gas escapes before bung is replaced / so that gas does not escape"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "Explain how the apparatus could be altered so that the bung does not have to be removed. You may draw a diagram to explain your answer.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"either: place one reagent in tube inside boiling tube / flask / tip",
+"shake tube to start reaction; OR: use a divided flask / tip flask to start reaction"
+]
+},
+{
+"label": "(e)",
+"text": "State one advantage of using a burette rather than a measuring cylinder to measure the volume of the dilute hydrochloric acid.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"more accurate"
+]
+},
+{
+"label": "(f)",
+"text": "In Experiments 1 to 5, the sodium carbonate was in excess.\n\nSketch on the grid the graph you would expect if all of the experiments were repeated using dilute hydrochloric acid of half the concentration.\n\nLabel your line F.",
+"marks": 2,
+"answer": "grid",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"line drawn is below plotted line",
+"volumes are half of the values of plotted line"
+]
+}
+]
+}
+},
+"p6-14": {
+"status": "template rejected: figure 1: with the original's values it does not show [40.0, 5.0, 30.0, 100.0, 20.0] that the origin",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student investigated the rate at which hydrogen gas was made when magnesium reacted with dilute sulfuric acid.\n\nFive experiments were carried out. The apparatus was a conical flask closed with a bung. A rubber delivery tube led from the bung into a trough of water. A 100 cm^{3} measuring cylinder, held upside down by a clamp in the trough, collected the gas over water.\n\nExperiment 1\n- Using a measuring cylinder, {acid} cm^{3} of dilute sulfuric acid was poured into a conical flask.\n- Using a different measuring cylinder, {w1} cm^{3} of distilled water was poured into the conical flask.\n- The apparatus was set up as described.\n- The bung was removed from the conical flask.\n- A coiled length of magnesium ribbon was added to the conical flask, the bung was replaced immediately and a timer started.\n- The volume of gas collected in the inverted measuring cylinder after 30 seconds was measured.\n\nExperiment 2\n- Experiment 1 was repeated using {w2} cm^{3} of distilled water instead of {w1} cm^{3}.\n\nExperiment 3\n- Experiment 1 was repeated using {w3} cm^{3} of distilled water instead of {w1} cm^{3}.\n\nExperiment 4\n- Experiment 1 was repeated using {w4} cm^{3} of distilled water instead of {w1} cm^{3}.\n\nExperiment 5\n- Experiment 1 was repeated without adding any distilled water to the dilute sulfuric acid.\n\nThe inverted measuring cylinder readings (the gas volume collected in 30 seconds) were: Experiment 1, {g1} cm^{3}; Experiment 2, {g2} cm^{3}; Experiment 3, {g3} cm^{3}; Experiment 4, {g4} cm^{3}; Experiment 5, {g5} cm^{3}.",
+"table": [
+[
+"experiment",
+"volume of dilute sulfuric acid / cm^{3}",
+"volume of distilled water / cm^{3}",
+"volume of gas collected in 30 seconds / cm^{3}"
+],
+[
+"1",
+"",
+"",
+""
+],
+[
+"2",
+"",
+"",
+""
+],
+[
+"3",
+"",
+"",
+""
+],
+[
+"4",
+"",
+"",
+""
+],
+[
+"5",
+"",
+"",
+""
+]
+],
+"figures": [
+{
+"kind": "grid",
+"x_label": "volume of distilled water / cm^{3}",
+"y_label": "volume of gas collected in 30 seconds / cm^{3}",
+"x_max": "40",
+"y_max": "100",
+"points": [],
+"line": "none",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "acid",
+"original": 25.0,
+"lo": 20.0,
+"hi": 30.0,
+"decimals": 0
+},
+{
+"name": "w1",
+"original": 30.0,
+"lo": 28.0,
+"hi": 34.0,
+"decimals": 0
+},
+{
+"name": "w2",
+"original": 20.0,
+"lo": 17.0,
+"hi": 24.0,
+"decimals": 0
+},
+{
+"name": "w3",
+"original": 10.0,
+"lo": 8.0,
+"hi": 14.0,
+"decimals": 0
+},
+{
+"name": "w4",
+"original": 5.0,
+"lo": 3.0,
+"hi": 7.0,
+"decimals": 0
+},
+{
+"name": "g1",
+"original": 10.0,
+"lo": 8.0,
+"hi": 13.0,
+"decimals": 0
+},
+{
+"name": "g2",
+"original": 19.0,
+"lo": 15.0,
+"hi": 24.0,
+"decimals": 0
+},
+{
+"name": "g3",
+"original": 38.0,
+"lo": 30.0,
+"hi": 45.0,
+"decimals": 0
+},
+{
+"name": "g4",
+"original": 61.0,
+"lo": 50.0,
+"hi": 70.0,
+"decimals": 0
+},
+{
+"name": "g5",
+"original": 95.0,
+"lo": 80.0,
+"hi": 98.0,
+"decimals": 0
+}
+],
+"derived": [
+{
+"name": "rate3",
+"expr": "g3/30"
+},
+{
+"name": "g35",
+"expr": "g1-(g1-g2)*(35-w1)/(w1-w2)"
+}
+],
+"constraints": [
+"w1 > w2",
+"w2 > w3",
+"w3 > w4",
+"g5 > g4",
+"g4 > g3",
+"g3 > g2",
+"g2 > g1"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Use the information in the description of the experiments and the inverted measuring cylinder readings to complete the table.",
+"marks": 4,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"all experiments have volume of sulfuric acid of {acid} cm^{3}",
+"all volumes of water correct ({w1}, {w2}, {w3}, {w4}, 0) and all volumes given to the same precision",
+"all volumes of gas collected correct ({g1}, {g2}, {g3}, {g4}, {g5})",
+"four volumes correct scores 1 (of the gas volumes)"
+]
+},
+{
+"label": "(b)",
+"text": "Plot the results from Experiments 1 to 5 on the grid. Draw a smooth curve of best fit.",
+"marks": 3,
+"answer": "grid",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"plotting: all 5 points correct scores 2",
+"4 points correct scores 1",
+"suitable smooth best fit curve"
+]
+},
+{
+"label": "(c)",
+"text": "Extrapolate (extend) the line on your graph and deduce the volume of gas that would be collected in 30 seconds if 35 cm^{3} of distilled water was added to the dilute sulfuric acid.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "volume =",
+"unit": "cm^{3}",
+"figure": 1,
+"working": "",
+"mark_points": [
+"appropriate extrapolation of line to 35",
+"correct reading from extrapolation (about {g35:.0f} cm^{3})"
+]
+},
+{
+"label": "(d)",
+"text": "The rate of reaction can be calculated using the equation shown.\nrate of reaction = volume of gas collected / time taken to collect the gas",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(d)(i)",
+"text": "Use this equation to calculate the rate of reaction in Experiment 3. Give the units for the rate you have calculated.\nrate =\nunits =",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "rate =",
+"unit": "",
+"figure": 0,
+"working": "{g3} / 30",
+"mark_points": [
+"correct calculation: {g3} / 30 = {rate3:.3g}",
+"units: cm^{3} / s"
+]
+},
+{
+"label": "(d)(ii)",
+"text": "State which Experiment, 1, 2, 3, 4 or 5, had the highest rate of reaction.",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "Experiment",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"5"
+]
+},
+{
+"label": "(e)",
+"text": "The volume of the dilute sulfuric acid was measured using a measuring cylinder. A {acid} cm^{3} pipette could have been used instead of a measuring cylinder.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(e)(i)",
+"text": "State one advantage of using a {acid} cm^{3} pipette instead of a measuring cylinder.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"more accurate"
+]
+},
+{
+"label": "(e)(ii)",
+"text": "State one disadvantage of using a {acid} cm^{3} pipette instead of a measuring cylinder.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"slower / takes more time"
+]
+},
+{
+"label": "(f)",
+"text": "Name another item of apparatus, which can be used instead of an inverted measuring cylinder, to collect and measure the volume of gas made in the reaction.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(gas) syringe"
+]
+},
+{
+"label": "(g)",
+"text": "Fig. 2 shows a modified conical flask that could be used in this investigation. Explain the advantage of using this type of conical flask instead of the type used in the investigation.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"any 2 from: the reaction can be started by tipping the flask / do not have to replace / remove the bung",
+"so no gas escapes (while the bung is being removed / replaced)"
+]
+}
+]
+}
+},
+"p6-30": {
+"status": "template rejected: part (a): with the original's values the text has the numbers [], the original had [1.0, 1.0, 1.0, 1",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student investigated the temperature change when anhydrous lithium chloride dissolves in water. The student did six experiments. In each experiment {V:.0f} cm^{3} of distilled water was poured into a 100 cm^{3} beaker using a measuring cylinder and the initial temperature of the water was measured using a thermometer. A mass of anhydrous lithium chloride was added to the water in the beaker and a timer was started at the same time. The mixture was continually stirred using a thermometer and its temperature was measured after 30 seconds. The beaker was rinsed with distilled water. Experiment 1 used {m1:.1f} g of anhydrous lithium chloride. Experiments 2 to 6 repeated Experiment 1 using {m2:.1f} g, {m3:.1f} g, {m4:.1f} g, {m5:.1f} g and {m6:.1f} g of anhydrous lithium chloride instead. The thermometers read the following: the initial temperatures were {i1:.1f} °C, {i2:.1f} °C, {i3:.1f} °C, {i4:.1f} °C, {i5:.1f} °C and {i6:.1f} °C for Experiments 1 to 6, and the temperatures after 30 seconds were {f1:.1f} °C, {f2:.1f} °C, {f3:.1f} °C, {f4:.1f} °C, {f5:.1f} °C and {f6:.1f} °C.",
+"table": [
+[
+"experiment",
+"mass of anhydrous lithium chloride / g",
+"initial temperature / °C",
+"after 30 seconds temperature / °C",
+"temperature change / °C"
+],
+[
+"1",
+"{m1:.1f}",
+"",
+"",
+""
+],
+[
+"2",
+"{m2:.1f}",
+"",
+"",
+""
+],
+[
+"3",
+"{m3:.1f}",
+"",
+"",
+""
+],
+[
+"4",
+"{m4:.1f}",
+"",
+"",
+""
+],
+[
+"5",
+"{m5:.1f}",
+"",
+"",
+""
+],
+[
+"6",
+"{m6:.1f}",
+"",
+"",
+""
+]
+],
+"figures": [
+{
+"kind": "grid",
+"x_label": "mass of anhydrous lithium chloride / g",
+"y_label": "temperature change / °C",
+"x_max": "4",
+"y_max": "20",
+"points": [],
+"line": "none",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "V",
+"original": 30.0,
+"lo": 25.0,
+"hi": 40.0,
+"decimals": 0
+},
+{
+"name": "m1",
+"original": 1.0,
+"lo": 0.5,
+"hi": 1.5,
+"decimals": 1
+},
+{
+"name": "m2",
+"original": 1.5,
+"lo": 1.0,
+"hi": 2.0,
+"decimals": 1
+},
+{
+"name": "m3",
+"original": 2.0,
+"lo": 1.5,
+"hi": 2.5,
+"decimals": 1
+},
+{
+"name": "m4",
+"original": 2.5,
+"lo": 2.0,
+"hi": 3.0,
+"decimals": 1
+},
+{
+"name": "m5",
+"original": 3.0,
+"lo": 2.5,
+"hi": 3.5,
+"decimals": 1
+},
+{
+"name": "m6",
+"original": 4.0,
+"lo": 3.6,
+"hi": 4.5,
+"decimals": 1
+},
+{
+"name": "i1",
+"original": 21.0,
+"lo": 19.0,
+"hi": 23.0,
+"decimals": 1
+},
+{
+"name": "i2",
+"original": 21.0,
+"lo": 19.0,
+"hi": 23.0,
+"decimals": 1
+},
+{
+"name": "i3",
+"original": 21.0,
+"lo": 19.0,
+"hi": 23.0,
+"decimals": 1
+},
+{
+"name": "i4",
+"original": 21.5,
+"lo": 19.0,
+"hi": 23.0,
+"decimals": 1
+},
+{
+"name": "i5",
+"original": 21.5,
+"lo": 19.0,
+"hi": 23.0,
+"decimals": 1
+},
+{
+"name": "i6",
+"original": 21.5,
+"lo": 19.0,
+"hi": 23.0,
+"decimals": 1
+},
+{
+"name": "f1",
+"original": 25.5,
+"lo": 24.0,
+"hi": 28.0,
+"decimals": 1
+},
+{
+"name": "f2",
+"original": 27.5,
+"lo": 27.0,
+"hi": 31.0,
+"decimals": 1
+},
+{
+"name": "f3",
+"original": 30.0,
+"lo": 30.0,
+"hi": 34.0,
+"decimals": 1
+},
+{
+"name": "f4",
+"original": 32.5,
+"lo": 32.0,
+"hi": 36.0,
+"decimals": 1
+},
+{
+"name": "f5",
+"original": 34.0,
+"lo": 34.0,
+"hi": 38.0,
+"decimals": 1
+},
+{
+"name": "f6",
+"original": 39.5,
+"lo": 38.0,
+"hi": 42.0,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "d1",
+"expr": "f1-i1"
+},
+{
+"name": "d2",
+"expr": "f2-i2"
+},
+{
+"name": "d3",
+"expr": "f3-i3"
+},
+{
+"name": "d4",
+"expr": "f4-i4"
+},
+{
+"name": "d5",
+"expr": "f5-i5"
+},
+{
+"name": "d6",
+"expr": "f6-i6"
+},
+{
+"name": "d6half",
+"expr": "d6/2"
+},
+{
+"name": "d32",
+"expr": "3.2*d6/m6"
+},
+{
+"name": "V2",
+"expr": "2*V"
+}
+],
+"constraints": [
+"m1<m2",
+"m2<m3",
+"m3<m4",
+"m4<m5",
+"m5<m6",
+"f1>i1",
+"f2>i2",
+"f3>i3",
+"f4>i4",
+"f5>i5",
+"f6>i6"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Use the thermometer readings to complete the table and calculate the temperature changes.",
+"marks": 5,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"all initial temperatures correct ({i1:.1f}, {i2:.1f}, {i3:.1f}, {i4:.1f}, {i5:.1f}, {i6:.1f}) (1)",
+"all final temperatures correct ({f1:.1f}, {f2:.1f}, {f3:.1f}, {f4:.1f}, {f5:.1f}, {f6:.1f}) (2nd mark)",
+"all temperature changes correctly calculated ({d1:.1f}, {d2:.1f}, {d3:.1f}, {d4:.1f}, {d5:.1f}, {d6:.1f})",
+"all temperature readings and calculated temperature changes shown to 1 dp",
+"final temperatures mark continued: all final temperatures correct"
+]
+},
+{
+"label": "(b)",
+"text": "Complete a suitable scale on the y-axis and plot the results from Experiments 1 to 6 on the grid. Draw a straight line of best fit through your points. The straight line must pass through (0,0).",
+"marks": 5,
+"answer": "grid",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"y-axis scale is linear",
+"points extend over halfway up the scale",
+"all points plotted correctly",
+"best fit straight line",
+"line extended to (0,0)"
+]
+},
+{
+"label": "(c)",
+"text": "From your graph, deduce the temperature change when 3.2 g of anhydrous lithium chloride is dissolved in {V:.0f} cm^{3} of distilled water. Show clearly on the grid how you worked out your answer.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "temperature change =",
+"unit": "°C",
+"figure": 1,
+"working": "3.2 * {d6} / {m6}",
+"mark_points": [
+"correct working shown on graph",
+"correct reading from their working shown on graph (about {d32:.3g} °C)"
+]
+},
+{
+"label": "(d)",
+"text": "Estimate the temperature change if Experiment 6 is repeated using {V2:.0f} cm^{3} of water instead of {V:.0f} cm^{3} of water. Give a reason for your answer.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"{d6half:.3g} °C (half of {d6:.3g} °C)",
+"halved / double the volume of water (to be heated)"
+]
+},
+{
+"label": "(e)",
+"text": "Suggest two changes that could be made to the apparatus to improve the accuracy of the results. For each change explain why it improves the accuracy of the results. change 1, explanation 1, change 2, explanation 2.",
+"marks": 4,
+"answer": "lines",
+"lines": 6,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"change: use a polystyrene cup / insulation / lid",
+"explanation: reduces / less heat lost",
+"change: use a burette (for the water)",
+"explanation: (more) accurate (than a measuring cylinder)"
+]
+}
+]
+}
+},
+"p6-46": {
+"status": "template rejected: part (c)(ii): with the original's values the working gives 452.2, which the original's mark scheme d",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student investigated how the solubility of sodium sulfate in water changes with temperature.\n\nEight experiments were done.\n\nExperiment 1\n- The mass of an empty evaporating basin was found.\n- An excess of solid sodium sulfate was placed in a beaker.\n- 100 cm^{3} of cold water was added to the beaker.\n- The mixture in the beaker was stirred and heated until it had reached a temperature of {T1} °C. Some of the sodium sulfate had dissolved to form a saturated solution.\n- A 25.0 cm^{3} portion of the saturated solution was removed from the beaker and transferred to the evaporating basin.\n- The evaporating basin was heated until no more steam could be seen and solid sodium sulfate remained in the evaporating basin.\n- The mass of the evaporating basin and the solid sodium sulfate remaining was found.\n\nExperiments 2 to 8: each experiment repeated Experiment 1 but the mixture in the beaker was heated to a higher temperature than in the previous experiment. The thermometer readings were {T1} °C, {T2} °C, {T3} °C, {T4} °C, {T5} °C, {T6} °C, {T7} °C and {T8} °C for Experiments 1 to 8 respectively.",
+"table": [
+[
+"experiment",
+"temperature /°C",
+"mass of empty evaporating basin /g",
+"mass of evaporating basin and solid sodium sulfate remaining /g",
+"mass of solid sodium sulfate remaining /g"
+],
+[
+"1",
+"{T1}",
+"{b1:.1f}",
+"{f1:.1f}",
+""
+],
+[
+"2",
+"",
+"{b2:.1f}",
+"{f2:.1f}",
+""
+],
+[
+"3",
+"",
+"{b3:.1f}",
+"{f3:.1f}",
+""
+],
+[
+"4",
+"",
+"{b4:.1f}",
+"{f4:.1f}",
+""
+],
+[
+"5",
+"",
+"{b5:.1f}",
+"{f5:.1f}",
+""
+],
+[
+"6",
+"",
+"{b6:.1f}",
+"{f6:.1f}",
+""
+],
+[
+"7",
+"",
+"{b7:.1f}",
+"{f7:.1f}",
+""
+],
+[
+"8",
+"",
+"{b8:.1f}",
+"{f8:.1f}",
+""
+]
+],
+"figures": [
+{
+"kind": "grid",
+"x_label": "temperature / °C",
+"y_label": "mass of solid sodium sulfate remaining / g",
+"x_max": "90",
+"y_max": "14",
+"points": [],
+"line": "none",
+"supply": "none",
+"series": [],
+"parallel": [],
+"voltmeters": [],
+"instrument": "none",
+"scale_min": "0",
+"scale_max": "0",
+"major_step": "0",
+"minor_per_major": 0,
+"reading": "0",
+"unit": ""
+}
+],
+"params": [
+{
+"name": "T1",
+"original": 15.0,
+"lo": 12.0,
+"hi": 18.0,
+"decimals": 0
+},
+{
+"name": "T2",
+"original": 22.0,
+"lo": 20.0,
+"hi": 25.0,
+"decimals": 0
+},
+{
+"name": "T3",
+"original": 29.0,
+"lo": 26.0,
+"hi": 29.0,
+"decimals": 0
+},
+{
+"name": "T4",
+"original": 32.0,
+"lo": 30.0,
+"hi": 34.0,
+"decimals": 0
+},
+{
+"name": "T5",
+"original": 34.0,
+"lo": 34.0,
+"hi": 38.0,
+"decimals": 0
+},
+{
+"name": "T6",
+"original": 46.0,
+"lo": 40.0,
+"hi": 50.0,
+"decimals": 0
+},
+{
+"name": "T7",
+"original": 61.0,
+"lo": 55.0,
+"hi": 65.0,
+"decimals": 0
+},
+{
+"name": "T8",
+"original": 84.0,
+"lo": 80.0,
+"hi": 88.0,
+"decimals": 0
+},
+{
+"name": "b1",
+"original": 54.2,
+"lo": 53.0,
+"hi": 59.0,
+"decimals": 1
+},
+{
+"name": "b2",
+"original": 56.3,
+"lo": 53.0,
+"hi": 59.0,
+"decimals": 1
+},
+{
+"name": "b3",
+"original": 57.1,
+"lo": 53.0,
+"hi": 59.0,
+"decimals": 1
+},
+{
+"name": "b4",
+"original": 58.0,
+"lo": 53.0,
+"hi": 59.0,
+"decimals": 1
+},
+{
+"name": "b5",
+"original": 57.6,
+"lo": 53.0,
+"hi": 59.0,
+"decimals": 1
+},
+{
+"name": "b6",
+"original": 56.4,
+"lo": 53.0,
+"hi": 59.0,
+"decimals": 1
+},
+{
+"name": "b7",
+"original": 55.9,
+"lo": 53.0,
+"hi": 59.0,
+"decimals": 1
+},
+{
+"name": "b8",
+"original": 57.6,
+"lo": 53.0,
+"hi": 59.0,
+"decimals": 1
+},
+{
+"name": "m1",
+"original": 3.9,
+"lo": 3.5,
+"hi": 4.3,
+"decimals": 1
+},
+{
+"name": "m2",
+"original": 5.9,
+"lo": 5.5,
+"hi": 6.3,
+"decimals": 1
+},
+{
+"name": "m3",
+"original": 9.6,
+"lo": 9.2,
+"hi": 10.0,
+"decimals": 1
+},
+{
+"name": "m4",
+"original": 11.7,
+"lo": 11.3,
+"hi": 12.1,
+"decimals": 1
+},
+{
+"name": "m5",
+"original": 12.3,
+"lo": 11.9,
+"hi": 12.7,
+"decimals": 1
+},
+{
+"name": "m6",
+"original": 11.7,
+"lo": 11.3,
+"hi": 12.1,
+"decimals": 1
+},
+{
+"name": "m7",
+"original": 11.2,
+"lo": 10.8,
+"hi": 11.6,
+"decimals": 1
+},
+{
+"name": "m8",
+"original": 10.8,
+"lo": 10.4,
+"hi": 11.2,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "f1",
+"expr": "b1+m1"
+},
+{
+"name": "f2",
+"expr": "b2+m2"
+},
+{
+"name": "f3",
+"expr": "b3+m3"
+},
+{
+"name": "f4",
+"expr": "b4+m4"
+},
+{
+"name": "f5",
+"expr": "b5+m5"
+},
+{
+"name": "f6",
+"expr": "b6+m6"
+},
+{
+"name": "f7",
+"expr": "b7+m7"
+},
+{
+"name": "f8",
+"expr": "b8+m8"
+},
+{
+"name": "m55",
+"expr": "m7+(m8-m7)*(55-T7)/(T8-T7)"
+},
+{
+"name": "conc",
+"expr": "m55*40"
+}
+],
+"constraints": [
+"T2 > T1",
+"T3 > T2",
+"T4 > T3",
+"T5 > T4",
+"T6 > T5",
+"T7 > T6",
+"T8 > T7"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Complete the table by using the temperatures given and calculating the mass of solid sodium sulfate remaining in the evaporating basin at each temperature.",
+"marks": 4,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 and M2 all temperature readings correct: {T1}, {T2}, {T3}, {T4}, {T5}, {T6}, {T7}, {T8}",
+"M3 and M4 all final masses correct: {m1:.1f}, {m2:.1f}, {m3:.1f}, {m4:.1f}, {m5:.1f}, {m6:.1f}, {m7:.1f}, {m8:.1f}",
+"Masses found by subtracting the mass of the empty basin from the mass of basin and solid",
+"Correct subtraction shown to 1 decimal place"
+]
+},
+{
+"label": "(b)",
+"text": "Plot the results from Experiments 1 to 8 on the grid in Fig. 1.\n\nDraw two curves of best fit, one through the first four points and one through the second four points. Extend the two curves so that they cross.",
+"marks": 4,
+"answer": "grid",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"M1 all 8 points plotted correctly (at least 4 correct)",
+"M2 all 8 points plotted correctly",
+"M3 two lines drawn, one for first four points and one for last four points",
+"M4 lines extrapolated so that they cross"
+]
+},
+{
+"label": "(c)(i)",
+"text": "From your graph, deduce the mass of solid sodium sulfate that remains in the evaporating basin when the mixture in the beaker is heated to 55 °C.\n\nShow clearly on the grid how you worked out your answer.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "mass of solid sodium sulfate remaining =",
+"unit": "g",
+"figure": 1,
+"working": "",
+"mark_points": [
+"M1 appropriate working from 55 °C on graph",
+"M2 correct value from their line (expected about {m55:.1f})"
+]
+},
+{
+"label": "(c)(ii)",
+"text": "The mass of solid sodium sulfate remaining in (c)(i) is the mass of sodium sulfate that will dissolve in 25.0 cm^{3} of solution at 55 °C.\n\nUse your answer to (c)(i) to calculate the concentration, in g/dm^{3}, of saturated aqueous sodium sulfate at 55 °C.\n(1 dm^{3} = 1000 cm^{3})",
+"marks": 1,
+"answer": "value",
+"lines": 0,
+"prefix": "concentration =",
+"unit": "g/dm^{3}",
+"figure": 0,
+"working": "{m55} * 1000 / 25.0",
+"mark_points": [
+"correct evaluation of answer to (c)(i) x 40 = {m55:.1f} x 40 = {conc:.0f}"
+]
+},
+{
+"label": "(d)",
+"text": "The student repeated the experiment and found 11.0 g of solid sodium sulfate remained in the evaporating basin.\n\nUse your graph to deduce the two possible temperatures to which the mixture in the beaker may have been heated.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "",
+"unit": "°C",
+"figure": 1,
+"working": "",
+"mark_points": [
+"M1 two temperatures read from the graph at 11.0 g, one on each curve",
+"M2 units °C"
+]
+},
+{
+"label": "(e)",
+"text": "Name an item of apparatus that can be used to remove the 25.0 cm^{3} portion of saturated solution from the beaker.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(volumetric / graduated) pipette"
+]
+},
+{
+"label": "(f)(i)",
+"text": "Suggest why it is important that an excess of sodium sulfate is added to the water in the beaker.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"to ensure a saturated solution is formed / so that it does not all dissolve"
+]
+},
+{
+"label": "(f)(ii)",
+"text": "Suggest why the mixture in the beaker was stirred as it was heated.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"to speed up dissolving"
+]
+},
+{
+"label": "(g)",
+"text": "The saturated solution was heated until no more steam could be seen and solid sodium sulfate remained in the evaporating basin.\n\nSuggest a better way of ensuring that all of the water has been evaporated.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 reheat and reweigh",
+"M2 until mass stops changing"
+]
+},
+{
+"label": "(h)",
+"text": "Use your graph in (b) to deduce what would be observed if a saturated solution of sodium sulfate at 80 °C is cooled to 50 °C.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 1,
+"working": "",
+"mark_points": [
+"no change / remains colourless"
+]
+}
+]
+}
+},
+"p6-89": {
+"status": "valid, not checked (no calculation part could be compared with the solver's answers)",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student carries out a titration to find the concentration of a sample of dilute hydrochloric acid.\n\nThe student:\n- adds {V} cm^{3} of aqueous potassium hydroxide to a conical flask, measured using a pipette that is tilted and delivering into the flask\n- adds a few drops of a suitable indicator to the flask\n- uses a burette to add dilute hydrochloric acid to the aqueous potassium hydroxide and indicator mixture in the flask.\n\nThe apparatus that holds the aqueous potassium hydroxide after it is added is labelled A. The apparatus used to measure the {V} cm^{3} of aqueous potassium hydroxide is labelled B.",
+"table": [],
+"figures": [],
+"params": [
+{
+"name": "V",
+"original": 25.0,
+"lo": 20.0,
+"hi": 30.0,
+"decimals": 1
+}
+],
+"derived": [],
+"constraints": [],
+"parts": [
+{
+"label": "(a)",
+"text": "Name the items of apparatus labelled A and B.",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 A (conical) flask",
+"M2 B volumetric pipette"
+]
+},
+{
+"label": "(b)",
+"text": "The student adds the indicator after the volume of the {V} cm^{3} of aqueous potassium hydroxide has been measured.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Explain why the student adds an indicator to the aqueous potassium hydroxide.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"so that it can change colour at the end point"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "Name a suitable indicator.",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"methyl orange / thymolphthalein"
+]
+},
+{
+"label": "(c)",
+"text": "Describe how the student can determine the volume of dilute hydrochloric acid used in this titration.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 take initial and final (burette) readings",
+"M2 final reading minus initial reading"
+]
+},
+{
+"label": "(d)",
+"text": "The student observes the colour changes that occur as they add dilute hydrochloric acid from the burette.\n\nState one other thing the student should do as they add the dilute hydrochloric acid to the aqueous potassium hydroxide.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"swirl (A) / swirl (the flask) / mix (the contents of A)"
+]
+}
+]
+}
+},
+"p6-94": {
+"status": "could not make variants: the question has 8 distinct numbers but the original (with its picture) had 15: state every value the picture showed, with its new value",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "A student investigates the reaction between aqueous aluminium chloride and two aqueous solutions of sodium hydroxide, solution F and solution G. Solution F and solution G have different concentrations.\n\nThe student does three experiments using a burette containing aqueous aluminium chloride.\n\nExperiment 1: 25 cm3 of solution F is poured into a conical flask using a measuring cylinder. The flask is stood on a black or dark-coloured sheet of paper. Aqueous aluminium chloride is added slowly from the burette, with swirling, until the mixture just starts to become cloudy. The initial burette reading is {i1} cm3 and the final burette reading is {f1} cm3.\n\nExperiment 2: The burette is refilled. The measuring cylinder is rinsed with distilled water and then with solution G. 25 cm3 of solution G is poured into a clean conical flask, which is stood on a black or dark-coloured sheet of paper. Aqueous aluminium chloride is added slowly, with swirling, until the mixture just starts to become cloudy. The initial burette reading is {i2} cm3 and the final burette reading is {f2} cm3.\n\nExperiment 3: The burette is refilled. 25 cm3 of solution G is poured into a clean conical flask using the same measuring cylinder (not rinsed). 5 drops of thymolphthalein indicator are added and the flask is stood on a white tile. Aqueous aluminium chloride is added slowly, with swirling, until the thymolphthalein indicator changes colour. The initial burette reading is {i3} cm3 and the final burette reading is {f3} cm3.",
+"table": [
+[
+"",
+"Experiment 1",
+"Experiment 2",
+"Experiment 3"
+],
+[
+"final burette reading / cm3",
+"",
+"",
+""
+],
+[
+"initial burette reading / cm3",
+"",
+"",
+""
+],
+[
+"volume of aqueous aluminium chloride added / cm3",
+"",
+"",
+""
+]
+],
+"figures": [],
+"params": [
+{
+"name": "i1",
+"original": 1.3,
+"lo": 0.1,
+"hi": 2.0,
+"decimals": 1
+},
+{
+"name": "f1",
+"original": 14.7,
+"lo": 12.0,
+"hi": 17.0,
+"decimals": 1
+},
+{
+"name": "i2",
+"original": 2.7,
+"lo": 2.0,
+"hi": 4.0,
+"decimals": 1
+},
+{
+"name": "f2",
+"original": 29.5,
+"lo": 26.0,
+"hi": 32.0,
+"decimals": 1
+},
+{
+"name": "i3",
+"original": 0.4,
+"lo": 0.1,
+"hi": 2.0,
+"decimals": 1
+},
+{
+"name": "f3",
+"original": 28.0,
+"lo": 25.0,
+"hi": 32.0,
+"decimals": 1
+}
+],
+"derived": [
+{
+"name": "v1",
+"expr": "f1 - i1"
+},
+{
+"name": "v2",
+"expr": "f2 - i2"
+},
+{
+"name": "v3",
+"expr": "f3 - i3"
+},
+{
+"name": "ratio",
+"expr": "v2 / v1"
+},
+{
+"name": "v10",
+"expr": "v1 * 10 / 25"
+}
+],
+"constraints": [
+"f1 > i1 + 5",
+"f2 > i2 + 5",
+"f3 > i3 + 5",
+"f2 - i2 > f1 - i1"
+],
+"parts": [
+{
+"label": "(a)",
+"text": "Record in Table 1 the initial and final burette readings given for Experiments 1, 2 and 3 and complete Table 1 by calculating the volume of aqueous aluminium chloride added in each experiment.",
+"marks": 4,
+"answer": "table",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 all three final readings recorded correctly ({f1}, {f2}, {f3})",
+"M2 all three initial readings recorded correctly ({i1}, {i2}, {i3})",
+"M3 all three titres correct ({v1:.1f}, {v2:.1f}, {v3:.1f})",
+"M4 all volumes recorded to 1 d.p. or better"
+]
+},
+{
+"label": "(b)",
+"text": "In Experiment 3, the aqueous sodium hydroxide in the conical flask is alkaline. At the end-point, the mixture in the flask is no longer alkaline.\n\nState the colour change seen at the end-point in Experiment 3.\nfrom ... to ...",
+"marks": 1,
+"answer": "lines",
+"lines": 1,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(from) blue (to) colourless"
+]
+},
+{
+"label": "(c)",
+"text": "State why the conical flask is swirled as solution F is added in Experiment 1.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"to mix (reactants)"
+]
+},
+{
+"label": "(d)",
+"text": "Suggest why the conical flask is placed on black or dark-coloured paper in Experiments 1 and 2.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"(white) precipitate / cloudiness easier to see"
+]
+},
+{
+"label": "(e)(i)",
+"text": "Explain why the measuring cylinder is rinsed between Experiment 1 and Experiment 2.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"to clean / to remove solution F"
+]
+},
+{
+"label": "(e)(ii)",
+"text": "Explain why the measuring cylinder does not need rinsing between Experiment 2 and Experiment 3.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"same solution (of NaOH) used / used for solution G in both"
+]
+},
+{
+"label": "(f)",
+"text": "Compare the concentration of solution F used in Experiment 1 with the concentration of solution G used in Experiment 2.\n\nExplain your answer.",
+"marks": 3,
+"answer": "lines",
+"lines": 4,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 solution G is more concentrated",
+"M2 as larger volume ({v2:.1f} cm3 compared with {v1:.1f} cm3) of AlCl3(aq) required in Experiment 2",
+"M3 quantitative relationship such as: {ratio:.2f} times as concentrated OR needed {ratio:.2f} times as much aluminium chloride"
+]
+},
+{
+"label": "(g)",
+"text": "Calculate the volume of aqueous aluminium chloride required when Experiment 1 is carried out with 10 cm3 of aqueous sodium hydroxide instead of 25 cm3.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "volume =",
+"unit": "cm3",
+"figure": 0,
+"working": "{v1} * 10 / 25",
+"mark_points": [
+"M1 {v10:.3g} / {v10:.2g}",
+"M2 cm3"
+]
+},
+{
+"label": "(h)",
+"text": "In all three experiments it is more accurate to measure the volume of the aqueous sodium hydroxide using a volumetric pipette instead of a measuring cylinder.\n\nExplain why it is not possible to use a volumetric pipette to measure the volume of aqueous aluminium chloride in these experiments.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"volume used is not fixed / volume needed is not the same in each experiment"
+]
+}
+]
+}
+},
+"p6-133": {
+"status": "valid",
+"template": {
+"applicable": true,
+"reason": "",
+"context": "Eggshells are made from a mixture of calcium carbonate and other insoluble substances.\n\nCalcium carbonate reacts with dilute hydrochloric acid. The equation for the reaction is shown.\n\nCaCO_{3}(s) + 2HCl(aq) → CaCl_{2}(aq) + H_{2}O(l) + CO_{2}(g)\n\nThe other substances in eggshells do not react with dilute hydrochloric acid.\n\nA student finds the percentage by mass of calcium carbonate in an eggshell.\n\nThe student uses the following first three steps.\nStep 1: Grind the eggshell into small pieces using a mortar and pestle.\nStep 2: Find the mass of the small pieces of eggshell using a balance.\nStep 3: Add the small pieces of eggshell to excess dilute hydrochloric acid in a conical flask and warm the mixture, using a Bunsen burner, gauze and tripod, while stirring it with a glass rod.",
+"table": [
+[
+"mass of small pieces of eggshell / g",
+"{m_shell:.2f}"
+],
+[
+"mass of dry residue after filtration / g",
+"{m_res:.2f}"
+]
+],
+"figures": [],
+"params": [
+{
+"name": "m_shell",
+"original": 2.0,
+"lo": 1.5,
+"hi": 3.0,
+"decimals": 2
+},
+{
+"name": "m_res",
+"original": 0.11,
+"lo": 0.05,
+"hi": 0.25,
+"decimals": 2
+}
+],
+"derived": [
+{
+"name": "m_caco3",
+"expr": "m_shell - m_res"
+},
+{
+"name": "pct",
+"expr": "(m_shell - m_res) / m_shell * 100"
+}
+],
+"constraints": [
+"m_res < m_shell * 0.2"
+],
+"parts": [
+{
+"label": "(a)(i)",
+"text": "Describe what is seen when the calcium carbonate in the eggshell reacts with dilute hydrochloric acid.",
+"marks": 1,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"effervescence/fizzing/bubbles"
+]
+},
+{
+"label": "(a)(ii)",
+"text": "Describe what the student should do to make sure the acid is in excess and all of the calcium carbonate has reacted.",
+"marks": 2,
+"answer": "lines",
+"lines": 3,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 test with universal indicator / OR add (more) acid",
+"M2 turns red/orange / OR no fizzing/bubbles/effervescence"
+]
+},
+{
+"label": "(b)",
+"text": "After step 3, the student filters the mixture to obtain the unreacted solid left from the eggshell.",
+"marks": 0,
+"answer": "none",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": []
+},
+{
+"label": "(b)(i)",
+"text": "Draw a labelled diagram of the apparatus the student should use to filter the mixture.",
+"marks": 2,
+"answer": "space",
+"lines": 0,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 diagram showing filter paper in a funnel (both funnel and paper must be visible)",
+"M2 labels"
+]
+},
+{
+"label": "(b)(ii)",
+"text": "After the filtration, the student washes the residue.\n\nIdentify the two substances removed from the residue by washing.\n\nsubstance 1\nsubstance 2",
+"marks": 2,
+"answer": "lines",
+"lines": 2,
+"prefix": "",
+"unit": "",
+"figure": 0,
+"working": "",
+"mark_points": [
+"M1 (dilute) hydrochloric acid",
+"M2 calcium chloride"
+]
+},
+{
+"label": "(b)(iii)",
+"text": "After washing the residue, the student dries the residue in an oven. The student then measures the mass of the dry residue.\n\nThe masses the student records are shown in Table 1.1.\n\nUse the data in Table 1.1 to calculate the percentage by mass of calcium carbonate in the eggshell.",
+"marks": 2,
+"answer": "value",
+"lines": 0,
+"prefix": "percentage of calcium carbonate =",
+"unit": "%",
+"figure": 0,
+"working": "({m_shell} - {m_res}) / {m_shell} * 100",
+"mark_points": [
+"M1 {m_shell:.2f} – {m_res:.2f} = {m_caco3:.3g}",
+"M2 ({m_caco3:.3g} ÷ {m_shell:.2f}) × 100 = {pct:.3g}"
+]
+}
+]
+}
+}
+}
