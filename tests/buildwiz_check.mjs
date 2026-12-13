@@ -12,7 +12,7 @@ const B = require(join(SITE, "wz-build.js"));
 const problems = [];
 const eq = (got, want, what) => { const a = JSON.stringify(got), b = JSON.stringify(want); if (a !== b) problems.push(`${what}: got ${a}, expected ${b}`); };
 
-const calls = { catalog: [], build: [], aiSend: [], finish: [], vsend: [], versions: [] };
+const calls = { catalog: [], build: [], aiSend: [], finish: [], vsend: [], versions: [], download: [], timings: [] };
 const host = {
   subjects: () => [{ key: "physics", name: "Physics" }, { key: "chemistry", name: "Chemistry" }],
   catalog: async (k) => { calls.catalog.push(k); return { chapters: [{ num: "1", title: "Motion", count: 30 }, { num: "2", title: "Thermal", count: 20 }], variants: k === "physics", papers: { p2: true, p4: true, p6: k === "physics" } }; },
@@ -27,6 +27,9 @@ const host = {
   variantsPoll: async () => ({ ok: true, errors: [], usd: 0.04, calls: 2 }),
   versions: (v) => calls.versions.push(v),
   openVersions: () => {},
+  download: async (format, use) => { calls.download.push({ format, use }); return ""; },
+  canKahoot: () => true,
+  timings: { median: (k) => (k === "aibuild" ? 90000 : null), add: (k, ms) => calls.timings.push([k, ms]) },
 };
 
 const def = B.definition(host, { subject: "physics" }, { pollFirstMs: 10, pollMs: 10, variantFirstMs: 10, variantPollMs: 10 });
@@ -86,6 +89,15 @@ m.next();
 eq(m.step().id, "cover", "a screen that is useful while the AI works");
 m.set("title", "  End of unit  ");
 eq(m.next().ok, true, "title screen");
+eq(m.step().id, "sitting", "when will students sit it (a useful screen while the AI works)");
+eq(m.get("sitting"), "ask", "by default the question waits for the download pop-up");
+eq(m.fields().map((f) => f.name), ["sitting"], "no dates are asked unless students will sit it");
+m.set("sitting", "yes");
+eq(m.next().ok, false, "a date is needed");
+m.set("sitDate", "2026-12-14"); m.set("releaseDate", "2026-12-10");
+eq(m.next().ok, false, "release cannot be before the test");
+m.set("releaseDate", "");
+eq(m.next().ok, true, "a blank release date means the day of the test");
 eq(m.step().id, "draft", "preview of the quick draft");
 eq(def.steps.find((s) => s.id === "draft").needs, ["draft"], "it needs the draft");
 m.next();
@@ -130,6 +142,17 @@ await def.onFinish(m.answers, ctx);
 eq(calls.finish.at(-1).ai.order, ["a", "b"], "the AI's paper goes to the finish");
 eq(calls.finish.at(-1).methodRef, { bank: "physics-p6", id: "m1" }, "with the method question to put back on the end");
 eq([calls.finish.at(-1).title, calls.finish.at(-1).cover, calls.finish.at(-1).key], ["End of unit", true, true], "and the cover choices");
+const finished = await def.onFinish(m.answers, ctx);
+eq(finished.use, { sitting: "yes", sitDate: "2026-12-14", release: true, releaseDate: "" }, "the finish carries when students sit it, for the downloads");
+eq(finished.kahoot, true, "and whether a Kahoot quiz is possible");
+const box = { children: [], append(...x) { this.children.push(...x); } };
+global.document = { createElement: () => ({ addEventListener(e, f) { this.click = f; }, setAttribute() {}, set textContent(v) { this.t = v; } }) };
+def.done.render(box, finished, { close() {} });
+eq(box.children.filter((c) => c.t).map((c) => c.t), ["Download as PDF", "Download as Word", "Make a Kahoot quiz…", "Review and download the extra versions"], "the last screen offers the downloads");
+await box.children[0].click();
+eq(calls.download.at(-1), { format: "pdf", use: finished.use }, "the PDF download is given the sitting answers");
+eq(calls.timings.some((t) => t[0] === "aibuild"), true, "the real wait of the AI build is recorded");
+eq(def.tasks.aibuild.estimateMs, 90000, "and the progress bar uses the typical wait seen before");
 eq(calls.versions.at(-1), { shuffle: false, numbers: true, context: false, alts: 1 }, "the versions view is set up, with the AI rewrites since they finished");
 m.set("use", "draft");
 await def.onFinish(m.answers, ctx);

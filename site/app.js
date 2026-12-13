@@ -361,6 +361,19 @@
     variantsPoll: wizardVariantsPoll,
     versions: wizardVersions,
     openVersions: () => { showHub(false); $("#make-alternatives").click(); },
+    download: wizardDownload,
+    canKahoot: () => !$("#download-kahoot").hidden && !$("#download-kahoot").disabled,
+    openKahoot: () => { showHub(false); $("#download-kahoot").click(); },
+    timings: {
+      median(key) {
+        try { const l = (JSON.parse(localStorage.getItem("qbank.wizard.timings")) || {})[key] || []; if (l.length < 2) return null;
+          const m = [...l].sort((a, b) => a - b); return m[Math.floor(m.length / 2)]; } catch { return null; }
+      },
+      add(key, ms) {
+        try { const all = JSON.parse(localStorage.getItem("qbank.wizard.timings")) || {};
+          all[key] = [...(all[key] || []), Math.round(ms)].slice(-10); localStorage.setItem("qbank.wizard.timings", JSON.stringify(all)); } catch { /* ignore */ }
+      },
+    },
   };
 
   // Make the page ready to build for one subject: the subject chosen, every one of its papers loaded, and no browsing
@@ -565,6 +578,22 @@
     const secs = aiParts().filter((p) => p.ids.length);
     const size = aiSize(secs);
     return { message: `${usedAI ? "The AI-improved paper" : "The quick draft"} is in the “Your paper” panel (${size}).${notes.length ? " " + notes.join(" ") : ""}` };
+  }
+
+  // Download the paper in the panel from the wizard's last screen. If the teacher already said when students sit the test, the
+  // reserved questions are scheduled from those answers and the "is this for students?" pop-up is not shown again.
+  // use: {sitting: "ask" | "no" | "yes", sitDate, release, releaseDate}. Returns "" when done, else a message.
+  async function wizardDownload(format, use) {
+    const btn = document.createElement("button");
+    try {
+      if (use && use.sitting === "yes") {
+        const list = reservedInPaper();
+        if (list.length && state.staff && window.Staff) await Staff.schedule(list, use.sitDate, use.release ? (use.releaseDate || use.sitDate) : null);
+      }
+      const skip = !!use && use.sitting !== "ask";
+      const r = await downloadPaper(btn, format, null, skip);
+      return r === false ? "The file was not made." : "";
+    } catch (err) { return `Could not download: ${err.message}`; }
   }
 
   // ---- rewritten questions (variants) for the wizard: written in the background, read later by the Make alternatives view
@@ -1509,10 +1538,10 @@
   // format: "pdf" or "word" (an editable .docx, see site/word.js).
   // alt (from Make alternatives): {versions, seed, pinned}: print that many versions, shuffled with that seed. Resolves
   // with the option-shuffling statistics (alt only), or false if the download was cancelled or failed.
-  async function downloadPaper(btn, format = "pdf", alt = null) {
+  async function downloadPaper(btn, format = "pdf", alt = null, skipAsk = false) {
     const word = format === "word";
     const label = btn.textContent;
-    if (!(await confirmReservedUse(reservedInPaper()))) return false;
+    if (!skipAsk && !(await confirmReservedUse(reservedInPaper()))) return false;
     btn.disabled = true;
     btn.textContent = word ? "Building Word file…" : "Building PDF…";
     const build = word ? PaperWord.build : null;

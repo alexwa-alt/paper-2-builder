@@ -210,6 +210,27 @@ check(m3.doc.getNumberOfPages() > m1.doc.getNumberOfPages() * 2, `mixed, 3 versi
   }
 }
 
+// ---- a method question that ends a structured section stays last in every version (and does not count as movable)
+{
+  const mk = (id, extra = {}) => ({ id, tag: { marks: 4 }, ...extra });
+  const qs = [mk("a"), mk("b"), mk("c"), mk("d"), mk("m", { method: true, tag: { marks: 7 } })];
+  const s = [{ kind: "structured", bank: "p6", name: "P6", questions: qs }];
+  for (let seed = 1; seed <= 20; seed++) {
+    const v = await P.makeVersions(s, 4, { random: P.seededRng(seed), shuffleStructured: true });
+    v.forEach((ver, i) => check(ver[0].questions.at(-1).id === "m", `seed ${seed} version ${i}: the method question moved from the end`));
+  }
+  // it can still be swapped for another method question
+  const swap = (q, ver) => (q.id === "m" ? { id: "m" + ver, method: true, tag: { marks: 7 } } : null);
+  const v2 = await P.makeVersions(s, 3, { random: P.seededRng(3), shuffleStructured: true, swapFor: swap });
+  check(v2[1][0].questions.at(-1).id === "m1" && v2[1][0].questions.at(-1).swap.from === "m", "the swapped-in method question is also last");
+  check(v2[2][0].questions.at(-1).id === "m2", "and each version gets its own");
+  check(window.AltTests.limits(s, new Set()).movable[0] === 4, "the method question does not count as one that can move");
+  // a method question that is NOT last is shuffled like any other
+  const mid = [mk("m", { method: true }), mk("x"), mk("y")];
+  const lim = window.AltTests.limits([{ kind: "structured", bank: "p6", questions: mid }], new Set());
+  check(lim.movable[0] === 3, "a method question in the middle can move");
+}
+
 {
   // "write a method" questions: those on the bank's method list (q.method), swapped for another one of about the same marks in each version
   const T = window.AltTests;

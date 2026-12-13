@@ -126,7 +126,11 @@ the background while you name the test and look over the draft. When the AI's re
 and can take it or keep the quick draft. The paper ends up in the "Your paper" panel. More than one paper above zero
 makes a mixed test. It can also ask for extra versions of the test (shuffled, or with AI-rewritten numbers or settings): the
 rewrites are written in the background while you work, and at the end a button opens the Make alternatives view to review and
-download them (see `PLAN-build-test-wizard.md`).
+download them. The last screen also downloads the paper as PDF or Word. A method question that ends a section stays last in
+every shuffled version.
+
+The wizard remembers how long the AI jobs really took in this browser (`qbank.wizard.timings` in local storage) and uses it for
+its progress bars (see `PLAN-build-test-wizard.md`).
 
 ### Background tasks in a wizard
 

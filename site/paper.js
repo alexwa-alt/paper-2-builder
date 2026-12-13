@@ -92,6 +92,8 @@ window.PaperPDF = (() => {
      opts.shuffleStructured is set (their mark schemes then have to be printed once per version, because the
      question numbers differ). If opts.retypeset is given (mcqtext.js), multiple-choice questions with a checked
      text version also have their A-D options shuffled, avoiding the letters used by every earlier version. */
+  const isMethodQ = (q) => !!(q && q.method === true && q.tag && q.tag.marks);
+  const keepsLast = (s) => s.kind !== "mcq" && s.questions.length > 1 && isMethodQ(s.questions[s.questions.length - 1]);
   async function makeVersions(sections, count, opts = {}) {
     const rt = opts.retypeset;
     const all = [sections];
@@ -103,7 +105,10 @@ window.PaperPDF = (() => {
         if (!mcq && !opts.shuffleStructured) { out.push(s); continue; }
         // Questions the teacher fixed ("bank:id" in opts.pinned) stay at their number, unchanged, in every version;
         // the rest are shuffled among the other numbers.
-        const idx = s.questions.map((q, i) => i).filter((i) => !(opts.pinned && opts.pinned.has(`${s.bank || ""}:${s.questions[i].id}`)));
+        // A "write a method" question that ends a section stays last in every version (it may still be swapped for another
+        // method question or rewritten, but it does not move): that is how end-of-unit tests are laid out.
+        const tail = keepsLast(s) ? s.questions.length - 1 : -1;
+        const idx = s.questions.map((q, i) => i).filter((i) => i !== tail && !(opts.pinned && opts.pinned.has(`${s.bank || ""}:${s.questions[i].id}`)));
         const variants = !!opts.variantFor || !!opts.swapFor;
         if (idx.length < 2 && !variants) { out.push(s); continue; }
         const pick = (qs) => idx.map((i) => qs[i]);
@@ -112,24 +117,24 @@ window.PaperPDF = (() => {
         // An AI variant (opts.variantFor(question, version, section) -> {id, kind, stem, options, answer} or null) replaces the
         // question's wording; the typesetter then draws it. opts.keepOrder leaves every question at its number.
         // A structured variant arrives as drawn pages: {id, kind, pages: [{image, w_mm, h_mm}], ms: [...]} (images may be .enc paths).
-        if (variants) {
-          sub = sub.map((q) => {
-            // A real question from the same bank swapped in (opts.swapFor(question, version, section) -> question or null),
-            // e.g. another "write a method" practical question; q.swap.from is the id of the question it replaced.
-            const sw = opts.swapFor ? opts.swapFor(q, v, s) : null;
-            if (sw) return { ...sw, swap: { from: q.id } };
-            if (!opts.variantFor) return q;
-            const w = opts.variantFor(q, v, s);
-            if (!w) return q;
-            const tag = { id: w.id, kind: w.kind };
-            if (w.pages) return { ...q, pages: w.pages, ms: w.ms || [], ms_status: "ok", variant: tag };
-            if (!rt) throw new Error("AI variants of multiple-choice questions need the text typesetter (opts.retypeset)");
-            return { ...q, answer: w.answer, textRec: { stem: w.stem, options: w.options }, variant: tag };
-          });
-        }
+        const adapt = (q) => {
+          // A real question from the same bank swapped in (opts.swapFor(question, version, section) -> question or null),
+          // e.g. another "write a method" practical question; q.swap.from is the id of the question it replaced.
+          const sw = opts.swapFor ? opts.swapFor(q, v, s) : null;
+          if (sw) return { ...sw, swap: { from: q.id } };
+          if (!opts.variantFor) return q;
+          const w = opts.variantFor(q, v, s);
+          if (!w) return q;
+          const tag = { id: w.id, kind: w.kind };
+          if (w.pages) return { ...q, pages: w.pages, ms: w.ms || [], ms_status: "ok", variant: tag };
+          if (!rt) throw new Error("AI variants of multiple-choice questions need the text typesetter (opts.retypeset)");
+          return { ...q, answer: w.answer, textRec: { stem: w.stem, options: w.options }, variant: tag };
+        };
+        if (variants) sub = sub.map(adapt);
         if (mcq && rt) sub = await rt.apply(sub, sub.map((_, k) => earlier.map((e) => e[k].answer || "").join("")));
         const qs = s.questions.slice();
         idx.forEach((i, k) => { qs[i] = sub[k]; });
+        if (tail >= 0 && variants) qs[tail] = adapt(s.questions[tail]);
         out.push({ ...s, questions: qs });
       }
       all.push(out);

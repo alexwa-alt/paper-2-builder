@@ -26,7 +26,9 @@ window.AltTests = (() => {
      uses, which needs at least (versions) questions that can move in some section, so the biggest section (not
      counting fixed questions) sets the limit. Returns {max, movable} (movable: questions per section that can move). */
   function limits(sections, pinned = new Set()) {
-    const movable = sections.map((s) => s.questions.filter((q) => !pinned.has(pinKey(s, q))).length);
+    // a method question that ends a section stays last in every version, so it does not count as able to move
+    const movable = sections.map((s) => s.questions.filter((q, i) => !pinned.has(pinKey(s, q))
+      && !(s.kind !== "mcq" && s.questions.length > 1 && i === s.questions.length - 1 && q.method === true && q.tag && q.tag.marks)).length);
     const biggest = Math.max(0, ...movable);
     return { max: biggest < 2 ? 0 : Math.min(MAX_ALT, biggest - 1), movable };
   }

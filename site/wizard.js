@@ -183,7 +183,8 @@
           else if (f.min !== undefined && v < f.min) own(`“${label}” must be at least ${f.min}.`);
           else if (f.max !== undefined && v > f.max) own(`“${label}” must be at most ${f.max}.`);
         } else if (f.type === "text") {
-          if (f.maxLength !== undefined && String(v).length > f.maxLength) own(`“${label}” can be at most ${f.maxLength} characters.`);
+          if (f.date && !/^\d{4}-\d{2}-\d{2}$/.test(String(v))) own(`Please choose a date for “${label}”.`);
+          else if (f.maxLength !== undefined && String(v).length > f.maxLength) own(`“${label}” can be at most ${f.maxLength} characters.`);
         }
       }
       if (isFn(step.validate)) {
@@ -406,7 +407,7 @@
           break;
         }
         case "text": {
-          const input = h(f.multiline ? "textarea" : "input", { id: `wiz-${id}-${f.name}`, rows: f.multiline ? 4 : undefined, type: f.multiline ? undefined : "text", maxlength: f.maxLength, placeholder: f.placeholder });
+          const input = h(f.multiline ? "textarea" : "input", { id: `wiz-${id}-${f.name}`, rows: f.multiline ? 4 : undefined, type: f.multiline ? undefined : f.date ? "date" : "text", min: f.min, maxlength: f.maxLength, placeholder: f.placeholder });
           input.value = machine.get(f.name) ?? "";
           input.addEventListener("input", () => ctx.set(f.name, input.value));
           m.input = input;

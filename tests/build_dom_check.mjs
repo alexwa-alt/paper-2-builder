@@ -73,7 +73,7 @@ await page.click(".wiz-next");
 // The topics screen waits for the subject's questions to load, then appears by itself.
 await page.waitForSelector(".wiz-title:has-text('What has been taught?')");
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });
-eq(await page.locator(".wiz-count").innerText(), "Step 2 of 9", "nine screens");
+eq(await page.locator(".wiz-count").innerText(), "Step 2 of 10", "ten screens");
 await page.getByText("Only some topics").click();
 await page.click(".wiz-next");
 eq(await vis(page, ".wiz-field-error:not([hidden])"), true, "some topics needs a topic");
@@ -128,6 +128,9 @@ eq(job.target, { count: 10 }, "for the 10 Paper 2 questions only (the method que
 if (!(job.shortlist.length > 10)) problems.push("the AI gets a wider shortlist than the paper");
 await page.locator(".wiz").getByLabel("Title of the test").fill("Wizard test");
 await page.click(".wiz-next");
+await page.waitForSelector(".wiz-title:has-text('Will students sit this test?')");
+await page.locator(".wiz-option", { hasText: "No, it is just for me" }).click();
+await page.click(".wiz-next");
 await page.waitForSelector(".wiz-title:has-text('Your quick draft')");
 const pv = normalise(await page.locator(".wiz-fields").innerText());
 if (!/Paper 2: 10 questions/.test(pv) || !/Time allowed/.test(pv)) problems.push(`the draft screen should describe the paper: ${pv}`);
@@ -147,6 +150,14 @@ eq(await page.locator(".wiz-title").innerText(), "Ready", "summary");
 await page.click(".wiz-next");                                   // Finish
 await page.waitForSelector(".wiz-title:has-text('Your paper is ready')", { timeout: 30000 });
 ok(/AI-improved paper/.test(await page.locator(".wiz").innerText()), "the AI's paper is in the panel");
+for (const label of ["Download as PDF", "Download as Word", "Make a Kahoot quiz"]) ok(await page.getByText(label).first().isVisible(), `the last screen offers: ${label}`);
+// Download as Word without the reserved-questions pop-up, because we said it is just for us. (The Word library comes from
+// the internet, which this test blocks, so the builder is replaced by one that records what it was asked to build.)
+await page.evaluate(() => { window.__word = null; PaperWord.build = async (sections, o) => { window.__word = { sections: sections.length, title: o.title }; }; });
+await page.getByText("Download as Word").click();
+await page.waitForFunction(() => window.__word, null, { timeout: 30000 });
+eq(await page.evaluate(() => window.__word), { sections: 2, title: "Wizard test" }, "the Word file is built from the paper in the panel (two sections), with the title");
+eq(await vis(page, "#use-dialog"), false, "the sitting answer was used, so no pop-up");
 await page.click(".wiz-next");
 await page.waitForSelector("#hub", { state: "hidden" });
 eq(await page.locator("#paper-list > li:not(.sec-head)").count(), 11, "10 AI-chosen questions and the method question");
@@ -177,6 +188,7 @@ await page.click(".wiz-next");
 await page.locator(".wiz").getByLabel(/Let the AI choose/).check();
 await page.click(".wiz-next");
 await page.click(".wiz-next");                                   // title
+await page.click(".wiz-next");                                   // sitting (decide at download)
 await page.click(".wiz-next");                                   // draft
 await page.waitForSelector(".wiz-gate");
 await page.click("text=Use the quick draft instead");

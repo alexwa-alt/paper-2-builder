@@ -410,4 +410,17 @@ None at the moment. Questions 1 to 4 of the previous round are answered in "Deci
   wizard sets up the existing Make alternatives view (shuffle, numbers, context, how many) and offers a button that
   opens it, where the stored rewrites are read free and approved one by one. Not done: a wizard-side review screen
   (screens 9 and 13 in the flow above), the nightly pre-fill (decided against).
-- Next: step 5, export and polish, then measure the real waits.
+- **Step 5, export and polish: done (measuring the real waits needs a real run, see below).**
+  - New screen "Will students sit this test?" (while the AI works): if the test uses staff-only questions, the sitting
+    date and release date are asked here, and used by the wizard's own downloads, so the pop-up at download time is not
+    shown a second time. "I will decide when I download" keeps the old pop-up.
+  - The last screen offers Download as PDF, Download as Word, a Kahoot quiz (Paper 2) and Review and download the extra
+    versions.
+  - A method question that ends a structured section now **stays last in every shuffled version** (it can still be
+    swapped for another method question), in the Make alternatives view, PDF and Word. This closes the risk listed above.
+  - The wizard records how long the AI jobs really took in this browser (`localStorage["qbank.wizard.timings"]`, last 10
+    of each: aibuild, variants, topup) and uses their median for the progress bars from the second run on. The join
+    screen says how long the AI took.
+  - **Still to do by a person:** one real run of each kind against GitHub (a single paper, a mixed test, and one with
+    new numbers) to read the real waits; I cannot run those from here (no access to the staff password or the jobs).
+    Then compare the figures in `qbank.wizard.timings` with the 3-minute estimate above and tune.

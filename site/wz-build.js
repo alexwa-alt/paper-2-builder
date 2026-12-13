@@ -30,6 +30,10 @@
        variantsPoll(handle):             Promise<result|null>   null until every job is published, then {ok, errors, usd}
        versions({shuffle, numbers, context, alts}): sets up the Make alternatives view the way the teacher asked
        openVersions():                   opens the Make alternatives view
+       download(format, use):            Promise<string>   downloads "pdf" or "word"; use says when students sit the test (see the
+                                         "sitting" screen); resolves "" when done or a message when it went wrong
+       canKahoot(), openKahoot():        whether a Kahoot quiz can be made from the paper, and open that dialog
+       timings (optional):               {median(key), add(key, ms)} how long the AI jobs really took, kept in this browser
        (catalog also says `variants`: whether the AI can rewrite this subject's questions)
      remembered: {subject}, what was chosen last time (optional) */
 (function (root) {
@@ -54,6 +58,7 @@
 
   function definition(host, remembered = {}, opts = {}) {
     const pollFirstMs = opts.pollFirstMs ?? 15000, pollMs = opts.pollMs ?? 20000;
+    const T = host.timings || { median: () => null, add: () => {} };           // real waits seen on this browser tune the progress bars
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const subjects = host.subjects();
     const catalogs = {};                                    // subject key -> what host.catalog() returned
@@ -77,14 +82,14 @@
     const BUILD_FROM = ["subject", "scope", "chapters", "p2", "p4", "p6", "method", "unseen", "ai"];
     let drafting = null;                                    // the promise of the quick draft being built (read by the AI task)
 
-    async function pollVariants(handle, ctl) {
+    async function pollVariants(handle, ctl, key) {
       if (handle.skip) return { skipped: true };
       if (!handle.jobs.length) return { ok: true, have: handle.have, need: 0, usd: 0, instant: true };   // everything was in the bank already
       await sleep(Math.max(0, (handle.since || Date.now()) + (opts.variantFirstMs ?? 20000) - Date.now()));
       while (!ctl.aborted) {
         let r = null;
         try { r = await host.variantsPoll(handle); } catch { r = null; }
-        if (r) return { ok: r.ok, errors: r.errors, have: handle.have, need: handle.need, usd: r.usd };
+        if (r) { const took = Date.now() - (handle.since || Date.now()); T.add(key, took); return { ok: r.ok, errors: r.errors, have: handle.have, need: handle.need, usd: r.usd, took }; }
         ctl.report("waiting for the rewrites");
         await sleep(opts.variantPollMs ?? 15000);
       }
@@ -128,7 +133,7 @@
         aibuild: {
           label: "AI is improving the paper",
           dependsOn: BUILD_FROM,
-          estimateMs: 180000,
+          estimateMs: T.median("aibuild") || 180000,
           cost: () => 0.07,
           persistResult: true,
           async start(a) {
@@ -147,8 +152,10 @@
               if (r) {
                 if (!r.ok) throw new Error(`The AI could not build the paper${r.error ? ": " + r.error : ""}.`);
                 // Only what the later screens need is kept in saved progress.
+                const took = Date.now() - (handle.since || Date.now());
+                T.add("aibuild", took);
                 aiResult = { ok: true, order: r.order, bank: handle.bank, mixed: !!handle.mixed };
-                return { ok: true, order: r.order, swaps: r.swaps, concerns: r.concerns, cost: r.cost, bank: handle.bank, mixed: !!handle.mixed,
+                return { ok: true, order: r.order, swaps: r.swaps, concerns: r.concerns, cost: r.cost, took, bank: handle.bank, mixed: !!handle.mixed,
                   ...(typeof r.cost === "number" ? { usd: r.cost } : {}) };
               }
               ctl.report("waiting for the result");
@@ -162,7 +169,7 @@
         variants: {
           label: "Writing rewritten questions",
           dependsOn: [...BUILD_FROM, ...VERSION_FROM],
-          estimateMs: 240000,
+          estimateMs: T.median("variants") || 240000,
           cost: (a) => (variantsWanted(a) ? roughVariantUsd(a) : 0),
           persistResult: true,
           async start(a) {
@@ -172,14 +179,14 @@
             variantsHandle = await host.variantsSend(specOf(a), { kind: kindOf(a), want: num(a.alts) || 1, exclude: [] });
             return variantsHandle;
           },
-          wait: (handle, ctl) => pollVariants(handle, ctl),
+          wait: (handle, ctl) => pollVariants(handle, ctl, "variants"),
         },
         // Started when the teacher has chosen between the AI's paper and the quick draft: puts that paper in the panel and
         // asks for rewrites of any question the speculative job did not cover.
         topup: {
           label: "Rewrites for the final paper",
           dependsOn: [...BUILD_FROM, ...VERSION_FROM, "use"],
-          estimateMs: 180000,
+          estimateMs: T.median("topup") || 180000,
           persistResult: true,
           async start(a) {
             if (!variantsWanted(a)) return { skip: true };
@@ -187,7 +194,7 @@
             await host.finish({ ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key, ai: useAI ? aiResult : null, methodRef: null });
             return host.variantsSend(specOf(a), { kind: kindOf(a), want: num(a.alts) || 1, exclude: variantsHandle ? variantsHandle.sent : [] });
           },
-          wait: (handle, ctl) => pollVariants(handle, ctl),
+          wait: (handle, ctl) => pollVariants(handle, ctl, "topup"),
         },
       },
       steps: [
@@ -325,6 +332,27 @@
           ],
         },
         {
+          id: "sitting",
+          title: "Will students sit this test?",
+          help: "If the test uses staff-only (reserved) questions, students will have seen them once they sit it. Saying when now means you will not be asked again when you download, and the questions can be released to students afterwards. If the test has no reserved questions, nothing happens.",
+          skip: (a) => !a.unseen,
+          fields: [
+            {
+              type: "choice", name: "sitting", label: "Is it for students?", default: "ask", layout: "list",
+              options: [
+                { value: "ask", label: "I will decide when I download", description: "You will be asked then, if the test has any reserved questions." },
+                { value: "yes", label: "Yes, students will sit it" },
+                { value: "no", label: "No, it is just for me", description: "Nothing is recorded." },
+              ],
+            },
+            { type: "text", name: "sitDate", label: "Date students sit it", date: true, show: (a) => a.sitting === "yes" },
+            { type: "toggle", name: "release", label: "Release the questions to students afterwards", default: true, show: (a) => a.sitting === "yes", hint: "Released questions can't be made reserved again." },
+            { type: "text", name: "releaseDate", label: "Release them on", date: true, required: false, show: (a) => a.sitting === "yes" && a.release, hint: "Leave it blank to release them on the day of the test. They are released at 6 am (Bangkok time)." },
+          ],
+          validate: (a) => (a.sitting === "yes" && a.release && a.releaseDate && a.sitDate && a.releaseDate < a.sitDate
+            ? [{ name: "releaseDate", message: "Questions can't be released before the test is set." }] : null),
+        },
+        {
           id: "draft",
           title: "Your quick draft",
           help: (a, ctx) => (aiUseful(a) ? "This is what the conventional builder made. The AI is improving it in the background; you will see what it changed next." : "This is what the conventional builder made."),
@@ -357,7 +385,7 @@
                 const lines = [n ? `The AI found ${plural(n, "concern")} and handled ${n === 1 ? "it" : "them"}.` : "The AI found no give-aways or overlaps."];
                 if (sw.length) lines.push(`${plural(sw.length, "question")} swapped from the quick draft:`, ...sw.map((x) => "• " + x));
                 else lines.push("It kept the questions in the quick draft and checked their order.");
-                if (typeof r.cost === "number") lines.push(`This cost about US$${r.cost.toFixed(2)}.`);
+                if (typeof r.cost === "number") lines.push(`This cost about US$${r.cost.toFixed(2)}${r.took ? ` and took about ${plural(Math.max(1, Math.round(r.took / 60000)), "minute")}` : ""}.`);
                 return lines.join("\n");
               },
             },
@@ -421,6 +449,8 @@
           ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key,
           ai: useAI ? r : null, methodRef: draft ? draft.method || null : null,
         });
+        out.use = { sitting: a.unseen ? a.sitting || "ask" : "ask", sitDate: a.sitDate || "", release: !!a.release, releaseDate: a.releaseDate || "" };
+        out.kahoot = !!host.canKahoot && host.canKahoot();
         if (a.versions !== "yes") return out;
         // Only use the AI's rewrites if they finished (the teacher may have chosen to carry on without them).
         const ready = variantsWanted(a) && ctx.tasks.usable("variants") && ctx.tasks.usable("topup");
@@ -432,12 +462,23 @@
         text: (r) => (r && r.message) || "The paper is in the “Your paper” panel.",
         closeLabel: "Open it in the question bank",
         render(el, r, ctx) {
-          if (!r || !r.versions) return;
-          const b = document.createElement("button");
-          b.type = "button"; b.className = "wide";
-          b.textContent = "Review and download the extra versions";
-          b.addEventListener("click", () => { ctx.close("finish"); setTimeout(() => host.openVersions(), 0); });
-          el.append(b);
+          if (!r) return;
+          const say = document.createElement("p");
+          say.className = "muted small"; say.setAttribute("role", "status");
+          const add = (label, run) => {
+            const b = document.createElement("button");
+            b.type = "button"; b.className = "wide"; b.textContent = label;
+            b.addEventListener("click", async () => {
+              b.disabled = true; say.textContent = "";
+              try { say.textContent = (await run()) || ""; } finally { b.disabled = false; }
+            });
+            el.append(b);
+          };
+          add("Download as PDF", () => host.download("pdf", r.use));
+          add("Download as Word", () => host.download("word", r.use));
+          if (r.kahoot) add("Make a Kahoot quiz…", () => { ctx.close("finish"); setTimeout(() => host.openKahoot(), 0); return ""; });
+          if (r.versions) add("Review and download the extra versions", () => { ctx.close("finish"); setTimeout(() => host.openVersions(), 0); return ""; });
+          el.append(say);
         },
       },
     };
