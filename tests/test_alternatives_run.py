@@ -305,3 +305,15 @@ def test_one_failing_question_does_not_lose_the_others(staff, monkeypatch):
                         "items": [{"id": f"q{i}", "kinds": ["numbers"], "want": 1} for i in (1, 2, 3)]}, run.settings(cfg), cfg)
     result, _ = run.run(req, cfg, KEY, engine_factory=lambda alt: eng)
     assert set(result["items"]) == {"q1", "q2", "q3"}
+
+
+def test_without_configured_limits_nothing_stops_writing(staff):
+    import copy
+    cfg = copy.deepcopy(CFG)
+    cfg["alternatives"].pop("max_usd_per_run", None)
+    cfg["alternatives"].pop("max_usd_per_day", None)
+    items = [{"id": "q1", "kinds": ["numbers"], "want": 1}, {"id": "q2", "kinds": ["numbers"], "want": 1}]
+    eng = Engine(numbers(A, B), solves(3), numbers(A, B), solves(3))
+    eng.cost = lambda prices: 1000.0                                        # far past the old defaults of $1.50 a run and $5 a day
+    result, _ = run.run(request(items=items), cfg, KEY, engine_factory=lambda alt: eng)
+    assert result["items"]["q2"]["numbers"]["generated"] == 2
