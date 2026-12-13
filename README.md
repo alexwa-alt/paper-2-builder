@@ -116,6 +116,18 @@ A **method question** is a Paper 6 question that asks the student to plan an exp
 
 `site/wizard.js` draws full-screen, step-by-step helpers ("wizards") for staff tasks. A wizard is a plain definition (its steps, the fields on each step, which steps to skip, what to do at the end), and the engine supplies the screen, Back and Next, the progress bar, answer checking, keyboard and focus handling, and saved progress (in the browser, so a closed tab loses nothing). The definition format is documented at the top of the file. The step logic (`Wizard.createMachine`) has no page code and is tested in Node by `tests/wizard_check.mjs`; the page part is tested in a real browser by `tests/wizard_dom_check.mjs` (skipped when Playwright is not installed). The staff home screen (`site/hub.js`) lists the wizards; each is defined in its own `wz-*.js` file and added with `Hub.register()`.
 
+
+### Background tasks in a wizard
+
+A wizard definition can list slow jobs (for example an AI build that takes about three minutes) under `tasks`, and
+connect them to screens: `starts: ["key"]` on a screen starts the job when the teacher presses Next, and
+`needs: ["key"]` on a later screen makes it wait (a "gate" with a progress bar) until the result is ready. Screens
+in between are ordinary useful questions, which is how the waiting time is hidden. A strip under the progress bar
+shows each job and what has been spent. If the teacher goes Back and changes an answer a job was built from, the job
+is marked "out of date" and redone when they move on. The task manager (`site/wiztasks.js`) is plain logic with no
+page code, so it is tested in Node with fake jobs and a fake clock (`tests/wiztasks_check.mjs`); the on-screen part is
+tested in `tests/wiztasks_dom_check.mjs`.
+
 ## Settings (`config.yaml`)
 
 - `gemini.model`: the Gemini model used. Free-tier models change; see the [Gemini models page](https://ai.google.dev/gemini-api/docs/models).

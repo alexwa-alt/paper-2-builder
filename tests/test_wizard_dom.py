@@ -23,3 +23,12 @@ def test_wizard_in_a_browser():
     out = subprocess.run(["node", str(script)], capture_output=True, text=True, timeout=240)
     assert out.stdout, out.stderr
     assert not json.loads(out.stdout)["problems"], out.stdout
+
+
+@pytest.mark.skipif(not _have_playwright(), reason="Node.js with Playwright is not installed")
+def test_wizard_background_tasks_in_a_browser():
+    """The status strip, the gate that waits for a job, out-of-date marking, resuming after Exit, the gate's escape and retry."""
+    script = Path(__file__).with_name("wiztasks_dom_check.mjs")
+    out = subprocess.run(["node", str(script)], capture_output=True, text=True, timeout=240)
+    assert out.stdout, out.stderr
+    assert not json.loads(out.stdout)["problems"], out.stdout

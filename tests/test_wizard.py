@@ -16,3 +16,12 @@ def test_wizard_machine():
     out = subprocess.run(["node", str(script)], capture_output=True, text=True, timeout=60)
     assert out.stdout, out.stderr
     assert not json.loads(out.stdout)["problems"], out.stdout
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node.js is not installed")
+def test_wizard_background_tasks():
+    """The task manager (site/wiztasks.js): start, finish, fail, time out, go stale, resume, cost, using fake jobs and a fake clock."""
+    script = Path(__file__).with_name("wiztasks_check.mjs")
+    out = subprocess.run(["node", str(script)], capture_output=True, text=True, timeout=60)
+    assert out.stdout, out.stderr
+    assert not json.loads(out.stdout)["problems"], out.stdout

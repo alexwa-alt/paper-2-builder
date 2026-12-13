@@ -775,3 +775,21 @@ body.hub-open { overflow: hidden; }
 .hub-card.is-browse { border-top-color: var(--muted); }
 .hub-soon { font-style: normal; font-size: .8rem; font-weight: 700; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: .05rem .6rem; }
 .hub-skip { display: inline-flex; gap: .5rem; align-items: center; margin-top: .75rem; }
+
+/* ---------- wizard background tasks (wiztasks.js): status strip and gate */
+.wiz-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+.wiz-tasks { display: grid; gap: .4rem; padding: .6rem .8rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--panel); }
+.wiz-task { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; }
+.wiz-task-label { font-weight: 700; font-size: .9rem; }
+.wiz-task progress, .wiz-gate progress { flex: 1 1 8rem; min-width: 6rem; max-width: 18rem; height: .6rem; accent-color: var(--accent); }
+.wiz-task.is-done .wiz-task-label::before { content: "✓ "; color: var(--accent); }
+.wiz-task.is-stale { opacity: .7; }
+.wiz-task.is-failed .wiz-task-status { color: #b3261e; font-weight: 700; }
+.wiz-task-retry { padding: .1rem .5rem; }
+.wiz-spent { margin: 0; }
+.wiz-task-warn { margin: 0; color: #8a5300; }
+@media (prefers-color-scheme: dark) { .wiz-task-warn { color: #ffcf7a; } .wiz-task.is-failed .wiz-task-status { color: #ff9a92; } }
+.wiz-gate { display: grid; gap: .6rem; padding: 1rem; border: 1px dashed var(--rule); border-radius: var(--radius); }
+.wiz-gate-title { margin: 0; font-weight: 700; }
+.wiz-gate-line { margin: 0; }
+.wiz-gate-escape { margin: .5rem 0 0; }

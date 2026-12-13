@@ -381,4 +381,9 @@ None at the moment. Questions 1 to 4 of the previous round are answered in "Deci
   questions, wrongly treated as method questions before, can now be rewritten). Variants already stored for the few
   questions that are now swapped instead are simply not offered. The pre-fill estimate above is unchanged to within
   about 1%.
-- Next: step 1, the engine's background-task layer.
+- **Step 1, the engine's background-task layer: done.** `site/wiztasks.js` is the task manager (start, finish, fail,
+  time out, go out of date when the answers it was built from change, resume after a reload, running cost) and
+  `site/wizard.js` now shows it: a status strip with a bar per job and a "spent so far" line, a gate on any screen
+  that `needs` a job (with an optional escape such as "Use the quick draft instead"), and jobs that carry on when the
+  wizard is closed. Tested with fake jobs in Node (fake clock) and in a real browser.
+- Next: step 2, the wizard shell with Phase A, the three-spinner size screen, the method question and the quick draft (no AI).

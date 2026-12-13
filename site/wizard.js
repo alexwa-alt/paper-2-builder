@@ -47,6 +47,20 @@
    select, text and number; false makes it optional), show: (answers) => boolean (hides the field and skips its check),
    error: "your own message".
 
+   BACKGROUND TASKS (slow jobs such as an AI build; see wiztasks.js for the task format). Put them in the definition as
+   `tasks: { aibuild: {...} }`, then connect them to screens:
+     step.starts: ["aibuild"]   pressing Next on this screen starts the job (or restarts it if its answers changed)
+     step.needs:  ["aibuild"]   this screen needs the result: until it is ready the screen shows a "gate" with a progress bar,
+                                and Next waits. Once the result arrives the screen appears by itself.
+     step.gate:   { escape: { label: "Use the quick draft instead", run(ctx) } }
+                                a way out of the gate (the screen then opens without the result); optional
+   While any job has started, a status strip under the progress bar shows each one (a bar, the time left, "out of date" if the
+   answers it was built from have changed) and what has been spent so far. Going Back and changing an answer a job depends on
+   marks it out of date; it is redone when the teacher moves on past the screen that starts it. Jobs keep going if the wizard is
+   closed with Exit, and are picked up again (from their saved handle) when it is reopened or the page is reloaded.
+   Functions in a definition (help, note text, summary rows) are called as fn(answers, ctx); ctx.tasks (when the wizard has
+   tasks) offers get(key), usable(key), result(key), start(key), retry(key), cancel(key), staleKeys(), spent().
+
    Layers:
    - createMachine(definition, saved?) is PURE: the answers, which step is current, going forward and back,
      skipping and checking. No page code, so tests/wizard_check.mjs runs it in Node.
@@ -55,6 +69,7 @@
      keeps nothing. open() returns {machine, close(), el}. */
 (function (root) {
   "use strict";
+  const GLOBAL_ROOT = root;
 
   const VERSION_KEY_PREFIX = "qbank.wizard.";
 
@@ -76,6 +91,9 @@
       if (seen.has(s.id)) throw new Error(`Wizard "${def.id}": two steps are called "${s.id}".`);
       seen.add(s.id);
       if (!s.title) throw new Error(`Wizard "${def.id}": step "${s.id}" needs a title.`);
+      for (const k of [...(s.starts || []), ...(s.needs || [])]) {
+        if (!def.tasks || !def.tasks[k]) throw new Error(`Wizard "${def.id}": step "${s.id}" mentions a task "${k}" that the wizard does not define.`);
+      }
       if (Array.isArray(s.fields)) {
         for (const f of s.fields) {
           if (!f || !f.type) throw new Error(`Step "${s.id}": a field has no type.`);
@@ -255,6 +273,9 @@
     if (storage) { try { saved = JSON.parse(storage.get(key) || "null"); } catch { saved = null; } }
     const machine = createMachine(def, saved);
     const resumed = !!saved && !machine.isFirst();
+    const Tasks = GLOBAL_ROOT.WizardTasks || (typeof require === "function" ? (() => { try { return require("./wiztasks.js"); } catch (e) { return null; } })() : null);
+    if (def.tasks && !Tasks) throw new Error("This wizard has background tasks, so wiztasks.js must be loaded before wizard.js.");
+    const manager = def.tasks ? Tasks.createTaskManager(def.tasks, { getAnswers: () => machine.answers, save: () => save() }) : null;
 
     const id = ++uid;
     const previousFocus = document.activeElement;
@@ -264,13 +285,17 @@
     let busy = false;
     let closed = false;
     let doneMode = false;              // true once the "all finished" screen is showing: Next then simply closes
+    const bypassed = new Set();        // steps whose gate the teacher chose to skip ("Use the quick draft instead")
+    let tick = null;                   // the once-a-second timer that moves the progress bars
 
     const root = h("div", { class: "wiz", role: "dialog", "aria-modal": "true", "aria-labelledby": titleId },
       h("div", { class: "wiz-inner" },
         els.head = h("header", { class: "wiz-head" },
           h("p", { class: "wiz-kicker", text: def.title || "" }),
           els.bar = h("ol", { class: "wiz-bar", "aria-hidden": "true" }),
-          els.count = h("p", { class: "wiz-count" })),
+          els.count = h("p", { class: "wiz-count" }),
+          els.tasks = h("div", { class: "wiz-tasks", hidden: true, "aria-label": "Work going on in the background", role: "group" }),
+          els.live = h("p", { class: "wiz-sr", role: "status", "aria-live": "polite" })),
         els.body = h("main", { class: "wiz-body" },
           els.notice = h("p", { class: "wiz-notice", hidden: true }),
           els.title = h("h2", { class: "wiz-title", id: titleId, tabindex: "-1" }),
@@ -285,7 +310,12 @@
           els.next = h("button", { type: "button", class: "primary wiz-next", onclick: goNext }, "Next"))));
 
     // ---- saving
-    function save() { if (storage) storage.set(key, JSON.stringify(machine.snapshot())); }
+    function save() {
+      if (!storage) return;
+      const snap = machine.snapshot();
+      if (manager) snap.tasks = manager.snapshot();
+      storage.set(key, JSON.stringify(snap));
+    }
     function forget() { if (storage) storage.remove(key); }
 
     // ---- fields
@@ -295,10 +325,15 @@
       set: (name, value) => { machine.set(name, value); changed(name); },
       refresh: () => refreshDynamic(),
       close: (why) => close(why || "exit"),
+      tasks: manager ? {
+        get: (k) => manager.get(k), usable: (k) => manager.usable(k), result: (k) => manager.result(k), all: () => manager.all(),
+        start: (k) => manager.start(k), retry: (k) => manager.retry(k), cancel: (k) => manager.cancel(k),
+        staleKeys: () => manager.staleKeys(), spent: () => manager.spent(),
+      } : null,
     };
 
     function optionsOf(f) { return isFn(f.options) ? f.options(machine.answers) : f.options || []; }
-    const textOf = (x) => (isFn(x) ? x(machine.answers) : x);
+    const textOf = (x) => (isFn(x) ? x(machine.answers, ctx) : x);
 
     function fieldShell(f, tag = "div") {
       const wrap = h(tag, { class: `wiz-field wiz-f-${f.type}` });
@@ -414,7 +449,7 @@
           const dl = h("dl", { class: "wiz-summary" });
           const fill = () => {
             dl.textContent = "";
-            for (const [k, v] of f.rows(machine.answers)) dl.append(h("dt", { text: k }), h("dd", { text: Array.isArray(v) ? v.join(", ") : String(v ?? "") }));
+            for (const [k, v] of f.rows(machine.answers, ctx)) dl.append(h("dt", { text: k }), h("dd", { text: Array.isArray(v) ? v.join(", ") : String(v ?? "") }));
           };
           fill();
           m.update = fill;
@@ -463,7 +498,7 @@
       }
       for (const m of mounted) { try { m.update?.(); } catch { /* ignore */ } }
       if (!doneMode) renderProgress();
-      if (isFn(step.help)) els.help.textContent = step.help(machine.answers);
+      if (isFn(step.help)) els.help.textContent = step.help(machine.answers, ctx);
     }
 
     function renderStep(opts = {}) {
@@ -474,23 +509,135 @@
       const help = textOf(step.help);
       els.help.textContent = help || "";
       els.help.hidden = !help;
-      const list = isFn(step.fields) ? machine.fields() : step.fields || [];
+      const gated = isGated(step);
+      const list = gated ? [] : isFn(step.fields) ? machine.fields() : step.fields || [];
       for (const f of list) {
         const m = mountField(f);
         if (isFn(f.show) && !f.show(machine.answers)) m.wrap.hidden = true;
         mounted.push(m);
         els.fields.append(m.wrap);
       }
+      gateShown = gated;
+      if (gated) renderGate(step);
       renderProgress();
+      renderTasks();
       els.back.hidden = false;
       els.back.disabled = !machine.canGoBack() || busy;
-      els.next.textContent = machine.isLast() ? def.finishLabel || "Finish" : step.nextLabel || "Next";
-      els.next.disabled = busy;
+      els.next.textContent = gated ? (step.gate && step.gate.waitLabel) || "Waiting…" : machine.isLast() ? def.finishLabel || "Finish" : step.nextLabel || "Next";
+      els.next.disabled = busy || gated;
       showErrors([]);
       if (opts.keepFocus) { if (focused) document.getElementById(focused)?.focus(); }
       else els.title.focus();
       els.body.scrollTop = 0;
       root.scrollTop = 0;
+    }
+
+    // ---- background tasks: the gate, the status strip
+    let gateShown = false;
+    function isGated(step) {
+      return !!manager && !!step.needs && !bypassed.has(step.id) && step.needs.some((k) => !manager.usable(k));
+    }
+
+    const minutes = (ms) => { const m = Math.ceil(ms / 60000); return m <= 1 ? "about a minute" : `about ${m} minutes`; };
+    function taskLine(v) {
+      if (v.status === "running") return v.refetch ? "loading the result…" : v.overdue ? "taking longer than usual" : `${minutes(v.remainingMs)} to go`;
+      if (v.status === "failed") return "didn't finish";
+      if (v.status === "cancelled") return "stopped";
+      if (v.stale) return "out of date";
+      return v.status === "done" ? "ready" : "not started";
+    }
+    const money = (usd, estimated) => `${estimated ? "about " : ""}US$${usd.toFixed(2)}`;
+
+    function progressBar(v) {
+      const pr = h("progress", { max: "100", value: String(Math.round(v.progress * 100)), "aria-label": `${v.label}: progress` });
+      return pr;
+    }
+
+    /* The gate: shown instead of the screen's fields while a task it needs has no usable result. */
+    function renderGate(step) {
+      els.fields.textContent = "";
+      for (const k of step.needs) {
+        if (manager.usable(k)) continue;
+        const v = manager.get(k);
+        const box = h("div", { class: "wiz-gate", "data-task": k });
+        box.append(h("p", { class: "wiz-gate-title", text: v.stale && v.status === "done" ? `${v.label}: your answers changed, so this needs doing again` : v.label }));
+        if (v.status === "running") {
+          box.append(progressBar(v), h("p", { class: "muted small wiz-gate-line", text: v.note ? `${taskLine(v)} · ${v.note}` : taskLine(v) }));
+        } else if (v.status === "failed") {
+          box.append(h("p", { class: "wiz-field-error", text: v.error || "It didn't finish." }),
+            h("button", { type: "button", onclick: () => { manager.retry(k); renderStep(); } }, "Try again"));
+        } else {
+          const redo = h("button", { type: "button", onclick: () => { manager.start(k); renderStep(); } }, v.stale ? "Do it again" : "Start");
+          box.append(h("p", { class: "muted small", text: v.stale ? "The answers it was built from have changed." : "It has not been started." }), redo);
+        }
+        els.fields.append(box);
+      }
+      const esc = step.gate && step.gate.escape;
+      if (esc) {
+        els.fields.append(h("p", { class: "wiz-gate-escape" },
+          h("button", { type: "button", class: "ghost", onclick: async () => {
+            bypassed.add(step.id);
+            try { if (isFn(esc.run)) await esc.run(ctx); } finally { renderStep(); }
+          } }, esc.label || "Carry on without it")));
+      }
+    }
+
+    /* The strip under the progress bar: one line for each task that has started, and the spending. */
+    function renderTasks() {
+      if (!manager || doneMode) { els.tasks.hidden = true; return; }
+      const list = manager.all();
+      els.tasks.textContent = "";
+      els.tasks.hidden = !list.length;
+      if (!list.length) return;
+      for (const v of list) {
+        const row = h("div", { class: `wiz-task is-${v.stale ? "stale" : v.status}`, "data-task": v.key },
+          h("span", { class: "wiz-task-label", text: v.label }),
+          v.status === "running" ? progressBar(v) : null,
+          h("span", { class: "wiz-task-status muted small", text: taskLine(v) }));
+        if (v.status === "failed") row.append(h("button", { type: "button", class: "ghost wiz-task-retry", onclick: () => { manager.retry(v.key); } }, "Try again"));
+        els.tasks.append(row);
+      }
+      const sp = manager.spent();
+      if (sp.usd > 0) els.tasks.append(h("p", { class: "wiz-spent muted small", text: `Spent so far: ${money(sp.usd, sp.estimated)}` }));
+      const stale = manager.staleKeys();
+      if (stale.length) els.tasks.append(h("p", { class: "wiz-task-warn small", text: "Your answers changed, so the work marked “out of date” will be done again when you carry on." }));
+    }
+
+    function ensureTick() {
+      if (tick || !manager || closed) return;
+      tick = setInterval(() => {
+        if (closed || !manager.anyRunning()) { clearInterval(tick); tick = null; if (!closed) renderTasks(); return; }
+        renderTasks();
+        if (gateShown) updateGate();
+      }, 1000);
+    }
+
+    /* Moves the gate's bars along without redrawing the whole screen. */
+    function updateGate() {
+      for (const box of els.fields.querySelectorAll(".wiz-gate[data-task]")) {
+        const v = manager.get(box.dataset.task);
+        const pr = box.querySelector("progress");
+        if (pr && v.status === "running") pr.value = Math.round(v.progress * 100);
+        const line = box.querySelector(".wiz-gate-line");
+        if (line && v.status === "running") line.textContent = v.note ? `${taskLine(v)} · ${v.note}` : taskLine(v);
+      }
+    }
+
+    const SAY = { done: (v) => `${v.label}: ready.`, failed: (v) => `${v.label}: it didn't finish.`, stale: (v) => `${v.label}: out of date.`, start: (v) => `${v.label}: started.` };
+    function onTaskEvent(e) {
+      if (closed) return;
+      const v = manager.get(e.key);
+      if (SAY[e.type]) els.live.textContent = SAY[e.type](v);
+      if (!doneMode) {
+        const step = machine.step();
+        if (step.needs && step.needs.includes(e.key) && ["done", "failed", "stale", "current", "start", "cancelled"].includes(e.type)) {
+          if (isGated(step) !== gateShown || e.type !== "note") { renderStep({ keepFocus: !isGated(step) === gateShown ? false : true }); }
+        }
+        renderTasks();
+        if (gateShown) updateGate();
+      }
+      if (e.type === "start") ensureTick();
+      save();
     }
 
     /* "Step 2 of 5" and the bar. Redrawn after every answer too, because an answer can add or remove a screen. */
@@ -525,13 +672,18 @@
       const m = mounted.find((x) => x.field.name === name);
       if (m && m.errorEl && !m.errorEl.hidden) { m.errorEl.hidden = true; m.errorEl.textContent = ""; m.input?.removeAttribute("aria-invalid"); }
       els.error.textContent = "";
+      if (manager) manager.check();
       save();
       refreshDynamic();
+      renderTasks();
     }
 
     // ---- moving about
     function goBack() {
-      if (busy || !machine.back()) return;
+      if (busy) return;
+      const leaving = machine.step();
+      if (!machine.back()) return;
+      bypassed.delete(leaving.id);
       save();
       renderStep();
     }
@@ -539,9 +691,12 @@
     async function goNext() {
       if (busy) return;
       if (doneMode) { close("finish"); return; }
+      const leaving = machine.step();
       const r = machine.next();
       if (!r.ok) { showErrors(r.errors); return; }
-      if (!r.finished) { save(); renderStep(); return; }
+      if (manager) for (const k of leaving.starts || []) manager.start(k);       // the screen that starts a job does so as we leave it
+      bypassed.delete(leaving.id);
+      if (!r.finished) { save(); renderStep(); ensureTick(); return; }
       busy = true;
       els.next.disabled = els.back.disabled = true;
       els.next.textContent = def.busyLabel || "Working…";
@@ -573,6 +728,7 @@
       els.back.hidden = true;
       els.exit.hidden = true;
       els.saved.textContent = "";
+      els.tasks.hidden = true;
       els.next.disabled = false;
       els.next.textContent = def.done.closeLabel || "Close";
       doneMode = true;
@@ -583,6 +739,8 @@
     function close(reason) {
       if (closed) return;
       closed = true;
+      if (tick) { clearInterval(tick); tick = null; }
+      if (manager) { unsubscribeTasks(); manager.pause(); }
       unmountFields();
       document.removeEventListener("keydown", onKey, true);
       root.remove();
@@ -615,10 +773,19 @@
     document.body.append(root);
     document.body.classList.add("wizard-open");
     document.addEventListener("keydown", onKey, true);
+    let unsubscribeTasks = () => {};
+    if (manager) {
+      manager.restore(saved && saved.tasks);
+      unsubscribeTasks = manager.subscribe(onTaskEvent);
+      manager.resume();
+      if (manager.anyRunning()) ensureTick();
+    }
     if (resumed) {
       els.notice.hidden = false;
       els.notice.append("Picked up where you left off. ",
-        h("button", { type: "button", class: "ghost wiz-restart", onclick: () => { machine.reset(); forget(); els.notice.hidden = true; renderStep(); } }, "Start again"));
+        h("button", { type: "button", class: "ghost wiz-restart", onclick: () => {
+          machine.reset(); if (manager) manager.reset(); forget(); els.notice.hidden = true; bypassed.clear(); renderStep();
+        } }, "Start again"));
     }
     renderStep();
     save();
