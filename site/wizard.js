@@ -520,6 +520,7 @@
       const focused = opts.keepFocus && document.activeElement && root.contains(document.activeElement) ? document.activeElement.id : null;
       unmountFields();
       els.title.textContent = step.title;
+      root.classList.toggle("is-wide", !!step.wide);      // a step can ask for nearly the full screen width (e.g. to show page images large)
       const help = textOf(step.help);
       els.help.textContent = help || "";
       els.help.hidden = !help;

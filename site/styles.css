@@ -727,6 +727,8 @@ kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4p
 }
 body.wizard-open { overflow: hidden; }
 .wiz-inner { width: min(780px, 100%); display: flex; flex-direction: column; gap: 1.25rem; min-height: min-content; }
+.wiz.is-wide .wiz-inner { width: min(2000px, 100%); }
+.wiz.is-wide { padding-left: 1.5vw; padding-right: 1.5vw; }
 .wiz-head { display: grid; gap: .5rem; padding-top: .5rem; }
 .wiz-kicker { margin: 0; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
 .wiz-bar { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
@@ -832,7 +834,8 @@ body.hub-open { overflow: hidden; }
 /* Build a test wizard: the final preview (every question side by side with its mark scheme) */
 .wiz-final .preview-q { margin: 0 0 1rem; }
 .wiz-final .alt-side { padding: .5rem .75rem 1rem; background: var(--panel); }
-.wiz-final .alt-pic { max-width: 100%; display: block; }
+.wiz-final .alt-pic { max-width: 100%; width: 100%; display: block; }
+.wiz-final .alt-side { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 
 /* The final check: Accept / Change under each question, and the picker of other questions */
 .wiz-choose { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; padding: .4rem .75rem; border-bottom: 1px solid var(--line); }

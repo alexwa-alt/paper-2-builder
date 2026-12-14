@@ -690,6 +690,7 @@
         {
           id: "final",
           title: "Check the whole test",
+          wide: true,
           help: "Here is the finished test from start to end. Each question is on the left with its mark scheme on the right, and any alternative questions you accepted for the extra versions underneath. Use Back to change anything.",
           needs: ["draft"],
           fields: [{
