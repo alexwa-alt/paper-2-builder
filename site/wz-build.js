@@ -36,7 +36,10 @@
        reviewMount(el, {numbers, context, alts}): Promise<{count(), destroy()}>   draws the side-by-side review of the rewrites the variant
                                          bank already holds into el; what the teacher accepts is remembered for the Make alternatives view
        planMount(el, {alts, shuffle, numbers, context, prefer}): Promise<{destroy()}>   draws the plan of the versions (with Reshuffle)
-       finalPreviewMount(el, {alts, numbers, context}): Promise<{destroy()}>   draws the whole paper in the panel as one long side-by-side
+       replacements(bank, id):           Promise<[{bank, id, marks, ref, section, answer, pages, ms, group}]>   other questions that could take the place
+                                         of one in the paper (the final check's Change), best first
+       replaceQuestion(bank, from, to):  Promise   puts `to` in the paper in place of `from`
+       finalPreviewMount(el, {alts, numbers, context, replace}): Promise<{destroy()}>   draws the whole paper in the panel as one long side-by-side
                                          preview (question left; mark scheme and accepted rewrites right)
        (versions() also gets methodAlts: ["bank:id", ...] to use first as stand-in method questions)
        download(format, use):            Promise<string>   downloads "pdf" or "word"; use says when students sit the test (see the
@@ -596,7 +599,10 @@
               host.finish(finishSpecOf(a, ctx))
                 .then(() => {
                   const ready = variantsWanted(a) && ctx.tasks.usable("variants") && ctx.tasks.usable("topup");
-                  return host.finalPreviewMount(el, { alts: num(a.alts) || 1, numbers: a.versions === "yes" && ready && !!a.numbers, context: a.versions === "yes" && ready && !!a.context });
+                  return host.finalPreviewMount(el, {
+                    alts: num(a.alts) || 1, numbers: a.versions === "yes" && ready && !!a.numbers, context: a.versions === "yes" && ready && !!a.context,
+                    replace: host.replacements && host.replaceQuestion ? { candidates: host.replacements, apply: host.replaceQuestion } : null,
+                  });
                 })
                 .then((m) => { if (gone) m.destroy(); else mounted = m; })
                 .catch((e) => { if (!gone) el.textContent = `The preview could not be shown (${e.message}). You can still carry on: the paper is built when you press the last button.`; });

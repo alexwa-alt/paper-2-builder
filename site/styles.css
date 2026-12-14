@@ -805,3 +805,12 @@ body.hub-open { overflow: hidden; }
 .wiz-final .preview-q { margin: 0 0 1rem; }
 .wiz-final .alt-side { padding: .5rem .75rem 1rem; background: var(--paper, #fff); }
 .wiz-final .alt-pic { max-width: 100%; display: block; }
+
+/* The final check: Accept / Change under each question, and the picker of other questions */
+.wiz-choose { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; padding: .4rem .75rem; border-bottom: 1px solid var(--line, #d0d5dd); }
+.wiz-choose .check { display: inline-flex; margin: 0; }
+.wiz-replaced { font-weight: 700; color: #1a7f37; }
+.wiz-final-q.is-replaced { border-color: #1a7f37; }
+.wiz-picker { padding: .5rem .75rem 1rem; background: #f7f9fc; border-bottom: 1px solid var(--line, #d0d5dd); }
+.wiz-picker h4 { margin: .8rem 0 .3rem; font-size: .9rem; }
+.wiz-cand { background: var(--paper, #fff); border: 1px solid var(--line, #d0d5dd); border-radius: 8px; padding: .5rem .75rem .75rem; margin: .5rem 0; }

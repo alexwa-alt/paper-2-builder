@@ -32,6 +32,8 @@ const host = {
   methodChoices: async () => [],
   setMethod: async () => true,
   reviewMount: async (el, o) => { calls.review.push(o); return { count: () => 1, destroy() { calls.review.push("destroyed"); } }; },
+  replacements: async () => [],
+  replaceQuestion: async () => true,
   finalPreviewMount: async (el, o) => { calls.preview.push(o); return { destroy() { calls.preview.push("destroyed"); } }; },
   planMount: async (el, o) => { calls.plan.push(o); return { destroy() { calls.plan.push("destroyed"); } }; },
   timings: { median: (k) => (k === "aibuild" ? 90000 : null), add: (k, ms) => calls.timings.push([k, ms]) },
@@ -193,7 +195,7 @@ const mountedFinal = finalStep.fields[0].render(boxF, { answers: m.answers, task
 await new Promise((r) => setTimeout(r, 20));
 eq(calls.finish.length, nFinish + 1, "the chosen paper is put in the panel so it can be shown");
 eq(calls.finish.at(-1).ai.order, ["a", "b"], "(the AI's paper, since that is the one chosen)");
-eq(calls.preview, [{ alts: 1, numbers: true, context: false }], "the preview is drawn, with the rewrites that finished");
+eq(calls.preview.map((o) => ({ ...o, replace: typeof o.replace.candidates + "/" + typeof o.replace.apply })), [{ alts: 1, numbers: true, context: false, replace: "function/function" }], "the preview is drawn, with the rewrites that finished and a way to replace questions");
 mountedFinal.destroy();
 eq(calls.preview.at(-1), "destroyed", "and tidied up when the screen is left");
 m.next();

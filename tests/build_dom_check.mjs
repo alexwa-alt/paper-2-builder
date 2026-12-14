@@ -183,6 +183,31 @@ ok((await page.locator(".wiz-final-q .alt-side .alt-right").first().innerText())
 ok((await page.locator(".wiz-final-q").last().locator(".alt-right img").count()) >= 1, "the method question shows its mark scheme pictures");
 eq(await page.locator(".wiz-fields .preview-sec").count(), 2, "a mixed test has a heading for each section");
 await shot(page, "final");
+// Accept / Change under every question; Change opens a picker of other questions, and a pick takes the question's place.
+eq(await page.locator(".wiz-final-q input[type=radio][value=accept]:checked").count(), 11, "every question starts on Accept");
+eq(await page.locator(".wiz-final-q input[type=radio][value=change]").count(), 11, "and can be changed");
+const card2 = page.locator(".wiz-final-q").nth(1);
+const was2 = await card2.getAttribute("data-id");
+await card2.getByLabel("Change").check();
+await page.waitForSelector(".wiz-final-q:nth-of-type(2) .wiz-picker .wiz-cand, .wiz-final-q .wiz-picker:not([hidden]) .wiz-cand", { timeout: 15000 });
+await card2.scrollIntoViewIfNeeded();
+await shot(page, "replace");
+const pick = card2.locator(".wiz-picker .wiz-cand").first();
+ok((await pick.locator(".alt-left img").count()) >= 1 && (await pick.innerText()).includes("Answer"), "each candidate shows its question and answer side by side");
+ok((await card2.locator(".wiz-picker h4").count()) >= 1, "candidates are grouped by where they come from");
+const newId = await pick.locator("[data-use-cand]").getAttribute("data-use-cand");
+await pick.locator("[data-use-cand]").click();
+await page.waitForSelector(`.wiz-final-q[data-id="${newId}"] .wiz-replaced`, { timeout: 15000 });
+eq(await page.locator(".wiz-final-q").count(), 11, "the replacement takes the place of the question (same number of questions)");
+eq(await page.locator(".wiz-final-q").nth(1).getAttribute("data-id"), newId, "in the same position");
+// Undo puts the first question back, then the same replacement is chosen again and kept.
+await page.locator(".wiz-final-q").nth(1).getByText("Undo").click();
+await page.waitForSelector(`.wiz-final-q[data-id="${was2}"]`, { timeout: 15000 });
+eq(await page.locator(".wiz-replaced").count(), 0, "Undo removes the Replaced badge");
+await page.locator(".wiz-final-q").nth(1).getByLabel("Change").check();
+await page.waitForSelector(`.wiz-final-q[data-id="${was2}"] .wiz-cand`, { timeout: 15000 });
+await page.locator(`.wiz-final-q[data-id="${was2}"] [data-use-cand="${newId}"]`).click();
+await page.waitForSelector(`.wiz-final-q[data-id="${newId}"] .wiz-replaced`, { timeout: 15000 });
 await page.click(".wiz-next");
 eq(await page.locator(".wiz-title").innerText(), "Ready", "summary");
 await page.click(".wiz-next");                                   // Finish
@@ -198,12 +223,13 @@ for (const label of ["Download as PDF", "Download as Word", "Make a Kahoot quiz"
 }
 // Download as Word without the reserved-questions pop-up, because we said it is just for us. (The Word library comes from
 // the internet, which this test blocks, so the builder is replaced by one that records what it was asked to build.)
-await page.evaluate(() => { window.__word = null; PaperWord.build = async (sections, o) => { window.__word = { sections: sections.length, title: o.title, last: sections.at(-1).questions.at(-1).id }; }; });
+await page.evaluate(() => { window.__word = null; PaperWord.build = async (sections, o) => { window.__word = { sections: sections.length, title: o.title, last: sections.at(-1).questions.at(-1).id, all: sections.flatMap((x) => x.questions.map((q) => q.id)) }; }; });
 await page.getByText("Download as Word").click();
 await page.waitForFunction(() => window.__word, null, { timeout: 30000 });
 const word = await page.evaluate(() => window.__word);
 eq({ sections: word.sections, title: word.title }, { sections: 2, title: "Wizard test" }, "the Word file is built from the paper in the panel (two sections), with the title");
 eq(word.last, wantId, "the method question the teacher chose ends the paper");
+ok(word.all.includes(newId) && !word.all.includes(was2), "the question the teacher swapped in is in the downloaded paper, and the old one is not");
 eq(await vis(page, "#use-dialog"), false, "the sitting answer was used, so no pop-up");
 await page.click(".wiz-next");
 await page.waitForSelector("#hub", { state: "hidden" });

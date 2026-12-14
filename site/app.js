@@ -367,6 +367,8 @@
     reviewMount: (el, o) => AltTests.reviewMount(el, o),
     planMount: (el, o) => AltTests.planMount(el, o),
     finalPreviewMount: (el, o) => AltTests.finalPreviewMount(el, o),
+    replacements: wizardReplacements,
+    replaceQuestion: wizardReplaceQuestion,
     openVersions: () => { showHub(false); $("#make-alternatives").click(); },
     download: wizardDownload,
     canKahoot: () => !$("#download-kahoot").hidden && !$("#download-kahoot").disabled,
@@ -558,15 +560,21 @@
     if (!parts.length || parts.every((p) => p.ids.length < 2)) return null;
     const mixedJob = parts.length > 1;
     const bank = mixedJob ? `mixed:${state.subject.key}` : parts[0].bank.key;
-    const payload = mixedJob ? { parts: parts.map((p) => ({ bank: p.bank.key, ...wizardPlan(p.bank, p.ids) })) } : wizardPlan(parts[0].bank, parts[0].ids);
+    const plans = parts.map((p) => ({ bank: p.bank.key, ...wizardPlan(p.bank, p.ids) }));
+    const payload = mixedJob ? { parts: plans } : wizardPlan(parts[0].bank, parts[0].ids);
     const ticket = await Staff.sendJob("build-paper.yml", { kind: "aibuild", bank, mode: "build", note: String(spec.note || "").slice(0, 400), ...payload });
     // the quick draft's questions ("bank/id"), kept so the AI's paper can be compared with them when it arrives
     const drafted = parts.flatMap((p) => p.ids.map((id) => `${p.bank.key}/${id}`));
-    return { ticket, bank, mixed: mixedJob, since: Date.now(), drafted };
+    const shortlist = plans.flatMap((p) => (p.shortlist || []).map((id) => `${p.bank}/${id}`));   // what the AI chose from, for the replacements
+    wizardRank = { shortlist: new Set(shortlist), drafted: new Set(drafted) };
+    return { ticket, bank, mixed: mixedJob, since: Date.now(), drafted, shortlist };
   }
+  // Where a replacement question comes from, best first: the AI's shortlist, then the quick draft's own questions, then the bank.
+  let wizardRank = { shortlist: new Set(), drafted: new Set() };
   async function wizardAIPoll(handle) {
     const res = await Vault.build(handle.ticket);
     if (!res) return null;
+    if (Array.isArray(handle.shortlist)) wizardRank = { shortlist: new Set(handle.shortlist), drafted: new Set(handle.drafted || []) };
     const out = AIBuild.summarize(res);
     // The AI builds a fresh paper from a wider shortlist, so it can differ from the quick draft without listing any "swap".
     if (out.ok && Array.isArray(handle.drafted)) {
@@ -708,6 +716,50 @@
     });
     if (waiting) { handle.progress = total ? `${done} of ${total} questions written` : ""; return null; }
     return { ok: !errors.length, errors, usd: Math.round(usd * 1000) / 1000, calls };
+  }
+  // Questions that could take the place of one in the paper (the final check's "Change"): not already in the test, from the same
+  // section with marks within one of it (a method question: another method question), the AI's shortlist first, then the quick
+  // draft's questions the AI dropped, then the rest of the bank; nearest in marks first. Reserved questions follow the "unseen" tick.
+  async function wizardReplacements(bankKey, id, limit = 40) {
+    const bank = state.subject && state.subject.banks.find((b) => b.key === bankKey), q = bankQuestion(bankKey, id);
+    if (!bank || !q || !state.cache[bankKey]) return [];
+    const mcq = bank.kind === "mcq", marksOf = (x) => (mcq ? 1 : (x.tag && x.tag.marks) || 0), method = AltTests.isMethod(q);
+    const inTest = new Set(aiParts().filter((p) => p.bank.key === bankKey).flatMap((p) => p.ids));
+    const rank = (c) => (wizardRank.shortlist.has(`${bankKey}/${c.id}`) ? 0 : wizardRank.drafted.has(`${bankKey}/${c.id}`) ? 1 : 2);
+    const names = ["Shortlisted by the AI", "From your quick draft", "More from the bank"];
+    return unitBase(state.cache[bankKey].questions, true, true)
+      .filter((c) => !inTest.has(c.id) && c.pages && c.pages.length
+        && (method ? AltTests.isMethod(c) : c.effSection === q.effSection)
+        && (mcq || (marksOf(c) > 0 && (!marksOf(q) || Math.abs(marksOf(c) - marksOf(q)) <= 1))))
+      .sort((a, b) => (rank(a) - rank(b)) || (Math.abs(marksOf(a) - marksOf(q)) - Math.abs(marksOf(b) - marksOf(q))) || (a.id < b.id ? -1 : 1))
+      .slice(0, limit)
+      .map((c) => ({ bank: bankKey, id: c.id, marks: marksOf(c), ref: PaperPDF.refOf(c), section: c.effSection, answer: c.answer || "",
+        pages: c.pages || [], ms: c.ms || [], group: names[rank(c)] }));
+  }
+  // Put another question in the paper in place of one (same bank, same position). If it is the method question, that is remembered too.
+  let replaceQueue = Promise.resolve();
+  function wizardReplaceQuestion(bankKey, from, to) {
+    const run = replaceQueue.then(async () => {
+      const sections = {};
+      aiParts().forEach((p) => { sections[p.bank.key] = p.ids.slice(); });
+      const at = (sections[bankKey] || []).indexOf(from);
+      if (at < 0 || !bankQuestion(bankKey, to)) throw new Error("that question is not in the paper now");
+      sections[bankKey][at] = to;
+      undoPaper = snapshot();
+      await placeSections(sections, $("#p-title").value);
+      let method = null;
+      try { method = JSON.parse(localStorage.getItem("qbank.wizard.method")); } catch { method = null; }
+      if (method && method.bank === bankKey && method.id === from) {
+        try { localStorage.setItem("qbank.wizard.method", JSON.stringify({ bank: bankKey, id: to })); } catch { /* ignore */ }
+      }
+      if (wizardApplied === "draft" && wizardDraftSections && wizardDraftSections[bankKey]) {       // the quick draft is what is showing
+        const i = wizardDraftSections[bankKey].indexOf(from);
+        if (i >= 0) wizardDraftSections[bankKey][i] = to;
+      }
+      return true;
+    });
+    replaceQueue = run.catch(() => false);
+    return run;
   }
   // The method questions the teacher can choose from for the end of the test: the one the quick draft picked first, then others on the
   // ticked topics (or from any topic when there are none), nearest in marks first. [{bank, id, marks, ref, unit, pages, ms, current}]

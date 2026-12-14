@@ -727,44 +727,126 @@ window.AltTests = (() => {
 
   /* The whole final test as one long page, for the Build a test wizard's last check. Like Preview paper, but every question is laid out
      side by side as in the review above: the question on the left and, on the right, its mark scheme (the answer, for multiple
-     choice) followed by the rewritten wording accepted for each extra version. opts: {alts, numbers, context}. */
+     choice) followed by the rewritten wording accepted for each extra version.
+     Each question also has Accept / Change. Change opens a picker of other questions that could take its place (opts.replace
+     gives the host's candidates(bank, id) and apply(bank, from, to)); a replaced question keeps the original wording in any extra
+     version, because no rewrite is accepted for it. opts: {alts, numbers, context, replace}. */
   const picsOf = (list) => `<div class="alt-pics">${(list || []).map((p) =>
     `<img class="alt-pic" alt="" ${/\.enc$/.test(p.image) ? `data-enc="${esc(p.image)}"` : `src="${esc(p.image)}"`} loading="lazy">`).join("")}</div>`;
+  const replaced = new Map();                             // "bank:newId" -> {from: id the teacher replaced, ref}: kept so Undo can put it back
+  function candidateHTML(c) {
+    const marks = c.marks ? `${c.marks} mark${c.marks === 1 ? "" : "s"}` : "";
+    return `<div class="wiz-cand"><p class="muted small"><b>${esc(c.ref)}</b>${marks ? ` · ${esc(marks)}` : ""}${c.section ? ` · section ${esc(c.section)}` : ""}</p>
+      <div class="alt-side show-ms">
+        <div class="alt-left">${picsOf(c.pages)}</div>
+        <div class="alt-right">${c.ms && c.ms.length ? `<div class="alt-ms"><p class="muted small">Mark scheme</p>${picsOf(c.ms)}</div>` : `<p><b>Answer ${esc(c.answer || "?")}</b></p>`}</div>
+      </div><button type="button" class="primary" data-use-cand="${esc(c.id)}">Use this one</button></div>`;
+  }
   async function finalPreviewMount(el, opts) {
     cfg = load();
     cfg.numbers = !!opts.numbers; cfg.context = !!opts.context;
-    const alts = clampAlts(opts.alts);
+    const alts = clampAlts(opts.alts), rep = opts.replace || null;
     curAlts = alts;
     forgetBooks();
-    await host.prepare();
-    const sections = host.sections(), kinds = AltAI.kindsFor(cfg.numbers, cfg.context);
-    await loadAI(sections, kinds);
-    const ref = window.PaperPDF.refOf;
-    let n = 0, marks = 0;
-    const body = sections.map((s) => {
-      const head = sections.length > 1 ? `<h3 class="preview-sec">${esc(s.name)}</h3>` : "";
-      return head + s.questions.map((q) => {
-        const no = ++n, key = pinKey(s, q), row = ai.rows.find((r) => r.key === key);
-        const mark = s.kind === "mcq" ? 1 : (q.tag && q.tag.marks) || 0;
-        marks += mark;
-        const rewrites = row && kinds.length ? acceptedFor(row).slice(0, alts) : [];
-        const meta = [ref(q), ...(mark ? [`${mark} mark${mark === 1 ? "" : "s"}`] : []), ...(s.kind === "mcq" ? [`Answer ${q.answer || "?"}`] : [])];
-        const scheme = s.kind === "mcq"
-          ? `<p><b>Answer ${esc(q.answer || "?")}</b></p>`
-          : `<div class="alt-ms"><p class="muted small">Mark scheme</p>${picsOf(q.ms)}</div>`;
-        return `<section class="preview-q wiz-final-q" data-q="${esc(key)}">
-          <div class="preview-q-head"><span class="preview-num">${no}</span><span class="preview-meta">${meta.map((m) => `<span>${esc(m)}</span>`).join("")}</span></div>
-          <div class="alt-side show-ms">
-            <div class="alt-left"><div class="alt-orig"><p class="muted small"><b>Question</b></p>${picsOf(q.pages)}</div></div>
-            <div class="alt-right">${scheme}${rewrites.map((v, i) => `<p class="muted small"><b>Version ${letter(i + 1)}</b> uses this wording:</p>${variantCard(v, row, true)}`).join("")}</div>
-          </div></section>`;
+    const cands = new Map(), shown = new Map();           // question key -> its candidates, and how many are showing
+    let busy = false, gone = false;
+
+    async function draw() {
+      await host.prepare();
+      const sections = host.sections(), kinds = AltAI.kindsFor(cfg.numbers, cfg.context);
+      await loadAI(sections, kinds);
+      if (gone) return;
+      const scroller = el.closest(".wiz-body"), top = scroller ? scroller.scrollTop : 0;
+      const ref = window.PaperPDF.refOf, present = new Set(sections.flatMap((s) => s.questions.map((q) => `${s.bank}:${q.id}`)));
+      for (const k of [...replaced.keys()]) if (!present.has(k)) replaced.delete(k);        // the paper was rebuilt: forget old swaps
+      let n = 0, marks = 0, changed = 0;
+      const body = sections.map((s) => {
+        const head = sections.length > 1 ? `<h3 class="preview-sec">${esc(s.name)}</h3>` : "";
+        return head + s.questions.map((q) => {
+          const no = ++n, key = pinKey(s, q), row = ai.rows.find((r) => r.key === key), swap = replaced.get(`${s.bank}:${q.id}`);
+          if (swap) changed++;
+          const mark = s.kind === "mcq" ? 1 : (q.tag && q.tag.marks) || 0;
+          marks += mark;
+          const rewrites = row && kinds.length && !swap ? acceptedFor(row).slice(0, alts) : [];
+          const meta = [ref(q), ...(mark ? [`${mark} mark${mark === 1 ? "" : "s"}`] : []), ...(s.kind === "mcq" ? [`Answer ${q.answer || "?"}`] : [])];
+          const scheme = s.kind === "mcq"
+            ? `<p><b>Answer ${esc(q.answer || "?")}</b></p>`
+            : `<div class="alt-ms"><p class="muted small">Mark scheme</p>${picsOf(q.ms)}</div>`;
+          const choose = rep ? `<div class="wiz-choose" role="radiogroup" aria-label="Question ${no}">
+              <label class="check"><input type="radio" name="wiz-chg-${no}" value="accept" checked> <span>Accept</span></label>
+              <label class="check"><input type="radio" name="wiz-chg-${no}" value="change"> <span>Change</span></label>
+              ${swap ? `<span class="wiz-replaced">Replaced (was ${esc(swap.ref)})</span> <button type="button" class="ghost" data-undo="${esc(s.bank)}:${esc(q.id)}">Undo</button>` : ""}
+            </div><div class="wiz-picker" hidden></div>` : "";
+          const keep = swap && kinds.length && alts ? `<p class="muted small">The extra versions use this question's original wording (no rewrite is accepted for it).</p>` : "";
+          return `<section class="preview-q wiz-final-q${swap ? " is-replaced" : ""}" data-q="${esc(key)}" data-bank="${esc(s.bank)}" data-id="${esc(q.id)}">
+            <div class="preview-q-head"><span class="preview-num">${no}</span><span class="preview-meta">${meta.map((m) => `<span>${esc(m)}</span>`).join("")}</span></div>
+            ${choose}
+            <div class="alt-side show-ms">
+              <div class="alt-left"><div class="alt-orig"><p class="muted small"><b>Question</b></p>${picsOf(q.pages)}</div></div>
+              <div class="alt-right">${scheme}${keep}${rewrites.map((v, i) => `<p class="muted small"><b>Version ${letter(i + 1)}</b> uses this wording:</p>${variantCard(v, row, true)}`).join("")}</div>
+            </div></section>`;
+        }).join("");
       }).join("");
-    }).join("");
-    el.innerHTML = n
-      ? `<p class="muted small">${plural(n, "question")}${marks ? `, ${plural(marks, "mark")}` : ""}. Scroll down to see them all, as they will be printed.</p><div class="wiz-final">${body}</div>`
-      : `<p class="muted">The paper is empty.</p>`;
-    openImages(el);
-    return { destroy() { el.textContent = ""; } };
+      el.innerHTML = n
+        ? `<p class="muted small">${plural(n, "question")}${marks ? `, ${plural(marks, "mark")}` : ""}${changed ? `, ${changed} replaced` : ""}. Scroll down to see them all, as they will be printed.${rep ? " Choose Change under a question to pick another one." : ""}</p><div class="wiz-final">${body}</div>`
+        : `<p class="muted">The paper is empty.</p>`;
+      openImages(el);
+      if (scroller) scroller.scrollTop = top;
+    }
+
+    function fillPicker(card) {
+      const box = card.querySelector(".wiz-picker"), key = card.dataset.q, list = cands.get(key) || [], k = shown.get(key) || 3;
+      let last = "";
+      box.innerHTML = list.length
+        ? list.slice(0, k).map((c) => { const h = c.group && c.group !== last ? `<h4>${esc(c.group)}</h4>` : ""; last = c.group || last; return h + candidateHTML(c); }).join("")
+          + (list.length > k ? `<button type="button" class="ghost" data-more>Show ${Math.min(5, list.length - k)} more</button>` : "")
+        : `<p class="muted">No other question in the bank fits this one (same section, similar marks).</p>`;
+      openImages(box);
+    }
+    async function openPicker(card) {
+      const box = card.querySelector(".wiz-picker"), key = card.dataset.q;
+      box.hidden = false;
+      if (!cands.has(key)) {
+        box.textContent = "Looking for other questions…";
+        try { cands.set(key, (await rep.candidates(card.dataset.bank, card.dataset.id)) || []); } catch (e) { box.textContent = `Could not list questions (${e.message}).`; return; }
+      }
+      fillPicker(card);
+    }
+    async function apply(bank, from, to, undoTo) {
+      if (busy) return;
+      busy = true;
+      try {
+        const old = host.sections().flatMap((s) => (s.bank === bank ? s.questions : [])).find((x) => x.id === from);
+        const oldRef = old ? window.PaperPDF.refOf(old) : from;
+        await rep.apply(bank, from, to);
+        const before = replaced.get(`${bank}:${from}`);      // a swap of a swap still remembers the first question
+        replaced.delete(`${bank}:${from}`);
+        if (!undoTo) replaced.set(`${bank}:${to}`, before || { from, ref: oldRef });     // Undo: the original is back, nothing to remember
+        cands.clear(); shown.clear();
+        await draw();
+      } catch (e) {
+        el.insertAdjacentHTML("afterbegin", `<p class="bad" role="alert">The question could not be replaced (${esc(e.message)}).</p>`);
+      } finally { busy = false; }
+    }
+    const onChange = (e) => {
+      if (!e.target.matches || !e.target.matches('input[type="radio"][name^="wiz-chg-"]')) return;
+      const card = e.target.closest(".wiz-final-q");
+      if (e.target.value === "change") openPicker(card); else card.querySelector(".wiz-picker").hidden = true;
+    };
+    const onClick = (e) => {
+      const b = e.target.closest ? e.target.closest("button") : null;
+      if (!b) return;
+      const card = b.closest(".wiz-final-q");
+      if (b.dataset.useCand !== undefined) apply(card.dataset.bank, card.dataset.id, b.dataset.useCand, false);
+      else if (b.dataset.more !== undefined) { shown.set(card.dataset.q, (shown.get(card.dataset.q) || 3) + 5); fillPicker(card); }
+      else if (b.dataset.undo !== undefined) {
+        const [bank, ...id] = b.dataset.undo.split(":"), now = id.join(":"), was = replaced.get(`${bank}:${now}`);
+        if (was) apply(bank, now, was.from, true);
+      }
+    };
+    el.addEventListener("change", onChange); el.addEventListener("click", onClick);
+    await draw();
+    return { destroy() { gone = true; el.removeEventListener("change", onChange); el.removeEventListener("click", onClick); el.textContent = ""; } };
   }
 
   function init(h) {
