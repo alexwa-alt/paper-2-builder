@@ -27,7 +27,7 @@ const host = {
   variantsPoll: async () => ({ ok: true, errors: [], usd: 0.04, calls: 2 }),
   versions: (v) => calls.versions.push(v),
   openVersions: () => {},
-  download: async (format, use) => { calls.download.push({ format, use }); return ""; },
+  download: async (format, use, what) => { calls.download.push({ format, use, what }); return ""; },
   canKahoot: () => true,
   methodChoices: async () => [],
   setMethod: async () => true,
@@ -221,9 +221,15 @@ eq(finished.kahoot, true, "and whether a Kahoot quiz is possible");
 const box = { children: [], append(...x) { this.children.push(...x); } };
 global.document = { createElement: () => ({ addEventListener(e, f) { this.click = f; }, setAttribute() {}, set textContent(v) { this.t = v; } }) };
 def.done.render(box, finished, { close() {} });
-eq(box.children.filter((c) => c.t).map((c) => c.t), ["Download as PDF", "Download as Word", "Make a Kahoot quiz…", "Review and download the extra versions"], "the last screen offers the downloads");
-await box.children[0].click();
-eq(calls.download.at(-1), { format: "pdf", use: finished.use }, "the PDF download is given the sitting answers");
+const labels = box.children.filter((c) => c.t).map((c) => c.t);
+eq(labels, ["The paper", "Download PDF with mark scheme", "Download PDF without mark scheme", "Download Word with mark scheme", "Download Word without mark scheme",
+  "The mark scheme on its own", "Download mark scheme as PDF", "Download mark scheme as Word", "Make a Kahoot quiz…", "Review and download the extra versions"], "the last screen offers every download");
+const wanted = [["Download PDF with mark scheme", "pdf", "with"], ["Download PDF without mark scheme", "pdf", "without"], ["Download Word with mark scheme", "word", "with"],
+  ["Download Word without mark scheme", "word", "without"], ["Download mark scheme as PDF", "pdf", "marks"], ["Download mark scheme as Word", "word", "marks"]];
+for (const [label, format, what] of wanted) {
+  await box.children.find((c) => c.t === label).click();
+  eq(calls.download.at(-1), { format, use: finished.use, what }, `${label}: asks for the ${what} version as ${format}, given the sitting answers`);
+}
 eq(calls.timings.some((t) => t[0] === "aibuild"), true, "the real wait of the AI build is recorded");
 eq(def.tasks.aibuild.estimateMs, 90000, "and the progress bar uses the typical wait seen before");
 eq(calls.versions.at(-1), { shuffle: false, numbers: true, context: false, alts: 1, methodAlts: [] }, "the versions view is set up, with the AI rewrites since they finished");

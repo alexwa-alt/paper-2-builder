@@ -46,7 +46,7 @@ window.PaperWord = (() => {
     const mcqSecs = laid.filter((s) => s.kind === "mcq");
     const structSecs = laid.filter((s) => s.kind !== "mcq");
     const msQs = structSecs.flatMap((s) => s.questions);
-    const wantKey = !!opts.key;
+    const wantKey = !!opts.key || !!opts.markOnly;
 
     // ---- shuffled copies: Version B (and C, D) have each multiple-choice section's questions in a new order. With
     // opts.shuffleStructured the other sections are shuffled too, and then each version needs its own mark schemes.
@@ -65,7 +65,7 @@ window.PaperWord = (() => {
 
     // ---- pictures
     const urls = new Set();
-    versions.forEach((v) => v.all.forEach((q) => P.pagesOf(q).forEach((p) => urls.add(p.image))));
+    if (!opts.markOnly) versions.forEach((v) => v.all.forEach((q) => P.pagesOf(q).forEach((p) => urls.add(p.image))));
     if (wantKey) versions.forEach((v) => v.all.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image))));
     const images = await P.loadImages(urls);
 
@@ -276,7 +276,8 @@ window.PaperWord = (() => {
     });
 
     const docSections = [];
-    versions.forEach((v) => {
+    // opts.markOnly: just the answer key / mark schemes, with no cover or question pages.
+    if (!opts.markOnly) versions.forEach((v) => {
       if (opts.cover) docSections.push(docSection(cover(v), true));
       const qChildren = [];
       v.laid.forEach((s, si) => {
@@ -292,6 +293,7 @@ window.PaperWord = (() => {
       } else if (msQs.length) docSections.push(docSection(markSchemes()));
     }
 
+    if (!docSections.length) throw new Error("there is no mark scheme to download for this paper");
     const doc = new D.Document({
       creator: "IGCSE question bank",
       title: opts.title,
@@ -309,7 +311,7 @@ window.PaperWord = (() => {
   }
 
   function save(blob, opts) {
-    const slug = opts.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "paper";
+    const slug = (opts.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "paper") + (opts.fileTag ? `-${opts.fileTag}` : "");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `${slug}.docx`;

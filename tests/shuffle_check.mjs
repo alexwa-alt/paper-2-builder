@@ -55,6 +55,13 @@ const nMixed = o2.doc.getNumberOfPages();
 // Mixed: Version B repeats the whole test (cover, every section) but the mark schemes are printed once, so the file is
 // more than the plain one and at most twice as long (Version B's question pages can paginate a page differently).
 check(nMixed > mixedPlain && nMixed <= mixedPlain * 2 + 1, `mixed shuffled has ${nMixed} pages, plain ${mixedPlain}`);
+// Mark scheme only (the wizard's "mark scheme on its own"): no cover and no question pages, just the answer key / mark schemes.
+await pages("mark scheme only, multiple choice", build({ markOnly: true, key: false }), 1);                     // the key is one page
+const marksOnly = { ...base, cover: true, title: "T", markOnly: true };
+const oM = { ...marksOnly }; await P.buildMixed(mixedSecs(), oM);
+const oQ = { ...base, cover: true, key: false, title: "T" }; await P.buildMixed(mixedSecs(), oQ);
+check(oM.doc.getNumberOfPages() >= 2 && oM.doc.getNumberOfPages() < mixedPlain, `mark scheme only (mixed): ${oM.doc.getNumberOfPages()} pages, the whole test is ${mixedPlain}`);
+check(oM.doc.getNumberOfPages() + oQ.doc.getNumberOfPages() === mixedPlain, `mark scheme only (${oM.doc.getNumberOfPages()}) plus the questions alone (${oQ.doc.getNumberOfPages()}) should make the whole file (${mixedPlain})`);
 for (const [label, run] of [["single", () => P.build(sampleQuestions("mcq", 1), { ...base, ...single, shuffle: true })],
                             ["mixed", () => P.buildMixed([{ kind: "structured", name: "T", questions: sampleQuestions("structured", 2) }], { ...base, cover: true, shuffle: true, title: "T" })]]) {
   let refused = false;

@@ -42,7 +42,8 @@
        finalPreviewMount(el, {alts, numbers, context, replace}): Promise<{destroy()}>   draws the whole paper in the panel as one long side-by-side
                                          preview (question left; mark scheme and accepted rewrites right)
        (versions() also gets methodAlts: ["bank:id", ...] to use first as stand-in method questions)
-       download(format, use):            Promise<string>   downloads "pdf" or "word"; use says when students sit the test (see the
+       download(format, use, what):      Promise<string>   downloads "pdf" or "word"; what is "with" (default) or "without" the mark scheme, or
+                                         "marks" for the mark scheme on its own; use says when students sit the test (see the
                                          "sitting" screen); resolves "" when done or a message when it went wrong
        canKahoot(), openKahoot():        whether a Kahoot quiz can be made from the paper, and open that dialog
        timings (optional):               {median(key), add(key, ms)} how long the AI jobs really took, kept in this browser
@@ -118,7 +119,7 @@
       const draft = ctx && ctx.tasks && ctx.tasks.result("draft");
       const r = ctx && ctx.tasks && ctx.tasks.result("aibuild");
       const useAI = aiUseful(a) && a.use !== "draft" && r && !r.skipped && ctx.tasks.usable("aibuild");
-      return { ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key, ai: useAI ? r : null, methodRef: methodPickOf(a, draft) };
+      return { ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: true, ai: useAI ? r : null, methodRef: methodPickOf(a, draft) };
     };
     // The AI has something to do unless the test is only a method question (which is never rewritten).
     const aiUseful = (a) => !!a.ai && PAPERS.some((p) => has(a, p.key) && num(a[p.key]) > 0);
@@ -245,7 +246,7 @@
           async start(a) {
             if (!variantsWanted(a)) return { skip: true };
             const useAI = aiUseful(a) && a.use !== "draft" && aiResult;
-            await host.finish({ ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key, ai: useAI ? aiResult : null, methodRef: methodPickOf(a, drafting ? await drafting : null) });
+            await host.finish({ ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: true, ai: useAI ? aiResult : null, methodRef: methodPickOf(a, drafting ? await drafting : null) });
             return host.variantsSend(specOf(a), { kind: kindOf(a), want: num(a.alts) || 1, exclude: variantsHandle ? variantsHandle.sent : [] });
           },
           wait: (handle, ctl) => pollVariants(handle, ctl, "topup"),
@@ -389,7 +390,6 @@
           fields: [
             { type: "text", name: "title", label: "Title of the test", required: false, hint: "Leave it blank and we will name it from the topics." },
             { type: "toggle", name: "cover", label: "Add an exam-style cover page", default: true },
-            { type: "toggle", name: "key", label: "Put the answers / mark scheme on the last page", default: true, hint: "Untick it to print a copy for students." },
           ],
         },
         {
@@ -653,7 +653,7 @@
         {
           id: "confirm",
           title: "Ready",
-          help: "Press the “Build my paper” button (bottom right) to put the paper in the “Your paper” panel, where you can change it by hand, preview it and download it. The next screen also lets you download it straight away.",
+          help: "Press the “Build my paper” button (bottom right). The next screen lets you download the paper as PDF or Word, with or without the mark scheme (or the mark scheme on its own), and also puts it in the “Your paper” panel, where you can change it by hand.",
           fields: [{
             type: "summary",
             rows: (a, ctx) => {
@@ -703,8 +703,22 @@
             });
             el.append(b);
           };
-          add("Download as PDF", () => host.download("pdf", r.use));
-          add("Download as Word", () => host.download("word", r.use));
+          const group = (heading, items) => {
+            const h = document.createElement("p");
+            h.className = "wiz-dl-head"; h.textContent = heading;
+            el.append(h);
+            items.forEach(([label, format, what]) => add(label, () => host.download(format, r.use, what)));
+          };
+          group("The paper", [
+            ["Download PDF with mark scheme", "pdf", "with"],
+            ["Download PDF without mark scheme", "pdf", "without"],
+            ["Download Word with mark scheme", "word", "with"],
+            ["Download Word without mark scheme", "word", "without"],
+          ]);
+          group("The mark scheme on its own", [
+            ["Download mark scheme as PDF", "pdf", "marks"],
+            ["Download mark scheme as Word", "word", "marks"],
+          ]);
           if (r.kahoot) add("Make a Kahoot quiz…", () => { ctx.close("finish"); setTimeout(() => host.openKahoot(), 0); return ""; });
           if (r.versions) add("Review and download the extra versions", () => { ctx.close("finish"); setTimeout(() => host.openVersions(), 0); return ""; });
           el.append(say);

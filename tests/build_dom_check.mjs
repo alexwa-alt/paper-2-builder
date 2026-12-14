@@ -213,7 +213,8 @@ eq(await page.locator(".wiz-title").innerText(), "Ready", "summary");
 await page.click(".wiz-next");                                   // Finish
 await page.waitForSelector(".wiz-title:has-text('Your paper is ready')", { timeout: 30000 });
 ok(/AI-improved paper/.test(await page.locator(".wiz").innerText()), "the AI's paper is in the panel");
-for (const label of ["Download as PDF", "Download as Word", "Make a Kahoot quiz"]) {
+for (const label of ["Download PDF with mark scheme", "Download PDF without mark scheme", "Download Word with mark scheme", "Download Word without mark scheme",
+  "Download mark scheme as PDF", "Download mark scheme as Word", "Make a Kahoot quiz"]) {
   // The Kahoot button appears a moment after the paper is placed (the page updates it once the questions are drawn).
   const shown = await page.getByText(label).first().waitFor({ state: "visible", timeout: 8000 }).then(() => true, () => false);
   // The Kahoot button is offered exactly when the builder's own Kahoot button is usable: how many of the randomly chosen questions
@@ -221,15 +222,31 @@ for (const label of ["Download as PDF", "Download as Word", "Make a Kahoot quiz"
   const builderCan = await page.evaluate(() => { const b = document.querySelector("#download-kahoot"); return !b.hidden && !b.disabled; });
   ok(shown || (/Kahoot/.test(label) && !builderCan), `the last screen offers: ${label}`);
 }
-// Download as Word without the reserved-questions pop-up, because we said it is just for us. (The Word library comes from
-// the internet, which this test blocks, so the builder is replaced by one that records what it was asked to build.)
-await page.evaluate(() => { window.__word = null; PaperWord.build = async (sections, o) => { window.__word = { sections: sections.length, title: o.title, last: sections.at(-1).questions.at(-1).id, all: sections.flatMap((x) => x.questions.map((q) => q.id)) }; }; });
-await page.getByText("Download as Word").click();
-await page.waitForFunction(() => window.__word, null, { timeout: 30000 });
-const word = await page.evaluate(() => window.__word);
-eq({ sections: word.sections, title: word.title }, { sections: 2, title: "Wizard test" }, "the Word file is built from the paper in the panel (two sections), with the title");
+// Download without the reserved-questions pop-up, because we said it is just for us. (The Word and PDF libraries come from
+// the internet, which this test blocks, so the builders are replaced by ones that record what they were asked to build.)
+await page.evaluate(() => {
+  window.__builds = [];
+  const note = (kind, sections, o) => window.__builds.push({ kind, sections: sections.length, title: o.title, key: !!o.key, markOnly: !!o.markOnly, fileTag: o.fileTag,
+    last: sections.at(-1).questions.at(-1).id, all: sections.flatMap((x) => x.questions.map((q) => q.id)) });
+  PaperWord.build = async (sections, o) => note("word", sections, o);
+  PaperPDF.buildMixed = async (sections, o) => note("pdf", sections, o);
+});
+const keyBox = await page.isChecked("#p-key");
+for (const [label, kind, key, markOnly, fileTag] of [
+  ["Download Word with mark scheme", "word", true, false, "with-mark-scheme"], ["Download Word without mark scheme", "word", false, false, "without-mark-scheme"],
+  ["Download PDF with mark scheme", "pdf", true, false, "with-mark-scheme"], ["Download PDF without mark scheme", "pdf", false, false, "without-mark-scheme"],
+  ["Download mark scheme as Word", "word", true, true, "mark-scheme"], ["Download mark scheme as PDF", "pdf", true, true, "mark-scheme"]]) {
+  const n = await page.evaluate(() => window.__builds.length);
+  await page.getByRole("button", { name: label, exact: true }).click();
+  await page.waitForFunction((n) => window.__builds.length > n, n, { timeout: 30000 });
+  const got = await page.evaluate((n) => window.__builds[n], n);
+  eq([got.kind, got.key, got.markOnly, got.fileTag], [kind, key, markOnly, fileTag], `${label}: builds a ${kind} file ${key ? "with" : "without"} the mark scheme${markOnly ? " only" : ""}`);
+}
+const word = (await page.evaluate(() => window.__builds[0]));
+eq({ sections: word.sections, title: word.title }, { sections: 2, title: "Wizard test" }, "the file is built from the paper in the panel (two sections), with the title");
 eq(word.last, wantId, "the method question the teacher chose ends the paper");
 ok(word.all.includes(newId) && !word.all.includes(was2), "the question the teacher swapped in is in the downloaded paper, and the old one is not");
+eq(await page.isChecked("#p-key"), keyBox, "downloading without the mark scheme leaves the panel's own tick box alone");
 eq(await vis(page, "#use-dialog"), false, "the sitting answer was used, so no pop-up");
 await page.click(".wiz-next");
 await page.waitForSelector("#hub", { state: "hidden" });
@@ -245,7 +262,7 @@ eq((await page.locator("#back-to-wizard").innerText()).trim(), "Build a test", "
 await page.click("#back-to-wizard");
 await page.waitForSelector(".wiz-title:has-text('Your paper is ready')");
 ok(/last test/.test(await page.locator(".wiz-notice").innerText()), "the finished screen comes back, saying it is the last test");
-await page.getByText("Download as PDF").first().waitFor({ state: "visible", timeout: 8000 });
+await page.getByText("Download PDF with mark scheme").first().waitFor({ state: "visible", timeout: 8000 });
 await page.click(".wiz-next");                                   // Open it in the question bank
 await page.waitForSelector(".wiz", { state: "detached" });
 eq(await vis(page, "#back-to-wizard"), true, "and the link stays");

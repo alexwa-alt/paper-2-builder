@@ -495,9 +495,17 @@ window.PaperPDF = (() => {
   }
 
   // ------------------------------------------------------------ build
+  // A mark-scheme-only file starts from jsPDF's blank first page, which is dropped once the key pages are drawn.
+  function finishMarkOnly(doc, opts) {
+    if (!opts.markOnly) return;
+    if (doc.getNumberOfPages() < 2) throw new Error("there is no mark scheme to download for this paper");
+    doc.deletePage(1);
+  }
+
   async function build(questions, opts) {
     if (!window.jspdf) throw new Error("the PDF library didn't load - check your connection");
     const { jsPDF } = window.jspdf;
+    if (opts.markOnly) opts.key = true;
     const mcq = opts.kind === "mcq";
     const count = versionCount(opts);
     const shuffle = count > 1 && (mcq || !!opts.shuffleStructured);
@@ -516,7 +524,7 @@ window.PaperPDF = (() => {
     const total = versions.reduce((a, v) => a + (opts.cover ? 1 : 0) + v.pages.length, 0) + keyPages + msTotal;
 
     const urls = new Set();
-    versions.forEach((v) => v.qs.forEach((q) => pagesOf(q).forEach((p) => urls.add(p.image))));
+    if (!opts.markOnly) versions.forEach((v) => v.qs.forEach((q) => pagesOf(q).forEach((p) => urls.add(p.image))));
     if (msTotal) versions.forEach((v) => v.qs.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image))));   // a variant has its own mark scheme
     const images = await loadImages(urls);
 
@@ -525,7 +533,8 @@ window.PaperPDF = (() => {
     doc.setProperties({ title: opts.title, creator: "IGCSE question bank" });
     let first = true;
     let pageNo = 1;
-    versions.forEach((v, vi) => {
+    // opts.markOnly: just the answer key / mark schemes, with no cover or question pages.
+    (opts.markOnly ? [] : versions).forEach((v, vi) => {
       const vOpts = v.name ? { ...opts, title: `${opts.title} (${v.name})` } : opts;
       if (opts.cover) {
         if (!first) doc.addPage();
@@ -554,6 +563,7 @@ window.PaperPDF = (() => {
         pageNo += v.msPages.length;
       });
     } else if (msPages.length) drawMarkSchemes(doc, opts, msPages, images, pageNo);
+    finishMarkOnly(doc, opts);
     save(doc, opts);
   }
 
@@ -577,7 +587,7 @@ window.PaperPDF = (() => {
   }
 
   function save(doc, opts) {
-    const slug = opts.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "paper";
+    const slug = (opts.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "paper") + (opts.fileTag ? `-${opts.fileTag}` : "");
     if (opts.returnDoc) return;                     // tests: leave the document in opts.doc
     doc.save(`${slug}.pdf`);
   }
@@ -749,6 +759,7 @@ window.PaperPDF = (() => {
   async function buildMixed(sections, opts) {
     if (!window.jspdf) throw new Error("the PDF library didn't load - check your connection");
     const { jsPDF } = window.jspdf;
+    if (opts.markOnly) opts.key = true;
     const count = versionCount(opts);
     const shuffle = count > 1;
     if (shuffle && !canShuffle(sections, opts.shuffleStructured, opts.keepOrder)) throw new Error("a shuffled copy needs a section with at least two questions that can be shuffled");
@@ -763,7 +774,7 @@ window.PaperPDF = (() => {
     const msTotal = msPerVersion ? versions.reduce((a, v) => a + v.plan.msPages.length, 0) : plan.msPages.length;
     const total = versions.reduce((a, v) => a + (opts.cover ? 1 : 0) + v.plan.qPages + v.plan.keyPages, 0) + msTotal;
     const urls = new Set();
-    versions.forEach((v) => v.plan.laid.forEach((s) => s.questions.forEach((q) => pagesOf(q).forEach((p) => urls.add(p.image)))));
+    if (!opts.markOnly) versions.forEach((v) => v.plan.laid.forEach((s) => s.questions.forEach((q) => pagesOf(q).forEach((p) => urls.add(p.image)))));
     if (plan.msPages.length) versions.forEach((v) => v.plan.msQs.forEach((q) => (q.ms || []).forEach((p) => urls.add(p.image))));
     const images = await loadImages(urls);
 
@@ -772,7 +783,7 @@ window.PaperPDF = (() => {
     doc.setProperties({ title: opts.title, creator: "IGCSE question bank" });
     let first = true;
     let pageNo = 1;
-    versions.forEach((v, vi) => {
+    (opts.markOnly ? [] : versions).forEach((v, vi) => {
       const vOpts = v.name ? { ...opts, title: `${opts.title} (${v.name})` } : opts;
       if (opts.cover) {
         if (!first) doc.addPage();
@@ -807,6 +818,7 @@ window.PaperPDF = (() => {
         pageNo += v.plan.msPages.length;
       });
     } else if (plan.msPages.length) drawMarkSchemes(doc, opts, plan.msPages, images, pageNo);
+    finishMarkOnly(doc, opts);
     save(doc, opts);
   }
 

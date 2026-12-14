@@ -639,7 +639,8 @@
   // Download the paper in the panel from the wizard's last screen. If the teacher already said when students sit the test, the
   // reserved questions are scheduled from those answers and the "is this for students?" pop-up is not shown again.
   // use: {sitting: "ask" | "no" | "yes", sitDate, release, releaseDate}. Returns "" when done, else a message.
-  async function wizardDownload(format, use) {
+  // what: "with" or "without" the mark scheme, or "marks" for the mark scheme alone (no cover or questions).
+  async function wizardDownload(format, use, what = "with") {
     const btn = document.createElement("button");
     try {
       if (use && use.sitting === "yes") {
@@ -647,7 +648,9 @@
         if (list.length && state.staff && window.Staff) await Staff.schedule(list, use.sitDate, use.release ? (use.releaseDate || use.sitDate) : null);
       }
       const skip = !!use && use.sitting !== "ask";
-      const r = await downloadPaper(btn, format, null, skip);
+      const extra = what === "marks" ? { key: true, markOnly: true, fileTag: "mark-scheme" }
+        : what === "without" ? { key: false, fileTag: "without-mark-scheme" } : { key: true, fileTag: "with-mark-scheme" };
+      const r = await downloadPaper(btn, format, null, skip, extra);
       return r === false ? "The file was not made." : "";
     } catch (err) { return `Could not download: ${err.message}`; }
   }
@@ -1701,7 +1704,8 @@
   // format: "pdf" or "word" (an editable .docx, see site/word.js).
   // alt (from Make alternatives): {versions, seed, pinned}: print that many versions, shuffled with that seed. Resolves
   // with the option-shuffling statistics (alt only), or false if the download was cancelled or failed.
-  async function downloadPaper(btn, format = "pdf", alt = null, skipAsk = false) {
+  // extra: build options that replace the panel's own (the wizard sets key, markOnly and fileTag this way).
+  async function downloadPaper(btn, format = "pdf", alt = null, skipAsk = false, extra = null) {
     const word = format === "word";
     const label = btn.textContent;
     if (!skipAsk && !(await confirmReservedUse(reservedInPaper()))) return false;
@@ -1718,6 +1722,7 @@
           minutes: mixedMinutes(secs),
         };
         if (alt) await applyAlt(o, alt, secs.some((s) => bankKind(s.bank) === "mcq"));
+        if (extra) Object.assign(o, extra);
         const sections = alt ? altSections().map((s) => ({ ...s, bank: s.bank })) : pdfSections(secs);
         if (word) await build(sections, { ...o, mixed: true });
         else await PaperPDF.buildMixed(sections, o);
@@ -1735,6 +1740,7 @@
         minutes: paperMinutes(qs),
       };
       if (alt) await applyAlt(o, alt, bankKind(state.bank) === "mcq");
+      if (extra) Object.assign(o, extra);
       if (word) await build([{ kind: bankKind(state.bank), name: state.bank.long, questions: qs, bank: state.bank.key }], o);
       else await PaperPDF.build(qs, o);
       if (alt) return MCQText.lastStats();

@@ -26,7 +26,7 @@ async function inspect(label, sections, opts, want) {
   const drawings = (xml.match(/<w:drawing>/g) || []).length;
   const plain = xml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   check(drawings === want.drawings, `${label}: ${drawings} pictures in the document, expected ${want.drawings}`);
-  check(media.length > 0, `${label}: no picture files in the .docx`);
+  check(want.drawings === 0 || media.length > 0, `${label}: no picture files in the .docx`);
   for (const t of want.has || []) check(plain.includes(t), `${label}: text "${t}" is missing`);
   for (const t of want.lacks || []) check(!plain.includes(t), `${label}: text "${t}" should not be there`);
   check((xml.match(/<w:sectPr/g) || []).length === want.sections, `${label}: ${(xml.match(/<w:sectPr/g) || []).length} Word sections, expected ${want.sections}`);
@@ -65,6 +65,13 @@ summary.push(await inspect("mcq-shuffled", [mcq(12)], { cover: true, key: true, 
 summary.push(await inspect("mixed-shuffled", [mcq(8), theory(3)], { mixed: true, cover: true, key: true, shuffle: true, paperName: "Mixed test" }, {
   drawings: (8 + 4) * 2 + 3, sections: 7,       // mark schemes (3 pictures) once
   has: ["(Version A)", "(Version B)", "Answer key: Version A, Section A", "Answer key: Version B, Section A", "Mark schemes"],
+}));
+// Mark scheme only: no cover, no question pictures, just the key and the mark schemes.
+summary.push(await inspect("mcq-marks-only", [mcq(6)], { cover: true, key: false, markOnly: true }, {
+  drawings: 0, sections: 1, has: ["Answer key"], lacks: ["Instructions", "Your answers"],
+}));
+summary.push(await inspect("mixed-marks-only", [mcq(8), theory(3)], { mixed: true, cover: true, markOnly: true, paperName: "Mixed test" }, {
+  drawings: 3, sections: 2, has: ["Answer key: Section A", "Mark schemes", "Question 9"], lacks: ["Instructions", "Section B: Theory", "Take the weight of 1.0 kg"],
 }));
 // A shuffled copy of a single question is refused, not silently skipped.
 {

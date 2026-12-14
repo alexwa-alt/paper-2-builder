@@ -822,3 +822,6 @@ body.hub-open { overflow: hidden; }
 .wiz-picker { padding: .5rem .75rem 1rem; background: #f7f9fc; border-bottom: 1px solid var(--line, #d0d5dd); }
 .wiz-picker h4 { margin: .8rem 0 .3rem; font-size: .9rem; }
 .wiz-cand { background: var(--paper, #fff); border: 1px solid var(--line, #d0d5dd); border-radius: 8px; padding: .5rem .75rem .75rem; margin: .5rem 0; }
+
+/* Build a test: the download groups on the finished screen */
+.wiz-dl-head { margin: 1rem 0 .3rem; font-weight: 600; }
