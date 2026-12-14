@@ -33,7 +33,9 @@
    Field kinds (every field has a name, which is the key its answer is stored under in `answers`):
 
      choice   pick one:       { type:"choice", name, label, options:[{value,label,description?}], layout:"cards"|"list" }
-     multi    pick several:   { type:"multi",  name, label, options:[...], min?, max? }
+     multi    pick several:   { type:"multi",  name, label, options:[...], min?, max?,
+                                exclusive?(set, value, checked)  // edit the Set of ticked values after a tick, to keep choices consistent
+                                tickAll?(option)                 // which options "Tick all" ticks (default: all) }
      number   a number:       { type:"number", name, label, min?, max?, step?, integer?, unit?, presets?:[20,40] }
      text     a line (or box): { type:"text",  name, label, multiline?, maxLength?, placeholder? }
      select   a drop-down:    { type:"select", name, label, options:[...] }
@@ -374,7 +376,9 @@
           if (multi) {
             const now = new Set(machine.get(f.name) || []);
             if (input.checked) now.add(o.value); else now.delete(o.value);
+            if (isFn(f.exclusive)) f.exclusive(now, o.value, input.checked);          // e.g. a whole unit and its subtopics never both stay ticked
             ctx.set(f.name, opts.map((x) => x.value).filter((v) => now.has(v)));   // keeps the options' own order
+            syncInputs(m);                                                          // show any boxes the rule just cleared
           } else ctx.set(f.name, o.value);
         });
         m.inputs.push(input);
@@ -398,7 +402,7 @@
           wrap.append(h("legend", { class: "wiz-label", text: labelText }), ...hintAndError(f, m), cardOptions(f, m, multi));
           if (multi && (f.selectAll !== false) && optionsOf(f).length > 3) {
             wrap.append(h("p", { class: "wiz-bulk" },
-              h("button", { type: "button", class: "ghost", onclick: () => { ctx.set(f.name, optionsOf(f).map((o) => o.value)); syncInputs(m); } }, "Tick all"),
+              h("button", { type: "button", class: "ghost", onclick: () => { ctx.set(f.name, (isFn(f.tickAll) ? optionsOf(f).filter(f.tickAll) : optionsOf(f)).map((o) => o.value)); syncInputs(m); } }, "Tick all"),
               h("button", { type: "button", class: "ghost", onclick: () => { ctx.set(f.name, []); syncInputs(m); } }, "Clear")));
           }
           break;

@@ -292,7 +292,14 @@
             },
             {
               type: "multi", name: "chapters", label: "Topics and subtopics", min: 1, show: (a) => a.scope === "some",
-              hint: "Tick a whole unit, or only some of its subtopics.",
+              hint: "Tick a whole unit, or only some of its subtopics. Ticking a whole unit clears its subtopics, and ticking a subtopic clears its whole unit.",
+              exclusive: (set, value, checked) => {
+                if (!checked) return;
+                const v = String(value);
+                if (v.includes(".")) set.delete(v.split(".")[0]);                       // a subtopic "2.1": drop the whole unit "2"
+                else for (const x of [...set]) if (String(x).startsWith(v + ".")) set.delete(x);   // a whole unit "2": drop "2.1", "2.2"...
+              },
+              tickAll: (o) => !String(o.value).includes("."),                           // "Tick all" means every whole unit
               options: (a) => topicOptions((catalogs[a.subject] || {}).chapters || []),
             },
           ],
@@ -383,7 +390,7 @@
         {
           id: "options",
           title: "How much help from the AI?",
-          help: "These choices change which questions are picked, so they are asked before the work starts. Pressing Next builds your quick draft at once and, if you want it, sends it to the AI.",
+          help: "These choices change which questions are picked, so they are asked before the work starts. Pressing Next builds your quick draft at once and, if you want it, sends it to the AI. At the end you can review and change any of the questions the AI chose.",
           starts: ["draft", "aibuild", "variants"],
           nextLabel: "Start building",
           fields: [
