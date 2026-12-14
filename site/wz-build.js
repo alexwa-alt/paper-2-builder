@@ -390,7 +390,7 @@
         {
           id: "options",
           title: "How much help from the AI?",
-          help: "These choices change which questions are picked, so they are asked before the work starts. Pressing Next builds your quick draft at once and, if you want it, sends it to the AI.",
+          help: "These choices change which questions are picked, so they are asked before the work starts. Pressing Next builds your quick draft at once and, if you want it, sends it to the AI. At the end you can review and change any of the questions the AI chose.",
           starts: ["draft", "aibuild", "variants"],
           nextLabel: "Start building",
           fields: [
