@@ -617,6 +617,7 @@
         title: () => "Your paper is ready",
         text: (r) => (r && r.message) || "The paper is in the “Your paper” panel.",
         closeLabel: "Open it in the question bank",
+        keep: true,                                       // the question bank's "Build a test" link can bring this screen back
         render(el, r, ctx) {
           if (!r) return;
           const say = document.createElement("p");
@@ -645,6 +646,7 @@
       id: "build-test", order: 10,
       title: "Build a test",
       description: "Choose the topics and size, and get a ready-made paper",
+      status: () => Wizard.status("build-test"),
       async start(host) {
         if (host.ready) await host.ready();               // the subjects' papers finish loading at start-up
         let remembered = {};

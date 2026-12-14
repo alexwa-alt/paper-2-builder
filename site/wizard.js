@@ -15,7 +15,8 @@
        busyLabel: "Building…",           // shown while onFinish runs (default "Working…")
        steps: [ step, step, ... ],
        onFinish: async (answers, ctx) => result,      // runs after the last screen; may return a value for done
-       done: { title, text, render(el, result, ctx), closeLabel }   // optional "all finished" screen
+       done: { title, text, render(el, result, ctx), closeLabel, keep }   // optional "all finished" screen; keep: true remembers it, so
+                                          // reopening the wizard shows it again (with "Start a new test") until a new run is started
      }
 
    and a step looks like this:
@@ -72,6 +73,7 @@
   const GLOBAL_ROOT = root;
 
   const VERSION_KEY_PREFIX = "qbank.wizard.";
+  const DONE_SUFFIX = ".done";
 
   // ---------------------------------------------------------------- the pure part
 
@@ -268,12 +270,14 @@
   function open(def, options = {}) {
     if (active) active.close("replaced");
     const storage = options.persist === false ? null : options.storage || defaultStorage();
-    const key = VERSION_KEY_PREFIX + def.id;
+    const key = VERSION_KEY_PREFIX + def.id, doneKey = key + DONE_SUFFIX;
 
     let saved = null;
     if (storage) { try { saved = JSON.parse(storage.get(key) || "null"); } catch { saved = null; } }
     const machine = createMachine(def, saved);
     const resumed = !!saved && !machine.isFirst();
+    let doneSaved = null;                                  // the last finished run, when the wizard keeps it and nothing is in progress
+    if (storage && !resumed && def.done && def.done.keep) { try { doneSaved = JSON.parse(storage.get(doneKey) || "null"); } catch { doneSaved = null; } }
     const Tasks = GLOBAL_ROOT.WizardTasks || (typeof require === "function" ? (() => { try { return require("./wiztasks.js"); } catch (e) { return null; } })() : null);
     if (def.tasks && !Tasks) throw new Error("This wizard has background tasks, so wiztasks.js must be loaded before wizard.js.");
     const manager = def.tasks ? Tasks.createTaskManager(def.tasks, { getAnswers: () => machine.answers, save: () => save() }) : null;
@@ -717,6 +721,8 @@
       busy = false;
       if (closed) return;
       forget();
+      // keep: the finished screen is remembered, so the teacher can come back to it from the question bank until a new run starts
+      if (def.done && def.done.keep && storage && result && typeof result === "object") storage.set(doneKey, JSON.stringify(result));
       if (def.done) showDone(result); else close("finish");
     }
 
@@ -790,8 +796,22 @@
           machine.reset(); if (manager) manager.reset(); forget(); els.notice.hidden = true; bypassed.clear(); renderStep();
         } }, "Start again"));
     }
-    renderStep();
-    save();
+    if (doneSaved && typeof doneSaved === "object") {
+      showDone(doneSaved);
+      els.notice.hidden = false;
+      els.notice.append("This is the end of your last test. The buttons use whatever is in the “Your paper” panel now. ",
+        h("button", { type: "button", class: "ghost wiz-restart", onclick: () => {
+          storage.remove(doneKey);
+          machine.reset(); if (manager) manager.reset(); forget();
+          doneMode = false; bypassed.clear();
+          els.notice.hidden = true; els.notice.textContent = "";
+          els.exit.hidden = false; els.saved.textContent = "Your answers are saved"; els.next.disabled = false;
+          renderStep(); save();
+        } }, "Start a new test"));
+    } else {
+      renderStep();
+      save();
+    }
 
     active = { el: root, close };
     return { machine, el: root, close };
@@ -800,7 +820,17 @@
   /* Closes whatever wizard is open (used when staff log out). */
   function closeAll(reason = "exit") { if (active) active.close(reason); }
 
-  const api = { createMachine, open, closeAll, checkDefinition };
+  /* Where a wizard stands, for the places that offer to go back to it: "progress" (answers saved part-way), "done" (finished, and it
+     keeps its last finished screen: see done.keep) or "". */
+  function status(id, storage = defaultStorage()) {
+    try {
+      const saved = JSON.parse(storage.get(VERSION_KEY_PREFIX + id) || "null");
+      if (saved && Array.isArray(saved.history) && saved.history.length) return "progress";
+      return storage.get(VERSION_KEY_PREFIX + id + DONE_SUFFIX) ? "done" : "";
+    } catch { return ""; }
+  }
+
+  const api = { createMachine, open, closeAll, checkDefinition, status };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.Wizard = api;
 })(typeof window !== "undefined" ? window : globalThis);

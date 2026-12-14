@@ -49,6 +49,7 @@ await page.evaluate(() => {
   window.start = () => Wizard.open(window.def, { storage: window.storage, onExit: (e) => window.exits.push(e.reason) });
 });
 
+const ok = (c, what) => { if (!c) problems.push(what); };
 const shot = async (name) => { if (process.env.WIZARD_SHOTS) await page.screenshot({ path: join(process.env.WIZARD_SHOTS, `${name}.png`) }); };
 const text = (sel) => page.locator(sel).first().innerText();
 const visible = (sel) => page.locator(sel).first().isVisible();
@@ -149,6 +150,36 @@ eq(await page.locator(".wiz").count(), 0, "Escape closes");
 await page.evaluate(() => window.start());
 await page.click(".wiz-restart");
 eq(await page.locator("input:checked").count(), 0, "Start again clears answers");
+
+// A wizard that keeps its finished screen: finishing stores it, reopening shows it again, and "Start a new test" begins afresh.
+await page.setViewportSize({ width: 1000, height: 800 });
+await page.evaluate(() => {
+  window.mem = {}; window.def.done.keep = true; window.exits = [];
+  window.wizStatus = () => Wizard.status("demo", window.storage);
+});
+eq(await page.evaluate(() => window.wizStatus()), "", "nothing saved: no status");
+await page.evaluate(() => window.start());
+await page.getByText("Paper 2").click();
+await page.click(".wiz-next");
+await page.click(".wiz-exit");
+eq(await page.evaluate(() => window.wizStatus()), "progress", "answers saved part-way: status is progress");
+// seed the last screen, then finish
+await page.evaluate(() => { window.mem["qbank.wizard.demo"] = JSON.stringify({ id: "demo", version: 1, stepId: "confirm", history: ["kind", "size", "topics"], answers: { kind: "p4", count: 12, topics: ["B", "D"] } }); window.start(); });
+await page.click(".wiz-next");
+await page.waitForSelector(".wiz-title:has-text('Your test is ready')");
+eq(await page.evaluate(() => JSON.parse(window.mem["qbank.wizard.demo.done"])), { n: 3 }, "the finished screen is kept");
+eq(await page.evaluate(() => window.wizStatus()), "done", "status is done after finishing");
+await page.click(".wiz-next");
+await page.evaluate(() => window.start());
+await page.waitForSelector(".wiz-title:has-text('Your test is ready')");
+eq(await text(".wiz-help"), "3 files made.", "reopening shows the finished screen again");
+ok(/last test/.test(await text(".wiz-notice")), "with a note saying what it is");
+eq(await visible(".wiz-exit"), false, "no Exit on it");
+await page.click(".wiz-restart");
+eq(await text(".wiz-title"), "What kind of test?", "Start a new test goes back to the first screen");
+eq(await visible(".wiz-exit"), true, "Exit is back");
+eq(await page.evaluate(() => window.wizStatus()), "", "and nothing is kept any more");
+await page.keyboard.press("Escape");
 
 // Opening a second wizard replaces the first rather than stacking.
 await page.evaluate(() => { window.start(); window.start(); });

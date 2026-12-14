@@ -319,6 +319,7 @@
       try { localStorage.removeItem("qbank.role"); } catch { /* ignore */ }
       showLanding(true);
     });
+    $("#back-to-wizard").addEventListener("click", () => { if (window.Hub) Hub.start("build-test", hubHost); });
     window.addEventListener("staffchange", () => {
       const fresh = !$("#landing").hidden;                    // the password was typed on the landing screen
       if (window.Vault?.unlocked) { showLanding(false); if (fresh && !window.Hub?.skipped()) showHub(true); }
@@ -347,6 +348,7 @@
       await enterReview(bankKey);
     },
     // ---- Build a test wizard (wz-build.js). It fills in the ordinary builder's controls and presses its buttons.
+    wizardChanged: updateWizardLink,                  // the wizard was left or finished: show or hide the question bank's link
     ready: () => subjectsReady,                       // resolves once start-up has loaded every subject's papers
     subjects: () => state.subjects.filter((s) => s.banks.some((b) => b.ready)).map((s) => ({ key: s.key, name: s.name })),
     catalog: buildCatalog,
@@ -766,6 +768,15 @@
     if (!window.Hub) return;
     if (show && !state.staff && !window.Vault?.unlocked) return;
     if (show) Hub.show(hubHost); else Hub.hide();
+    updateWizardLink();
+  }
+  // The question bank's way back to the Build a test wizard: shown to staff while it has saved progress or a finished test to return to.
+  function updateWizardLink() {
+    const b = $("#back-to-wizard");
+    if (!b) return;
+    const st = state.staff && window.Hub && window.Wizard ? Hub.status("build-test") : "";
+    b.hidden = !st;
+    b.textContent = st === "progress" ? "Continue Build a test" : "Build a test";
   }
 
   function showSplash(show) {
@@ -1692,6 +1703,7 @@
     $("#staff-controls").hidden = !st;
     refreshAI();
     $("#open-staff").hidden = !st;
+    updateWizardLink();
     $("#switch-role").title = st ? "Go back to the staff home screen" : "Go back to the Students / Staff screen";
     $("#review-banner").hidden = !r;
     $("#review-toggle").setAttribute("aria-pressed", String(r));

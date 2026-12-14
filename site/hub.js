@@ -49,8 +49,12 @@ window.Hub = (() => {
     b.type = "button";
     b.className = "landing-btn hub-card" + (c.browse ? " is-browse" : "") + (c.soon ? " is-soon" : "");
     b.dataset.card = c.id;
-    const t = document.createElement("strong"); t.textContent = c.title;
-    const d = document.createElement("span"); d.textContent = c.description || "";
+    // a wizard with saved progress, or a finished run it keeps, says so on its card
+    const st = !c.soon && typeof c.status === "function" ? c.status() : "";
+    const t = document.createElement("strong"); t.textContent = st === "progress" ? `Continue: ${c.title}` : c.title;
+    const d = document.createElement("span");
+    d.textContent = st === "progress" ? "Pick up where you left off (you can start again from there)"
+      : st === "done" ? "Your last test is ready: download it again, or start a new one" : c.description || "";
     b.append(t, d);
     if (c.soon) {
       b.disabled = true;
@@ -93,9 +97,13 @@ window.Hub = (() => {
   function launch(def, options = {}) {
     return Wizard.open(def, {
       ...options,
-      onExit: (e) => { if (e.reason === "finish") hide(); if (options.onExit) options.onExit(e); },
+      onExit: (e) => { if (e.reason === "finish") hide(); else if (el && !el.hidden) render(); if (host && host.wizardChanged) host.wizardChanged(); if (options.onExit) options.onExit(e); },
     });
   }
 
-  return { register, show, hide, launch, skipped: recall, all, get open() { return !!el && !el.hidden; } };
+  // Where a card's wizard stands ("progress", "done" or ""), and a way to open it from anywhere on the page (the question bank's link).
+  const status = (id) => { const c = cards.get(id); return c && typeof c.status === "function" ? c.status() : ""; };
+  function start(id, h) { const c = cards.get(id); if (!c) return undefined; if (h) host = h; return c.start(host); }
+
+  return { register, show, hide, launch, status, start, skipped: recall, all, get open() { return !!el && !el.hidden; } };
 })();

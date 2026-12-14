@@ -204,13 +204,26 @@ eq(await page.isChecked("#p-cover"), true, "the cover page option was used");
 eq(await vis(page, "#mixed-bar"), true, "Paper 2 plus a method question is a mixed test");
 eq(await page.evaluate(() => window.__jobs.length), 1, "only one AI job was sent");
 
-// A second run: the AI never finishes, so the teacher uses the quick draft instead.
+// Back to the wizard from the question bank: a link in the top bar brings back the finished screen.
+eq(await vis(page, "#back-to-wizard"), true, "the question bank has a link back to Build a test");
+eq((await page.locator("#back-to-wizard").innerText()).trim(), "Build a test", "it says so");
+await page.click("#back-to-wizard");
+await page.waitForSelector(".wiz-title:has-text('Your paper is ready')");
+ok(/last test/.test(await page.locator(".wiz-notice").innerText()), "the finished screen comes back, saying it is the last test");
+await page.getByText("Download as PDF").first().waitFor({ state: "visible", timeout: 8000 });
+await page.click(".wiz-next");                                   // Open it in the question bank
+await page.waitForSelector(".wiz", { state: "detached" });
+eq(await vis(page, "#back-to-wizard"), true, "and the link stays");
+
+// A second run: the AI never finishes, so the teacher uses the quick draft instead. The staff home card says there is a finished test.
 await page.click("#switch-role");
+ok(/last test is ready/.test(await page.locator('[data-card="build-test"]').innerText()), "the Build a test card says the last test is ready");
 await page.click('[data-card="build-test"]');
-await page.waitForSelector(".wiz");
-await page.click(".wiz-exit").catch(() => {});
+await page.click(".wiz-restart");                                // Start a new test
+await page.waitForSelector(".wiz-title:has-text('Which subject')");
+await page.click(".wiz-exit");
+eq(await vis(page, "#back-to-wizard"), false, "no link while nothing is saved");
 await page.click('[data-card="build-test"]');
-await page.getByText("Start again").click().catch(() => {});
 await page.waitForSelector(".wiz-title:has-text('Which subject')");
 await page.evaluate(() => {
   window.__hold = true;
@@ -219,6 +232,13 @@ await page.evaluate(() => {
 });
 await page.click(".wiz-next");
 await page.waitForSelector(`.wiz-title:has-text("What's on the test?")`);
+await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });
+// Leaving part-way: the staff home card and the question bank's link both say "Continue".
+await page.click(".wiz-exit");
+ok(/^Continue: Build a test/.test(await page.locator('[data-card="build-test"]').innerText()), "the card says Continue when answers are saved");
+await page.click('[data-card="build-test"]');
+await page.waitForSelector(".wiz-title:has-text('What')");
+ok(/Picked up where you left off/.test(await page.locator(".wiz-notice").innerText()), "and the wizard picks up where it was left");
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });
 await page.click(".wiz-next");
 await page.locator(".wiz").getByLabel(/Paper 4,/).fill("20");
@@ -269,6 +289,7 @@ ok(/Versions 2 \(A to B\)/.test(normalise(await page.locator(".wiz-summary").inn
 await page.click(".wiz-next");
 await page.waitForSelector(".wiz-title:has-text('Your paper is ready')", { timeout: 30000 });
 ok(/quick draft/i.test(await page.locator(".wiz").innerText()), "the quick draft is in the panel");
+eq(await vis(page, "#back-to-wizard"), true, "the link is there again once a test is finished");
 await page.getByText("Review and download the extra versions").click();
 await page.waitForSelector("#alt:not([hidden])");
 eq(await page.isChecked("#alt-numbers"), true, "the versions view opens with new numbers ticked");
