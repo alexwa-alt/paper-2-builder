@@ -147,6 +147,11 @@
   // The time the real exam would allow, from site/timing.js (the one place the ratios live).
   const mixedMinutes = (secs) => Timing.minutesForSections(secs.map((sec) =>
     ({ bank: sec.bank, count: sec.questions.length, marks: PaperPDF.totalMarks(sec.questions, bankKind(sec.bank)) })));
+  // A time the teacher set in the Build a test wizard. It belongs to the paper the wizard built: if the questions in the panel
+  // change afterwards, the time goes back to what the marks give.
+  let wizardTime = null;   // {minutes, sig}
+  const panelSig = () => aiParts().flatMap((p) => p.ids.map((id) => `${p.bank.key}/${id}`)).sort().join(",");
+  const timeFor = (worked) => (wizardTime && wizardTime.sig === panelSig() ? wizardTime.minutes : worked);
   const paperMinutes = (qs) => Timing.minutesFor(state.bank, qs.length, PaperPDF.totalMarks(qs, state.bank.kind));
   // Fill the panel from a saved paper or mixed test.
   function applyPanel(saved, defaultTitle) {
@@ -631,6 +636,7 @@
     setPanelField("#p-cover", spec.cover);
     setPanelField("#p-key", spec.key);
     refreshUnitBox();
+    wizardTime = spec.minutes > 0 ? { minutes: spec.minutes, sig: panelSig() } : null;
     const secs = aiParts().filter((p) => p.ids.length);
     const size = aiSize(secs);
     return { message: `${usedAI ? "The AI-improved paper" : "The quick draft"} is in the “Your paper” panel (${size}).${notes.length ? " " + notes.join(" ") : ""}` };
@@ -1715,7 +1721,7 @@
           paperName: "Mixed test", subject: state.subject.key, subjectName: state.subject.name, code: state.subject.code,
           title: $("#p-title").value.trim() || "Mixed test",
           cover: $("#p-cover").checked, key: $("#p-key").checked, refs: $("#p-refs").checked,
-          minutes: mixedMinutes(secs),
+          minutes: timeFor(mixedMinutes(secs)),
         };
         if (alt) await applyAlt(o, alt, secs.some((s) => bankKind(s.bank) === "mcq"));
         const sections = alt ? altSections().map((s) => ({ ...s, bank: s.bank })) : pdfSections(secs);
@@ -1732,7 +1738,7 @@
         cover: $("#p-cover").checked,
         key: $("#p-key").checked,
         refs: $("#p-refs").checked,
-        minutes: paperMinutes(qs),
+        minutes: timeFor(paperMinutes(qs)),
       };
       if (alt) await applyAlt(o, alt, bankKind(state.bank) === "mcq");
       if (word) await build([{ kind: bankKind(state.bank), name: state.bank.long, questions: qs, bank: state.bank.key }], o);
