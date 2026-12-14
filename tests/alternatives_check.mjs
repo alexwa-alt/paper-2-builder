@@ -250,6 +250,10 @@ check(m3.doc.getNumberOfPages() > m1.doc.getNumberOfPages() * 2, `mixed, 3 versi
   const pl2 = T.methodPool(t2[0], [...t2, ...p2], new Set(["u1"]));
   check(T.assignSwaps([{ key: "k", q: t2[0], pool: pl2 }], P.seededRng(1), true).get("k").map((q) => q.id).slice(0, 2).join() === "c,b", "same-unit questions first, then the rest");
   check(!T.methodPool(t2[0], [...t2, ...p2], new Set(["u1"]), new Set(["c"])).some((q) => q.id === "c"), "a question sent back is not offered again");
+  // the teacher's own choices (from the wizard) are used first, in the order chosen, then the usual ones
+  const liked = T.assignSwaps([{ key: "k", q: test[0], s: { bank: "b" }, pool }], P.seededRng(1), false, ["b:m4", "b:m3"]).get("k").map((q) => q.id);
+  check(liked.slice(0, 2).join() === "m4,m3" && liked.length === 3 && new Set(liked).size === 3, `chosen stand-ins come first: ${liked}`);
+  check(T.assignSwaps([{ key: "k", q: test[0], s: { bank: "b" }, pool }], P.seededRng(1), false, ["other:m4", "b:zzz"]).get("k").map((q) => q.id).join() === picks.map((q) => q.id).join(), "a choice from another paper, or not in the pool, changes nothing");
   const s = [{ kind: "structured", bank: "b", name: "s", questions: test }];
   const swapFor = (q, v) => (q.id === "m1" ? picks[v - 1] : null);
   const out = await P.makeVersions(s, 3, { random: P.seededRng(2), shuffleStructured: true, keepOrder: true, swapFor });

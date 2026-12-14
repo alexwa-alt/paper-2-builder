@@ -30,6 +30,13 @@
        variantsPoll(handle):             Promise<result|null>   null until every job is published, then {ok, errors, usd}
        versions({shuffle, numbers, context, alts}): sets up the Make alternatives view the way the teacher asked
        openVersions():                   opens the Make alternatives view
+       methodChoices(spec):              Promise<[{bank, id, marks, ref, unit, pages, ms, current}]>   method questions to choose from (the
+                                         quick draft's own first)
+       setMethod({bank, id}):            Promise   puts that method question in the paper in place of the quick draft's
+       reviewMount(el, {numbers, context, alts}): Promise<{count(), destroy()}>   draws the side-by-side review of the rewrites the variant
+                                         bank already holds into el; what the teacher accepts is remembered for the Make alternatives view
+       planMount(el, {alts, shuffle, numbers, context, prefer}): Promise<{destroy()}>   draws the plan of the versions (with Reshuffle)
+       (versions() also gets methodAlts: ["bank:id", ...] to use first as stand-in method questions)
        download(format, use):            Promise<string>   downloads "pdf" or "word"; use says when students sit the test (see the
                                          "sitting" screen); resolves "" when done or a message when it went wrong
        canKahoot(), openKahoot():        whether a Kahoot quiz can be made from the paper, and open that dialog
@@ -71,6 +78,15 @@
     const units = values.filter((v) => !String(v).includes(".")).length, subs = values.length - units;
     return [units ? plural(units, "whole unit") : "", subs ? plural(subs, "subtopic") : ""].filter(Boolean).join(" and ");
   };
+  // The method question the teacher chose on the method screen, if it was chosen for the paper as it is now (else the quick draft's own).
+  const BUILD_FROM_KEYS = ["subject", "scope", "chapters", "p2", "p4", "p6", "method", "unseen", "ai", "note"];
+  const methodKey = (r) => `${r.bank}:${r.id}`;
+  const methodSig = (a) => JSON.stringify(BUILD_FROM_KEYS.map((k) => a[k]));
+  const methodAltsOf = (a) => (a.methodFor === methodSig(a) && Array.isArray(a.methodAlts) ? a.methodAlts : []);
+  const methodPickOf = (a, draft) => {
+    if (a.methodPick && a.methodFor === methodSig(a)) { const [bank, ...id] = String(a.methodPick).split(":"); return { bank, id: id.join(":") }; }
+    return draft ? draft.method || null : null;
+  };
   const methodMarksOf = (m) => (m && m.marks && m.marks.length ? [...m.marks].sort((x, y) => x - y)[Math.floor(m.marks.length / 2)] : 0);
 
   // When to look for a result the first time: 80% of the usual wait seen on this browser (a result is never there sooner than a job's
@@ -101,7 +117,7 @@
     // measured about 1.6 cents for Paper 2, 11 cents for Paper 4 (about 6 marks) and 22 cents for Paper 6 (about 8 marks).
     const roughVariantUsd = (a) => Math.round((num(a.p2) * 0.016 + (num(a.p4) / 6) * 0.11 + (num(a.p6) / 8) * 0.22) * 100) / 100;
     let variantsHandle = null, aiResult = null;               // read by the top-up (what is already being written; the AI's paper)
-    const BUILD_FROM = ["subject", "scope", "chapters", "p2", "p4", "p6", "method", "unseen", "ai", "note"];
+    const BUILD_FROM = BUILD_FROM_KEYS;
     let drafting = null;                                    // the promise of the quick draft being built (read by the AI task)
 
     async function pollVariants(handle, ctl, key) {
@@ -216,7 +232,7 @@
           async start(a) {
             if (!variantsWanted(a)) return { skip: true };
             const useAI = aiUseful(a) && a.use !== "draft" && aiResult;
-            await host.finish({ ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key, ai: useAI ? aiResult : null, methodRef: null });
+            await host.finish({ ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key, ai: useAI ? aiResult : null, methodRef: methodPickOf(a, drafting ? await drafting : null) });
             return host.variantsSend(specOf(a), { kind: kindOf(a), want: num(a.alts) || 1, exclude: variantsHandle ? variantsHandle.sent : [] });
           },
           wait: (handle, ctl) => pollVariants(handle, ctl, "topup"),
@@ -385,6 +401,106 @@
             ? [{ name: "releaseDate", message: "Questions can't be released before the test is set." }] : null),
         },
         {
+          id: "onfile",
+          title: "Rewrites we already have",
+          help: "The variant bank (the encrypted store of every rewrite the AI has written) already holds rewrites for some of your questions. Choose the ones you like now, while the AI works. Original on the left, rewrite on the right.",
+          skip: (a) => !variantsWanted(a),
+          needs: ["draft"],
+          fields: [{
+            type: "custom",
+            render(el, ctx) {
+              const a = ctx.answers;
+              let mounted = null, gone = false;
+              el.textContent = "Looking in the variant bank…";
+              host.reviewMount(el, { numbers: !!a.numbers, context: !!a.context, alts: num(a.alts) || 1 })
+                .then((m) => { if (gone) m.destroy(); else mounted = m; })
+                .catch((e) => { if (!gone) el.textContent = `The variant bank could not be read (${e.message}). You can carry on: the rewrites are reviewed again at the end.`; });
+              return { destroy() { gone = true; if (mounted) mounted.destroy(); } };
+            },
+          }],
+        },
+        {
+          id: "method",
+          title: "Which method question?",
+          help: "The test ends with a question that asks students to write a method. Choose the one for your test (Version A). If you are making extra versions, you can also tick others to use in them.",
+          skip: (a) => !(a.method && has(a, "p6")),
+          needs: ["draft"],
+          fields: [{
+            type: "custom",
+            render(el, ctx) {
+              let gone = false, shown = 5, choices = [];
+              const draft = () => ctx.tasks && ctx.tasks.result ? ctx.tasks.result("draft") : null;
+              const effective = () => { const r = methodPickOf(ctx.answers, draft()); return r ? methodKey(r) : (choices[0] ? methodKey(choices[0]) : ""); };
+              const alts = () => (methodAltsOf(ctx.answers) || []).filter((k) => k !== effective());
+              const el_ = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "text") n.textContent = v; else if (k === "checked") n.checked = !!v; else n.setAttribute(k, v); } n.append(...kids); return n; };
+              const pics = (list) => el_("div", { class: "alt-pics" }, ...(list || []).map((p) => {
+                const img = el_("img", { class: "alt-pic", alt: "", loading: "lazy" });
+                if (/\.enc$/.test(p.image) && window.Vault) Vault.imageURL(p.image).then((u) => { img.src = u; }).catch(() => { img.alt = "Image could not be opened"; });
+                else img.src = p.image;
+                return img;
+              }));
+              function remember(pick, more) {
+                ctx.set("methodFor", methodSig(ctx.answers));
+                ctx.set("methodPick", pick);
+                ctx.set("methodAlts", more);
+              }
+              function draw() {
+                if (gone) return;
+                el.textContent = "";
+                if (!choices.length) { el.append(el_("p", { class: "muted", text: "No method question is available for these topics." })); return; }
+                const now = effective(), more = alts(), extra = ctx.answers.versions === "yes";
+                el.append(el_("p", { class: "muted small", text: `${choices.length} method question${choices.length === 1 ? "" : "s"} to choose from, the nearest in marks first.${extra ? " Tick “Also use in extra versions” to offer others as stand-ins; the first ones ticked go into Version B, C and D." : ""}` }));
+                choices.slice(0, shown).forEach((c) => {
+                  const key = methodKey(c), chosen = key === now;
+                  const use = el_("input", { type: "radio", name: "wiz-method", "aria-label": `Use question ${c.ref} in my test`, checked: chosen });
+                  use.addEventListener("change", () => { remember(key, more.filter((k) => k !== key)); host.setMethod({ bank: c.bank, id: c.id }); draw(); });
+                  const row = [el_("label", { class: "check" }, use, el_("span", { text: "Use in my test" }))];
+                  if (extra && !chosen) {
+                    const also = el_("input", { type: "checkbox", "aria-label": `Also use question ${c.ref} in the extra versions`, checked: more.includes(key) });
+                    also.addEventListener("change", () => { remember(now, also.checked ? [...more, key] : more.filter((k) => k !== key)); draw(); });
+                    row.push(el_("label", { class: "check" }, also, el_("span", { text: "Also use in extra versions" })));
+                  }
+                  const card = el_("details", { class: "alt-aiq wiz-method" + (chosen ? " accepted" : ""), "data-key": key, ...(chosen ? { open: "" } : {}) },
+                    el_("summary", { text: `${c.ref}: ${c.marks} marks${c.unit ? `, unit ${c.unit}` : ""}${c.current ? " (the quick draft's choice)" : ""}${chosen ? " ✓ in your test" : more.includes(key) ? " ✓ stand-in" : ""}` }),
+                    el_("div", { class: "alt-side show-ms" },
+                      el_("div", { class: "alt-left" }, el_("p", { class: "muted small", text: "Question" }), pics(c.pages)),
+                      el_("div", { class: "alt-right" }, el_("p", { class: "muted small", text: "Mark scheme" }), pics(c.ms))),
+                    ...row);
+                  el.append(card);
+                });
+                if (choices.length > shown) {
+                  const b = el_("button", { type: "button", class: "ghost", text: `Show ${Math.min(5, choices.length - shown)} more` });
+                  b.addEventListener("click", () => { shown += 5; draw(); });
+                  el.append(b);
+                }
+              }
+              el.textContent = "Finding method questions…";
+              host.methodChoices(specOf(ctx.answers)).then((c) => { choices = c || []; draw(); })
+                .catch((e) => { if (!gone) el.textContent = `Method questions could not be listed (${e.message}). The quick draft's one is kept.`; });
+              return { destroy() { gone = true; } };
+            },
+          }],
+        },
+        {
+          id: "plan",
+          title: "How the versions differ",
+          help: "Each row is a version of your test and each column a question. Check the shuffle looks right, or press Reshuffle for a different one. You can still change anything when you review the versions at the end.",
+          skip: (a) => !(a.versions === "yes" && a.shuffle),
+          needs: ["draft"],
+          fields: [{
+            type: "custom",
+            render(el, ctx) {
+              const a = ctx.answers;
+              let mounted = null, gone = false;
+              el.textContent = "Working out the versions…";
+              host.planMount(el, { alts: num(a.alts) || 1, shuffle: true, numbers: !!a.numbers && variantsWanted(a), context: !!a.context && variantsWanted(a), prefer: methodAltsOf(a) })
+                .then((m) => { if (gone) m.destroy(); else mounted = m; })
+                .catch((e) => { if (!gone) el.textContent = `The versions could not be shown (${e.message}). You can carry on and review them at the end.`; });
+              return { destroy() { gone = true; if (mounted) mounted.destroy(); } };
+            },
+          }],
+        },
+        {
           id: "draft",
           title: "Your quick draft",
           help: (a, ctx) => (aiUseful(a) ? "This is what the conventional builder made. The AI is improving it in the background; you will see what it changed next." : "This is what the conventional builder made."),
@@ -480,14 +596,14 @@
         const useAI = aiUseful(a) && a.use !== "draft" && r && !r.skipped && ctx.tasks.usable("aibuild");
         const out = await host.finish({
           ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key,
-          ai: useAI ? r : null, methodRef: draft ? draft.method || null : null,
+          ai: useAI ? r : null, methodRef: methodPickOf(a, draft),
         });
         out.use = { sitting: a.unseen ? a.sitting || "ask" : "ask", sitDate: a.sitDate || "", release: !!a.release, releaseDate: a.releaseDate || "" };
         out.kahoot = !!host.canKahoot && host.canKahoot();
         if (a.versions !== "yes") return out;
         // Only use the AI's rewrites if they finished (the teacher may have chosen to carry on without them).
         const ready = variantsWanted(a) && ctx.tasks.usable("variants") && ctx.tasks.usable("topup");
-        host.versions({ shuffle: !!a.shuffle, numbers: ready && !!a.numbers, context: ready && !!a.context, alts: num(a.alts) || 1 });
+        host.versions({ shuffle: !!a.shuffle, numbers: ready && !!a.numbers, context: ready && !!a.context, alts: num(a.alts) || 1, methodAlts: methodAltsOf(a) });
         return { ...out, versions: true, message: `${out.message} Your extra versions are set up: open them to review and download.` };
       },
       done: {

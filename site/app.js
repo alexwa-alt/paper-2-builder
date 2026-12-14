@@ -360,6 +360,10 @@
     variantsSend: wizardVariantsSend,
     variantsPoll: wizardVariantsPoll,
     versions: wizardVersions,
+    methodChoices: wizardMethodChoices,
+    setMethod: wizardSetMethod,
+    reviewMount: (el, o) => AltTests.reviewMount(el, o),
+    planMount: (el, o) => AltTests.planMount(el, o),
     openVersions: () => { showHub(false); $("#make-alternatives").click(); },
     download: wizardDownload,
     canKahoot: () => !$("#download-kahoot").hidden && !$("#download-kahoot").disabled,
@@ -692,8 +696,53 @@
     if (waiting) { handle.progress = total ? `${done} of ${total} questions written` : ""; return null; }
     return { ok: !errors.length, errors, usd: Math.round(usd * 1000) / 1000, calls };
   }
+  // The method questions the teacher can choose from for the end of the test: the one the quick draft picked first, then others on the
+  // ticked topics (or from any topic when there are none), nearest in marks first. [{bank, id, marks, ref, unit, pages, ms, current}]
+  async function wizardMethodChoices(spec, limit = 15) {
+    const b6 = bankForKind("p6");
+    if (!b6 || !state.cache[b6.key]) return [];
+    useFullTree();
+    buildTick(spec.chapters);
+    let cur = null;
+    try { cur = JSON.parse(localStorage.getItem("qbank.wizard.method")); } catch { cur = null; }
+    const now = new Set(aiParts().filter((p) => p.bank.key === b6.key).flatMap((p) => p.ids));
+    let pool = unitPoolFor(b6).filter(AltTests.isMethod);
+    if (!pool.length) pool = unitBase(state.cache[b6.key].questions, true, false).filter(AltTests.isMethod);
+    const own = cur && cur.bank === b6.key ? bankQuestion(b6.key, cur.id) : null;
+    const want = own && own.tag ? own.tag.marks : 7;
+    const rest = pool.filter((q) => !(own && q.id === own.id) && !now.has(q.id))
+      .sort((a, b) => (Math.abs(a.tag.marks - want) - Math.abs(b.tag.marks - want)) || (a.id < b.id ? -1 : 1));
+    return [...(own && AltTests.isMethod(own) ? [own] : []), ...rest].slice(0, limit).map((q) => ({
+      bank: b6.key, id: q.id, marks: q.tag.marks, ref: PaperPDF.refOf(q), unit: String(q.effSection || q.section || q.chapter || "").split(".")[0],
+      pages: q.pages || [], ms: q.ms || [], current: !!(own && q.id === own.id),
+    }));
+  }
+  // Swap the method question in the paper (the quick draft's, which the teacher has replaced by another) in place, and remember it as
+  // the method question of this wizard run. One swap at a time.
+  let methodQueue = Promise.resolve();
+  function wizardSetMethod(ref) {
+    methodQueue = methodQueue.then(async () => {
+      let cur = null;
+      try { cur = JSON.parse(localStorage.getItem("qbank.wizard.method")); } catch { cur = null; }
+      if (!ref || !cur || (cur.bank === ref.bank && cur.id === ref.id)) return false;
+      const sections = {};
+      aiParts().forEach((p) => { sections[p.bank.key] = p.ids.slice(); });
+      const at = (sections[cur.bank] || []).indexOf(cur.id);
+      if (at < 0) return false;
+      sections[cur.bank][at] = ref.id;
+      undoPaper = snapshot();
+      await placeSections(sections, $("#p-title").value);
+      const kept = wizardDraftSections && wizardDraftSections[cur.bank];
+      if (kept && kept.indexOf(cur.id) >= 0) kept[kept.indexOf(cur.id)] = ref.id;
+      try { localStorage.setItem("qbank.wizard.method", JSON.stringify({ bank: ref.bank, id: ref.id })); } catch { /* ignore */ }
+      return true;
+    }).catch(() => false);
+    return methodQueue;
+  }
   // Set up the Make alternatives view the way the wizard asked (it reads its choices when it opens).
   function wizardVersions(v) {
+    AltTests.forgetBooks();                                       // rewrites written while the wizard ran are read afresh
+    AltTests.prefer(v.methodAlts || []);
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem("qbank.alt.v1")) || {}; } catch { saved = {}; }
     try {

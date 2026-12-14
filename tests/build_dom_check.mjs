@@ -146,6 +146,20 @@ await page.click(".wiz-next");
 await page.waitForSelector(".wiz-title:has-text('Will students sit this test?')");
 await page.locator(".wiz-option", { hasText: "No, it is just for me" }).click();
 await page.click(".wiz-next");
+// While the AI works: the teacher chooses the method question. The quick draft's own is ticked first; picking another swaps it in the paper.
+await page.waitForSelector(".wiz-title:has-text('Which method question?')");
+await page.waitForSelector(".wiz-method");
+ok((await page.locator(".wiz-method").count()) >= 2, "a handful of method questions are offered");
+ok((await page.locator(".wiz-method").first().getAttribute("class")).includes("accepted"), "the quick draft's own method question starts chosen");
+ok(/quick draft's choice/.test(await page.locator(".wiz-method summary").first().innerText()), "and says so");
+const second = page.locator(".wiz-method").nth(1);
+const wantId = (await second.getAttribute("data-key")).split(":").slice(1).join(":");
+await second.locator("summary").click();
+await second.getByLabel(/Use question .* in my test/).check();
+await page.waitForFunction((id) => { try { return JSON.parse(localStorage.getItem("qbank.wizard.method")).id === id; } catch { return false; } }, wantId, { timeout: 15000 });
+ok((await page.locator(".wiz-method.accepted").getAttribute("data-key")).endsWith(":" + wantId), "the chosen card is marked as the one in the test");
+await shot(page, "method");
+await page.click(".wiz-next");
 await page.waitForSelector(".wiz-title:has-text('Your quick draft')");
 const pv = normalise(await page.locator(".wiz-fields").innerText());
 if (!/Paper 2: 10 questions/.test(pv) || !/Time allowed/.test(pv)) problems.push(`the draft screen should describe the paper: ${pv}`);
@@ -168,14 +182,19 @@ ok(/AI-improved paper/.test(await page.locator(".wiz").innerText()), "the AI's p
 for (const label of ["Download as PDF", "Download as Word", "Make a Kahoot quiz"]) {
   // The Kahoot button appears a moment after the paper is placed (the page updates it once the questions are drawn).
   const shown = await page.getByText(label).first().waitFor({ state: "visible", timeout: 8000 }).then(() => true, () => false);
-  ok(shown, `the last screen offers: ${label}`);
+  // The Kahoot button is offered exactly when the builder's own Kahoot button is usable: how many of the randomly chosen questions
+  // fit a Kahoot quiz (length limits) varies from run to run, and a paper where none fit rightly gets no button.
+  const builderCan = await page.evaluate(() => { const b = document.querySelector("#download-kahoot"); return !b.hidden && !b.disabled; });
+  ok(shown || (/Kahoot/.test(label) && !builderCan), `the last screen offers: ${label}`);
 }
 // Download as Word without the reserved-questions pop-up, because we said it is just for us. (The Word library comes from
 // the internet, which this test blocks, so the builder is replaced by one that records what it was asked to build.)
-await page.evaluate(() => { window.__word = null; PaperWord.build = async (sections, o) => { window.__word = { sections: sections.length, title: o.title }; }; });
+await page.evaluate(() => { window.__word = null; PaperWord.build = async (sections, o) => { window.__word = { sections: sections.length, title: o.title, last: sections.at(-1).questions.at(-1).id }; }; });
 await page.getByText("Download as Word").click();
 await page.waitForFunction(() => window.__word, null, { timeout: 30000 });
-eq(await page.evaluate(() => window.__word), { sections: 2, title: "Wizard test" }, "the Word file is built from the paper in the panel (two sections), with the title");
+const word = await page.evaluate(() => window.__word);
+eq({ sections: word.sections, title: word.title }, { sections: 2, title: "Wizard test" }, "the Word file is built from the paper in the panel (two sections), with the title");
+eq(word.last, wantId, "the method question the teacher chose ends the paper");
 eq(await vis(page, "#use-dialog"), false, "the sitting answer was used, so no pop-up");
 await page.click(".wiz-next");
 await page.waitForSelector("#hub", { state: "hidden" });
@@ -193,7 +212,11 @@ await page.click(".wiz-exit").catch(() => {});
 await page.click('[data-card="build-test"]');
 await page.getByText("Start again").click().catch(() => {});
 await page.waitForSelector(".wiz-title:has-text('Which subject')");
-await page.evaluate(() => { window.__hold = true; });
+await page.evaluate(() => {
+  window.__hold = true;
+  // A variant bank that already holds one rewrite of every structured question (the real bank is encrypted and on GitHub).
+  AltAI.stored = (book, qid, base, kind) => [{ id: "fake-" + qid, base, kind, status: "pending", solve: "agree", structured: true, pages: [], ms: [], changed: ["2 → 3"], notes: [], score: [1, 1] }];
+});
 await page.click(".wiz-next");
 await page.waitForSelector(".wiz-title:has-text('What has been taught?')");
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });
@@ -208,7 +231,27 @@ await page.locator(".wiz").getByLabel(/Let the AI choose/).check();
 await page.click(".wiz-next");
 await page.click(".wiz-next");                                   // title
 await page.click(".wiz-next");                                   // sitting (decide at download)
+// Extra versions with new numbers: first the rewrites already on file, side by side with the originals, then the shuffle plan.
+await page.waitForSelector(".wiz-title:has-text('Rewrites we already have')");
+await page.waitForSelector(".wiz-fields .alt-side", { timeout: 30000 });
+ok((await page.locator(".wiz-fields .alt-side .alt-left .alt-orig").count()) >= 1, "each question shows its original on the left");
+ok((await page.locator(".wiz-fields .alt-side .alt-right .alt-variant").count()) >= 1, "and the rewrite on the right");
+ok(/0 accepted/.test(await page.locator(".wiz-fields summary").first().innerText()), "nothing is accepted until the teacher says so");
+await shot(page, "onfile");
+await page.locator(".wiz-fields .alt-variant").first().getByLabel(/Use this wording/).check();
+ok(/1 accepted/.test(await page.locator(".wiz-fields summary").first().innerText()), "ticking a rewrite accepts it");
+await page.click(".wiz-next");
+await page.waitForSelector(".wiz-title:has-text('How the versions differ')");
+await page.waitForSelector(".wiz-fields .alt-table", { timeout: 30000 });
+ok((await page.locator(".wiz-fields .alt-table tbody tr").count()) >= 2, "the plan shows a row for each version");
+const seed0 = await page.evaluate(() => JSON.parse(localStorage.getItem("qbank.alt.v1") || "{}").seed);
+await page.locator("[data-wreshuffle]").click();
+await page.waitForFunction((s0) => { try { return JSON.parse(localStorage.getItem("qbank.alt.v1")).seed !== s0; } catch { return false; } }, seed0, { timeout: 15000 });
+await page.waitForSelector(".wiz-fields .alt-table");
+await shot(page, "plan");
 await page.click(".wiz-next");                                   // draft
+await page.waitForSelector(".wiz-title:has-text('Your quick draft')");
+await page.click(".wiz-next");
 await page.waitForSelector(".wiz-gate");
 await page.click("text=Use the quick draft instead");
 await page.waitForSelector(".wiz-gate", { state: "detached" });
@@ -229,6 +272,8 @@ ok(/quick draft/i.test(await page.locator(".wiz").innerText()), "the quick draft
 await page.getByText("Review and download the extra versions").click();
 await page.waitForSelector("#alt:not([hidden])");
 eq(await page.isChecked("#alt-numbers"), true, "the versions view opens with new numbers ticked");
+await page.waitForSelector("#alt-ai .alt-aiq", { timeout: 30000 });
+ok(/1 accepted/.test(await page.locator("#alt-ai .alt-aiq summary").first().innerText()), "the rewrite accepted in the wizard is already accepted in the versions view");
 eq(await page.evaluate(() => JSON.parse(localStorage.getItem("qbank.alt.v1")).alternatives), 1, "and one extra version");
 await page.click("#alt-close");
 const items2 = await page.locator("#paper-list > li:not(.sec-head)").count();

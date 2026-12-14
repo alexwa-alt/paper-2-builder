@@ -12,7 +12,7 @@ const B = require(join(SITE, "wz-build.js"));
 const problems = [];
 const eq = (got, want, what) => { const a = JSON.stringify(got), b = JSON.stringify(want); if (a !== b) problems.push(`${what}: got ${a}, expected ${b}`); };
 
-const calls = { catalog: [], build: [], aiSend: [], finish: [], vsend: [], versions: [], download: [], timings: [] };
+const calls = { catalog: [], build: [], aiSend: [], finish: [], vsend: [], versions: [], download: [], timings: [], review: [], plan: [] };
 const host = {
   subjects: () => [{ key: "physics", name: "Physics" }, { key: "chemistry", name: "Chemistry" }],
   catalog: async (k) => { calls.catalog.push(k); return { chapters: [{ num: "1", title: "Motion", count: 30 }, { num: "2", title: "Thermal", count: 20 }], variants: k === "physics", papers: { p2: true, p4: true, p6: k === "physics" } }; },
@@ -29,6 +29,10 @@ const host = {
   openVersions: () => {},
   download: async (format, use) => { calls.download.push({ format, use }); return ""; },
   canKahoot: () => true,
+  methodChoices: async () => [],
+  setMethod: async () => true,
+  reviewMount: async (el, o) => { calls.review.push(o); return { count: () => 1, destroy() { calls.review.push("destroyed"); } }; },
+  planMount: async (el, o) => { calls.plan.push(o); return { destroy() { calls.plan.push("destroyed"); } }; },
   timings: { median: (k) => (k === "aibuild" ? 90000 : null), add: (k, ms) => calls.timings.push([k, ms]) },
 };
 
@@ -100,6 +104,39 @@ m.set("sitDate", "2026-12-14"); m.set("releaseDate", "2026-12-10");
 eq(m.next().ok, false, "release cannot be before the test");
 m.set("releaseDate", "");
 eq(m.next().ok, true, "a blank release date means the day of the test");
+eq(m.step().id, "onfile", "then, while the AI works, the rewrites the bank already holds");
+eq(def.steps.find((s) => s.id === "onfile").needs, ["draft"], "it needs the quick draft (to know which questions are in the test)");
+const onfile = def.steps.find((s) => s.id === "onfile");
+eq(onfile.skip(m.answers), false, "it is shown when AI rewrites were asked for");
+const box0 = { textContent: "" };
+const mountedReview = onfile.fields[0].render(box0, { answers: m.answers });
+await new Promise((r) => setTimeout(r, 20));
+eq(calls.review, [{ numbers: true, context: false, alts: 1 }], "the side-by-side review is drawn for the kind of rewrite asked for");
+mountedReview.destroy();
+eq(calls.review.at(-1), "destroyed", "and tidied up when the screen is left");
+m.set("numbers", false); m.set("shuffle", true);
+eq(onfile.skip(m.answers), true, "with shuffling only there are no rewrites to choose between");
+m.set("numbers", true); m.set("shuffle", false);
+m.next();
+eq(m.step().id, "method", "then the method question to use");
+eq(def.steps.find((s) => s.id === "method").needs, ["draft"], "it needs the draft (its own choice comes first)");
+const methodStep = def.steps.find((s) => s.id === "method");
+eq(methodStep.skip(m.answers), false, "shown when the test ends with a method question");
+m.set("method", false);
+eq(methodStep.skip(m.answers), true, "and skipped when it does not");
+m.set("method", true);
+const planStep = def.steps.find((s) => s.id === "plan");
+eq(planStep.skip(m.answers), true, "the plan of the shuffle is skipped when the versions are not shuffled");
+m.set("shuffle", true);
+eq(planStep.skip(m.answers), false, "and shown when they are");
+eq(planStep.needs, ["draft"], "it needs the draft");
+const boxP = { textContent: "" };
+const mountedPlan = planStep.fields[0].render(boxP, { answers: m.answers });
+await new Promise((r) => setTimeout(r, 20));
+eq(calls.plan, [{ alts: 1, shuffle: true, numbers: true, context: false, prefer: [] }], "the plan is drawn for the versions asked for");
+mountedPlan.destroy();
+m.set("shuffle", false);
+m.next();
 eq(m.step().id, "draft", "preview of the quick draft");
 eq(def.steps.find((s) => s.id === "draft").needs, ["draft"], "it needs the draft");
 m.next();
@@ -156,7 +193,19 @@ await box.children[0].click();
 eq(calls.download.at(-1), { format: "pdf", use: finished.use }, "the PDF download is given the sitting answers");
 eq(calls.timings.some((t) => t[0] === "aibuild"), true, "the real wait of the AI build is recorded");
 eq(def.tasks.aibuild.estimateMs, 90000, "and the progress bar uses the typical wait seen before");
-eq(calls.versions.at(-1), { shuffle: false, numbers: true, context: false, alts: 1 }, "the versions view is set up, with the AI rewrites since they finished");
+eq(calls.versions.at(-1), { shuffle: false, numbers: true, context: false, alts: 1, methodAlts: [] }, "the versions view is set up, with the AI rewrites since they finished");
+// The method question the teacher chose replaces the quick draft's, and the ones ticked for the extra versions are passed on.
+const sig = JSON.stringify(["subject", "scope", "chapters", "p2", "p4", "p6", "method", "unseen", "ai", "note"].map((k) => m.get(k)));
+m.set("methodFor", sig); m.set("methodPick", "physics-p6:m2"); m.set("methodAlts", ["physics-p6:m3"]);
+await def.onFinish(m.answers, ctx);
+eq(calls.finish.at(-1).methodRef, { bank: "physics-p6", id: "m2" }, "the method question chosen on its screen goes on the end");
+eq(calls.versions.at(-1).methodAlts, ["physics-p6:m3"], "the stand-in method questions go to the versions view");
+const keepChapters = m.get("chapters");
+m.set("chapters", ["1"]);
+await def.onFinish(m.answers, ctx);
+eq(calls.finish.at(-1).methodRef, { bank: "physics-p6", id: "m1" }, "a choice made for other topics is ignored (the quick draft's own is used)");
+eq(calls.versions.at(-1).methodAlts, [], "and so are its stand-ins");
+m.set("chapters", keepChapters);
 m.set("use", "draft");
 await def.onFinish(m.answers, ctx);
 eq(calls.finish.at(-1).ai, null, "choosing the quick draft leaves the AI's paper out");

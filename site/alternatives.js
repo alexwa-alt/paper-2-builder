@@ -72,15 +72,18 @@ window.AltTests = (() => {
   }
   /* rows: [{key, q, pool}]. For each one picks up to MAX_ALT different stand-ins (none used twice in the test), the same marks first,
      shuffled within each mark total by the seeded random function. Returns Map key -> [question, ...] (index 0 is for Version B). */
-  function assignSwaps(rows, rng, sameUnit = false) {
+  function assignSwaps(rows, rng, sameUnit = false, prefer = []) {
     const taken = new Set(), out = new Map();
     for (const r of rows) {
       const groups = new Map();
       // with sameUnit, questions from the same unit (the first number of the syllabus section) come before the rest
       for (const c of r.pool) { const d = (sameUnit && unitOf(c) !== unitOf(r.q) ? 100 : 0) + Math.abs(c.tag.marks - r.q.tag.marks); if (!groups.has(d)) groups.set(d, []); groups.get(d).push(c); }
       const ordered = [...groups.keys()].sort((a, b) => a - b).flatMap((d) => { const g = groups.get(d); for (let i = g.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [g[i], g[j]] = [g[j], g[i]]; } return g; });
+      // "bank:id" the teacher chose in the wizard come first, in the order chosen; the rest follow as before
+      const bank = (r.s || {}).bank;
+      const liked = prefer.map((k) => r.pool.find((c) => `${bank}:${c.id}` === k)).filter(Boolean);
       const picks = [];
-      for (const c of ordered) { if (picks.length >= MAX_ALT) break; if (!taken.has(c.id)) { taken.add(c.id); picks.push(c); } }
+      for (const c of [...liked, ...ordered]) { if (picks.length >= MAX_ALT) break; if (!taken.has(c.id)) { taken.add(c.id); picks.push(c); } }
       out.set(r.key, picks);
     }
     return out;
@@ -89,7 +92,7 @@ window.AltTests = (() => {
   // ---------------------------------------------------------------- the view
   let host = null, cfg = null, token = 0, curAlts = 1;
   /* The method questions in the test: rows [{key, q, s, pool}] and how many alternatives the stand-ins can cover (cap). */
-  const sw = { rows: [], cap: 0, no: new Set() };           // no: stand-ins the teacher sent back ("Use a different one")
+  const sw = { rows: [], cap: 0, no: new Set(), prefer: [] };           // no: stand-ins the teacher sent back ("Use a different one")
   /* The AI part's state. It lives as long as the page, so reopening the view keeps the review. rows: one per question that can
      be rewritten (checked text, not fixed): {id, key, base, no (number in the test)}. use / no: variant ids the teacher accepted /
      rejected. book: the variant bank as last read (null until read). */
@@ -306,7 +309,7 @@ window.AltTests = (() => {
     }
   }
   // (question, version, section) -> the stand-in question for that version, or null. The same seed always gives the same picks.
-  const swapPicks = () => assignSwaps(sw.rows, window.PaperPDF.seededRng((cfg.seed ^ 0x9e3779b9) >>> 0), cfg.sameUnit);
+  const swapPicks = () => assignSwaps(sw.rows, window.PaperPDF.seededRng((cfg.seed ^ 0x9e3779b9) >>> 0), cfg.sameUnit, sw.prefer);
   function makeSwapFor() {
     if (!cfg.methods || !sw.rows.length) return null;
     const picks = swapPicks();
@@ -487,14 +490,7 @@ window.AltTests = (() => {
       parts.push(`<p><b>${accepted}</b> accepted. Only wording you accept is used; a question without one keeps its original wording (still shuffled if you ticked shuffle).
         Each alternative uses a different variant of the same question, in order (Version B the first accepted, Version C the second). A rewritten structured question comes with its own mark scheme, printed with that version.
         <button type="button" id="alt-ai-accept">Accept all that the second AI confirmed</button></p>`);
-      parts.push(withVariants.map((r) => `<details class="alt-aiq" data-q="${esc(r.key)}" ${acceptedFor(r).length ? "" : "open"}>
-        <summary>Question ${r.no} (${esc(window.PaperPDF.refOf(r.q))}): ${plural(ai.listOf(r).length, "variant")}, ${acceptedFor(r).length} accepted</summary>
-        ${r.structured ? `<label class="check alt-mstoggle"><input type="checkbox" data-ms="${esc(r.key)}" ${ai.ms.has(r.key) ? "checked" : ""}> <span>Show mark schemes</span></label>` : ""}
-        <div class="alt-side${ai.ms.has(r.key) ? " show-ms" : ""}">
-          <div class="alt-left">${originalCard(r)}</div>
-          <div class="alt-right"><p class="muted small"><b>Rewritten</b>${r.structured ? "" : " (new words are highlighted)"}</p>${ai.listOf(r).map((v) => variantCard(v, r)).join("")}</div>
-        </div>
-        <button type="button" class="ghost" data-regen="${esc(r.bank)}/${esc(r.id)}" ${ai.busy ? "disabled" : ""}>Write new variants for this question</button></details>`).join(""));
+      parts.push(reviewList(withVariants, true));
     }
     const nothing = ai.rows.filter((r) => !ai.listOf(r).length && AltAI.notApplicable(ai.books[r.bank], r.id, r.base, ai.kind));
     if (nothing.length) parts.push(`<p class="muted small">Not suitable for ${esc(label.toLowerCase())} (the AI said so, and it is remembered): questions ${nothing.map((r) => r.no).join(", ")}.</p>`);
@@ -502,9 +498,25 @@ window.AltTests = (() => {
     box.innerHTML = parts.join("");
     box.querySelectorAll("details[data-q]").forEach((d) => { d.open = open.size ? open.has(d.dataset.q) || d.open : d.open; });
     // Drawn pages are encrypted files: the staff key opens them into blob: addresses.
+    openImages(box);
+  }
+  function openImages(box) {
     box.querySelectorAll("img[data-enc]").forEach((img) => {
       Vault.imageURL(img.dataset.enc).then((u) => { img.src = u; }).catch(() => { img.alt = "Image could not be opened"; });
     });
+  }
+  /* The side-by-side review: one fold-out per question, the original on the left and every stored rewrite on the right (with
+     "Use this wording" boxes). Shared by the Make alternatives view and the Build a test wizard (regen: the "write new variants"
+     button, which only the view has). */
+  function reviewList(rows, regen) {
+    return rows.map((r) => `<details class="alt-aiq" data-q="${esc(r.key)}" ${acceptedFor(r).length ? "" : "open"}>
+        <summary>Question ${r.no} (${esc(window.PaperPDF.refOf(r.q))}): ${plural(ai.listOf(r).length, "variant")}, ${acceptedFor(r).length} accepted</summary>
+        ${r.structured ? `<label class="check alt-mstoggle"><input type="checkbox" data-ms="${esc(r.key)}" ${ai.ms.has(r.key) ? "checked" : ""}> <span>Show mark schemes</span></label>` : ""}
+        <div class="alt-side${ai.ms.has(r.key) ? " show-ms" : ""}">
+          <div class="alt-left">${originalCard(r)}</div>
+          <div class="alt-right"><p class="muted small"><b>Rewritten</b>${r.structured ? "" : " (new words are highlighted)"}</p>${ai.listOf(r).map((v) => variantCard(v, r)).join("")}</div>
+        </div>
+        ${regen ? `<button type="button" class="ghost" data-regen="${esc(r.bank)}/${esc(r.id)}" ${ai.busy ? "disabled" : ""}>Write new variants for this question</button>` : ""}</details>`).join("");
   }
 
   /* The side-by-side review of the swapped-in method questions (for everyone, no AI): the original on the left, what each version
@@ -541,9 +553,10 @@ window.AltTests = (() => {
   // Which question number each section starts at (numbering runs straight through the sections).
   const starts = (sections) => { let n = 1; return sections.map((s) => { const at = n; n += s.questions.length; return at; }); };
 
-  function renderPlan(sections, plan) {
+  function renderPlan(sections, plan) { $("#alt-plan").innerHTML = planHTML(sections, plan); }
+  function planHTML(sections, plan) {
     const start = starts(sections);
-    $("#alt-plan").innerHTML = `
+    return `
       <p class="muted small">Each row is a version. The number in each box is that question's number in Version A (your test as it is now).
       Every column has a different number in every row${sections.some((s) => s.questions.length === 1) ? " (except a section with only one question, which cannot move)" : ""}. ✎ marks a question whose wording was rewritten by the AI.</p>
       ${sections.map((s, si) => {
@@ -634,6 +647,84 @@ window.AltTests = (() => {
       : `Downloaded ${plural(alternatives + 1, "version")}. Each version has its own answer key${host.hasStructured() ? " and mark schemes" : ""}.`;
   }
 
+  // ---------------------------------------------------------------- for the Build a test wizard
+  /* The wizard keeps the teacher busy with the same views while its AI jobs run: the side-by-side review of the rewrites the bank
+     already holds, and the plan of the versions. What is accepted is kept in `ai` (the same sets the view uses), so choosing
+     in the wizard means the view opens with those choices made. */
+  const clampAlts = (n) => Math.max(1, Math.min(MAX_ALT, Math.floor(+n) || 1));
+  function saveSeed(seed) {                               // only the seed: the other choices are the view's until the wizard finishes
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { saved = {}; }
+    try { localStorage.setItem(KEY, JSON.stringify({ ...saved, seed })); } catch { /* not saved */ }
+  }
+  function prefer(list) { sw.prefer = (list || []).map(String); }      // "bank:id" of method questions to use first as stand-ins
+  function forgetBooks() { ai.books = {}; }                             // so the view reads rewrites written since
+  /* opts: {numbers, context, alts}. Draws into el; returns {count(), destroy()} once the bank has been read. */
+  async function reviewMount(el, opts) {
+    cfg = load();
+    cfg.numbers = !!opts.numbers; cfg.context = !!opts.context;
+    curAlts = clampAlts(opts.alts);
+    forgetBooks();
+    await host.prepare();
+    await loadAI(host.sections(), AltAI.kindsFor(cfg.numbers, cfg.context));
+    const withVariants = () => ai.rows.filter((r) => ai.listOf(r).length);
+    function draw() {
+      const open = new Set([...el.querySelectorAll("details[data-q][open]")].map((d) => d.dataset.q));
+      const list = withVariants(), accepted = ai.rows.reduce((n, r) => n + acceptedFor(r).length, 0);
+      el.innerHTML = list.length
+        ? `<p><b>${plural(list.length, "question")}</b> in your quick draft already ${list.length === 1 ? "has" : "have"} rewrites on file${ai.rows.length > list.length ? ` (${plural(ai.rows.length - list.length, "other question")} will get new ones from the AI)` : ""}. Tick <b>Use this wording</b> for the ones you like; ${accepted} accepted so far. You can change your mind in the final review.
+            <button type="button" data-wacc>Accept all that the second AI confirmed</button></p>${reviewList(list, false)}`
+        : `<p class="muted">The variant bank holds no rewrites for these questions yet, so the AI is writing them for you now.</p>`;
+      el.querySelectorAll("details[data-q]").forEach((d) => { d.open = open.size ? open.has(d.dataset.q) : d.open; });
+      openImages(el);
+    }
+    const onInput = (e) => {
+      const d = e.target.dataset || {};
+      if (d.ms !== undefined) { if (e.target.checked) ai.ms.add(d.ms); else ai.ms.delete(d.ms); e.target.closest(".alt-aiq").querySelector(".alt-side").classList.toggle("show-ms", e.target.checked); return; }
+      if (d.use === undefined) return;
+      if (e.target.checked) { ai.use.add(d.use); ai.no.delete(d.use); } else { ai.use.delete(d.use); ai.no.add(d.use); }
+      draw();
+    };
+    const onClick = (e) => {
+      if (!e.target.closest || !e.target.closest("[data-wacc]")) return;
+      for (const r of ai.rows) for (const v of ai.listOf(r)) if (v.solve === "agree" && !ai.no.has(v.id)) ai.use.add(v.id);
+      draw();
+    };
+    el.addEventListener("input", onInput); el.addEventListener("click", onClick);
+    draw();
+    return { count: () => withVariants().length, destroy() { el.removeEventListener("input", onInput); el.removeEventListener("click", onClick); } };
+  }
+  /* The plan of the versions for the paper as it is now. opts: {alts, shuffle, numbers, context, prefer}. "Reshuffle" picks a new
+     seed and keeps it, so the view shows the same versions when it opens. */
+  async function planMount(el, opts) {
+    cfg = load();
+    cfg.shuffle = opts.shuffle !== false; cfg.alternatives = clampAlts(opts.alts);
+    cfg.numbers = !!opts.numbers; cfg.context = !!opts.context;
+    if (opts.prefer) prefer(opts.prefer);
+    let gone = false, mine = 0;
+    async function draw() {
+      const now = ++mine;
+      await host.prepare();
+      const sections = host.sections(), kinds = AltAI.kindsFor(cfg.numbers, cfg.context);
+      curAlts = cfg.alternatives;
+      await loadAI(sections, kinds);
+      await loadSwaps(sections);
+      const lim = limits(sections, cfg.pinned), accepted = ai.rows.reduce((n, r) => n + acceptedFor(r).length, 0);
+      const cap = Math.max(cfg.shuffle ? lim.max : (kinds.length && accepted ? MAX_ALT : 0), cfg.methods ? sw.cap : 0);
+      const alts = Math.min(cfg.alternatives, cap);
+      if (gone || now !== mine) return;
+      if (alts < 1) { el.innerHTML = `<p class="muted">A test needs at least two questions that can move to make a shuffled version, so there is nothing to approve here.</p>`; return; }
+      const plan = await buildPlan(sections, { ...cfg, alternatives: alts, variantFor: kinds.length && accepted ? makeVariantFor(alts) : null, swapFor: makeSwapFor() }, host.hookFor);
+      if (gone || now !== mine) return;
+      el.innerHTML = `<p class="muted small">This is worked out from your quick draft. If the AI swaps some questions the order is shuffled the same way, so the numbers can move a little.
+          <button type="button" class="ghost" data-wreshuffle>Reshuffle</button></p>${planHTML(sections, plan)}`;
+    }
+    const onClick = (e) => { if (e.target.closest && e.target.closest("[data-wreshuffle]")) { cfg.seed = newSeed(); saveSeed(cfg.seed); draw(); } };
+    el.addEventListener("click", onClick);
+    await draw();
+    return { destroy() { gone = true; el.removeEventListener("click", onClick); } };
+  }
+
   function init(h) {
     host = h;
     $("#make-alternatives").addEventListener("click", () => { host.beforeOpen(); open(); });
@@ -643,5 +734,5 @@ window.AltTests = (() => {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#alt").hidden) close(); });
   }
 
-  return { init, limits, buildPlan, pinKey, MAX_ALT, renderPlan, isMethod, methodPool, assignSwaps };
+  return { init, limits, buildPlan, pinKey, MAX_ALT, renderPlan, isMethod, methodPool, assignSwaps, reviewMount, planMount, prefer, forgetBooks };
 })();

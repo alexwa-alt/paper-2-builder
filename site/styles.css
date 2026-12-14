@@ -795,3 +795,8 @@ body.hub-open { overflow: hidden; }
 .wiz-gate-title { margin: 0; font-weight: 700; }
 .wiz-gate-line { margin: 0; }
 .wiz-gate-escape { margin: .5rem 0 0; }
+
+/* Build a test wizard: the method question to choose (same cards as the Make alternatives review) */
+.wiz-method.accepted { border-color: #1a7f37; background: #f1faf3; }
+.wiz-method .check { display: inline-flex; margin: .3rem 1rem .3rem 0; }
+.wiz-custom .alt-pics .alt-pic { max-width: 100%; }
