@@ -76,7 +76,7 @@ await page.click('[data-card="build-test"]');
 await page.waitForSelector(".wiz");
 await page.locator(".wiz .wiz-option", { hasText: "Physics" }).first().click();
 await page.click(".wiz-next");
-await page.waitForSelector(".wiz-title:has-text('What has been taught?')");
+await page.waitForSelector(`.wiz-title:has-text("What's on the test?")`);
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });
 await page.getByText("Only some topics").click();
 await page.click(".wiz-next");

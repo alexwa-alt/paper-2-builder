@@ -252,7 +252,7 @@
         },
         {
           id: "topics",
-          title: "What has been taught?",
+          title: "What's on the test?",
           help: "Questions come only from the topics you choose. Choose “whole syllabus” for an end-of-year test.",
           needs: ["catalog"],
           fields: [

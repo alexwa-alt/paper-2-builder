@@ -71,7 +71,7 @@ eq(await page.locator(".wiz-title").innerText(), "Which subject is the test for?
 await page.locator(".wiz .wiz-option", { hasText: "Physics" }).first().click();
 await page.click(".wiz-next");
 // The topics screen waits for the subject's questions to load, then appears by itself.
-await page.waitForSelector(".wiz-title:has-text('What has been taught?')");
+await page.waitForSelector(`.wiz-title:has-text("What's on the test?")`);
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });
 eq(await page.locator(".wiz-count").innerText(), "Step 2 of 10", "ten screens");
 await page.getByText("Only some topics").click();
@@ -90,7 +90,7 @@ await page.click(".wiz-next");
 await page.waitForSelector(".wiz-title:has-text('What should be in the test?')");
 eq(await page.evaluate(() => [...document.querySelectorAll("#u-topics [data-usec]:checked")].map((b) => b.dataset.usec)), ["1.2"], "one subtopic ticks only that subtopic in the builder");
 await page.click(".wiz-back");
-await page.waitForSelector(".wiz-title:has-text('What has been taught?')");
+await page.waitForSelector(`.wiz-title:has-text("What's on the test?")`);
 await page.locator(".wiz-option", { hasText: /^\s*1\.2 / }).first().click();         // untick it again
 await page.locator(".wiz-option", { hasText: "Motion" }).first().click();
 await page.click(".wiz-next");
@@ -218,7 +218,7 @@ await page.evaluate(() => {
   AltAI.stored = (book, qid, base, kind) => [{ id: "fake-" + qid, base, kind, status: "pending", solve: "agree", structured: true, pages: [], ms: [], changed: ["2 → 3"], notes: [], score: [1, 1] }];
 });
 await page.click(".wiz-next");
-await page.waitForSelector(".wiz-title:has-text('What has been taught?')");
+await page.waitForSelector(`.wiz-title:has-text("What's on the test?")`);
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });
 await page.click(".wiz-next");
 await page.locator(".wiz").getByLabel(/Paper 4,/).fill("20");
