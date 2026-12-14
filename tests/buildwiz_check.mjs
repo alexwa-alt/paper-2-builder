@@ -299,7 +299,7 @@ eq(B.firstLookMs(180000, 30000), 144000, "a long job is not polled early");
   const d2 = B.definition(h2, { subject: "physics" }, { variantFirstMs: 5, variantPollMs: 5, pollFirstMs: 5, pollMs: 5 });
   const r = await d2.tasks.variants.wait({ jobs: [{ bank: "physics-p2", ticket: "V9", n: 5 }], have: 0, need: 5, since: Date.now() }, { aborted: false, report: (t) => reports.push(t) });
   eq(r.ok, true, "the rewrites finish");
-  eq(reports, ["rewrites: 1 of 5 questions written", "rewrites: 2 of 5 questions written"], "progress is reported while waiting");
+  eq(reports, ["alternative questions: 1 of 5 questions written", "alternative questions: 2 of 5 questions written"], "progress is reported while waiting");
 }
 
 // Topics and subtopics: a unit is offered whole, with its subtopics under it.
