@@ -140,7 +140,7 @@ window.AltTests = (() => {
       <p class="muted small" id="alt-ai-note"></p>
     </section>
     <section class="alt-card" id="alt-ai-card" aria-labelledby="alt-h-ai" hidden>
-      <h3 id="alt-h-ai"><span class="step-n">AI</span> Rewritten questions</h3>
+      <h3 id="alt-h-ai"><span class="step-n">AI</span> Alternative questions</h3>
       <div id="alt-ai"></div>
     </section>
     <section class="alt-card" id="alt-swap-card" aria-labelledby="alt-h-swap" hidden>
