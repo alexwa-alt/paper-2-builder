@@ -141,7 +141,7 @@
         let r = null;
         try { r = await host.variantsPoll(handle); } catch { r = null; }
         if (r) { const took = Date.now() - (handle.since || Date.now()); T.add(key, took); return { ok: r.ok, errors: r.errors, have: handle.have, need: handle.need, usd: r.usd, took }; }
-        ctl.report(handle.progress ? `rewrites: ${handle.progress}` : "waiting for the rewrites");
+        ctl.report(handle.progress ? `alternative questions: ${handle.progress}` : "waiting for the alternative questions");
         await sleep(opts.variantPollMs ?? 8000);
       }
       return { skipped: true };
@@ -221,7 +221,7 @@
         // Speculative start: the rewrites for the quick draft's questions are written while the AI is still choosing the
         // paper. Anything the AI swaps in later is a small top-up.
         variants: {
-          label: "Writing rewritten questions",
+          label: "Writing alternative questions",
           dependsOn: [...BUILD_FROM, ...VERSION_FROM],
           estimateMs: T.median("variants") || 240000,
           cost: (a) => (variantsWanted(a) ? roughVariantUsd(a) : 0),
@@ -238,7 +238,7 @@
         // Started when the teacher has chosen between the AI's paper and the quick draft: puts that paper in the panel and
         // asks for rewrites of any question the speculative job did not cover.
         topup: {
-          label: "Rewrites for the final paper",
+          label: "Writing alternative questions for the final paper",
           dependsOn: [...BUILD_FROM, ...VERSION_FROM, "use"],
           startAfter: ["aibuild"],                  // as soon as the AI's paper is known, not when the teacher reaches the next screen
           estimateMs: T.median("topup") || 180000,
@@ -334,7 +334,7 @@
         {
           id: "versions",
           title: "Do you want multiple versions of this test?",
-          help: "For neighbouring classes, a re-sit, or just a spare for students who were absent. Each version has the same questions in a different order, or rewritten with new numbers or a new setting.",
+          help: "For neighbouring classes, a re-sit, or just a spare for students who were absent. Each version has the same questions in a different order, or with alternative questions that have new numbers or a new setting.",
           fields: [
             {
               type: "choice", name: "versions", label: "Multiple versions?", default: "no", layout: "list",
@@ -353,14 +353,14 @@
             {
               type: "toggle", name: "context", label: "AI: new context", default: false,
               show: (a) => a.versions === "yes" && !!(catalogs[a.subject] || {}).variants,
-              hint: "The scenario is rewritten while the physics stays the same.",
+              hint: "The scenario changes while the physics stays the same.",
             },
             {
               type: "note",
               text: (a) => {
                 if (a.versions !== "yes") return "";
                 if (!(a.numbers || a.context)) return "Shuffled versions are free and instant.";
-                return `The AI writes the rewrites in the background while you carry on. Rewrites already stored are free: the most this could cost for a test this size is about US$${roughVariantUsd(a).toFixed(2)}, and usually much less.`;
+                return `The AI writes the alternative questions in the background while you carry on. Ones already stored are free: the most this could cost for a test this size is about US$${roughVariantUsd(a).toFixed(2)}, and usually much less.`;
               },
             },
           ],
@@ -415,8 +415,8 @@
         },
         {
           id: "onfile",
-          title: "Rewrites we already have",
-          help: "The variant bank (the encrypted store of every rewrite the AI has written) already holds rewrites for some of your questions. Choose the ones you like now, while the AI works. Original on the left, rewrite on the right.",
+          title: "Alternative questions we already have",
+          help: "The variant bank (the encrypted store of every alternative question the AI has written) already holds alternative questions for some of yours. Choose the ones you like now, while the AI works. Original on the left, alternative on the right.",
           skip: (a) => !variantsWanted(a),
           needs: ["draft"],
           fields: [{
@@ -427,7 +427,7 @@
               el.textContent = "Looking in the variant bank…";
               host.reviewMount(el, { numbers: !!a.numbers, context: !!a.context, alts: num(a.alts) || 1 })
                 .then((m) => { if (gone) m.destroy(); else mounted = m; })
-                .catch((e) => { if (!gone) el.textContent = `The variant bank could not be read (${e.message}). You can carry on: the rewrites are reviewed again at the end.`; });
+                .catch((e) => { if (!gone) el.textContent = `The variant bank could not be read (${e.message}). You can carry on: the alternative questions are reviewed again at the end.`; });
               return { destroy() { gone = true; if (mounted) mounted.destroy(); } };
             },
           }],
@@ -596,11 +596,11 @@
         },
         {
           id: "rewrites",
-          title: "Rewritten questions",
-          help: "The AI writes rewrites into the variant bank (an encrypted store that remembers every rewrite, so a question is only ever paid for once). You approve each one in the next step.",
+          title: "Alternative questions",
+          help: "The AI writes alternative versions of your questions (same skill tested, new numbers or a new setting) into the variant bank (an encrypted store that remembers every one, so a question is only ever paid for once). You approve each one in the next step.",
           skip: (a) => !variantsWanted(a),
           needs: ["variants", "topup"],
-          gate: { escape: { label: "Carry on with shuffling only" }, waitLabel: "Waiting for the rewrites…" },
+          gate: { escape: { label: "Carry on with shuffling only" }, waitLabel: "Waiting for the alternative questions…" },
           fields: [{
             type: "custom",
             // A headline, a short two-line summary of what was stored and written, any problems as a list, and the cost.
@@ -609,10 +609,10 @@
               const fill = () => {
                 box.textContent = "";
                 const rs = ["variants", "topup"].map((k) => ctx && ctx.tasks && ctx.tasks.result(k)).filter((r) => r && !r.skipped);
-                if (!rs.length) { box.append(add("p", { class: "wiz-note is-info", text: "No rewrites were written." })); return; }
+                if (!rs.length) { box.append(add("p", { class: "wiz-note is-info", text: "No alternative questions were written." })); return; }
                 const have = Math.max(...rs.map((r) => r.have || 0)), usd = rs.reduce((n, r) => n + (r.usd || 0), 0);
                 const bad = rs.flatMap((r) => r.errors || []);
-                box.append(add("p", { class: "wiz-draft-lead", text: "Rewrites ready" }),
+                box.append(add("p", { class: "wiz-draft-lead", text: "Alternative questions ready" }),
                   add("ul", { class: "wiz-draft-notes" },
                     add("li", { text: `${have} were already stored` }),
                     add("li", { text: "the rest were written just now" })),
@@ -627,7 +627,7 @@
         {
           id: "final",
           title: "Check the whole test",
-          help: "Here is the finished test from start to end. Each question is on the left with its mark scheme on the right, and any rewritten wording you accepted for the extra versions underneath. Use Back to change anything.",
+          help: "Here is the finished test from start to end. Each question is on the left with its mark scheme on the right, and any alternative questions you accepted for the extra versions underneath. Use Back to change anything.",
           needs: ["draft"],
           fields: [{
             type: "custom",
