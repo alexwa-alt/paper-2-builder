@@ -599,14 +599,25 @@
           needs: ["variants", "topup"],
           gate: { escape: { label: "Carry on with shuffling only" }, waitLabel: "Waiting for the rewrites…" },
           fields: [{
-            type: "note",
-            text: (a, ctx) => {
-              const rs = ["variants", "topup"].map((k) => ctx && ctx.tasks && ctx.tasks.result(k)).filter((r) => r && !r.skipped);
-              if (!rs.length) return "No rewrites were written.";
-              const have = Math.max(...rs.map((r) => r.have || 0)), usd = rs.reduce((n, r) => n + (r.usd || 0), 0);
-              const bad = rs.flatMap((r) => r.errors || []);
-              return [`Rewrites ready: ${have} were already stored, the rest were written just now.`, usd ? `They cost about US$${usd.toFixed(2)}.` : "Nothing new needed writing, so this was free.",
-                ...bad.map((e) => `Problem: ${e}`)].join("\n");
+            type: "custom",
+            // A headline, a short two-line summary of what was stored and written, any problems as a list, and the cost.
+            render(box, ctx) {
+              const add = (tag, attrs, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (k === "text") n.textContent = v; else n.setAttribute(k, v); } n.append(...kids); return n; };
+              const fill = () => {
+                box.textContent = "";
+                const rs = ["variants", "topup"].map((k) => ctx && ctx.tasks && ctx.tasks.result(k)).filter((r) => r && !r.skipped);
+                if (!rs.length) { box.append(add("p", { class: "wiz-note is-info", text: "No rewrites were written." })); return; }
+                const have = Math.max(...rs.map((r) => r.have || 0)), usd = rs.reduce((n, r) => n + (r.usd || 0), 0);
+                const bad = rs.flatMap((r) => r.errors || []);
+                box.append(add("p", { class: "wiz-draft-lead", text: "Rewrites ready" }),
+                  add("ul", { class: "wiz-draft-notes" },
+                    add("li", { text: `${have} were already stored` }),
+                    add("li", { text: "the rest were written just now" })),
+                  add("p", { class: "muted small", text: usd ? `They cost about US$${usd.toFixed(2)}.` : "Nothing new needed writing, so this was free." }));
+                if (bad.length) box.append(add("p", { class: "wiz-label", text: bad.length === 1 ? "One problem" : `${bad.length} problems` }), add("ul", { class: "wiz-draft-notes" }, ...bad.map((e) => add("li", { text: String(e) }))));
+              };
+              fill();
+              return { update: fill };
             },
           }],
         },
