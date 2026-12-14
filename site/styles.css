@@ -800,3 +800,8 @@ body.hub-open { overflow: hidden; }
 .wiz-method.accepted { border-color: #1a7f37; background: #f1faf3; }
 .wiz-method .check { display: inline-flex; margin: .3rem 1rem .3rem 0; }
 .wiz-custom .alt-pics .alt-pic { max-width: 100%; }
+
+/* Build a test wizard: the final preview (every question side by side with its mark scheme) */
+.wiz-final .preview-q { margin: 0 0 1rem; }
+.wiz-final .alt-side { padding: .5rem .75rem 1rem; background: var(--paper, #fff); }
+.wiz-final .alt-pic { max-width: 100%; display: block; }

@@ -366,6 +366,7 @@
     setMethod: wizardSetMethod,
     reviewMount: (el, o) => AltTests.reviewMount(el, o),
     planMount: (el, o) => AltTests.planMount(el, o),
+    finalPreviewMount: (el, o) => AltTests.finalPreviewMount(el, o),
     openVersions: () => { showHub(false); $("#make-alternatives").click(); },
     download: wizardDownload,
     canKahoot: () => !$("#download-kahoot").hidden && !$("#download-kahoot").disabled,

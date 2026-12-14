@@ -12,7 +12,7 @@ const B = require(join(SITE, "wz-build.js"));
 const problems = [];
 const eq = (got, want, what) => { const a = JSON.stringify(got), b = JSON.stringify(want); if (a !== b) problems.push(`${what}: got ${a}, expected ${b}`); };
 
-const calls = { catalog: [], build: [], aiSend: [], finish: [], vsend: [], versions: [], download: [], timings: [], review: [], plan: [] };
+const calls = { catalog: [], build: [], aiSend: [], finish: [], vsend: [], versions: [], download: [], timings: [], review: [], plan: [], preview: [] };
 const host = {
   subjects: () => [{ key: "physics", name: "Physics" }, { key: "chemistry", name: "Chemistry" }],
   catalog: async (k) => { calls.catalog.push(k); return { chapters: [{ num: "1", title: "Motion", count: 30 }, { num: "2", title: "Thermal", count: 20 }], variants: k === "physics", papers: { p2: true, p4: true, p6: k === "physics" } }; },
@@ -32,6 +32,7 @@ const host = {
   methodChoices: async () => [],
   setMethod: async () => true,
   reviewMount: async (el, o) => { calls.review.push(o); return { count: () => 1, destroy() { calls.review.push("destroyed"); } }; },
+  finalPreviewMount: async (el, o) => { calls.preview.push(o); return { destroy() { calls.preview.push("destroyed"); } }; },
   planMount: async (el, o) => { calls.plan.push(o); return { destroy() { calls.plan.push("destroyed"); } }; },
   timings: { median: (k) => (k === "aibuild" ? 90000 : null), add: (k, ms) => calls.timings.push([k, ms]) },
 };
@@ -183,6 +184,18 @@ eq(m.step().id, "rewrites", "the rewrites screen comes before the summary");
 eq(def.steps.find((s) => s.id === "rewrites").needs, ["variants", "topup"], "it waits for both jobs");
 const rwNote = def.steps.find((s) => s.id === "rewrites").fields[0].text(m.answers, ctx2());
 if (!/4 were already stored/.test(rwNote) || !/US\$0.08/.test(rwNote)) problems.push(`rewrites screen should show stored count and cost: ${rwNote}`);
+m.next();
+eq(m.step().id, "final", "the whole test is shown before the summary");
+const finalStep = def.steps.find((x) => x.id === "final");
+eq(finalStep.needs, ["draft"], "it needs the draft");
+const nFinish = calls.finish.length, boxF = { textContent: "" };
+const mountedFinal = finalStep.fields[0].render(boxF, { answers: m.answers, tasks: ctx.tasks });
+await new Promise((r) => setTimeout(r, 20));
+eq(calls.finish.length, nFinish + 1, "the chosen paper is put in the panel so it can be shown");
+eq(calls.finish.at(-1).ai.order, ["a", "b"], "(the AI's paper, since that is the one chosen)");
+eq(calls.preview, [{ alts: 1, numbers: true, context: false }], "the preview is drawn, with the rewrites that finished");
+mountedFinal.destroy();
+eq(calls.preview.at(-1), "destroyed", "and tidied up when the screen is left");
 m.next();
 eq(m.step().id, "confirm", "summary is last");
 eq(def.finishLabel, "Build my paper", "the last button is called what the summary screen says it is");

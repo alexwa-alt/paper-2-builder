@@ -435,12 +435,12 @@ window.AltTests = (() => {
   const SUP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "-": "⁻" };
   const sup = (s) => String(s).replace(/\^\{?(-?\d+)\}?/g, (_, d) => [...d].map((c) => SUP[c]).join(""));
 
-  function variantCard(v, r) {
+  function variantCard(v, r, readonly = false) {
     const verdict = AltAI.verdict(v);
     const on = ai.use.has(v.id), off = ai.no.has(v.id);
     const head = `<p class="muted small">${AltAI.isParametric(v) ? "<strong>Parametric template</strong>: new values chosen by code, every answer computed from formulas. " : ""}${v.setting ? `New setting: ${esc(v.setting)}. ` : ""}${v.structured && v.score ? `A blind solver scored ${v.score[0]} out of ${v.score[1]}. ` : ""}
         <span class="alt-verdict ${verdict.tone}">${esc(verdict.text)}</span>${v.older ? " (written by an older version of the prompt)" : ""}${(v.used || []).length ? ` Used in ${plural(v.used.length, "test")} before.` : ""}</p>`;
-    const use = `<label class="check"><input type="checkbox" data-use="${esc(v.id)}" ${on ? "checked" : ""} aria-label="Use this wording for question ${r.no}"> <span>Use this wording</span></label>`;
+    const use = readonly ? "" : `<label class="check"><input type="checkbox" data-use="${esc(v.id)}" ${on ? "checked" : ""} aria-label="Use this wording for question ${r.no}"> <span>Use this wording</span></label>`;
     if (r.structured) {
       const changed = (v.changed || []).length ? `<p class="small">Changed: ${(v.changed || []).map((c) => esc(sup(c))).join("; ")}</p>` : "";
       const notes = (v.notes || []).length ? `<p class="small alt-notes">${(v.notes || []).map(esc).join("<br>")}</p>` : "";
@@ -725,6 +725,48 @@ window.AltTests = (() => {
     return { destroy() { gone = true; el.removeEventListener("click", onClick); } };
   }
 
+  /* The whole final test as one long page, for the Build a test wizard's last check. Like Preview paper, but every question is laid out
+     side by side as in the review above: the question on the left and, on the right, its mark scheme (the answer, for multiple
+     choice) followed by the rewritten wording accepted for each extra version. opts: {alts, numbers, context}. */
+  const picsOf = (list) => `<div class="alt-pics">${(list || []).map((p) =>
+    `<img class="alt-pic" alt="" ${/\.enc$/.test(p.image) ? `data-enc="${esc(p.image)}"` : `src="${esc(p.image)}"`} loading="lazy">`).join("")}</div>`;
+  async function finalPreviewMount(el, opts) {
+    cfg = load();
+    cfg.numbers = !!opts.numbers; cfg.context = !!opts.context;
+    const alts = clampAlts(opts.alts);
+    curAlts = alts;
+    forgetBooks();
+    await host.prepare();
+    const sections = host.sections(), kinds = AltAI.kindsFor(cfg.numbers, cfg.context);
+    await loadAI(sections, kinds);
+    const ref = window.PaperPDF.refOf;
+    let n = 0, marks = 0;
+    const body = sections.map((s) => {
+      const head = sections.length > 1 ? `<h3 class="preview-sec">${esc(s.name)}</h3>` : "";
+      return head + s.questions.map((q) => {
+        const no = ++n, key = pinKey(s, q), row = ai.rows.find((r) => r.key === key);
+        const mark = s.kind === "mcq" ? 1 : (q.tag && q.tag.marks) || 0;
+        marks += mark;
+        const rewrites = row && kinds.length ? acceptedFor(row).slice(0, alts) : [];
+        const meta = [ref(q), ...(mark ? [`${mark} mark${mark === 1 ? "" : "s"}`] : []), ...(s.kind === "mcq" ? [`Answer ${q.answer || "?"}`] : [])];
+        const scheme = s.kind === "mcq"
+          ? `<p><b>Answer ${esc(q.answer || "?")}</b></p>`
+          : `<div class="alt-ms"><p class="muted small">Mark scheme</p>${picsOf(q.ms)}</div>`;
+        return `<section class="preview-q wiz-final-q" data-q="${esc(key)}">
+          <div class="preview-q-head"><span class="preview-num">${no}</span><span class="preview-meta">${meta.map((m) => `<span>${esc(m)}</span>`).join("")}</span></div>
+          <div class="alt-side show-ms">
+            <div class="alt-left"><div class="alt-orig"><p class="muted small"><b>Question</b></p>${picsOf(q.pages)}</div></div>
+            <div class="alt-right">${scheme}${rewrites.map((v, i) => `<p class="muted small"><b>Version ${letter(i + 1)}</b> uses this wording:</p>${variantCard(v, row, true)}`).join("")}</div>
+          </div></section>`;
+      }).join("");
+    }).join("");
+    el.innerHTML = n
+      ? `<p class="muted small">${plural(n, "question")}${marks ? `, ${plural(marks, "mark")}` : ""}. Scroll down to see them all, as they will be printed.</p><div class="wiz-final">${body}</div>`
+      : `<p class="muted">The paper is empty.</p>`;
+    openImages(el);
+    return { destroy() { el.textContent = ""; } };
+  }
+
   function init(h) {
     host = h;
     $("#make-alternatives").addEventListener("click", () => { host.beforeOpen(); open(); });
@@ -734,5 +776,5 @@ window.AltTests = (() => {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#alt").hidden) close(); });
   }
 
-  return { init, limits, buildPlan, pinKey, MAX_ALT, renderPlan, isMethod, methodPool, assignSwaps, reviewMount, planMount, prefer, forgetBooks };
+  return { init, limits, buildPlan, pinKey, MAX_ALT, renderPlan, isMethod, methodPool, assignSwaps, reviewMount, planMount, finalPreviewMount, prefer, forgetBooks };
 })();

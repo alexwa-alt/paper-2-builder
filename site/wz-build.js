@@ -36,6 +36,8 @@
        reviewMount(el, {numbers, context, alts}): Promise<{count(), destroy()}>   draws the side-by-side review of the rewrites the variant
                                          bank already holds into el; what the teacher accepts is remembered for the Make alternatives view
        planMount(el, {alts, shuffle, numbers, context, prefer}): Promise<{destroy()}>   draws the plan of the versions (with Reshuffle)
+       finalPreviewMount(el, {alts, numbers, context}): Promise<{destroy()}>   draws the whole paper in the panel as one long side-by-side
+                                         preview (question left; mark scheme and accepted rewrites right)
        (versions() also gets methodAlts: ["bank:id", ...] to use first as stand-in method questions)
        download(format, use):            Promise<string>   downloads "pdf" or "word"; use says when students sit the test (see the
                                          "sitting" screen); resolves "" when done or a message when it went wrong
@@ -108,6 +110,13 @@
       subject: a.subject, chapters: chaptersOf(a), sizes: sizesOf(a, (k) => has(a, k)), method: !!a.method && has(a, "p6"),
       unseen: !!a.unseen, note: noteOf(a),
     });
+    // What host.finish() needs to leave the chosen paper in the panel: the AI's paper if it is usable, else the quick draft.
+    const finishSpecOf = (a, ctx) => {
+      const draft = ctx && ctx.tasks && ctx.tasks.result("draft");
+      const r = ctx && ctx.tasks && ctx.tasks.result("aibuild");
+      const useAI = aiUseful(a) && a.use !== "draft" && r && !r.skipped && ctx.tasks.usable("aibuild");
+      return { ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key, ai: useAI ? r : null, methodRef: methodPickOf(a, draft) };
+    };
     // The AI has something to do unless the test is only a method question (which is never rewritten).
     const aiUseful = (a) => !!a.ai && PAPERS.some((p) => has(a, p.key) && num(a[p.key]) > 0);
     const VERSION_FROM = ["versions", "alts", "numbers", "context"];
@@ -573,6 +582,29 @@
           }],
         },
         {
+          id: "final",
+          title: "Check the whole test",
+          help: "Here is the finished test from start to end. Each question is on the left with its mark scheme on the right, and any rewritten wording you accepted for the extra versions underneath. Use Back to change anything.",
+          needs: ["draft"],
+          fields: [{
+            type: "custom",
+            render(el, ctx) {
+              const a = ctx.answers;
+              let mounted = null, gone = false;
+              el.textContent = "Putting your paper together…";
+              // the paper has to be in the panel to be shown: this places the AI's paper (or the quick draft) there, as finishing would
+              host.finish(finishSpecOf(a, ctx))
+                .then(() => {
+                  const ready = variantsWanted(a) && ctx.tasks.usable("variants") && ctx.tasks.usable("topup");
+                  return host.finalPreviewMount(el, { alts: num(a.alts) || 1, numbers: a.versions === "yes" && ready && !!a.numbers, context: a.versions === "yes" && ready && !!a.context });
+                })
+                .then((m) => { if (gone) m.destroy(); else mounted = m; })
+                .catch((e) => { if (!gone) el.textContent = `The preview could not be shown (${e.message}). You can still carry on: the paper is built when you press the last button.`; });
+              return { destroy() { gone = true; if (mounted) mounted.destroy(); } };
+            },
+          }],
+        },
+        {
           id: "confirm",
           title: "Ready",
           help: "Press the “Build my paper” button (bottom right) to put the paper in the “Your paper” panel, where you can change it by hand, preview it and download it. The next screen also lets you download it straight away.",
@@ -598,13 +630,7 @@
         },
       ],
       onFinish: async (a, ctx) => {
-        const draft = ctx && ctx.tasks && ctx.tasks.result("draft");
-        const r = ctx && ctx.tasks && ctx.tasks.result("aibuild");
-        const useAI = aiUseful(a) && a.use !== "draft" && r && !r.skipped && ctx.tasks.usable("aibuild");
-        const out = await host.finish({
-          ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key,
-          ai: useAI ? r : null, methodRef: methodPickOf(a, draft),
-        });
+        const out = await host.finish(finishSpecOf(a, ctx));
         out.use = { sitting: a.unseen ? a.sitting || "ask" : "ask", sitDate: a.sitDate || "", release: !!a.release, releaseDate: a.releaseDate || "" };
         out.kahoot = !!host.canKahoot && host.canKahoot();
         if (a.versions !== "yes") return out;
