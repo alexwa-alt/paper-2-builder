@@ -196,7 +196,7 @@
                 const took = Date.now() - (handle.since || Date.now());
                 T.add("aibuild", took);
                 aiResult = { ok: true, order: r.order, bank: handle.bank, mixed: !!handle.mixed };
-                return { ok: true, order: r.order, swaps: r.swaps, concerns: r.concerns, cost: r.cost, took, bank: handle.bank, mixed: !!handle.mixed,
+                return { ok: true, order: r.order, swaps: r.swaps, changes: r.changes || null, concerns: r.concerns, cost: r.cost, took, bank: handle.bank, mixed: !!handle.mixed,
                   ...(typeof r.cost === "number" ? { usd: r.cost } : {}) };
               }
               ctl.report("waiting for the result");
@@ -227,6 +227,7 @@
         topup: {
           label: "Rewrites for the final paper",
           dependsOn: [...BUILD_FROM, ...VERSION_FROM, "use"],
+          startAfter: ["aibuild"],                  // as soon as the AI's paper is known, not when the teacher reaches the next screen
           estimateMs: T.median("topup") || 180000,
           persistResult: true,
           async start(a) {
@@ -531,8 +532,14 @@
                 if (!r || r.skipped) return "You are using the quick draft.";
                 const n = (r.concerns || []).length, sw = r.swaps || [];
                 const lines = [n ? `The AI found ${plural(n, "concern")} and handled ${n === 1 ? "it" : "them"}.` : "The AI found no give-aways or overlaps."];
-                if (sw.length) lines.push(`${plural(sw.length, "question")} swapped from the quick draft:`, ...sw.map((x) => "• " + x));
-                else lines.push("It kept the questions in the quick draft and checked their order.");
+                // The AI builds a fresh paper from a wider shortlist, so compare it with the quick draft rather than trusting its swap list.
+                const short = (k) => String(k).split("/").pop(), ch = r.changes;
+                const added = ch ? ch.added : [], dropped = ch ? ch.dropped : [];
+                if (added.length || dropped.length) {
+                  lines.push(`The AI's paper differs from the quick draft: ${plural(added.length, "question")} new${added.length ? ` (${added.map(short).join(", ")})` : ""}, ${plural(dropped.length, "question")} dropped${dropped.length ? ` (${dropped.map(short).join(", ")})` : ""}.`);
+                  if (sw.length) lines.push(...sw.map((x) => "• " + x));
+                } else if (sw.length) lines.push(`${plural(sw.length, "question")} swapped from the quick draft:`, ...sw.map((x) => "• " + x));
+                else lines.push(ch ? "It kept the questions in the quick draft and checked their order." : "It checked the order of the paper.");
                 if (typeof r.cost === "number") lines.push(`This cost about US$${r.cost.toFixed(2)}${r.took ? ` and took about ${plural(Math.max(1, Math.round(r.took / 60000)), "minute")}` : ""}.`);
                 return lines.join("\n");
               },

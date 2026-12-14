@@ -14,6 +14,8 @@
        start: async (answers, ctl) => handle,        // sends the job; returns a small JSON-safe "handle" (a ticket number)
        wait:  async (handle, ctl) => result,         // follows the job until its result is ready; must be safe to call again
        cancel: (handle) => {},                       // optional: tell the job to stop
+       startAfter: ["aibuild"],                      // optional: start this task by itself the moment those tasks finish (and
+                                                     // are not out of date), instead of waiting for a screen to start it
      }
 
    Why start and wait are separate: only the handle is saved, so a closed tab or a reload can pick the job up again by
@@ -115,6 +117,13 @@
         if (result && typeof result.usd === "number") t.usd = result.usd;
         emit("done", key);
         persist();
+        // tasks that are waiting for this one start now (a no-op if they are already running or done for these answers)
+        if (t.fp === fingerprint(key)) {
+          for (const k2 of keys) {
+            if (!defs[k2].startAfter || ![].concat(defs[k2].startAfter).includes(key)) continue;
+            try { start(k2); } catch { /* the other task reports its own trouble */ }
+          }
+        }
       } catch (err) {
         finishFailed(key, g, err);
       }

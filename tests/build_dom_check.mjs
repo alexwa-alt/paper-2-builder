@@ -171,7 +171,7 @@ await shot(page, "gate");
 await page.evaluate(() => { window.__hold = false; });
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });   // published: the screen opens by itself
 const joinText = normalise(await page.locator(".wiz-fields").innerText());
-if (!/1 question swapped/.test(joinText) || !/a better fit/.test(joinText) || !/US\$0.06/.test(joinText)) problems.push(`the AI screen should show the swap and cost: ${joinText}`);
+if (!/differs from the quick draft: 1 question new \(.*\), 1 question dropped/.test(joinText) || !/a better fit/.test(joinText) || !/US\$0.06/.test(joinText)) problems.push(`the AI screen should compare the paper with the draft, and show the swap and cost: ${joinText}`);
 ok((await page.locator(".wiz-tasks").innerText()).includes("Spent so far: US$0.06"), "the real cost shows in the strip");
 await shot(page, "join");
 await page.click(".wiz-next");

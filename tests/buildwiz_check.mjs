@@ -158,12 +158,22 @@ eq(mgr3.get("aibuild").usd, 0.06, "the real cost is recorded");
 eq(mgr3.get("variants").status, "done", "the speculative rewrites finish");
 eq(calls.vsend[0], { kind: "numbers", want: 1, exclude: [] }, "they were asked for as soon as the draft existed");
 eq(mgr3.result("aibuild").order, ["a", "b"], "the result keeps what the finish needs");
+eq(mgr3.get("topup").status, "done", "the rewrites for the AI's paper are asked for the moment the AI is done, not when the teacher reaches the next screen");
+eq(calls.vsend.length, 2, "as one extra request");
+eq(def.tasks.topup.startAfter, ["aibuild"], "(it follows the AI build)");
 const ctx = { tasks: { result: (k) => mgr3.result(k), usable: (k) => mgr3.usable(k) } };
 function ctx2() { return ctx; }
 const joinNote = def.steps.find((s) => s.id === "join").fields[0].text(m.answers, ctx);
 if (!/1 question swapped/.test(joinNote) || !/US\$0.06/.test(joinNote)) problems.push(`join screen should show the swaps and cost: ${joinNote}`);
-mgr3.start("topup");
+const joinStep = def.steps.find((s) => s.id === "join");
+const changedCtx = (changes, swaps) => ({ tasks: { result: () => ({ ok: true, swaps, concerns: [], changes }) } });
+const differs = joinStep.fields[0].text(m.answers, changedCtx({ added: ["physics-p4/p4-431", "physics-p4/p4-570"], dropped: ["physics-p4/p4-402", "physics-p4/p4-434"] }, []));
+if (!/differs from the quick draft: 2 questions new \(p4-431, p4-570\), 2 questions dropped \(p4-402, p4-434\)/.test(differs) || /kept the questions/.test(differs)) problems.push(`the AI screen should say the paper differs even when the AI lists no swaps: ${differs}`);
+const same = joinStep.fields[0].text(m.answers, changedCtx({ added: [], dropped: [] }, []));
+if (!/kept the questions in the quick draft/.test(same)) problems.push(`and say it kept them only when it really did: ${same}`);
+mgr3.start("topup");                                   // the screen's own start changes nothing
 await new Promise((r) => setTimeout(r, 300));
+eq(calls.vsend.length, 2, "so no second request is sent when the teacher moves on");
 eq(mgr3.get("topup").status, "done", "the top-up finishes");
 eq(calls.vsend[1], { kind: "numbers", want: 1, exclude: ["physics-p2:a"] }, "it skips what the first job is already writing");
 eq(calls.finish.at(-1).ai.order, ["a", "b"], "and first puts the AI's paper in the panel");

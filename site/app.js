@@ -557,11 +557,21 @@
     const bank = mixedJob ? `mixed:${state.subject.key}` : parts[0].bank.key;
     const payload = mixedJob ? { parts: parts.map((p) => ({ bank: p.bank.key, ...wizardPlan(p.bank, p.ids) })) } : wizardPlan(parts[0].bank, parts[0].ids);
     const ticket = await Staff.sendJob("build-paper.yml", { kind: "aibuild", bank, mode: "build", note: String(spec.note || "").slice(0, 400), ...payload });
-    return { ticket, bank, mixed: mixedJob, since: Date.now() };
+    // the quick draft's questions ("bank/id"), kept so the AI's paper can be compared with them when it arrives
+    const drafted = parts.flatMap((p) => p.ids.map((id) => `${p.bank.key}/${id}`));
+    return { ticket, bank, mixed: mixedJob, since: Date.now(), drafted };
   }
   async function wizardAIPoll(handle) {
     const res = await Vault.build(handle.ticket);
-    return res ? AIBuild.summarize(res) : null;
+    if (!res) return null;
+    const out = AIBuild.summarize(res);
+    // The AI builds a fresh paper from a wider shortlist, so it can differ from the quick draft without listing any "swap".
+    if (out.ok && Array.isArray(handle.drafted)) {
+      const key = (id) => (String(id).includes("/") ? String(id) : `${handle.bank}/${id}`);
+      const now = new Set(out.order.map(key)), was = new Set(handle.drafted);
+      out.changes = { added: [...now].filter((k) => !was.has(k)), dropped: [...was].filter((k) => !now.has(k)) };
+    }
+    return out;
   }
   // The quick draft as it stands in the panel: a line for each paper, and the exam time.
   function wizardPreview() {

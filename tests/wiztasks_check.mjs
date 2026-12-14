@@ -281,5 +281,28 @@ near(T.curve(120000, 120000), 0.81, 0.01, "about 80% at the typical time");
   eq(m.usable("build"), true, "a throwing listener is ignored");
 }
 
+// A task with startAfter starts by itself when the one it follows finishes: once, only for a result that is current, and not after a failure.
+{
+  const { m, clock, answers, defs } = setup({}, { defs: { next: T.fakeTask({ label: "Next", dependsOn: ["topics", "size"], durationMs: 1000, now: () => 0, timers: { set() {}, clear() {} } }) } });
+  defs.next.startAfter = ["build"];
+  let started = 0;
+  const realStart = defs.next.start;
+  defs.next.start = async (a, c) => { started++; return realStart(a, c); };
+  m.start("build");
+  await clock.advance(30000);
+  eq([m.get("next").status, started], ["idle", 0], "nothing starts while the first task is still running");
+  await clock.advance(40000);
+  eq([m.get("build").status, m.get("next").status, started], ["done", "running", 1], "it starts the moment the first task is done");
+  m.start("next");
+  eq(started, 1, "pressing the screen's own start afterwards does not send a second job");
+}
+{
+  const { m, clock, answers, defs } = setup({ fail: "no" }, { defs: { next: T.fakeTask({ label: "Next", dependsOn: ["topics"], now: () => 0, timers: { set() {}, clear() {} } }) } });
+  defs.next.startAfter = "build";
+  m.start("build");
+  await clock.advance(70000);
+  eq([m.get("build").status, m.get("next").status], ["failed", "idle"], "a failed task does not start the one after it");
+}
+
 console.log(JSON.stringify({ problems }));
 process.exit(problems.length ? 1 : 0);
