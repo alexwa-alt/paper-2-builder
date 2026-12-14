@@ -165,7 +165,7 @@
       id: "build-test",
       version: 1,
       title: "Build a test",
-      finishLabel: "Build my paper",
+      finishLabel: "View export formats",
       busyLabel: "Building your paper…",
       tasks: {
         // Loading a subject's questions takes a few seconds the first time, so it starts as soon as the subject is chosen.
@@ -717,7 +717,7 @@
         {
           id: "confirm",
           title: "Ready",
-          help: "Press the “Build my paper” button (bottom right). The next screen lets you download the paper as PDF or Word, with or without the mark scheme (or the mark scheme on its own), and also puts it in the “Your paper” panel, where you can change it by hand.",
+          help: "Press the “View export formats” button (bottom right) to build the paper. The next screen lets you download the paper as PDF or Word, with or without the mark scheme (or the mark scheme on its own), and also puts it in the “Your paper” panel, where you can change it by hand.",
           fields: [{
             type: "summary",
             rows: (a, ctx) => {
@@ -753,7 +753,8 @@
       done: {
         title: () => "Your paper is ready",
         text: (r) => (r && r.message) || "The paper is in the “Your paper” panel.",
-        closeLabel: "Open it in the question bank",
+        closeLabel: "Go to the question bank",
+        back: true,                                       // Back goes to this "Ready" screen, to change something and build again
         keep: true,                                       // the question bank's "Build a test" link can bring this screen back
         render(el, r, ctx) {
           if (!r) return;

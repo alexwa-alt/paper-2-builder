@@ -15,8 +15,10 @@
        busyLabel: "Building…",           // shown while onFinish runs (default "Working…")
        steps: [ step, step, ... ],
        onFinish: async (answers, ctx) => result,      // runs after the last screen; may return a value for done
-       done: { title, text, render(el, result, ctx), closeLabel, keep }   // optional "all finished" screen; keep: true remembers it, so
-                                          // reopening the wizard shows it again (with "Start a new test") until a new run is started
+       done: { title, text, render(el, result, ctx), closeLabel, keep, back }   // optional "all finished" screen; keep: true remembers it, so
+                                          // reopening the wizard shows it again (with "Start a new test") until a new run is started;
+                                          // back: true gives it a Back button to the last screen (the answers are all still there; going
+                                          // forward again runs onFinish again)
      }
 
    and a step looks like this:
@@ -696,6 +698,7 @@
     // ---- moving about
     function goBack() {
       if (busy) return;
+      if (doneMode) { leaveDone(); return; }
       const leaving = machine.step();
       if (!machine.back()) return;
       bypassed.delete(leaving.id);
@@ -731,10 +734,22 @@
       forget();
       // keep: the finished screen is remembered, so the teacher can come back to it from the question bank until a new run starts
       if (def.done && def.done.keep && storage && result && typeof result === "object") storage.set(doneKey, JSON.stringify(result));
-      if (def.done) showDone(result); else close("finish");
+      if (def.done) showDone(result, { canGoBack: true }); else close("finish");
     }
 
-    function showDone(result) {
+    // Back from the finished screen to the last question screen, with every answer as it was. The remembered finished screen is dropped:
+    // from here the wizard is "in progress" again until the teacher goes forward once more.
+    function leaveDone() {
+      doneMode = false;
+      if (storage) storage.remove(doneKey);
+      els.notice.hidden = true; els.notice.textContent = "";
+      els.exit.hidden = false;
+      els.saved.textContent = storage ? "Your answers are saved" : "";
+      save();
+      renderStep();
+    }
+
+    function showDone(result, opts = {}) {
       unmountFields();
       els.bar.textContent = "";
       els.count.textContent = "All done";
@@ -742,7 +757,8 @@
       const text = isFn(def.done.text) ? def.done.text(result) : def.done.text;
       els.help.textContent = text || "";
       els.help.hidden = !text;
-      els.back.hidden = true;
+      els.back.hidden = !(opts.canGoBack && def.done.back);
+      els.back.disabled = false;
       els.exit.hidden = true;
       els.saved.textContent = "";
       els.tasks.hidden = true;

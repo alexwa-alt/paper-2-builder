@@ -256,6 +256,16 @@ eq({ sections: word.sections, title: word.title }, { sections: 2, title: "Wizard
 eq(word.last, wantId, "the method question the teacher chose ends the paper");
 ok(word.all.includes(newId) && !word.all.includes(was2), "the question the teacher swapped in is in the downloaded paper, and the old one is not");
 eq(await page.isChecked("#p-key"), keyBox, "downloading without the mark scheme leaves the panel's own tick box alone");
+// Back from the finished screen: to the "Ready" screen (answers intact), and forward again to the same finished screen.
+eq(await vis(page, ".wiz-back"), true, "the finished screen has a Back button");
+await page.click(".wiz-back");
+eq(await page.locator(".wiz-title").innerText(), "Ready", "Back goes to the Ready screen");
+eq((await page.locator(".wiz-next").innerText()).trim(), "View export formats", "whose button says what happens next");
+eq(await vis(page, ".wiz-exit"), true, "the Exit button is back");
+ok(/Wizard test/.test(await page.locator(".wiz-fields").innerText()), "the summary still shows the answers");
+await page.click(".wiz-next");
+await page.waitForSelector(".wiz-title:has-text('Your paper is ready')", { timeout: 30000 });
+await page.getByText("Download PDF with mark scheme").first().waitFor({ state: "visible", timeout: 8000 });
 eq(await vis(page, "#use-dialog"), false, "the sitting answer was used, so no pop-up");
 await page.click(".wiz-next");
 await page.waitForSelector("#hub", { state: "hidden" });
@@ -272,7 +282,7 @@ await page.click("#back-to-wizard");
 await page.waitForSelector(".wiz-title:has-text('Your paper is ready')");
 ok(/last test/.test(await page.locator(".wiz-notice").innerText()), "the finished screen comes back, saying it is the last test");
 await page.getByText("Download PDF with mark scheme").first().waitFor({ state: "visible", timeout: 8000 });
-await page.click(".wiz-next");                                   // Open it in the question bank
+await page.click(".wiz-next");                                   // Go to the question bank
 await page.waitForSelector(".wiz", { state: "detached" });
 eq(await vis(page, "#back-to-wizard"), true, "and the link stays");
 
