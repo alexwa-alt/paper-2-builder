@@ -138,8 +138,8 @@
       id: "build-test",
       version: 1,
       title: "Build a test",
-      finishLabel: "Build the quick draft",
-      busyLabel: "Building your quick draft…",
+      finishLabel: "Build my paper",
+      busyLabel: "Building your paper…",
       tasks: {
         // Loading a subject's questions takes a few seconds the first time, so it starts as soon as the subject is chosen.
         catalog: {
@@ -575,7 +575,7 @@
         {
           id: "confirm",
           title: "Ready",
-          help: "Pressing the button puts the paper in the “Your paper” panel, where you can change it by hand, preview it and download it.",
+          help: "Press the “Build my paper” button (bottom right) to put the paper in the “Your paper” panel, where you can change it by hand, preview it and download it. The next screen also lets you download it straight away.",
           fields: [{
             type: "summary",
             rows: (a, ctx) => {

@@ -185,6 +185,8 @@ const rwNote = def.steps.find((s) => s.id === "rewrites").fields[0].text(m.answe
 if (!/4 were already stored/.test(rwNote) || !/US\$0.08/.test(rwNote)) problems.push(`rewrites screen should show stored count and cost: ${rwNote}`);
 m.next();
 eq(m.step().id, "confirm", "summary is last");
+eq(def.finishLabel, "Build my paper", "the last button is called what the summary screen says it is");
+if (!def.steps.at(-1).help.includes(`“${def.finishLabel}”`)) problems.push(`the summary screen should name the button to press: ${def.steps.at(-1).help}`);
 const rows = def.steps.at(-1).fields[0].rows(m.answers, ctx).map((r) => r.join(": "));
 if (!rows.some((r) => /Paper 2: 10 questions, Paper 4: 40 marks, Paper 6: 10 marks, a method question to finish/.test(r))) problems.push(`summary should list the papers: ${rows}`);
 if (!rows.some((r) => /chosen by: The AI/.test(r))) problems.push(`summary should say the AI chose: ${rows}`);
