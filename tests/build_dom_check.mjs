@@ -107,6 +107,7 @@ await page.locator(".wiz").getByLabel(/Paper 2,/).fill("10");
 await page.locator(".wiz").getByLabel(/Paper 4,/).fill("0");
 await page.locator(".wiz").getByLabel(/Paper 6,/).fill("0");
 await page.locator(".wiz").getByLabel("End with a relevant method question").check();
+await page.locator(".wiz").getByLabel("Note for the AI (optional)").fill("Don't include P = I²R: students haven't used it yet.");
 // Stand-ins for the GitHub job: it records the request, and answers with the same questions but one swapped.
 await page.evaluate(() => {
   window.__jobs = []; window.__hold = false;
@@ -137,6 +138,7 @@ ok(await page.locator(".wiz-tasks").innerText().then((t) => /Quick draft/.test(t
 await page.waitForFunction(() => window.__jobs.length === 1, null, { timeout: 30000 });
 const job = await page.evaluate(() => window.__jobs[0]);
 eq(job.kind, "aibuild", "the AI job is sent right after the draft");
+eq(job.note, "Don't include P = I²R: students haven't used it yet.", "the teacher's note from the size screen goes to the AI");
 eq(job.target, { count: 10 }, "for the 10 Paper 2 questions only (the method question is kept out)");
 if (!(job.shortlist.length > 10)) problems.push("the AI gets a wider shortlist than the paper");
 await page.locator(".wiz").getByLabel("Title of the test").fill("Wizard test");

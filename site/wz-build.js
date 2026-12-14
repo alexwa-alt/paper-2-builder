@@ -45,6 +45,8 @@
     { key: "p4", name: "Paper 4", what: "theory", unit: "marks", hint: "" },
     { key: "p6", name: "Paper 6", what: "practical", unit: "marks", hint: "" },
   ];
+  const NOTE_MAX = 400;                                     // the AI job's limit (scripts/aibuild/choose.py MAX_NOTE)
+  const noteOf = (a) => String(a.note || "").trim().slice(0, NOTE_MAX);
   const num = (v) => Math.max(0, Math.round(+v || 0));
   const sizesOf = (a, has) => Object.fromEntries(PAPERS.map((p) => [p.key, has(p.key) ? num(a[p.key]) : 0]));
   // "Paper 2 (10 questions), Paper 4 (40 marks), a method question"
@@ -88,7 +90,7 @@
     const methodOf = (a) => (a.method ? methodMarksOf(supplyOf(a).method) : 0);
     const specOf = (a) => ({
       subject: a.subject, chapters: chaptersOf(a), sizes: sizesOf(a, (k) => has(a, k)), method: !!a.method && has(a, "p6"),
-      unseen: !!a.unseen,
+      unseen: !!a.unseen, note: noteOf(a),
     });
     // The AI has something to do unless the test is only a method question (which is never rewritten).
     const aiUseful = (a) => !!a.ai && PAPERS.some((p) => has(a, p.key) && num(a[p.key]) > 0);
@@ -99,7 +101,7 @@
     // measured about 1.6 cents for Paper 2, 11 cents for Paper 4 (about 6 marks) and 22 cents for Paper 6 (about 8 marks).
     const roughVariantUsd = (a) => Math.round((num(a.p2) * 0.016 + (num(a.p4) / 6) * 0.11 + (num(a.p6) / 8) * 0.22) * 100) / 100;
     let variantsHandle = null, aiResult = null;               // read by the top-up (what is already being written; the AI's paper)
-    const BUILD_FROM = ["subject", "scope", "chapters", "p2", "p4", "p6", "method", "unseen", "ai"];
+    const BUILD_FROM = ["subject", "scope", "chapters", "p2", "p4", "p6", "method", "unseen", "ai", "note"];
     let drafting = null;                                    // the promise of the quick draft being built (read by the AI task)
 
     async function pollVariants(handle, ctl, key) {
@@ -266,6 +268,12 @@
               type: "toggle", name: "method", label: "End with a relevant method question",
               hint: "A planning question (one big question, about 6 to 8 marks) that asks students to write a method. It is added on top of the Paper 6 marks.",
               show: (a) => has(a, "p6"),
+            },
+            {
+              type: "text", name: "note", label: "Note for the AI (optional)", multiline: true, maxLength: NOTE_MAX, required: false,
+              placeholder: "e.g. Don't include P = I²R, because students haven't used that formula yet.",
+              hint: "Anything you do or don't want in the test. The AI follows it when it chooses the questions; the quick draft ignores it.",
+              show: (a) => a.ai !== false,
             },
             {
               type: "note",
@@ -459,6 +467,7 @@
                 ["In the test", describe(sizes, a.method) || "Nothing yet"],
                 ...(a.versions === "yes" ? [["Versions", `${num(a.alts) + 1} (A to ${String.fromCharCode(65 + num(a.alts))}): ${[a.shuffle ? "shuffled" : "", a.numbers ? "new numbers" : "", a.context ? "new context" : ""].filter(Boolean).join(", ")}`]] : []),
                 ["Questions chosen by", usingAI ? "The AI (checked for give-aways)" : "The quick draft"],
+                ...(usingAI && noteOf(a) ? [["Note for the AI", noteOf(a)]] : []),
                 ...(String(a.title || "").trim() ? [["Title", String(a.title).trim()]] : []),
               ];
             },
@@ -522,7 +531,7 @@
     });
   }
 
-  const api = { topicOptions, topicsText, firstLookMs, definition, register, describe, methodMarksOf, sizesOf, PAPERS };
+  const api = { noteOf, topicOptions, topicsText, firstLookMs, definition, register, describe, methodMarksOf, sizesOf, PAPERS };
   if (typeof module === "object" && module.exports) module.exports = api;
   else { root.WzBuild = api; if (root.Hub && root.Wizard) register(root.Hub, root.Wizard); }
 })(typeof window !== "undefined" ? window : globalThis);

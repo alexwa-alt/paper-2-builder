@@ -552,7 +552,7 @@
     const mixedJob = parts.length > 1;
     const bank = mixedJob ? `mixed:${state.subject.key}` : parts[0].bank.key;
     const payload = mixedJob ? { parts: parts.map((p) => ({ bank: p.bank.key, ...wizardPlan(p.bank, p.ids) })) } : wizardPlan(parts[0].bank, parts[0].ids);
-    const ticket = await Staff.sendJob("build-paper.yml", { kind: "aibuild", bank, mode: "build", note: "", ...payload });
+    const ticket = await Staff.sendJob("build-paper.yml", { kind: "aibuild", bank, mode: "build", note: String(spec.note || "").slice(0, 400), ...payload });
     return { ticket, bank, mixed: mixedJob, since: Date.now() };
   }
   async function wizardAIPoll(handle) {

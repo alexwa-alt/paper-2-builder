@@ -58,7 +58,9 @@ eq(m.next().ok, true, "one topic is enough");
 
 eq(m.step().id, "size", "then the size screen");
 eq([m.get("p2"), m.get("p4"), m.get("p6"), m.get("method")], [0, 40, 0, undefined], "defaults: Paper 2 = 0, Paper 4 = 40 marks, Paper 6 = 0, method off");
-eq(m.fields().map((f) => f.name), ["p2", "p4", "p6", "method", undefined], "three spinners, the method tick box, and the note");
+eq(m.fields().map((f) => f.name), ["p2", "p4", "p6", "method", "note", undefined], "three spinners, the method tick box, the note for the AI, and the size note");
+eq(def.steps.find((s) => s.id === "size").fields.find((f) => f.name === "note").required, false, "the note for the AI is optional");
+m.set("note", "  Don't include P = I²R: students haven't used it yet.  ");
 const note = def.steps.find((s) => s.id === "size").fields.at(-1).text(m.answers);
 if (!/40 marks/.test(note) || !/60 marks of Paper 4/.test(note)) problems.push(`size note should show the total and what is available, got: ${note}`);
 m.set("p4", 0);
@@ -110,7 +112,8 @@ const mgr3 = T.createTaskManager(def.tasks, { getAnswers: () => m.answers });
 mgr3.start("draft"); mgr3.start("aibuild"); mgr3.start("variants");
 await new Promise((r) => setTimeout(r, 300));
 eq(mgr3.get("draft").status, "done", "the quick draft is built");
-eq(calls.build.at(-1), { subject: "physics", chapters: ["2"], sizes: { p2: 10, p4: 40, p6: 10 }, method: true, unseen: true }, "what the builder is asked for");
+eq(calls.build.at(-1), { subject: "physics", chapters: ["2"], sizes: { p2: 10, p4: 40, p6: 10 }, method: true, unseen: true, note: "Don't include P = I²R: students haven't used it yet." }, "what the builder is asked for (the note trimmed)");
+eq(calls.aiSend[0].spec.note, "Don't include P = I²R: students haven't used it yet.", "the AI job gets the teacher's note");
 eq(calls.aiSend.length, 1, "the AI job is sent once");
 eq(calls.aiSend[0].draft.method, { bank: "physics-p6", id: "m1" }, "with the draft, so the method question is kept out of it");
 eq(mgr3.get("aibuild").status, "done", "the AI result arrives (polled)");
@@ -184,13 +187,20 @@ m2.set("subject", "chemistry");
 const mgr2 = T.createTaskManager(def.tasks, { getAnswers: () => m2.answers });
 mgr2.start("catalog"); await new Promise((r) => setTimeout(r, 50));
 m2.next(); m2.next();
-eq(m2.fields().map((f) => f.name), ["p2", "p4", undefined], "chemistry has no Paper 6 here");
+eq(m2.fields().map((f) => f.name), ["p2", "p4", "note", undefined], "chemistry has no Paper 6 here");
 m2.set("p6", 20); m2.set("method", true);
 m2.next(); m2.next(); m2.next(); m2.next(); m2.next();
 await def.onFinish(m2.answers, { tasks: { result: () => null, usable: () => false } });
 eq(calls.finish.at(-1).sizes, { p2: 0, p4: 40, p6: 0 }, "hidden papers are not built");
 eq(calls.finish.at(-1).method, false, "no method question without Paper 6");
 
+eq(B.noteOf({ note: "x".repeat(500) }).length, 400, "a note is cut at the AI job's limit of 400 characters");
+eq(B.noteOf({}), "", "no note, no text");
+{
+  const off = W.createMachine(def);
+  off.set("subject", "physics"); off.set("ai", false);
+  eq(def.steps.find((s) => s.id === "size").fields.find((f) => f.name === "note").show(off.answers), false, "the note is hidden when the AI is off");
+}
 eq(B.methodMarksOf({ marks: [8, 6, 7] }), 7, "typical method marks is the middle one");
 eq(B.methodMarksOf({ marks: [] }), 0, "none means 0");
 
