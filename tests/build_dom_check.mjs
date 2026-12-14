@@ -295,7 +295,7 @@ await page.locator(".wiz").getByLabel(/Let the AI choose/).check();
 await page.click(".wiz-next");
 await page.click(".wiz-next");                                   // title
 // (no sitting screen here: this Paper 4 test holds no reserved question, so nothing is sent to the AI that students could have seen)
-eq(await page.locator(".wiz-title").innerText(), "Rewrites we already have", "no reserved question in the draft, so the sitting screen is skipped");
+eq(await page.locator(".wiz-title").innerText(), "Alternative questions we already have", "no reserved question in the draft, so the sitting screen is skipped");
 // Extra versions with new numbers: first the rewrites already on file, side by side with the originals, then the shuffle plan.
 await page.waitForSelector(".wiz-title:has-text('Alternative questions we already have')");
 await page.waitForSelector(".wiz-fields .alt-side", { timeout: 30000 });
