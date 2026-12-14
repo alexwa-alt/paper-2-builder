@@ -217,6 +217,8 @@ eq(B.firstLookMs(180000, 30000), 144000, "a long job is not polled early");
   eq(opts.map((o) => o.value), ["2", "2.1", "2.2", "3"], "a unit, then its subtopics, then the next unit");
   eq(opts.map((o) => o.group), ["2 Thermal", "2 Thermal", "2 Thermal", "3 Waves"], "grouped by unit");
   eq(opts[0].label, "Whole unit: Thermal", "the whole unit is a choice of its own");
+  const sup = B.topicOptions([{ num: "5", title: "Nuclear", count: 14, by: { p2: 8, p4: 6, p6: 0 }, sections: [{ code: "5.1", title: "Atom", count: 3, by: { p2: 3, p4: 0, p6: 0 } }] }]);
+  eq(sup.map((o) => o.description), ["14 questions (Paper 2: 8, Paper 4: 6)", "3 questions (Paper 2 only)"], "each choice shows its total over all the papers, and where they are");
   eq(B.topicsText(["2", "2.1", "2.2"]), "1 whole unit and 2 subtopics", "what was chosen, in words");
   eq(B.topicsText(["2.1"]), "1 subtopic", "one subtopic");
   eq(B.topicsText(["2", "3"]), "2 whole units", "whole units only");

@@ -382,7 +382,14 @@
     if (state.review) await exitReview(false);
     if (!state.subject || state.subject.key !== subjectKey) await chooseSubject(subjectKey);
     for (const b of state.available) if (!state.cache[b.key]) await loadBank(b);
-    if (!treeKey || !state.cache[treeKey]) buildUnitTree();
+    useFullTree();
+  }
+  // Build the topic list from the paper with the most topics (the three papers' questions are then drawn through it).
+  function useFullTree() {
+    const banks = PAPER_KINDS.map(bankForKind).filter((b) => b && state.cache[b.key]);
+    if (!banks.length) { if (!treeKey || !state.cache[treeKey]) buildUnitTree(); return; }
+    const rich = banks.reduce((a, b) => (liveSections(b.key).length > liveSections(a.key).length ? b : a), banks[0]);
+    if (wizardTreeKey !== rich.key || treeKey !== rich.key) { wizardTreeKey = rich.key; buildUnitTree(); }
   }
   // Tick the topics in the builder's topic list: a list of unit numbers ("2": the whole unit) and/or subtopic codes ("2.1"), or
   // null for the whole syllabus.
@@ -400,13 +407,30 @@
   async function buildCatalog(subjectKey) {
     await buildReady(subjectKey);
     const data = state.cache[treeKey];
-    const counts = {};
-    data.questions.forEach((q) => { if (!q.reserved || state.staff) counts[q.effSection] = (counts[q.effSection] || 0) + 1; });
+    // What each subtopic holds in ALL the subject's papers (not just the one browsed): the tree's own sections, each matched to the
+    // same topic in the other papers exactly as the builder will draw them.
+    const papers = PAPER_KINDS.map((k) => ({ k, bank: bankForKind(k) })).filter((p) => p.bank && state.cache[p.bank.key]);
+    const perBank = papers.map((p) => {
+      const c = {};
+      state.cache[p.bank.key].questions.forEach((q) => { if (!q.reserved || state.staff) c[q.effSection] = (c[q.effSection] || 0) + 1; });
+      return { ...p, counts: c };
+    });
+    const holds = (code) => {
+      const by = {};
+      for (const p of perBank) {
+        const codes = mapCodes(treeKey, p.bank.key, [code]);
+        by[p.k] = [...codes].reduce((n, c) => n + (p.counts[c] || 0), 0);
+      }
+      return by;
+    };
+    const sum = (by) => Object.values(by).reduce((n, x) => n + x, 0);
     const chapters = data.chapters.map((ch) => {
       const secs = liveSections(treeKey).filter((x) => String(x.chapter) === String(ch.num));
-      return { num: String(ch.num), title: ch.title, count: secs.reduce((n, x) => n + (counts[x.code] || 0), 0), live: secs.length,
-        sections: secs.map((x) => ({ code: x.code, title: x.title, count: counts[x.code] || 0 })).filter((x) => x.count) };
-    }).filter((c) => c.live).map(({ live, ...c }) => c);
+      const sections = secs.map((x) => { const by = holds(x.code); return { code: x.code, title: x.title, count: sum(by), by }; }).filter((x) => x.count);
+      const by = {};
+      for (const k of PAPER_KINDS) by[k] = sections.reduce((n, x) => n + (x.by[k] || 0), 0);
+      return { num: String(ch.num), title: ch.title, count: sum(by), by, live: secs.length, sections };
+    }).filter((c) => c.live && c.count).map(({ live, ...c }) => c);
     const variants = !!(state.staff && window.Vault && Vault.unlocked && state.subject.banks.some((b) => AltAI.BANKS.includes(b.key)));   // the AI can rewrite questions of this subject
     return { chapters, variants, papers: Object.fromEntries(PAPER_KINDS.map((k) => [k, !!bankForKind(k)])) };
   }
@@ -414,6 +438,7 @@
   function buildSupply(subjectKey, chapters) {
     const none = { p2: 0, p4: 0, p6: 0, method: { count: 0, marks: [] } };
     if (!state.subject || state.subject.key !== subjectKey || !treeKey) return none;
+    useFullTree();
     buildTick(chapters);
     const out = { ...none, method: { count: 0, marks: [] } };
     for (const k of PAPER_KINDS) {
@@ -2220,7 +2245,10 @@
   // ---- the topic picker (End-of-unit test): the left panel's tree, with its own ticks. It lists the topics of the
   // paper being built (the paper being browsed); other papers are matched to it by title (UnitTest.matchTopic).
   let treeKey = null;                                   // the bank the tree was built from
-  const treeBank = () => state.bank;
+  // The topic list is built from the paper being browsed, except while the Build a test wizard runs: then from the paper with the
+  // fullest syllabus, so every unit can be chosen (Paper 6 has no radioactivity or space, but Papers 2 and 4 do).
+  let wizardTreeKey = null;
+  const treeBank = () => (wizardTreeKey && state.available.find((b) => b.key === wizardTreeKey)) || state.bank;
   const unitTicked = () => [...document.querySelectorAll("#u-topics [data-usec]:checked")].map((b) => b.dataset.usec);
 
   // Sections that have questions, by chapter, for one bank.
@@ -2353,6 +2381,7 @@
   // Called when the bank changes: the paper radios follow the paper being browsed, the tree is rebuilt.
   function setupUnitBox() {
     const first = prefsFor !== state.subject.key;
+    wizardTreeKey = null;                       // the page is being browsed again: its own paper's topics
     let prefs = {};
     if (first) { try { prefs = JSON.parse(recall(prefsKey())) || {}; } catch { prefs = {}; } }
     if (first) { treeKey = null; prefsFor = state.subject.key; }

@@ -55,9 +55,14 @@
   }
   // The typical size of the method questions on offer (the middle one), to add to the total.
   // The topic list: each unit with a "whole unit" choice and its subtopics under it (values "2" and "2.1").
+  // "14 questions (Paper 2: 8, Paper 4: 6)": the total over all the papers, then where they are.
+  const holdsText = (x) => {
+    const parts = PAPERS.filter((p) => x.by && x.by[p.key]).map((p) => `${p.name}: ${x.by[p.key].toLocaleString()}`);
+    return plural(x.count, "question") + (parts.length > 1 ? ` (${parts.join(", ")})` : parts.length === 1 ? ` (${parts[0].split(":")[0]} only)` : "");
+  };
   const topicOptions = (chapters) => chapters.flatMap((c) => [
-    { value: String(c.num), group: `${c.num} ${c.title}`, label: `Whole unit: ${c.title}`, description: plural(c.count, "question") },
-    ...(c.sections || []).map((s) => ({ value: s.code, group: `${c.num} ${c.title}`, label: `${s.code} ${s.title}`, description: plural(s.count, "question") })),
+    { value: String(c.num), group: `${c.num} ${c.title}`, label: `Whole unit: ${c.title}`, description: holdsText(c) },
+    ...(c.sections || []).map((s) => ({ value: s.code, group: `${c.num} ${c.title}`, label: `${s.code} ${s.title}`, description: holdsText(s) })),
   ]);
   // What was chosen, in words: "2 units and 3 subtopics".
   const topicsText = (values) => {

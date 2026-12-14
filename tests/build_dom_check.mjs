@@ -79,6 +79,8 @@ await page.click(".wiz-next");
 eq(await vis(page, ".wiz-field-error:not([hidden])"), true, "some topics needs a topic");
 const labels = await page.locator(".wiz-option").allInnerTexts();
 if (!labels.some((t) => /Motion/i.test(t))) problems.push(`topic list should include Motion: ${labels.join(" | ")}`);
+ok(labels.some((t) => /Whole unit: (Nuclear|Space|Radioactiv)/i.test(t)), `units that Paper 6 lacks (nuclear, space) can still be chosen: ${labels.filter((t) => /Whole unit/.test(t)).join(" | ")}`);
+ok(labels.some((t) => /Paper 2: \d+, Paper 4: \d+/.test(t)), "each topic shows its questions over all the papers");
 // Subtopics: each unit has a heading, a "whole unit" choice and its subtopics under it.
 ok((await page.locator(".wiz-group-head").count()) >= 2, "the topic list is grouped by unit");
 ok(labels.some((t) => /Whole unit/.test(t)), "each unit can be chosen whole");
@@ -161,7 +163,11 @@ eq(await page.locator(".wiz-title").innerText(), "Ready", "summary");
 await page.click(".wiz-next");                                   // Finish
 await page.waitForSelector(".wiz-title:has-text('Your paper is ready')", { timeout: 30000 });
 ok(/AI-improved paper/.test(await page.locator(".wiz").innerText()), "the AI's paper is in the panel");
-for (const label of ["Download as PDF", "Download as Word", "Make a Kahoot quiz"]) ok(await page.getByText(label).first().isVisible(), `the last screen offers: ${label}`);
+for (const label of ["Download as PDF", "Download as Word", "Make a Kahoot quiz"]) {
+  // The Kahoot button appears a moment after the paper is placed (the page updates it once the questions are drawn).
+  const shown = await page.getByText(label).first().waitFor({ state: "visible", timeout: 8000 }).then(() => true, () => false);
+  ok(shown, `the last screen offers: ${label}`);
+}
 // Download as Word without the reserved-questions pop-up, because we said it is just for us. (The Word library comes from
 // the internet, which this test blocks, so the builder is replaced by one that records what it was asked to build.)
 await page.evaluate(() => { window.__word = null; PaperWord.build = async (sections, o) => { window.__word = { sections: sections.length, title: o.title }; }; });
