@@ -31,3 +31,8 @@ def test_build_wizard_definition():
 @pytest.mark.skipif(not _have_playwright(), reason="Node.js with Playwright is not installed")
 def test_build_wizard_in_a_browser():
     _run("build_dom_check.mjs", 240)
+
+
+@pytest.mark.skipif(not _have_playwright(), reason="Node.js with Playwright is not installed")
+def test_topic_list_counts_every_paper_even_when_paper_6_is_showing():
+    _run("topics_all_papers_dom_check.mjs", 240)
