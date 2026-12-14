@@ -2,6 +2,7 @@
 optional table, then bold A-D options; greyscale, no question number), so the website and its PDF builder need
 no changes to show it."""
 import html
+import re
 import io
 from pathlib import Path
 
@@ -127,6 +128,35 @@ def work_html(marks):
     return f'<div style="height:{pt}pt"></div>'
 
 
+# A lead-in such as "Underline the two scalar quantities in the list below." / "Choose words from the list:" ends where the
+# list of options starts. Cambridge prints the options on their own line, in bold, under the instruction.
+_LIST_INTRO = re.compile(
+    r"^(?P<lead>.*?\b(?:(?:in|from|using|with) (?:the|this) (?:list|box|words?|options?|terms?)(?: below| above| given)?"
+    r"|(?:the )?following(?: (?:words?|terms?|quantities|quantity|options?|list))?|list below)\s*[.:])\s*(?P<rest>\S.*)$",
+    re.S | re.I)
+
+
+def text_html(text):
+    """A part's text as paragraphs: blank lines and line breaks start new paragraphs, and the options that follow a
+    'from the list below' instruction go on a new line, in bold."""
+    e = html.escape
+    paras = [x.strip() for x in re.split(r"\n+", text or "") if x.strip()] or [""]
+    out = []
+    for i, para in enumerate(paras):
+        m = _LIST_INTRO.match(para) if len(para) > 0 else None
+        if m and i == len(paras) - 1 and m.group("rest").count(" ") >= 1 and "\n" not in m.group("rest"):
+            out.append(f"<p>{e(m.group('lead'))}</p><p><b>{e(m.group('rest'))}</b></p>")
+        elif i > 0 and _LIST_INTRO_END.search(paras[i - 1]) and i == len(paras) - 1:
+            out.append(f"<p><b>{e(para)}</b></p>")
+        else:
+            out.append(f"<p>{e(para)}</p>")
+    return "".join(out)
+
+
+_LIST_INTRO_END = re.compile(
+    r"(?:\b(?:list|box|words?|options?|terms?)(?: below| above| given)?|following(?: \w+)?)\s*[.:]$", re.I)
+
+
 def structured_html(q, figure_names):
     """HTML for a structured question; figure_names[k] is the archive name of Fig. k+1's PNG (with its width)."""
     e = html.escape
@@ -137,7 +167,7 @@ def structured_html(q, figure_names):
     previous = ""
     for p in q["parts"]:
         fig = p.get("figure") or 0
-        body = [f"<p>{e(p['text'])}</p>"]
+        body = [text_html(p["text"])]
         fig_html = ""
         if fig and fig not in shown and fig <= len(figure_names):
             name, w_mm = figure_names[fig - 1]

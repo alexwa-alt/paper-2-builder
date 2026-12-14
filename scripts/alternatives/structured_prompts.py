@@ -25,6 +25,9 @@ The rewritten question must be a complete, ready-to-print question and mark sche
   with at most 8 data rows.
 - A figure may only be one of the kinds you are offered (graph, grid, circuit, scale); never describe a figure that cannot be \
   drawn from numbers. If the original needs a picture you cannot give as such a figure, it is NOT applicable.
+- When a part asks students to choose, underline, circle or tick from a list of words or quantities, end the instruction with the \
+sentence that introduces the list, then put the options on a NEW LINE under it (a line break in `text`), separated by spaces. \
+They are printed in bold.
 - Write complete text. Never abbreviate with '...'. Use powers and subscripts with braces: m/s^{{2}}, 10^{{3}}, H_{{2}}O. No LaTeX.
 - `changed`: list each value or setting you changed, for the teacher.
 - First decide `applicable`: false if the task below cannot be done without breaking the physics/chemistry/biology or the marks. \
