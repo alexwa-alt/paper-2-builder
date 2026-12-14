@@ -304,7 +304,7 @@ await page.click(".wiz-next");
 await page.click(".wiz-next");                                   // title
 await page.click(".wiz-next");                                   // sitting (decide at download)
 // Extra versions with new numbers: first the rewrites already on file, side by side with the originals, then the shuffle plan.
-await page.waitForSelector(".wiz-title:has-text('Rewrites we already have')");
+await page.waitForSelector(".wiz-title:has-text('Alternative questions we already have')");
 await page.waitForSelector(".wiz-fields .alt-side", { timeout: 30000 });
 ok((await page.locator(".wiz-fields .alt-side .alt-left .alt-orig").count()) >= 1, "each question shows its original on the left");
 ok((await page.locator(".wiz-fields .alt-side .alt-right .alt-variant").count()) >= 1, "and the rewrite on the right");
@@ -329,10 +329,10 @@ await page.click("text=Use the quick draft instead");
 await page.waitForSelector(".wiz-gate", { state: "detached" });
 ok(/quick draft/i.test(await page.locator(".wiz-fields").innerText()), "the escape keeps the quick draft");
 await page.click(".wiz-next");
-await page.waitForSelector(".wiz-title:has-text('Rewritten questions')");
+await page.waitForSelector(".wiz-title:has-text('Alternative questions')");
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 90000 });    // the top-up finishes
 const rw = normalise(await page.locator(".wiz-fields").innerText());
-if (!/Rewrites ready/.test(rw)) problems.push(`the rewrites screen should report: ${rw}`);
+if (!/Alternative questions ready/.test(rw)) problems.push(`the alternative questions screen should report: ${rw}`);
 const altJobs = await page.evaluate(() => window.__alt);
 ok(altJobs.length >= 1 && altJobs.every((j) => j.kind === "alternatives" && j.items.every((it) => it.kinds[0] === "numbers" && it.want === 1)), `rewrite jobs should ask for new numbers: ${JSON.stringify(altJobs).slice(0, 200)}`);
 await page.click(".wiz-next");
