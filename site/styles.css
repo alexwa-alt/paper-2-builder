@@ -832,10 +832,12 @@ body.hub-open { overflow: hidden; }
 .wiz-custom .alt-pics .alt-pic { max-width: 100%; }
 
 /* Build a test wizard: the final preview (every question side by side with its mark scheme) */
-.wiz-final .preview-q { margin: 0 0 1rem; }
+.wiz-final .preview-q { width: 100%; margin: 0 0 1rem; }   /* the base card is capped at 820px: here it fills the wide screen */
 .wiz-final .alt-side { padding: .5rem .75rem 1rem; background: var(--panel); }
 .wiz-final .alt-pic { max-width: 100%; width: 100%; display: block; }
 .wiz-final .alt-side { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .wiz-final .alt-side { grid-template-columns: 1fr; } }
+.wiz-final .alt-left { position: static; max-height: none; overflow: visible; }   /* bigger pages: scroll the whole screen, not a box inside it */
 
 /* The final check: Accept / Change under each question, and the picker of other questions */
 .wiz-choose { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; padding: .4rem .75rem; border-bottom: 1px solid var(--line); }
