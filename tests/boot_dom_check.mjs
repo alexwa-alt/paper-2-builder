@@ -65,6 +65,20 @@ ok(await page.locator("#land-students").isVisible(), "when it goes the landing s
 await page.click("#land-students");
 await page.waitForSelector("#splash:not([hidden]), #banks [data-bank]", { timeout: 30000 });
 ok(errors.length === 0, `no page errors: ${errors.join("; ")}`);
+// Dark mode: a visitor whose system is set to dark gets a dark loading screen (not a white flash); light stays light.
+for (const [scheme, want] of [["dark", { bg: "rgb(17, 21, 28)", ink: "rgb(228, 233, 240)", spin: "rgb(143, 168, 255)" }],
+                              ["light", { bg: "rgb(245, 247, 251)", ink: "rgb(27, 36, 51)", spin: "rgb(42, 73, 160)" }]]) {
+  const c = await browser.newContext({ viewport: { width: 900, height: 700 }, colorScheme: scheme });
+  const p = await c.newPage();
+  await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  await p.route("**/data/manifest.json", async (r) => { await new Promise((x) => setTimeout(x, 4000)); r.continue(); });
+  await p.goto(URL, { waitUntil: "commit" });
+  await p.waitForSelector("#boot", { state: "visible", timeout: 5000 });
+  const got = await p.evaluate(() => { const s = (e, k) => getComputedStyle(document.querySelector(e))[k];
+    return { bg: s("#boot", "backgroundColor"), ink: s("#boot", "color"), spin: s(".boot-spin", "borderTopColor") }; });
+  eq(got, want, `the loading screen's colours in ${scheme} mode`);
+  await c.close();
+}
 await browser.close();
 server.close();
 console.log(JSON.stringify({ problems }));

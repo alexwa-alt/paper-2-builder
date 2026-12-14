@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
 <style>
 /* The loading screen: plain HTML and CSS, so it shows at once, before any script or stylesheet has arrived. app.js removes it. */
 .boot { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 1.5rem; text-align: center;
@@ -18,6 +19,12 @@
 .boot p { margin: 0; color: #5a6578; line-height: 1.5; }
 .boot-spin { width: 3rem; height: 3rem; margin: 0 auto; border: .35rem solid #d6dce8; border-top-color: #2a49a0; border-radius: 50%; animation: boot-spin 1s linear infinite; }
 @keyframes boot-spin { to { transform: rotate(360deg); } }
+/* Same dark colours as the rest of the site (styles.css), so a dark-mode visitor is not met with a white screen. */
+@media (prefers-color-scheme: dark) {
+  .boot { background: #11151c; color: #e4e9f0; }
+  .boot p { color: #9aa5b5; }
+  .boot-spin { border-color: #2d3644; border-top-color: #8fa8ff; }
+}
 @media (prefers-reduced-motion: reduce) { .boot-spin { animation-duration: 3s; } .boot { transition: none; } }
 </style>
 <link rel="stylesheet" href="styles.css">
