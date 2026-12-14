@@ -164,13 +164,18 @@ eq(calls.vsend.length, 2, "as one extra request");
 eq(def.tasks.topup.startAfter, ["aibuild"], "(it follows the AI build)");
 const ctx = { tasks: { result: (k) => mgr3.result(k), usable: (k) => mgr3.usable(k) } };
 function ctx2() { return ctx; }
-const joinNote = def.steps.find((s) => s.id === "join").fields[0].text(m.answers, ctx);
+// The join screen draws into the page, so give Node a tiny stand-in DOM and read back all the text it wrote.
+globalThis.document = { createElement: (tag) => ({ tag, kids: [], set textContent(v) { this.kids = v === "" ? [] : [String(v)]; }, setAttribute() {}, append(...k) { this.kids.push(...k); } }), createTextNode: (t) => String(t) };
+const textOfNode = (n) => (typeof n === "string" ? n : n.kids.map(textOfNode).join(n.tag === "li" ? "" : " ")) + (typeof n !== "string" && ["p", "li"].includes(n.tag) ? "\n" : "");
+const joinText = (c) => { const box = document.createElement("div"); const r = joinStep0.fields[0].render(box, c); r.update(); return textOfNode(box); };
+const joinStep0 = def.steps.find((s) => s.id === "join");
+const joinNote = joinText(ctx);
 if (!/1 question swapped/.test(joinNote) || !/US\$0.06/.test(joinNote)) problems.push(`join screen should show the swaps and cost: ${joinNote}`);
 const joinStep = def.steps.find((s) => s.id === "join");
 const changedCtx = (changes, swaps) => ({ tasks: { result: () => ({ ok: true, swaps, concerns: [], changes }) } });
-const differs = joinStep.fields[0].text(m.answers, changedCtx({ added: ["physics-p4/p4-431", "physics-p4/p4-570"], dropped: ["physics-p4/p4-402", "physics-p4/p4-434"] }, []));
+const differs = joinText(changedCtx({ added: ["physics-p4/p4-431", "physics-p4/p4-570"], dropped: ["physics-p4/p4-402", "physics-p4/p4-434"] }, []));
 if (!/differs from the quick draft: 2 questions new \(p4-431, p4-570\), 2 questions dropped \(p4-402, p4-434\)/.test(differs) || /kept the questions/.test(differs)) problems.push(`the AI screen should say the paper differs even when the AI lists no swaps: ${differs}`);
-const same = joinStep.fields[0].text(m.answers, changedCtx({ added: [], dropped: [] }, []));
+const same = joinText(changedCtx({ added: [], dropped: [] }, []));
 if (!/kept the questions in the quick draft/.test(same)) problems.push(`and say it kept them only when it really did: ${same}`);
 mgr3.start("topup");                                   // the screen's own start changes nothing
 await new Promise((r) => setTimeout(r, 300));

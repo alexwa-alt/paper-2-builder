@@ -751,6 +751,14 @@ body.wizard-open { overflow: hidden; }
 .wiz-toggle { display: flex; gap: .6rem; align-items: center; cursor: pointer; }
 .wiz-note { margin: 0; padding: .7rem .9rem; border-radius: var(--radius); background: var(--bg); border-left: 4px solid var(--accent); }
 .wiz-note.is-warn { border-left-color: #b26a00; }
+.wiz-draft-lead { margin: 0 0 .6rem; font-weight: 700; }
+.wiz-draft-table { border-collapse: collapse; width: 100%; max-width: 34rem; margin: 0 0 .75rem; }
+.wiz-draft-table th, .wiz-draft-table td { padding: .45rem .7rem; border-bottom: 1px solid var(--rule); text-align: left; }
+.wiz-draft-table thead th { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.wiz-draft-table td { text-align: right; font-variant-numeric: tabular-nums; }
+.wiz-draft-table thead th:not(:first-child) { text-align: right; }
+.wiz-draft-time { margin: 0 0 .6rem; }
+.wiz-draft-notes { margin: 0 0 .6rem; padding-left: 1.2rem; display: grid; gap: .25rem; }
 .wiz-summary { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.25rem; margin: 0; }
 .wiz-summary dt { color: var(--muted); }
 .wiz-summary dd { margin: 0; font-weight: 600; }

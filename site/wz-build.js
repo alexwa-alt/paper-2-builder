@@ -516,12 +516,34 @@
           help: (a, ctx) => (aiUseful(a) ? "This is what the conventional builder made. The AI is improving it in the background; you will see what it changed next." : "This is what the conventional builder made."),
           needs: ["draft"],
           fields: [{
-            type: "note",
-            text: (a, ctx) => {
-              const d = ctx && ctx.tasks && ctx.tasks.result("draft");
-              if (!d) return "";
-              const pv = host.preview();
-              return [d.message, ...pv.lines, pv.minutes ? `Time allowed: about ${pv.minutes} minutes.` : ""].filter(Boolean).join("\n");
+            type: "custom",
+            // A short heading, a table with a row for each paper, the time, then any notes, instead of one long block of text.
+            render(box, ctx) {
+              const add = (tag, attrs, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (k === "text") n.textContent = v; else n.setAttribute(k, v); } n.append(...kids); return n; };
+              const fill = () => {
+                box.textContent = "";
+                const d = ctx && ctx.tasks && ctx.tasks.result("draft");
+                if (!d) return;
+                const pv = host.preview(), rows = pv.rows || [];
+                // the builder's message is a run of sentences: the first says what was built, the rest are notes
+                const sentences = String(d.message || "").split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
+                const tail = /^Questions you add now go into the test\.?$/, undo = /^Undo goes back/;
+                const lead = sentences.shift() || "";
+                const notes = sentences.filter((x) => !tail.test(x) && !undo.test(x));
+                const colon = lead.indexOf(": ");
+                box.append(add("p", { class: "wiz-draft-lead", text: (colon > 0 && rows.length ? lead.slice(0, colon) : lead).replace(/\.$/, "") }));
+                if (rows.length) {
+                  const hasMarks = rows.some((r) => r.marks != null);
+                  const head = add("tr", {}, ...["Paper", "Questions", ...(hasMarks ? ["Marks"] : []), "Topics"].map((t) => add("th", { scope: "col", text: t })));
+                  const body = rows.map((r) => add("tr", {}, add("th", { scope: "row", text: r.label }), add("td", { text: String(r.questions) }), ...(hasMarks ? [add("td", { text: r.marks == null ? "–" : String(r.marks) })] : []), add("td", { text: String(r.topics) })));
+                  box.append(add("table", { class: "wiz-draft-table" }, add("thead", {}, head), add("tbody", {}, ...body)));
+                }
+                if (pv.minutes) box.append(add("p", { class: "wiz-draft-time" }, add("strong", { text: "Time allowed: " }), document.createTextNode(`about ${pv.minutes} minutes`)));
+                if (notes.length) box.append(add("ul", { class: "wiz-draft-notes" }, ...notes.map((x) => add("li", { text: x }))));
+                box.append(add("p", { class: "muted small", text: "Questions you add now go into the test." }));
+              };
+              fill();
+              return { update: fill };
             },
           }],
         },
@@ -535,22 +557,29 @@
           gate: { escape: { label: "Use the quick draft instead", run: (ctx) => ctx.set("use", "draft") }, waitLabel: "Waiting for the AI…" },
           fields: [
             {
-              type: "note",
-              text: (a, ctx) => {
-                const r = ctx && ctx.tasks && ctx.tasks.result("aibuild");
-                if (!r || r.skipped) return "You are using the quick draft.";
-                const n = (r.concerns || []).length, sw = r.swaps || [];
-                const lines = [n ? `The AI found ${plural(n, "concern")} and handled ${n === 1 ? "it" : "them"}.` : "The AI found no give-aways or overlaps."];
-                // The AI builds a fresh paper from a wider shortlist, so compare it with the quick draft rather than trusting its swap list.
-                const short = (k) => String(k).split("/").pop(), ch = r.changes;
-                const added = ch ? ch.added : [], dropped = ch ? ch.dropped : [];
-                if (added.length || dropped.length) {
-                  lines.push(`The AI's paper differs from the quick draft: ${plural(added.length, "question")} new${added.length ? ` (${added.map(short).join(", ")})` : ""}, ${plural(dropped.length, "question")} dropped${dropped.length ? ` (${dropped.map(short).join(", ")})` : ""}.`);
-                  if (sw.length) lines.push(...sw.map((x) => "• " + x));
-                } else if (sw.length) lines.push(`${plural(sw.length, "question")} swapped from the quick draft:`, ...sw.map((x) => "• " + x));
-                else lines.push(ch ? "It kept the questions in the quick draft and checked their order." : "It checked the order of the paper.");
-                if (typeof r.cost === "number") lines.push(`This cost about US$${r.cost.toFixed(2)}${r.took ? ` and took about ${plural(Math.max(1, Math.round(r.took / 60000)), "minute")}` : ""}.`);
-                return lines.join("\n");
+              type: "custom",
+              // Split into parts: what the AI found, what changed (as a list) and what it cost, instead of one block of text.
+              render(box, ctx) {
+                const add = (tag, attrs, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (k === "text") n.textContent = v; else n.setAttribute(k, v); } n.append(...kids); return n; };
+                const fill = () => {
+                  box.textContent = "";
+                  const r = ctx && ctx.tasks && ctx.tasks.result("aibuild");
+                  if (!r || r.skipped) { box.append(add("p", { class: "wiz-note is-info", text: "You are using the quick draft." })); return; }
+                  const n = (r.concerns || []).length, sw = r.swaps || [];
+                  box.append(add("p", { class: "wiz-draft-lead", text: n ? `The AI found ${plural(n, "concern")} and handled ${n === 1 ? "it" : "them"}.` : "The AI found no give-aways or overlaps." }));
+                  // The AI builds a fresh paper from a wider shortlist, so compare it with the quick draft rather than trusting its swap list.
+                  const short = (k) => String(k).split("/").pop(), ch = r.changes;
+                  const added = ch ? ch.added : [], dropped = ch ? ch.dropped : [];
+                  const swapList = () => add("ul", { class: "wiz-draft-notes" }, ...sw.map((x) => add("li", { text: String(x).replace(/^•\s*/, "") })));
+                  if (added.length || dropped.length) {
+                    box.append(add("p", { text: `The AI's paper differs from the quick draft: ${plural(added.length, "question")} new${added.length ? ` (${added.map(short).join(", ")})` : ""}, ${plural(dropped.length, "question")} dropped${dropped.length ? ` (${dropped.map(short).join(", ")})` : ""}.` }));
+                    if (sw.length) box.append(swapList());
+                  } else if (sw.length) box.append(add("p", { text: `${plural(sw.length, "question")} swapped from the quick draft:` }), swapList());
+                  else box.append(add("p", { text: ch ? "It kept the questions in the quick draft and checked their order." : "It checked the order of the paper." }));
+                  if (typeof r.cost === "number") box.append(add("p", { class: "muted small", text: `This cost about US$${r.cost.toFixed(2)}${r.took ? ` and took about ${plural(Math.max(1, Math.round(r.took / 60000)), "minute")}` : ""}.` }));
+                };
+                fill();
+                return { update: fill };
               },
             },
             {
