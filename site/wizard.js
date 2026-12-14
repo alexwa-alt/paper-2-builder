@@ -25,7 +25,7 @@
        id: "size",                       // unique inside the wizard
        title: "How big should it be?",   // the big heading
        help: "Plain-English sentence or two explaining the screen.",   // string, or function(answers)
-       skip: (answers) => boolean,       // optional: true hides this screen (and it is left out of "Step 2 of 5")
+       skip: (answers, tasks) => boolean, // optional (tasks.result(key) gives a background task's result): true hides this screen (and it is left out of "Step 2 of 5")
        fields: [ field, ... ],           // or function(answers) returning them
        validate: (answers) => message | [message, ...] | [{name, message}] | null   // optional extra check
      }
@@ -115,7 +115,8 @@
     let current = 0;
     let history = [];                 // indexes of the screens already passed, so Back returns to them exactly
 
-    const skipped = (i) => isFn(steps[i].skip) && !!steps[i].skip(answers);
+    let taskView = null;              // set by open(): lets a screen's skip() look at background task results (second argument)
+    const skipped = (i) => isFn(steps[i].skip) && !!steps[i].skip(answers, taskView);
     const firstOpen = () => { for (let i = 0; i < steps.length; i++) if (!skipped(i)) return i; return 0; };
     const nextOpen = (from) => { for (let i = from + 1; i < steps.length; i++) if (!skipped(i)) return i; return -1; };
 
@@ -226,6 +227,7 @@
       canGoBack() { return history.length > 0; },
       isLast() { return nextOpen(current) < 0; },
       isFirst() { return !history.length; },
+      setTaskView(v) { taskView = v; },
       /* Where we are among the screens that will actually be shown given the answers so far. */
       position() {
         const shown = steps.map((s, i) => i).filter((i) => i === current || !skipped(i));
@@ -282,6 +284,7 @@
     if (def.tasks && !Tasks) throw new Error("This wizard has background tasks, so wiztasks.js must be loaded before wizard.js.");
     const manager = def.tasks ? Tasks.createTaskManager(def.tasks, { getAnswers: () => machine.answers, save: () => save() }) : null;
 
+    if (manager) machine.setTaskView({ result: (k) => manager.result(k) });
     const id = ++uid;
     const previousFocus = document.activeElement;
     const titleId = `wiz-title-${id}`;
