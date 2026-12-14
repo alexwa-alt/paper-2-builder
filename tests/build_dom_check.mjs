@@ -162,7 +162,7 @@ await shot(page, "method");
 await page.click(".wiz-next");
 await page.waitForSelector(".wiz-title:has-text('Your quick draft')");
 const pv = normalise(await page.locator(".wiz-fields").innerText());
-if (!/Paper 2: 10 questions/.test(pv) || !/Time allowed/.test(pv)) problems.push(`the draft screen should describe the paper: ${pv}`);
+if (!/Paper 2\s+10\b/.test(pv) || !/Time allowed/.test(pv)) problems.push(`the draft screen should describe the paper: ${pv}`);
 await shot(page, "draft");
 await page.click(".wiz-next");
 await page.waitForSelector(".wiz-gate");                         // the AI is still working: the screen waits

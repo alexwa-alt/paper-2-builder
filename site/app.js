@@ -587,16 +587,17 @@
   // The quick draft as it stands in the panel: a line for each paper, and the exam time.
   function wizardPreview() {
     const secs = aiParts().filter((p) => p.ids.length);
-    const lines = secs.map((p) => {
+    const rows = secs.map((p) => {
       const qs = p.ids.map((id) => bankQuestion(p.bank.key, id)).filter(Boolean);
-      const marks = PaperPDF.totalMarks(qs, bankKind(p.bank));
-      return `${p.bank.label}: ${plural(qs.length, "question")}${p.bank.kind === "mcq" ? "" : `, ${marks} marks`}, from ${plural(new Set(qs.map((q) => q.effSection.split(".")[0])).size, "topic")}`;
+      return { label: p.bank.label, questions: qs.length, marks: p.bank.kind === "mcq" ? null : PaperPDF.totalMarks(qs, bankKind(p.bank)),
+        topics: new Set(qs.map((q) => q.effSection.split(".")[0])).size };
     });
+    const lines = rows.map((r) => `${r.label}: ${plural(r.questions, "question")}${r.marks == null ? "" : `, ${r.marks} marks`}, from ${plural(r.topics, "topic")}`);
     const minutes = Timing.minutesForSections(secs.map((p) => {
       const qs = p.ids.map((id) => bankQuestion(p.bank.key, id)).filter(Boolean);
       return { bank: p.bank, count: qs.length, marks: PaperPDF.totalMarks(qs, bankKind(p.bank)) };
     }));
-    return { lines, minutes };
+    return { lines, rows, minutes };
   }
   // Leave the chosen paper in the panel: the AI's questions (with the method question put back on the end) or the quick
   // draft that is already there. Undo in the panel goes back to the quick draft.
