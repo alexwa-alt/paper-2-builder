@@ -3206,6 +3206,30 @@
     return state.subjects.find((s) => s.banks.some((b) => b.key === key));
   }
 
+  // The loading screen (the #boot block in index.html) stays up until start-up has finished, with a line saying how far it is.
+  const boot = (() => {
+    const el = document.getElementById("boot"), t0 = Date.now();
+    const note = () => document.getElementById("boot-note");
+    return {
+      say(text) {
+        if (note()) note().textContent = text + (Date.now() - t0 > 12000 ? ". This is taking a while: the connection may be slow." : "");
+      },
+      hide() {
+        if (!el) return;
+        el.classList.add("is-done");
+        setTimeout(() => el.remove(), 500);
+      },
+      fail(err) {
+        console.error(err);
+        if (!el) return;
+        el.querySelector("h2").textContent = "Something went wrong";
+        el.querySelector(".boot-spin").hidden = true;
+        if (note()) note().textContent = "The question bank could not start. Reload the page to try again.";
+        el.setAttribute("role", "alert");
+      },
+    };
+  })();
+
   async function start() {
     wireDrawers();
     wireLanding();
@@ -3222,8 +3246,14 @@
     THEORY_LABEL = { ...DEFAULT_MANIFEST.theory_types, ...(manifest.theory_types || {}) };
     state.subjects = [...manifest.subjects].sort((a, b) =>
       SUBJECT_ORDER.indexOf(a.key) - SUBJECT_ORDER.indexOf(b.key));
+    const bankTotal = state.subjects.reduce((n, s) => n + s.banks.length, 0);
+    let bankDone = 0;
     for (const s of state.subjects) {
-      for (const b of s.banks) b.ready = !!(await loadBank(b));
+      for (const b of s.banks) {
+        boot.say(`Loading the questions: ${bankDone} of ${bankTotal} papers`);
+        b.ready = !!(await loadBank(b));
+        bankDone++;
+      }
     }
     subjectsLoaded();
     wireFilters();
@@ -3261,5 +3291,5 @@
     });
   }
 
-  start();
+  start().then(boot.hide, boot.fail);
 })();

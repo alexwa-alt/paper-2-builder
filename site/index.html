@@ -8,9 +8,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* The loading screen: plain HTML and CSS, so it shows at once, before any script or stylesheet has arrived. app.js removes it. */
+.boot { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 1.5rem; text-align: center;
+  background: #f5f7fb; color: #1b2433; font-family: "Atkinson Hyperlegible", system-ui, sans-serif; transition: opacity .35s ease; }
+.boot.is-done { opacity: 0; pointer-events: none; }
+.boot-inner { max-width: 28rem; }
+.boot h2 { margin: 1rem 0 .4rem; font-size: 1.5rem; }
+.boot p { margin: 0; color: #5a6578; line-height: 1.5; }
+.boot-spin { width: 3rem; height: 3rem; margin: 0 auto; border: .35rem solid #d6dce8; border-top-color: #2a49a0; border-radius: 50%; animation: boot-spin 1s linear infinite; }
+@keyframes boot-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .boot-spin { animation-duration: 3s; } .boot { transition: none; } }
+</style>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="boot" id="boot" role="status" aria-live="polite">
+  <div class="boot-inner">
+    <div class="boot-spin" aria-hidden="true"></div>
+    <h2>Loading the question bank…</h2>
+    <p id="boot-note">The first visit takes a little longer while the questions download.</p>
+    <noscript><p>This site needs JavaScript to be turned on.</p></noscript>
+  </div>
+</div>
 <header class="topbar">
   <button class="ghost only-narrow" id="open-filters" aria-controls="filters" aria-expanded="false">Filters</button>
   <div class="brand">
