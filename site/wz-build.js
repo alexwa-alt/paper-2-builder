@@ -92,6 +92,12 @@
     if (a.methodPick && a.methodFor === methodSig(a)) { const [bank, ...id] = String(a.methodPick).split(":"); return { bank, id: id.join(":") }; }
     return draft ? draft.method || null : null;
   };
+  // "45 minutes", "1 hour", "1 hour 15 minutes"
+  const minutesText = (m) => {
+    const h = Math.floor(m / 60), r = m % 60;
+    return [h ? `${h} hour${h === 1 ? "" : "s"}` : "", r || !h ? `${r} minute${r === 1 ? "" : "s"}` : ""].filter(Boolean).join(" ");
+  };
+  const TIME_MIN = 5, TIME_MAX = 360;
   const methodMarksOf = (m) => (m && m.marks && m.marks.length ? [...m.marks].sort((x, y) => x - y)[Math.floor(m.marks.length / 2)] : 0);
 
   // When to look for a result the first time: 80% of the usual wait seen on this browser (a result is never there sooner than a job's
@@ -114,11 +120,19 @@
       unseen: !!a.unseen, note: noteOf(a),
     });
     // What host.finish() needs to leave the chosen paper in the panel: the AI's paper if it is usable, else the quick draft.
+    // The time allowed that the teacher set on the cover screen (0 = none set: the cover page works it out from the marks).
+    const minutesOf = (a) => (Number.isFinite(a.minutes) && a.minutes >= TIME_MIN ? Math.round(a.minutes) : 0);
+    // What the official exam pace gives for the sizes chosen, to the next 5 minutes; 0 when nothing is chosen yet.
+    const suggestedOf = (a) => {
+      if (!a.subject || !catalogs[a.subject]) return { marks: 0, minutes: 0, papers: 0 };
+      const sizes = sizesOf(a, (k) => has(a, k)), m = methodOf(a);
+      return PAPERS.some((p) => sizes[p.key] > 0) || m ? host.estimate(a.subject, sizes, m) : { marks: 0, minutes: 0, papers: 0 };
+    };
     const finishSpecOf = (a, ctx) => {
       const draft = ctx && ctx.tasks && ctx.tasks.result("draft");
       const r = ctx && ctx.tasks && ctx.tasks.result("aibuild");
       const useAI = aiUseful(a) && a.use !== "draft" && r && !r.skipped && ctx.tasks.usable("aibuild");
-      return { ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key, ai: useAI ? r : null, methodRef: methodPickOf(a, draft) };
+      return { ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key, minutes: minutesOf(a), ai: useAI ? r : null, methodRef: methodPickOf(a, draft) };
     };
     // The AI has something to do unless the test is only a method question (which is never rewritten).
     const aiUseful = (a) => !!a.ai && PAPERS.some((p) => has(a, p.key) && num(a[p.key]) > 0);
@@ -245,7 +259,7 @@
           async start(a) {
             if (!variantsWanted(a)) return { skip: true };
             const useAI = aiUseful(a) && a.use !== "draft" && aiResult;
-            await host.finish({ ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key, ai: useAI ? aiResult : null, methodRef: methodPickOf(a, drafting ? await drafting : null) });
+            await host.finish({ ...specOf(a), title: String(a.title || "").trim(), cover: !!a.cover, key: !!a.key, minutes: minutesOf(a), ai: useAI ? aiResult : null, methodRef: methodPickOf(a, drafting ? await drafting : null) });
             return host.variantsSend(specOf(a), { kind: kindOf(a), want: num(a.alts) || 1, exclude: variantsHandle ? variantsHandle.sent : [] });
           },
           wait: (handle, ctl) => pollVariants(handle, ctl, "topup"),
@@ -388,9 +402,44 @@
           help: (a, ctx) => (aiUseful(a) ? "While the AI works, set up the front page. None of this changes which questions are chosen." : "Set up the front page."),
           fields: [
             { type: "text", name: "title", label: "Title of the test", required: false, hint: "Leave it blank and we will name it from the topics." },
+            {
+              // Reports the marks chosen on the size screen, so the teacher can judge the time below.
+              type: "note",
+              text: (a) => {
+                const e = suggestedOf(a);
+                if (!e.marks) return "";
+                const sizes = sizesOf(a, (k) => has(a, k)), m = methodOf(a);
+                const parts = PAPERS.filter((p) => sizes[p.key] > 0).map((p) => `${p.name}: ${plural(sizes[p.key], p.unit.replace(/s$/, ""))}`);
+                if (a.method && m) parts.push(`method question: about ${plural(m, "mark")}`);
+                return `Your test is ${plural(e.marks, "mark")} in total (${parts.join(", ")}).`;
+              },
+            },
+            {
+              // Fills in the suggested time the first time (and again if the size changes), unless the teacher has typed their own.
+              type: "custom",
+              render(box, ctx) {
+                const a = ctx.answers, sug = suggestedOf(a).minutes;
+                if (sug && (!Number.isFinite(a.minutes) || a.minutes === a.minutesAuto)) { a.minutes = sug; a.minutesAuto = sug; }
+                else if (sug) a.minutesAuto = sug;
+                box.hidden = true;
+              },
+            },
+            {
+              type: "number", name: "minutes", label: "Time allowed", required: false, integer: true, min: TIME_MIN, max: TIME_MAX, unit: "minutes",
+              hint: "Printed on the cover page. We suggest the time the real exam would allow for this many marks (CAIE pace: Paper 2 is 45 minutes for 40 questions, Paper 4 is 1 hour 15 for 80 marks, Paper 6 is 1 hour for 40 marks), to the next 5 minutes. Change it if your lesson is shorter or longer.",
+            },
+            {
+              type: "note",
+              text: (a) => {
+                const sug = suggestedOf(a).minutes;
+                if (!sug) return "";
+                return minutesOf(a) && minutesOf(a) !== sug ? `Suggested: ${minutesText(sug)}. You have set ${minutesText(minutesOf(a))}.` : `Suggested for these marks: ${minutesText(sug)}.`;
+              },
+            },
             { type: "toggle", name: "cover", label: "Add an exam-style cover page", default: true },
             { type: "toggle", name: "key", label: "Put the answers / mark scheme on the last page", default: true, hint: "Untick it to print a copy for students." },
           ],
+          validate: (a) => (Number.isFinite(a.minutes) && a.minutes < TIME_MIN ? [{ name: "minutes", message: `Please allow at least ${TIME_MIN} minutes.` }] : null),
         },
         {
           id: "sitting",
@@ -546,7 +595,9 @@
                   const body = rows.map((r) => add("tr", {}, add("th", { scope: "row", text: r.label }), add("td", { text: String(r.questions) }), ...(hasMarks ? [add("td", { text: r.marks == null ? "–" : String(r.marks) })] : []), add("td", { text: String(r.topics) })));
                   box.append(add("table", { class: "wiz-draft-table" }, add("thead", {}, head), add("tbody", {}, ...body)));
                 }
-                if (pv.minutes) box.append(add("p", { class: "wiz-draft-time" }, add("strong", { text: "Time allowed: " }), document.createTextNode(`about ${pv.minutes} minutes`)));
+                const chosen = minutesOf(ctx.answers || {});
+                if (chosen) box.append(add("p", { class: "wiz-draft-time" }, add("strong", { text: "Time allowed: " }), document.createTextNode(minutesText(chosen))));
+                else if (pv.minutes) box.append(add("p", { class: "wiz-draft-time" }, add("strong", { text: "Time allowed: " }), document.createTextNode(`about ${pv.minutes} minutes`)));
                 if (notes.length) box.append(add("ul", { class: "wiz-draft-notes" }, ...notes.map((x) => add("li", { text: x }))));
                 box.append(add("p", { class: "muted small", text: "Questions you add now go into the test." }));
               };
@@ -675,6 +726,7 @@
                 ["Questions chosen by", usingAI ? "The AI (checked for give-aways)" : "The quick draft"],
                 ...(usingAI && noteOf(a) ? [["Note for the AI", noteOf(a)]] : []),
                 ...(String(a.title || "").trim() ? [["Title", String(a.title).trim()]] : []),
+                ...(minutesOf(a) ? [["Time allowed", minutesText(minutesOf(a))]] : []),
               ];
             },
           }],

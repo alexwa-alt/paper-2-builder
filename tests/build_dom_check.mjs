@@ -141,6 +141,14 @@ eq(job.kind, "aibuild", "the AI job is sent right after the draft");
 eq(job.note, "Don't include P = I²R: students haven't used it yet.", "the teacher's note from the size screen goes to the AI");
 eq(job.target, { count: 10 }, "for the 10 Paper 2 questions only (the method question is kept out)");
 if (!(job.shortlist.length > 10)) problems.push("the AI gets a wider shortlist than the paper");
+{
+  // The cover screen reports the marks chosen and pre-fills the exam-pace time (10 questions + a method question), which the teacher can change.
+  const t = normalise(await page.locator(".wiz-fields").innerText());
+  ok(/Your test is \d+ marks in total \(Paper 2: 10 questions, method question: about \d+ marks?\)/.test(t), `the cover screen reports the marks: ${t}`);
+  const pre = +(await page.locator(".wiz").getByLabel("Time allowed").inputValue());
+  ok(pre >= 5 && pre % 5 === 0, `the time allowed is pre-filled to a multiple of 5 minutes: ${pre}`);
+  await page.locator(".wiz").getByLabel("Time allowed").fill("50");
+}
 await page.locator(".wiz").getByLabel("Title of the test").fill("Wizard test");
 await page.click(".wiz-next");
 await page.waitForSelector(".wiz-title:has-text('Will students sit this test?')");
@@ -223,10 +231,11 @@ for (const label of ["Download as PDF", "Download as Word", "Make a Kahoot quiz"
 }
 // Download as Word without the reserved-questions pop-up, because we said it is just for us. (The Word library comes from
 // the internet, which this test blocks, so the builder is replaced by one that records what it was asked to build.)
-await page.evaluate(() => { window.__word = null; PaperWord.build = async (sections, o) => { window.__word = { sections: sections.length, title: o.title, last: sections.at(-1).questions.at(-1).id, all: sections.flatMap((x) => x.questions.map((q) => q.id)) }; }; });
+await page.evaluate(() => { window.__word = null; PaperWord.build = async (sections, o) => { window.__word = { minutes: o.minutes, sections: sections.length, title: o.title, last: sections.at(-1).questions.at(-1).id, all: sections.flatMap((x) => x.questions.map((q) => q.id)) }; }; });
 await page.getByText("Download as Word").click();
 await page.waitForFunction(() => window.__word, null, { timeout: 30000 });
 const word = await page.evaluate(() => window.__word);
+eq(word.minutes, 50, "the time the teacher set is the time on the cover page");
 eq({ sections: word.sections, title: word.title }, { sections: 2, title: "Wizard test" }, "the Word file is built from the paper in the panel (two sections), with the title");
 eq(word.last, wantId, "the method question the teacher chose ends the paper");
 ok(word.all.includes(newId) && !word.all.includes(was2), "the question the teacher swapped in is in the downloaded paper, and the old one is not");
@@ -288,7 +297,7 @@ await page.click(".wiz-next");                                   // title
 // (no sitting screen here: this Paper 4 test holds no reserved question, so nothing is sent to the AI that students could have seen)
 eq(await page.locator(".wiz-title").innerText(), "Rewrites we already have", "no reserved question in the draft, so the sitting screen is skipped");
 // Extra versions with new numbers: first the rewrites already on file, side by side with the originals, then the shuffle plan.
-await page.waitForSelector(".wiz-title:has-text('Rewrites we already have')");
+await page.waitForSelector(".wiz-title:has-text('Alternative questions we already have')");
 await page.waitForSelector(".wiz-fields .alt-side", { timeout: 30000 });
 ok((await page.locator(".wiz-fields .alt-side .alt-left .alt-orig").count()) >= 1, "each question shows its original on the left");
 ok((await page.locator(".wiz-fields .alt-side .alt-right .alt-variant").count()) >= 1, "and the rewrite on the right");
@@ -313,10 +322,10 @@ await page.click("text=Use the quick draft instead");
 await page.waitForSelector(".wiz-gate", { state: "detached" });
 ok(/quick draft/i.test(await page.locator(".wiz-fields").innerText()), "the escape keeps the quick draft");
 await page.click(".wiz-next");
-await page.waitForSelector(".wiz-title:has-text('Rewritten questions')");
+await page.waitForSelector(".wiz-title:has-text('Alternative questions')");
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 90000 });    // the top-up finishes
 const rw = normalise(await page.locator(".wiz-fields").innerText());
-if (!/Rewrites ready/.test(rw)) problems.push(`the rewrites screen should report: ${rw}`);
+if (!/ready/.test(rw)) problems.push(`the rewrites screen should report: ${rw}`);
 const altJobs = await page.evaluate(() => window.__alt);
 ok(altJobs.length >= 1 && altJobs.every((j) => j.kind === "alternatives" && j.items.every((it) => it.kinds[0] === "numbers" && it.want === 1)), `rewrite jobs should ask for new numbers: ${JSON.stringify(altJobs).slice(0, 200)}`);
 await page.click(".wiz-next");
