@@ -141,6 +141,14 @@ eq(job.kind, "aibuild", "the AI job is sent right after the draft");
 eq(job.note, "Don't include P = I²R: students haven't used it yet.", "the teacher's note from the size screen goes to the AI");
 eq(job.target, { count: 10 }, "for the 10 Paper 2 questions only (the method question is kept out)");
 if (!(job.shortlist.length > 10)) problems.push("the AI gets a wider shortlist than the paper");
+{
+  // The cover screen reports the marks chosen and pre-fills the exam-pace time (10 questions + a method question), which the teacher can change.
+  const t = normalise(await page.locator(".wiz-fields").innerText());
+  ok(/Your test is \d+ marks in total \(Paper 2: 10 questions, method question: about \d+ marks?\)/.test(t), `the cover screen reports the marks: ${t}`);
+  const pre = +(await page.locator(".wiz").getByLabel("Time allowed").inputValue());
+  ok(pre >= 5 && pre % 5 === 0, `the time allowed is pre-filled to a multiple of 5 minutes: ${pre}`);
+  await page.locator(".wiz").getByLabel("Time allowed").fill("50");
+}
 await page.locator(".wiz").getByLabel("Title of the test").fill("Wizard test");
 await page.click(".wiz-next");
 await page.waitForSelector(".wiz-title:has-text('Will students sit this test?')");
@@ -226,7 +234,7 @@ for (const label of ["Download PDF with mark scheme", "Download PDF without mark
 // the internet, which this test blocks, so the builders are replaced by ones that record what they were asked to build.)
 await page.evaluate(() => {
   window.__builds = [];
-  const note = (kind, sections, o) => window.__builds.push({ kind, sections: sections.length, title: o.title, key: !!o.key, markOnly: !!o.markOnly, fileTag: o.fileTag,
+  const note = (kind, sections, o) => window.__builds.push({ kind, sections: sections.length, minutes: o.minutes, title: o.title, key: !!o.key, markOnly: !!o.markOnly, fileTag: o.fileTag,
     last: sections.at(-1).questions.at(-1).id, all: sections.flatMap((x) => x.questions.map((q) => q.id)) });
   PaperWord.build = async (sections, o) => note("word", sections, o);
   PaperPDF.buildMixed = async (sections, o) => note("pdf", sections, o);
@@ -243,6 +251,7 @@ for (const [label, kind, key, markOnly, fileTag] of [
   eq([got.kind, got.key, got.markOnly, got.fileTag], [kind, key, markOnly, fileTag], `${label}: builds a ${kind} file ${key ? "with" : "without"} the mark scheme${markOnly ? " only" : ""}`);
 }
 const word = (await page.evaluate(() => window.__builds[0]));
+eq(word.minutes, 50, "the time the teacher set is the time on the cover page");
 eq({ sections: word.sections, title: word.title }, { sections: 2, title: "Wizard test" }, "the file is built from the paper in the panel (two sections), with the title");
 eq(word.last, wantId, "the method question the teacher chose ends the paper");
 ok(word.all.includes(newId) && !word.all.includes(was2), "the question the teacher swapped in is in the downloaded paper, and the old one is not");
@@ -333,7 +342,7 @@ await page.click(".wiz-next");
 await page.waitForSelector(".wiz-title:has-text('Alternative questions')");
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 90000 });    // the top-up finishes
 const rw = normalise(await page.locator(".wiz-fields").innerText());
-if (!/Alternative questions ready/.test(rw)) problems.push(`the alternative questions screen should report: ${rw}`);
+if (!/ready/.test(rw)) problems.push(`the rewrites screen should report: ${rw}`);
 const altJobs = await page.evaluate(() => window.__alt);
 ok(altJobs.length >= 1 && altJobs.every((j) => j.kind === "alternatives" && j.items.every((it) => it.kinds[0] === "numbers" && it.want === 1)), `rewrite jobs should ask for new numbers: ${JSON.stringify(altJobs).slice(0, 200)}`);
 await page.click(".wiz-next");
