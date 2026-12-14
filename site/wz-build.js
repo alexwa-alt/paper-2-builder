@@ -395,8 +395,13 @@
         {
           id: "sitting",
           title: "Will students sit this test?",
-          help: "If the test uses staff-only (reserved) questions, students will have seen them once they sit it. Saying when now means you will not be asked again when you download, and the questions can be released to students afterwards. If the test has no reserved questions, nothing happens.",
-          skip: (a) => !a.unseen,
+          help: "If the test uses staff-only (reserved) questions, students will have seen them once they sit it. Saying when now means you will not be asked again when you download, and the questions can be released to students afterwards. This screen only appears when the draft contains reserved questions.",
+          // Only asked when the quick draft has chosen at least one reserved question to send to the AI.
+          skip: (a, tasks) => {
+            if (!a.unseen) return true;
+            const d = tasks && tasks.result ? tasks.result("draft") : null;
+            return !(d && d.reserved > 0);
+          },
           fields: [
             {
               type: "choice", name: "sitting", label: "Is it for students?", default: "ask", layout: "list",

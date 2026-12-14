@@ -26,7 +26,7 @@ window.Vault = (() => {
     async unlock() { on = true; window.dispatchEvent(new CustomEvent("staffchange", { detail: { unlocked: true } })); },
     logout() { on = false; window.dispatchEvent(new CustomEvent("staffchange", { detail: { unlocked: false } })); },
     async drafts() { return { version: 1, fingerprint: "f", notes: [], runs: [], banks: { "physics-p2": { next: 4, drafts: [mk("g1"), mk("g2"), mk("g3")] } } }; },
-    async privateQuestions() { return []; },
+    async privateQuestions(bank) { return bank === "physics-p2" ? ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"].map((id) => ({ ...mk(id), status: "reserved" })) : []; },
     async imageURL() { return ""; },
   };
   return api;
@@ -73,7 +73,7 @@ await page.click(".wiz-next");
 // The topics screen waits for the subject's questions to load, then appears by itself.
 await page.waitForSelector(`.wiz-title:has-text("What's on the test?")`);
 await page.waitForSelector(".wiz-gate", { state: "detached", timeout: 60000 });
-eq(await page.locator(".wiz-count").innerText(), "Step 2 of 11", "eleven screens");
+eq(await page.locator(".wiz-count").innerText(), "Step 2 of 10", "ten screens to begin with (the sitting screen joins once the draft holds a reserved question)");
 await page.getByText("Only some topics").click();
 await page.click(".wiz-next");
 eq(await vis(page, ".wiz-field-error:not([hidden])"), true, "some topics needs a topic");
@@ -302,7 +302,8 @@ await page.click(".wiz-next");
 await page.locator(".wiz").getByLabel(/Let the AI choose/).check();
 await page.click(".wiz-next");
 await page.click(".wiz-next");                                   // title
-await page.click(".wiz-next");                                   // sitting (decide at download)
+// (no sitting screen here: this Paper 4 test holds no reserved question, so nothing is sent to the AI that students could have seen)
+eq(await page.locator(".wiz-title").innerText(), "Rewrites we already have", "no reserved question in the draft, so the sitting screen is skipped");
 // Extra versions with new numbers: first the rewrites already on file, side by side with the originals, then the shuffle plan.
 await page.waitForSelector(".wiz-title:has-text('Alternative questions we already have')");
 await page.waitForSelector(".wiz-fields .alt-side", { timeout: 30000 });

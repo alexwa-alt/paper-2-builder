@@ -494,7 +494,9 @@
     wizardApplied = "draft";
     try { localStorage.setItem("qbank.wizard.method", JSON.stringify(method)); } catch { /* ignore */ }
     wizardDraftSections = Object.fromEntries(aiParts().map((p) => [p.bank.key, p.ids.slice()]));
-    return { ok: true, message, method, marks: totalMarksOnScreen() };
+    // How many reserved (staff-only) questions are going to the AI (the method question is never sent), for the "Will students sit this test?" screen.
+    const reserved = wizardPartsForAI(method).reduce((n, p) => n + p.ids.filter((id) => (bankQuestion(p.bank.key, id) || {}).reserved).length, 0);
+    return { ok: true, message, method, marks: totalMarksOnScreen(), reserved };
   }
   // The message the builder left under its button, without the Undo / extra-action buttons.
   function autoMsgText() {

@@ -18,7 +18,7 @@ const host = {
   catalog: async (k) => { calls.catalog.push(k); return { chapters: [{ num: "1", title: "Motion", count: 30 }, { num: "2", title: "Thermal", count: 20 }], variants: k === "physics", papers: { p2: true, p4: true, p6: k === "physics" } }; },
   supply: (k, ch) => ({ p2: 50, p4: 60, p6: 30, method: k === "physics" ? { count: 3, marks: [6, 7, 8] } : { count: 0, marks: [] } }),
   estimate: (k, sizes, mm) => ({ marks: sizes.p2 + sizes.p4 + sizes.p6 + mm, minutes: 45, papers: Object.values(sizes).filter((x) => x > 0).length + (mm && !sizes.p6 ? 1 : 0) }),
-  build: async (spec) => { calls.build.push(spec); return { ok: true, message: "Built.", method: spec.method ? { bank: "physics-p6", id: "m1" } : null }; },
+  build: async (spec) => { calls.build.push(spec); return { ok: true, message: "Built.", reserved: spec.unseen ? 2 : 0, method: spec.method ? { bank: "physics-p6", id: "m1" } : null }; },
   aiSend: async (spec, draft) => { calls.aiSend.push({ spec, draft }); return { ticket: "T", bank: "physics-p2", mixed: false, since: Date.now() }; },
   aiPoll: async () => (host.failAI ? { ok: false, error: "no good" } : { ok: true, order: ["a", "b"], swaps: ["x replaced by y: better"], concerns: [], cost: 0.06 }),
   preview: () => ({ lines: ["Paper 4: 3 questions, 40 marks"], minutes: 40 }),
@@ -48,6 +48,8 @@ eq(def.steps.find((s) => s.id === "topics").needs, ["catalog"], "the topics scre
 
 // Run the loading task as the engine would.
 const mgr = T.createTaskManager(def.tasks, { getAnswers: () => m.answers });
+let draftReserved = 2;                                           // how many reserved questions the quick draft chose
+m.setTaskView({ result: (k) => (k === "draft" ? { ok: true, reserved: draftReserved } : null) });
 mgr.start("catalog");
 await new Promise((r) => setTimeout(r, 50));
 eq(mgr.get("catalog").status, "done", "the questions load");
@@ -100,6 +102,11 @@ m.set("title", "  End of unit  ");
 eq(m.next().ok, true, "title screen");
 eq(m.step().id, "sitting", "when will students sit it (a useful screen while the AI works)");
 eq(m.get("sitting"), "ask", "by default the question waits for the download pop-up");
+{ const sit = def.steps.find((x) => x.id === "sitting"), view = (r) => ({ result: (k) => (k === "draft" ? r : null) });
+  eq(sit.skip({ unseen: true }, view({ ok: true, reserved: 0 })), true, "no reserved question in the draft: the sitting screen is not asked");
+  eq(sit.skip({ unseen: true }, view(null)), true, "no draft yet: not asked");
+  eq(sit.skip({ unseen: false }, view({ ok: true, reserved: 3 })), true, "not preferring unseen questions: not asked");
+  eq(sit.skip({ unseen: true }, view({ ok: true, reserved: 1 })), false, "a reserved question is going to the AI: asked"); }
 eq(m.fields().map((f) => f.name), ["sitting"], "no dates are asked unless students will sit it");
 m.set("sitting", "yes");
 eq(m.next().ok, false, "a date is needed");
